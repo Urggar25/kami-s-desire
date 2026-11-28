@@ -122,6 +122,15 @@ init -1 python:
             self._clock = None
             self.fast_pad = False
             self.fast_active = False
+            # Extension réutilisable : les pensées sont indépendantes des
+            # arguments et expirent en secondes réelles, pas en tours.
+            self.parasites = []
+            self.parasite_shards = []
+            self.parasite_serial = 0
+            self.parasite_cleared = 0
+            self.parasite_missed = 0
+            self.parasite_clock = 0.0
+            self.parasite_next = 0.7
             _rf_runtime.state = self
 
         @property
@@ -167,6 +176,62 @@ init -1 python:
         def set_fast_pad(self, enabled):
             self.fast_pad = bool(enabled)
 
+        def parasite_tick(self, dt):
+            if not self.data.get("parasite_thoughts"):
+                return
+            self.parasite_clock += dt
+            now = self.parasite_clock
+            active = [p for p in self.parasites if p[5] > now]
+            self.parasite_missed += len(self.parasites) - len(active)
+            self.parasites = active
+            self.parasite_shards = [p for p in self.parasite_shards if p[5] > now]
+            # Ne pas créer une pensée que la fin forcée interromprait.
+            if self.data.get("scripted_loss") and self.line >= self.count - 1:
+                return
+            if now < self.parasite_next or len(active) >= 4:
+                return
+            self.parasite_next = now + renpy.random.uniform(0.65, 1.05)
+            pool = self.data.get("parasite_lines", (
+                _("Et si j'avais halluciné ?"), _("Je ne sais plus."),
+                _("Qui a effacé les images ?"), _("Ils me cachent quelque chose."),
+                _("Je devrais être au lit."), _("Et si c'était moi ?"),
+                _("Je n'ai aucune preuve."), _("J'ai mal à la tête."),
+            ))
+            text = kd_tr(renpy.random.choice(pool))
+            # Coordonnées variées, y compris sur les affirmations. Répartir
+            # les pensées actives sans exclure les zones du texte principal.
+            x, y = 960, 540
+            for attempt in range(12):
+                x = renpy.random.randint(285, 1635)
+                y = renpy.random.randint(205, 940)
+                if all(abs(x-p[2]) > 470 or abs(y-p[3]) > 110 for p in active):
+                    break
+            else:
+                return
+            self.parasite_serial += 1
+            angle = renpy.random.randint(-18, 18)
+            self.parasites.append((self.parasite_serial, text, x, y, angle, now + 2.5))
+
+        def break_parasite(self, serial):
+            for p in self.parasites:
+                if p[0] == serial and p[5] > self.parasite_clock:
+                    self.parasites = [q for q in self.parasites if q[0] != serial]
+                    self.parasite_shards.append(p[:5] + (self.parasite_clock + 0.32,))
+                    self.parasite_cleared += 1
+                    renpy.sound.play("audio/sfx_interrupt_impact.wav", channel="kd_fx")
+                    return
+
+        def enemy_counter_active(self):
+            return bool(self.data.get("scripted_loss") and self.line == self.count - 1
+                        and self.intro <= 0 and self.line_t >= self.line_time - 1.9)
+
+        def enemy_cursor_xy(self):
+            # Dernier argument à position fixe (voir le screen). Le viseur
+            # de Kami se déplace depuis son fragment jusqu'au texte.
+            t = max(0.0, min(1.0, (self.line_t - (self.line_time - 1.9)) / 0.8))
+            t = t * t * (3.0 - 2.0 * t)
+            return (int(1630 + (680 - 1630) * t), int(752 + (410 - 752) * t))
+
         def tick(self, dt):
             # Temps réel (et non nombre de déclenchements du timer) : le
             # rythme reste juste même si l'affichage ralentit.
@@ -178,8 +243,10 @@ init -1 python:
                 return self.result
             # Seules les affirmations et leur chrono sont accélérés.
             # Le tutoriel, l'ouverture et le verdict gardent leur rythme.
-            self.fast_active = bool(self.intro <= 0 and self.shot is None and
+            self.fast_active = bool(not self.data.get("scripted_loss") and self.intro <= 0 and self.shot is None and
                 (getattr(self, "fast_pad", False) or rf_ctrl_held()))
+            if self.intro <= 0:
+                self.parasite_tick(dt)
             if self.fast_active:
                 dt *= RF_FAST_MULTIPLIER
             self.total += dt
@@ -200,6 +267,18 @@ init -1 python:
                         return self.result
                 return None
             self.line_t += dt
+            if self.data.get("scripted_loss"):
+                # Une seule rotation. La dernière ligne est à Noam ; le
+                # contre automatique de Kami ne peut jamais être évité.
+                if self.line == self.count - 1:
+                    if self.line_t >= self.line_time + 0.9:
+                        self.result = ("failure", "reglement_conclave")
+                        return self.result
+                    return None
+                if self.line_t >= self.line_time:
+                    self.line += 1
+                    self.line_t = 0.0
+                return None
             if self.line_t >= self.line_time:
                 self.line = (self.line + 1) % self.count
                 self.line_t = 0.0
@@ -219,6 +298,9 @@ init -1 python:
             return _("Ça ne prouve rien.")
 
         def fire(self, fault):
+            if self.data.get("scripted_loss"):
+                # La faille finale appartient à Kami, pas à Noam.
+                return
             if self.shot is not None or self.intro > 0:
                 return
             if not self.fragment_available(self.fragment):
@@ -272,6 +354,20 @@ style rf_confirmation is rf_fault:
 # ------------------------------------------------------------
 # Animations
 # ------------------------------------------------------------
+transform rf_parasite_angle(angle):
+    rotate angle
+    rotate_pad True
+
+transform rf_parasite_break(angle):
+    rotate angle
+    rotate_pad True
+    alpha 1.0
+    zoom 1.0
+    parallel:
+        easeout 0.30 alpha 0.0
+    parallel:
+        easeout 0.30 zoom 1.30
+
 transform rf_reticle:
     anchor (0.5, 0.5)
     function rf_reticle_follow
@@ -459,7 +555,7 @@ screen refutation_screen(refutation_id):
         for index, entry in enumerate(data["statements"]):
             if rf.line == index and rf.intro <= 0:
                 if entry[0] == "kami":
-                    add Transform("bg_diffusion_professeur", zoom=0.55) at rf_speaker_in:
+                    add Transform(("bg_diffusion_" + entry[1]) if renpy.has_image("bg_diffusion_" + entry[1]) else "bg_diffusion_professeur", zoom=0.55) at rf_speaker_in:
                         xpos 1050
                         ypos 110
                 else:
@@ -530,7 +626,7 @@ screen refutation_screen(refutation_id):
                 else:
                     add RF_ASSETS + "hex_off.png"
 
-        # --- Accélération commune à toutes les réfutations.
+        # --- Accélération commune ; le duel scénarisé garde le temps réel.
         frame:
             background Frame(RF_ASSETS + "panel.png", 26, 26)
             xpos 1440
@@ -539,19 +635,44 @@ screen refutation_screen(refutation_id):
             padding (26, 12)
             vbox:
                 spacing 3
-                text (_("ACCÉLÉRATION  ×3") if getattr(rf, "fast_active", False) else _("VITESSE  ×1")):
+                text (_("TEMPS RÉEL") if data.get("scripted_loss") else _("ACCÉLÉRATION  ×3") if getattr(rf, "fast_active", False) else _("VITESSE  ×1")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     color (RF_CYAN if getattr(rf, "fast_active", False) else "#b9c9d6")
                     size 28
                     kerning 1
-                text _("MAINTENIR CTRL / X (MANETTE)"):
+                text (_("PENSÉES BRISÉES : %d") % rf.parasite_cleared if data.get("parasite_thoughts") else _("MAINTENIR CTRL / X (MANETTE)")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     color "#b9c9d6"
                     size 20
                     kerning 1
 
         # --- Affirmation en cours, failles cliquables.
-        if rf.intro <= 0:
+        if rf.intro <= 0 and data.get("scripted_loss") and rf.line == rf.count - 1:
+            # Position fixe afin que le viseur adverse touche exactement
+            # le passage réfutable, quelle que soit la cadence du rendu.
+            frame:
+                background Frame(RF_ASSETS + "holo_frame.png", 44, 44)
+                xpos 110
+                ypos 230
+                xsize 1100
+                ysize 260
+                padding (52, 38)
+                text _("Tu ne peux pas me cacher ça."):
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 54
+                    color "#ffffff"
+                    xpos 0
+                    ypos 0
+                text (_("Tu dois me le dire") + " !"):
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 54
+                    color RF_RED
+                    bold True
+                    underline True
+                    xalign 0.52
+                    ypos 104
+                    at (rf_shatter if rf.line_t >= rf.line_time - 0.95 else rf_still)
+        elif rf.intro <= 0:
             for index, entry in enumerate(data["statements"]):
                 if rf.line == index:
                     frame at RF_ENTRIES[index % len(RF_ENTRIES)](rf.line_time):
@@ -610,7 +731,7 @@ screen refutation_screen(refutation_id):
                             color "#ffb84d"
                             yalign 0.5
 
-        text (_("Q / E OU MOLETTE : FRAGMENT  •  ROUGE : RÉFUTER  •  BLEU : CONFIRMER") if data.get("confirmations") else _("MOLETTE OU Q / E : CHANGER DE FRAGMENT     •     CLIC SUR UNE FAILLE : INJECTER")):
+        text (_("CLIQUE SUR LES PENSÉES PARASITES AVANT QU'ELLES DISPARAISSENT") if data.get("parasite_thoughts") else _("Q / E OU MOLETTE : FRAGMENT  •  ROUGE : RÉFUTER  •  BLEU : CONFIRMER") if data.get("confirmations") else _("MOLETTE OU Q / E : CHANGER DE FRAGMENT     •     CLIC SUR UNE FAILLE : INJECTER")):
             font "fonts/Rajdhani-SemiBold.ttf"
             size 22
             color "#8fb4c8"
@@ -676,13 +797,101 @@ screen refutation_screen(refutation_id):
                     kerning 10
                     outlines [(4, RF_CYAN, 0, 0)]
                     xalign 0.5
-                text (_("Réfute une affirmation ou confirme-la avec une preuve.") if data.get("confirmations") else _("Trouve la faille. Injecte le bon fragment.")):
+                text (_("Écoute Kami. Brise les pensées parasites en cliquant dessus.") if data.get("parasite_thoughts") else _("Réfute une affirmation ou confirme-la avec une preuve.") if data.get("confirmations") else _("Trouve la faille. Injecte le bon fragment.")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 34
                     color RF_AMBER
                     xalign 0.5
 
-    if rf.shot is None and rf.intro <= 0:
+    # Les pensées sont au-dessus du HUD et des affirmations, et non
+    # dans le panneau des fragments. Chaque bouton possède sa propre durée.
+    if data.get("parasite_thoughts") and rf.intro <= 0:
+        for p in rf.parasites:
+            button at rf_parasite_angle(p[4]):
+                id ("rf_parasite_%d" % p[0])
+                xpos p[2]
+                ypos p[3]
+                anchor (0.5, 0.5)
+                background Solid("#220c35e8")
+                hover_background Solid("#702c79ef")
+                padding (14, 10)
+                action Function(rf.break_parasite, p[0])
+                vbox:
+                    spacing 4
+                    text p[1]:
+                        font "fonts/Rajdhani-SemiBold.ttf"
+                        size 34
+                        color "#f4c2ff"
+                        outlines [(2, "#170720", 0, 0)]
+                        substitute False
+                    bar:
+                        xsize 310
+                        ysize 4
+                        value StaticValue(max(0.0, p[5] - rf.parasite_clock), 2.5)
+                        left_bar Solid("#e6a4ff")
+                        right_bar Solid("#503052")
+                        thumb None
+            # Le délai est propre à chaque apparition, même en cas de clic.
+        for p in rf.parasite_shards:
+            text p[1] at rf_parasite_break(p[4]):
+                id ("rf_parasite_shard_%d" % p[0])
+                xpos p[2]
+                ypos p[3]
+                anchor (0.5, 0.5)
+                font "fonts/Rajdhani-SemiBold.ttf"
+                size 34
+                color "#ffffff"
+                outlines [(3, RF_KAMI, 0, 0)]
+                substitute False
+
+    if rf.enemy_counter_active():
+        frame:
+            background Frame(RF_ASSETS + "panel.png", 26, 26)
+            xpos 1380
+            ypos 690
+            xsize 500
+            padding (24, 14)
+            vbox:
+                text _("KAMI // ARGUMENT"):
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 24
+                    color RF_KAMI
+                text data.get("enemy_fragment", _("Règlement du Conclave")):
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 34
+                    color "#ffffff"
+        $ enemy_x, enemy_y = rf.enemy_cursor_xy()
+        add Transform(RF_ASSETS + "reticle.png", matrixcolor=TintMatrix(RF_KAMI)):
+            xpos enemy_x
+            ypos enemy_y
+            anchor (0.5, 0.5)
+        if rf.line_t >= rf.line_time - 0.95:
+            $ enemy_len = int(_rf_math.hypot(1630 - 680, 752 - 410))
+            $ enemy_angle = _rf_math.degrees(_rf_math.atan2(410 - 752, 680 - 1630))
+            add Solid(RF_KAMI, xysize=(enemy_len, 10)) at rf_beam(enemy_angle):
+                xpos 1155
+                ypos 581
+            add RF_ASSETS + "reticle.png" at rf_impact_ring:
+                xpos 680
+                ypos 410
+            frame at rf_stamp:
+                background Frame(RF_ASSETS + "panel.png", 26, 26)
+                xalign 0.42
+                ypos 535
+                padding (38, 18)
+                text _("RÉFUTATION — KAMI"):
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 64
+                    color RF_KAMI
+            if rf.line_t >= rf.line_time:
+                text _("KAMI REMPORTE LE DÉBAT"):
+                    xalign 0.5
+                    ypos 625
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 54
+                    color "#ffffff"
+                    outlines [(3, RF_KAMI, 0, 0)]
+    elif rf.shot is None and rf.intro <= 0:
         add RF_ASSETS + "reticle.png" at (rf_reticle_hot if rf.hover else rf_reticle)
 
 

@@ -298,6 +298,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J10_JULIAN")
 
+    if shown_corridor == "dortoir" and current_scene_active == "_11_0_1_1_ROUTE_OBSERVATION" and not j11011_nyra_route_seen:
+        imagebutton:
+            idle Transform(character_image("nyra", "raison"), zoom=1.0)
+            hover Transform(character_image("nyra", "reflechit"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Nyra")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J11_NYRA")
+
     # Rencontre du jour 4 réellement facultative : le joueur clique sur Nyra
     # avant d'entrer en cafétéria, comme les rencontres du jour 2 et du jour 3.
     if shown_corridor == "cafeteria" and current_scene_active == "_4_0_ROUTE_CAFETERIA" and not j4_route_optional_met:

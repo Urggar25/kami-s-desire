@@ -1,77 +1,49 @@
+default j11011_nyra_route_seen = False
+default j11011_refutation_result = None
+
 label _11_0_1_1_REVEIL_CHAMBRE:
     $ cafeteria_food_level = "low"
     $ current_period = "Matin"
     $ current_day = 11
+    $ j11011_nyra_route_seen = False
     $ noam_has_juliette_drawing = False
     scene black
     play music "music/bgm_fallin_love.mp3" fadein 2.5
     play sound sfx_heartbeat fadeout 3.0
 
-    iris fatigue "Tu comptes dormir jusqu'au prochain vote ?"
-    "Quelque chose de froid se pose sur mon front. J'essaie de répondre. Ma langue, elle, a visiblement démissionné."
-    iris inquiet "Ah. Ça bouge. Bon signe."
+    iris fatigue "Noam ? Hé, tu m'entends ?"
+    "Je sens quelque chose de froid sur mon front. J'arrive à ouvrir les yeux, mais j'ai encore du mal à parler."
+    iris inquiet "Attends, ne te relève pas."
 
     scene bg_chambre at adaptive_fullscreen with Fade(2.0, 0.0, 2.0)
     $ showGroup([("noam", "faible", 0.28), ("iris", "fatigue", 0.72)])
-    noam faible "Iris... ?"
-    iris taquin "Non. Kami dans un nouveau corps. Tu trouves qu'elle a fait du bon boulot ?"
-    noam fatigue "T'es moins agréable."
-    iris colere "Il EST vivant. Et déjà pénible."
+    noam faible "Iris... ? Qu'est-ce que tu fais là ?"
+    iris fatigue "Je t'ai pas laissé dormir tout seul, après ce qui s'est passé hier. Tu te souviens de quelque chose ?"
 
     $ hideGroup()
     scene bg_cg031 at adaptive_fullscreen with dissolve
     $ unlock_gallery_image("bg_cg031")
-    "Iris tient un linge humide. Ses cheveux partent dans tous les sens et une marque rouge lui traverse la joue."
-    noam hesitation "Qu'est-ce qui s'est passé ?"
-    iris fatigue "Tu t'es écroulé au Conclave. Devant tout le monde. Avec le petit bruit de chaise qui va bien."
-    noam inquiet "Hier ?"
-    iris desaccord "Non, dans six mois. Oui, hier !"
-    noam fatigue "Je me rappelle la table. Après... rien."
-    iris neutre "Après, t'as essayé d'embrasser le sol. Sael et Elias t'ont rattrapé."
-
-    "Elle essore le linge au-dessus du bol. Une partie de l'eau tombe sur la couverture."
-    iris fatigue "Merde."
-    noam sourire "Si tu voulais me noyer, fallait prendre un seau."
-    iris colere "Tu peux aussi dire merci. C'est un mot qui existe."
-    noam sourire "Merci."
-    iris gene "... Pas aussi vite."
-    noam surpris "Pardon ?"
-    iris colere "Rien ! Bois."
-
-    "Je tente de me redresser. La douleur derrière mes yeux me recouche presque toute seule."
-    iris inquiet "Hé ! Doucement !"
-    noam fatigue "Je m'assois, c'est tout."
-    iris determine "Non. Tu te recouches, tu bois, et après on négocie le droit de t'asseoir."
-    noam sourire "J'ai perdu tous mes droits civiques ?"
-    iris desaccord "Tant que tu continues à tomber dans les pommes, oui."
-
-    "Elle me met un verre dans la main et ne le lâche que lorsqu'elle est sûre que je le tiens."
-    noam inquiet "J'ai dormi combien de temps ?"
-    iris fatigue "Toute la nuit. Fièvre, sueurs, phrases incompréhensibles... Très bonne ambiance."
-    noam reflexion "C'est toi qui m'as soigné ?"
-    iris desaccord "Sael. Moi, j'ai changé le linge et empêché Julian de transformer ta chambre en salle d'attente officielle."
-    noam sourire "Donc t'es restée."
-    iris gene "Quelqu'un devait vérifier que tu t'étouffes pas !"
-    noam taquin "Ça arrive souvent ?"
-    iris colere "Tu veux vraiment tester ma patience au réveil ?"
-
-    "Je ris. Mon crâne me rappelle aussitôt que c'était une mauvaise idée."
-    iris inquiet "Ça va ?"
-    noam fatigue "Je viens de regretter une blague. C'est grave."
-    iris taquin "Enfin un symptôme encourageant."
-    iris fatigue "Ryn est passé. Enfin... il s'est arrêté devant la porte."
-    noam inquiet "Il est entré ?"
-    iris neutre "Non. Il a demandé si t'étais mort. J'ai dit non. Il a répondu : ‘Bon.’"
-    noam sourire "C'est presque affectueux."
-    iris neutre "Dans son dialecte, sûrement."
-
-    "Je cherche la fin de la veille. Le couloir de l'infirmerie. Cette peur arrivée avant la fièvre."
-    think "Il manque quelque chose. Pas juste les heures après ma chute."
-    iris reflexion "Quoi ?"
-    noam hesitation "Quoi, quoi ?"
-    iris desaccord "Cette tête. Tu viens de retrouver un problème et tu vas le garder jusqu'à ce qu'il t'explose dessus."
-    noam fatigue "J'ai une tête spéciale pour ça ?"
-    iris taquin "Oui. Elle m'énerve."
+    noam hesitation "On était au Conclave. Sael me parlait, je crois... Après, plus rien."
+    iris neutre "Tu es tombé. Heureusement que Sael et Elias étaient juste à côté de toi, sinon tu te serais cogné la tête contre la table."
+    noam inquiet "Ah merde. J'ai dormi ici toute la nuit ?"
+    iris fatigue "Oui. Tu avais de la fièvre, tu transpirais comme pas possible. Sael est restée un moment avec toi et j'ai pris le relais pour le linge."
+    "Elle essore le linge au-dessus du bol. De l'eau tombe sur la couverture."
+    iris fatigue "Merde, attends."
+    noam sourire "C'est pas grave, elle est déjà trempée."
+    iris desaccord "Je l'ai changée cette nuit, justement ! Ne bouge pas, je vais te donner un verre."
+    noam fatigue "Je peux m'asseoir ?"
+    iris inquiet "Doucement. Prends appui sur moi, là... Oui, comme ça."
+    "Je me redresse, mais j'ai mal derrière les yeux. Je bois quelques gorgées."
+    noam faible "Merci. T'as pu dormir un peu, au moins ?"
+    iris gene "Oui, enfin... un peu. Je m'étais installée sur la chaise, mais Julian est venu trois fois demander de tes nouvelles. À la troisième, je l'ai engueulé."
+    noam sourire "Trois fois ?"
+    iris fatigue "Et Ryn est passé aussi. Il m'a demandé si t'étais mort, j'ai dit non et il est reparti. Au moins, lui, il m'a laissée tranquille."
+    noam fatigue "Je leur dirai merci quand je pourrai sortir."
+    iris determine "Pas maintenant. Bois déjà ton verre."
+    "Je repense au couloir de l'infirmerie. J'avais eu peur avant même de me sentir mal."
+    iris inquiet "Qu'est-ce qu'il y a ? Tu as encore mal à la tête ?"
+    noam hesitation "Non, c'est... J'essaie de me souvenir d'hier."
+    iris neutre "Prends ton temps."
 
     menu:
         "Lui parler de ce qui s'est passé dans le couloir.":
@@ -86,30 +58,16 @@ label noam_parle_doppelganger_iris:
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 1.5
     $ showGroup([("noam", "fatigue", 0.25), ("iris", "inquiet", 0.75)])
-    noam hesitation "Hier, dans le couloir de l'infirmerie... avant l'annonce de Kami."
-    iris inquiet "Quoi ? Ton coup de chaud ?"
-    noam reflexion "J'ai vu quelqu'un. Enfin, je crois."
-    iris desaccord "Tu crois ou tu l'as vu ?"
-    noam inquiet "Sur le moment, j'en étais sûr. Maintenant, j'arrive même plus à remettre un visage dessus."
-    iris reflexion "Sael t'a trouvé là."
-    noam hesitation "Oui, mais avant elle..."
-    "Je m'accroche au souvenir. Un fond de couloir. Une silhouette. Puis cette peur absurde."
-    noam fatigue "J'ai regardé devant moi et j'ai paniqué. Vraiment. Sans savoir pourquoi."
-    iris inquiet "Tu avais déjà de la fièvre."
-    noam reflexion "Donc j'ai halluciné ?"
-    iris desaccord "J'en sais rien, Noam. Je vais pas choisir une réponse juste pour te rassurer."
-    noam fatigue "D'accord."
-    iris reflexion "Mais hier, t'as interrogé tout le monde devant tout le monde."
-    noam culpabilite "Je voulais juste vérifier."
-    iris neutre "Je sais. Eux, ils ont surtout vu un type livide leur demander des alibis."
-    "Elle prend le verre vide et se lève."
-    iris determine "Si tu cherches, tu le fais quand tu peux marcher droit. Et pas en accusant douze personnes d'un coup."
-    noam sourire "Tu me donnes ta bénédiction pour enquêter ?"
-    iris colere "Je te donne l'ordre de rester vivant assez longtemps pour réfléchir !"
-    noam sourire "Très bien, chef."
-    iris gene "Et si ça recommence... tu viens me voir. Tout de suite."
+    noam hesitation "Avant la réunion, dans le couloir de l'infirmerie, j'ai cru voir quelqu'un. J'ai essayé de lui parler mais il a disparu. Je sais que ça paraît bizarre."
+    iris inquiet "Sael m'a dit qu'elle t'avait trouvé là-bas. Tu lui en as parlé ?"
+    noam reflexion "Non. J'étais persuadé qu'il y avait quelqu'un, alors j'ai posé des questions aux autres pendant la réunion. Maintenant je suis même plus sûr de ce que j'ai vu."
+    iris neutre "Tu avais déjà de la fièvre à ce moment-là. Ça peut jouer, mais je vais pas te dire que tu as halluciné, j'en sais rien."
+    noam fatigue "J'aimerais bien pouvoir vérifier."
+    iris determine "D'accord, mais pas tant que tu peux à peine te lever. Et évite de redemander à tout le monde où ils étaient, hier ils comprenaient pas du tout ce que tu leur voulais."
+    noam culpabilite "Ouais. Je me suis un peu emporté."
+    iris inquiet "Si tu revois quelque chose ou si tu as un vertige, tu viens me chercher. Même si tu penses que c'est rien."
     noam fatigue "Promis."
-    iris desaccord "T'as intérêt. Je vais chercher à manger. Tu ne bouges pas."
+    iris desaccord "Je vais te chercher à manger. Tu restes ici, hein."
     jump _11_0_1_1_APRES_REVEIL
 
     # Durée : 1m05
@@ -119,25 +77,17 @@ label noam_garde_secret:
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 1.5
     $ showGroup([("noam", "fatigue", 0.25), ("iris", "inquiet", 0.75)])
-    noam hesitation "Rien. J'essayais de me rappeler comment je suis tombé."
-    iris desaccord "Tu mens mal."
-    noam fatigue "Tu dis toujours ça."
-    iris taquin "Parce que tu mens toujours pareil."
-    "Je bois pour éviter de répondre. Elle attend. Je continue alors que le verre est presque vide."
-    iris fatigue "Bon. Je vais pas te l'arracher. Pas aujourd'hui."
-    noam fatigue "Merci."
-    iris taquin "C'était pas un cadeau."
-    "Elle remet le linge en place, puis retire sa main beaucoup trop vite."
-    iris neutre "Tu as déjà fait assez peur à tout le monde. Mange au moins quelque chose."
-    noam sourire "Petit-déjeuner au lit ?"
-    iris desaccord "Ration de survie. Nuance."
-    noam taquin "C'est presque romantique."
-    iris colere "Ne te fais pas d'idées !"
-    call kd_vn_reaction("iris", "colere", "#ff9c55")
-    "Elle atteint la porte, s'arrête et garde la main sur la poignée."
-    iris gene "Si ton ‘rien’ devient autre chose... tu peux m'en parler. Plus tard."
-    noam fatigue "D'accord."
-    iris fatigue "Et ne bouge pas. Pour une fois, fais semblant d'être simple."
+    noam hesitation "Rien, j'essayais de me rappeler comment je suis tombé."
+    iris reflexion "Tu es sûr ?"
+    "Je bois encore un peu. Je n'ai pas envie de lui raconter quelque chose dont je ne suis même pas certain."
+    iris fatigue "Bon, je vais pas insister. Tu as faim ?"
+    noam fatigue "Un peu, je crois."
+    iris neutre "Je vais chercher quelque chose à la cafétéria. Tu peux garder le verre près de toi, mais n'essaie pas de te lever pour le remplir."
+    noam sourire "Tu me fais livrer le petit-déjeuner au lit ?"
+    iris desaccord "N'en profite pas, c'est exceptionnel."
+    "Elle s'arrête près de la porte."
+    iris gene "Et si tu veux me parler de ce qui te tracasse, je serai là. Enfin, pas tout le temps, j'ai autre chose à faire aussi."
+    noam sourire "D'accord. Merci."
     jump _11_0_1_1_APRES_REVEIL
 
     # Durée : 0m50
@@ -146,63 +96,38 @@ label noam_garde_secret:
 label _11_0_1_1_APRES_REVEIL:
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
-    "Une fois seul, je pose les pieds au sol. La pièce bascule légèrement. Je les remonte aussitôt."
-    noam faible "D'accord. Un point pour Iris."
-    "Sur le bureau, l'emplacement du dessin de Juliette est toujours vide."
-    think "Je pourrais reprendre mes recherches. Ou m'ouvrir le crâne sur le coin de la table."
+    "Une fois seul, je pose les pieds au sol. La pièce tourne légèrement, alors je me rallonge."
+    "Je remarque la place vide sur mon bureau, là où se trouvait le dessin de Juliette."
+    think "Pas aujourd'hui. Il faut déjà que j'arrive à me lever."
 
-    "Des voix arrivent du couloir avec un bruit de vaisselle malmenée."
-    julian colere "JE N'AI JAMAIS DIT QU'IL FALLAIT TOUT METTRE !"
-    iris colere "C'EST TOI QUI AS PRIS LE PLUS GRAND PLATEAU !"
-    sael desaccord "Arrêtez de pousser."
-    "La porte s'ouvre."
+    julian colere "ATTENDS, PRENDS LA PORTE !"
+    iris colere "JE PEUX PAS, TU M'AS MIS LE BOL DANS LES MAINS !"
+    sael desaccord "Julian, arrête de reculer."
+    "La porte s'ouvre enfin."
     $ showGroup([
         ("noam", "fatigue", 0.08), ("iris", "neutre", 0.26),
         ("sael", "neutre", 0.44), ("julian", "neutre", 0.64),
         ("nyra", "neutre", 0.86),
     ])
-    julian joie "Messieurs-dames : le service de restauration le plus prestigieux de l'orbite."
-    iris colere "Pose le plateau avant de tuer le malade."
-    julian agace "Je le pose !"
+    julian joie "Bonjour ! On t'a apporté à manger. Iris a insisté pour prendre un bol en plus alors qu'on avait déjà tout sur le plateau."
+    iris colere "Il faut bien qu'il boive quelque chose ! Pose-le, là, sur le bureau."
     play sound "audio/sfx_metal_clank.mp3"
-    "Le plateau heurte la table. Un morceau de pain roule jusqu'au bord."
-    noam sourire "C'est un repas ou une attaque ciblée ?"
-    julian sourire "Les deux restent possibles."
-    sael desaccord "Écarte-toi, Julian."
-    julian surpris "J'aide !"
-    nyra raison "Julian, pousse-toi un peu, Sael n'a même pas la place de passer."
-    julian agace "Ça va, ça va. Je vais m'asseoir."
-    iris taquin "Et elle est unanime."
-
-    "Sael prend mon poignet, compte les battements, puis pose deux doigts contre mon front."
-    sael neutre "La fièvre est tombée. Tu restes au calme aujourd'hui."
-    noam fatigue "Au Conclave, rester au calme est une activité à plein temps."
-    sael determine "Alors tu as de l'entraînement."
-    nyra neutre "J'ai demandé à Goumi du riz, du poulet et des légumes. Si tu n'as pas d'appétit, mange au moins un peu de riz."
-    julian taquin "La gastronomie du rétablissement. Aucun risque d'y prendre goût."
-    iris colere "Tu peux le laisser manger sans critiquer la nourriture ?"
-    noam sourire "C'est délicieux."
-    julian surpris "Tu n'as encore rien goûté."
-    noam taquin "Je voulais voir si ça t'agacerait."
-    julian agace "Succès incontestable."
-    sael neutre "Mange."
-
-    "Pendant quelques minutes, ils débattent du sel, des desserts et des portions."
-    julian joie "Un malade mérite un dessert supplémentaire. D'ailleurs, je me sens assez mal depuis ce matin."
-    iris taquin "Tu veux que je prenne ta température ?"
-    julian neutre "C'est pas nécessaire. Je manque surtout de reconnaissance."
-    nyra raison "Julian, si tu veux un deuxième dessert, demande-le directement à Goumi."
-    "Julian regarde le petit pot de compote à côté de mon plateau."
-    noam surpris "Attends, c'est pour moi, ça ?"
-    nyra neutre "Oui, mais finis déjà ton assiette. Je t'en ai gardé un."
-
-    noam reflexion "Kael n'est pas venu ?"
-    iris inquiet "Il est passé cette nuit. Il ne voulait pas te réveiller."
-    sael reflexion "Il a demandé si la fièvre baissait, puis il est reparti."
-    julian neutre "Il n'a toujours pas retrouvé la photo de Léa."
-    iris desaccord "Julian."
-    julian agace "Quoi ? Noam le sait déjà."
-    nyra reflechit "Kael a demandé les images de sa chambre. Je lui ai proposé de faire la demande avec lui, mais pour l'instant Kami ne lui répond même pas."
+    "Le plateau heurte le bureau. Le pain manque de tomber."
+    nyra raison "Julian, écarte-toi. Sael doit pouvoir l'examiner avant qu'il mange."
+    julian agace "Je voulais juste aider..."
+    "Sael me prend le poignet et vérifie mon front."
+    sael neutre "La fièvre a baissé. Tu te reposes aujourd'hui, et si tu as de nouveau des vertiges, tu me fais appeler."
+    noam fatigue "D'accord. J'ai essayé de me lever tout à l'heure, c'était pas terrible."
+    nyra raison "Alors tu ne recommences pas tout seul. Tiens, j'ai demandé du riz et du poulet à Goumi. Si tu n'arrives pas à finir, laisse le reste."
+    julian neutre "Il y a aussi une compote, mais si tu n'as plus faim..."
+    iris desaccord "T'en as déjà mangé une à la cafétéria !"
+    julian surpris "Tu m'as vu ?"
+    nyra neutre "Tout le monde t'a vu, Julian. Va en demander une autre si tu en veux."
+    "Je commence à manger. Julian s'installe sur la chaise, à côté du bureau, et finit par me tendre la compote."
+    noam neutre "Kael est venu aussi ? Iris me disait que vous étiez plusieurs à passer."
+    iris inquiet "Il est passé cette nuit, il ne voulait pas te réveiller."
+    julian neutre "Il a toujours pas retrouvé la photo de Léa. Je l'ai croisé ce matin, il avait l'air furieux."
+    nyra reflechit "Il réclame les enregistrements de sa chambre depuis hier. Je lui ai proposé de venir avec lui, mais Kami ne lui répondait pas."
 
     call show_custom_title("Une bonne heure plus tard") from _call_show_custom_title_2
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -211,28 +136,20 @@ label _11_0_1_1_APRES_REVEIL:
         ("sael", "neutre", 0.44), ("julian", "neutre", 0.64),
         ("nyra", "neutre", 0.86),
     ])
-    julian joie "Voilà. Il a mangé. Je réclame une médaille."
-    iris fatigue "Tu l'as regardé mâcher."
-    julian neutre "J'ai transporté le plateau."
-    sael desaccord "Tu as failli le renverser."
-    julian agace "La postérité oublie toujours les détails."
-
+    julian joie "Bon, je peux débarrasser ? Tu as fini ?"
+    noam neutre "Oui, merci. Ça fait du bien."
     "Je me lève en gardant une main sur le lit."
-    sael inquiet "Doucement."
-    noam fatigue "J'ai besoin de marcher cinq minutes. Pas de courir autour de la station."
-    iris desaccord "Tu veux que je te porte aussi ?"
-    noam taquin "Tu pourrais ?"
-    iris colere "Essaie pour voir."
-    nyra reflechit "On peut aller à l'Observation si tu veux sortir un peu. Il y fait plus frais. Sael, tu viens avec nous ?"
-    sael neutre "Quelques minutes. Au premier vertige, on revient."
-
+    sael inquiet "Attends. Tu as encore des vertiges ?"
+    noam fatigue "Non, beaucoup moins. J'aimerais bien sortir cinq minutes, j'en ai marre de rester allongé."
+    nyra raison "On va à la salle d'observation, il y fait plus frais. Mais tu ne pars pas seul. Sael, viens avec nous."
+    sael neutre "Très bien. Si tu te sens mal, tu nous le dis tout de suite."
+    noam neutre "Ça marche. Je vais prendre l'air à l'Observation, alors."
     $ hideGroup()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Dans le couloir, Julian développe un système complet de répartition des desserts. Iris démonte chaque règle. Sael marche près de moi sans en avoir l'air."
-    julian joie "Trois catégories : consolation, victoire et nécessité diplomatique."
-    iris desaccord "Tu viens d'inventer trois excuses pour manger du sucre."
-    julian sourire "Trois excellentes excuses."
-    sael neutre "On arrive."
+    "On se met en route vers la salle d'observation. Julian veut emporter le plateau à la cafétéria au passage, mais Iris le lui prend des mains."
+    iris fatigue "Donne, tu vas encore le faire tomber."
+    julian agace "Il est vide !"
+    "On arrive devant la salle d'observation."
 
     "Une voix traverse la porte entrouverte de la salle d'observation."
     stop music fadeout 0.5
@@ -240,48 +157,46 @@ label _11_0_1_1_APRES_REVEIL:
     scene bg_diffusion_professeur at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
     play music "music/bgm_system_override.mp3" fadein 0.8
+    kami "Je te l'ai déjà expliqué, Kael. Je ne peux pas te donner ces images avant sept jours."
     $ bc_show("kael", "colere")
-    kami "Kael, j'aimerais énormément t'aider. Mais même une technologie parfaite ne peut pas accélérer le temps pour tes beaux yeux."
-    kael colere "Sept jours. C'est ta réponse ?"
-    kami "C'est ma réponse. Tu veux que je la chante ?"
-    kael colere "Je veux les images de ma chambre. Celles de la nuit où la photo a disparu."
+    kael colere "Mais j'ai besoin de celles de ma chambre ! De la nuit où ma photo a disparu. Ça devrait prendre deux minutes de les chercher !"
+    $ bc_hide()
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Et moi, je veux un peu de gratitude. Nous allons devoir vivre avec nos déceptions respectives."
-    kael colere "KAMI !"
+    kami "Les enregistrements audio et vidéo des zones protégées par vos brouilleurs ne sont pas accessibles avant sept jours."
+    $ bc_show("kael", "doute")
+    kael doute "Et si demain on vote contre les brouilleurs, ça change quelque chose ?"
+    $ bc_hide()
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Les brouilleurs imposent un délai de sept jours avant l'accès aux enregistrements audio et vidéo de la zone protégée."
-    kael doute "Même si le vote échoue ?"
-    kami "Même si le vote échoue. Une interdiction future ne recrée pas les données indisponibles aujourd'hui."
+    kami "Non. Les enregistrements déjà protégés le resteront pendant ces sept jours. Je ne peux pas accélérer le délai."
     $ bc_hide()
     hide screen kami_broadcast_ui
 
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_42
     scene bg_observation at adaptive_fullscreen with dissolve
-    $ current_period = "Après-midi"
     play music "music/bgm_low_tension.mp3" fadein 1.0
     $ showGroup([
         ("noam", "fatigue", 0.05), ("iris", "inquiet", 0.22),
         ("sael", "neutre", 0.39), ("kael", "colere", 0.56),
         ("julian", "neutre", 0.73), ("nyra", "neutre", 0.90),
     ])
-    kael colere "Donc celui qui a pris la photo a une semaine. Une semaine où je peux rien vérifier."
+    kael colere "Une semaine... Putain, il peut faire ce qu'il veut de cette photo en une semaine !"
     iris inquiet "Kael..."
-    kael colere "Vous êtes là depuis combien de temps ?"
-    julian taquin "Assez pour confirmer que Kami reste une partenaire administrative remarquable."
-    nyra reflechit "Attends, Kael. Elle a dit que la zone protégée était concernée. Elle n'a pas parlé du reste de la station."
-    nyra raison "Kami, le délai de sept jours vient du brouilleur lui-même ?"
+    kael colere "Ah, vous êtes là. Vous avez entendu ?"
+    julian neutre "La fin, oui."
+    nyra raison "Attends, Kael. Elle a dit que les zones protégées étaient concernées, pas toute la station. Kami, réponds-moi : le délai vient du brouilleur lui-même ?"
 
     play sound sfx_announce
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
+    kami "Oh, une question technique. Tu veux le manuel d'utilisation aussi ?"
     $ bc_show("nyra", "raison")
-    kami "Nyra, toujours prête à chercher la petite ligne en bas du contrat."
-    nyra raison "Réponds-moi juste sur le brouilleur. C'est lui qui impose ce délai ?"
+    nyra raison "Non. Je veux savoir si les sept jours sont imposés par le brouilleur ou par toi. Réponds à la question."
+    $ bc_hide()
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Oui. Et non, tu n'auras ni le manuel, ni le schéma, ni un joli cours privé."
-    nyra taquin "D'accord, merci. Kael, au moins, on sait d'où vient le délai."
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Ne prends pas cette habitude."
+    kami "Par le brouilleur. Satisfaite ?"
+    $ bc_show("nyra", "raison")
+    nyra raison "Très bien. Kael, on va déjà regarder ce qu'on peut obtenir en dehors de sa zone."
+    $ bc_hide()
     $ bc_hide()
     hide screen kami_broadcast_ui
 
@@ -292,104 +207,100 @@ label _11_0_1_1_APRES_REVEIL:
         ("sael", "neutre", 0.39), ("kael", "triste", 0.56),
         ("julian", "neutre", 0.73), ("nyra", "raison", 0.90),
     ])
-    sael neutre "Personne ne te demande d'oublier Léa."
-    kael triste "J'ai pas dit ça."
-    sael reflexion "Je sais."
-    iris desaccord "Tu as mangé ?"
-    kael colere "Ça n'a rien à voir !"
-    iris neutre "Exact. Réponds quand même."
-    kael fatigue "... Non."
-    iris desaccord "Évidemment."
-    kael calme "Si vous trouvez quoi que ce soit sur les chambres, vous me le dites. Même si ça paraît idiot."
-    noam fatigue "Oui."
+    sael neutre "On va continuer à chercher la photo, Kael. Tu n'as pas besoin de le faire tout seul."
+    kael triste "Je veux juste savoir qui est entré dans ma chambre. J'ai pas fermé l'œil à force d'y penser."
+    iris inquiet "Tu as mangé ce matin ?"
+    kael fatigue "Non, j'étais ici. Je mangerai plus tard."
+    nyra raison "Va à la cafétéria. On n'obtiendra rien de plus de Kami pour l'instant. Si je trouve une autre solution, je te préviens."
+    kael calme "D'accord. Si vous trouvez quelque chose, même si ça vous paraît insignifiant, dites-le-moi, s'il vous plaît."
+    noam fatigue "Bien sûr."
 
     call play_stat_dialogue("j11") from _call_play_stat_dialogue_10
 
-    "Kael quitte la salle sans attendre."
-    julian neutre "Les desserts diplomatiques attendront."
-    iris fatigue "Pour une fois, ferme-la sans commentaire."
-    nyra reflechit "Si le problème vient du brouilleur, on devrait encore pouvoir consulter les images des couloirs. Les chambres seules sont protégées."
-    noam reflexion "Pas les couloirs..."
-    sael inquiet "Noam ?"
-    "Je me suis appuyé au mur. La salle vient de pencher, ou c'est moi."
-    noam fatigue "Je retourne m'allonger."
-    iris desaccord "Oui. Maintenant."
-    nyra neutre "Attends, tu es sûr de tenir debout ? Je peux te raccompagner."
-    noam fatigue "C'est à côté. Ça va."
-    sael determine "Tu marches lentement. Et tu appelles si ça recommence."
+    $ showGroup([
+        ("noam", "fatigue", 0.05), ("iris", "inquiet", 0.22),
+        ("sael", "neutre", 0.39), ("julian", "neutre", 0.73),
+        ("nyra", "raison", 0.90),
+    ])
+    "Kael quitte la salle."
+    iris fatigue "J'espère qu'il va vraiment manger."
+    nyra reflechit "Les caméras des couloirs devraient encore être accessibles. Les chambres seules sont protégées, si j'ai bien compris ce qu'elle vient de dire."
+    noam reflexion "Les couloirs..."
+    "Je m'appuie au mur. La salle tourne de nouveau."
+    sael inquiet "Noam ? Assieds-toi."
+    noam fatigue "Je vais retourner dans ma chambre. Je crois que j'en ai assez fait pour ce matin."
+    nyra raison "Je te raccompagne."
+    noam fatigue "Ça va, j'ai juste besoin de m'allonger. Je vous appelle si ça recommence."
+    sael determine "Tu prends ton temps, surtout."
     jump _11_0_1_2_CHAMBRE_INTROSPECTION
 
     # Durée : 4m00
 
 
 label _11_0_1_2_CHAMBRE_INTROSPECTION:
+    $ current_period = "Après-midi"
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_43
     scene bg_chambre at adaptive_fullscreen with dissolve
     stop music fadeout 1.0
-    "Je ferme la porte, retire mes chaussures et tombe sur le lit."
-    noam fatigue "Voilà. J'obéis. Tout le monde peut se détendre."
-    "Le silence tient dix secondes. Puis la phrase de Nyra revient."
-    think "Les chambres. Pas les couloirs."
-    "Je regarde le brouilleur fixé au mur. Son voyant pulse tranquillement."
-    noam reflexion "Sept jours pour une zone protégée..."
-    "Hier, je n'étais pas dans une chambre. J'étais devant l'infirmerie."
-    noam inquiet "Et dans le couloir, il n'y a pas de brouilleur."
+    "Je ferme la porte et je m'allonge. Je reste un moment les yeux fermés, jusqu'à ce que le vertige passe."
+    "Je repense à ce que Nyra disait au sujet des caméras."
+    think "Les chambres sont protégées, mais pas les couloirs."
+    "Je regarde le brouilleur fixé au mur. Hier, j'étais devant l'infirmerie quand j'ai vu cette silhouette."
+    noam reflexion "Attends... Il n'y a pas de brouilleur là-bas."
 
     call _11_0_1_2_MINIJEU_7JOURS from _call__11_0_1_2_MINIJEU_7JOURS
 
     play music "music/bgm_world_decline.mp3" fadein 2.0
-    "Les éléments se remettent en place. Le délai ne bloque pas les caméras du couloir."
-    noam reflexion "Donc les images devraient être accessibles."
-    "Je regarde mes chaussures. Iris m'étranglerait. Sael finirait probablement le travail."
-    noam sourire "Et Julian prononcerait un discours à l'enterrement."
-    "Je les remets. Lentement."
-    think "Si j'ai halluciné, les images me le diront. Si je n'ai pas halluciné..."
-    noam fatigue "Je pose une question. Une seule. Après, je reviens."
-
-    call KD_ROUTE_J11_NYRA from _call_optional_kd_route_j11_nyra
-    call OFFER_DAILY_EXPLORATION(
-        "_11_0_1_3_SALLE_COMMUNICATION", 1,
-        ["observation", "archive", "dortoir"],
-        _("Rejoindre la salle d'Observation"), "observation"
-    ) from _call_offer_exploration_j11
+    "Si les caméras du couloir fonctionnaient, je devrais pouvoir savoir si quelqu'un était là."
+    "Je regarde l'heure. Je suis resté allongé un bon moment et j'ai moins mal à la tête. Je me rassois, puis me lève doucement."
+    noam fatigue "Je vais à l'Observation, je demande les images et je reviens."
+    $ current_scene_active = "_11_0_1_1_ROUTE_OBSERVATION"
+    $ free_time_active = False
+    $ free_time_next_label = None
+    $ exploration_libre_active = True
+    $ exploration_libre_next_label = "_11_0_1_3_SALLE_COMMUNICATION"
+    $ exploration_libre_seen_rooms = []
+    $ exploration_libre_required_visits = 0
+    $ exploration_libre_allowed_rooms = ["observation", "archive", "dortoir"]
+    $ exploration_libre_title = _("Rejoindre la salle d'Observation")
+    $ exploration_libre_destination_room = "observation"
+    $ exploration_libre_last_room = None
+    $ corridor_current = "dortoir"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ sync_character_links_from_persistent()
+    jump START_EXPLORATION_LIBRE_MAP
 
     # Durée : 1m00 + mini-jeu/exploration
 
 
 label _11_0_1_3_SALLE_COMMUNICATION:
+    $ current_scene_active = None
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_44
     scene bg_observation at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 2.0
-    "La Terre tourne sur les écrans. Je m'installe devant une console et attends."
-    noam fatigue "Kami ?"
+    "Je m'installe devant une console."
+    noam fatigue "Kami ? Tu es là ?"
     pause 0.6
-    noam taquin "C'est le moment où tu apparais pour dire que j'ai une tête de cadavre."
 
     play sound sfx_announce
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
+    kami "Noam ! Tu te sens mieux ? J'avais cru comprendre que tu étais censé rester au lit."
     $ bc_show("noam", "fatigue")
-    kami "Oh, mais je peux le faire ! Tu as une tête épouvantable, Noam. Merci de m'avoir mâché le travail."
+    noam fatigue "Ça va mieux. Je viens juste chercher un enregistrement."
+    $ bc_hide()
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Je croyais que tu devais te reposer. Iris et Sael vont être très déçues de mon encadrement."
-    noam fatigue "Elles sont pas là."
-    kami "La désobéissance commence toujours par une phrase aussi intelligente."
-    noam reflexion "J'ai besoin des enregistrements d'hier. Couloir de l'infirmerie, juste avant ton annonce."
+    kami "Ah, la désobéissance civile ! Onze jours dans l'espace et la révolution commence par un malade qui refuse de faire la sieste."
+    $ bc_show("noam", "reflexion")
+    noam reflexion "Hier, dans le couloir de l'infirmerie, juste avant ton annonce. J'aimerais regarder les images."
+    $ bc_hide()
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Nous avons donc un enquêteur. Fiévreux, désobéissant et sans mandat, mais un enquêteur."
-    noam colere "Les images sont accessibles ou pas ?"
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Les couloirs ne sont pas protégés par les brouilleurs de vos chambres."
-    noam reflexion "Donc oui."
-    kami "Donc tu peux consulter le catalogue. Si les images existent encore."
-    noam inquiet "Pourquoi elles n'existeraient plus ?"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Parce que tu poses trop de questions avant même d'avoir regardé."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Heure, secteur, caméra. Je t'ouvre le catalogue. Essaie de ne pas t'évanouir sur la console."
-    noam desaccord "Merci pour ta confiance."
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Toujours."
+    kami "Les caméras des couloirs ne sont pas protégées par vos brouilleurs. Tu peux consulter les enregistrements disponibles."
+    $ bc_show("noam", "neutre")
+    noam neutre "D'accord. Tu peux m'ouvrir le catalogue ?"
+    $ bc_hide()
+    kami "Bien sûr ! Tu choisis le secteur, la caméra et le créneau horaire. Je te laisse chercher."
     $ bc_hide()
     hide screen kami_broadcast_ui
 
@@ -405,83 +316,60 @@ label _11_0_1_3_SALLE_COMMUNICATION:
 label _11_0_1_1_CONFRONTATION_KAMI:
     scene bg_observation at adaptive_fullscreen with dissolve
     "Je sélectionne le dernier créneau. L'aperçu du couloir apparaît."
-    "Mon doigt reste au-dessus de la commande de lecture."
-    noam inquiet "Allez..."
     play sound "audio/sfx_glitch.mp3"
-    "L'image saute."
     "DONNÉES SUPPRIMÉES — ACCÈS IMPOSSIBLE."
     $ investigation_add("videos_supprimees")
-    "Je clique encore. Même message. Une troisième fois. Rien."
-    noam colere "Non... Non, putain !"
-    noam colere "KAMI !"
+    "Je clique à nouveau sur la vidéo. Le même message s'affiche."
+    noam colere "Non, c'est pas vrai... Kami !"
 
     play sound sfx_announce
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
+    kami "Déjà ? Tu as trouvé ce que tu cherchais ?"
     $ bc_show("noam", "colere")
-    kami "Oh ! Nous en sommes déjà à l'étape où tu cries mon nom dans une pièce vide."
-    noam colere "Les images ont été supprimées !"
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Oui. Je sais lire."
-    noam colere "C'est toi ?"
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Moi ? Après toute la gentillesse dont je viens de faire preuve ?"
-    noam desaccord "Tu pouvais m'ouvrir un faux catalogue."
+    noam colere "Non, les images ont été supprimées. Regarde, c'est le seul créneau qui ne s'ouvre pas. C'est toi qui les as effacées ?"
+    $ bc_hide()
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "La requête d'effacement ne vient pas de moi. Une information gratuite. Profites-en."
-    noam reflexion "Une requête ? Qui l'a envoyée ?"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Un accès autorisé à bord du Conclave."
-    noam inquiet "Un représentant ?"
-    kami "Je n'ai pas dit ça. Les mots comptent, surtout quand tu t'apprêtes à accuser tes amis."
-    noam colere "Tu sais qui c'est."
+    kami "Non. La demande de suppression a été faite depuis un accès autorisé à bord du Conclave."
+    $ bc_show("noam", "inquiet")
+    noam inquiet "Un représentant ? Qui ?"
+    $ bc_hide()
+    kami "Je n'ai pas dit que c'était un représentant."
+    $ bc_show("noam", "desaccord")
+    noam desaccord "Mais tu sais d'où venait la demande. Tu peux au moins me dire à quelle heure elle a été faite."
+    $ bc_hide()
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Peut-être."
-    noam colere "Alors dis-le !"
-    kami "Non."
-
-    pause 0.6
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Pose une meilleure question. Tout a-t-il été effacé ? Quand ? Qui possédait un accès ?"
-    noam reflexion "Seulement ce créneau ?"
-    kami "Seulement ce segment. Tu apprends vite quand tu es contrarié."
-    noam inquiet "Il y avait quelque chose dessus."
+    kami "Non, Noam."
+    $ bc_show("noam", "colere")
+    noam colere "Attends, tu m'as laissé chercher pendant tout ce temps alors que tu savais que les images avaient disparu ?"
+    $ bc_hide()
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "C'est une hypothèse."
-    noam colere "Quelqu'un a supprimé exactement le moment que je cherche !"
-    kami "Ça, c'est un fait."
+    kami "Tu voulais consulter le catalogue. Je t'ai ouvert le catalogue."
+    $ bc_show("noam", "colere")
+    noam colere "C'est pas ce que je te demande !"
+    $ bc_hide()
 
+    $ bc_hide()
+    hide screen kami_broadcast_ui
     call cutin("noam") from _call_kd_cutin_j11_noam
-    noam colere "{shout}ARRÊTE DE JOUER AVEC MOI !{/shout}"
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "TU ES VENU ME VOIR ! Tu m'accuses, tu exiges, et tu voudrais décider du ton ?"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Mais je vais encore t'aider. Cherche qui pouvait accéder à ce secteur."
-    noam inquiet "Les autres..."
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Ceux qui te donnent de l'eau. Qui veillent à ton chevet. Quelle adorable petite communauté."
-    "Iris endormie au bord du lit. Sael, la main sur mon poignet. Julian et son plateau ridicule."
-    think "Elle veut que je transforme chaque geste en mobile."
-    noam desaccord "Tu n'as rien prouvé."
+    call refutation_run("j11_kami_refus") from _call_refutation_j11_kami_refus
+    $ j11011_refutation_result = _return
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Exact. Et toi non plus."
-    noam reflexion "Si quelqu'un a effacé les images, il savait ce que j'allais chercher ?"
+    show screen kami_broadcast_ui
+    kami "Le règlement du Conclave m'interdit de dévoiler les manigances qui ont lieu à bord ou d'y prendre part. Même si je connais la réponse, je ne peux pas te la donner."
+    $ bc_show("noam", "inquiet")
+    noam inquiet "Donc quelqu'un peut effacer une vidéo et tu ne peux rien faire ?"
+    $ bc_hide()
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Très bonne question."
-    noam colere "Réponds."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Toujours non."
-    noam fatigue "Tu prends vraiment plaisir à ça."
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Énormément."
-    noam colere "Va te faire foutre."
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "LANGAGE !"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Retourne te coucher, mon petit détective. Tu as tenu toute une conversation sans perdre connaissance."
-    noam inquiet "Et les images ?"
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Toujours supprimées. Certaines choses restent stables. C'est rassurant, non ?"
+    kami "Tu peux enquêter, poser des questions, chercher qui avait accès à ce secteur. Mais je ne le ferai pas à ta place."
+    $ bc_show("noam", "desaccord")
+    noam desaccord "Et si cette personne recommence ?"
+    $ bc_hide()
+    kami "Je ne peux pas te répondre là-dessus non plus."
+    "Je repense à ceux qui sont venus dans ma chambre ce matin. Je n'ai aucune idée de qui aurait pu faire ça."
+    $ bc_show("noam", "fatigue")
+    noam fatigue "Très bien. Laisse tomber."
+    $ bc_hide()
     $ bc_hide()
     hide screen kami_broadcast_ui
 
@@ -493,7 +381,7 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     show screen kami_broadcast_ui
     kami "Noam ? Si tu n'avais rien vu d'important... pourquoi quelqu'un aurait-il pris le risque d'effacer ce passage ?"
     hide screen kami_broadcast_ui
-    scene black with cut
+    scene black with None
     think "Une question. Pas une réponse."
     "Je quitte la salle avant qu'elle puisse en ajouter une autre."
     jump _11_0_1_1_RETOUR_CHAMBRE
@@ -506,52 +394,29 @@ label _11_0_1_1_RETOUR_CHAMBRE:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_47
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 3.0
-    "Une dispute déborde de la salle commune."
-    julian colere "J'AI DIT QUE C'ÉTAIT UNE MÉDAILLE HONORIFIQUE !"
-    iris colere "T'AS DESSINÉ TON PROPRE VISAGE DESSUS !"
-    "Il y a quelques heures, j'aurais ri. Maintenant, je calcule le temps qu'ils ont passé ensemble et les portes auxquelles ils ont accès."
-    think "Non. C'est exactement ce que Kami veut."
-
-    "Au croisement du dortoir, une porte s'ouvre. Lysa passe la tête dans le couloir."
+    "J'entends Julian et Iris se disputer dans la salle commune. Je continue jusqu'au dortoir."
+    "Au croisement, Lysa passe la tête par sa porte."
     $ showGroup([("noam", "fatigue", 0.25), ("lysa", "neutre", 0.75)])
-    lysa neutre "Noam ?"
-    noam fatigue "Salut."
-    lysa reflechit "Tu tiens debout. C'est mieux qu'hier."
-    noam sourire "Vous avez préparé des remarques sur mon malaise ?"
-    lysa sourire "Concours collectif. Julian en avait dix-sept. On a abandonné."
-    noam fatigue "Ça lui ressemble."
-    "Elle me regarde vraiment. Pas comme les autres, qui vérifient si je vais tomber."
-    lysa reflechit "Tu vas bien ?"
-    noam fatigue "Je suis crevé."
-    lysa blase "C'était pas la question."
-    noam hesitation "Je cherche encore le dessin. Et... autre chose."
-    lysa reflechit "Tu trouves ?"
-    noam fatigue "Surtout des questions."
-    lysa neutre "D'accord."
-    "Elle ne me demande pas lesquelles. Ça rend le silence plus difficile."
-    lysa taquin "Si tu veux parler, évite de t'écrouler avant d'atteindre ma porte. C'est mauvais pour ma réputation."
-    noam sourire "Je vais faire un effort."
-    lysa neutre "Fais ça."
+    lysa neutre "Ah, Noam. Ça va mieux ? Je suis passée ce matin, mais Iris m'a dit de te laisser dormir."
+    noam fatigue "Ouais, je suis un peu crevé. Merci d'être passée."
+    lysa reflechit "Tu viens d'où ?"
+    noam hesitation "De l'Observation. J'essayais de retrouver quelque chose, mais ça n'a rien donné."
+    lysa neutre "Le dessin ?"
+    noam fatigue "Entre autres. Je t'en parlerai peut-être demain, là j'ai juste envie de rentrer."
+    lysa neutre "D'accord. J'ai récupéré des bouteilles d'eau à la cafétéria, si t'en as besoin il m'en reste une."
+    noam sourire "Merci, j'en ai dans ma chambre. Bonne nuit."
+    lysa sourire "Bonne nuit."
     $ hideGroup()
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_48
     scene bg_chambre at adaptive_fullscreen with fade
-    "Je verrouille la porte et m'assieds devant le bureau."
-    "La photo de Léa. Le dessin de Juliette. Les batteries cherchées par Elias. Maintenant, un segment vidéo."
-    noam reflexion "Des objets disparaissent. Des données aussi."
-    "Sur ma tablette, je note trois expressions : ‘accès autorisé’, ‘segment supprimé’, ‘sept jours’."
-    think "Aucune ne prouve qu'un représentant a fait quoi que ce soit."
-    "J'ajoute une quatrième ligne, puis je l'efface : ‘Quelqu'un savait.’"
-    noam fatigue "Pas encore."
-
-    "Des pas passent devant ma porte. Je me fige, la main sur la tablette."
+    "Je verrouille la porte et je m'assieds devant le bureau."
+    "La photo de Léa, le dessin de Juliette, les batteries qu'Elias cherchait... et maintenant un enregistrement vidéo."
+    "Je note sur ma tablette ce que Kami m'a dit : accès autorisé à bord, un seul segment supprimé, délai de sept jours pour les chambres."
+    think "Je ne sais toujours pas qui a effacé la vidéo. Ça pourrait avoir un rapport avec ce que j'ai vu, mais j'en suis pas sûr."
+    "Des pas passent devant ma porte. Je m'arrête d'écrire."
     pause 0.8
-    "Ils continuent jusqu'au bout du couloir."
-    noam taquin "Très bien. Demain, j'interroge le sol."
-    "La blague ne sort pas comme une blague."
-    "Je me couche, puis me relève pour vérifier le verrou."
-    think "Fermé."
-    "Trois secondes plus tard, je vérifie encore."
+    "Ils continuent jusqu'au bout du couloir. Je me lève pour vérifier le verrou, puis je me couche."
 
     scene black with fade
     stop music fadeout 4.0

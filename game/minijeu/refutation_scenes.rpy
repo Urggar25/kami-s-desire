@@ -262,3 +262,22 @@ init python:
             votes[vote] += 1
             votes["details"][person] = vote
         return votes
+
+# Duel narratif : Kami ne peut pas communiquer cette information.
+init python:
+    refutation_register(
+        "j11_kami_refus", title=_("KAMI — ACCÈS REFUSÉ"), bg="bg_observation",
+        statements=[
+            ("kami", "professeur", _("La demande d'effacement a été faite depuis un accès autorisé.")),
+            ("kami", "zen", _("Les autres créneaux sont toujours disponibles.")),
+            ("kami", "taquin", _("Je ne t'ai pas dit qu'un représentant avait supprimé les images.")),
+            ("kami", "professeur", _("Tu peux vérifier qui avait accès à la console.")),
+            ("kami", "zen", _("Je ne te donnerai pas le nom de la personne qui a fait la demande.")),
+            ("kami", "taquin", _("Tu as le droit de chercher toi-même, Noam.")),
+            ("noam", "colere", _("Tu ne peux pas me cacher ça. [[Tu dois me le dire]] !")),
+        ],
+        fragments=[("videos_supprimees", _("Segment vidéo supprimé")), ("acces_autorise", _("Accès autorisé à bord"))],
+        solution={}, lives=3, line_time=5.8,
+        scripted_loss=True, parasite_thoughts=True,
+        enemy_fragment=_("Règlement du Conclave"),
+    )

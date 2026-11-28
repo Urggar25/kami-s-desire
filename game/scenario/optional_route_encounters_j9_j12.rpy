@@ -82,23 +82,22 @@ label KD_ROUTE_J10_JULIAN:
     return
 
 label KD_ROUTE_J11_NYRA:
+    $ j11011_nyra_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Nyra sort d'un couloir latéral et s'arrête en remarquant ma démarche."
-    menu:
-        "Parler à Nyra.":
-            $ showGroup([("nyra", "neutre", 0.35), ("noam", "fatigue", 0.65)])
-            nyra "Noam, attends. Tu as une tête affreuse. Tu comptes aller où comme ça ?"
-            noam "À l'Observation. Je vais bien."
-            nyra raison "Tu tiens à peine debout. Tu as au moins dormi cette nuit ?"
-            noam "J'en sais rien. Pas assez."
-            nyra "Assieds-toi cinq minutes si tu en as besoin. Ce que tu veux vérifier peut attendre que tu sois capable de lire un écran."
-            noam desaccord "Je vais simplement vérifier quelque chose."
-            nyra reflexion "D'accord, je vais pas te retenir. Mais note ce que tu observes avant d'essayer d'en tirer une conclusion. Je sais ce que ça fait de travailler sans avoir dormi."
-            noam fatigue "Je vais essayer."
-            nyra "Et si tu te sens mal, appelle quelqu'un. Même moi, si tu veux."
-            $ hideGroup()
-        "Continuer jusqu'à l'Observation.":
-            pass
+    $ showGroup([("nyra", "raison", 0.35), ("noam", "fatigue", 0.65)])
+    nyra raison "Noam, attends. Comment tu te sens depuis ce matin ?"
+    noam fatigue "Mieux. J'ai plus de vertiges."
+    nyra reflechit "Tu vas où ?"
+    noam neutre "À l'Observation. Je voudrais vérifier un enregistrement."
+    nyra raison "Non. Tu retournes dans ta chambre et tu t'allonges. Si tu as besoin d'un enregistrement, donne-moi le secteur, je m'en occupe."
+    noam desaccord "Nyra, je suis resté allongé pendant des heures. Je peux quand même aller jusqu'à une salle et m'asseoir devant un écran."
+    nyra raison "Tu t'es évanoui hier et tu as encore eu un vertige ce matin. Je ne vais pas te laisser te balader seul comme si de rien n'était."
+    noam determine "Je comprends, mais j'ai pas besoin que tout le monde décide à ma place de ce que je peux faire. Je vais bien, et je veux chercher moi-même."
+    "Elle reste devant moi un instant."
+    nyra raison "Très bien. Tu t'assieds en arrivant. Si ça recommence, tu m'appelles immédiatement, pas quand tu auras fini tes recherches."
+    noam neutre "D'accord. Je te le promets."
+    nyra neutre "Je compte sur toi."
+    $ hideGroup()
     return
 
 label KD_ROUTE_J12_JULIAN:
