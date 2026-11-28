@@ -666,7 +666,7 @@ label _12_0_1_1_DEBAT_VOTE:
         noam desaccord "J'avais pas trop le choix."
         lysa blase "C'est ce que tout le monde dit après."
     if not j12011_p2["win"]:
-        think "Défaite. Le noyau ricane presque. La suite va être plus dure."
+        think "Défaite. Le noyau ricane presque. Il garde son indice pour la dernière épreuve."
 
     "La table affiche un plan. Six salles, un corps au milieu de la cafétéria. Autour, cinq jetons avec nos visages."
     $ close_up("julian")
