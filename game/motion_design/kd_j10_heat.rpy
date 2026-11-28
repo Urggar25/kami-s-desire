@@ -98,20 +98,31 @@ init python:
 
 # Les paupières ferment réellement le champ visuel, puis le rouvrent.
 # Le dernier mouvement ne se rouvre pas : Noam perd connaissance.
-transform j10_eyelid(align_y=0.0, hold=0.08, reopen=True):
+# Ren'Py 8.3 : les conditions sont dans le screen, jamais dans l'ATL.
+transform j10_eyelid_close(align_y=0.0):
+    xalign 0.5
+    yalign align_y
+    xsize config.screen_width
+    ysize 0
+    easein 0.10 ysize (config.screen_height // 2 + 1)
+
+transform j10_eyelid_blink(align_y=0.0, hold=0.08):
     xalign 0.5
     yalign align_y
     xsize config.screen_width
     ysize 0
     easein 0.10 ysize (config.screen_height // 2 + 1)
     pause hold
-    if reopen:
-        easeout 0.16 ysize 0
+    easeout 0.16 ysize 0
 
 screen j10_eyelids(hold=0.08, reopen=True):
     zorder 190
-    add Solid("#000") at j10_eyelid(0.0, hold, reopen)
-    add Solid("#000") at j10_eyelid(1.0, hold, reopen)
+    if reopen:
+        add Solid("#000") at j10_eyelid_blink(0.0, hold)
+        add Solid("#000") at j10_eyelid_blink(1.0, hold)
+    else:
+        add Solid("#000") at j10_eyelid_close(0.0)
+        add Solid("#000") at j10_eyelid_close(1.0)
 
 label J10_MALAISE_BLINK(hold=0.08):
     window hide
