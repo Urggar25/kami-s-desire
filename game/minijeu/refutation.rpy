@@ -15,6 +15,7 @@
 # confirmations={(index, passage)} : le passage est à appuyer, pas à contredire.
 
 default rf_confirmation_tutorial_seen = False
+default persistent.rf_parasite_tutorial_seen = False
 # ============================================================
 
 init -1 python:
@@ -1000,6 +1001,137 @@ screen rf_confirmation_tutorial():
                     text_size 32
                     text_color RF_BLUE
 
+# Tutoriel autonome : aucun RFState ni chronomètre de débat avant validation.
+# La démonstration tourne en boucle et les pensées peuvent être brisées.
+transform rf_parasite_tutorial_bar(delay=0.0):
+    xsize 310
+    pause delay
+    block:
+        xsize 310
+        linear 2.5 xsize 1
+        pause 0.35
+        repeat
+
+transform rf_parasite_tutorial_in:
+    alpha 0.0
+    zoom 0.97
+    easeout 0.22 alpha 1.0 zoom 1.0
+
+screen rf_parasite_tutorial():
+    modal True
+    zorder 310
+    default broken = ()
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()
+    key "skip" action NullAction()
+    key "toggle_skip" action NullAction()
+    key "fast_skip" action NullAction()
+    add Solid("#040914f2")
+    add "gui/main_menu_kami/scanlines.png" alpha 0.22
+
+    frame at rf_parasite_tutorial_in:
+        background Frame(RF_ASSETS + "panel.png", 26, 26)
+        xalign 0.5
+        yalign 0.5
+        xsize 1380
+        ysize 820
+        padding (64, 46)
+        fixed:
+            vbox:
+                spacing 12
+                text _("NOUVELLE MÉCANIQUE // PENSÉES PARASITES"):
+                    font "fonts/Rajdhani-SemiBold.ttf"
+                    size 46
+                    color RF_KAMI
+                text _("Durant certains débats, des pensées parasites empêchent le personnage de se concentrer."):
+                    size 32
+                    color "#eef7ff"
+                    xmaximum 1250
+                text _("Clique dessus pour les briser avant la fin des 2,5 secondes. Plusieurs peuvent apparaître en même temps, même par-dessus une affirmation."):
+                    size 30
+                    color "#c4d4df"
+                    xmaximum 1250
+
+                fixed:
+                    xysize (1252, 365)
+                    add Solid("#0a1727") xysize (1252, 365)
+                    frame:
+                        background Frame(RF_ASSETS + "holo_frame.png", 44, 44)
+                        xpos 130
+                        ypos 42
+                        xsize 990
+                        padding (35, 26)
+                        vbox:
+                            spacing 8
+                            text _("AFFIRMATION EN COURS") size 22 color RF_CYAN
+                            text _("Tu as toutes les informations nécessaires.") size 42 color "#eef7ff"
+
+                    for i, thought, px, py, angle in (
+                        (0, _("Et si je me trompais ?"), 365, 140, -9),
+                        (1, _("Je n'ai aucune preuve."), 830, 252, 10),
+                    ):
+                        if i not in broken:
+                            button at rf_parasite_angle(angle):
+                                id ("rf_demo_thought_%d" % i)
+                                xpos px
+                                ypos py
+                                anchor (0.5, 0.5)
+                                background Solid("#220c35e8")
+                                hover_background Solid("#702c79ef")
+                                padding (14, 10)
+                                action [SetScreenVariable("broken", broken + (i,)), Play("kd_fx", "audio/sfx_interrupt_impact.wav")]
+                                vbox:
+                                    spacing 5
+                                    text thought:
+                                        font "fonts/Rajdhani-SemiBold.ttf"
+                                        size 34
+                                        color "#f4c2ff"
+                                        outlines [(2, "#170720", 0, 0)]
+                                        substitute False
+                                    fixed:
+                                        xysize (310, 4)
+                                        add Solid("#503052") xysize (310, 4)
+                                        add Solid("#e6a4ff", xysize=(310, 4)) at rf_parasite_tutorial_bar(i * 0.65)
+                        else:
+                            text thought at rf_parasite_break(angle):
+                                id ("rf_demo_broken_%d" % i)
+                                xpos px
+                                ypos py
+                                anchor (0.5, 0.5)
+                                font "fonts/Rajdhani-SemiBold.ttf"
+                                size 34
+                                color "#ffffff"
+                                substitute False
+                            for spark_angle, spark_x, spark_y in ((-35, 120, -75), (28, 145, 65), (145, -125, -70), (-145, -140, 65)):
+                                add Solid("#f4c2ff", xysize=(35, 3)) at rf_parasite_spark(spark_angle, spark_x, spark_y):
+                                    xpos px
+                                    ypos py
+                                    anchor (0.5, 0.5)
+
+                    text (_("PENSÉES BRISÉES : %d / 2") % len(broken)):
+                        xpos 30
+                        ypos 310
+                        size 27
+                        color RF_CYAN
+
+                text _("Essaie sur les deux pensées ci-dessus. Dans cette démonstration, le délai se répète pour te laisser t'entraîner."):
+                    size 25
+                    color "#b9c9d6"
+                    xmaximum 1250
+
+            hbox:
+                xalign 1.0
+                yalign 1.0
+                spacing 25
+                if broken:
+                    textbutton _("RÉESSAYER"):
+                        action SetScreenVariable("broken", ())
+                        text_size 28
+                textbutton _("COMMENCER LE DÉBAT"):
+                    action Return(True)
+                    text_size 32
+                    text_color RF_CYAN
+
 label refutation_run(refutation_id, _skipping=False):
     # Paramètre local au label : Ctrl ne déclenche pas le skip narratif.
     # Ren'Py restaure _skipping automatiquement au retour du label.
@@ -1007,6 +1139,10 @@ label refutation_run(refutation_id, _skipping=False):
     if REFUTATIONS[refutation_id].get("confirmations") and not rf_confirmation_tutorial_seen:
         call screen rf_confirmation_tutorial
         $ rf_confirmation_tutorial_seen = True
+    if REFUTATIONS[refutation_id].get("parasite_thoughts") and not persistent.rf_parasite_tutorial_seen:
+        call screen rf_parasite_tutorial
+        $ persistent.rf_parasite_tutorial_seen = True
+        $ renpy.save_persistent()
     play kd_fx "audio/trailer/trl_riser_short.wav"
     call screen refutation_screen(refutation_id)
     $ _rf_runtime.state = None
