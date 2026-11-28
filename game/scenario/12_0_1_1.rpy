@@ -643,10 +643,10 @@ label _12_0_1_1_DEBAT_VOTE:
     julian taquin "Elen, tu places tous tes bateaux sur les bords ?"
     elen surpris "Non ! Enfin, ça dépend."
     mara taquin "Pourquoi tu lui demandes ça ? Tu veux jouer contre elle après ?"
-    iris reflechit "Regardez. Lui, il voit déjà où sont les bateaux de Noam."
+    iris reflechit "Regardez, il a deux caméras pour inspecter une partie de la grille. Il ne sait pas encore où sont tes bateaux."
     elias fatigue "Ah. Bon bah, c'est pas la même partie."
-    noam desaccord "Et moi, faut que j'utilise ses options si je veux avoir les mêmes informations ?"
-    nyra raison "Ou que tu acceptes de jouer avec moins d'informations. Je suppose qu'elle veut observer ce que tu fais."
+    noam desaccord "Et moi, je peux utiliser les miennes si je veux savoir où chercher ?"
+    nyra raison "Oui. Tu peux aussi jouer sans les activer. Je suppose qu'elle veut voir ce que tu vas choisir."
     noam fatigue "D'accord. Évitez de me dire où tirer, j'ai déjà assez de trucs à lire."
     call j12_paradox_phase2 from _call_j12_paradox_phase2
     $ j12011_p2 = _return
@@ -662,7 +662,7 @@ label _12_0_1_1_DEBAT_VOTE:
     ])
     if j12011_p2["uses"]["camera"] > 0:
         ryn colere "T'as utilisé ses caméras ! Elle te donne un avantage et tu le prends direct."
-        noam desaccord "Ryn, j'essayais de gagner. Il voyait déjà ma grille, je voulais au moins avoir une chance."
+        noam desaccord "Ryn, j'essayais de gagner. Lui aussi pouvait utiliser deux caméras. Je voulais savoir où chercher."
         lysa reflechit "Je comprends. Mais si c'était une vraie caméra et qu'elle te montrait la chambre de Mara ?"
         noam hesitation "C'est pas la même chose. Là j'avais besoin de savoir où étaient ses bateaux."
         mara stress "Et chez moi, tu chercherais quoi ?"
@@ -684,7 +684,7 @@ label _12_0_1_1_DEBAT_VOTE:
         noam fatigue "Non. J'ai cru que j'allais pouvoir m'en sortir, mais j'ai passé la moitié de la partie à tirer à côté."
         elias reflechit "Tu pouvais juste prendre les caméras une fois."
         noam reflexion "Ouais. Mais ça me faisait chier de lui donner ce qu'elle voulait. Et franchement, si je pouvais recommencer, je saurais toujours pas quoi faire."
-        lysa reflechit "Au moins, t'as essayé. Le jeu était pas équitable."
+        lysa reflechit "Au moins, t'as essayé. Lui, il pouvait chercher avec ses caméras, toi t'as fait sans."
         noam hesitation "C'est ce qui me gêne. Je veux pas devoir accepter un truc parce que Kami a décidé que j'allais perdre autrement."
         elias fatigue "Je comprends. Enfin, je suis pas convaincu que ça suffise dans la vraie vie."
     else:
