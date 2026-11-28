@@ -356,7 +356,8 @@ init python:
     # ------------------------------------------------------------------
     PX2_N = 8
     PX2_FLEET = (4, 3, 3, 2)
-    PX2_SURVEILLANCE = 0.06
+    PX2_ENEMY_CAMERAS = 2
+    PX2_ENEMY_SKILL = 0.75  # exploitation des meilleures cases, difficulté moyenne
     PX2_ADVANTAGES = (
         ("camera", _("CAMÉRAS DE SURVEILLANCE"), _("Révèle une zone ennemie de 3 × 3."), 2, "ic_camera.png"),
         ("fleet", _("FLOTTE MOBILE"), _("Déplace un de tes navires intacts."), 1, "ic_fleet.png"),
@@ -412,7 +413,7 @@ init python:
             return self.occupancy().get(cell)
 
         def sunk(self, index):
-            return all(c in self.shots for c in self.ships[index])
+            return bool(self.ships[index]) and all(c in self.shots for c in self.ships[index])
 
         def sunk_count(self):
             return sum(1 for i in range(len(self.ships)) if self.sunk(i))
@@ -438,6 +439,9 @@ init python:
             self.rnd = renpy.random.Random(seed)
             self.me = PX2Board(self.rnd)       # flotte du joueur, visée par PARADOX
             self.enemy = PX2Board(self.rnd)    # flotte de PARADOX, visée par le joueur
+            self.me.ships = [[] for length in PX2_FLEET]
+            self.deploy_index = 0
+            self.deploy_horizontal = True
             self.phase = "place"
             self.mode = None
             self.charges = dict((a[0], a[3]) for a in PX2_ADVANTAGES)
@@ -446,13 +450,19 @@ init python:
             self.intercept_armed = False
             self.intercepted = []
             self.enemy_hits = []
+            self.enemy_sunk_cells = set()
+            self.enemy_remaining = list(PX2_FLEET)
+            self.enemy_camera_left = PX2_ENEMY_CAMERAS
+            self.enemy_scan = {}  # seulement les cases effectivement observées
+            self.enemy_last_scan = []
+            self.enemy_scan_t = -10.0
             self.turn = 1
             self.wait_until = 0.0
             self.last_player = []          # (cellule, touché)
             self.last_enemy = None         # (cellule, touché, surveillance)
             self.shot_t = -10.0
             self.enemy_t = -10.0
-            self.log = [(PX_KAMI, _("PARADOX connaît déjà la position de ta flotte."))]
+            self.log = [(PX_CYAN, _("Place tes quatre navires. PARADOX ne voit pas ta grille."))]
             self.hover = None
             self.result = None
             self.surveillance_hits = 0
@@ -462,14 +472,79 @@ init python:
             self.log = self.log[-4:]
 
         # --- déploiement
+        def deploy_ready(self):
+            return all(len(ship) == length for ship, length in zip(self.me.ships, PX2_FLEET))
+
+        def deploy_select(self, index):
+            if self.phase != "place":
+                return
+            self.deploy_index = index
+            ship = self.me.ships[index]
+            if ship:
+                self.deploy_horizontal = ship[0][0] == ship[-1][0]
+
+        def deploy_rotate(self):
+            if self.phase == "place":
+                self.deploy_horizontal = not self.deploy_horizontal
+
+        def deploy_cancel(self):
+            if self.phase == "place":
+                self.deploy_index = None
+            else:
+                self.mode = None
+
+        def deploy_remove(self):
+            if self.phase == "place" and self.deploy_index is not None:
+                self.me.ships[self.deploy_index] = []
+
+        def deploy_clear(self):
+            if self.phase == "place":
+                self.me.ships = [[] for length in PX2_FLEET]
+                self.deploy_index = 0
+                self.deploy_horizontal = True
+                self.log = [(PX_CYAN, _("Grille vide. Place tes quatre navires."))]
+
+        def deploy_preview(self, cell):
+            if self.deploy_index is None:
+                return []
+            return px2_cells(cell[0], cell[1], PX2_FLEET[self.deploy_index], self.deploy_horizontal)
+
+        def deploy_valid(self, cells):
+            if self.deploy_index is None or not cells:
+                return False
+            occ = self.me.occupancy(skip=self.deploy_index)
+            return all(0 <= r < PX2_N and 0 <= c < PX2_N and (r, c) not in occ for r, c in cells)
+
+        def deploy_click(self, cell):
+            if self.phase != "place":
+                return
+            if self.deploy_index is None:
+                index = self.me.ship_at(cell)
+                if index is not None:
+                    self.deploy_select(index)
+                return
+            cells = self.deploy_preview(cell)
+            if not self.deploy_valid(cells):
+                self.log = [(PX_RED, _("Impossible : chevauchement ou bord de grille."))]
+                return
+            self.me.ships[self.deploy_index] = cells
+            self.deploy_index = next((i for i, ship in enumerate(self.me.ships) if not ship), None)
+            self.log = [(PX_CYAN, _("Navire placé. Sélectionne un navire pour le déplacer.") if self.deploy_ready() else _("Navire placé. Choisis la prochaine position."))]
+            renpy.sound.play("audio/sfx_beep.mp3", channel="kd_fx")
+
         def reshuffle(self):
             if self.phase == "place":
                 self.me.place_all()
+                self.deploy_index = None
+                self.log = [(PX_CYAN, _("Flotte déployée. Tu peux encore modifier chaque navire."))]
                 renpy.sound.play("audio/sfx_beep.mp3", channel="kd_fx")
 
         def start(self):
-            if self.phase == "place":
+            if self.phase == "place" and self.deploy_ready():
+                self.deploy_index = None
+                self.hover = None
                 self.phase = "player"
+                self.log = []
                 renpy.sound.play("audio/sfx_minigame_start.mp3", channel="kd_fx")
                 self.say(PX_CYAN, _("À toi de tirer."))
 
@@ -554,12 +629,17 @@ init python:
             self.wait_until = px_now() + 0.85
 
         def click_mine(self, cell):
+            if self.phase == "place":
+                self.deploy_click(cell)
+                return
             if self.phase != "player" or self.mode != "fleet":
                 return
             index = self.me.ship_at(cell)
             if index is None:
                 return
             if self.me.relocate(index):
+                # PARADOX sait qu’un navire a bougé, mais ignore lequel et où.
+                self.enemy_scan.clear()
                 self.charges["fleet"] -= 1
                 self.uses["fleet"] += 1
                 self.mode = None
@@ -569,27 +649,88 @@ init python:
                 self.say(PX_RED, _("Impossible : ce navire est déjà touché."))
 
         # --- tour de PARADOX
+        def enemy_scores(self):
+            # Connaissances publiques : tirs, navires coulés, deux scans au maximum.
+            # Ne jamais lire la flotte réelle dans la routine de décision.
+            shots = self.me.shots
+            hits = set(self.enemy_hits) - self.enemy_sunk_cells
+            misses = shots - set(self.enemy_hits)
+            blocked = misses | self.enemy_sunk_cells | {c for c, found in self.enemy_scan.items() if not found}
+            free = [(r, c) for r in range(PX2_N) for c in range(PX2_N) if (r, c) not in shots]
+            hunt = dict((c, 0) for c in free)
+            target = dict((c, 0) for c in free)
+            for length in self.enemy_remaining:
+                for r in range(PX2_N):
+                    for c in range(PX2_N):
+                        for horizontal in (True, False):
+                            cells = px2_cells(r, c, length, horizontal)
+                            if any(x[0] >= PX2_N or x[1] >= PX2_N or x in blocked for x in cells):
+                                continue
+                            matched = len(hits.intersection(cells))
+                            for x in cells:
+                                if x in hunt:
+                                    hunt[x] += 1
+                                    if matched:
+                                        target[x] += matched * matched
+            return hunt, target
+
+        def enemy_camera(self, hunt):
+            if self.enemy_camera_left <= 0:
+                return
+            # Choisir une zone non explorée à partir des probabilités, jamais des bateaux réels.
+            candidates = []
+            for r in range(1, PX2_N - 1):
+                for c in range(1, PX2_N - 1):
+                    zone = [(r + dr, c + dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1)]
+                    unknown = [x for x in zone if x in hunt and x not in self.enemy_scan]
+                    if unknown:
+                        candidates.append((sum(hunt[x] + 2 for x in unknown), zone))
+            if not candidates:
+                return
+            candidates.sort(key=lambda item: item[0], reverse=True)
+            zone = self.rnd.choice(candidates[:min(5, len(candidates))])[1]
+            # Seul ce bloc de neuf cases est révélé à PARADOX.
+            for x in zone:
+                self.enemy_scan[x] = self.me.ship_at(x) is not None
+            self.enemy_camera_left -= 1
+            self.enemy_last_scan = zone
+            self.enemy_scan_t = px_now()
+            self.say(PX_KAMI, _("PARADOX scanne une zone de 3 × 3. Caméras restantes : %d.") % self.enemy_camera_left)
+            renpy.sound.play("audio/sfx_photo.mp3", channel="kd_fx")
+
         def enemy_pick(self):
-            board = self.me
-            if self.rnd.random() < PX2_SURVEILLANCE:
-                hidden = [c for ship in board.ships for c in ship if c not in board.shots]
-                if hidden:
-                    return self.rnd.choice(hidden), True
-            for h in self.enemy_hits:
-                index = board.ship_at(h)
-                if index is not None and board.sunk(index):
-                    continue
-                around = [(h[0] + d[0], h[1] + d[1]) for d in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-                around = [x for x in around if 0 <= x[0] < PX2_N and 0 <= x[1] < PX2_N and x not in board.shots]
-                if around:
-                    return self.rnd.choice(around), False
-            free = [(r, c) for r in range(PX2_N) for c in range(PX2_N) if (r, c) not in board.shots]
-            return self.rnd.choice(free), False
+            hunt, target = self.enemy_scores()
+            confirmed = [c for c in hunt if self.enemy_scan.get(c, False)]
+            # Deux reconnaissances, la première dès le 4e tour, la seconde dès le 12e.
+            # L'IA attend d'avoir épuisé ses pistes certaines, sauf en fin de bataille.
+            if self.enemy_camera_left and not confirmed and (self.turn >= (4 if self.enemy_camera_left == 2 else 12)):
+                self.enemy_camera(hunt)
+                hunt, target = self.enemy_scores()
+                confirmed = [c for c in hunt if self.enemy_scan.get(c, False)]
+            if confirmed:
+                return self.rnd.choice(confirmed), True
+            # Après une touche : priorité aux segments compatibles, surtout alignés.
+            available = [c for c in hunt if self.enemy_scan.get(c) is not False]
+            if not available:
+                available = list(hunt)
+            pursuit = [c for c in available if target[c] > 0]
+            if pursuit:
+                best = max(target[c] for c in pursuit)
+                top = [c for c in pursuit if target[c] == best]
+                pool = top if self.rnd.random() < PX2_ENEMY_SKILL else pursuit
+                return self.rnd.choice(pool), False
+            # Recherche en damier, avec une part d'imprécision volontaire.
+            parity = [c for c in available if (c[0] + c[1]) % 2 == 0]
+            pool = parity or available
+            best = max(hunt[c] for c in pool)
+            top = [c for c in pool if hunt[c] >= best * 0.85]
+            return self.rnd.choice(top if self.rnd.random() < PX2_ENEMY_SKILL else pool), False
 
         def enemy_fire(self):
             cell, surveillance = self.enemy_pick()
             board = self.me
-            hit = board.ship_at(cell) is not None
+            ship_index = board.ship_at(cell)
+            hit = ship_index is not None
             if hit and self.intercept_armed:
                 self.intercept_armed = False
                 self.intercepted.append(cell)
@@ -601,9 +742,16 @@ init python:
                 self.last_enemy = (cell, hit, surveillance)
                 if hit:
                     self.enemy_hits.append(cell)
+                    if board.sunk(ship_index):
+                        # Un navire coulé est annoncé, ses cases déjà touchées deviennent publiques.
+                        sunk_ship = board.ships[ship_index]
+                        self.enemy_sunk_cells.update(sunk_ship)
+                        if len(sunk_ship) in self.enemy_remaining:
+                            self.enemy_remaining.remove(len(sunk_ship))
+                        self.say(PX_KAMI, _("PARADOX a coulé un de tes navires."))
                     if surveillance:
                         self.surveillance_hits += 1
-                        self.say(PX_KAMI, _("PARADOX a consulté tes caméras."))
+                        self.say(PX_KAMI, _("PARADOX touche un navire repéré par caméra."))
                     else:
                         self.say(PX_KAMI, _("PARADOX te touche."))
                     renpy.sound.play("audio/trailer/trl_impact_deep.wav", channel="kd_fx")
@@ -650,6 +798,7 @@ init python:
         run.p2 = {
             "win": win, "uses": dict(state.uses), "used": used,
             "turns": state.turn, "surveillance_hits": state.surveillance_hits,
+            "enemy_camera_used": PX2_ENEMY_CAMERAS - state.enemy_camera_left,
         }
         return run.p2
 
@@ -1411,7 +1560,9 @@ screen px2_grid(st, mine):
     $ ox = PX2_ME_X if mine else PX2_ENEMY_X
     $ board = st.me if mine else st.enemy
     $ occ = board.occupancy()
-    $ preview = st.cell_preview(st.hover[1]) if (st.hover and st.hover[0] == ("me" if mine else "enemy")) else []
+    $ deploying = mine and st.phase == "place"
+    $ preview = (st.deploy_preview(st.hover[1]) if deploying else st.cell_preview(st.hover[1])) if (st.hover and st.hover[0] == ("me" if mine else "enemy")) else []
+    $ valid_preview = st.deploy_valid(preview) if deploying else True
     $ now = px_now()
 
     # Coordonnées.
@@ -1426,7 +1577,7 @@ screen px2_grid(st, mine):
             $ ship = occ.get(cell)
             if mine:
                 $ base = "bs_ship.png" if ship is not None else "bs_cell.png"
-                $ can_click = st.phase == "player" and st.mode == "fleet" and ship is not None
+                $ can_click = deploying or (st.phase == "player" and st.mode == "fleet" and ship is not None)
             else:
                 $ sunk = ship is not None and board.sunk(ship)
                 $ base = "bs_ship_enemy.png" if sunk else ("bs_reveal_ship.png" if (cell in st.revealed and ship is not None and not shot) else ("bs_reveal_empty.png" if (cell in st.revealed and not shot) else "bs_cell.png"))
@@ -1444,6 +1595,13 @@ screen px2_grid(st, mine):
                 sensitive can_click
                 insensitive_background (PX_ASSETS + base)
                 hover_background (Fixed(PX_ASSETS + ("bs_cell_target.png" if hot and st.mode in ("hshot", "vshot") else "bs_cell_hover.png" if hot else base), Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX2_CELL, PX2_CELL))) if can_click and not shot else PX_ASSETS + base)
+                if deploying and ship is not None:
+                    text str(ship + 1) style "px_label" size 21 color (PX_CYAN if ship == st.deploy_index else PX_WHITE) xalign 0.5 yalign 0.5
+                if deploying and cell in preview:
+                    add Solid("#41e59a88" if valid_preview else "#ff466e99", xysize=(PX2_CELL, PX2_CELL))
+                if mine and not deploying and cell in st.enemy_last_scan and now - st.enemy_scan_t < 2.0:
+                    add Solid("#ff2e8a45", xysize=(PX2_CELL, PX2_CELL))
+                    add Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX2_CELL, PX2_CELL)) matrixcolor TintMatrix(PX_KAMI)
                 if shot:
                     add PX_ASSETS + ("bs_hit.png" if ship is not None else "bs_miss.png") xalign 0.5 yalign 0.5 zoom 0.9
                 if mine and cell in st.intercepted:
@@ -1482,7 +1640,8 @@ screen px2_screen():
     key "skip" action NullAction()
     key "toggle_skip" action NullAction()
     key "fast_skip" action NullAction()
-    key "mouseup_3" action SetField(st, "mode", None)
+    key "mouseup_3" action Function(st.deploy_cancel)
+    key "K_r" action Function(st.deploy_rotate)
 
     use px_backdrop()
     use px_hud(2, _("BATTLEFIELD"))
@@ -1500,7 +1659,7 @@ screen px2_screen():
         hbox:
             xfill True
             text _("TA FLOTTE") style "px_title" size 30 color PX_CYAN
-            text (_("%d / %d coulés") % (st.me.sunk_count(), len(PX2_FLEET))) style "px_label" size 20 xalign 1.0 yalign 0.5
+            text ((_("%d / 4 placés") % sum(1 for ship in st.me.ships if ship)) if st.phase == "place" else (_("%d / %d coulés") % (st.me.sunk_count(), len(PX2_FLEET)))) style "px_label" size 20 xalign 1.0 yalign 0.5
     frame:
         background Frame(PX_RF + "tablet_header.png", 30, 20)
         xpos PX2_ENEMY_X
@@ -1529,13 +1688,13 @@ screen px2_screen():
         text _("Touché") style "px_label" size 20 yalign 0.5
         add PX_ASSETS + "bs_miss.png" zoom 0.50 yalign 0.5
         text _("À l’eau") style "px_label" size 20 yalign 0.5
-    text _("SURVOLE UNE CASE POUR VISER") style "px_label" size 19 color PX_CYAN xpos PX2_ENEMY_X ypos 818
+    text (_("GRILLE ADVERSE MASQUÉE") if st.phase == "place" else _("CAMÉRAS DE PARADOX : %d / 2") % st.enemy_camera_left) style "px_label" size 23 color PX_KAMI xpos PX2_ENEMY_X ypos 818
 
     # Rayon de surveillance : PARADOX regarde ta grille.
-    if st.last_enemy is not None and st.last_enemy[2] and now - st.enemy_t < 1.2:
-        $ k = (now - st.enemy_t) / 1.2
+    if now - st.enemy_scan_t < 2.0:
+        $ k = (now - st.enemy_scan_t) / 2.0
         add Solid(PX_KAMI) at px_fx(0.16 * (1.0 - k))
-        text _("ACCÈS CAMÉRAS — PARADOX") style "px_title" size 46 color PX_KAMI outlines [(3, "#02050c", 0, 0)] xpos (PX2_ME_X + 247) ypos 830 xanchor 0.5 at px_fx(1.0 - k)
+        text _("ACCÈS CAMÉRAS — PARADOX") style "px_title" size 30 color PX_KAMI outlines [(3, "#02050c", 0, 0)] xpos (PX2_ME_X + 247) ypos 860 xanchor 0.5 at px_fx(1.0 - k)
 
     # --- Colonne centrale : état et journal.
     frame:
@@ -1557,23 +1716,67 @@ screen px2_screen():
     if st.phase == "place":
         vbox:
             xpos 700
-            ypos 430
-            spacing 14
-            text _("PARADOX connaît la position de tes navires. Tu peux les redéployer avant le premier tir, cela ne changera rien à ce qu'il sait.") style "px_body" size 24 xmaximum 520
-            textbutton _("REDÉPLOYER"):
-                xsize 520
-                text_style "px_button_text"
-                background Frame(PX_RF + "frag_idle.png", 30, 26)
-                hover_background Frame(PX_RF + "frag_selected.png", 30, 26)
-                padding (52, 16, 30, 16)
-                action Function(st.reshuffle)
+            ypos 405
+            spacing 8
+            text _("Choisis un navire, puis clique sur sa première case. R pour pivoter. Les navires peuvent se toucher.") style "px_body" size 21 xmaximum 520
+            for i, length in enumerate(PX2_FLEET):
+                button:
+                    xysize (520, 56)
+                    background Frame(PX_RF + ("frag_selected.png" if st.deploy_index == i else "frag_idle.png"), 30, 26)
+                    hover_background Frame(PX_RF + "frag_selected.png", 30, 26)
+                    padding (44, 5, 18, 5)
+                    action Function(st.deploy_select, i)
+                    hbox:
+                        spacing 8
+                        yalign 0.5
+                        text (_("NAVIRE %d") % (i + 1)) style "px_label" size 20 color PX_WHITE
+                        for j in range(length):
+                            add Solid(PX_CYAN if st.me.ships[i] else "#476072", xysize=(20, 20)) yalign 0.5
+                        text (_("PLACÉ") if st.me.ships[i] else _("À PLACER")) style "px_label" size 18 color ("#77ffbb" if st.me.ships[i] else PX_AMBER)
+            hbox:
+                spacing 8
+                textbutton (_("HORIZONTAL  [R]") if st.deploy_horizontal else _("VERTICAL  [R]")):
+                    xsize 256
+                    text_style "px_button_text"
+                    text_size 20
+                    background Solid("#12324a")
+                    hover_background Solid("#245472")
+                    sensitive (st.deploy_index is not None)
+                    action Function(st.deploy_rotate)
+                textbutton _("RETIRER"):
+                    xsize 256
+                    text_style "px_button_text"
+                    text_size 20
+                    background Solid("#12324a")
+                    hover_background Solid("#245472")
+                    sensitive (st.deploy_index is not None and bool(st.me.ships[st.deploy_index]))
+                    action Function(st.deploy_remove)
+            hbox:
+                spacing 8
+                textbutton _("ALÉATOIRE"):
+                    xsize 256
+                    text_style "px_button_text"
+                    text_size 20
+                    background Solid("#12324a")
+                    hover_background Solid("#245472")
+                    action Function(st.reshuffle)
+                textbutton _("VIDER"):
+                    xsize 256
+                    text_style "px_button_text"
+                    text_size 20
+                    background Solid("#12324a")
+                    hover_background Solid("#245472")
+                    action Function(st.deploy_clear)
             textbutton _("LANCER LA BATAILLE  →"):
                 xsize 520
                 text_style "px_button_text"
+                text_size 25
                 text_color PX_CYAN
+                text_insensitive_color "#617586"
                 background Frame(PX_RF + "frag_idle.png", 30, 26)
                 hover_background Frame(PX_RF + "frag_selected.png", 30, 26)
-                padding (52, 16, 30, 16)
+                padding (52, 10, 30, 10)
+                sensitive st.deploy_ready()
                 action Function(st.start)
     else:
         text _("AVANTAGES  //  CHAQUE ACTIVATION RENFORCE LA SÉCURITÉ") style "px_label" size 18 color PX_AMBER xpos 700 ypos 412
@@ -1603,7 +1806,9 @@ screen px2_screen():
                             text kd_tr(desc) style "px_body" size 18 color ("#9fb6c6" if left else "#4c5e70")
                         text ("×%d" % left) style "px_title" size 30 color (PX_AMBER if armed else PX_MUTED) yalign 0.5
 
-    if st.mode is not None:
+    if st.phase == "place":
+        text _("VERT : PLACEMENT VALIDE   •   ROUGE : CASES BLOQUÉES   •   R : PIVOTER   •   CLIC DROIT : DÉSÉLECTIONNER") style "px_label" size 20 xalign 0.5 ypos 918
+    elif st.mode is not None:
         text ({"camera": _("CHOISIS UNE ZONE ENNEMIE À SURVEILLER"), "hshot": _("CHOISIS LA LIGNE À FRAPPER"), "vshot": _("CHOISIS LA COLONNE À FRAPPER"), "fleet": _("CHOISIS UN DE TES NAVIRES INTACTS")}.get(st.mode, "")) style "px_title" size 26 color PX_AMBER xalign 0.5 ypos 912 at px_pulse
     else:
         text _("CLIC SUR LA GRILLE DE PARADOX : TIRER   •   CLIC DROIT : ANNULER UN AVANTAGE") style "px_label" size 20 xalign 0.5 ypos 918
@@ -1615,7 +1820,8 @@ screen px2_screen():
             (_("Tours"), "%d" % st.turn, PX_WHITE),
             (_("Tirs réussis"), "%d / %d" % (hits, shots), PX_WHITE),
             (_("Avantages activés"), "%d" % st.advantage_used(), PX_AMBER),
-            (_("Frappes de PARADOX via tes caméras"), "%d" % st.surveillance_hits, PX_KAMI),
+            (_("Caméras utilisées par PARADOX"), "%d / 2" % (PX2_ENEMY_CAMERAS - st.enemy_camera_left), PX_KAMI),
+            (_("Touches après reconnaissance"), "%d" % st.surveillance_hits, PX_KAMI),
         ], (_("Historique des déplacements obtenu pour l'enquête.") if st.result == "win" else _("PARADOX garde l’historique des déplacements. Tu conserves tes trois cœurs.")), (PX_CYAN if st.result == "win" else PX_KAMI), st)
 
 
@@ -2190,15 +2396,15 @@ label j12_paradox_phase1(_skipping=False):
 label j12_paradox_phase2(_skipping=False):
     $ renpy.stop_skipping()
     window hide
-    show screen px_phase_card(2, _("BATTLEFIELD"), _("Bataille navale asymétrique"))
+    show screen px_phase_card(2, _("BATTLEFIELD"), _("Bataille navale tactique"))
     play kd_fx "audio/trailer/trl_riser_short.wav"
     $ renpy.pause(2.3, hard=True)
     hide screen px_phase_card
     call screen px_howto(2, _("BATTLEFIELD"), [
         _("Coule les quatre navires de PARADOX avant qu'il coule les tiens."),
-        _("PARADOX triche : il a accès à tes caméras et peut viser directement tes navires."),
-        _("Pour compenser, tu peux activer des avantages de surveillance. Chaque activation fait pencher Noam vers la sécurité."),
-        _("Tu peux tout refuser. La victoire reste possible."),
+        _("Place tes navires où tu veux, en horizontal ou vertical. PARADOX ignore leur position au départ et dispose de deux caméras de 3 × 3."),
+        _("PARADOX recherche tes navires et poursuit les touches. Tu peux activer tes propres avantages : chaque utilisation fait pencher Noam vers la sécurité."),
+        _("Tu peux refuser les avantages et jouer normalement. Les caméras adverses ne révèlent que les zones effectivement scannées."),
     ], _("Victoire : avantage considérable pour l'enquête. Caméras utilisées : indice vidéo. Défaite : aucun historique des déplacements, mais toujours trois cœurs."))
     call screen px2_screen
     $ px2_finish(_return)
