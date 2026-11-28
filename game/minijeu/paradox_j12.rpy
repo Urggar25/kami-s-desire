@@ -677,7 +677,7 @@ init python:
         (0, 1): ("lit", True, _("Lit du dortoir"), _("Les draps sont défaits et encore tièdes. Quelqu'un dormait ici pendant les faits."), None),
         (1, 0): ("armoire", False, _("Armoire du dortoir"), _("Le sweat de Ryn est plié sur l'étagère. Il n'a pas passé la nuit à l'infirmerie."), None),
         (0, 3): ("camera", False, _("Caméra de la cafétéria"), _("L'objectif est tourné vers la porte. La table et la chaise de la victime sont dans son angle mort."), None),
-        (0, 4): ("table", False, _("Table de la cafétéria"), _("Deux tasses. Un couteau propre, jamais utilisé. Un ticket de Goumi indique que Tomas est reparti vers l'infirmerie avec son plateau."), "couteau"),
+        (0, 4): ("table", False, _("Table de la cafétéria"), _("Deux tasses. Un couteau propre, jamais utilisé. Un ticket de Goumi confirme que Tomas se trouvait à l'infirmerie, rangée 5."), "couteau"),
         (0, 5): ("chaise", True, _("Chaise de la cafétéria"), _("Une chaise vide, repoussée contre le mur. Rien d'anormal."), None),
         (1, 2): ("etagere", False, _("Étagère des archives"), _("Un registre manque. Iris l'avait emprunté le soir même."), None),
         (2, 1): ("chaise", True, _("Chaise des archives"), _("Le coussin n'a pas gardé de forme. Personne ne s'est assis là depuis longtemps."), None),
@@ -690,14 +690,14 @@ init python:
         (4, 3): ("chaise", True, _("Chaise de maintenance"), _("L'assise est froide et couverte de poussière. Personne ne s'est assis ici."), None),
         (5, 1): ("canape", True, _("Canapé de l'observation"), _("Les coussins sont froids et bien alignés. Personne ne s'y est installé."), None),
         (5, 2): ("canape", True, _("Canapé de l'observation"), _("Une couverture pliée. Personne ne s'en est servi cette nuit."), None),
-        (5, 4): ("armoire", False, _("Armoire de maintenance"), _("Des combinaisons de travail. La note de service indique que Mara passait la nuit près du hublot de la dernière rangée."), None),
+        (5, 4): ("armoire", False, _("Armoire de maintenance"), _("Des combinaisons de travail. La note de service confirme que Mara était dans la salle d'observation, rangée 6."), None),
     }
     PX3_CLUES = {
-        1: (_("CONSTAT MÉDICAL"), _("Strangulation avec une sangle fine et plate, marquée par une boucle. L'agresseur se trouvait sur une case voisine en diagonale de la victime. Une seule personne était dans ce cas."), None),
-        2: (_("TÉMOIGNAGE INITIAL"), _("« Ryn dormait, je l'ai vu allongé sur un lit. Iris n'a pas quitté les archives de la soirée. »"), None),
-        3: (_("SURVEILLANCE DU VOISINAGE"), _("Les voisins confirment que Mara se trouvait dans la salle d'observation."), _("Performance en phase 1")),
-        4: (_("SURVEILLANCE VIDÉO"), _("Une caméra de couloir montre Julian entrant en maintenance peu avant le meurtre."), _("Caméras activées en phase 2")),
-        5: (_("HISTORIQUE DES DÉPLACEMENTS"), _("Badges : Tomas à l'infirmerie, Iris aux archives, Julian en maintenance."), _("Victoire en phase 2")),
+        1: (_("CONSTAT MÉDICAL"), _("Strangulation avec une sangle fine et plate, marquée par une boucle. L'agresseur était sur une case directement en diagonale du corps. Cherche aussi la sangle dans le tiroir de maintenance."), None),
+        2: (_("TÉMOIGNAGE INITIAL"), _("Ryn dormait sur le lit du dortoir : sa position est confirmée. Iris était aux archives, rangée 4. Pour Mara et Tomas, inspecte l'armoire de maintenance et la table de la cafétéria."), None),
+        3: (_("SURVEILLANCE DU VOISINAGE"), _("Les voisins confirment que Mara se trouvait dans la salle d'observation, rangée 6, colonne A."), _("Performance en phase 1")),
+        4: (_("SURVEILLANCE VIDÉO"), _("Une caméra montre Julian en maintenance, rangée 3, colonne D."), _("Caméras activées en phase 2")),
+        5: (_("HISTORIQUE DES DÉPLACEMENTS"), _("Badges confirmés : Tomas F5 (infirmerie), Iris C4 (archives), Julian D3 (maintenance)."), _("Victoire en phase 2")),
     }
     PX3_CELL = 110
     PX3_BOARD_X = 616
@@ -725,7 +725,9 @@ init python:
             run = px_run()
             self.hearts_max = 3
             self.hearts = hearts
-            self.place = {}               # suspect -> case
+            self.place = {"ryn": PX3_SOLUTION["ryn"]}  # position confirmée
+            self.checked = {}
+            self.hints = 0
             self.selected = None
             self.inspected = set()
             self.evidence = []
@@ -756,7 +758,7 @@ init python:
             return None
 
         def put(self, sid, cell):
-            if self.validated or not px3_standable(cell):
+            if self.validated or sid == "ryn" or not px3_standable(cell) or self.at(cell) == "ryn":
                 return False
             other = self.at(cell)
             previous = self.place.get(sid)
@@ -766,13 +768,17 @@ init python:
                 else:
                     del self.place[other]
             self.place[sid] = cell
+            self.checked.pop(sid, None)
+            if other is not None:
+                self.checked.pop(other, None)
             self.selected = None
             renpy.sound.play("audio/sfx_beep.mp3", channel="kd_fx")
             return True
 
         def remove(self, sid):
-            if self.validated:
+            if self.validated or sid == "ryn":
                 return
+            self.checked.pop(sid, None)
             self.place.pop(sid, None)
             self.selected = None
 
@@ -800,7 +806,7 @@ init python:
                 return
             occupant = self.at(cell)
             if occupant is not None and not self.validated:
-                self.selected = occupant
+                self.select(occupant)
                 return
             self.inspect(cell)
 
@@ -818,7 +824,7 @@ init python:
             renpy.sound.play("audio/sfx_paper.mp3", channel="kd_fx")
 
         def select(self, sid):
-            if self.validated:
+            if self.validated or sid == "ryn":
                 return
             self.selected = None if self.selected == sid else sid
 
@@ -831,17 +837,37 @@ init python:
             if self.hearts <= 0:
                 self.stage = "lost"
 
-        def validate(self):
-            if self.validated or len(self.place) < len(PX3_SUSPECTS):
+        def assist(self):
+            if self.stage != "board" or self.validated:
                 return
-            wrong = sum(1 for sid in PX3_SUSPECTS if self.place.get(sid) != PX3_SOLUTION[sid])
+            for sid in ("iris", "tomas", "mara", "julian"):
+                cell = PX3_SOLUTION[sid]
+                if self.place.get(sid) != cell:
+                    other = self.at(cell)
+                    if other is not None:
+                        self.remove(other)
+                    self.put(sid, cell)
+                    self.checked[sid] = True
+                    self.hints += 1
+                    self.feedback = (PX_CYAN, _("Position confirmée : %s.") % kd_display_name(sid), px_now())
+                    return
+            self.feedback = (PX_CYAN, _("Toutes les positions sont correctes. Tu peux valider."), px_now())
+
+        def validate(self):
+            if self.stage != "board" or self.validated or len(self.place) < len(PX3_SUSPECTS):
+                return
+            self.checked = {sid: self.place.get(sid) == PX3_SOLUTION[sid] for sid in PX3_SUSPECTS}
+            wrong = sum(1 for correct in self.checked.values() if not correct)
+            if self.conflicts():
+                self.feedback = (PX_AMBER, _("Conflit de ligne, colonne ou salle : corrige les cases rouges."), px_now())
+                return
             if wrong == 0:
                 self.validated = True
                 self.selected = None
                 self.feedback = (PX_CYAN, _("RECONSTITUTION CONFIRMÉE. Désigne l'assassin."), px_now())
                 renpy.sound.play("audio/sfx_victory.mp3", channel="kd_fx")
             else:
-                self.lose_heart(_("Reconstitution incohérente : %d représentant(s) mal placé(s).") % wrong)
+                self.lose_heart(_("%d position(s) à corriger. Les bonnes sont marquées en vert.") % wrong)
 
         def accuse(self, sid):
             if not self.validated or self.stage != "board":
@@ -871,7 +897,7 @@ init python:
             run.integrity = 0.0
         run.p3 = {
             "win": win, "hearts": state.hearts, "errors": state.errors,
-            "opened": sorted(state.opened), "inspected": len(state.inspected),
+            "opened": sorted(state.opened), "inspected": len(state.inspected), "hints": state.hints,
         }
         return run.p3
 
@@ -1007,7 +1033,7 @@ screen px_backdrop(dim="#040914cc"):
     add "bg_conclave" at adaptive_fullscreen
     add Solid(dim)
     add "gui/main_menu_kami/vignette.png"
-    add "gui/main_menu_kami/scanlines.png" alpha 0.30
+    add "gui/main_menu_kami/scanlines.png" alpha 0.12
     add Solid(PX_CYAN, xysize=(1920, 2)) at px_scan
 
 
@@ -1228,11 +1254,13 @@ screen px1_screen():
             $ u = card.approach(t)
             $ s = 1.0 + 0.9 * (1.0 - u)
             $ ring_alpha = min(1.0, u * 1.6) * (0.55 if u < 1.0 else 1.0)
+            $ ring_color = "#77ffbb" if abs(t - card.t_hit) <= 0.16 else PX_AMBER if abs(t - card.t_hit) <= 0.40 else px_side_color(card.side)
             add Frame(PX_ASSETS + "card_hl.png", 30, 30, xysize=(int(PX1_CARD_W * s), int(PX1_CARD_H * s))):
                 xpos card.target[0]
                 ypos card.target[1]
                 anchor (0.5, 0.5)
                 at px_fx(ring_alpha)
+                matrixcolor TintMatrix(ring_color)
 
     for card in st.cards:
         $ side_color = px_side_color(card.side)
@@ -1252,7 +1280,11 @@ screen px1_screen():
                 vbox:
                     yalign 0.5
                     spacing 2
-                    text (_("LIBERTÉ") if card.side == "lib" else _("SÉCURITÉ")) style "px_label" size 16 color side_color
+                    hbox:
+                        spacing 14
+                        text (_("LIBERTÉ") if card.side == "lib" else _("SÉCURITÉ")) style "px_label" size 16 color side_color
+                        if abs(t - card.t_hit) <= 0.40:
+                            text _("MAINTENANT") style "px_label" size 16 color "#77ffbb"
                     text kd_tr(card.text) style "px_title" size 30 xmaximum 370 substitute False
         else:
             $ age = t - card.t_done
@@ -1336,11 +1368,15 @@ screen px1_screen():
     if t - st.flash < 0.35:
         add Solid(PX_KAMI) at px_fx(0.22 * (1.0 - (t - st.flash) / 0.35))
 
-    text _("CLIC GAUCHE : DÉFENDRE   •   CLIC DROIT : REJETER   •   CLIQUE QUAND LA CARTE ENTRE DANS SON CADRE"):
-        style "px_label"
-        size 20
+    hbox:
         xalign 0.5
-        ypos 924
+        ypos 908
+        spacing 18
+        for caption, accent in ((_("CLIC GAUCHE : DÉFENDRE"), PX_CYAN), (_("CADRE VERT : BON TIMING"), "#77ffbb"), (_("CLIC DROIT : REJETER"), PX_AMBER)):
+            frame:
+                background Solid("#091a2bea")
+                padding (22, 8)
+                text caption style "px_label" size 20 color accent
 
     # --- Compte à rebours d'ouverture.
     if t < 0:
@@ -1406,6 +1442,8 @@ screen px2_grid(st, mine):
                 action (Function(st.click_mine, cell) if mine else Function(st.click_enemy, cell))
                 sensitive can_click
                 insensitive_background (PX_ASSETS + base)
+                if can_click and not shot:
+                    hover_background Fixed(PX_ASSETS + base, Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX2_CELL, PX2_CELL)))
                 if shot:
                     add PX_ASSETS + ("bs_hit.png" if ship is not None else "bs_miss.png") xalign 0.5 yalign 0.5 zoom 0.9
                 if mine and cell in st.intercepted:
@@ -1476,6 +1514,15 @@ screen px2_screen():
 
     use px2_grid(st, True)
     use px2_grid(st, False)
+    hbox:
+        xpos PX2_ME_X
+        ypos 812
+        spacing 18
+        add PX_ASSETS + "bs_hit.png" zoom 0.50 yalign 0.5
+        text _("Touché") style "px_label" size 20 yalign 0.5
+        add PX_ASSETS + "bs_miss.png" zoom 0.50 yalign 0.5
+        text _("À l’eau") style "px_label" size 20 yalign 0.5
+    text _("SURVOLE UNE CASE POUR VISER") style "px_label" size 19 color PX_CYAN xpos PX2_ENEMY_X ypos 818
 
     # Rayon de surveillance : PARADOX regarde ta grille.
     if st.last_enemy is not None and st.last_enemy[2] and now - st.enemy_t < 1.2:
@@ -1562,7 +1609,7 @@ screen px2_screen():
             (_("Tirs réussis"), "%d / %d" % (hits, shots), PX_WHITE),
             (_("Avantages activés"), "%d" % st.advantage_used(), PX_AMBER),
             (_("Frappes de PARADOX via tes caméras"), "%d" % st.surveillance_hits, PX_KAMI),
-        ], (_("Historique des déplacements obtenu pour l'enquête.") if st.result == "win" else _("PARADOX garde l'avantage : l'enquête commencera avec un cœur de moins.")), (PX_CYAN if st.result == "win" else PX_KAMI), st)
+        ], (_("Historique des déplacements obtenu pour l'enquête.") if st.result == "win" else _("PARADOX garde l’historique des déplacements. Tu conserves tes trois cœurs.")), (PX_CYAN if st.result == "win" else PX_KAMI), st)
 
 
 # ============================================================
@@ -1740,6 +1787,13 @@ screen px3_screen(st):
     # --------------------------------------------------------
     add PX_ASSETS + "board.png" xpos PX3_BOARD_X ypos PX3_BOARD_Y
 
+    # Coordonnées explicites (A-F / 1-6) pour lire les témoignages.
+    for i in range(6):
+        $ lx, ly = px3_cell_xy((0, i))
+        text "ABCDEF"[i] style "px_label" size 19 color PX_WHITE xpos (lx + PX3_CELL // 2) ypos 156 xanchor 0.5
+        $ lx, ly = px3_cell_xy((i, 0))
+        text str(i + 1) style "px_label" size 19 color PX_WHITE xpos 614 ypos (ly + PX3_CELL // 2) anchor (1.0, 0.5)
+
     # Noms des salles (case la plus haute puis la plus à gauche).
     for rkey, room_label in PX3_ROOMS.items():
         $ first = min((r, c) for r in range(6) for c in range(6) if PX3_GRID[r][c] == rkey)
@@ -1750,7 +1804,7 @@ screen px3_screen(st):
     if st.hover is not None and st.selected is not None:
         for r in range(6):
             for c in range(6):
-                if r == st.hover[0] or c == st.hover[1]:
+                if r == st.hover[0] or c == st.hover[1] or px3_room((r, c)) == px3_room(st.hover):
                     $ hx, hy = px3_cell_xy((r, c))
                     add Solid("#5cd3ff14", xysize=(PX3_CELL, PX3_CELL)) xpos hx ypos hy
 
@@ -1759,7 +1813,7 @@ screen px3_screen(st):
             $ cell = (r, c)
             $ cx, cy = px3_cell_xy(cell)
             $ obj = PX3_OBJECTS.get(cell)
-            $ placing = st.selected is not None and px3_standable(cell)
+            $ placing = st.selected is not None and px3_standable(cell) and st.at(cell) != "ryn"
             button:
                 xpos cx
                 ypos cy
@@ -1771,6 +1825,8 @@ screen px3_screen(st):
                 unhovered SetField(st, "hover", None)
                 action Function(px3_click_cell, cell)
                 sensitive (st.stage in ("board", "proof") and st.popup is None and (obj is not None or placing or st.at(cell) is not None))
+                if placing:
+                    add Solid("#5cd3ff19", xysize=(PX3_CELL, PX3_CELL))
                 if obj is not None and not obj[1]:
                     add Solid("#02050c80", xysize=(PX3_CELL, PX3_CELL))
                 if obj is not None:
@@ -1780,15 +1836,26 @@ screen px3_screen(st):
                         alpha (0.55 if cell in st.inspected else 0.95)
                     if cell in st.inspected:
                         add Solid(PX_CYAN, xysize=(10, 10)) xalign 0.92 yalign 0.08
+                    elif cell in ((0, 4), (5, 4), (4, 2)):
+                        text "!" style "px_title" size 25 color PX_AMBER xalign 0.92 yalign 0.02 outlines [(2, "#02050c", 0, 0)]
 
     $ vx, vy = px3_cell_xy(PX3_VICTIM)
     add PX_ASSETS + "victim.png" xpos (vx + 3) ypos (vy + 3) at px_pulse
 
+    frame:
+        background Frame(PX_RF + "panel.png", 26, 26)
+        xpos 1336
+        ypos 176
+        xysize (548, 792)
+        padding (24, 16)
+        vbox:
+            spacing 8
+            text (_("REPRÉSENTANTS") if st.stage == "board" and not st.validated else _("DÉSIGNE L'ASSASSIN") if st.stage == "board" else _("PRÉSENTE LA PREUVE")) style "px_title" size 26 color (PX_CYAN if not st.validated else PX_KAMI)
     # Jetons déplaçables.
     draggroup:
         for r in range(6):
             for c in range(6):
-                if px3_standable((r, c)):
+                if px3_standable((r, c)) and st.at((r, c)) != "ryn":
                     $ cx, cy = px3_cell_xy((r, c))
                     drag:
                         drag_name ("cell_%d_%d" % (r, c))
@@ -1809,7 +1876,7 @@ screen px3_screen(st):
             drag:
                 id ("px3_tok_" + sid)
                 drag_name ("tok_" + sid)
-                draggable (st.stage == "board" and not st.validated and st.popup is None)
+                draggable (sid != "ryn" and st.stage == "board" and not st.validated and st.popup is None)
                 droppable False
                 drag_raise True
                 dragged px3_dragged
@@ -1824,9 +1891,11 @@ screen px3_screen(st):
         if sid in conflicts:
             add Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX3_CELL, PX3_CELL)) xpos cx ypos cy at px_pulse:
                 matrixcolor TintMatrix(PX_RED)
-        if st.validated:
+        elif st.validated or sid == "ryn" or sid in st.checked:
+            $ confirmed = st.validated or sid == "ryn" or st.checked.get(sid, False)
             add Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX3_CELL, PX3_CELL)) xpos cx ypos cy:
-                matrixcolor TintMatrix(PX_CYAN)
+                matrixcolor TintMatrix("#77ffbb" if confirmed else PX_RED)
+            text ("OK" if confirmed else "?") style "px_label" size 18 color ("#77ffbb" if confirmed else PX_RED) xpos (cx + 8) ypos (cy + 84) outlines [(2, "#02050c", 0, 0)]
     if st.selected is not None:
         $ sx, sy = px3_token_xy(st.selected)
         add Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(110, 110)) xpos (sx - 3) ypos (sy - 3) at px_pulse:
@@ -1835,15 +1904,6 @@ screen px3_screen(st):
     # --------------------------------------------------------
     # Colonne droite : représentants, preuves, actions.
     # --------------------------------------------------------
-    frame:
-        background Frame(PX_RF + "panel.png", 26, 26)
-        xpos 1336
-        ypos 176
-        xysize (548, 792)
-        padding (24, 16)
-        vbox:
-            spacing 8
-            text (_("REPRÉSENTANTS") if st.stage == "board" and not st.validated else _("DÉSIGNE L'ASSASSIN") if st.stage == "board" else _("PRÉSENTE LA PREUVE")) style "px_title" size 26 color (PX_CYAN if not st.validated else PX_KAMI)
     for sid in PX3_SUSPECTS:
         $ tx, ty = px3_tray_xy(sid)
         text kd_display_name(sid).upper() style "px_label" size 16 color kd_char_color(sid) xpos (tx + 52) ypos (ty + 108) xanchor 0.5
@@ -1879,11 +1939,29 @@ screen px3_screen(st):
                     sensitive (st.stage == "proof")
                     action Function(st.present, ev)
                     tooltip PX3_EVIDENCE[ev]
-                    add Transform(PX_ASSETS + "ev_" + ev + ".png", zoom=0.85, matrixcolor=TintMatrix(PX_AMBER if st.stage == "proof" else "#cfe2ee")) xalign 0.5 yalign 0.5
+                    vbox:
+                        xalign 0.5
+                        yalign 0.5
+                        spacing 2
+                        add Transform(PX_ASSETS + "ev_" + ev + ".png", zoom=0.60, matrixcolor=TintMatrix(PX_AMBER if st.stage == "proof" else "#cfe2ee")) xalign 0.5
+                        text kd_tr(PX3_EVIDENCE[ev]) style "px_body" size 15 xmaximum 110 text_align 0.5 xalign 0.5
         $ tip = GetTooltip()
         text (tip or "") style "px_body" size 20 color "#cfe2ee"
 
     if not st.validated:
+        text (_("%d / %d positions renseignées") % (len(st.place), len(PX3_SUSPECTS))) style "px_label" size 20 color PX_CYAN xpos 1360 ypos 768
+        textbutton _("AIDE : CONFIRMER UNE POSITION"):
+            xpos 1360
+            ypos 800
+            xsize 500
+            text_style "px_button_text"
+            text_size 22
+            text_color PX_AMBER
+            background Frame(PX_RF + "frag_idle.png", 30, 26)
+            hover_background Frame(PX_RF + "frag_selected.png", 30, 26)
+            padding (52, 10, 20, 10)
+            sensitive (st.stage == "board" and st.popup is None)
+            action [Function(st.assist), Function(px3_resnap)]
         textbutton _("VALIDER LA RECONSTITUTION"):
             xpos 1360
             ypos 880
@@ -1897,21 +1975,22 @@ screen px3_screen(st):
             sensitive (len(st.place) == len(PX3_SUSPECTS) and st.popup is None)
             action Function(st.validate)
 
-    text (_("GLISSER-DÉPOSER OU CLIC : PLACER   •   CLIC DROIT : RETIRER LE JETON SÉLECTIONNÉ   •   CLIC SUR UN OBJET : INSPECTER") if not st.validated else _("CLIQUE SUR UN REPRÉSENTANT POUR L'ACCUSER") if st.stage == "board" else _("CLIQUE SUR LA PREUVE DÉTERMINANTE")):
+    text (_("CLIC OU GLISSER : PLACER   •   CLIC DROIT : RETIRER   •   ! : OBJET UTILE   •   VERT : CONFIRMÉ") if not st.validated else _("CLIQUE SUR UN REPRÉSENTANT POUR L'ACCUSER") if st.stage == "board" else _("CLIQUE SUR LA PREUVE DÉTERMINANTE")):
         style "px_label"
         size 18
         xalign 0.5
         ypos 972
 
     # Retour d'erreur / validation.
-    if st.feedback is not None and now - st.feedback[2] < 2.8:
-        $ k = (now - st.feedback[2]) / 2.8
+    if st.feedback is not None and now - st.feedback[2] < 4.0:
+        $ k = (now - st.feedback[2]) / 4.0
         frame at px_fx(1.0 if k < 0.8 else (1.0 - k) * 5.0):
             background Frame(PX_RF + "panel.png", 26, 26)
             xalign 0.5
-            ypos 524
-            padding (40, 18)
-            text st.feedback[1] style "px_title" size 34 color st.feedback[0]
+            ypos 860
+            xsize 692
+            padding (20, 10)
+            text st.feedback[1] style "px_body" size 22 color st.feedback[0] xmaximum 652 text_align 0.5
         timer 0.1 repeat True action Function(renpy.restart_interaction)
 
     # Constat d'inspection.
@@ -1953,7 +2032,7 @@ screen px3_screen(st):
             vbox:
                 spacing 18
                 text _("PARADOX RÉSISTE") style "px_title" size 66 color PX_KAMI xalign 0.5
-                text _("Tes cœurs sont épuisés. Les constatations sont conservées, la reconstitution repart de zéro.") style "px_body" size 26 xalign 0.5 text_align 0.5
+                text _("Tes cœurs sont épuisés. Tu récupères trois cœurs et conserves tes positions, tes indices et tes preuves.") style "px_body" size 26 xalign 0.5 text_align 0.5
                 textbutton _("RECOMMENCER L'ENQUÊTE"):
                     xalign 0.5
                     text_style "px_button_text"
@@ -2105,7 +2184,7 @@ label j12_paradox_phase2(_skipping=False):
         _("PARADOX triche : il a accès à tes caméras et peut viser directement tes navires."),
         _("Pour compenser, tu peux activer des avantages de surveillance. Chaque activation fait pencher Noam vers la sécurité."),
         _("Tu peux tout refuser. La victoire reste possible."),
-    ], _("Victoire : avantage considérable pour l'enquête. Caméras utilisées : indice vidéo. Défaite : un cœur de moins en phase 3."))
+    ], _("Victoire : avantage considérable pour l'enquête. Caméras utilisées : indice vidéo. Défaite : aucun historique des déplacements, mais toujours trois cœurs."))
     call screen px2_screen
     $ px2_finish(_return)
     $ renpy.block_rollback()
@@ -2119,13 +2198,13 @@ label j12_paradox_phase3(_skipping=False):
     $ renpy.pause(2.3, hard=True)
     hide screen px_phase_card
     call screen px_howto(3, _("THE SILENT MURDER"), [
-        _("Place les cinq représentants de la simulation sur la grille. Le corps est déjà en place."),
+        _("Ryn et le corps sont déjà placés. Retrouve les quatre autres représentants."),
         _("Une seule personne par ligne, par colonne et par salle, victime comprise."),
         _("On peut se tenir sur un lit, une chaise ou un canapé. Les autres meubles, assombris, bloquent leur case."),
         _("Inspecte les meubles et objets : constats, fausses pistes et armes possibles."),
-        _("Valide la reconstitution, désigne l'assassin, puis présente la preuve déterminante. Chaque erreur coûte un cœur."),
-    ], _("Les indices de surveillance sont scellés : tu peux les consulter, ou résoudre l'enquête sans eux."))
-    $ _px3_hearts = 3 if (j12_paradox.p2 or {}).get("win") else 2
+        _("Valide, accuse, puis présente la preuve. Une erreur coûte un cœur, sauf les conflits de grille. Le bouton AIDE confirme gratuitement une position."),
+    ], _("Les objets marqués ! contiennent les indices utiles. Les indices de surveillance restent facultatifs."))
+    $ _px3_hearts = 3
     $ _px3_state = PX3State(hearts=_px3_hearts)
     $ _px3_outcome = "retry"
     while _px3_outcome == "retry":
@@ -2135,6 +2214,10 @@ label j12_paradox_phase3(_skipping=False):
             python:
                 _px3_old = _px3_state
                 _px3_state = PX3State(hearts=_px3_hearts)
+                _px3_state.place = dict(_px3_old.place)
+                _px3_state.checked = dict(_px3_old.checked)
+                _px3_state.hints = _px3_old.hints
+                _px3_state.errors = _px3_old.errors
                 _px3_state.opened = set(_px3_old.opened)
                 _px3_state.inspected = set(_px3_old.inspected)
                 _px3_state.notes = list(_px3_old.notes)
