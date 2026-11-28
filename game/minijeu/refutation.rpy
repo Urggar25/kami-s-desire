@@ -131,6 +131,7 @@ init -1 python:
             self.parasite_missed = 0
             self.parasite_clock = 0.0
             self.parasite_next = 0.7
+            self.enemy_hit = False
             _rf_runtime.state = self
 
         @property
@@ -235,9 +236,11 @@ init -1 python:
         def tick(self, dt):
             # Temps réel (et non nombre de déclenchements du timer) : le
             # rythme reste juste même si l'affichage ralentit.
-            now = _rf_time.time()
+            now = _rf_time.monotonic()
+            real_dt = dt
             if self._clock is not None:
-                dt = min(0.25, max(0.0, now - self._clock))
+                real_dt = max(0.0, now - self._clock)
+                dt = min(0.25, real_dt)
             self._clock = now
             if self.result is not None:
                 return self.result
@@ -246,7 +249,7 @@ init -1 python:
             self.fast_active = bool(not self.data.get("scripted_loss") and self.intro <= 0 and self.shot is None and
                 (getattr(self, "fast_pad", False) or rf_ctrl_held()))
             if self.intro <= 0:
-                self.parasite_tick(dt)
+                self.parasite_tick(real_dt)
             if self.fast_active:
                 dt *= RF_FAST_MULTIPLIER
             self.total += dt
@@ -271,6 +274,10 @@ init -1 python:
                 # Une seule rotation. La dernière ligne est à Noam ; le
                 # contre automatique de Kami ne peut jamais être évité.
                 if self.line == self.count - 1:
+                    if self.line_t >= self.line_time - 0.95 and not self.enemy_hit:
+                        self.enemy_hit = True
+                        self.lives = 0
+                        renpy.sound.play("audio/sfx_interrupt_impact.wav", channel="kd_fx")
                     if self.line_t >= self.line_time + 0.9:
                         self.result = ("failure", "reglement_conclave")
                         return self.result
@@ -357,6 +364,16 @@ style rf_confirmation is rf_fault:
 transform rf_parasite_angle(angle):
     rotate angle
     rotate_pad True
+
+transform rf_parasite_spark(angle, dx, dy):
+    rotate angle
+    alpha 1.0
+    xoffset 0
+    yoffset 0
+    parallel:
+        easeout 0.30 xoffset dx yoffset dy
+    parallel:
+        linear 0.30 alpha 0.0
 
 transform rf_parasite_break(angle):
     rotate angle
@@ -824,13 +841,11 @@ screen refutation_screen(refutation_id):
                         color "#f4c2ff"
                         outlines [(2, "#170720", 0, 0)]
                         substitute False
-                    bar:
-                        xsize 310
-                        ysize 4
-                        value StaticValue(max(0.0, p[5] - rf.parasite_clock), 2.5)
-                        left_bar Solid("#e6a4ff")
-                        right_bar Solid("#503052")
-                        thumb None
+                    # Barre non interactive : seul le bouton capte le clic.
+                    fixed:
+                        xysize (310, 4)
+                        add Solid("#503052") xysize (310, 4)
+                        add Solid("#e6a4ff") xysize (max(1, int(310 * max(0.0, p[5] - rf.parasite_clock) / 2.5)), 4)
             # Le délai est propre à chaque apparition, même en cas de clic.
         for p in rf.parasite_shards:
             text p[1] at rf_parasite_break(p[4]):
@@ -843,6 +858,11 @@ screen refutation_screen(refutation_id):
                 color "#ffffff"
                 outlines [(3, RF_KAMI, 0, 0)]
                 substitute False
+            for spark_angle, spark_x, spark_y in ((-35, 120, -75), (28, 145, 65), (145, -125, -70), (-145, -140, 65)):
+                add Solid("#f4c2ff", xysize=(35, 3)) at rf_parasite_spark(spark_angle, spark_x, spark_y):
+                    xpos p[2]
+                    ypos p[3]
+                    anchor (0.5, 0.5)
 
     if rf.enemy_counter_active():
         frame:

@@ -1,6 +1,15 @@
 default j11011_nyra_route_seen = False
 default j11011_refutation_result = None
 
+# Sortie lisible de Kael : déplacement latéral avant disparition.
+transform j11_kael_depart:
+    subpixel True
+    xalign 0.56
+    yalign 1.0
+    alpha 1.0
+    xoffset 0
+    easein 0.52 xoffset 420 alpha 0.0
+
 label _11_0_1_1_REVEIL_CHAMBRE:
     $ cafeteria_food_level = "low"
     $ current_period = "Matin"
@@ -217,6 +226,12 @@ label _11_0_1_1_APRES_REVEIL:
 
     call play_stat_dialogue("j11") from _call_play_stat_dialogue_10
 
+    window hide
+    $ cam_reset(t=0.0)
+    show kael calme at j11_kael_depart
+    $ renpy.pause(0.54, hard=True)
+    hide kael
+    window auto
     $ showGroup([
         ("noam", "fatigue", 0.05), ("iris", "inquiet", 0.22),
         ("sael", "neutre", 0.39), ("julian", "neutre", 0.73),
@@ -382,7 +397,7 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     kami "Noam ? Si tu n'avais rien vu d'important... pourquoi quelqu'un aurait-il pris le risque d'effacer ce passage ?"
     hide screen kami_broadcast_ui
     scene black with None
-    think "Une question. Pas une réponse."
+    think "Pourquoi elle me dit ça maintenant, alors qu’elle refuse de m’en dire plus ?"
     "Je quitte la salle avant qu'elle puisse en ajouter une autre."
     jump _11_0_1_1_RETOUR_CHAMBRE
 
