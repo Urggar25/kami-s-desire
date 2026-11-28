@@ -1,5 +1,8 @@
 default j12011_sael_route_seen = False
 default j12011_julian_route_seen = False
+# Positions exprimées pendant le débat, distinctes du verdict de PARADOX.
+default j12011_debate_stance = "neutral"
+default j12011_debate_first = "neutral"
 
 transform j12_bed_suspense:
     subpixel True
@@ -418,10 +421,12 @@ label _call_MAYBE_PLAY_SCRIPTED_DOOR_60:
 label _12_0_1_1_ATTENTE_VOTE:
     $ current_scene_active = None
     $ current_period = "Après-midi"
+    $ j12011_debate_stance = "neutral"
+    $ j12011_debate_first = "neutral"
     scene bg_conclave at adaptive_fullscreen with fade
     play music "music/bgm_world_decline.mp3" fadein 2.0
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_12_0_1_1
-    "Quand j'arrive, Julian utilise l'écran noir de sa tablette comme miroir. Mara le regarde faire avec un sourire mauvais."
+    "Il reste une place entre Mara et Lysa. Julian a posé sa tablette dessus."
     $ showGroup([
         ("elias", "fatigue", -0.11), ("mara", "stress", 0.01),
         ("noam", "fatigue", 0.13), ("lysa", "inquiet", 0.25),
@@ -430,54 +435,43 @@ label _12_0_1_1_ATTENTE_VOTE:
         ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
-    julian taquin "Un vote peut être historique. On ne se présente pas devant l'histoire avec un col froissé."
-    mara taquin "Ton col est de travers. Depuis ce matin."
-    julian surpris "QUOI ?!"
-    "Il se retourne vers l'écran mural. Mara éclate de rire."
-    lysa blase "T'es cruelle, Mara."
-    mara taquin "Je sais. Ça me détend."
-    iris fatigue "Génial. On va perdre le vote parce qu'il cherche son bon profil."
-    elen rire "Au moins, pendant ce temps-là, on parle pas du vote !"
-    "Personne ne rit. Elen se tasse dans son siège."
-    ryn colere "Moi, j'ai très envie qu'on en parle, du vote."
-    tomas inquiet "On a encore quelques minutes. Ce n'est peut-être pas la peine de..."
-    ryn colere "De quoi ? De se préparer ?"
-    tomas hesitation "De commencer en s'engueulant."
-    ryn colere "Bonne chance."
-    "Elias fixe un gobelet vide. Kael garde les deux mains autour de sa tablette."
-    noam neutre "Salut."
-    elias fatigue "Tiens. T'es encore debout."
-    noam taquin "Je vois que tout le monde est très original aujourd'hui."
-    elias sourire "J'ai décidé de suivre la mode."
-    iris inquiet "Noam, tu tiens le coup ?"
-    noam fatigue "Sael m'a posé quatre questions et j'en ai raté une. Apparemment, je vis encore."
-    sael neutre "J'ai posé quatre questions."
-    noam taquin "Et elles étaient toutes difficiles."
-    sael mefiant "Tu as dormi combien d'heures ?"
-    noam fatigue "Ça fait une cinquième."
-    "Sael me lance un regard qui promet une sixième question. Ryn repousse son siège."
-    ryn colere "Bon. Qui compte voter contre ? Qu'on perde pas une heure à faire semblant."
-    nyra raison "Non, Ryn. On ne va pas demander à chacun de déclarer son vote devant les autres. Tu connais la règle."
-    ryn colere "Je pose une question, pas un bulletin."
-    sael determine "Tu veux surtout mettre la pression avant qu'ils parlent."
-    ryn colere "Je veux pas découvrir après coup qu'un de nous nous a plantés."
-    "Je relève la tête."
-    mara stress "Tu peux choisir un autre mot que 'plantés' ? Juste aujourd'hui ?"
-    ryn colere "J'ai pas dit que j'allais le faire !"
-    lysa blase "C'est précisément pour ça que tu devrais choisir un autre verbe."
-    "Deux personnes rient. Ça s'arrête tout de suite."
+    noam neutre "Julian, tu peux enlever ta tablette ?"
+    julian hesitation "Attends, je relis un passage. Je te la rends dans une seconde."
+    mara taquin "C'est la place qu'il veut. Pas ta tablette."
+    julian surpris "Ah. Pardon."
+    "Je m'assieds pendant qu'il récupère ses affaires. Il a aussi laissé un gobelet à moitié plein."
+    noam fatigue "C'est à toi, ça aussi ?"
+    julian hesitation "Non, je crois que c'est celui d'Elias."
+    elias fatigue "Le mien est vide. Mais je veux bien le prendre s'il est à personne."
+    iris desaccord "Tu vas vraiment boire un truc qui traîne depuis ce matin ?"
+    elias reflechit "C'est de l'eau, Iris."
+    iris colere "J'en sais rien, moi, ça pourrait être n'importe quoi. Sens-le au moins !"
+    "Elias prend le gobelet et le sent. Mara se met à rire."
+    elias fatigue "C'est du café. Ah, c'est dégueulasse."
+    mara taquin "Mais le bois pas !"
+    elias fatigue "Je l'ai pas bu..."
+    ryn colere "On commence quand ? Ça fait un quart d'heure que j'attends ici."
+    tomas raison "Il reste quelques minutes. J'ai justement une question sur la version du texte qu'on a reçue ce matin."
+    ryn colere "Non, attends. Tu vas pas nous refaire le coup de la dernière fois. On a tous le même texte, on sait de quoi on parle."
+    elen inquiet "Moi, je l'ai pas lu en entier. Je pensais qu'on allait en parler ensemble."
+    sael neutre "Alors laisse Tomas terminer."
+    "Tomas fait défiler son document. Je profite du silence pour boire un peu d'eau."
+    iris inquiet "Noam, ça va mieux depuis ce matin ?"
+    noam fatigue "Un peu. J'ai encore la tête qui tourne quand je me lève trop vite, mais ça va."
+    iris reflechit "Reste assis, alors. Et si t'as besoin de sortir cinq minutes, tu me le dis."
+    lysa reflechit "Il est capable de demander lui-même, tu sais."
+    iris colere "Je lui parle, à lui."
     play sound sfx_announce
     $ hideGroup()
     show screen kami_broadcast_ui
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 1.0
-    kami "VOILÀÀÀ ! Douze représentants, douze avis et déjà plusieurs menaces avant l'ouverture. Vous êtes efficaces aujourd'hui."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Vous devez décider si les dispositifs de brouillage peuvent être possédés, fabriqués et utilisés librement, dans les limites des autres Commandements."
+    kami "Bonjour, mes petits représentants ! Je vois que vous êtes tous là. Même Elias, qui a encore du café sur le menton."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Il faut l'unanimité. Un seul vote contraire, une seule petite main qui tremble, et les interdictions restent en place."
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Je vous laisse débattre. Dites tout ce que vous n'oserez plus vous dire après le résultat."
+    kami "Aujourd'hui, vous vous prononcerez sur la libre possession, fabrication et utilisation des dispositifs de brouillage, dans les limites des autres Commandements."
+    kami "Comme d'habitude, il suffit d'un vote contre pour que le texte soit rejeté. Les abstentions ne bloquent pas son adoption et vos bulletins restent secrets."
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami "Je vous laisse en discuter. Essayez de ne pas me rappeler toutes les deux minutes, je suis occupée."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_world_decline.mp3" fadein 1.0
@@ -489,74 +483,70 @@ label _12_0_1_1_ATTENTE_VOTE:
         ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
-    mara stress "Moi, c'est oui. J'en ai marre de baisser la voix jusque dans ma salle de bain."
-    julian taquin "La liberté de tes conversations avec toi-même mérite effectivement notre mobilisation."
-    mara taquin "Tu veux que je te raconte ce que j'y fais ?"
-    julian surpris "Non merci !"
-    elen inquiet "Je veux pouvoir parler dans ma chambre sans me demander si Kami garde chaque mot. C'est tout."
+    mara stress "Bon, je vous préviens, moi je vais pas négocier ma salle de bain. J'ai pas envie qu'elle puisse me regarder quand je me douche."
+    elen inquiet "Même quand on parle... Hier, j'étais dans ma chambre et je me suis surprise à chuchoter. J'étais toute seule, en plus."
     $ unlock_dossier_arg("p4_intimite")
-    iris reflechit "Ce qui m'intéresse, c'est ce qu'elle détecte encore quand un brouilleur tourne. Le signal ? La consommation ? Une anomalie dans son propre réseau ?"
-    ryn colere "C'est pas un examen sur Kami, Iris."
-    iris colere "Non, c'est exactement le problème ! Si elle voit encore le brouilleur, on doit savoir ce qu'il cache vraiment."
-    kael triste "Il cache assez pour qu'on ne voie pas qui est entré dans ma chambre."
-    "Elias pose son gobelet vide."
-    elias reflechit "Ouais. Si quelqu'un entre pendant que ça tourne, on fait quoi ? On attend sept jours ?"
-    nyra raison "Elias, je comprends que tu veuilles qu'on puisse identifier quelqu'un qui entre dans une chambre. Mais on peut chercher une solution sans donner à Kami accès à tout ce qu'on fait chez nous."
-    $ unlock_dossier_arg("p4_preuves")
-    ryn colere "Et tu proposes quoi ? Qu'on laisse Kami fouiller nos chambres dès qu'il manque une chaussette ?"
-    kael colere "Il ne manque pas une chaussette. On m'a pris la photo de ma sœur."
+    iris reflechit "Ce que j'aimerais bien savoir, c'est si Kami détecte quand on utilise un brouilleur. Elle perd les images, d'accord, mais est-ce qu'elle sait exactement à quel moment ça arrive ?"
+    mara agace "Iris, qu'est-ce que ça change pour ma salle de bain ?"
+    iris desaccord "Bah, si elle peut repérer l'appareil, c'est pas la même chose que de disparaître complètement de son réseau."
+    elias reflechit "Pour les images, on sait déjà qu'il y a un délai. On l'a vu avec Kael."
+    kael fatigue "Sept jours. Et je suis toujours en train d'attendre."
+    "Mara s'appuie contre la table. Elle ne répond pas tout de suite."
+    kael calme "Je vous demande pas de voter contre. Mais si quelqu'un avait pris autre chose que ma photo, quelque chose de dangereux, on serait au même point aujourd'hui."
     $ unlock_dossier_arg("p4_voleur")
-    sael mefiant "Ryn, arrête. Personne n'a dit que ce vol n'était pas grave."
-    tomas raison "Même si le texte passe, le délai d'accès reste de sept jours. Les images sont bloquées, pas détruites. Enfin... normalement."
+    ryn colere "C'est pas parce qu'il y a un voleur qu'on doit retirer les brouilleurs à tout le monde. Et puis t'avais fermé ta porte, non ?"
+    kael triste "Oui, Ryn. Je l'avais fermée."
+    noam reflexion "On devrait plutôt chercher comment quelqu'un est entré. Même si on enlève les brouilleurs demain, on sait toujours pas comment il a fait. Et si c'était la serrure ?"
+    kael calme "J'ai vérifié le verrou. Je veux bien regarder avec toi, mais j'ai rien trouvé."
+    elias reflechit "Je peux venir aussi. Il y a peut-être un historique local, je sais pas."
+    tomas raison "Pour le vol, on peut continuer à chercher. Pour le vote, je voudrais être sûr que tout le monde comprend que les autres Commandements continueront de s'appliquer."
+    nyra raison "Les preuves sont une question différente. Il est possible de rechercher les auteurs d'une infraction sans enregistrer en permanence la vie privée de tout le monde."
+    $ unlock_dossier_arg("p4_preuves")
+    elias fatigue "Mais si on peut pas les récupérer tout de suite, qu'est-ce qu'on fait pendant les sept jours ? On demande gentiment au type d'attendre ?"
+    tomas raison "C'est bien sept jours pour accéder aux images bloquées. Elles ne sont pas détruites."
     $ unlock_dossier_arg("p4_delai")
-    julian taquin "Sept jours ? Mon prochain discours aura déjà été remplacé par deux autres."
-    lysa blase "On peut commencer dès maintenant."
-    noam reflexion "Et les couloirs ? Les brouilleurs bloquent aussi les images dehors ?"
-    iris inquiet "Noam, pourquoi tu demandes ça ?"
-    noam fatigue "Pour rien. Laissez tomber."
-    lysa blase "Soit tu poses ta question, soit tu arrêtes de nous demander de la deviner."
-    noam inquiet "J'ai dit laissez tomber."
-    "Elle ne répond pas. Son regard reste posé sur moi un instant de trop."
-    ryn colere "J'en ai marre de demander la permission pour fermer ma propre porte !"
-    sael neutre "Moi aussi. Ça n'efface pas ce qui est arrivé à Kael."
-    noam inquiet "Et si quelqu'un se sert déjà de ces appareils pour entrer dans nos chambres ?"
-    mara stress "Noam..."
-    noam colere "On en parle depuis des jours et on n'a toujours rien trouvé ! Pas une trace !"
-    nyra raison "Noam, rien ne nous permet encore de dire que les brouilleurs ont servi à ça. J'aimerais qu'on ne parte pas de cette hypothèse pour décider du vote."
-    "Nyra parle sans hausser le ton. Je l'entends quand même comme un reproche."
-
-
+    sael mefiant "Sept jours, ça peut être trop long. Si quelqu'un disparaît, je veux pouvoir agir le jour même."
+    ryn colere "Tu vas pas te mettre à défendre Kami, toi aussi ?"
+    sael determine "Je parle de retrouver quelqu'un, Ryn. Tu m'as très bien comprise."
+    noam reflexion "Et les couloirs ? Si le brouilleur est dans la chambre, ça ne devrait pas empêcher de voir quelqu'un sortir dans le couloir, si ?"
+    kael calme "Pas forcément. Ça dépend du dispositif et de sa portée. Il faudrait mesurer."
+    iris inquiet "Pourquoi ? T'as remarqué quelque chose ?"
+    noam hesitation "Je voulais juste savoir. On parle beaucoup des chambres, mais on y entre bien par quelque part."
+    lysa reflechit "Ouais..."
+    "J'aurais pu leur parler des images à ce moment-là. Kael avait déjà assez de soucis avec les siennes et je ne savais pas comment lui expliquer ce que j'avais vu."
+    tomas inquiet "Je voudrais aussi qu'on évite de s'engager devant les autres. On va finir par voter pour ne pas vexer quelqu'un."
+    ryn colere "Si t'as un avis, tu peux le dire, Tomas. Je vais pas te frapper."
+    tomas raison "Je sais. C'est pas ce que je voulais dire."
     call play_stat_dialogue("j12") from _call_play_stat_dialogue_11
-    iris reflechit "Kael a déjà demandé les archives. On sait pourquoi elles sont bloquées."
-    kael fatigue "Je sais surtout qu'on me demande d'attendre."
-    noam reflexion "Et les couloirs, eux..."
-    "Je m'interromps. Lysa me regarde."
-    lysa reflechit "Quoi, les couloirs ?"
-    noam fatigue "Rien. Continuez."
-    lysa blase "Ouais. Encore rien."
-    ryn colere "Je vote pour. Je vais pas demander à une caméra la permission d'aller pisser."
-    mara taquin "Ça te ferait pas de mal de demander la permission avant certaines choses."
-    ryn colere "QUOI, ENCORE ?!"
-    call kd_vn_reaction("ryn", "colere", "#ff9c55")
-    sael determine "On peut vouloir garder les brouilleurs et admettre qu'ils ont peut-être servi à quelqu'un. Les deux sont vrais."
-    elias reflechit "Voilà. C'est ça que j'essayais de dire."
-    iris taquin "En beaucoup moins clair."
-    elias fatigue "Je sais."
-    "Les voix se recouvrent. Chacun défend sa chambre, sa peur, son vol. Personne ne parle de la même chose."
-    noam inquiet "Et si quelqu'un se sert des brouilleurs pour nous faire du mal ?"
-    "La question m'échappe plus sèchement que je ne le voudrais."
-    julian inquiet "Alors on cherche qui. On ne rend pas nos chambres à Kami parce que l'un de nous pourrait mal agir."
-    noam reflechit "Et si c'est déjà arrivé ?"
-    iris inquiet "Noam..."
-    kael triste "Quelqu'un est déjà entré. Ma photo a disparu."
-    mara stress "Et le dessin de Juliette aussi."
-    lysa reflechit "Personne n'a encore prouvé que les brouilleurs avaient servi à ces vols."
-    "Elle dit ça en me regardant. Je détourne les yeux."
-    nyra raison "On va continuer à chercher vos affaires, tous les deux. Mais je refuse qu'on décide que les brouilleurs sont responsables simplement parce qu'on n'a rien trouvé d'autre."
-    "Elle a raison. C'est précisément ce qui m'énerve."
+    $ j12011_debate_first = getattr(store, "_stat_choice_id", "neutral")
+    if j12011_debate_first == "risque":
+        elias reflechit "Merci. J'arrive pas à expliquer ça sans qu'on croie que je veux des caméras dans les toilettes."
+        mara stress "C'est surtout que personne nous dit ce qu'on ferait à la place."
+        noam reflexion "J'ai pas de solution toute faite. Mais je préfère qu'on se pose la question maintenant plutôt que le jour où quelqu'un aura vraiment besoin d'aide."
+    elif j12011_debate_first == "prive":
+        elen inquiet "Même pour appeler quelqu'un, sur Terre, j'aurais besoin de savoir que personne n'écoute."
+        noam neutre "Oui. Et on devrait pas avoir à raconter ce qu'on veut faire en privé pour que les autres acceptent de nous laisser tranquilles."
+        kael fatigue "Je suis d'accord avec ça. Pour moi aussi, ma chambre, c'est important."
+    elif j12011_debate_first == "nuance":
+        elias reflechit "Ah, oui. Bloquées, pas effacées. J'avais oublié la différence."
+        noam reflexion "C'est pas un détail. Dans un cas, on peut encore espérer trouver quelque chose. Dans l'autre, non."
+        "Je regrette d'avoir dit ça aussi vite. Iris me regarde."
+    else:
+        noam fatigue "On s'engueule alors que je suis même pas sûr qu'on ait des avis si différents. Kael veut retrouver sa photo, Mara veut être tranquille. On pourrait commencer par voir ce qui les gêne vraiment."
+        mara stress "Bah, moi j'ai été assez claire."
+        tomas raison "Oui. Laisse-moi juste reprendre le texte."
+    "Tomas essaie de retrouver le paragraphe sur sa tablette. Il remonte trop loin et se met à faire défiler le document dans l'autre sens."
+    julian hesitation "Passe-la-moi, je l'ai sous les yeux."
+    tomas inquiet "Non, c'est bon, je l'ai."
+    ryn fatigue "Mais on va vraiment lire les douze pages ?"
+    sael mefiant "Si tu l'avais lu avant, tu saurais qu'il n'y en a que trois."
+    ryn colere "Je l'ai lu !"
+    "Je regarde Kael. Il n'a pas touché à son gobelet depuis le début. J'ai envie de lui parler du couloir, mais Ryn vient de relancer la dispute."
+    noam inquiet "Attendez, je voudrais quand même revenir sur ce qu'a dit Elias. Si quelqu'un peut nous faire du mal et qu'on ne s'en rend compte que sept jours plus tard..."
+    lysa reflechit "Noam, on peut pas partir du principe que c'est déjà arrivé. Tu sais quelque chose ou tu nous demandes juste d'imaginer ?"
+    noam hesitation "Non, c'est... C'est une question."
+    "Elle me regarde encore un moment. Je baisse les yeux vers ma tablette."
     jump _12_0_1_1_DEBAT_VOTE
-
-    # Durée : 3m40 + choix statistique
 
 
 label _12_0_1_1_DEBAT_VOTE:
@@ -566,20 +556,20 @@ label _12_0_1_1_DEBAT_VOTE:
     scene bg_diffusion_champagne at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
     play music "music/bgm_system_override.mp3" fadein 0.8
-    kami "STOP. Stop, stop, stop. Douze personnes qui parlent de liberté en même temps, c'est exactement le contraire de la liberté."
+    kami "Toc toc ! J'ai fini ce que j'avais à faire. Et vous, toujours pas ?"
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Vous tournez en rond. Alors je vous prête un arbitre. Neutre. Impartial. Programmé par mes soins, évidemment."
+    kami "Je vous ai préparé un petit exercice. Trois manches, toutes en rapport avec votre vote. Il n'y a aucun risque pour vos personnes, même si vous perdez."
     scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Je vous présente {k}PARADOX{/k}. Il défend la liberté ET la sécurité. Il n'a aucun avis. Il a juste toutes vos contradictions."
+    kami "Voici {k}PARADOX{/k}. Je lui ai donné les arguments que vous utilisez pour défendre votre intimité et ceux que vous utilisez pour justifier la surveillance."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Et comme Noam a tellement de choses à nous dire aujourd'hui, c'est lui qui va l'affronter."
+    kami "Noam, à toi de jouer !"
     $ bc_show("noam", "surpris")
-    noam surpris "Pourquoi moi ?"
+    noam surpris "Hein ? Pourquoi moi ? On était en train de discuter."
     $ bc_hide()
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Parce que tu es le seul ici à ne pas savoir ce que tu penses. Les autres regarderont. Et jugeront. Ils adorent ça."
+    kami "Tu as l'air d'avoir beaucoup de mal à choisir. Et tu interromps régulièrement tes camarades pour ne rien leur dire. Alors je vais t'aider."
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Trois manches. À la fin, PARADOX dira de quel côté tu penches. Il ne ment jamais. Il te ressemble beaucoup trop pour ça."
+    kami "Les autres pourront regarder. Ne vous inquiétez pas, votre vote se fera toujours après, comme prévu."
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -592,13 +582,17 @@ label _12_0_1_1_DEBAT_VOTE:
         ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
-    "Le centre de la table s'allume. Un hexagone se déplie au-dessus de nous, moitié cyan, moitié ambre. Au milieu, un œil s'ouvre."
-    ryn colere "Super. Un juge avec un œil géant. Elle cherche même plus à être subtile."
-    julian taquin "Je trouve la mise en scène plutôt réussie, moi."
-    lysa blase "Noam. Si t'as pas envie, dis-le."
-    noam fatigue "Elle va pas me laisser le choix."
-    lysa reflechit "Ouais. Mais t'as le droit de le dire."
-    "Je pose les mains sur la console. Elle est tiède, comme si quelqu'un venait de la quitter."
+    "Un hexagone apparaît au centre de la table. Il y a un œil dedans. Il me suit quand je décale ma chaise."
+    ryn colere "Elle est sérieuse ? On doit regarder Noam jouer à un truc maintenant ?"
+    iris reflechit "Attends, je veux voir comment il fonctionne."
+    noam fatigue "Tu veux prendre ma place ? Je te la laisse."
+    iris inquiet "Ah non. Elle t'a choisi, toi."
+    mara taquin "T'as même pas essayé de refuser."
+    noam desaccord "Et vous, vous allez faire quoi ? Me regarder rater ?"
+    elen inquiet "On peut t'aider, non ?"
+    julian hesitation "Je pense qu'il vaut mieux éviter de lui crier tous en même temps ce qu'il doit faire."
+    "Je rapproche la console. Le bouton de départ est déjà allumé."
+    noam fatigue "Bon, d'accord. Mais si je défends un argument, ça veut pas dire que je suis d'accord avec tout ce que la personne a dit."
     call j12_paradox_begin from _call_j12_paradox_begin
     call j12_paradox_phase1 from _call_j12_paradox_phase1
     $ j12011_p1 = _return
@@ -612,31 +606,48 @@ label _12_0_1_1_DEBAT_VOTE:
         ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
-    "L'œil se fissure sur toute sa hauteur. Il continue quand même à me regarder."
     if j12011_p1["sec"] > j12011_p1["lib"] + 1:
-        ryn colere "T'as gardé tous les arguments sécurité. Évidemment."
-        kael calme "Il a gardé le mien aussi. Celui sur la photo."
-        ryn colere "C'était pas une attaque contre toi, Kael."
-        kael fatigue "Je sais. Mais c'était quand même ma sœur."
+        ryn colere "T'en as gardé pas mal, des arguments pour les caméras. Je pensais que t'en avais marre, de Kami."
+        noam fatigue "J'en ai marre. Ça veut pas dire que je veux qu'on puisse entrer chez moi sans que personne ne le sache."
+        elias reflechit "Ouais, c'est ça. J'aimerais bien qu'on puisse vérifier au moins qui est passé dans le couloir."
+        mara stress "Mais pourquoi vous partez tous du principe qu'il faut enlever ce qu'on a dans les chambres ?"
+        noam reflexion "C'est justement ce que j'essaie de comprendre. Si on retire les appareils, au moins on aura des images tout de suite, non ?"
+        kael calme "Dans les chambres, oui. Si rien d'autre ne bloque la consultation."
+        tomas inquiet "Je pensais qu'on aurait le temps de retrouver les preuves, même avec le délai. Je suis moins certain maintenant."
+        ryn colere "Tomas, te laisse pas embarquer là-dedans."
+        tomas raison "Je réfléchis, Ryn."
     elif j12011_p1["lib"] > j12011_p1["sec"] + 1:
-        ryn rire "Ha ! Enfin quelqu'un qui comprend."
-        kael triste "Tu as rejeté « une photo a disparu ». Elle a pas disparu toute seule, Noam."
-        noam hesitation "C'était pas contre toi."
-        kael fatigue "Ouais. Ça l'est jamais."
+        ryn rire "Voilà ! Tu vois, quand tu dois choisir pour toi, c'est quand même pas pareil."
+        kael triste "Je comprends ce que tu veux. J'aimerais juste pouvoir récupérer ma photo."
+        noam reflexion "Kael, je voudrais pas que tu sois obligé de faire surveiller ta chambre pour qu'on prenne ton vol au sérieux. C'est à nous de chercher avec toi."
+        kael calme "C'est gentil, mais je veux pas que vous veniez tous fouiller chez moi non plus."
+        elias reflechit "On pourrait regarder les accès depuis la maintenance. Sans entrer dans les chambres."
+        noam neutre "Voilà. On commence par ça. Et si on trouve rien, on se revoit, on cherche autre chose. On n'est pas obligés de régler ça en supprimant les brouilleurs."
+        tomas raison "Ça me paraît raisonnable. Je veux bien aider aussi, Kael."
+        kael fatigue "D'accord. Pas tous à la fois, par contre."
     else:
-        mara taquin "Il a tout pris. Les deux camps. Le genre de mec qui commande une pizza moitié-moitié."
-        iris taquin "Ou le genre qui réfléchit avant de choisir."
-        mara taquin "C'est ce que je dis. Il est chiant."
+        mara taquin "T'as réussi à finir sans choisir ? Je croyais que c'était le but du truc."
+        noam fatigue "Je sais. Mais y avait des trucs qui me semblaient vrais des deux côtés."
+        iris reflechit "Normal. On peut très bien vouloir des preuves et de l'intimité."
+        elias reflechit "Ouais, sauf que le texte, lui, on peut pas le couper en deux."
+        noam reflexion "Justement. Si on garde les brouilleurs, il faut qu'on fasse autre chose pour éviter de laisser Kael attendre tout seul. Je veux bien commencer par les accès."
+        kael calme "T'as pas besoin de me promettre ça devant tout le monde."
+        noam hesitation "Je sais. Désolé."
     if j12011_p1["clue"]:
-        think "Un fragment du noyau tombe dans un dossier qui s'ouvre sur le côté de l'écran. Un indice."
+        "Un dossier supplémentaire apparaît sur la console. Je l'ouvre, mais son contenu est encore verrouillé."
     else:
-        think "Trop lent. Le noyau a encaissé, mais il n'a rien lâché."
-
-    "L'hexagone se replie. Deux grilles apparaissent à sa place."
-    tomas inquiet "Une bataille navale ? Sérieusement ?"
-    iris reflechit "Regarde sa grille. Il voit déjà tes bateaux."
-    elias reflechit "Il triche, quoi."
-    julian taquin "Il « dispose d'informations privilégiées ». C'est plus élégant."
+        "La console passe à la manche suivante. J'aurais bien aimé avoir une minute de plus."
+    "Deux grilles apparaissent. Je reconnais le jeu avant d'avoir fini de lire les instructions."
+    tomas surpris "De la bataille navale ?"
+    elen rire "Oh, j'adore ça ! Enfin, la version sur papier, normalement."
+    julian taquin "Elen, tu places tous tes bateaux sur les bords ?"
+    elen surpris "Non ! Enfin, ça dépend."
+    mara taquin "Pourquoi tu lui demandes ça ? Tu veux jouer contre elle après ?"
+    iris reflechit "Regardez. Lui, il voit déjà où sont les bateaux de Noam."
+    elias fatigue "Ah. Bon bah, c'est pas la même partie."
+    noam desaccord "Et moi, faut que j'utilise ses options si je veux avoir les mêmes informations ?"
+    nyra raison "Ou que tu acceptes de jouer avec moins d'informations. Je suppose qu'elle veut observer ce que tu fais."
+    noam fatigue "D'accord. Évitez de me dire où tirer, j'ai déjà assez de trucs à lire."
     call j12_paradox_phase2 from _call_j12_paradox_phase2
     $ j12011_p2 = _return
 
@@ -650,31 +661,52 @@ label _12_0_1_1_DEBAT_VOTE:
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
     if j12011_p2["uses"]["camera"] > 0:
-        ryn colere "T'as allumé ses caméras pour gagner une partie de bataille navale ?!"
-        noam desaccord "C'était un jeu, Ryn."
-        elias fatigue "Ouais. Le jeu de Kami."
+        ryn colere "T'as utilisé ses caméras ! Elle te donne un avantage et tu le prends direct."
+        noam desaccord "Ryn, j'essayais de gagner. Il voyait déjà ma grille, je voulais au moins avoir une chance."
+        lysa reflechit "Je comprends. Mais si c'était une vraie caméra et qu'elle te montrait la chambre de Mara ?"
+        noam hesitation "C'est pas la même chose. Là j'avais besoin de savoir où étaient ses bateaux."
+        mara stress "Et chez moi, tu chercherais quoi ?"
+        noam fatigue "Rien ! Je voudrais pas regarder chez toi pour le plaisir. S'il y avait eu un vol et qu'on savait à quelle heure, là oui, j'aimerais bien vérifier."
+        elias reflechit "Ça, ça me va. Si on pouvait récupérer uniquement ce dont on a besoin..."
+        nyra raison "Le texte ne nous garantit pas cet usage limité. Il faut en tenir compte."
+        noam reflexion "Oui. Je me rends compte que j'ai pas envie de lui donner toutes les images juste parce que j'en cherche une."
     elif j12011_p2["used"] == 0 and j12011_p2["win"]:
-        iris sourire "Sans rien activer. Il voyait tout et t'as gagné quand même."
-        noam fatigue "J'ai surtout eu de la chance."
-        sael mefiant "Ou il voulait te montrer que c'était possible."
+        elen rire "T'as gagné ! J'étais sûre que le dernier était dans le coin."
+        iris sourire "Sans activer un seul avantage. Pas mal."
+        noam fatigue "J'ai eu du bol sur deux tirs. Enfin, trois, peut-être."
+        ryn rire "Et ça prouve qu'on n'a pas besoin de tout savoir."
+        noam reflexion "Ça prouve surtout qu'on peut essayer autrement. Si on avait demandé à Kael de nous laisser regarder toutes ses affaires pour trouver la photo, ça aurait été facile, mais franchement..."
+        kael calme "J'aurais refusé."
+        noam neutre "Voilà. Alors on cherche les accès, on compare les heures. Même si ça nous prend plus de temps."
+        tomas raison "Je veux bien qu'on essaie cette méthode avant de renoncer aux brouilleurs."
     elif j12011_p2["used"] == 0:
-        tomas inquiet "Tu n'as rien activé. Il voyait tout, toi rien. C'était perdu d'avance."
-        noam fatigue "Je sais."
-        lysa reflechit "Tu savais, et t'as quand même refusé."
+        tomas inquiet "Ça t'a pas aidé de refuser les avantages."
+        noam fatigue "Non. J'ai cru que j'allais pouvoir m'en sortir, mais j'ai passé la moitié de la partie à tirer à côté."
+        elias reflechit "Tu pouvais juste prendre les caméras une fois."
+        noam reflexion "Ouais. Mais ça me faisait chier de lui donner ce qu'elle voulait. Et franchement, si je pouvais recommencer, je saurais toujours pas quoi faire."
+        lysa reflechit "Au moins, t'as essayé. Le jeu était pas équitable."
+        noam hesitation "C'est ce qui me gêne. Je veux pas devoir accepter un truc parce que Kami a décidé que j'allais perdre autrement."
+        elias fatigue "Je comprends. Enfin, je suis pas convaincu que ça suffise dans la vraie vie."
     else:
-        mara taquin "Un petit tir par-ci, un petit déplacement par-là... Tu prends vite le pli."
-        noam desaccord "J'avais pas trop le choix."
-        lysa blase "C'est ce que tout le monde dit après."
+        mara taquin "T'as fini par utiliser ses trucs, quand même."
+        noam fatigue "Oui. J'ai vu qu'il restait plus beaucoup de bateaux et j'ai tenté autre chose."
+        iris reflechit "Tu n'as pas forcément besoin des caméras pour utiliser les autres avantages."
+        noam reflexion "C'est ça. On parle comme si on pouvait soit tout regarder, soit rien faire. Mais si on peut sécuriser les portes, chercher les accès ou s'entraider, on devrait au moins en discuter."
+        sael neutre "Je serais prête à regarder ces possibilités. Mais pas à les présenter comme des garanties avant de les avoir testées."
+        noam neutre "D'accord."
     if not j12011_p2["win"]:
-        think "Défaite. Le noyau ricane presque. Il garde son indice pour la dernière épreuve."
-
-    "La table affiche un plan. Six salles, un corps au milieu de la cafétéria. Autour, cinq jetons avec nos visages."
+        "Le dossier de l'épreuve suivante s'affiche sans l'historique des déplacements."
+    "Elen me demande si elle peut regarder la dernière grille. Je tourne un peu la console vers elle, puis l'écran change. Il y a un corps sur le plan."
+    elen inquiet "Oh... c'est quoi, ça ?"
     $ close_up("julian")
-    julian surpris "Pourquoi mon visage est dans sa simulation de meurtre ?!"
-    mara taquin "Parce que t'as une tête de suspect. Ça se voit depuis le premier jour."
-    ryn colere "Et moi ? Je suis là aussi !"
-    iris colere "C'est Kami. Elle met nos têtes partout pour qu'on se regarde de travers. Ça veut rien dire."
-    think "Ou elle veut voir lequel je soupçonne en premier."
+    julian surpris "Attendez. Pourquoi j'ai ma photo à côté du cadavre ?"
+    mara taquin "Regarde, j'y suis aussi."
+    julian hesitation "Oui, je vois très bien. Ça ne me rassure pas."
+    ryn colere "On va encore avoir droit à une histoire de meurtre ?"
+    iris reflechit "C'est une simulation. Les salles ne correspondent même pas au vrai plan de la station."
+    "Je lis le constat médical. Cette fois, personne ne me demande de tourner la console."
+    noam reflexion "Je vais devoir retrouver où ils étaient. Vous pouvez me laisser lire les indices ?"
+    kael calme "Vas-y."
     call j12_paradox_phase3 from _call_j12_paradox_phase3
     $ j12011_p3 = _return
 
@@ -687,10 +719,30 @@ label _12_0_1_1_DEBAT_VOTE:
         ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
-    julian colere "Une ceinture ?! Je n'ai jamais porté de ceinture gravée de ma vie !"
-    mara taquin "T'en as trois. Je les ai vues dans ta chambre."
-    julian surpris "Qu'est-ce que tu faisais dans ma chambre ?!"
-    mara taquin "Ah. Bonne question. On en parle après le vote ?"
+    julian colere "Je proteste. Je n'ai même pas de ceinture avec mon initiale."
+    mara taquin "T'as une boucle avec un J, je l'ai vue."
+    julian surpris "Où ça ?"
+    mara stress "Dans tes affaires... Enfin, non, attends. C'était peut-être la boucle de ton sac."
+    julian colere "Mais pourquoi tu regardes dans mes affaires ?!"
+    mara agace "Il était ouvert, ton sac ! Tu l'avais laissé sur le canapé."
+    "Julian récupère sa tablette et vérifie son sac. Mara le regarde faire."
+    noam fatigue "Julian, c'est pas toi. C'est un personnage avec ta photo."
+    julian hesitation "Je sais, merci. C'est tout de même assez désagréable de regarder ça."
+    tomas raison "Au moins, on a pu éliminer les autres personnes avec les indices."
+    if len([n for n in j12011_p3.get("opened", []) if n > 2]) > 0:
+        noam reflexion "Les relevés de surveillance m'ont aidé. Je vais pas dire le contraire. Mais il y avait aussi des témoignages et des objets qui permettaient de vérifier les positions."
+        elias reflechit "Ouais, sans les relevés, j'aurais probablement mis plus de temps."
+        noam neutre "Moi aussi. La question, c'est ce qu'on accepte de faire pour les obtenir."
+    else:
+        noam reflexion "J'ai pas eu besoin de consulter les relevés de surveillance pour trouver la solution. Les témoignages et les objets suffisaient."
+        kael calme "Dans le jeu, oui. Dans ma chambre, je n'ai pas tous ces indices."
+        noam hesitation "Je sais. Je te dis pas qu'on va trouver aussi facilement. Mais je veux pas qu'on arrête de chercher parce qu'une caméra nous manque."
+    if j12011_p3.get("hints", 0) > 0:
+        noam fatigue "Et j'ai eu un peu d'aide pour placer les gens, aussi. Tout n'était pas évident."
+    nyra raison "Ce qui me gêne, c'est que Kami a choisi ce qui était accessible et ce qui ne l'était pas. Elle aurait très bien pu écrire une enquête impossible à résoudre sans surveillance."
+    iris reflechit "Ou l'inverse."
+    noam reflexion "Oui. On savait même pas si elle nous donnait tous les éléments avant de commencer."
+    "Je repense au terminal du couloir. J'aurais préféré que cette histoire-là soit aussi simple."
     call reactions([("julian", "surpris"), ("ryn", "colere"), ("elen", "inquiet")]) from _call_kd_reactions_12_paradox
     call j12_paradox_verdict from _call_j12_paradox_verdict
 
@@ -701,26 +753,19 @@ label _12_0_1_1_DEBAT_VOTE:
     show screen kami_broadcast_ui
     play music "music/bgm_system_override.mp3" fadein 0.8
     if j12011_wire_result == "security":
-        kami "SÉCURITÉ ! Noam veut garder mes yeux ouverts. Je suis touchée. Vraiment. Presque."
+        kami "D'après PARADOX, tu privilégies la sécurité, Noam. Je te montrerai le détail si tu veux vérifier."
         scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-        kami "Bien sûr, ce n'était qu'un jeu. Ça ne compte pas. Mais vous l'avez tous vu, alors ça compte un peu quand même."
-        scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-        kami "Ryn, respire. Ta porte est encore à toi. Pour l'instant."
+        kami "Oh, Ryn ! Tu fais une de ces têtes. Ce n'est pas encore un bulletin, tu sais."
     else:
-        kami "LIBERTÉ. Noam préfère les portes fermées. Quelle surprise venant de quelqu'un qui ne dort plus."
+        kami "D'après PARADOX, tu privilégies la liberté, Noam. Vous avez vu ? Je sais aussi accepter les mauvaises nouvelles."
         scene bg_diffusion_triste at adaptive_fullscreen with dissolve
-        kami "Je ne le prends pas personnellement. Je ne prends jamais rien personnellement. C'est très reposant."
-        scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-        kami "Gardez juste ce résultat en tête la prochaine fois que quelqu'un entrera dans une chambre. Ou dans un couloir."
+        kami "Je pensais pourtant avoir été très gentille avec toi."
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Le vrai vote, maintenant. Débattez. Je ne regarde pas. Enfin... vous savez bien que si."
+    kami "Vous avez encore quelques minutes avant l'ouverture du vote. Profitez-en."
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve
-    think "PARADOX a tranché. Moi, je ne sais toujours pas ce que j'ai vu dans ce couloir."
     jump _12_0_1_1_DEBAT_TRAITRE
-
-    # Durée : 3m10 + trois phases du procès (≈ 12 min)
 
 
 label _12_0_1_1_DEBAT_SECURITE:
@@ -777,103 +822,135 @@ label _12_0_1_1_DEBAT_TRAITRE:
         ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
         ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
     ])
-    mara stress "Bon. On a retourné le problème dans tous les sens. On vote ?"
-    tomas inquiet "Il reste deux précisions sur le texte. Peut-être trois."
-    ryn colere "Sérieusement, Tomas ?!"
-    tomas raison "Oui. Le texte ne dit pas clairement ce qu'on fait des dispositifs déjà installés."
-    elias fatigue "Oh, non. On va refaire l'épisode des campements."
-    elen inquiet "Ne dis pas ça..."
-    julian taquin "Je propose un amendement interdisant l'expression « déclaration préalable »."
-    iris desaccord "Julian, ferme-la une seconde."
-    "Tout le monde repart en même temps. Elen se mord la lèvre. Elias s'enfonce dans son fauteuil. Kael serre sa tablette contre la table."
-    think "Hier, ils étaient dans ma chambre. Aujourd'hui, je cherche lequel d'entre eux pourrait effacer une caméra."
-    "Je croise le regard de Lysa. Elle a déjà compris que je n'écoute plus."
-    lysa inquiet "Noam ?"
-    noam fatigue "..."
-    mara agace "De toute façon, on peut y passer trois jours, ça changera rien au..."
-    noam colere "ARRÊTEZ !"
+    "Tomas a laissé sa tablette ouverte sur le texte. Il se penche vers Kael, mais Ryn intervient avant qu'il puisse lui parler."
+    ryn fatigue "Bon. On a fait son jeu, on a vu son résultat. On vote ?"
+    tomas inquiet "J'aimerais bien être certain qu'on sait ce qu'on va faire si le texte passe. On ne va pas juste laisser les choses comme elles sont."
+    mara stress "On va continuer à chercher nos affaires. Ça fait une heure que je vous le dis."
+    elias reflechit "Oui, mais comment ? Si on trouve rien, on pourra pas revenir demain et dire qu'on a changé d'avis."
+    noam reflexion "Je crois qu'il faut arrêter de parler de tout ça en même temps. Enfin... je vais essayer de vous dire ce que j'en pense."
+    menu:
+        "Je veux qu'on garde les brouilleurs. On peut chercher autrement.":
+            $ j12011_debate_stance = "freedom"
+            noam reflexion "Kael, je comprends que tu veuilles voir les images maintenant. Moi aussi, j'ai besoin de vérifier quelque chose. Mais si on fait retirer tous les brouilleurs, demain on sera tous surveillés et on n'aura toujours pas récupéré nos affaires."
+            kael calme "Non, ça, c'est vrai."
+            noam neutre "Elias, tu peux m'aider à vérifier les accès avec lui ? Même si on doit y passer plusieurs heures. Je préfère essayer ça d'abord."
+            elias reflechit "Oui. On peut regarder. Si je trouve rien, je te le dirai, hein."
+            noam neutre "Bien sûr. Et Tomas, tu voulais qu'on se mette d'accord sur ce qu'on fait après le vote. On peut commencer par ça, non ?"
+            tomas raison "Oui... Ça me rassure déjà un peu. J'avais surtout peur qu'on laisse tomber après."
+            mara stress "Moi aussi je viendrai. Je veux retrouver le dessin."
+        "Je ne veux pas prendre le risque d'attendre sept jours si ça recommence.":
+            $ j12011_debate_stance = "security"
+            noam inquiet "Je suis désolé, Elen. Je sais ce que ça représente pour toi. Mais je suis en train de me demander ce qu'on fera si demain c'est pas une photo qu'on cherche. Si c'est quelqu'un."
+            elen inquiet "On peut appeler les autres, non ? Enfin, on est douze..."
+            noam reflexion "Et si on sait pas où la personne est passée ? J'aimerais au moins qu'on puisse vérifier tout de suite au lieu d'attendre. Je dis pas que Kami va tout régler, mais j'ai peur de ce qu'on pourrait rater."
+            elias reflechit "Je me dis la même chose depuis hier. J'ai juste pas envie de lui laisser accès à ma chambre."
+            ryn colere "Alors pourquoi tu l'écoutes ?!"
+            elias colere "Parce que ça m'inquiète aussi ! Je peux finir ?"
+            "Ryn se recule dans son siège."
+            tomas inquiet "Je comptais voter assez sereinement avant de venir. Là... je vais relire encore une fois les conditions."
+            noam fatigue "Je voudrais que vous y pensiez. C'est tout."
+        "Je veux qu'on décide sans faire comme si on avait toutes les réponses.":
+            $ j12011_debate_stance = "neutral"
+            noam reflexion "J'aimerais pouvoir vous dire qu'il faut garder les brouilleurs, ou les retirer, et que ça ira mieux. Mais on a pas de garantie dans les deux cas."
+            kael fatigue "Oui, on a compris."
+            noam hesitation "Attends, je voulais dire autre chose. On devrait pas se promettre que les caméras vont régler les vols. Et on devrait pas non plus se promettre que les brouilleurs sont sans risque. Il faut qu'on continue à chercher, quel que soit le résultat."
+            tomas raison "Ça, je suis d'accord. On peut au moins s'engager là-dessus."
+            elias reflechit "Je veux bien. Mais j'ai toujours pas résolu mon problème avec le vote."
+            noam fatigue "Moi non plus."
+    mara stress "Bon, pour le dessin, tu m'avais dit qu'on devait revoir les images..."
+    noam inquiet "Attends, Mara. Justement. Il y a quelque chose que je vous ai pas dit."
+    "Je pose ma tablette sur la table. Je cherche le dossier alors que je sais très bien qu'il n'y a rien à montrer."
+    iris inquiet "Qu'est-ce qu'il y a ?"
+    noam reflexion "Hier, je suis allé voir les images des caméras, près de l'infirmerie. Vous vous souvenez que je vous ai dit que j'avais cru voir quelqu'un dans le couloir ?"
+    kael calme "Oui."
+    noam inquiet "J'ai retrouvé l'heure. Enfin, à peu près. Et quand j'ai ouvert le fichier, il était marqué supprimé."
+    tomas surpris "Supprimé ? Pas inaccessible ?"
+    noam desaccord "Non. Supprimé. J'ai vérifié plusieurs fois. J'ai même demandé à Kami."
+    lysa reflechit "Et elle t'a dit quoi ?"
+    noam inquiet "Que ça venait d'un accès autorisé. Que c'était pas elle."
+    "Nyra pose sa tablette. Elias se tourne vers Kael."
+    elias reflechit "Un accès autorisé, ça peut être une console de maintenance. Il faudrait voir si..."
+    kael calme "Oui, il y a plusieurs accès possibles. Tu te souviens de l'heure exacte ?"
+    noam fatigue "Je vous la donnerai. Mais vous comprenez pourquoi ça me pose problème ? C'est pas bloqué pendant sept jours, c'est supprimé. Je pourrai pas vérifier."
+    nyra raison "Il faudrait d'abord vérifier que le message de Kami correspond bien à ce qui s'est passé. Et voir si une trace de la suppression existe toujours."
+    noam desaccord "Oui, mais... Ça a disparu juste à cet endroit, au moment où je suis passé."
+    julian inquiet "Noam, tu ne sais pas si c'est lié à toi."
+    noam inquiet "Je sais. Mais si quelqu'un l'a effacé exprès ?"
+    ryn fatigue "Bah, on cherche qui a accès aux caméras. T'aurais dû nous le dire avant, ça."
+    elen inquiet "Pourquoi tu nous l'as pas dit hier ?"
+    noam hesitation "Parce que je savais pas si j'avais vraiment vu quelqu'un. J'avais peur de raconter n'importe quoi."
+    iris inquiet "Tu aurais pu venir me voir."
+    noam desaccord "Je suis pas venu parce que j'avais pas envie que tu me demandes encore si j'avais bien dormi !"
+    iris colere "Je te demande ça parce que tu tiens à peine debout depuis deux jours ! Ça veut pas dire que je crois pas ce que tu racontes."
+    noam fatigue "Je sais. Laisse-moi finir, s'il te plaît."
+    "Elle ne dit plus rien. Je regarde Elias. Il a déjà ouvert une page sur sa tablette."
+    elias reflechit "Kael, je crois que je peux récupérer la liste des accès depuis..."
+    noam colere "Mais attendez ! Vous pouvez m'écouter deux minutes sans partir faire autre chose ?!"
     with vpunch
     play sound sfx_metal_clank
-    "Ma chaise heurte le sol derrière moi."
-    elen inquiet "Noam ?"
-    noam colere "Vous pouvez vous taire trente secondes ?!"
-    ryn colere "C'est littéralement le sujet du vote !"
-    noam colere "JE SAIS !"
-    iris inquiet "Noam, assieds-toi."
-    noam inquiet "Non. J'ai besoin de vous dire un truc."
-    sael mefiant "Alors parle. Mais arrête de crier sur tout le monde."
-    noam reflexion "Hier, j'ai consulté les caméras du couloir près de l'infirmerie. Le moment où j'ai cru voir quelqu'un."
-    julian hesitation "Et ?"
-    noam inquiet "Ils ont été supprimés."
-    "Ryn inspire pour répondre. Tomas parle avant lui."
-    tomas surpris "Supprimés ? Pas simplement indisponibles à cause du brouillage ?"
-    noam colere "SUPPRIMÉS. Le terminal l'a affiché."
-    kael inquiet "Tu es sûr de l'heure ?"
-    noam desaccord "J'ai vérifié !"
-    lysa reflechit "Et Kami t'a dit quoi ?"
-    noam inquiet "Que ça venait d'un accès autorisé. Pas d'elle."
-    "Nyra cesse enfin de prendre des notes."
-    mara stress "Un accès autorisé à bord de la station ?"
-    noam reflexion "Oui."
-    elias reflechit "Attends. Un accès autorisé, ça peut être une console de maintenance. Y en a plusieurs qui..."
-    noam colere "Tu crois que j'ai pas pensé à ça ?!"
-    elias colere "JE DEMANDE !"
-    "Il se raidit. Je viens de lui tomber dessus alors qu'il essaie seulement de comprendre."
-    noam fatigue "Désolé."
-    elias fatigue "Ouais."
-    nyra raison "Attends. Un segment a réellement été supprimé, ça mérite qu'on s'en occupe. Mais on n'a toujours pas le nom de la personne qui l'a fait."
-    noam inquiet "Je sais !"
-    ryn colere "Alors pourquoi tu nous regardes comme si l'un de nous avait fait le coup ?"
-    "Je regarde la table. Je n'ai pas de réponse qui ne les accuse pas."
-    iris inquiet "Noam, tu as encore mal à la tête ?"
-    noam colere "Arrête avec ça, Iris !"
-    iris colere "Je te pose une question !"
-    noam desespoir "Je sais même plus ce que j'ai vu ! Peut-être que y avait rien, peut-être que quelqu'un était vraiment là... et le seul truc qui pouvait me répondre a disparu !"
-    elen inquiet "Mais on peut chercher ensemble..."
+    "Je me lève trop vite et ma chaise tombe derrière moi."
+    elen inquiet "Noam..."
+    noam inquiet "Depuis hier, j'essaie de comprendre ce que j'ai vu. Je suis allé chercher des images, y en a plus. Et vous êtes là à parler de fichiers comme si c'était juste un problème de connexion."
+    elias colere "Je suis en train d'essayer de t'aider ! Qu'est-ce que tu veux que je fasse de plus ?"
+    noam fatigue "Rien. Je... désolé."
+    "Je n'arrive pas à m'asseoir. Je m'appuie sur la table."
+    sael mefiant "Noam, on t'écoute. Dis-nous ce que tu crains."
     call cutin("noam") from _call_kd_cutin_12_noam
-    noam colere "Et si c'était justement quelqu'un ici qui l'avait effacé ?!"
-    "Cette fois, personne ne répond."
+    noam colere "Et si c'était justement quelqu'un ici qui avait effacé les images ?! On est les seuls sur cette station avec Kami et les robots, non ?"
     pause 0.6
     call reactions([("mara", "stress"), ("ryn", "colere"), ("julian", "inquiet")]) from _call_kd_reactions_12_accusation
-    mara stress "Tu crois que c'est l'un de nous ?"
-    noam peur "J'en sais rien. C'est ça le problème."
-    ryn colere "C'est trop facile, ça. Tu balances un truc pareil et après tu sais pas ?"
-    sael determine "Ryn, recule."
-    ryn colere "Je suis assis !"
-    sael mefiant "Alors reste-le."
-    "Elen regarde autour de la table comme si quelqu'un allait lever la main."
-    julian inquiet "Il faut vérifier les accès. Mais on ne va pas choisir un coupable parce que Kami t'a poussé jusque-là."
-    noam colere "Tu crois que je m'amuse ?!"
-    julian colere "NON ! Je crois que tu vas mal et qu'elle s'en sert ! Et là, tu lui facilites le travail !"
-    "Julian se tait. Toute sa belle assurance a disparu."
-    kael calme "Les images de ma chambre sont bloquées sept jours. Celles du couloir ont été supprimées. Ce sont deux choses différentes."
-    noam fatigue "Je sais."
-    kael colere "Alors arrête de tout mélanger. Moi aussi, je veux une réponse."
+    mara stress "Tu parles de qui, là ?"
+    noam peur "Je sais pas. J'en sais rien."
+    ryn colere "Alors tu nous accuses tous ? C'est ça que tu veux dire ?"
+    noam inquiet "Non, je dis juste que c'est possible."
+    ryn colere "Tu viens de dire quelqu'un ici, Noam !"
+    sael determine "Ryn. Arrête de lui crier dessus."
+    julian inquiet "Il faut vérifier les accès. Mais tu viens de passer trois épreuves pendant lesquelles Kami t'a fait imaginer que tes camarades étaient des voleurs et des meurtriers."
+    noam colere "C'est pas à cause du jeu ! Les images, elles ont disparu hier !"
+    julian colere "Je sais ! Je te dis pas que tu mens ! Je te dis que tu peux pas passer d'un fichier effacé à l'idée que l'un de nous te veut du mal."
+    kael fatigue "Noam, moi aussi j'ai des images qui manquent. Les miennes sont bloquées, les tiennes supprimées. Si on veut trouver ce qui s'est passé, il faut qu'on garde ça en tête."
+    noam desaccord "Je suis au courant, Kael."
+    kael colere "Alors pourquoi tu me parles comme ça ? Je suis pas responsable de ce qui t'arrive."
+    "Je voulais lui répondre, mais il détourne la tête. J'ai mal au crâne."
     $ close_up("lysa")
-    lysa reflechit "Noam. Tu peux dire que t'as peur. T'as même de bonnes raisons."
-    lysa inquiet "Mais si tu nous regardes tous comme des coupables, on va finir par te répondre comme si on l'était."
-    noam fatigue "Je voulais juste savoir."
-    nyra raison "Noam, donne-moi ce qu'on a de concret. Un segment effacé, un accès que Kami dit autorisé, aucun nom. Si tu veux qu'on retrouve quelqu'un, il faut partir de là."
-    noam desaccord "Arrête avec tes listes, Nyra ! C'est de moi qu'on parle, là !"
-    "Nyra serre la mâchoire, puis se tait."
-    iris desaccord "Noam, ça suffit. Elle essaie de t'aider."
-    noam colere "J'ai pas besoin que tout le monde m'aide !"
-    "Ma voix se casse sur le dernier mot."
-    elen fatigue "D'accord..."
-    "Elen baisse les yeux. Ce matin, elle m'a proposé la moitié de son petit-déjeuner."
-    ryn fatigue "On a encore un vote."
-    tomas inquiet "Et... on doit toujours prendre une décision sur les brouilleurs."
-    noam fatigue "Alors votez."
-    iris inquiet "Noam..."
-    noam desaccord "Je veux juste sortir."
-    "Je pars avant que quelqu'un puisse répondre."
+    lysa reflechit "Noam, regarde-moi. Tu pensais à quelqu'un en particulier quand t'as dit ça ?"
+    noam peur "Non."
+    lysa inquiet "D'accord. Alors laisse-nous le temps de vérifier ce que tu viens de nous dire. Elias est déjà dessus."
+    noam fatigue "Et si y a rien ? Encore ?"
+    lysa inquiet "Je sais pas."
+    "Elen a remis ma chaise debout. Je ne l'avais même pas vue se lever."
+    elen inquiet "Viens t'asseoir. On peut attendre un peu avant de voter."
+    iris inquiet "Noam, tu veux que je sorte avec toi ?"
+    noam fatigue "Non. Je veux être tout seul. Désolé."
+    elen triste "Mais le vote..."
+    noam hesitation "Je sais. Je peux pas rester là."
+    "Je prends ma tablette. Je vois Tomas regarder l'heure, puis me regarder. Personne ne m'empêche de partir."
     jump _12_0_1_1_APRES_EXPLOSION
-
-    # Durée : 3m25
 
 
 label _12_0_1_1_APRES_EXPLOSION:
     stop music fadeout 1.0
+    # Vote secret : l'absence de Noam compte comme une abstention.
+    # La route historique ne comporte qu'un vote contre. Le dernier argument
+    # de Noam peut faire basculer le représentant encore hésitant.
+    python:
+        _j12_data = dict(getattr(store, "j12011_vote_data", None) or {})
+        _j12_paradox_result = _j12_data.get("paradox_result", _j12_data.get("result", getattr(store, "j12011_wire_result", None))) or "security"
+        _j12_margin = float(_j12_data.get("security", 0.0)) - float(_j12_data.get("freedom", 0.0))
+        if not _j12_data:
+            _j12_margin = 0.0 if _j12_paradox_result == "security" else -1.0
+        _j12_first_effect = {"risque": 1.0, "prive": -1.0, "nuance": -0.5}.get(j12011_debate_first, 0.0)
+        _j12_final_effect = {"security": 4.0, "freedom": -4.0}.get(j12011_debate_stance, 0.0)
+        _j12_vote_margin = _j12_margin + _j12_first_effect + _j12_final_effect
+        _j12_ballots = {sid: "yes" for sid in ("elias", "mara", "lysa", "julian", "iris", "tomas", "elen", "kael", "nyra", "ryn", "sael")}
+        _j12_ballots["noam"] = "abstain"
+        if _j12_vote_margin >= 0:
+            # Tomas ou Elias peut rester inquiet selon les arguments entendus.
+            _j12_swing = "elias" if j12011_debate_first == "risque" or j12011_debate_stance == "security" else "tomas"
+            _j12_ballots[_j12_swing] = "no"
+        j12011_wire_result = "security" if "no" in _j12_ballots.values() else "freedom"
+        _j12_data.update({"paradox_result": _j12_paradox_result, "result": j12011_wire_result, "debate_first": j12011_debate_first, "debate_stance": j12011_debate_stance, "vote_margin": _j12_vote_margin, "ballots": _j12_ballots, "yes": list(_j12_ballots.values()).count("yes"), "no": list(_j12_ballots.values()).count("no"), "abstain": list(_j12_ballots.values()).count("abstain")})
+        j12011_vote_data = _j12_data
     "Une chaise bouge derrière moi."
     elen inquiet "Je devrais peut-être..."
     sael neutre "Laisse-le respirer."
@@ -882,11 +959,9 @@ label _12_0_1_1_APRES_EXPLOSION:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_65
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Je marche trop vite et dois m'appuyer contre le mur au premier croisement."
-    think "J'ai parlé des images. Au moins, ça, je l'ai fait."
-    think "Et j'ai accusé tout le monde de quelque chose que je ne peux pas prouver."
+    think "J'aurais dû lui donner l'heure, à Elias. Il était en train de chercher et je lui ai crié dessus."
     noam fatigue "Merde..."
-    "Elias m'a aidé avec la ventilation. Elen voulait partager son petit-déjeuner. Julian vient de m'engueuler parce qu'il pense que Kami me manipule."
-    think "Et moi, je les ai tous mis dans la même case."
+    "Je sors ma tablette pour lui envoyer un message. Je ne retrouve même plus le fichier avec les heures. Je range la tablette."
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_66
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ current_period = "Soir"
@@ -894,9 +969,9 @@ label _12_0_1_1_APRES_EXPLOSION:
     "La chambre est comme je l'ai laissée. Je reste une seconde dans l'entrée avant de refermer."
     noam fatigue "Quel abruti..."
     "Je m'assieds au bord du lit. Sur la tablette, l'heure du vote passe sans moi."
-    think "Ils vont décider. Je ne sais même pas si j'ai encore le droit de leur en vouloir."
+    think "J'espère que Tomas a pu finir ce qu'il voulait dire. J'ai même pas attendu qu'ils ouvrent le vote."
     "J'ouvre la messagerie. Le nom d'Elen est en haut. Je n'écris rien."
-    "Je ne bouge pas."
+    "Je laisse la messagerie ouverte sur le lit."
     "Un frottement vient du conduit. Je lève les yeux d'un coup."
     pause 1.0
     "Le ventilateur accélère, puis reprend son rythme. Cette fois, je reconnais le bruit."
@@ -914,4 +989,4 @@ label _12_0_1_1_APRES_EXPLOSION:
     jump _13_0_1_1_0_REVEIL_CHAMBRE
 
     # Durée : 1m35
-    # Total estimé : 17m15 + exploration, choix statistique et procès PARADOX
+    # Durée variable selon les réponses du débat, l’exploration et PARADOX.
