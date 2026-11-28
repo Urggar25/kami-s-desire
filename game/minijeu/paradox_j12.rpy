@@ -1284,7 +1284,7 @@ screen px1_screen():
                         spacing 14
                         text (_("LIBERTÉ") if card.side == "lib" else _("SÉCURITÉ")) style "px_label" size 16 color side_color
                         if abs(t - card.t_hit) <= 0.40:
-                            text _("MAINTENANT") style "px_label" size 16 color "#77ffbb"
+                            text _("MAINTENANT") style "px_label" size 16 color ("#77ffbb" if abs(t - card.t_hit) <= 0.16 else PX_AMBER)
                     text kd_tr(card.text) style "px_title" size 30 xmaximum 370 substitute False
         else:
             $ age = t - card.t_done
@@ -1372,7 +1372,7 @@ screen px1_screen():
         xalign 0.5
         ypos 908
         spacing 18
-        for caption, accent in ((_("CLIC GAUCHE : DÉFENDRE"), PX_CYAN), (_("CADRE VERT : BON TIMING"), "#77ffbb"), (_("CLIC DROIT : REJETER"), PX_AMBER)):
+        for caption, accent in ((_("CLIC GAUCHE : DÉFENDRE"), PX_CYAN), (_("CADRE VERT : TIMING PARFAIT"), "#77ffbb"), (_("CLIC DROIT : REJETER"), PX_AMBER)):
             frame:
                 background Solid("#091a2bea")
                 padding (22, 8)
@@ -1442,8 +1442,7 @@ screen px2_grid(st, mine):
                 action (Function(st.click_mine, cell) if mine else Function(st.click_enemy, cell))
                 sensitive can_click
                 insensitive_background (PX_ASSETS + base)
-                if can_click and not shot:
-                    hover_background Fixed(PX_ASSETS + base, Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX2_CELL, PX2_CELL)))
+                hover_background (Fixed(PX_ASSETS + ("bs_cell_target.png" if hot and st.mode in ("hshot", "vshot") else "bs_cell_hover.png" if hot else base), Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX2_CELL, PX2_CELL))) if can_click and not shot else PX_ASSETS + base)
                 if shot:
                     add PX_ASSETS + ("bs_hit.png" if ship is not None else "bs_miss.png") xalign 0.5 yalign 0.5 zoom 0.9
                 if mine and cell in st.intercepted:
@@ -1702,7 +1701,7 @@ screen px3_screen(st):
     add PX_ASSETS + "core.png" xalign 0.5 ypos 14 at px_core_breath(0.22)
     hbox:
         xalign 0.5
-        ypos 140
+        ypos 108
         spacing 6
         for i in range(st.hearts_max):
             add PX_ASSETS + ("heart_on.png" if i < st.hearts else "heart_off.png")
@@ -1790,15 +1789,9 @@ screen px3_screen(st):
     # Coordonnées explicites (A-F / 1-6) pour lire les témoignages.
     for i in range(6):
         $ lx, ly = px3_cell_xy((0, i))
-        text "ABCDEF"[i] style "px_label" size 19 color PX_WHITE xpos (lx + PX3_CELL // 2) ypos 156 xanchor 0.5
+        text ("ABCDEF"[i]) style "px_label" size 19 color PX_WHITE xpos (lx + PX3_CELL // 2) ypos 156 xanchor 0.5
         $ lx, ly = px3_cell_xy((i, 0))
         text str(i + 1) style "px_label" size 19 color PX_WHITE xpos 614 ypos (ly + PX3_CELL // 2) anchor (1.0, 0.5)
-
-    # Noms des salles (case la plus haute puis la plus à gauche).
-    for rkey, room_label in PX3_ROOMS.items():
-        $ first = min((r, c) for r in range(6) for c in range(6) if PX3_GRID[r][c] == rkey)
-        $ fx, fy = px3_cell_xy(first)
-        text kd_tr(room_label) style "px_label" size 14 color "#e8f2fa" xpos (fx + 6) ypos (fy + 4) outlines [(2, "#02050c", 0, 0)]
 
     # Surbrillance de la ligne / colonne / salle survolée pendant un placement.
     if st.hover is not None and st.selected is not None:
@@ -1838,6 +1831,12 @@ screen px3_screen(st):
                         add Solid(PX_CYAN, xysize=(10, 10)) xalign 0.92 yalign 0.08
                     elif cell in ((0, 4), (5, 4), (4, 2)):
                         text "!" style "px_title" size 25 color PX_AMBER xalign 0.92 yalign 0.02 outlines [(2, "#02050c", 0, 0)]
+
+    # Noms des salles (case la plus haute puis la plus à gauche).
+    for rkey, room_label in PX3_ROOMS.items():
+        $ first = min((r, c) for r in range(6) for c in range(6) if PX3_GRID[r][c] == rkey)
+        $ fx, fy = px3_cell_xy(first)
+        text kd_tr(room_label) style "px_label" size 14 color "#e8f2fa" xpos (fx + 6) ypos (fy + 4) outlines [(2, "#02050c", 0, 0)]
 
     $ vx, vy = px3_cell_xy(PX3_VICTIM)
     add PX_ASSETS + "victim.png" xpos (vx + 3) ypos (vy + 3) at px_pulse
