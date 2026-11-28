@@ -560,17 +560,167 @@ label _12_0_1_1_ATTENTE_VOTE:
 
 
 label _12_0_1_1_DEBAT_VOTE:
+    $ hideGroup()
+    play sound sfx_announce
+    stop music fadeout 0.5
+    scene bg_diffusion_champagne at adaptive_fullscreen with fade
+    show screen kami_broadcast_ui
+    play music "music/bgm_system_override.mp3" fadein 0.8
+    kami "STOP. Stop, stop, stop. Douze personnes qui parlent de liberté en même temps, c'est exactement le contraire de la liberté."
+    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami "Vous tournez en rond. Alors je vous prête un arbitre. Neutre. Impartial. Programmé par mes soins, évidemment."
+    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    kami "Je vous présente {k}PARADOX{/k}. Il défend la liberté ET la sécurité. Il n'a aucun avis. Il a juste toutes vos contradictions."
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami "Et comme Noam a tellement de choses à nous dire aujourd'hui, c'est lui qui va l'affronter."
+    $ bc_show("noam", "surpris")
+    noam surpris "Pourquoi moi ?"
+    $ bc_hide()
+    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami "Parce que tu es le seul ici à ne pas savoir ce que tu penses. Les autres regarderont. Et jugeront. Ils adorent ça."
+    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami "Trois manches. À la fin, PARADOX dira de quel côté tu penches. Il ne ment jamais. Il te ressemble beaucoup trop pour ça."
+    hide screen kami_broadcast_ui
+    stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_fatal_assembly.mp3" fadein 1.0
-    "Kami lance une simulation censée nous forcer à choisir. À chaque manche, protéger quelqu'un revient à retirer quelque chose à tous les autres."
-    call j12_play_trolley_problem from _call_j12_play_trolley_problem
-    $ j12011_vote_data = _return
-    scene bg_conclave at adaptive_fullscreen with fade
-    "Quand l'interface disparaît, les discussions reprennent avant même que j'aie lâché la commande."
-    think "Cinq choix. Cinq façons de finir avec une raison de s'en vouloir."
+    $ showGroup([
+        ("elias", "fatigue", -0.11), ("mara", "stress", 0.01),
+        ("noam", "fatigue", 0.13), ("lysa", "inquiet", 0.25),
+        ("julian", "hesitation", 0.37), ("iris", "inquiet", 0.49),
+        ("tomas", "raison", 0.60), ("elen", "inquiet", 0.72),
+        ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
+        ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
+    ])
+    "Le centre de la table s'allume. Un hexagone se déplie au-dessus de nous, moitié cyan, moitié ambre. Au milieu, un œil s'ouvre."
+    ryn colere "Super. Un juge avec un œil géant. Elle cherche même plus à être subtile."
+    julian taquin "Je trouve la mise en scène plutôt réussie, moi."
+    lysa blase "Noam. Si t'as pas envie, dis-le."
+    noam fatigue "Elle va pas me laisser le choix."
+    lysa reflechit "Ouais. Mais t'as le droit de le dire."
+    "Je pose les mains sur la console. Elle est tiède, comme si quelqu'un venait de la quitter."
+    call j12_paradox_begin from _call_j12_paradox_begin
+    call j12_paradox_phase1 from _call_j12_paradox_phase1
+    $ j12011_p1 = _return
+
+    scene bg_conclave at adaptive_fullscreen with dissolve
+    $ showGroup([
+        ("elias", "fatigue", -0.11), ("mara", "stress", 0.01),
+        ("noam", "fatigue", 0.13), ("lysa", "inquiet", 0.25),
+        ("julian", "hesitation", 0.37), ("iris", "inquiet", 0.49),
+        ("tomas", "raison", 0.60), ("elen", "inquiet", 0.72),
+        ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
+        ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
+    ])
+    "L'œil se fissure sur toute sa hauteur. Il continue quand même à me regarder."
+    if j12011_p1["sec"] > j12011_p1["lib"] + 1:
+        ryn colere "T'as gardé tous les arguments sécurité. Évidemment."
+        kael calme "Il a gardé le mien aussi. Celui sur la photo."
+        ryn colere "C'était pas une attaque contre toi, Kael."
+        kael fatigue "Je sais. Mais c'était quand même ma sœur."
+    elif j12011_p1["lib"] > j12011_p1["sec"] + 1:
+        ryn rire "Ha ! Enfin quelqu'un qui comprend."
+        kael triste "Tu as rejeté « une photo a disparu ». Elle a pas disparu toute seule, Noam."
+        noam hesitation "C'était pas contre toi."
+        kael fatigue "Ouais. Ça l'est jamais."
+    else:
+        mara taquin "Il a tout pris. Les deux camps. Le genre de mec qui commande une pizza moitié-moitié."
+        iris taquin "Ou le genre qui réfléchit avant de choisir."
+        mara taquin "C'est ce que je dis. Il est chiant."
+    if j12011_p1["clue"]:
+        think "Un fragment du noyau tombe dans un dossier qui s'ouvre sur le côté de l'écran. Un indice."
+    else:
+        think "Trop lent. Le noyau a encaissé, mais il n'a rien lâché."
+
+    "L'hexagone se replie. Deux grilles apparaissent à sa place."
+    tomas inquiet "Une bataille navale ? Sérieusement ?"
+    iris reflechit "Regarde sa grille. Il voit déjà tes bateaux."
+    elias reflechit "Il triche, quoi."
+    julian taquin "Il « dispose d'informations privilégiées ». C'est plus élégant."
+    call j12_paradox_phase2 from _call_j12_paradox_phase2
+    $ j12011_p2 = _return
+
+    scene bg_conclave at adaptive_fullscreen with dissolve
+    $ showGroup([
+        ("elias", "fatigue", -0.11), ("mara", "stress", 0.01),
+        ("noam", "fatigue", 0.13), ("lysa", "inquiet", 0.25),
+        ("julian", "hesitation", 0.37), ("iris", "inquiet", 0.49),
+        ("tomas", "raison", 0.60), ("elen", "inquiet", 0.72),
+        ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
+        ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
+    ])
+    if j12011_p2["uses"]["camera"] > 0:
+        ryn colere "T'as allumé ses caméras pour gagner une partie de bataille navale ?!"
+        noam desaccord "C'était un jeu, Ryn."
+        elias fatigue "Ouais. Le jeu de Kami."
+    elif j12011_p2["used"] == 0 and j12011_p2["win"]:
+        iris sourire "Sans rien activer. Il voyait tout et t'as gagné quand même."
+        noam fatigue "J'ai surtout eu de la chance."
+        sael mefiant "Ou il voulait te montrer que c'était possible."
+    elif j12011_p2["used"] == 0:
+        tomas inquiet "Tu n'as rien activé. Il voyait tout, toi rien. C'était perdu d'avance."
+        noam fatigue "Je sais."
+        lysa reflechit "Tu savais, et t'as quand même refusé."
+    else:
+        mara taquin "Un petit tir par-ci, un petit déplacement par-là... Tu prends vite le pli."
+        noam desaccord "J'avais pas trop le choix."
+        lysa blase "C'est ce que tout le monde dit après."
+    if not j12011_p2["win"]:
+        think "Défaite. Le noyau ricane presque. La suite va être plus dure."
+
+    "La table affiche un plan. Six salles, un corps au milieu de la cafétéria. Autour, cinq jetons avec nos visages."
+    $ close_up("julian")
+    julian surpris "Pourquoi mon visage est dans sa simulation de meurtre ?!"
+    mara taquin "Parce que t'as une tête de suspect. Ça se voit depuis le premier jour."
+    ryn colere "Et moi ? Je suis là aussi !"
+    iris colere "C'est Kami. Elle met nos têtes partout pour qu'on se regarde de travers. Ça veut rien dire."
+    think "Ou elle veut voir lequel je soupçonne en premier."
+    call j12_paradox_phase3 from _call_j12_paradox_phase3
+    $ j12011_p3 = _return
+
+    scene bg_conclave at adaptive_fullscreen with dissolve
+    $ showGroup([
+        ("elias", "fatigue", -0.11), ("mara", "stress", 0.01),
+        ("noam", "fatigue", 0.13), ("lysa", "inquiet", 0.25),
+        ("julian", "hesitation", 0.37), ("iris", "inquiet", 0.49),
+        ("tomas", "raison", 0.60), ("elen", "inquiet", 0.72),
+        ("kael", "calme", 0.84), ("nyra", "raison", 0.96),
+        ("ryn", "colere", 1.08), ("sael", "mefiant", 1.20),
+    ])
+    julian colere "Une ceinture ?! Je n'ai jamais porté de ceinture gravée de ma vie !"
+    mara taquin "T'en as trois. Je les ai vues dans ta chambre."
+    julian surpris "Qu'est-ce que tu faisais dans ma chambre ?!"
+    mara taquin "Ah. Bonne question. On en parle après le vote ?"
+    call reactions([("julian", "surpris"), ("ryn", "colere"), ("elen", "inquiet")]) from _call_kd_reactions_12_paradox
+    call j12_paradox_verdict from _call_j12_paradox_verdict
+
+    $ hideGroup()
+    play sound sfx_announce
+    stop music fadeout 0.5
+    scene bg_diffusion_fier at adaptive_fullscreen with fade
+    show screen kami_broadcast_ui
+    play music "music/bgm_system_override.mp3" fadein 0.8
+    if j12011_wire_result == "security":
+        kami "SÉCURITÉ ! Noam veut garder mes yeux ouverts. Je suis touchée. Vraiment. Presque."
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+        kami "Bien sûr, ce n'était qu'un jeu. Ça ne compte pas. Mais vous l'avez tous vu, alors ça compte un peu quand même."
+        scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+        kami "Ryn, respire. Ta porte est encore à toi. Pour l'instant."
+    else:
+        kami "LIBERTÉ. Noam préfère les portes fermées. Quelle surprise venant de quelqu'un qui ne dort plus."
+        scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+        kami "Je ne le prends pas personnellement. Je ne prends jamais rien personnellement. C'est très reposant."
+        scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+        kami "Gardez juste ce résultat en tête la prochaine fois que quelqu'un entrera dans une chambre. Ou dans un couloir."
+    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami "Le vrai vote, maintenant. Débattez. Je ne regarde pas. Enfin... vous savez bien que si."
+    hide screen kami_broadcast_ui
+    stop music fadeout 0.8
+    scene bg_conclave at adaptive_fullscreen with dissolve
+    think "PARADOX a tranché. Moi, je ne sais toujours pas ce que j'ai vu dans ce couloir."
     jump _12_0_1_1_DEBAT_TRAITRE
 
-    # Durée : 0m35 + mini-jeu
+    # Durée : 3m10 + trois phases du procès (≈ 12 min)
 
 
 label _12_0_1_1_DEBAT_SECURITE:
@@ -764,4 +914,4 @@ label _12_0_1_1_APRES_EXPLOSION:
     jump _13_0_1_1_0_REVEIL_CHAMBRE
 
     # Durée : 1m35
-    # Total estimé : 14m40 + exploration, choix statistique et mini-jeu
+    # Total estimé : 17m15 + exploration, choix statistique et procès PARADOX
