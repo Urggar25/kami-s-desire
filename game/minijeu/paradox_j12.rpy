@@ -1049,7 +1049,7 @@ screen px_hud(index, title):
         vbox:
             spacing 0
             text (_("PROCÈS DU JOUR 12  //  PHASE %d / 3") % index) style "px_label" size 18 color PX_CYAN
-            text kd_tr(title) style "px_title" size 42
+            text kd_tr(title) style "px_title" size (32 if index == 3 else 42)
     hbox:
         xpos 64
         ypos 128
@@ -1245,6 +1245,7 @@ screen px1_screen():
         xysize (760, 6)
         add Solid("#16283a", xysize=(760, 6))
         add Solid(PX_CYAN, xysize=(max(1, int(760 * progress)), 6))
+    text ("%02d s" % max(0, int(st.end_time - max(0.0, t) + 0.99))) style "px_label" size 20 color PX_CYAN xpos 1360 ypos 950
 
     use px_gauge()
 
@@ -1511,6 +1512,13 @@ screen px2_screen():
             text _("FLOTTE DE PARADOX") style "px_title" size 30 color PX_AMBER
             text (_("%d / %d coulés") % (st.enemy.sunk_count(), len(PX2_FLEET))) style "px_label" size 20 xalign 1.0 yalign 0.5
 
+    for board_x, board_state, accent in ((PX2_ME_X, st.me, PX_CYAN), (PX2_ENEMY_X, st.enemy, PX_AMBER)):
+        hbox:
+            xpos board_x
+            ypos 251
+            spacing 6
+            for i in range(len(PX2_FLEET)):
+                add Solid(accent if i < len(PX2_FLEET) - board_state.sunk_count() else "#29394a", xysize=(119, 5))
     use px2_grid(st, True)
     use px2_grid(st, False)
     hbox:
@@ -1665,13 +1673,20 @@ init python:
 
     def px3_click_token(sid):
         st = store._px3_state
-        if st.stage == "board" and not st.validated:
-            st.select(sid)
+        if st.stage == "board" and not st.popup:
+            if st.validated:
+                st.accuse(sid)
+            else:
+                st.select(sid)
         renpy.restart_interaction()
 
     def px3_right_click():
         st = store._px3_state
         if st is None:
+            return
+        if st.popup is not None:
+            st.popup = None
+            renpy.restart_interaction()
             return
         if st.selected is not None and st.selected in st.place and not st.validated:
             st.remove(st.selected)
@@ -1887,6 +1902,7 @@ screen px3_screen(st):
     # Conflits et sélection, par-dessus les jetons.
     for sid, cell in st.place.items():
         $ cx, cy = px3_cell_xy(cell)
+        text kd_display_name(sid).upper() style "px_label" size 15 color PX_WHITE xpos (cx + PX3_CELL // 2) ypos (cy + 5) xanchor 0.5 outlines [(3, "#02050c", 0, 0)]
         if sid in conflicts:
             add Frame(PX_ASSETS + "card_hl.png", 20, 20, xysize=(PX3_CELL, PX3_CELL)) xpos cx ypos cy at px_pulse:
                 matrixcolor TintMatrix(PX_RED)
@@ -2032,7 +2048,7 @@ screen px3_screen(st):
                 spacing 18
                 text _("PARADOX RÉSISTE") style "px_title" size 66 color PX_KAMI xalign 0.5
                 text _("Tes cœurs sont épuisés. Tu récupères trois cœurs et conserves tes positions, tes indices et tes preuves.") style "px_body" size 26 xalign 0.5 text_align 0.5
-                textbutton _("RECOMMENCER L'ENQUÊTE"):
+                textbutton _("REPRENDRE L'ENQUÊTE"):
                     xalign 0.5
                     text_style "px_button_text"
                     text_color PX_CYAN
@@ -2214,6 +2230,9 @@ label j12_paradox_phase3(_skipping=False):
                 _px3_old = _px3_state
                 _px3_state = PX3State(hearts=_px3_hearts)
                 _px3_state.place = dict(_px3_old.place)
+                _px3_state.validated = _px3_old.validated
+                _px3_state.accused = _px3_old.accused
+                _px3_state.stage = "proof" if _px3_old.validated and _px3_old.accused is not None else "board"
                 _px3_state.checked = dict(_px3_old.checked)
                 _px3_state.hints = _px3_old.hints
                 _px3_state.errors = _px3_old.errors
