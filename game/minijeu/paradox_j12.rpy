@@ -473,7 +473,7 @@ init python:
 
         # --- déploiement
         def deploy_ready(self):
-            return all(len(ship) == length for ship, length in zip(self.me.ships, PX2_FLEET))
+            return len(self.me.ships) == len(PX2_FLEET) and all(len(ship) == length for ship, length in zip(self.me.ships, PX2_FLEET)) and len(self.me.occupancy()) == sum(PX2_FLEET)
 
         def deploy_select(self, index):
             if self.phase != "place":
@@ -485,6 +485,7 @@ init python:
 
         def deploy_rotate(self):
             if self.phase == "place":
+                if self.deploy_index is not None:
                 self.deploy_horizontal = not self.deploy_horizontal
 
         def deploy_cancel(self):
@@ -1735,7 +1736,7 @@ screen px2_screen():
                         text (_("PLACÉ") if st.me.ships[i] else _("À PLACER")) style "px_label" size 18 color ("#77ffbb" if st.me.ships[i] else PX_AMBER)
             hbox:
                 spacing 8
-                textbutton (_("HORIZONTAL  [R]") if st.deploy_horizontal else _("VERTICAL  [R]")):
+                textbutton (_("HORIZONTAL (R)") if st.deploy_horizontal else _("VERTICAL (R)")):
                     xsize 256
                     text_style "px_button_text"
                     text_size 20
