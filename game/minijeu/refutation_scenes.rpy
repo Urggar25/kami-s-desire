@@ -270,7 +270,7 @@ init python:
         statements=[
             ("kami", "professeur", _("La demande d'effacement a été faite depuis un accès autorisé.")),
             ("kami", "zen", _("Les autres créneaux sont toujours disponibles.")),
-            ("kami", "taquin", _("Je ne t'ai pas dit qu'un représentant avait supprimé les images.")),
+            ("kami", "taquin", _("Je ne peux pas te révéler l'identité de la personne qui a demandé la suppression.")),
             ("kami", "professeur", _("Tu peux vérifier qui avait accès à la console.")),
             ("kami", "zen", _("Je ne te donnerai pas le nom de la personne qui a fait la demande.")),
             ("kami", "taquin", _("Tu as le droit de chercher toi-même, Noam.")),

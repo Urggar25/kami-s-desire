@@ -347,11 +347,11 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Non. La demande de suppression a été faite depuis un accès autorisé à bord du Conclave."
     $ bc_show("noam", "inquiet")
-    noam inquiet "Un représentant ? Qui ?"
+    noam inquiet "Qui a demandé de les effacer ?"
     $ bc_hide()
-    kami "Je n'ai pas dit que c'était un représentant."
+    kami "Je ne peux pas te le dire."
     $ bc_show("noam", "desaccord")
-    noam desaccord "Mais tu sais d'où venait la demande. Tu peux au moins me dire à quelle heure elle a été faite."
+    noam desaccord "Pourquoi ? Tu peux au moins me dire à quelle heure la demande a été faite, non ?"
     $ bc_hide()
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     kami "Non, Noam."
@@ -385,20 +385,14 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     $ bc_show("noam", "fatigue")
     noam fatigue "Très bien. Laisse tomber."
     $ bc_hide()
-    $ bc_hide()
+    kami "Avant que tu partes, Noam... Si tu n'avais rien vu d'important, pourquoi quelqu'un aurait-il pris le risque d'effacer ce passage ?"
+    pause 0.6
     hide screen kami_broadcast_ui
 
     scene bg_observation at adaptive_fullscreen with dissolve
     stop music fadeout 1.0
-    "Je me lève. L'écran derrière moi se rallume une dernière fois."
-    play sound sfx_announce
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Noam ? Si tu n'avais rien vu d'important... pourquoi quelqu'un aurait-il pris le risque d'effacer ce passage ?"
-    hide screen kami_broadcast_ui
-    scene black with None
-    think "Pourquoi elle me dit ça maintenant, alors qu’elle refuse de m’en dire plus ?"
-    "Je quitte la salle avant qu'elle puisse en ajouter une autre."
+    think "Pourquoi elle me dit ça alors qu'elle refuse de m'en dire plus ?"
+    "Je me lève et quitte la salle."
     jump _11_0_1_1_RETOUR_CHAMBRE
 
     # Durée : 2m35
@@ -418,9 +412,12 @@ label _11_0_1_1_RETOUR_CHAMBRE:
     noam hesitation "De l'Observation. J'essayais de retrouver quelque chose, mais ça n'a rien donné."
     lysa neutre "Le dessin ?"
     noam fatigue "Entre autres. Je t'en parlerai peut-être demain, là j'ai juste envie de rentrer."
-    lysa neutre "D'accord. J'ai récupéré des bouteilles d'eau à la cafétéria, si t'en as besoin il m'en reste une."
-    noam sourire "Merci, j'en ai dans ma chambre. Bonne nuit."
-    lysa sourire "Bonne nuit."
+    lysa neutre "Attends, j'ai récupéré des bouteilles d'eau à la cafétéria. Prends-en une, au cas où tu referais de la fièvre cette nuit."
+    "Elle retourne dans sa chambre et revient avec une bouteille."
+    noam sourire "Merci. Je vais la garder à côté de mon lit."
+    "Je prends la bouteille."
+    lysa sourire "Bonne nuit, Noam."
+    noam neutre "Bonne nuit."
     $ hideGroup()
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_48
