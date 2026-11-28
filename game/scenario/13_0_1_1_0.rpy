@@ -1,339 +1,493 @@
+transform j13_observation_night:
+    matrixcolor BrightnessMatrix(-0.25)
+
+transform j13_observation_sunrise:
+    matrixcolor BrightnessMatrix(-0.25)
+    ease 4.0 matrixcolor BrightnessMatrix(0.10) * TintMatrix("#fff0db")
+    ease 2.0 matrixcolor BrightnessMatrix(0.0)
+
+
 label _13_0_1_1_0_REVEIL_CHAMBRE:
     call show_chapter_title("Début du chapitre 5", "Chapitre 5 — Les apparences sont trompeuses") from _call_show_chapter_title_19
 
     $ cafeteria_food_level = "none"
-    $ current_period = "Matin"
+    $ current_period = "Nuit"
     $ current_day = 13
     $ noam_has_juliette_drawing = False
 
     scene bg_cg012 at adaptive_fullscreen with fade
-    play music "music/bgm_fatal_assembly.mp3" fadein 2.0
-    play sound sfx_metal_clank volume 0.7
+    play sound sfx_metal_clank volume 0.6
 
-    "Un choc métallique contre le mur me réveille."
-    "Un robot de maintenance est déjà devant le brouilleur. Deux bras retiennent le boîtier pendant qu'un troisième retire les vis."
+    "Quelque chose vient de cogner contre mon bureau. J'ouvre les yeux et distingue une forme juste à côté de la lampe."
 
     call kd_vn_cg_impact("#dbe9ff")
     scene bg_cg032 at adaptive_fullscreen with dissolve
     $ unlock_gallery_image("bg_cg032")
+    play music "music/bgm_fatal_assembly.mp3" fadein 2.0
 
-    noam panique "Qu'est-ce que tu fais ?!"
+    noam panique "Hé ! Qu'est-ce que tu fais dans ma chambre ?!"
+    robot "Bonjour. Je viens récupérer votre brouilleur."
 
-    "Le robot tourne la tête sans arrêter son travail."
-    robot "Bonjour. Je retire votre brouilleur."
-    noam colere "Je vois bien que tu le retires ! Pourquoi ?"
-    robot "Décision du Conclave. Les dispositifs de brouillage ne sont plus autorisés dans les chambres des représentants."
-    "Un câble résiste, puis cède."
-    noam panique "Attends. Le vote a échoué ?"
-    robot "Oui."
-    noam inquiet "Quelqu'un a voté contre ?"
-    robot "Une personne. L'unanimité n'a pas été atteinte."
-    think "Kael ? Après ce qui est arrivé à sa photo, il aurait pu changer d'avis."
-    noam reflexion "Tu sais qui ?"
-    robot "Oui."
-    noam agace "Et tu comptes me le dire ?"
-    robot "Et je ne suis pas autorisé à vous le dire."
-    noam colere "Tu entres dans ma chambre pendant que je dors, mais le nom d'un votant, ça, c'est confidentiel ?"
-    robot "Exactement. Vous comprenez vite une fois réveillé."
-    "Les panneaux du brouilleur s'empilent dans son compartiment. Je n'avais jamais remarqué à quel point ce boîtier occupait peu de place."
-    noam fatigue "Et Kami peut déjà voir ici ?"
-    robot "Pas encore. La reconnexion complète sera effective quelques minutes après mon départ."
-    noam inquiet "Après, elle pourra regarder quand elle veut ?"
-    robot "Oui."
-    noam inquiet "Même la nuit ?"
-    robot "Oui."
-    noam colere "Même quand on se change ?"
-    robot "Oui."
-    robot "Si cela peut vous rassurer, vous êtes douze. Elle aura donc probablement autre chose à regarder de temps en temps."
-    noam colere "Ça ne me rassure absolument pas."
-    robot "Je m'en doutais."
-    "Le dernier panneau se détache. Derrière, il ne reste qu'une cavité et quelques fils."
-    noam reflexion "Laisse-moi le boîtier."
-    robot "Non."
-    noam agace "Pourquoi ?"
-    robot "Parce qu'un brouilleur laissé dans une chambre peut être réparé. Un brouilleur emporté, beaucoup moins."
-    noam desaccord "Et si je refuse ?"
-    robot "Alors vous refusez une décision qui est déjà appliquée. Votre refus ne change rien à mon intervention."
-    noam fatigue "Formidable."
-    robot "Je préfère aussi quand les résidents disent merci. Je travaille avec ce qu'on me donne."
-    noam agace "Tu pouvais attendre que je sois réveillé."
-    robot "J'ai essayé."
-    noam reflexion "Comment ça ?"
-    robot "Une vis est tombée sur votre front. Vous n'avez pas réagi."
-    "Je touche la bosse au-dessus de mon sourcil."
-    noam colere "Tu m'as réveillé en me lançant une vis dessus ?"
-    robot "Elle est tombée. La nuance est importante pour le rapport."
-    robot "Intervention terminée. J'ai encore plusieurs chambres à traiter."
-    noam fatigue "Alors va-t'en."
-    robot "Avec plaisir. L'ambiance était meilleure dans la chambre précédente."
-    "Il roule jusqu'à la porte, puis pivote une dernière fois."
-    robot "Dernière information : la surveillance centrale sera rétablie automatiquement. Ne tentez pas de toucher aux connexions laissées dans le mur."
-    noam agace "Sinon quoi ?"
-    robot "Sinon je devrai revenir. Et je crois que ni vous ni moi n'avons envie de ça."
-    "Il disparaît dans le couloir. Quelques secondes plus tard, le même cliquetis recommence devant une autre chambre."
+    "Le robot tient le boîtier entre ses deux mains. Je me redresse tellement vite que j'en ai la tête qui tourne."
 
+    noam colere "Repose ça ! Attends, pourquoi tu viens le chercher en pleine nuit ?"
+    robot "Je dois récupérer les appareils de tous les représentants avant ce matin. Si vous souhaitez que je vous laisse dormir, le plus simple serait de me laisser finir."
+    noam inquiet "Le vote d'hier... Il a échoué ?"
+    robot "L'unanimité n'a pas été atteinte."
+    noam reflexion "Combien ont voté contre ?"
+
+    if getattr(store, "j12011_wire_result", "security") == "security":
+        robot "Une personne. Vous vous êtes abstenu."
+    else:
+        robot "Je ne suis pas autorisé à communiquer davantage d'informations sur le vote."
+
+    noam inquiet "Et tu sais qui c'est ?"
+    robot "Le scrutin est secret."
+    noam agace "Oui, j'étais là quand on nous a expliqué les règles. Je te demande si toi, tu le sais."
+    robot "Et je ne vous le dirai pas."
+
+    "Il range le brouilleur dans son compartiment. Je regarde mon bureau, puis le robot."
+
+    noam inquiet "Kami peut nous voir, maintenant ?"
+    robot "Il faudra encore quelques minutes pour que la surveillance soit complètement rétablie."
+    noam desaccord "Attends, tu peux pas au moins me laisser le temps de m'habiller ?"
+    robot "Je ne peux pas modifier mon programme d'intervention."
+    noam agace "Tu sais quelle heure il est ? Je dormais !"
+    robot "Vous n'êtes pas le premier à me le faire remarquer cette nuit."
+    noam fatigue "Ben oui, forcément..."
+    robot "Bonne fin de nuit."
+
+    "Il s'éloigne avec mon brouilleur. Je reste assis sur le lit le temps que la porte se referme."
+
+    stop music fadeout 2.0
     scene bg_chambre at adaptive_fullscreen with fade
 
-    "Je reste sur le lit face au trou dans le mur. Hier, j'ai quitté le vote. Aujourd'hui, tout le monde paie le résultat."
-    "Je prends ma veste, puis regarde les murs. Aucun objectif visible. Aucun voyant. Rien qui indique si la reconnexion est terminée."
-    "Je me tourne pour me changer. Un grésillement sort aussitôt de l'écran mural."
+    "Je consulte ma tablette. Il me restait encore largement de quoi dormir avant le réveil habituel. Je me recouche, ramène la couverture sur moi et ferme les yeux."
+
+    pause 0.8
+
+    "J'ai beau changer de position, je finis toujours par regarder du côté du bureau. Je me demande lequel d'entre eux a voté contre, et si j'aurais pu faire changer cette personne d'avis en restant dans la salle."
+    "J'essaie de ne plus y penser. Au bout d'un moment, je réalise que je suis en train de serrer les dents."
+
+    noam fatigue "Bon... Tant pis."
+
+    "Je récupère mes vêtements et les emporte dans la salle de bain. Il n'y a jamais eu de brouilleur là-dedans ; je préfère quand même me changer derrière une porte fermée."
+
+    scene black with dissolve
+    pause 0.5
+    "Je me passe un peu d'eau sur le visage et prends le temps de m'habiller. J'ai encore la marque de l'oreiller sur la joue."
+
+    scene bg_chambre at adaptive_fullscreen with dissolve
+
+    "Je n'ai pas envie de rester ici jusqu'au matin. La salle d'observation devrait être vide à cette heure-ci, autant aller y faire un tour."
+
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir")
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ corridor_current = "dortoir"
+    $ dortoir_lock = False
+    call START_EXPLORATION_LIBRE("_13_0_1_1_0_OBSERVATION", title="Rejoindre la salle d'observation", destination_room="observation") from _call_nav_j13_observation
+
+
+label _13_0_1_1_0_OBSERVATION:
+    call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation")
+    scene bg_observation at adaptive_fullscreen, j13_observation_night with dissolve
+    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+
+    "Il n'y a personne devant les consoles. Je prends un siège près de la baie vitrée et m'y installe de travers, une jambe repliée sous l'autre."
+    "Je n'avais encore jamais pris le temps de venir ici au milieu de la nuit. J'essaie de reconnaître les continents sur la partie éclairée de la Terre, mais je suis incapable de dire ce que je regarde."
+
+    pause 1.0
+
+    "Je reste là un bon moment. Lorsque le Soleil commence à apparaître derrière la Terre, je dois me décaler pour ne plus l'avoir en plein dans les yeux."
+
+    window hide
+    show bg_observation at adaptive_fullscreen, j13_observation_sunrise
+    pause 4.0
+    $ current_period = "Matin"
+    window show
 
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Tu sais que te tourner ne change rien, Noam ?"
-    $ bc_show("noam", "colere")
-    noam colere "Tu pourrais prévenir avant de regarder."
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Et rater le moment où tu fais semblant d'avoir encore de l'intimité ? Non."
-    noam desaccord "Va te faire voir."
+    kami "Bonjour, mes adorables représentants ! J'espère que vous avez bien profité de votre dernière nuit à l'abri de mes regards."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Techniquement, c'est plutôt toi que je peux voir. Bonne journée !"
-    $ bc_hide()
+    kami "La récupération des brouilleurs est terminée. Je vous remercie de votre coopération, surtout ceux qui ont essayé de retenir mes robots dans leur chambre."
+    kami "Et pour les petits estomacs qui réclament déjà leur déjeuner, votre prochaine livraison est toujours prévue pour demain. Passez une excellente journée !"
     hide screen kami_broadcast_ui
+    scene bg_observation at adaptive_fullscreen with dissolve
 
-    scene bg_chambre at adaptive_fullscreen with dissolve
-    "Je finis de m'habiller. Elle voit la chambre. Pourtant, quelqu'un a déjà réussi à voler ici et à effacer une caméra."
-    think "Donc soit Kami ment, soit elle ne contrôle pas tout."
+    "Je regarde l'heure sur ma tablette. D'habitude, je serais déjà en route pour la cafétéria. Je n'ai pas particulièrement faim."
+    "J'ai presque réussi à m'assoupir sur mon siège quand j'entends la porte s'ouvrir."
 
-    call KD_EXTRA_J13_LYSA from _call_kd_extra_j13_lysa
+    $ showGroup([
+        ("noam", "fatigue", 0.25),
+        ("lysa", "neutre", 0.75),
+    ])
+
+    lysa surpris "Ah, t'es là ! Je commençais à me demander si tu t'étais enfermé dans ta chambre."
+    noam calme "Non, je suis sorti cette nuit. J'arrivais plus à dormir."
+    lysa reflechit "À cause du robot ? Le mien m'a fait un de ces boucans... J'ai dû allumer la lumière pour qu'il arrête de cogner dans mes affaires."
+    noam fatigue "Il avait déjà pris le brouilleur quand j'ai ouvert les yeux."
+    lysa "Le mien a eu la gentillesse de me demander de déplacer mon verre. C'était à moi de faire attention à ses mouvements, apparemment."
+
+    "Elle tire le siège d'à côté et le fait pivoter vers la vitre."
+
+    lysa "Je peux m'asseoir ou tu voulais être tranquille ?"
+    noam calme "Non, vas-y."
+    lysa "Ça va ? Je t'ai pas vu à la cafétéria et Elen m'a demandé deux fois si j'avais de tes nouvelles. J'avais pas très envie d'aller frapper à ta porte si tu dormais."
+    noam fatigue "J'aurais bien aimé dormir, ouais."
+    lysa inquiet "T'as une tête horrible. Enfin... plus que d'habitude."
+    noam "Merci."
+    lysa "Désolée."
+
+    "Elle regarde un moment dehors. Je me demande si elle est venue exprès pour me parler du vote."
+
+    lysa "Au fait, t'es là depuis combien de temps ?"
+    noam "Je sais pas, deux heures, peut-être plus. J'ai vu le Soleil sortir de derrière la Terre."
+    lysa "Et tu m'as pas réveillée ? Ça fait treize jours qu'on est là et je rate toujours le moment où on peut voir ça."
+    noam "Tu voulais que je vienne frapper à ta porte au milieu de la nuit ?"
+    lysa "Non, pas du tout. J'aurais probablement insulté la personne derrière la porte."
+    noam "Voilà."
+    lysa "La prochaine fois que je suis déjà réveillée, par contre, tu peux me prévenir."
+
+    pause 0.5
+
+    lysa inquiet "Hier, après ton départ, j'ai hésité à venir te voir. J'ai demandé à Iris si elle voulait y aller et finalement on s'est dit que t'avais peut-être vraiment besoin d'être seul."
+    noam fatigue "J'ai pas fait grand-chose une fois rentré."
+    lysa "J'ai surtout pas compris ce qui s'était passé. Tu discutais encore avec tout le monde normalement un peu avant, et puis t'as commencé à t'énerver contre Kael, Elias... Même quand Elen a voulu que tu te rassoies, tu voulais plus rien entendre."
+    noam culpabilite "Je sais. J'aurais pas dû lui parler comme ça, à Kael. Ni à Elias."
+    lysa "Je suis pas venue chercher des excuses pour eux, Noam. J'aimerais juste savoir ce qui t'a fait partir."
+    noam hesitation "J'arrivais plus à suivre ce qu'on me disait. J'avais l'impression qu'à chaque fois que j'essayais d'expliquer un truc, quelqu'un me coupait pour me demander de prouver autre chose."
+    noam inquiet "Et je les regardais tous en me demandant si l'un d'eux était au courant de ce qui m'arrivait. Je pouvais plus rester assis là."
+    lysa reflechit "Oui... Ryn l'a assez mal pris, d'ailleurs. Quand t'as dit que ça pouvait être quelqu'un de la station, il a cru que tu parlais de lui."
+    noam desaccord "Mais j'ai jamais dit que c'était Ryn !"
+    lysa "Je sais. Je lui ai dit aussi, ça l'a pas beaucoup aidé."
+    noam fatigue "Super."
+
+    "Je déplie ma jambe. J'ai le pied complètement engourdi."
+
+    lysa "Tu veux toujours savoir qui a voté contre ?"
+    noam "T'as une idée ?"
+    lysa "J'en ai plusieurs, et elles changent dès que je repense à une discussion d'hier. Je vais pas t'en donner une juste pour que tu passes ta journée à surveiller quelqu'un."
+    noam "C'est pas ce que j'allais faire."
+    lysa "D'accord."
+
+    "Je remets mon pied par terre et attends que les fourmillements passent."
+
+    noam inquiet "Ce que j'arrive pas à comprendre, c'est les enregistrements. Kael, il avait des images bloquées. Moi, celles que je voulais ont été supprimées."
+    lysa reflechit "Oui, et j'aimerais bien savoir pourquoi. On a beau me dire que les caméras peuvent avoir des problèmes, elles fonctionnaient très bien pour nous filmer le reste du temps."
+    noam "T'as trouvé ça bizarre aussi ?"
+    lysa "Bah évidemment. Et la photo de Kael, ton dessin... J'ai essayé de comprendre ce que quelqu'un pouvait bien en faire, mais franchement, je vois pas."
+    noam "On m'a pas pris ma tablette, ni mes vêtements. C'est un dessin de ma sœur, c'est tout."
+    lysa "Et Kael, c'était une photo de Léa. À moins de vouloir vous faire chier personnellement tous les deux, je vois pas l'intérêt. Même pour vous faire chier, y avait beaucoup plus simple."
+    noam inquiet "Tu crois que c'était pour ça ?"
+    lysa "J'en sais rien. Quand quelqu'un me fait un sale coup, en général je sais au moins avec qui je me suis disputée. Là, pourquoi vous deux ?"
+
+    pause 0.5
+
+    noam "Il manque aussi du matériel à l'atelier. Ça, je peux encore comprendre, quelqu'un pourrait en avoir besoin."
+    lysa "Oui, mais je suis pas sûre que ce soit la même histoire. On a peut-être deux personnes qui font n'importe quoi ici et on essaie de tout mettre sur le dos d'une seule."
+    noam "C'est possible."
+    lysa inquiet "T'avais une piste, hier ? Une vraie. Pas juste quelqu'un qui t'a regardé de travers pendant la réunion."
+    noam hesitation "Non. J'ai vu quelque chose dans les couloirs, et j'ai eu l'impression de reconnaître... Enfin, je préfère pas te dire un nom si je suis même pas sûr de ce que j'ai vu."
+    lysa "D'accord. Tu peux me raconter le reste sans me dire à qui tu penses."
+    noam inquiet "J'aimerais bien. Sauf que j'arrive même plus à savoir si je me souviens correctement de certaines choses."
+
+    "Elle se penche pour poser ses coudes sur ses genoux."
+
+    lysa "Tu pourrais noter les trucs dont t'es sûr, avec les dates si tu les as. Pas pour les montrer à tout le monde, juste pour toi. Hier, quand Elias t'a demandé l'heure, t'avais l'air de plus savoir de quel jour vous parliez."
+    noam fatigue "J'avais plus le fichier sous la main. Je lui ai gueulé dessus alors qu'il essayait de chercher."
+    lysa "Ouais, j'ai vu."
+    noam "Il m'en veut ?"
+    lysa "Il était pas content. Pour le reste, demande-lui un autre jour."
+
+    "Je baisse les yeux vers ma tablette, sans l'allumer."
+
+    lysa "Et arrête de croire que parce que je te pose une question, je pense que t'inventes tout. Je crois que t'as vu quelque chose. Je sais juste pas quoi en faire, moi non plus."
+    noam calme "Ça me fait du bien que tu me dises ça."
+
+    pause 0.6
+
+    lysa "Bon. Si tu te remets à gueuler sur tout le monde, je vais quand même te le dire."
+    noam "Oui, je me doute."
+    lysa "Tant mieux."
+
+    "Elle se retourne vers la Terre. Pendant un moment, on ne parle plus de la veille. Je lui montre la côte que j'essayais de reconnaître tout à l'heure."
+
+    lysa reflechit "Ça, c'est sûrement une île."
+    noam "C'est beaucoup trop grand pour une île."
+    lysa "T'en sais rien, t'arrives même pas à me dire quel continent on regarde."
+    noam "Et toi ?"
+    lysa "Attends, on va vérifier."
+
+    "Elle ouvre une carte sur sa tablette et se met à la faire tourner dans tous les sens. Je me rapproche pour regarder."
+
+    lysa "Non, attends... J'ai perdu le truc que je voulais te montrer."
+    noam "Tu veux que je le fasse ?"
+    lysa "Non. Deux secondes."
+
+    "On finit par abandonner. Lysa me raconte qu'elle a essayé de déplacer un fauteuil de la salle de repos la veille parce que quelqu'un l'avait placé pile sous une bouche d'aération. On discute de l'aménagement de la station, de ce qu'on changerait si on pouvait et des endroits où on a le moins envie de passer du temps."
+
+    window hide
+    scene bg_observation at adaptive_fullscreen with Fade(0.5, 0.4, 0.5)
+    window show
+
+    $ showGroup([
+        ("noam", "neutre", 0.25),
+        ("lysa", "neutre", 0.75),
+    ])
+
+    "Quand je regarde à nouveau ma tablette, il est presque midi."
+
+    noam surpris "Ah merde, on est restés combien de temps ici ?"
+    lysa "Fais voir... Ah oui, quand même."
+    noam "Je vais aller voir ce qu'il y a à manger. J'ai rien pris ce matin."
+    lysa "Il restait déjà presque rien quand je suis passée. Si tu trouves quelque chose, tant mieux."
+    noam calme "Tu viens ?"
+    lysa "Pas tout de suite. Je vais passer aux archives, j'ai laissé un truc là-bas."
+    noam "D'accord. Merci d'être venue."
+    lysa "De rien. À tout à l'heure."
+
+    $ current_period = "Après-midi"
     jump _13_0_1_1_CAFETERIA
 
-    # Durée : 3m10 + scène optionnelle
 
 label _13_0_1_1_CAFETERIA:
-    call KD_ROUTE_J13_JULIAN from _call_optional_kd_route_j13_julian
+    $ corridor_current = "observation"
     call START_EXPLORATION_LIBRE("_13_0_1_1_CAFETERIA_ARRIVEE", title="Rejoindre la cafétéria", destination_room="cafeteria") from _call_nav_j13_cafeteria
+
 
 label _13_0_1_1_CAFETERIA_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_69
-    pause 1.0
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 2.5
 
-    "La cafétéria est pleine. Les plateaux, eux, sont vides."
-    "Quand j'entre, les conversations baissent juste assez pour que je le remarque."
+    "Avant même d'avoir fait trois pas dans la cafétéria, j'entends quelqu'un sangloter."
 
     $ showGroup([
-        ("noam", "neutre", 0.00),
-        ("mara", "colere", 0.15),
+        ("noam", "inquiet", 0.00),
+        ("mara", "agace", 0.17),
         ("elen", "triste", 0.35),
         ("iris", "inquiet", 0.55),
         ("julian", "hesitation", 0.75),
-        ("sael", "mefiant", 0.90),
+        ("sael", "mefiant", 0.92),
     ])
 
-    "Goumi attend derrière le comptoir, seul avec une cafetière presque vide. Les étagères derrière lui sont nues."
+    "Elen est assise à une table, penchée en avant. Je laisse tomber l'idée de passer au comptoir et me précipite vers elle."
 
-    noam fatigue "Dis-moi qu'il reste quelque chose."
-    goumi vide "Du café. Une tasse par personne."
-    noam surpris "Même pas du pain ?"
-    goumi vide "Si tu en trouves, je te l'achète."
-    julian hesitation "Je retire donc ma proposition de faire du café un droit fondamental."
+    noam panique "Elen ? Qu'est-ce qui se passe ? T'as mal quelque part ?"
+    elen triste "Y en a pluuus..."
+    noam inquiet "Hein ?"
+    elen triste "Y a plus rien à manger ! J'ai regardé partout, Goumi m'a dit qu'il restait rien et... et j'ai encore trop mangé !"
+    elen triste "J'aurais pas dû reprendre de la nourriture hier soir, je savais qu'on était presque à court, mais j'avais faim et maintenant vous allez tous devoir attendre demain à cause de moi !"
 
-    "Personne ne rit. Mara pose sa tasse d'un coup sec."
+    "Je tire une chaise pour m'asseoir près d'elle. Iris lui tend quelque chose pour s'essuyer le nez."
 
-    mara colere "Tu peux la garder pour le prochain vote. Si Noam reste jusqu'au bout, cette fois."
-    noam fatigue "Bonjour, Mara."
-    mara colere "J'ai faim, Kami peut me mater dans ma chambre et toi, tu nous as plantés hier. Alors non, pas bonjour."
-    iris inquiet "Tu peux lui parler sans lui sauter à la gorge."
-    mara agace "Toi, peut-être. Moi, j'ai pas mangé."
+    iris inquiet "Elen, on a tous mangé. Tu n'as pas vidé les réserves à toi toute seule."
+    elen triste "Mais t'en as pas repris, toi !"
+    iris "Si. Avant-hier, même deux fois. Ça arrive."
+    elen triste "C'était pas pareil !"
 
-    "Goumi me sert une tasse. Elen garde les yeux sur la sienne."
+    "Elle essaie de se moucher et se remet à pleurer avant d'avoir terminé."
 
-    elen triste "Pourquoi tu es parti ?"
-    noam fatigue "Parce que j'avais peur."
+    noam inquiet "Kami ? Tu peux nous dire ce qu'il reste exactement ? Même un paquet de biscuits ou quelque chose qu'on aurait oublié ?"
 
-    "Elle relève la tête. J'avais préparé une excuse pendant tout le trajet. Elle ne sort pas."
+    play sound sfx_announce
+    show screen kami_broadcast_ui
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami "Je viens de vérifier l'inventaire pour la quatrième fois, Noam. Il vous reste du café."
+    $ bc_show("noam", "surpris")
+    noam surpris "Et en nourriture ?"
+    kami "Rien du tout. Mais vous avez suffisamment de café pour une tasse chacun. Ne vous battez pas, surtout."
+    $ bc_hide()
+    hide screen kami_broadcast_ui
+    scene bg_cafeteria at adaptive_fullscreen with dissolve
 
-    noam culpabilite "J'ai commencé à vous regarder comme si l'un de vous allait me tomber dessus. J'ai paniqué, je vous ai accusés et je suis parti."
-    mara agace "Ça, on avait remarqué."
-    elen inquiet "Tu pensais vraiment qu'on voulait te faire du mal ?"
-    noam hesitation "Sur le moment... oui."
-    sael mefiant "Et maintenant ?"
-    noam fatigue "Maintenant, j'essaie surtout de comprendre ce qui m'arrive."
-    sael raison "Alors fais-le avant le prochain vote. Tes crises ont des conséquences pour tout le monde."
-    noam culpabilite "Je sais."
+    $ showGroup([
+        ("noam", "hesitation", 0.00),
+        ("mara", "agace", 0.17),
+        ("elen", "triste", 0.35),
+        ("iris", "inquiet", 0.55),
+        ("julian", "hesitation", 0.75),
+        ("sael", "mefiant", 0.92),
+    ])
 
-    "Sael hoche la tête, sans me pardonner à la place des autres."
+    elen triste "Mais j'aime pas le cafééé !"
 
-    elen triste "Le robot a retiré le mien pendant que j'étais sous la douche."
-    iris colere "Il est entré ?"
-    elen triste "Il a dit qu'il ne regardait pas. Je sais même pas pourquoi ça m'a rassurée."
-    elen triste "Je voulais juste pouvoir fermer ma porte et pleurer sans avoir un public."
+    with vpunch
+    play music "music/bgm_world_decline.mp3" fadein 2.0
+
+    "Ses sanglots redoublent. Je regarde Iris, qui ne semble pas plus avancée que moi."
+
+    noam hesitation "Tu pourrais mettre un peu de lait dedans..."
+    iris desaccord "Il n'y a plus de lait, Noam."
+    noam "Ah. Du sucre ?"
+    elen triste "Même avec du sucre, c'est horrible !"
+    julian blase "Je peux prendre le sien, si ça l'arrange."
+    iris colere "Julian !"
+    julian hesitation "Quoi ? Je lui demande, je lui ai pas pris sa tasse."
+    elen triste "Prends-le..."
+    iris "Non, attends d'avoir arrêté de pleurer avant de donner quoi que ce soit."
+
+    "Julian repousse sa chaise pour se lever, hésite en voyant Iris et se rassoit."
+
+    sael raison "La livraison est demain. Il nous reste de l'eau, et on est tous capables de tenir jusque-là. Elen, bois un peu."
+    elen "Je voulais faire des crêpes demain..."
+    noam "Eh ben tu pourras en faire demain, non ?"
+    elen triste "J'ai même pas fini la liste des ingrédients, je voulais demander à Kami si on pouvait en avoir d'autres..."
+    iris "Tu feras ta liste plus tard. Tiens, prends ça."
+
+    mara agace "Et moi, j'aurais bien aimé manger aujourd'hui. Mais apparemment il fallait aussi que je retrouve une caméra braquée sur mon lit en me réveillant."
+
+    "Elle pose sa tasse sur la table et me regarde."
+
+    mara colere "Ah oui, monsieur est de retour ! On s'est demandé si t'allais nous faire le même coup ce matin. Tu nous plantes en plein vote, tu disparais, et après c'est nous qui nous démerdons avec le résultat."
+    noam fatigue "Mara, pas maintenant."
+    mara colere "Ah non, tu vas pas me faire ça aussi aujourd'hui. J'ai faim, j'ai mal dormi et Kami peut me mater quand elle veut. J'aimerais bien que tu m'expliques ce que t'avais hier."
+    noam hesitation "Je sais que je vous ai plantés. J'en suis désolé, mais..."
+    mara "Mais quoi ? Tu peux au moins finir ta phrase ?"
+    sael raison "Mara, laisse-le répondre."
+    mara colere "C'est ce que j'essaie d'obtenir depuis tout à l'heure !"
+
+    "Elen a arrêté de se moucher. Tout le monde me regarde et je commence à regretter d'être venu."
+
+    noam fatigue "J'ai déjà passé une partie de la matinée à en parler. Je sais que j'aurais dû rester jusqu'au vote, mais j'ai pas envie de recommencer ici."
+    mara agace "Avec qui t'en as parlé ? Parce que nous, on était là aussi."
+    iris colere "Ça suffit, Mara. Il vient de te dire qu'il ne veut pas en parler."
+    mara "Je lui demande pas de me raconter son enfance !"
+    iris desaccord "Eh bien tu lui demanderas une autre fois. Tu vois très bien qu'il a pas envie."
+
+    "Mara récupère sa tasse. Elle souffle avant de la reposer."
+
+    mara agace "Très bien. Qu'il vienne pas me demander de faire un effort la prochaine fois."
 
     call play_stat_dialogue("j13") from _call_play_stat_dialogue_12
 
-    noam culpabilite "Je suis désolé, Elen. Pour le vote. Et pour hier."
-    elen triste "Je suis encore en colère."
-    noam calme "Tu as le droit."
-    elen hesitation "Mais je préfère ça à une autre excuse."
+    iris inquiet "Et concernant les caméras, y a un truc qui me gêne vraiment. C'est pas tant Kami qui peut me voir. Ça fait un an qu'on n'a plus vraiment d'intimité sur Terre, on le sait tous."
+    iris desaccord "Mais ici, le Conclave est diffusé en direct. On parle pas simplement d'une IA qui surveille ce qu'on fait. Il y a des gens devant leurs écrans."
+    elen inquiet "Attends... Ils peuvent nous voir dans nos chambres ?"
+    iris "Je sais pas quelles images Kami décide de diffuser. C'est justement ça qui m'inquiète."
+    julian reflexion "Le direct ne signifie pas que chaque caméra est diffusée en permanence."
+    iris colere "J'ai pas dit ça ! Mais si elle veut montrer quelque chose, qui va l'en empêcher ? Je ne tiens pas à ce que des inconnus me regardent dormir, ou me changer."
+    mara desaccord "Bah voilà. Merci."
+    elen triste "Ils m'ont entendue pleurer, alors ?"
+    noam hesitation "On sait pas, Elen. Iris vient de le dire."
+    elen "J'avais même pas coiffé mes cheveux..."
 
-    "Ce n'est pas un pardon. C'est déjà plus que ce que je mérite."
+    "Elle se remet à arranger sa frange, puis abandonne pour s'essuyer les joues."
 
-    mara agace "Très touchant. On peut revenir au fait qu'on n'a rien à bouffer ?"
-    goumi vide "La livraison arrive demain."
-    mara mefiant "Si elle arrive."
-    julian blase "Elle arrivera. Sinon, Mara mangera la table et le problème se réglera de lui-même."
-    mara colere "Je commence par ta chaise."
+    sael raison "Il faudra demander à Kami ce qu'elle compte diffuser. On devrait le faire ensemble, quand les autres seront là."
+    iris "Oui. Je veux une réponse un peu plus précise que ses plaisanteries habituelles."
+    mara agace "Bonne chance."
 
-    "Cette fois, Iris étouffe un rire. La tension ne disparaît pas, mais elle recule d'un pas."
+    "Je reste encore un moment avec Elen, qui finit par boire un verre d'eau. Je n'ai toujours rien mangé et je ne suis plus certain qu'un café me fasse du bien avec le peu de sommeil que j'ai eu."
 
-    "Je m'assois face à Elen. Iris prend la chaise voisine et se penche vers moi."
-
-    iris inquiet "Maintenant qu'on a eu la version honnête : qu'est-ce que tu caches ?"
-    noam hesitation "Iris..."
-    iris agace "Depuis ton malaise, tu vérifies les couloirs derrière toi. Hier, tu as explosé sans pouvoir dire pourquoi. Je suis inquiète, pas idiote."
-    noam fatigue "Il y a des choses qui ne collent pas. J'arrive pas encore à les relier."
-    iris reflexion "Quelles choses ?"
-
-    "Le couloir. Les images effacées. Les objets volés. Si je lui donne tout en vrac, je vais recommencer exactement comme hier."
-
-    noam hesitation "Laisse-moi les remettre dans l'ordre. Après, je t'en parle."
-    iris desaccord "Tu as intérêt."
-    elen inquiet "Et tu ne pars pas sans prévenir, cette fois."
-    noam calme "D'accord."
-
-    goumi vide "Noam ?"
-
-    "Depuis le comptoir, Goumi désigne ma tasse."
-
-    goumi vide "Tu n'en prends pas une deuxième."
-    noam surpris "Tu viens de me servir la première."
-    goumi vide "Non. Je t'en ai donné une tout à l'heure."
-
-    "Il s'interrompt. Son regard passe de la tasse à mon visage."
-
-    noam inquiet "Je viens de me lever."
-    goumi vide "Alors j'ai confondu."
-    noam inquiet "Avec qui ?"
-    goumi vide "J'en sais rien. Quelqu'un de dos, avec ta veste. J'ai dormi trois heures, oublie."
-
-    think "Ma veste. Pas seulement mon visage."
-
-    iris inquiet "Noam ?"
-    noam hesitation "Je dois vérifier quelque chose."
-    iris agace "Tu viens de promettre de parler."
-    noam calme "Et je le ferai. Mais pas avec une impression de plus."
-
-    "Je pose la tasse. Elen ne me retient pas, mais son regard me suit jusqu'à la porte."
+    noam calme "Je vais remonter un peu. On se voit plus tard."
+    elen inquiet "Tu vas dans ta chambre ?"
+    noam "Oui. J'ai des trucs à ranger."
+    elen "D'accord. À plus tard, alors."
 
     jump _13_0_1_1_DISCUSSION_ECOUTEE
 
+
 label _13_0_1_1_DISCUSSION_ECOUTEE:
 
-    "Je quitte la cafétéria. Derrière moi, les conversations reprennent à voix basse."
-
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_70
-    pause 1.0
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
 
-    "Au prochain croisement, la voix de Ryn me fait ralentir. Je m'arrête avant l'angle, hors de leur vue."
+    "Je suis sur le point de tourner au prochain croisement quand j'entends Ryn prononcer mon nom. Je m'arrête avant de passer l'angle."
 
+    stop music fadeout 1.0
     play music "music/bgm_system_override.mp3" fadein 2.5
 
-    ryn colere "Au prochain vote, je veux savoir s'il compte encore nous faire son numéro."
-    elias fatigue "Tu veux qu'on lui demande une autorisation avant chaque phrase ?"
-    ryn colere "Je veux qu'on arrête de tout lui raconter. Hier, il nous traite de traîtres et il se barre."
-    tomas inquiet "Si on commence à lui cacher des choses, il va juste se méfier encore plus."
-    ryn agace "Et si on continue comme avant, il nous fait rater quoi la prochaine fois ?"
-    elias reflexion "On peut lui parler en face. Ça existe encore."
-    ryn colere "Iris a essayé. Elen aussi. Il répond rien."
-    tomas hesitation "Peut-être qu'il ne sait pas comment le dire."
-    ryn hesitation "Ou qu'il cache quelque chose."
-    elias fatigue "Il cache quelque chose. Ça se voit."
-    nyra raison "Vous pouvez lui reprocher de nous avoir accusés. Ça ne nous dispense pas de vérifier ce qu'il raconte."
+    ryn colere "Non, mais tu te souviens de ce qu'il nous a dit hier ? Il nous balance que ça pourrait être n'importe lequel d'entre nous et après il se casse. Et là on devrait faire comme si c'était normal ?"
+    tomas inquiet "J'ai pas dit que c'était normal. J'ai juste dit qu'il avait l'air vraiment mal."
+    elias fatigue "Moi, j'ai pas envie de me faire engueuler la prochaine fois que je lui demande une précision. J'ai passé du temps sur ses enregistrements, hein. J'essayais de l'aider."
+    tomas "Je sais, Elias."
+    ryn agace "Au prochain vote, j'ai pas envie de devoir encore me demander s'il va rester dans la salle. S'il a des problèmes avec nous, qu'il vienne nous en parler avant."
+    nyra raison "Sur ce point je suis d'accord. Mais il faudra aussi vérifier ce qu'il nous a dit."
+    ryn surpris "T'es sérieuse ?"
+    nyra "Les images supprimées et les affaires volées ne vont pas réapparaître parce qu'on est en colère contre lui."
+    elias fatigue "Je les ai cherchées, ses images. Je lui ai dit que j'allais continuer, mais je peux pas lui sortir un enregistrement qui existe plus."
+    nyra raison "Je ne te le reproche pas."
+    ryn colere "Et pendant qu'on fait ça, on le laisse nous accuser tous ?"
+    tomas hesitation "Ryn, je pense pas qu'il voulait..."
+    ryn "Il l'a fait, Tomas ! J'étais assis à côté de toi !"
+    tomas "Oui, d'accord."
 
-    "Personne ne répond tout de suite."
+    pause 0.5
 
-    ryn surpris "Tu le défends, maintenant ?"
-    nyra neutre "Je défends pas sa façon de nous parler, Ryn. Mais si on a raté quelque chose, c'est dans notre intérêt de le savoir."
-    elias agace "Il a accusé la moitié de la salle au hasard."
-    nyra raison "Oui, Elias, j'étais là. Et je lui demanderai des explications quand il sera en état de nous les donner."
-    tomas reflexion "Tu penses qu'il a vu quelque chose ?"
-    nyra hesitation "Je n'en sais rien, Tomas. Je préférerais qu'on le laisse raconter ce qu'il a vu plutôt que de commencer par lui expliquer qu'il délire."
-    ryn colere "Moi, j'écarte rien. Mais sa prochaine crise, je veux pas la découvrir pendant un vote."
-    elias fatigue "Là-dessus, on est d'accord."
+    nyra "Je lui demanderai ce dont il se souvient quand il sera en état de répondre. En attendant, évitons de lui donner encore plus de raisons de se méfier de nous."
+    elias fatigue "Franchement, moi je vais le laisser tranquille aujourd'hui."
+    ryn agace "Ça me va très bien."
 
-    "Je recule avant qu'ils me surprennent."
+    "Je pourrais aller leur dire que j'ai entendu. Je fais plutôt demi-tour, le temps qu'ils s'éloignent, puis je reprends le chemin de ma chambre sans les appeler."
 
-    think "Ils ne me font plus confiance. Et je leur donne de bonnes raisons."
-    think "Cette fois, je pars des faits. Pas des visages."
+    stop music fadeout 2.0
+    jump _13_0_1_1_CHAMBRE_PAPIER
 
-    call KD_ROUTE_J13_ELIAS from _call_optional_kd_route_j13_elias
-    call OFFER_DAILY_EXPLORATION(
-        "_13_0_1_1_CHAMBRE_PAPIER", 2,
-        ["archive", "cafeteria", "observation", "dortoir"],
-        _("Retourner mettre les faits en ordre"), "dortoir"
-    ) from _call_offer_exploration_j13
 
 label _13_0_1_1_CHAMBRE_PAPIER:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_71
-    pause 1.0
     scene bg_chambre at adaptive_fullscreen with fade
     play music "music/bgm_cold_metadata.mp3" fadein 2.5
 
-    "Je ferme ma porte, puis regarde le trou laissé par le brouilleur. Le verrou ne sert plus à grand-chose."
-    "Au bureau, je trace trois colonnes sur une feuille."
+    "Je ferme la porte derrière moi. Le brouilleur n'est plus sur le bureau ; j'ai maintenant suffisamment de place pour y étaler mes affaires."
+    "Je repense à ce que Lysa m'a proposé ce matin. Je récupère une feuille et commence à noter ce dont je me souviens, en laissant de la place entre chaque ligne."
 
-    noam murmure "Certain. Possible. Inexplicable."
-
-    "Dans la première : matériaux disparus, photo de Léa volée, dessin de Juliette volé, images du couloir effacées."
+    noam murmure "Le matériel de l'atelier, la photo de Léa, le dessin de Juliette..."
 
     $ investigation_add("materiel_technique_manquant", notify=False)
     $ investigation_add("photo_lea_disparue", notify=False)
     $ investigation_add("dessin_juliette_disparu", notify=False)
 
-    "Dans la deuxième : la silhouette, mes souvenirs qui ne collent pas, Goumi convaincu de m'avoir déjà servi."
+    "J'ajoute les enregistrements supprimés, puis je précise que ceux de Kael étaient bloqués. Je ne sais toujours pas si c'est lié."
+    "Plus bas, je note ce que j'ai aperçu dans les couloirs et les moments où Kami ne pouvait pas nous surveiller. J'hésite un instant avant d'écrire que certains de mes souvenirs ne me paraissent pas fiables."
 
     $ investigation_add("silhouette_couloirs", notify=False)
     $ investigation_add("kami_hors_ligne", notify=False)
 
-    think "Une erreur de Goumi, ça arrive. Avec tout le reste, je ne peux plus juste l'oublier."
-
-    "La troisième colonne reste vide. Je reviens aux vols. Les matériaux peuvent servir. La photo et le dessin, non."
-    think "Deux images de personnes qu'on aime."
+    "Je relis la liste. J'ai envie de mettre des noms à côté de certains événements, mais je n'en ai aucun dont je sois suffisamment sûr."
 
     $ investigation_refresh_hypotheses()
 
-    "J'écris : Pourquoi voler une image ?"
-    "Puis : Qui peut effacer les caméras de Kami ?"
+    "Je m'attarde sur la photo de Léa et le dessin de Juliette. Si quelqu'un cherchait juste à nous voler quelque chose, il aurait pu prendre tellement d'autres affaires."
+    "Je récupère mon cahier noir pour y recopier les questions que j'aimerais poser à Kael. En tournant la troisième page, je m'arrête."
 
-    think "Ce n'est pas une réponse. Au moins, ce ne sont plus des accusations."
-
-    "Je sors mon cahier noir pour recopier les deux questions. À la troisième page, ma main s'arrête."
-
+    stop music fadeout 0.2
     play sound "audio/sfx_audio_drop.wav"
 
     $ investigation_add("copie_dessin")
 
-    "Le dessin de Juliette est là. Pas l'original : une copie presque parfaite, tracée directement dans mon cahier."
-    noam peur "Non..."
+    "Le dessin de Juliette est devant moi. Je reconnais sa pose et la façon dont j'avais fait ses cheveux, mais ce n'est pas la feuille qu'on m'a prise. Le dessin a été reproduit directement dans mon cahier."
 
-    "Je vérifie les pages voisines. Rien. Je n'ai pas ouvert ce cahier depuis plusieurs jours."
-    "Je rapproche la copie de la lampe. Quelque chose me gêne dans son visage."
+    noam peur "Attends... quoi ?"
+
+    "Je tourne les pages précédentes, puis les suivantes. J'essaie de me rappeler la dernière fois que j'ai ouvert ce cahier. Ça fait plusieurs jours."
+    "Je reviens au dessin et approche le cahier de la lampe. Il y a de petites différences avec celui dont je me souviens."
 
     call j13_sept_differences_run from _call_j13_sept_differences
     $ investigation_add("cicatrice_juliette")
 
-    "Sous ses cheveux, la copie montre sa cicatrice."
+    "Je regarde de nouveau son visage. Sous ses cheveux, il y a sa cicatrice."
+    "Je me souviens très bien d'avoir dessiné sa mèche par-dessus. Je n'avais pas envie qu'elle apparaisse sur le dessin."
 
-    think "Sur mon dessin, elle était cachée."
-    think "Et je n'en ai jamais parlé ici."
+    noam peur "Mais... comment ?"
 
-    "Je regarde la porte, puis le mur. Quelqu'un est entré dans ma chambre, a pris mon dessin, a ouvert mon cahier et connaissait un détail que personne au Conclave ne devrait connaître."
+    "Je cherche sur la page une annotation, une signature, n'importe quoi qui pourrait m'aider à comprendre qui a fait ça. Il n'y a rien."
+    "Je n'ai jamais parlé de cette cicatrice à qui que ce soit au Conclave. Même si quelqu'un avait gardé mon dessin original, il n'aurait pas pu la voir."
 
-    noam murmure "Comment tu savais...?"
+    pause 0.8
 
-    "Je pose le cahier dans la troisième colonne et écris dessous : quelqu'un connaît mes souvenirs."
-    "Puis je photographie la page avec ma tablette. Cette fois, si elle disparaît, il restera une copie à moi."
+    "Je prends ma tablette pour photographier la page. Je vérifie que la photo est bien enregistrée avant de refermer le cahier."
+    "Je retourne m'asseoir au bord du lit avec le cahier sur les genoux. Je pense à Lysa, puis à la discussion que je viens d'entendre dans le couloir. J'aurais du mal à leur expliquer ça aujourd'hui."
 
-    "Je garde le cahier sous mon oreiller et m'allonge sans me déshabiller. Au moindre bruit, j'ouvre les yeux."
-    "Quand le sommeil finit par venir, il ne dure jamais longtemps."
+    $ current_period = "Soir"
+    scene bg_chambre at adaptive_fullscreen with fade
 
-    # Durée : 12m40 + exploration et scènes optionnelles
+    "Je garde le cahier sous mon oreiller. Je suis tellement fatigué que je m'allonge sans même retirer mes vêtements."
+    "Je finis par m'endormir, bien plus tard que je l'aurais voulu."
 
     call end_day("14", sleeping=True) from _call_end_day_4
     jump _14_0_1_1_0_REVEIL_CHAMBRE
