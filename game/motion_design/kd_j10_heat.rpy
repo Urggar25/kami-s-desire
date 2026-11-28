@@ -34,7 +34,16 @@ init -2 python:
 
 # Une pause ATL répétée maintient une cadence d'au moins 30 images/s
 # même quand le joueur ne bouge pas et qu'aucune réplique ne s'affiche.
-transform j10_heat:
+transform j10_heat(strength=0.0022):
+    mesh True
+    shader "kd.j10_heat"
+    u_kd_heat_strength strength
+    block:
+        pause (1.0 / 30.0)
+        repeat
+
+# Le couloir de la cafétéria jouxte le Canon : amplitude historique.
+transform j10_heat_cafeteria:
     mesh True
     shader "kd.j10_heat"
     u_kd_heat_strength 0.0045
@@ -42,11 +51,11 @@ transform j10_heat:
         pause (1.0 / 30.0)
         repeat
 
-# Accentuation subjective, sans baisse artificielle de luminosité.
+# Accentuation subjective, sans retrouver l'intensité du couloir chaud.
 transform j10_heat_horror:
     mesh True
     shader "kd.j10_heat"
-    u_kd_heat_strength 0.0070
+    u_kd_heat_strength 0.0032
     block:
         pause (1.0 / 30.0)
         repeat
@@ -75,3 +84,39 @@ transform j10_corridor_turn:
     zoom 1.045
     xoffset 14
     easeout 0.45 xoffset 0 zoom 1.0
+
+# Vision subjective du malaise : les deux layers du monde sont floutés,
+# pas le texte. Chaque palier part du niveau atteint au palier précédent.
+transform j10_malaise_vision(radius_from, radius_to, duration):
+    blur radius_from
+    linear duration blur radius_to
+
+init python:
+    def j10_malaise_focus(radius_from, radius_to, duration):
+        for layer in ("bgcam", "master"):
+            renpy.show_layer_at([j10_malaise_vision(radius_from, radius_to, duration)], layer=layer)
+
+# Les paupières ferment réellement le champ visuel, puis le rouvrent.
+# Le dernier mouvement ne se rouvre pas : Noam perd connaissance.
+transform j10_eyelid(align_y=0.0, hold=0.08, reopen=True):
+    xalign 0.5
+    yalign align_y
+    xsize config.screen_width
+    ysize 0
+    easein 0.10 ysize (config.screen_height // 2 + 1)
+    pause hold
+    if reopen:
+        easeout 0.16 ysize 0
+
+screen j10_eyelids(hold=0.08, reopen=True):
+    zorder 190
+    add Solid("#000") at j10_eyelid(0.0, hold, reopen)
+    add Solid("#000") at j10_eyelid(1.0, hold, reopen)
+
+label J10_MALAISE_BLINK(hold=0.08):
+    window hide
+    show screen j10_eyelids(hold=hold)
+    $ renpy.pause(0.30 + hold, hard=True)
+    hide screen j10_eyelids
+    window auto
+    return

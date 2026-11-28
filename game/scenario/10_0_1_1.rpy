@@ -20,13 +20,6 @@ default j10011_julian_route_seen = False
 # Le mirage thermique et les cadrages sont déclarés dans
 # motion_design/kd_j10_heat.rpy et partagés avec les écrans interactifs.
 
-transform j10_malaise:
-    blur 2.0
-    linear 2.2 blur 8.0
-    linear 1.8 blur 15.0
-    linear 0.18 blur 38.0
-    linear 0.30 matrixcolor BrightnessMatrix(-0.35)
-
 default j10011_relays_checked = []
 default j10011_relay_order = []
 default j10011_relay_archives_checked = False
@@ -159,7 +152,7 @@ label _10_0_1_1_MARCHE_APRES_TABLE:
     $ current_period = "Après-midi"
     stop music fadeout 1.5
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_29
-    scene couloir_cafeteria at adaptive_fullscreen, j10_heat with dissolve
+    scene couloir_cafeteria at adaptive_fullscreen, j10_heat_cafeteria with dissolve
     play music "music/bgm_world_decline.mp3" fadein 1.2
     "Dans le couloir, je tire sur le col de ma chemise. La chaleur s'est aggravée depuis ce matin."
     think "Rester assis à me demander combien de gens sont morts ne va pas me donner la réponse. Et je crois qu'Elias a besoin de parler à quelqu'un, même s'il affirme le contraire."
@@ -729,28 +722,46 @@ label _10_0_1_1_APRES_ALIBIS:
     elias inquiet "Il avait quoi ?"
     sael reflechit "Il regardait devant lui comme si quelqu'un lui parlait."
     noam desaccord "Personne ne me parlait !"
-    show bg_conclave at adaptive_fullscreen, j10_heat, j10_malaise
-    "La voix de Sael s'arrête. J'attends la suite, mais les secondes passent."
+    # Conserver le cadrage pendant le malaise. Le flou affecte aussi
+    # les représentants, pas seulement le décor, et épargne le dialogue.
+    $ _j10_previous_manual_camera = _cinema_manual_override
+    $ _j10_previous_manual_lighting = _cinema_manual_speaker_focus
+    $ _j10_previous_closeup = getattr(store, "_kd_closeup_tag", None)
+    $ _cinema_manual_override = True
+    $ _cinema_manual_speaker_focus = False
+    $ _kd_closeup_tag = None
+    $ cam_reset(t=0.0)
+    $ j10_malaise_focus(0.0, 4.0, 1.1)
+    "La voix de Sael s'arrête. J'ai du mal à faire le point sur son visage."
+    call J10_MALAISE_BLINK(0.06) from _call_j10_malaise_blink_1
+    $ j10_malaise_focus(4.0, 9.0, 0.9)
     noam hesitation "Pourquoi vous me regardez comme ça ?"
     lysa inquiet "Noam..."
-    "Je veux lui répondre. Sa bouche bouge encore, mais je ne comprends pas ce qu'elle dit."
-    play sound sfx_heartbeat fadein 1.0
-    $ blink()
-    "Une chaleur brutale me prend à la gorge. J'ai le cœur qui bat si fort que les bruits autour de moi deviennent difficiles à distinguer."
-    think "Non, non... Pas ici."
+    "Je veux lui répondre, mais j'ai du mal à distinguer ses lèvres."
+    play sound sfx_heartbeat fadein 0.8
+    call J10_MALAISE_BLINK(0.13) from _call_j10_malaise_blink_2
+    $ j10_malaise_focus(9.0, 16.0, 1.0)
+    "Je cligne encore des yeux. Ça ne s'arrange pas. J'ai le cœur qui bat de plus en plus vite."
     iris inquiet "Noam ! Assieds-toi !"
     noam fatigue "Je suis déjà..."
-    "Je baisse les yeux. Je suis debout, les doigts crispés sur le dossier de ma chaise."
-    "Je ne me souviens pas de m'être levé."
-    show bg_conclave at adaptive_fullscreen:
-        blur 38.0
-        matrixcolor BrightnessMatrix(-0.32)
-    $ blink()
+    "Je baisse les yeux. Je suis debout, les doigts crispés sur le dossier de ma chaise. Je ne me souviens pas de m'être levé."
+    call J10_MALAISE_BLINK(0.22) from _call_j10_malaise_blink_3
+    $ j10_malaise_focus(16.0, 27.0, 0.75)
     elias panique "Hé ! Noam, regarde-moi !"
-    "Je veux lui demander de reculer. Je n'arrive pas à trouver le mot."
     noam inquiet "Elias, je..."
-    "Je sens mes genoux se dérober. Quelqu'un attrape mon bras, mais la table s'éloigne déjà de moi."
-    scene black with fade
+    "Je sens mes genoux se dérober. Quelqu'un m'attrape le bras."
+    window hide
+    $ j10_malaise_focus(27.0, 38.0, 0.40)
+    $ renpy.pause(0.40, hard=True)
+    show screen j10_eyelids(hold=0.12, reopen=False)
+    $ renpy.pause(0.24, hard=True)
+    scene black
+    hide screen j10_eyelids
+    $ _cinema_manual_override = _j10_previous_manual_camera
+    $ _cinema_manual_speaker_focus = _j10_previous_manual_lighting
+    $ _kd_closeup_tag = _j10_previous_closeup
+    $ cam_reset(t=0.0)
+    window auto
     pause 3.0
     call end_day("11", sleeping=True) from _call_end_day_1
     jump _11_0_1_1_REVEIL_CHAMBRE

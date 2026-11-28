@@ -228,8 +228,9 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
     $ corridor_title = CORRIDOR_LABELS[shown_corridor]
 
     add Solid("#000")
+    $ corridor_heat = j10_heat_cafeteria if shown_corridor == "cafeteria" else j10_heat
     if current_day == 10:
-        add corridor_background(shown_corridor) at cover_screen, j10_heat
+        add corridor_background(shown_corridor) at cover_screen, corridor_heat
     else:
         add corridor_background(shown_corridor) at cover_screen
 
@@ -247,7 +248,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             focus_mask (interaction_path if current_day == 10 else True)
             xpos 0
             ypos 0
-            at ([cover_screen, j10_heat] if current_day == 10 else [cover_screen])
+            at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen])
             sensitive target_enabled
             hovered SetVariable("corridor_ui_target", target_text if target_enabled else "Accès indisponible")
             unhovered SetVariable("corridor_ui_target", None)
@@ -566,11 +567,13 @@ label CORRIDOR_NAVIGATION(start_corridor=None):
     return _corridor_room
 
 
-label PLAY_DOOR_OPEN(next_background=None):
+label PLAY_DOOR_OPEN(next_background=None, heat_cafeteria_corridor=False):
     window hide
 
     if next_background is not None:
-        if current_day == 10:
+        if current_day == 10 and heat_cafeteria_corridor:
+            scene expression next_background as door_destination_bg at adaptive_fullscreen, j10_heat_cafeteria
+        elif current_day == 10:
             scene expression next_background as door_destination_bg at adaptive_fullscreen, j10_heat
         else:
             scene expression next_background as door_destination_bg at adaptive_fullscreen
@@ -597,7 +600,7 @@ label MAYBE_PLAY_SCRIPTED_DOOR(room_key, next_background_name):
     # Les scripts passent par ce point avant d'afficher un décor de salle.
     # Un rafraîchissement dans la même salle ne rejoue pas la porte.
     if scripted_room_current is not None and scripted_room_current != room_key:
-        call PLAY_DOOR_OPEN(renpy.displayable(next_background_name)) from _call_PLAY_DOOR_OPEN_4
+        call PLAY_DOOR_OPEN(renpy.displayable(next_background_name), heat_cafeteria_corridor=(next_background_name == "couloir_cafeteria")) from _call_PLAY_DOOR_OPEN_4
 
     $ scripted_room_current = room_key
     return
@@ -606,7 +609,7 @@ label MAYBE_PLAY_SCRIPTED_DOOR(room_key, next_background_name):
 label EXIT_ROOM_TO_CORRIDOR:
     $ kd_corridor_visit_pending = True
     $ scripted_room_current = "couloir_" + corridor_current
-    call PLAY_DOOR_OPEN(door_corridor_background(corridor_current)) from _call_PLAY_DOOR_OPEN_1
+    call PLAY_DOOR_OPEN(door_corridor_background(corridor_current), heat_cafeteria_corridor=(corridor_current == "cafeteria")) from _call_PLAY_DOOR_OPEN_1
 
     if exploration_libre_active or social_free_time_active():
         return

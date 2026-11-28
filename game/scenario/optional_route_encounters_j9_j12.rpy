@@ -67,7 +67,7 @@ label KD_ROUTE_J10_LYSA:
 
 label KD_ROUTE_J10_JULIAN:
     $ j10011_julian_route_seen = True
-    scene couloir_cafeteria at adaptive_fullscreen, j10_heat with dissolve
+    scene couloir_cafeteria at adaptive_fullscreen, j10_heat_cafeteria with dissolve
     $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
     julian sourire "Noam ! Tu as vu le communiqué de ce matin ? La majorité des campements a été dispersée. Je pense qu'on peut dire que mon intervention d'hier a été utile."
     noam neutre "On n'a pas de chiffres."
