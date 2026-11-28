@@ -484,8 +484,7 @@ init python:
                 self.deploy_horizontal = ship[0][0] == ship[-1][0]
 
         def deploy_rotate(self):
-            if self.phase == "place":
-                if self.deploy_index is not None:
+            if self.phase == "place" and self.deploy_index is not None:
                 self.deploy_horizontal = not self.deploy_horizontal
 
         def deploy_cancel(self):
