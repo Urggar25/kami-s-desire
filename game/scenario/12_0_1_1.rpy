@@ -287,9 +287,9 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     play sound "audio/sfx_j12_stomach.wav"
     with hpunch
     pause 0.65
-    elen gene "..."
+    elen hesitation "..."
     noam rire "Non, mange ! J'ai largement assez, et visiblement ton ventre est pas d'accord."
-    elen gene "Il était pas obligé de faire autant de bruit..."
+    elen hesitation "Il était pas obligé de faire autant de bruit..."
     "Elle récupère son assiette et commence à manger."
 
     "Elle tient trois bouchées avant de reposer sa fourchette."
