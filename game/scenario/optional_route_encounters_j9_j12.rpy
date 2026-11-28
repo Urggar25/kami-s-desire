@@ -100,22 +100,30 @@ label KD_ROUTE_J11_NYRA:
     $ hideGroup()
     return
 
-label KD_ROUTE_J12_JULIAN:
+label KD_ROUTE_J12_SAEL:
+    $ j12011_sael_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Julian rejoint le croisement au même moment que moi, une tablette serrée sous le bras."
-    menu:
-        "Échanger quelques mots avec Julian.":
-            $ showGroup([("julian", "neutre", 0.35), ("noam", "fatigue", 0.65)])
-            julian "Alors, tu sais ce que tu vas voter ?"
-            noam reflexion "Pas complètement."
-            julian "Ça me rassure presque. J'ai l'impression que tout le monde a déjà choisi son camp."
-            noam "Toi aussi ?"
-            julian hesitation "Je croyais. Plus on approche de la salle, moins j'en suis sûr."
-            noam "Au moins, on pourra écouter le débat."
-            julian sourire "Ouais. Pour une fois, je vais peut-être me taire et écouter."
-            noam taquin "Je demande à voir."
-            julian "Profite de cette occasion historique."
-            $ hideGroup()
-        "Rejoindre directement le vote.":
-            pass
+    $ showGroup([("sael", "neutre", 0.35), ("noam", "fatigue", 0.65)])
+    sael neutre "Bonjour, Noam. Comment tu te sens aujourd'hui ?"
+    noam sourire "Beaucoup mieux. J'ai encore un peu la tête lourde, mais je tiens debout sans problème."
+    "Elle s'approche et pose rapidement sa main sur mon front."
+    sael reflechit "Tu n'as plus l'air d'avoir de fièvre. Tant mieux. Tu vas manger ?"
+    noam neutre "Oui, je vais à la cafétéria."
+    sael neutre "Très bien. Pense à boire régulièrement, et ne force pas si tu te sens fatigué."
+    noam sourire "Promis. Merci, Sael."
+    $ hideGroup()
+    return
+
+label KD_ROUTE_J12_JULIAN:
+    $ j12011_julian_route_seen = True
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
+    julian sourire "Ah, Noam ! Tu tombes bien. J'ai réfléchi à ce qu'on pourrait dire pour que le vote se passe un peu mieux cette fois. Si ça commence à dégénérer, je pense que je devrais prendre la parole assez tôt."
+    noam taquin "Tu te vois encore en sauveur du vote, toi ? Ton talent pour les tirades va pas nous sauver à chaque fois, tu sais."
+    julian agace "Je ne parle pas de faire une tirade ! Enfin... Ça dépendra de ce que les autres auront à dire."
+    noam sourire "C'est bien ce que je dis."
+    julian hesitation "Bon, plus sérieusement, tu crois qu'on va réussir à se mettre d'accord aujourd'hui ? J'ai pas envie que ça finisse comme la dernière fois."
+    noam reflexion "J'en sais rien. On verra ce qu'ils en pensent."
+    julian neutre "Oui. Allez, viens, on va être en retard."
+    $ hideGroup()
     return

@@ -59,7 +59,7 @@ init python:
         "preferences", "save", "load", "history", "help",
         "file_slots", "about",
         # Débats, votes et minijeux.
-        "refutation_screen", "debat_phase1_opening", "tuto_debat_phase1",
+        "refutation_screen", "rf_confirmation_tutorial", "rf_parasite_tutorial", "debat_phase1_opening", "tuto_debat_phase1",
         "noam_consent_screen", "vote_screen", "vote_phase3_choice_card",
         "vote_phase3_tally_screen", "vote_phase3_count_card",
         "objection_protocol", "critical_choice",
@@ -121,7 +121,10 @@ init python:
     def vote_dossier_available():
         # L'annonce officielle du premier vote est faite au J2 ; le
         # verrou est leve au moment de la notification dans _2_CANON.
-        return bool(getattr(store, "j2_vote_codex_unlocked", False) and getattr(store, "current_day", 0) >= 2)
+        day = getattr(store, "current_day", 0)
+        # Le drapeau J2 n'est pas forcément présent dans les anciennes sauvegardes.
+        # Dès J3, le premier vote a été annoncé ; le dossier reste accessible.
+        return bool(day >= 3 or (day == 2 and getattr(store, "j2_vote_codex_unlocked", False)))
 
     if "day_period_hud" not in config.overlay_screens:
         config.overlay_screens.append("day_period_hud")
@@ -449,7 +452,7 @@ screen day_period_hud_content():
             ypos 126
             spacing 6
             use day_period_hud_action_button("tablet", [If(day1_rules_stage == 0, SetVariable("day1_rules_stage", 1), NullAction()), Show("tablet_home")], True)
-            use day_period_hud_action_button("vote", Show("vote_dossier"), vote_dossier_available())
+            use day_period_hud_action_button("vote", Show("vote_dossier", from_hud=True), vote_dossier_available())
             use day_period_hud_action_button("dossier", [Function(investigation_sync_legacy_save), Show("investigation_dossier", persistent_access=True)], investigation_story_available())
             use day_period_hud_action_button("menu", ShowMenu("system_menu"), True)
 

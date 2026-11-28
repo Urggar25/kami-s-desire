@@ -63,7 +63,7 @@ init python:
         "p4_vote_brouilleurs": {"chapter": 4, "num": 1,
             "title": "Autoriser les dispositifs\nde brouillage",
             "formulation": "Autoriser ou interdire les dispositifs de brouillage individuels.",
-            "args": ["p4_intimite", "p4_preuves", "p4_delai", "p4_voleur"]},
+            "args": ["p4_intimite", "p4_preuves", "p4_delai", "p4_voleur", "p4_linge_disparu"]},
         "p5_vote_archive": {"chapter": 5, "num": 1,
             "title": "Ouvrir toutes les archives\nd'ARCHIVE aux citoyens",
             "formulation": "Rendre consultables par tous les citoyens toutes les informations détenues par ARCHIVE.",
@@ -158,6 +158,9 @@ init python:
         "p4_voleur": {"cat": "prudence", "title": "Enquête sur les vols",
             "desc": "Le brouillage peut empêcher Kael d'identifier la personne qui a pris la photo de sa sœur.",
             "source": "KAEL"},
+        "p4_linge_disparu": {"cat": "prudence", "title": "Le linge disparu",
+            "desc": "Elen affirme que son linge sale disparaît et revient propre sans qu'elle l'apporte au recyclage, alors que sa chambre reste fermée. La façon dont il est récupéré reste inconnue.",
+            "source": "ELEN — CAFÉTÉRIA, J12"},
         "p5_transparence": {"cat": "soutien", "title": "Transparence publique",
             "desc": "L'accès aux rapports extérieurs et aux décisions de Kami rendrait enfin le système vérifiable.",
             "source": "NYRA ET NOAM"},
@@ -181,8 +184,16 @@ init python:
                 return c
         return DOSSIER_CHAPTERS[0]
 
+    def dossier_effective_unlocked_chapters():
+        unlocked = set(getattr(store, "dossier_unlocked_chapters", [1]))
+        # Rattrapage des sauvegardes J11/J12 : annonce du J10 déjà passée.
+        # Au J10, seul le véritable déblocage scénarisé ouvre le chapitre 4.
+        if getattr(store, "current_day", 0) in (11, 12):
+            unlocked.update((1, 2, 3, 4))
+        return unlocked
+
     def dossier_visible_chapters():
-        unlocked = getattr(store, "dossier_unlocked_chapters", [1])
+        unlocked = dossier_effective_unlocked_chapters()
         return [c for c in DOSSIER_CHAPTERS if c["id"] in unlocked]
 
     def dossier_default_chapter():
@@ -215,7 +226,7 @@ init python:
 
     def dossier_prop_available(pid):
         p = dossier_prop(pid)
-        if not p or p.get("chapter", 99) not in getattr(store, "dossier_unlocked_chapters", [1]):
+        if not p or p.get("chapter", 99) not in dossier_effective_unlocked_chapters():
             return False
         # 1re proposition du chapitre toujours dispo ; les autres sur déblocage
         if pid == dossier_prop_first_of_chapter(p["chapter"]):
@@ -322,14 +333,14 @@ transform dossier_tint(c):
 # =============================================================================
 # ÉCRAN PRINCIPAL
 # =============================================================================
-screen vote_dossier(standalone=False):
+screen vote_dossier(standalone=False, from_hud=False):
     # Interface intégrée à la vitre inclinée de la tablette, comme tablet_profiles.
     modal True
     zorder 220
 
     default sel_chapter = dossier_default_chapter()
     default sel_prop = dossier_prop_first_of_chapter(dossier_default_chapter())
-    $ back_to_tablet = Return() if standalone else [Hide("vote_dossier"), Show("tablet_home"), With(Dissolve(0.25))]
+    $ back_to_tablet = Return() if standalone else [Hide("vote_dossier"), With(Dissolve(0.25))] if from_hud else [Hide("vote_dossier"), Show("tablet_home"), With(Dissolve(0.25))]
     $ restore_unlocked_arguments()
     if "day2_sync_argument_titles" in globals():
         $ day2_sync_argument_titles()

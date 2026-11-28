@@ -309,6 +309,28 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J11_NYRA")
 
+    if shown_corridor == "dortoir" and current_scene_active == "_12_0_1_1_ROUTE_CAFETERIA" and not j12011_sael_route_seen:
+        imagebutton:
+            idle Transform(character_image("sael", "neutre"), zoom=1.0)
+            hover Transform(character_image("sael", "sourire"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Sael")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J12_SAEL")
+
+    if shown_corridor == "dortoir" and current_scene_active == "_12_0_1_1_ROUTE_VOTE" and not j12011_julian_route_seen:
+        imagebutton:
+            idle Transform(character_image("julian", "sourire"), zoom=1.0)
+            hover Transform(character_image("julian", "taquin"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Julian")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J12_JULIAN")
+
     # Rencontre du jour 4 réellement facultative : le joueur clique sur Nyra
     # avant d'entrer en cafétéria, comme les rencontres du jour 2 et du jour 3.
     if shown_corridor == "cafeteria" and current_scene_active == "_4_0_ROUTE_CAFETERIA" and not j4_route_optional_met:

@@ -1,7 +1,23 @@
+default j12011_sael_route_seen = False
+default j12011_julian_route_seen = False
+
+transform j12_bed_suspense:
+    subpixel True
+    xalign 0.50
+    yalign 0.76
+    zoom 1.0
+    ease 1.5 zoom 1.20
+
+transform j12_room_light_on:
+    matrixcolor BrightnessMatrix(-0.26)
+    easeout 0.35 matrixcolor BrightnessMatrix(0.22)
+
 label _12_0_1_1_REVEIL_CHAMBRE:
     $ cafeteria_food_level = "low"
     $ current_period = "Nuit"
     $ current_day = 12
+    $ j12011_sael_route_seen = False
+    $ j12011_julian_route_seen = False
     $ noam_has_juliette_drawing = False
     scene bg_chambre at adaptive_fullscreen with fade
     play music "music/bgm_fatal_assembly.mp3" fadein 2.0
@@ -10,13 +26,10 @@ label _12_0_1_1_REVEIL_CHAMBRE:
     $ investigation_add("bruits_chambre")
     noam faible "Y a quelqu'un ?"
     "Rien. La ventilation tourne et le couloir reste silencieux."
-    think "Soit quelqu'un est entré, soit je viens d'interroger une chaise. Très bon début."
-    "Je tends la main vers l'interrupteur sans quitter la pièce des yeux."
-    scene bg_chambre at adaptive_fullscreen with dissolve
-    "La lumière s'allume. Porte fermée. Chaise près du bureau. Rien ne saute aux yeux."
-    "Je teste le verrou deux fois. Il tient."
-    think "J'ai entendu ce bruit. Je vais pas encore laisser Kami m'expliquer que j'ai rêvé."
-    noam fatigue "Je vérifie tout. Après, seulement, je me recouche."
+    "Je reste assis au bord du lit, sans bouger. Je distingue les meubles avec la faible lumière des veilleuses."
+    noam hesitation "J'ai pourtant bien entendu quelque chose..."
+    "Je me lève pour vérifier la chambre, sans allumer le plafonnier."
+
     $ pnc_room = "chambre_j12"
     $ pnc_flags = {}
     $ room_scene_indices["chambre"] = 1
@@ -34,7 +47,7 @@ screen pnc_chambre_j12():
         "chambre1_aeration": "_12_0_1_1_aeration",
         "chambre1_lit": "_12_0_1_1_sous_lit",
         "chambre1_television": "_12_0_1_1_television",
-        "chambre1_tiroir": "_12_0_1_1_bureau",
+        "chambre1_tiroir": "_12_0_1_1_tiroir_lit",
         "chambre2_armoire": "_12_0_1_1_placard",
         "chambre2_porte_dehors": "_12_0_1_1_recoucher",
         "chambre2_porte_sdb": "_12_0_1_1_salle_de_bain",
@@ -69,14 +82,28 @@ label _12_0_1_1_aeration:
 
 label _12_0_1_1_sous_lit:
     $ pnc_flags["lit"] = True
-    "Je m'accroupis et soulève la couverture."
-    noam hesitation "Si quelqu'un est dessous, préviens avant que je fasse une crise cardiaque."
-    "Une chaussette, de la poussière, rien d'autre."
-    noam fatigue "J'ai mon coupable. Il fait du trente-neuf."
-    "Je pose la chaussette sur le lit. Je regarde encore une seconde, juste pour être sûr."
+    "Je soulève la couverture et regarde le bord du matelas. Rien n'a bougé."
     call screen pnc_chambre_j12()
     return
 
+label _12_0_1_1_tiroir_lit:
+    $ pnc_flags["tiroir_lit"] = True
+    scene bg_chambre at adaptive_fullscreen
+    stop music fadeout 0.45
+    "Je m'accroupis devant le tiroir du lit. Il est suffisamment grand pour qu'on y range une couverture."
+    think "Personne ne se cacherait là-dessous. C'est impossible... Enfin, je crois ?"
+    window hide
+    show bg_chambre at adaptive_fullscreen, j12_bed_suspense
+    $ renpy.pause(1.6, hard=True)
+    play sound sfx_creak volume 0.45
+    $ renpy.pause(0.65, hard=True)
+    window auto
+    "Je tire doucement le tiroir. Il n'y a que du linge et une vieille chaussette."
+    noam fatigue "Putain... Il n'y a personne."
+    scene bg_chambre at adaptive_fullscreen with dissolve
+    play music "music/bgm_fatal_assembly.mp3" fadein 1.4
+    call screen pnc_chambre_j12()
+    return
 
 label _12_0_1_1_television:
     $ pnc_flags["television"] = True
@@ -147,30 +174,54 @@ label _12_0_1_1_photo_juliette:
 
 
 label _12_0_1_1_recoucher:
+    "J'appuie sur la poignée. La porte est toujours verrouillée. Je vérifie le voyant : rien d'anormal."
     if len(pnc_flags) < 3:
-        think "Pas encore. Il me faut au moins trois vérifications, sinon je vais recommencer dans cinq minutes."
+        think "Je vais encore vérifier quelques trucs avant de sortir."
         call screen pnc_chambre_j12()
         return
-    "Je reviens au milieu de la chambre. Rien d'autre ne manque. Je n'ai toujours aucune preuve d'une intrusion."
-    noam fatigue "Super enquête. Une chaussette et une trace qui est peut-être la mienne."
-    "Je coupe la lumière et me recouche. Avant de fermer les yeux, je vérifie encore le verrou."
+    stop music fadeout 0.7
+    "Je reste debout devant la porte. Je tends l'oreille, mais je n'entends plus rien."
+    window hide
+    $ renpy.pause(2.5, hard=True)
+    window auto
+    "Je n'ai plus envie de me recoucher. Tant pis, je vais prendre un café."
+    $ current_period = "Matin"
+    scene bg_chambre at adaptive_fullscreen, j12_room_light_on
+    window hide
+    $ renpy.pause(0.45, hard=True)
+    window auto
+    "J'allume les lumières. Je m'habille et déverrouille la porte."
     jump _12_0_1_1_CAFETERIA
-
 
 label _12_0_1_1_CAFETERIA:
     $ current_period = "Matin"
-    scene bg_chambre at adaptive_fullscreen with fade
     play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
-    "Au bout d'une heure à écouter la ventilation, j'abandonne."
-    noam fatigue "Il me faut du café. Beaucoup."
-    "Je m'habille et sors sans toucher au reste de la chambre."
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_52
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Le couloir est vide et frais. Pour l'instant, personne ne me demande comment je vais."
-    call START_EXPLORATION_LIBRE("_12_0_1_1_CAFETERIA_ARRIVEE", title="Rejoindre la cafétéria", destination_room="cafeteria") from _call_nav_j12_cafeteria
+    "Je vais à la cafétéria. Un café me fera du bien."
+    $ current_scene_active = "_12_0_1_1_ROUTE_CAFETERIA"
+    $ free_time_active = False
+    $ free_time_next_label = None
+    $ exploration_libre_active = True
+    $ exploration_libre_next_label = "_12_0_1_1_CAFETERIA_ARRIVEE"
+    $ exploration_libre_seen_rooms = []
+    $ exploration_libre_required_visits = 0
+    $ exploration_libre_allowed_rooms = ["cafeteria"]
+    $ exploration_libre_title = _("Rejoindre la cafétéria")
+    $ exploration_libre_destination_room = "cafeteria"
+    $ exploration_libre_last_room = None
+    $ corridor_current = "dortoir"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ sync_character_links_from_persistent()
+    jump START_EXPLORATION_LIBRE_MAP
 
+# Anciens points de retour conservés pour les sauvegardes.
+label _call_nav_j12_cafeteria:
+    jump _12_0_1_1_CAFETERIA_ARRIVEE
 
 label _12_0_1_1_CAFETERIA_ARRIVEE:
+    $ current_scene_active = None
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_53
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play sound sfx_door
@@ -220,37 +271,26 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     noam neutre "Un peu."
     elen fatigue "Tu vas mieux ?"
     noam sourire "Je tiens debout. C'est déjà pas mal."
-    elen joie "Voilà ! Faut commencer par là ! Goumi, sers-moi le petit-déjeuner de la championne !"
-    goumi vide "Une portion standard ?"
-    elen content "Deux portions de pain et..."
-    goumi vide "Une portion standard."
-    elen colere "Attends, tu viens de décider à ma place ?!"
-    goumi vide "Je t'informe des quantités disponibles."
-    elen desaccord "Mais hier tu m'as déjà servi moins !"
-    goumi vide "Les stocks ont encore diminué."
-    elen surpris "Encore ?!"
-    noam taquin "Tu as mangé pendant ton sommeil, peut-être."
-    elen colere "HÉ ! J'ai jamais fait ça ! Enfin..."
-    elen hesitation "Une fois. Mais j'étais petite et le gâteau était déjà dans ma chambre, donc ça compte pas."
-    noam rire "D'accord. L'enquête est close."
-    "Elle se laisse tomber sur la chaise en face de moi, son plateau à peine rempli."
-    elen triste "C'est pas drôle, en fait. Si Goumi doit commencer à compter les tranches de pain..."
-    noam neutre "On sera livrés le quatorzième."
-    elen reflexion "Oui. Je sais. Mais pourquoi il en manque déjà ?"
-    "Je hausse les épaules. Elle regarde les étagères, puis ma tranche."
-    elen neutre "Tu veux ma portion ?"
-    noam surpris "Quoi ?"
-    elen determine "T'as été malade. Tu devrais manger davantage."
-    noam fatigue "Tu vas pas commencer à me surveiller, toi aussi."
-    elen desaccord "Non ! Enfin... juste pendant que tu manges."
-    goumi vide "Les recommandations de Sael ne prévoient pas une surveillance permanente."
-    elen surpris "Goumi ! T'étais pas obligé de le dire comme ça !"
-    noam taquin "Voilà. Même Goumi trouve que tu en fais trop."
-    elen taquin "D'accord, d'accord ! Je mange mon pain. Mais si tu tombes dans les pommes, je garde le droit de dire « je te l'avais dit »."
-    noam sourire "Marché conclu. Et tu peux arrêter de me regarder mâcher."
-    "Elen ramène son assiette contre elle."
-    elen taquin "Je t'en garde quand même une si tu changes d'avis."
-    noam sourire "Je note."
+    elen joie "Tant mieux ! Goumi, je peux avoir des œufs et deux tranches de pain, s'il te plaît ?"
+    goumi vide "Une seule tranche de pain. Les réserves ont diminué."
+    elen surpris "Encore ?! Mais hier déjà, tu m'en as donné moins !"
+    noam neutre "On devrait être ravitaillés au cours du quatorzième jour. Il faut juste tenir jusque-là."
+    elen inquiet "Ne me dis pas que c'est à cause de moi ??!"
+    noam sourire "J'ai pas dit ça, Elen."
+    elen desaccord "Non mais je ne mange pas tant que ça... Enfin, ça dépend des jours, mais je suis pas la seule à demander du rab !"
+    goumi vide "D'après mes relevés, tu es effectivement la représentante qui mange le plus du Conclave."
+    elen surpris "QUOI ?!"
+    elen triste "Oh non... Il faut que je fasse attention à ne pas trop grossir. Goumi, pourquoi tu me l'as jamais dit avant ?"
+    goumi vide "Tu ne me l'avais pas demandé."
+    "Elen s'assied en face de moi et regarde son assiette."
+    elen hesitation "Tiens, prends ma portion. T'étais malade hier, tu dois en avoir plus besoin que moi."
+    play sound "audio/sfx_j12_stomach.wav"
+    with hpunch
+    pause 0.65
+    elen gene "..."
+    noam rire "Non, mange ! J'ai largement assez, et visiblement ton ventre est pas d'accord."
+    elen gene "Il était pas obligé de faire autant de bruit..."
+    "Elle récupère son assiette et commence à manger."
 
     "Elle tient trois bouchées avant de reposer sa fourchette."
     elen inquiet "Noam ?"
@@ -282,26 +322,32 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     "Elle rit toute seule, puis voit ma tête."
     elen neutre "C'était qu'un rêve."
     noam sourire "Ouais."
-    "Je lui parle de la chaussette sous le lit. Elle part immédiatement sur une théorie de recyclage clandestin du linge."
-    elen joie "Moi je te dis que la station recycle nos affaires en secret !"
-    noam taquin "Un grand complot des chaussettes."
-    elen determine "Exactement !"
-    "Pendant quelques minutes, on parle d'un truc qui ne peut tuer personne. Ça fait du bien."
+    "On finit par parler de la station de recyclage."
+    elen joie "Au fait, tu sais comment ça marche, leur truc pour laver le linge ? J'ai jamais mis mes affaires à laver et elles reviennent toujours propres !"
+    noam reflexion "Attends, tu les mets où quand elles sont sales ?"
+    elen neutre "Dans ma chambre, je les laisse sur la chaise ou dans le panier. Quand je reviens, elles sont propres et pliées ! Au début je pensais que Goumi s'en occupait, mais ma porte est tout le temps fermée."
+    noam inquiet "Tu es sûre de ne jamais les avoir apportées au recyclage ?"
+    elen determine "Mais oui ! J'y suis même jamais allée. Je me demandais justement comment ils faisaient pour les récupérer."
+    noam reflexion "C'est bizarre. Il faudra qu'on demande à Goumi."
+    $ investigation_add("linge_disparu")
+    $ unlock_dossier_arg("p4_linge_disparu")
+    elen sourire "Bonne idée. Parce que si ça marche comme ça ici, j'ai envie du même système chez moi !"
+
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_54
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     stop music fadeout 0.7
     play sound sfx_announce
-    show screen kami_broadcast_ui
     play music "music/bgm_system_override.mp3" fadein 1.0
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    show screen kami_broadcast_ui
     kami "BONJOUR, mes petits représentants ! Debout, debout. Nous avons une liberté individuelle à disséquer."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "J'espère que vous avez bien dormi. Enfin... certains ont préféré fouiller leur chambre au milieu de la nuit. Très discrètement."
-    "Je m'arrête net."
+    kami "J'espère que vous avez bien dormi ! Depuis que vous utilisez vos brouilleurs, je ne peux même plus vous souhaiter bonne nuit individuellement. Quelle ingratitude."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Le vote sur les brouilleurs aura lieu aujourd'hui à QUATORZE HEURES précises."
     $ unlock_dossier_chapter(4)
+    $ unlock_dossier_prop("p4_vote_brouilleurs")
     kami "Ne me forcez pas à venir vous chercher. J'ai douze adultes à surveiller et, bizarrement, aucun ne se comporte comme tel."
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     kami "Vous pouvez débattre. Vous pouvez même m'expliquer pourquoi ne pas être observé serait un besoin essentiel. J'adore quand vous rebaptisez vos privilèges."
@@ -312,42 +358,51 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     hide screen kami_broadcast_ui
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
-    think "Elle m'a regardé fouiller. Et elle voulait que je le sache."
+    think "Quatorze heures. Il faut que j'arrive à me concentrer d'ici là."
     "La douleur derrière mes yeux revient. Je prends le couloir de l'infirmerie."
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "bg_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_56
     scene bg_infirmerie at adaptive_fullscreen with dissolve
-    sael surpris "Noam ?"
-    "Je m'arrête devant l'armoire à pharmacie. Sael arrive du fond de la pièce."
-    sael mefiant "Tu cherches quelque chose ?"
-    noam fatigue "J'ai encore mal à la tête."
-    sael inquiet "Tu aurais pu commencer par me le dire."
-    noam taquin "Ça aurait été trop simple."
-    sael neutre "Assieds-toi."
-    "Elle vérifie ma température, puis suit mon regard vers la porte."
-    sael reflechit "Tu ne m'écoutes pas."
-    noam hesitation "Si."
-    sael desaccord "Alors qu'est-ce que je viens de dire ?"
-    noam fatigue "Que..."
-    sael neutre "Voilà."
-    "Elle sort une boîte de médicaments et lit l'étiquette."
-    sael determine "Si ça continue, tu prends la dose indiquée. Pas plus. Et tu ne fouilles pas cette armoire tout seul."
-    noam neutre "Compris."
-    sael inquiet "Tu n'as presque pas dormi, c'est ça ?"
-    noam fatigue "Pas beaucoup."
-    sael neutre "Alors tu retournes te reposer avant le vote. Si tu tombes encore, je te ramène moi-même dans ta chambre."
-    noam taquin "C'est une menace ?"
-    sael mefiant "Une promesse."
+    $ showGroup([("noam", "fatigue", 0.27), ("sael", "neutre", 0.73)])
+    sael surpris "Noam ? Tu cherches quelque chose ?"
+    noam fatigue "J'ai encore un peu mal à la tête. Je pensais prendre quelque chose pour me rebooster avant le vote."
+    sael reflechit "Tu as mangé ce matin ?"
+    noam neutre "Oui. Et j'ai bu de l'eau."
+    sael neutre "Très bien. Je peux te donner un complexe de plusieurs vitamines. Ça peut t'aider à récupérer si tu manges moins en ce moment, mais ça ne remplacera pas le repos."
+    "Elle prend une boîte dans l'armoire et me la tend."
+    sael determine "Respecte la dose indiquée. Si tu as de nouveau des vertiges ou de la fièvre, tu viens me voir, d'accord ?"
+    noam fatigue "D'accord, merci. Je vais essayer de dormir un peu avant le vote."
+    sael neutre "Bonne idée. Mets une alarme pour ne pas avoir à surveiller l'heure."
+    $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_57
     scene bg_chambre at adaptive_fullscreen with fade
     "Je m'allonge sans réussir à fermer les yeux. Le vote approche. Quelqu'un sait peut-être ce que j'ai vu et, dans quelques heures, on va décider s'il peut continuer à se cacher."
     "J'ouvre la conversation d'Elen, puis je regarde le cadre vide."
     noam fatigue "Pas maintenant."
-    call KD_ROUTE_J12_JULIAN from _call_optional_kd_route_j12_julian
-    call OFFER_DAILY_EXPLORATION(
-        "_12_0_1_1_ATTENTE_VOTE", 1,
-        ["dortoir", "cafeteria", "maintenance", "conclave"],
-        _("Rejoindre le vote"), "conclave"
-    ) from _call_offer_exploration_j12
+    call show_custom_title("Peu avant quatorze heures") from _call_j12_before_vote
+    $ current_period = "Après-midi"
+    "Il est presque quatorze heures. Je vais devoir y aller."
+    $ current_scene_active = "_12_0_1_1_ROUTE_VOTE"
+    $ free_time_active = False
+    $ free_time_next_label = None
+    $ exploration_libre_active = True
+    $ exploration_libre_next_label = "_12_0_1_1_ATTENTE_VOTE"
+    $ exploration_libre_seen_rooms = []
+    $ exploration_libre_required_visits = 0
+    $ exploration_libre_allowed_rooms = ["conclave"]
+    $ exploration_libre_title = _("Rejoindre le vote")
+    $ exploration_libre_destination_room = "conclave"
+    $ exploration_libre_last_room = None
+    $ corridor_current = "dortoir"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ sync_character_links_from_persistent()
+    jump START_EXPLORATION_LIBRE_MAP
+
+label _call_optional_kd_route_j12_julian:
+    jump _12_0_1_1_ATTENTE_VOTE
+
+label _call_offer_exploration_j12:
+    jump _12_0_1_1_ATTENTE_VOTE
 
     # Durée : 4m10 + rencontre optionnelle et exploration
 
@@ -361,6 +416,7 @@ label _call_MAYBE_PLAY_SCRIPTED_DOOR_60:
     jump _12_0_1_1_ATTENTE_VOTE
 
 label _12_0_1_1_ATTENTE_VOTE:
+    $ current_scene_active = None
     $ current_period = "Après-midi"
     scene bg_conclave at adaptive_fullscreen with fade
     play music "music/bgm_world_decline.mp3" fadein 2.0
@@ -679,7 +735,7 @@ label _12_0_1_1_APRES_EXPLOSION:
     think "J'ai parlé des images. Au moins, ça, je l'ai fait."
     think "Et j'ai accusé tout le monde de quelque chose que je ne peux pas prouver."
     noam fatigue "Merde..."
-    "Elias m'a aidé avec la ventilation. Elen voulait partager son pain. Julian vient de m'engueuler parce qu'il pense que Kami me manipule."
+    "Elias m'a aidé avec la ventilation. Elen voulait partager son petit-déjeuner. Julian vient de m'engueuler parce qu'il pense que Kami me manipule."
     think "Et moi, je les ai tous mis dans la même case."
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_66
     scene bg_chambre at adaptive_fullscreen with dissolve

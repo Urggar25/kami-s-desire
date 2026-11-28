@@ -106,6 +106,11 @@ init python:
             "desc": "Les réserves du Conclave chutent et Goumi commence à refuser les portions supplémentaires.",
             "day": "J11–12", "origin": "CAFÉTÉRIA", "status": "STOCK CRITIQUE",
         },
+        "linge_disparu": {
+            "category": "anomalies", "title": "LE LINGE DISPARU",
+            "desc": "Elen dit ne jamais apporter son linge sale à la station de recyclage. Il disparaît pourtant de sa chambre et revient propre, malgré sa porte toujours fermée.",
+            "day": "J12", "origin": "TÉMOIGNAGE D'ELEN", "status": "SOURCE INCONNUE",
+        },
         "copie_dessin": {
             "category": "preuves", "title": "COPIE DU DESSIN DE JULIETTE",
             "desc": "Une reproduction presque exacte du dessin disparu est apparue dans le cahier noir de Noam.",
