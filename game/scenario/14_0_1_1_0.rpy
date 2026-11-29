@@ -587,71 +587,56 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     sael raison "Tu entends quelque chose ?"
     noam colere "J'entends surtout vos conneries."
 
-    stop music
+    # Réminiscence subjective : aucune réaction physique de la pièce.
+    # Le contact imposé rappelle le premier accès mnésique (J10).
+    stop music fadeout 0.15
+    $ hideGroup()
+    scene black with Dissolve(0.12)
+    play sound "audio/sfx_tinnitus.wav" volume 0.55
+    pause 0.25
 
-    play sound sfx_breath volume 1.0
-    scene black with vpunch
+    "La pression de sa main sur ma mâchoire me revient d'un coup. Sauf que cette fois, je sens aussi quelque chose de froid autour de mes poignets."
+    "J'entends quelqu'un hurler. Il dit quelque chose, mais je ne distingue que la fin."
 
-    $ showGroup([
-        ("noam", "panne_creep", 0.25),
-    ])
+    "{i}Non, attendez !{/i}"
 
-    pause 0.2
+    pause 0.35
+    stop sound fadeout 0.15
 
-    "Un cri me traverse soudainement la tête, net et violent, comme si quelqu'un venait de hurler directement derrière mes yeux."
-
-    scene bg_chambre_sael at adaptive_fullscreen with hpunch
-    play music "music/bgm_tense_meeting.mp3" fadein 0.5
-
+    scene bg_chambre_sael at adaptive_fullscreen with dissolve
     $ showGroup([
         ("noam", "peur", 0.50),
         ("sael", "mefiant", 0.84),
         ("ryn", "inquiet", 0.16),
     ])
 
-    noam panique "AAH !"
-    ryn inquiet "Quoi ?!"
-    noam peur "Vous avez pas entendu ?!"
-    sael mefiant "Entendu quoi ?"
-    noam panique "LE CRI !"
+    noam panique "LÂCHEZ-MOI !"
+    ryn inquiet "Hé ! Qu'est-ce qui te prend ?!"
+    noam peur "Vous avez entendu ? Quelqu'un vient de crier !"
 
-    "Ils se regardent."
+    "Ryn regarde la porte."
 
-    ryn inquiet "Y'a eu aucun cri."
-    noam peur "Si ! Je l'ai entendu !"
-    sael determine "D'où il venait ?"
-    noam colere "J'en sais rien ! Arrête de me regarder comme ça !"
+    ryn inquiet "Non. Y a que nous."
+    sael mefiant "Tu reconnais sa voix ?"
+    noam peur "Je... J'en sais rien. Attendez deux secondes, putain."
 
-    play sound sfx_static volume 0.8
+    "Je baisse les yeux. Ryn me tient toujours par l'épaule. J'arrive à bouger mes deux mains."
 
-    "Le néon grésille brutalement au-dessus de nous."
+    think "Pourquoi j'ai cru qu'on me tenait les poignets ?"
 
-    "Sael lève les yeux une seconde avant de revenir vers moi."
+    sael determine "Regarde-moi. Essaie de te souvenir de ce que cette voix t'a dit."
+    noam colere "Mais je veux pas ! Laisse-moi sortir !"
+    ryn inquiet "Sael, il tremble de partout. On devrait arrêter."
 
-    noam panique "C'est le néon ! Ils font ça tout le temps ici !"
-    ryn inquiet "Sael..."
-    sael mefiant "Dis ton nom."
+    play music "music/bgm_tense_meeting.mp3" fadein 0.8
 
-    noam colere "Non."
-    sael determine "Noam."
-    noam panique "ARRÊTE !"
-    sael colere "Dis ton nom !"
-    noam colere "NOAM ! CONTENTE ?!"
+    sael determine "Attends. Noam, dis-moi ton nom."
+    noam colere "Noam ! Je m'appelle Noam ! Ça change quoi ?!"
 
-    play sound sfx_glitch volume 1.0
-    with vpunch
+    "Sael attend quelques secondes. Cette fois, je n'entends rien d'autre que notre respiration."
 
-    "Le son se déforme une fraction de seconde. Sael se fige aussitôt."
-
-    noam peur "Quoi ?"
-    ryn inquiet "Sael ?"
-    sael mefiant "..."
-
-    noam panique "QU'EST-CE QU'IL Y A ?!"
-    sael determine "Encore."
-    noam colere "Non."
-    sael determine "Dis-le encore."
-    noam panique "J'AI DIT NON !"
+    sael mefiant "Est-ce que tu l'entends encore ?"
+    noam colere "Non ! Maintenant lâchez-moi !"
 
     "Je recommence à me débattre de toutes mes forces."
 
@@ -725,7 +710,9 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 
     pause 0.5
 
-    think "Alors pourquoi j'ai entendu ce cri ?"
+    "Je regarde mes poignets. Je les frotte sans trop savoir pourquoi. Il n'y a aucune marque."
+
+    think "Cette voix... J'avais presque l'impression que c'était la mienne."
 
     pause 2.0
 
