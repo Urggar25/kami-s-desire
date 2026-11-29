@@ -331,6 +331,29 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
 
+    # J14 : conversations facultatives, déclenchées par un clic sur le personnage.
+    if shown_corridor == "cafeteria" and current_scene_active == "_14_0_1_1_0_ROUTE_CAFETERIA" and not j14_tomas_route_seen:
+        imagebutton:
+            idle Transform(character_image("tomas", "raison"), zoom=1.0)
+            hover Transform(character_image("tomas", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Tomas")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J14_TOMAS")
+
+    if shown_corridor == "cafeteria" and current_scene_active == "_14_0_1_1_0_ROUTE_SAEL" and not j14_lysa_route_seen:
+        imagebutton:
+            idle Transform(character_image("lysa", "blase"), zoom=1.0)
+            hover Transform(character_image("lysa", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Lysa")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J14_LYSA")
+
     # Rencontre du jour 4 réellement facultative : le joueur clique sur Nyra
     # avant d'entrer en cafétéria, comme les rencontres du jour 2 et du jour 3.
     if shown_corridor == "cafeteria" and current_scene_active == "_4_0_ROUTE_CAFETERIA" and not j4_route_optional_met:
