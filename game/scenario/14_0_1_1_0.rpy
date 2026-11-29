@@ -66,7 +66,7 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
 
     nyra raison "Bon, prends ta tablette. Je veux te montrer le texte de demain avant que tu descendes."
     noam fatigue "On peut pas faire ça après avoir mangé ?"
-    nyra raison "Ça prendra deux minutes si tu m'écoutes. Ouvre le dossier de vote."
+    nyra raison "Ça prendra deux minutes si tu m'écoutes."
 
     nyra reflexion "Demain, on vote sur [codex_dialogue_link('archive', 'ARCHIVE')]. La proposition, c'est que n'importe quel citoyen puisse consulter toutes les informations qu'ARCHIVE détient."
     $ unlock_dossier_chapter(5)
@@ -77,11 +77,12 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
     nyra raison "En principe, oui. J'ai relu le texte trois fois ce matin. Il n'y a aucune exception prévue."
     noam reflexion "Bah, c'est une bonne nouvelle, non ? On passe notre temps à se plaindre qu'on nous cache des choses."
 
-    call play_stat_dialogue("j14") from _call_play_stat_dialogue_13
-
     nyra raison "Ne te précipite pas. Regarde la formulation, là. Toutes les informations. Ça inclut potentiellement ton dossier médical, tes renseignements personnels, ceux de ta famille. Tu veux que n'importe qui puisse les consulter ?"
     $ unlock_dossier_arg("p5_donnees_privees")
     noam inquiet "Ah... Non. Enfin, c'est pas à ça que je pensais."
+
+    call play_stat_dialogue("j14") from _call_play_stat_dialogue_13
+
     nyra raison "Moi non plus, au départ. Je veux accéder aux rapports autant que toi, mais il faut savoir exactement ce qu'on vote. Je vais demander aux autres de relire le texte aujourd'hui. Si tu repères quelque chose, envoie-le-moi."
     noam fatigue "Tu fais déjà le tour des chambres pour ça ?"
     nyra neutre "Non, tu es le seul que j'ai dû venir chercher dans son lit."
