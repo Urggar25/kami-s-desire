@@ -117,6 +117,16 @@ label _28_0_1_1_0_0_1_REUNION:
     noam inquiet "Ouais."
     kael neutre "On lui a retiré les souvenirs de son passage ici. Il s'est réveillé dans sa chambre et il a repris sa vie."
     "Je repense à Kael, dans le couloir. À la vidéo. Et au vide qui vient juste après."
+
+    noam reflexion "Et le jour dix ? Vous aviez déjà fait quelque chose à mon original, non ?"
+    kael calme "On avait essayé de récupérer ses souvenirs pendant qu'il était seul près de l'infirmerie. Il s'est réveillé en cours de procédure. Il s'est mis à crier, on a dû interrompre l'accès."
+    noam inquiet "Il a dit quoi ?"
+    kael reflexion "Je sais plus exactement. Il nous disait d'attendre, je crois. On lui a retiré le souvenir de son passage et on l'a ramené dans le couloir."
+    noam inquiet "Mais il pouvait encore s'en souvenir après ?"
+    kael calme "De la scène entière, non. Des fragments, parfois. Une voix, une sensation... Ça peut revenir quand quelque chose lui rappelle ce qui s'est passé. On ne sait pas toujours ce qui reste."
+
+    "Je repense à Sael, à Ryn et à cette voix que j'avais entendue dans sa chambre. Aux poignets que j'avais cru sentir retenus alors que mes mains étaient libres."
+    think "C'était moi."
     think "Putain... J'étais à deux doigts d'y passer."
     "Je serre les poings sous la table pour ne pas laisser voir que je tremble."
     "Mon double aurait pu les laisser faire. Pourquoi il m'a sauvé ?"
