@@ -230,22 +230,22 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
     add Solid("#000")
     $ corridor_heat = j10_heat_cafeteria if shown_corridor == "cafeteria" else j10_heat
     if current_day == 10:
-        add corridor_background(shown_corridor) at cover_screen, corridor_heat
+        add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen, corridor_heat
     else:
-        add corridor_background(shown_corridor) at cover_screen
+        add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen
 
     for target_type, target_key, texture_name, target_text in CORRIDOR_INTERACTIONS[shown_corridor]:
         $ target_enabled = corridor_target_enabled(shown_corridor, target_type, target_key)
         $ interaction_path = corridor_interaction_path(shown_corridor, texture_name)
 
         imagebutton:
-            idle interaction_path
-            hover Transform(interaction_path, matrixcolor=BrightnessMatrix(0.25))
+            idle automatic_scene_lighting(interaction_path)
+            hover automatic_scene_lighting(Transform(interaction_path, matrixcolor=BrightnessMatrix(0.25)))
             # Les calques de couloir couvrent parfois une grande partie du décor.
             # Les teinter lorsqu'ils sont désactivés crée alors des bandes visibles.
-            insensitive interaction_path
+            insensitive automatic_scene_lighting(interaction_path)
             # Le shader ne modifie pas la géométrie des zones cliquables.
-            focus_mask (interaction_path if current_day == 10 else True)
+            focus_mask interaction_path
             xpos 0
             ypos 0
             at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen])
