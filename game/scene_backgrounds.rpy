@@ -611,7 +611,7 @@ screen room_scene_interactions(room_name, label_overrides=None):
             imagebutton:
                 # Le visuel au repos appartient désormais au fond composé.
                 idle room_interaction_null()
-                hover room_interaction_hover_with_overlays(path, room_name)
+                hover automatic_scene_lighting(room_interaction_hover_with_overlays(path, room_name))
                 focus_mask room_interaction_layer(path, room_name, "art")
                 at (j10_heat if current_day == 10 else Transform())
                 xpos 0
