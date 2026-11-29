@@ -64,37 +64,27 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
 
     "Le sourire disparaît presque aussitôt. Nyra aussi redevient plus sérieuse."
 
-    nyra raison "Bon. Il faut aussi qu'on parle du vote de demain."
-    noam fatigue "Évidemment."
+    nyra raison "Bon, prends ta tablette. Je veux te montrer le texte de demain avant que tu descendes."
+    noam fatigue "On peut pas faire ça après avoir mangé ?"
+    nyra raison "Ça prendra deux minutes si tu m'écoutes. Ouvre le dossier de vote."
 
-    nyra reflexion "Ça concerne [codex_dialogue_link('archive', 'ARCHIVE')]. J'ai relu la proposition ce matin."
-    nyra raison "Ils veulent rendre accessibles à tous les citoyens toutes les informations qu'ARCHIVE possède. Le texte ne précise pas les exceptions."
+    nyra reflexion "Demain, on vote sur [codex_dialogue_link('archive', 'ARCHIVE')]. La proposition, c'est que n'importe quel citoyen puisse consulter toutes les informations qu'ARCHIVE détient."
     $ unlock_dossier_chapter(5)
+    $ unlock_dossier_prop("p5_vote_archive")
     $ unlock_dossier_arg("p5_transparence")
 
-    noam reflexion "Toutes ?"
-    nyra raison "C'est le mot qu'ils emploient."
-
-    noam inquiet "Les rapports sur l'extérieur, les décisions de Kami, les anciennes données..."
-    nyra neutre "Entre autres."
-    noam reflexion "Alors c'est une bonne chose."
+    noam reflexion "Attends, même les rapports sur ce qui se passe à l'extérieur ? Les décisions de Kami, les anciennes données... Tout ça ?"
+    nyra raison "En principe, oui. J'ai relu le texte trois fois ce matin. Il n'y a aucune exception prévue."
+    noam reflexion "Bah, c'est une bonne nouvelle, non ? On passe notre temps à se plaindre qu'on nous cache des choses."
 
     call play_stat_dialogue("j14") from _call_play_stat_dialogue_13
 
-    nyra hesitation "Attends, Noam. Je suis pour une partie de cette proposition, pas forcément pour tout le reste."
-
-    "Je la regarde plus attentivement."
-
-    noam inquiet "Qu'est-ce qui coince ?"
-    nyra raison "Avant de nous réjouir, je veux savoir ce qui sera rendu public. Est-ce qu'on aura le droit de consulter les données personnelles des gens aussi ?"
+    nyra raison "Ne te précipite pas. Regarde la formulation, là. Toutes les informations. Ça inclut potentiellement ton dossier médical, tes renseignements personnels, ceux de ta famille. Tu veux que n'importe qui puisse les consulter ?"
     $ unlock_dossier_arg("p5_donnees_privees")
-
-    "L'idée de transparence devient soudain beaucoup moins confortable."
-
-    nyra reflexion "Moi aussi, je veux savoir ce qui se passe à l'extérieur. C'est même une des raisons pour lesquelles j'aimerais que ce texte passe."
-    nyra colere "Mais pas comme ça. Il faut qu'on sache précisément à quoi on donne accès avant de voter."
-
-    "Un silence plus léger s'installe quelques secondes, puis Nyra croise les bras."
+    noam inquiet "Ah... Non. Enfin, c'est pas à ça que je pensais."
+    nyra raison "Moi non plus, au départ. Je veux accéder aux rapports autant que toi, mais il faut savoir exactement ce qu'on vote. Je vais demander aux autres de relire le texte aujourd'hui. Si tu repères quelque chose, envoie-le-moi."
+    noam fatigue "Tu fais déjà le tour des chambres pour ça ?"
+    nyra neutre "Non, tu es le seul que j'ai dû venir chercher dans son lit."
 
     nyra raison "On en reparlera avec les autres. Ce qui m'amène ici, surtout, c'est Ryn."
     nyra inquiet "Il pose des questions sur toi depuis le dernier vote."
@@ -107,20 +97,21 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
 
     "Sa réponse me coupe un peu dans mon élan."
 
-    nyra inquiet "Viens manger avec nous aujourd'hui. Je ne te demande pas de faire semblant d'aller bien, mais si tu restes enfermé ici, Ryn va continuer à chercher des réponses auprès des autres plutôt qu'auprès de toi."
-    nyra triste "Et moi, je préfère savoir comment tu vas vraiment. Même si tu m'en veux de venir t'embêter."
+    nyra raison "Tu vas te lever, manger quelque chose et venir parler aux autres. Tu n'as pas à leur raconter ta vie, mais si tu restes ici, Ryn va continuer à interroger tout le monde."
+    noam agace "Tu me donnes des ordres, maintenant ?"
+    nyra neutre "Je te demande de venir manger. Si tu as une meilleure idée pour empêcher Ryn de raconter n'importe quoi sur toi, je t'écoute."
     noam desaccord "Tu pourrais aussi dire à Ryn de venir me parler. J'ai pas envie que vous discutiez tous de ma santé derrière mon dos."
     nyra neutre "D'accord. Je lui dirai de venir te voir. Mais tu n'es pas obligé de lui répondre si tu n'en as pas envie."
 
     "Elle se relève."
 
-    nyra neutre "Habille-toi et descends quand tu es prêt. J'ai gardé de quoi te faire un vrai repas."
+    nyra raison "Allez, habille-toi. J’ai fait garder une portion pour toi, mais je ne vais pas surveiller ton assiette toute la matinée."
     noam fatigue "Tu parles comme Goumi."
     nyra sourire "Ah, oui ? Lui, au moins, il ne passe pas dix minutes à essayer de te faire sortir de ton lit."
 
     "Elle ouvre la porte puis s'arrête une seconde."
 
-    nyra inquiet "Demain, j'aimerais que tu sois là. Ne laisse pas les autres décider de ce que tu penses en ton absence."
+    nyra raison "Et demain, tu viens au vote. Même si tu n’es pas d’accord avec moi. J’ai besoin de savoir ce que tu comptes faire, pas de le deviner."
     noam reflexion "Compris."
 
     "Elle sort."
@@ -132,10 +123,28 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
 
     pause 1.5
 
-    jump _14_0_1_1_0_CAFETERIA_REJET
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir")
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ current_scene_active = "_14_0_1_1_0_ROUTE_CAFETERIA"
+    $ free_time_active = False
+    $ free_time_next_label = None
+    $ exploration_libre_active = True
+    $ exploration_libre_next_label = "_14_0_1_1_0_CAFETERIA_REJET"
+    $ exploration_libre_seen_rooms = []
+    $ exploration_libre_required_visits = 0
+    $ exploration_libre_allowed_rooms = ["cafeteria"]
+    $ exploration_libre_title = _("Rejoindre la cafétéria")
+    $ exploration_libre_destination_room = "cafeteria"
+    $ exploration_libre_last_room = None
+    $ corridor_current = "dortoir"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ sync_character_links_from_persistent()
+    jump START_EXPLORATION_LIBRE_MAP
 
 
 label _14_0_1_1_0_CAFETERIA_REJET:
+    $ current_scene_active = None
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_73
     scene bg_cafeteria at adaptive_fullscreen with dissolve
@@ -331,15 +340,33 @@ label _14_0_1_1_0_CAFETERIA_REJET:
 
     think "Elle a peut-être vraiment vu quelque chose. Et si ce n'est pas le cas... Iris avait raison, je pars."
 
-    call KD_ROUTE_J14_LYSA from _call_optional_kd_route_j14_lysa
-    call OFFER_DAILY_EXPLORATION(
-        "_14_0_1_1_0_CHAMBRE_SAEL", 1,
-        ["cafeteria", "conclave", "maintenance", "dortoir"],
-        _("Rejoindre la chambre de Sael"), "dortoir"
-    ) from _call_offer_exploration_j14
+    $ current_scene_active = "_14_0_1_1_0_ROUTE_SAEL"
+    $ free_time_active = False
+    $ free_time_next_label = None
+    $ exploration_libre_active = True
+    $ exploration_libre_next_label = "_14_0_1_1_0_CHAMBRE_SAEL"
+    $ exploration_libre_seen_rooms = []
+    $ exploration_libre_required_visits = 0
+    $ exploration_libre_allowed_rooms = ["dortoir"]
+    $ exploration_libre_title = _("Rejoindre la chambre de Sael")
+    $ exploration_libre_destination_room = "dortoir"
+    $ exploration_libre_last_room = None
+    $ corridor_current = "cafeteria"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ sync_character_links_from_persistent()
+    jump START_EXPLORATION_LIBRE_MAP
+
+# Points de retour historiques conservés pour les anciennes sauvegardes.
+label _call_optional_kd_route_j14_lysa:
+    jump _14_0_1_1_0_CHAMBRE_SAEL
+
+label _call_offer_exploration_j14:
+    jump _14_0_1_1_0_CHAMBRE_SAEL
 
 
 label _14_0_1_1_0_CHAMBRE_SAEL:
+    $ current_scene_active = None
 
     $ current_period = "Après-midi"
 
@@ -403,9 +430,9 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     "La porte s'ouvre avant que je puisse la toucher."
 
     $ showGroup([
-        ("noam", "surpris", 0.18),
-        ("sael", "mefiant", 0.58),
-        ("ryn", "colere", 0.86),
+        ("noam", "surpris", 0.50),
+        ("sael", "mefiant", 0.84),
+        ("ryn", "colere", 0.16),
     ])
 
     ryn colere "Bouge pas."
@@ -477,9 +504,9 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 
     scene bg_chambre_sael at adaptive_fullscreen with dissolve
     $ showGroup([
-        ("noam", "colere", 0.18),
-        ("sael", "determine", 0.58),
-        ("ryn", "colere", 0.86),
+        ("noam", "colere", 0.50),
+        ("sael", "determine", 0.84),
+        ("ryn", "colere", 0.16),
     ])
 
     noam colere "T'es complètement malade !"
@@ -576,9 +603,9 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     play music "music/bgm_tense_meeting.mp3" fadein 0.5
 
     $ showGroup([
-        ("noam", "peur", 0.18),
-        ("sael", "mefiant", 0.58),
-        ("ryn", "inquiet", 0.86),
+        ("noam", "peur", 0.50),
+        ("sael", "mefiant", 0.84),
+        ("ryn", "inquiet", 0.16),
     ])
 
     noam panique "AAH !"
@@ -796,33 +823,25 @@ label _14_0_1_1_0_MESSAGES_KAEL:
 
     noam reflexion "Vous faites quoi ?"
 
-    elias fatigue "Service public."
-
-    kael calme "Depuis qu'ils ont retiré les brouilleurs, Elias voulait un moyen simple de couper au moins l'image dans les chambres."
+    elias sourire "Salut ! On te dérange pas ? On a fabriqué un truc pour les chambres, regarde."
+    kael calme "Depuis qu'ils ont retiré les brouilleurs, Elias voulait un moyen simple de bloquer au moins l'image."
 
     "Kael prend une petite plaque noire dans la boîte. Une charnière minuscule et deux aimants ont été fixés au dos."
 
-    elias reflechit "On les pose directement devant l'objectif. Ça bloque rien d'autre, ça pirate rien, ça fait juste un cache."
-
+    elias reflechit "Ça se pose devant l'objectif. Ça coupe pas le son, par contre, donc évite de raconter des trucs compromettants en pensant que t'es tranquille."
     noam surpris "Vous avez fabriqué ça aujourd'hui ?"
-
     kael "J'ai fait les supports. Elias a découpé les plaques et fixé les aimants."
-
-    elias fatigue "Et on en a fait assez pour tout le monde, alors prends le tien avant que je regrette."
+    elias sourire "On en a fait un pour chaque chambre. Tout le monde a droit au sien, au moins Kami pourra plus nous regarder à cet endroit quand on voudra se changer."
 
     "Il m'en tend un."
 
-    noam taquin "C'est étonnamment propre."
-
-    elias colere "Va te faire foutre."
-
-    kael sourire "Ça veut dire merci, chez lui."
+    noam reflexion "Attends, c'est conforme aux règles, ça ?"
+    kael calme "On a relu le règlement du Conclave sous tous les angles. Rien ne l'interdit. On ne modifie pas le système de surveillance, on place juste quelque chose devant la caméra."
+    elias sourire "Et si tu veux qu'on t'aide à le mettre, passe nous voir. Le premier que j'ai installé est tombé deux fois, mais les aimants tiennent bien maintenant."
+    noam sourire "Merci, les gars. Ça va faire du bien."
+    kael sourire "De rien."
 
     "Je retourne le petit cache entre mes doigts avant de le poser sur mon bureau."
-
-    noam reflexion "Kami va adorer."
-
-    elias fatigue "Elle peut déposer une réclamation."
 
     "Ils repartent vers la chambre suivante avec leur boîte."
 
