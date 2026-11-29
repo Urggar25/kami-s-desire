@@ -245,7 +245,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             # Les teinter lorsqu'ils sont désactivés crée alors des bandes visibles.
             insensitive automatic_scene_lighting(interaction_path)
             # Le shader ne modifie pas la géométrie des zones cliquables.
-            focus_mask interaction_path
+            focus_mask (interaction_path if current_day == 10 else True)
             xpos 0
             ypos 0
             at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen])
@@ -638,14 +638,14 @@ label PLAY_DOOR_OPEN(next_background=None, heat_cafeteria_corridor=False):
 
     play sound "audio/sfx_door.mp3"
 
-    show expression "images/background/interact/animation/door_open/porte1.png" as door_open_fg at adaptive_fullscreen
+    show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte1.png") as door_open_fg at adaptive_fullscreen
     with None
     $ renpy.pause(0.18, hard=True)
 
-    show expression "images/background/interact/animation/door_open/porte2.png" as door_open_fg at adaptive_fullscreen
+    show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte2.png") as door_open_fg at adaptive_fullscreen
     $ renpy.pause(0.18, hard=True)
 
-    show expression "images/background/interact/animation/door_open/porte3.png" as door_open_fg at adaptive_fullscreen
+    show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte3.png") as door_open_fg at adaptive_fullscreen
     $ renpy.pause(0.42, hard=True)
 
     hide door_open_fg with Dissolve(0.14)
