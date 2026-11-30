@@ -665,12 +665,16 @@ label _2_ROUTE_CAFETERIA_TOMAS:
         ("tomas", "hesitation", 0.68),
     ])
 
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("noam", "tomas", duration=.4)
     noam "Salut Tomas. Tu vas à la cafétéria ?"
     tomas hesitation "O-Oui. Enfin, j'essaie surtout de ne pas arriver le dernier."
+    $ kd_direct.shot("medium", "tomas", duration=.4, hold=2)
     tomas inquiet "Tu crois que Kami va vraiment annoncer le vote dès ce matin ?"
     noam reflexion "Si elle l'a dit, je pense que oui..."
     tomas raison "O-Ouais on devrait y aller alors."
 
+    $ kd_direct.end()
     $ hideGroup()
     return
 
