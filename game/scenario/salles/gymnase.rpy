@@ -185,6 +185,7 @@ label decouverte_gymnase:
     noam hesitation "Dis, c'est normal qu'il y ait marqué « entraînement intensif » ?"
     elias surpris "Quoi ? Non, attends, bouge pas, je vais..."
     camera master at day1_polish_treadmill
+    play day1_polish_ambience "audio/sfx_run.mp3" loop volume 0.5
     play sound "audio/sfx_beep.mp3" volume 0.7
     $ kd_queue_character_motion("elias", "surprise")
     "Le tapis démarre beaucoup trop vite. Je m'agrippe à la barre."
@@ -194,6 +195,7 @@ label decouverte_gymnase:
     noam desespoir "IL EST JUSTE DEVANT TOI, LE GROS BOUTON ROUGE !"
     elias panique "AH, MERDE, OUAIS !"
     camera master
+    stop day1_polish_ambience fadeout 0.15
     with vpunch
     play sound "audio/sfx_beep.mp3" volume 0.5
     "Le tapis s'arrête. Je manque de basculer en avant."

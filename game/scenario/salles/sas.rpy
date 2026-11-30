@@ -196,7 +196,7 @@ label decouverte_sas:
 
     "Je maintiens la commande. Mara en active une seconde. Une alarme sonore se déclenche aussitôt, accompagnée d'un message rouge sur le terminal."
     show screen day1_polish_emergency(_("DÉPRESSURISATION EN COURS"))
-    play sound sfx_beep volume 0.85
+    play sound "audio/sfx_kami_alert.wav" volume 0.65
     with hpunch
     noam peur "DÉPRESSURISATION EN COURS ?! MARA, C'EST QUOI CE BORDEL ?!"
     mara stress "Hein ?! Mais non, c'est pas possible ! Lâche le bouton !"

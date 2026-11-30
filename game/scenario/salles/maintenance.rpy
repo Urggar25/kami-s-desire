@@ -153,7 +153,7 @@ label decouverte_salle_maintenance:
     "Je me penche pour regarder un panneau de contrôle sur le flanc de la machine. Une petite touche tactile s'allume lorsque ma main passe devant."
     noam hesitation "Oups. J'ai fait quoi, là ?"
     kael surpris "Tu as touché quelque chose ?"
-    play sound "audio/sfx_beep.mp3" volume 0.65
+    play sound "audio/sfx_metal_creak.mp3" volume 0.55
     show screen day1_polish_readout(_("GROS BERTHE"), _("Initialisation…"))
     $ kd_queue_character_motion("kael", "surprise")
     with hpunch

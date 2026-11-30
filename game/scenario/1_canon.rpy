@@ -2,6 +2,9 @@
 # J1 polish : overlays purement Ren'Py, aucun asset supplémentaire.
 default day1_polish_pnc_hover = None
 
+init python:
+    renpy.music.register_channel("day1_polish_ambience", mixer="sfx", loop=True)
+
 transform day1_polish_red_pulse:
     alpha 0.06
     ease 0.60 alpha 0.24
@@ -411,6 +414,7 @@ label _1_CANON:
     $ showGroup([("lysa", "blase", 0.50)])
     camera master at day1_wake_focus
     stop music fadeout 0.3
+    play day1_polish_ambience "audio/sfx_clim.mp3" loop volume 0.16 fadein 0.5
     show screen day1_wake_opening
     lysa blase "Hé. Hé, tu m'entends ?"
     think "Quelqu'un m'appelle. Une voix de fille, beaucoup trop près de mon oreille."
@@ -441,6 +445,7 @@ label _1_CANON:
     hide screen day1_wake_edge_watch
     # Le gros plan ne prend fin QU'ICI. Recul continu avant la discussion.
     camera master at day1_wake_pullback
+    stop day1_polish_ambience fadeout 0.8
     pause 1.25
     camera master
     $ _cinema_manual_speaker_focus = False
@@ -882,7 +887,7 @@ screen day1_conclave_pnc():
         yalign 0.03
         background Solid("#101c29dd")
         padding (14, 8)
-        text _("Rencontres : %d / 11") % len(day1_presentations_seen) size 23 color "#d9edf5"
+        text (_("Rencontres : %d / 11") % len(day1_presentations_seen)) size 23 color "#d9edf5"
 
     if conclave_scene == 1:
         imagebutton:
@@ -2087,18 +2092,18 @@ label _1_KAMI_APPARITION:
     "L'écran s'éteint. Une seconde plus tard, les douze voix éclatent ensemble."
 
     $ showGroup([
-        ("noam", "reflexion", -0.09),
-        ("lysa", "blase", 0.05),
-        ("tomas", "reflechit", 0.19),
-        ("nyra", "triste", 0.33),
-        ("elen", "inquiet", 0.47),
-        ("mara", "rire", 0.61),
-        ("ryn", "colere", 0.75),
-        ("julian", "rire", 0.89),
-        ("kael", "neutre", 1.03),
-        ("iris", "neutre", 1.13),
-        ("elias", "inquiet", 1.25),
-        ("sael", "raison", -0.21),
+        ("noam", "reflexion", -0.11),
+        ("lysa", "blase", 0.01),
+        ("tomas", "reflechit", 0.13),
+        ("nyra", "reflexion", 0.25),
+        ("elen", "inquiet", 0.37),
+        ("mara", "neutre", 0.49),
+        ("ryn", "colere", 0.60),
+        ("julian", "neutre", 0.72),
+        ("kael", "neutre", 0.84),
+        ("iris", "inquiet", 0.96),
+        ("elias", "inquiet", 1.08),
+        ("sael", "raison", 1.20),
     ])
 
     ryn colere "Elle a vraiment dit qu'on pouvait se tuer ici ?!"
@@ -2480,6 +2485,7 @@ label _1_CONCLAVE_DEBAT_DEPOT:
 
     # --- Le chrono passe à 20 min (mise à jour dynamique) ---
     window hide
+    play sound sfx_paper volume 0.45
     with Dissolve(0.35)
     pause 0.3
     $ day0_timer_set(20 * 60)
@@ -2519,6 +2525,7 @@ label _1_CONCLAVE_DEBAT_DEPOT:
 
     # --- Timer à 4 minutes ---
     window hide
+    play sound sfx_paper volume 0.45
     with Dissolve(0.35)
     pause 0.3
     $ day0_timer_set(4 * 60)

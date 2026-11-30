@@ -126,6 +126,7 @@ label decouverte_salle_canon:
     noam surpris "C'est toi qui as fait quelque chose ?"
     ryn colere "Non ! Bouge pas, laisse-moi lire."
     play music "music/bgm_system_override.mp3" fadein 1.0
+    play sound "audio/sfx_kami_alert.wav" volume 0.65
     show screen day1_polish_emergency(_("SANCTION EN PRÉPARATION"))
     $ kd_queue_character_motion("ryn", "surprise")
     "Ryn se penche brusquement sur l'écran."

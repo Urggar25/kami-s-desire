@@ -190,7 +190,7 @@ label decouverte_infirmerie:
     noam desaccord "J'ai vu qu'il y en avait douze. C'est justement ça le problème."
     "Sael saisit la poignée du casier portant mon nom. Avant que je puisse protester, elle le tire légèrement vers elle."
     noam peur "Hé ! Qu'est-ce que tu fais ?!"
-    play sound sfx_door volume 0.55
+    play sound "audio/sfx_metal_open.mp3" volume 0.55
     pause 0.55
     "Il est vide. Sael le referme, puis ouvre celui d'à côté."
     noam inquiet "Tu peux m'expliquer pourquoi tu fais ça ?"

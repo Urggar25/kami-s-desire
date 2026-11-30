@@ -249,9 +249,11 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
     else:
         add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen
 
+    $ day1_room_visited = {"archive": decouverte_salle_archive, "cafeteria": decouverte_cafeteria, "canon": decouverte_salle_canon, "gymnase": decouverte_gymnase, "infirmerie": decouverte_infirmerie, "maintenance": decouverte_salle_maintenance, "observation": decouverte_salle_observation, "repos": decouverte_salle_repos, "livraison": decouverte_sas, "stockage": decouverte_stockage} if current_day == 1 else {}
     for target_type, target_key, texture_name, target_text in CORRIDOR_INTERACTIONS[shown_corridor]:
         $ target_enabled = corridor_target_enabled(shown_corridor, target_type, target_key)
         $ interaction_path = corridor_interaction_path(shown_corridor, texture_name)
+        $ day1_target_text = target_text + (_(" — déjà visité") if day1_room_visited[target_key] else _(" — à découvrir")) if target_type == "room" and target_key in day1_room_visited else target_text
 
         imagebutton:
             idle automatic_scene_lighting(interaction_path)
@@ -265,7 +267,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             ypos 0
             at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen, j16_headache_pulse] if current_scene_active == "_16_ROUTE_CAFETERIA" else [cover_screen])
             sensitive target_enabled
-            hovered SetVariable("corridor_ui_target", target_text if target_enabled else "Accès indisponible")
+            hovered SetVariable("corridor_ui_target", day1_target_text if target_enabled else "Accès indisponible")
             unhovered SetVariable("corridor_ui_target", None)
             action Return((target_type, target_key))
 
@@ -277,7 +279,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                 yalign 0.04
                 padding (14, 8)
                 background Solid("#101c29dd")
-                text _("Salles découvertes : %d / 10") % day1_visited_count size 23 color "#d9edf5"
+                text (_("Salles découvertes : %d / 10") % day1_visited_count) size 23 color "#d9edf5"
 
     # Ambient sprite is a non-interactive layer. Navigation stays available.
     default ambient_visible = ambient_encounter is not None
