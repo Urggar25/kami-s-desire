@@ -1,6 +1,8 @@
 
 # J1 polish : overlays purement Ren'Py, aucun asset supplémentaire.
 default day1_polish_pnc_hover = None
+# Saved encounter progress; also initialized when loading older saves.
+default day1_presentations_seen = []
 
 init python:
     renpy.music.register_channel("day1_polish_ambience", mixer="sfx", loop=True)
