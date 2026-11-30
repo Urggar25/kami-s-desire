@@ -1,3 +1,55 @@
+# J3 — réalisation locale, sans ressources supplémentaires.
+init python:
+    renpy.music.register_channel("day3_polish_ambience", mixer="sfx", loop=True)
+
+transform day3_polish_wake:
+    align (.5, .5)
+    zoom 1.045
+    blur 7
+    yoffset 10
+    ease 1.7 blur 0 yoffset 0 zoom 1.0
+
+transform day3_polish_cg_in:
+    align (.5, .5)
+    zoom 1.025
+    ease 2.5 zoom 1.065
+
+transform day3_polish_cg_reveal:
+    align (.5, .5)
+    zoom 1.09
+    ease .65 zoom 1.02
+
+transform day3_polish_emotion:
+    align (.5, .5)
+    zoom 1.015
+    ease 5.0 zoom 1.075
+
+transform day3_polish_walk:
+    align (.5, .5)
+    zoom 1.035
+    yoffset 0
+    ease .6 yoffset -5
+    ease .6 yoffset 0
+    repeat
+
+transform day3_polish_corner(direction=1):
+    align (.5, .5)
+    zoom 1.10
+    xoffset (-28 * direction)
+    rotate (-1.5 * direction)
+    ease .38 xoffset (15 * direction) rotate (1.0 * direction)
+    ease .45 xoffset 0 rotate 0 zoom 1.055
+
+transform day3_polish_limen:
+    align (.5, .5)
+    zoom 1.025
+    ease 8.0 zoom 1.065
+
+transform day3_polish_sleep:
+    align (.5, .5)
+    zoom 1.045
+    ease 3.0 zoom 1.0
+
 init python:
     # Compatibilité chargement : d'anciennes sauvegardes peuvent désérialiser
     # une référence à store.build_arg pendant un reload Ren'Py.
@@ -293,20 +345,23 @@ label _3_CANON:
     $ cafeteria_food_level = "medium"
 
     scene black
+    play day3_polish_ambience "audio/sfx_clim.mp3" loop volume .12 fadein .45
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
 
     pause 0.5
 
     think "Je me suis réveillé tout seul. Pas de hurlement de Kami, pas d'alarme. C'est presque suspect."
     think "Quatorze heures. Rien que d'y penser, j'ai l'estomac en vrac."
-    scene bg_cg012 at adaptive_fullscreen with fade
+    scene bg_cg012 at adaptive_fullscreen, day3_polish_wake with Dissolve(.45)
     $ blink()
+    play sound "audio/sfx_heartbeat.mp3" volume .20
     think "Un seul non. C'est tout ce qu'il faut pour que ça rate."
     think "Je regarde l'heure. Encore. Elle n'a pas bougé assez vite à mon goût."
     think "Je saisis ma tablette. Hier, elle débordait d'arguments. Aujourd'hui, il va falloir faire quelque chose de tout ça."
 
-    play sound sfx_announce
-    pause 1.0
+    stop day3_polish_ambience fadeout .25
+    play sound sfx_announce volume .8
+    pause .4
 
     # ── Diffusion du matin : Kami joueuse mais tranchante ──
     stop music fadeout 1.0
@@ -329,13 +384,16 @@ label _3_CANON:
     kami "Conclave, quatorze heures. Douze sièges, douze têtes. J'aimerais beaucoup qu'il y ait autant de têtes en repartant."
 
     pause 0.3
-    hide screen kami_overlay with dissolve
+    hide screen kami_broadcast_ui
+    hide screen kami_overlay
+    stop music fadeout .6
 
     pause 0.8
     scene bg_cg012 at adaptive_fullscreen with fade
 
     think "Même ses menaces n'arrivent pas à gâcher mon envie de réussir. C'est presque inquiétant : je commence à ressembler à Elen."
-    scene bg_chambre at adaptive_fullscreen with fade
+    scene bg_chambre at adaptive_fullscreen with Dissolve(.35)
+    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
     think "Je m'habille. Le miroir me renvoie la tête de quelqu'un qui essaie d'avoir l'air sûr de lui."
     think "Bon. Même le miroir n'y croit pas."
     think "D'abord manger. Après, convaincre onze personnes de ne pas faire exploser cette journée."
@@ -347,6 +405,7 @@ label _3_CANON:
     $ current_scene_active = "_3_ROUTE_CAFETERIA"
     $ corridor_current = "dortoir"
     $ room_scene_indices["chambre"] = 2
+    stop music fadeout .6
     jump CHAMBRE_TP
 
 
@@ -362,6 +421,8 @@ label _3_OPT_KAEL_DIAL:
         ("kael", "fatigue", 0.65),
     ])
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "kael", duration=.40)
     $ kd_queue_character_motion("kael", "exhausted")
     kael fatigue "Ah... Noam. J'ai entendu des pas. J'espérais presque que ce soit un technicien."
 
@@ -374,10 +435,13 @@ label _3_OPT_KAEL_DIAL:
     noam "C'est toujours le commerce qui te travaille ?"
 
     kael inquiet "J'en entends qui disent que ça ne changera rien. Et d'autres qui parlent déjà comme si tout était gagné."
+    $ kd_direct.shot("medium", "kael", duration=.55, hold=3)
     kael inquiet "Sur Orbite, une livraison retardée peut tuer des gens. Et une livraison mal contrôlée aussi. Je suis censé être rassuré par quoi, exactement ?"
 
     kael mefiant "Nos cargaisons, on les attend pendant des semaines. Si ça change demain, je fais quoi ? Je croise les doigts ?"
 
+    $ kd_direct.shot("close", "kael", duration=.55, hold=2)
+    pause .35
     think "Kael serre sa tablette si fort que ses doigts blanchissent."
 
     # Déblocage optionnel de l'argument « Risque de dépressurisation » (sinon disponible au Jour 2).
@@ -389,6 +453,7 @@ label _3_OPT_KAEL_DIAL:
 
     kael surpris "Non ! Enfin... je suis plutôt pour. Sur le principe."
     kael doute "Sauf que... j'en sais rien. C'est bien ça, le problème."
+    $ kd_direct.shot("medium", "kael", duration=.65, hold=3)
     kael culpabilite "Je t'ai raconté pour la cloison, hier. Les deux personnes... Enfin, tu sais."
     kael inquiet "Je veux plus avoir à choisir comme ça. Pas sur un coup de tête."
     kael inquiet "Et je déteste que les autres me regardent comme si j'avais toutes les réponses."
@@ -398,8 +463,8 @@ label _3_OPT_KAEL_DIAL:
     kael calme "Ouais... On verra quand on aura le bulletin devant nous."
     kael sourire "Merci d'être passé. Au moins, j'ai arrêté de fixer ma tablette pendant deux minutes."
 
-    hide noam
-    hide kael
+    $ kd_direct.end()
+    $ hideGroup()
 
     think "Je le laisse avec sa tablette. Ça m'étonnerait qu'il mange quoi que ce soit ce matin."
 
@@ -416,16 +481,22 @@ label _3_OPT_JULIAN_DIAL:
         ("julian", "joie", 0.75),
     ])
 
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("noam", "julian", duration=.40)
     julian joie "Noam ! Quelle journée ! On pourrait entrer dans l'histoire d'ici quelques heures !"
     noam sourire "T'as pris combien de cafés avant de dire bonjour ?"
     $ kd_queue_character_motion("julian", "laugh")
     julian rire "Un seul, mais il suffit de savoir se motiver. Tu devrais essayer devant un miroir."
+    play sound "audio/sfx_drop.mp3" volume .35
     "La tasse de Julian déborde. Il la retire trop tard et se brûle les doigts."
     $ kd_queue_character_motion("julian", "shock")
+    $ kd_direct.shot("reaction", "julian", duration=.2, hold=1)
+    with hpunch
     julian colere "AÏE ! Cette machine a décidé de saboter mon discours !"
     noam sourire "Tu peux toujours lui expliquer ton programme. Peut-être qu'elle votera pour toi."
     julian sourire "Très spirituel. Mais imagine : des gens qui achètent et vendent sans supplier Kami de leur donner la permission. On peut y arriver."
     noam inquiet "À condition que tout le monde accepte aussi la disparition des rations. J'ai croisé Kael, il n'est pas tranquille."
+    $ kd_direct.shot("medium", "julian", duration=.4, hold=2)
     julian reflexion "Je sais. C'est précisément pour ça qu'il faut parler aux indécis. Il faut les amener avec nous."
     noam calme "Les convaincre, pas les coincer dans un couloir jusqu'à ce qu'ils disent oui."
     julian sourire "Je sais faire la différence, Noam. Et crois-moi, je sais parler aux gens."
@@ -433,12 +504,13 @@ label _3_OPT_JULIAN_DIAL:
     julian taquin "Tu t'inquiètes trop. Ça ne fait pas gagner des élections, tu sais."
     noam neutre "On n'est pas en campagne."
     julian sourire "Pas officiellement."
+    $ kd_direct.shot("retreat", duration=.45, hold=0)
+    $ kd_direct.end()
     think "Il part avant que je puisse répondre. Il a l'assurance de quelqu'un qui n'imagine pas une seule seconde être le problème."
 
     call day3_collect_vote_argument("monde_avant") from _call_day3_collect_vote_argument_monde_avant
 
-    hide noam
-    hide julian
+    $ hideGroup()
 
     return
 
@@ -459,7 +531,8 @@ label _3_CAFETERIA_ARRIVE:
 
     pause 0.3
 
-    scene bg_cg013 at adaptive_fullscreen with fade
+    $ hideGroup()
+    scene bg_cg013 at adaptive_fullscreen, day3_polish_cg_reveal with Dissolve(.3)
     $ unlock_gallery_image("bg_cg013")
 
     think "Elen a créé une chose qui ressemble à des pâtes prises en otage par des noix. Iris fixe le bol comme si elle évaluait sa dangerosité."
@@ -468,6 +541,8 @@ label _3_CAFETERIA_ARRIVE:
 
     iris "C'est quoi, ce truc ? Tu as vidé les poubelles du distributeur dans ton bol ?"
 
+    play sound "audio/sfx_exclamation.mp3" volume .25
+    with hpunch
     elen "C'est. Mon. CHEF-D'ŒUVRE !"
 
     iris "Chaque fois que tu annonces un chef-d'œuvre, je m'attends à devoir appeler les secours."
@@ -494,7 +569,7 @@ label _3_CAFETERIA_ARRIVE:
 
     think "Mon petit-déjeuner se compose de pain et de jus. Rien qui nécessite un comité d'éthique."
 
-    scene bg_cg013_1 at adaptive_fullscreen with fade
+    scene bg_cg013_1 at adaptive_fullscreen, day3_polish_cg_in with Dissolve(.22)
     think "Elen me regarde avec de grands yeux suppliants, puis me montre son bol."
 
     elen "T'as vu ? Mon regard irrésistible ! Goumi n'a pas pu dire non !"
@@ -503,8 +578,9 @@ label _3_CAFETERIA_ARRIVE:
 
     elen "C'est parce que j'ai pratiqué ! Regarde, je peux le refaire !"
 
-    scene bg_cg013 at adaptive_fullscreen with fade
-    pause 0.3
+    scene bg_cg013 at adaptive_fullscreen, day3_polish_emotion with Dissolve(.3)
+    stop music fadeout .7
+    pause .55
 
     iris inquiet "Dis... tu n'as pas peur ? Même une toute petite seconde ?"
 
@@ -513,6 +589,7 @@ label _3_CAFETERIA_ARRIVE:
     elen content "Alors je mange. Et j'essaie de faire comme si tout allait bien. C'est idiot ?"
 
     iris surpris "...Non."
+    pause .5
 
     elen taquin "Tu avais préparé un sermon, pas vrai ?"
 
@@ -534,10 +611,14 @@ label _3_CAFETERIA_ARRIVE:
         ("elias", "neutre"),
     ])
 
+    play music "music/bgm_quiet_routine.mp3" fadein 1.1
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("elen", "elias", duration=.40)
     elias sourire "Salut ! Euh... tu as perdu un pari, Elen ?"
     elen joie "C'est mon petit-déjeuner de championne ! Tu veux goûter ?"
     elias peur "Oh, non merci. Moi, je mise sur les protéines. J'ai un programme, tu comprends."
     "Il prend une longue gorgée de café avant de se pencher sur le bol d'Elen."
+    $ kd_direct.two_shot("iris", "elias", duration=.40)
     iris taquin "Enfin un témoin ! Je commençais à croire que j'étais la seule à voir ce bol."
     elen desaccord "Vous êtes insupportables ! C'est VOUS qui ne savez pas manger !"
     elias sourire "Avec ça, tu auras faim dans une heure. Moi, j'ai pris des œufs et du poulet. Des vraies protéines !"
@@ -546,6 +627,7 @@ label _3_CAFETERIA_ARRIVE:
     iris taquin "Je ne pensais pas dire ça, mais... Elen a raison."
     elias colere "Quoi ?! Le poulet, c'est parfaitement normal ! Vous avez un problème avec les poulets ?!"
     elen sourire "Bon ! Vous êtes officiellement interdits de commenter mon assiette. Et le vote aussi. Juste cinq minutes !"
+    $ kd_direct.shot("medium", "elias", duration=.4, hold=2)
     elias inquiet "J'aimerais bien. Mais j'ai l'impression d'avoir un compte à rebours dans le crâne. Vous avez décidé, vous ?"
     iris fatigue "Je lirai le texte. Hier, on a débattu pendant des heures d'une phrase écrite comme une liste de courses."
     elen inquiet "Mais à force de vouloir être sûrs de tout, on va rester coincés à attendre qu'une autre personne décide."
@@ -556,8 +638,13 @@ label _3_CAFETERIA_ARRIVE:
     # d'autofocus du jeu (caméra bgcam + master), sans "show" concurrent.
     # Les autres sortent du cadre, Elen passe au centre, puis la caméra
     # effectue son recadrage habituel dès sa réplique.
+    $ kd_direct.end()
     $ showGroup([("elen", "joie", 0.5)])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("medium", "elen", duration=.25, hold=1)
+    play sound "audio/sfx_exclamation.mp3" volume .25
     elen joie "Moi, je voterai POUR !"
+    $ kd_direct.end()
 
     pause 0.4
 
@@ -571,15 +658,19 @@ label _3_CAFETERIA_ARRIVE:
         ("elias", "sourire"),
     ])
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("elen", "iris", duration=.40)
     iris reflechit "Tu annonces ça comme si tu choisissais un dessert."
 
     elen inquiet "Tu crois que j'ai décidé ça pour rigoler ? J'y ai pensé toute la nuit."
+    $ kd_direct.shot("medium", "elen", duration=.55, hold=3)
     elen triste "Je sais que des gens nous regardent, peut-être même ma famille. Si je reviens sans avoir rien tenté, je leur raconterai quoi ?"
 
     iris reflechit "..."
 
     elias sourire "Bon... dit comme ça, je comprends."
 
+    $ kd_direct.end()
     think "Julian s’approche avec son café quand il entend Elen parler du vote."
     $ showGroup([
         ("elen", "joie"),
@@ -588,6 +679,8 @@ label _3_CAFETERIA_ARRIVE:
         ("julian", "neutre"),
     ])
 
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("julian", "elen", duration=.40)
     julian "On parle d'un vote favorable ? Je savais que je trouverais des gens raisonnables ici !"
 
     elen rire "Bienvenue au club ! Il nous manque une devise et des badges !"
@@ -608,6 +701,7 @@ label _3_CAFETERIA_ARRIVE:
 
     think "Tout le monde se tourne vers moi."
 
+    $ kd_direct.shot("wide", duration=.35, hold=0)
     noam reflechit "Et tu ne veux même pas lire la version définitive ?"
 
     elen colere "Mais j'ai réfléchi ! Arrêtez de me regarder comme si j'avais choisi au hasard !"
@@ -616,6 +710,7 @@ label _3_CAFETERIA_ARRIVE:
 
     elias "Je penche pour. Mais si ça n'aide pas vraiment les gens à travailler et à obtenir ce qui manque, on aura voté pour quoi ?"
 
+    $ kd_direct.end()
     think "Kael tente de passer avec son plateau. Elen lui barre la route en souriant."
 
     $ showGroup([
@@ -628,12 +723,15 @@ label _3_CAFETERIA_ARRIVE:
 
     pause 0.4
 
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("elen", "kael", duration=.40)
     elen joie "Kael ! Toi aussi, tu viens dans notre club ?"
 
     kael "...Je ne sais pas. Je déciderai devant le bulletin."
 
     elen "Ah. Bon... tu peux quand même prendre un badge imaginaire."
 
+    $ kd_direct.end()
     think "Kael s'éclipse sans demander son reste."
     $ showGroup([
         ("elen", "joie"),
@@ -652,6 +750,8 @@ label _3_CAFETERIA_ARRIVE:
         ("mara", "neutre"),
     ])
 
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("mara", "elen", duration=.40)
     mara taquin "Oh, quelle belle petite cérémonie ! Vous comptez afficher vos votes sur vos vêtements aussi ? Kami doit adorer."
 
     elen joie "Oh non, elle nous a démasqués ! Tous mes plans de campagne sont fichus !"
@@ -665,10 +765,12 @@ label _3_CAFETERIA_ARRIVE:
 
     mara doute "T'as lu le texte définitif ? Non ? Alors pourquoi t'es si sûre ?"
 
+    $ kd_direct.shot("medium", "mara", duration=.3, hold=2)
     mara colere "Je veux lire ce qu'on va VRAIMENT voter. Je demande la lune, peut-être ?"
 
     elen colere "Et si on attend d'être absolument sûrs, on ne fera rien ! Les gens ont besoin qu'on essaie !"
 
+    $ kd_direct.shot("close", "mara", duration=.5, hold=2)
     mara triste "Et si ça tourne mal ? C'est pas nous qui allons manquer un repas demain."
     mara triste "Kami encore moins."
 
@@ -680,6 +782,7 @@ label _3_CAFETERIA_ARRIVE:
     iris desaccord "Et vous êtes repartis. C'était combien, déjà, les cinq minutes de paix ?"
     think "Mara ne sourit plus. Julian, lui, ne regarde même pas Elen."
 
+    $ kd_direct.end()
     call day3_collect_vote_argument("enonce_precis") from _call_day3_collect_vote_argument_enonce_precis
 
     pause 0.3
@@ -707,9 +810,12 @@ label _3_CAFETERIA_ARRIVE:
         ("iris", "neutre", 0.60),
     ])
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "iris", duration=.40)
     iris fatigue "Tu vois ? On avait demandé cinq minutes sans parler du vote..."
     iris fatigue "...On a tenu quoi ? Quinze secondes ?"
 
+    $ kd_direct.end()
     "Puis elle sort à son tour."
     hide iris with moveoutleft
 
@@ -734,47 +840,52 @@ label _3_PAUSE_CHAMBRE:
     think "Il reste assez de temps pour respirer. Pas assez pour décider quoi que ce soit."
     think "Je me laisse tomber sur le lit. Deux minutes les yeux fermés, et je repars."
 
-    play sound sfx_knock
+    stop music fadeout .3
+    play sound sfx_knock volume .85
+    with hpunch
     think "Trois coups frappés à la porte. Fort. Visiblement, la tranquillité n'a pas voté pour moi."
-    pause 0.2
-    play sound sfx_knock
-    pause 0.2
+    pause .18
+    play sound sfx_knock volume .85
+    with hpunch
+    pause .18
 
     nyra "Noam ! Ouvre. Vite."
 
     think "Ce n'est pas une visite de courtoisie. Je me redresse d'un bond."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_162
-    scene bg_dortoir at adaptive_fullscreen with fade
+    scene bg_dortoir at adaptive_fullscreen with Dissolve(.18)
 
     $ showGroup([
         ("noam", "neutre", 0.30),
         ("nyra", "neutre", 0.60),
     ])
 
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("medium", "nyra", duration=.25, hold=2)
     nyra stress "Habille-toi, je t'explique en route. Julian retient Tomas dans la salle de repos et il refuse de le laisser tranquille."
     noam inquiet "Coincé comment ? Il l'a menacé ?"
     nyra colere "Il veut qu'il s'engage à voter pour et qu'il dise devant les caméras qu'il le soutient. Tomas lui a déjà demandé de le laisser réfléchir."
     $ kd_queue_character_motion("noam", "anger")
+    $ kd_direct.two_shot("noam", "nyra", duration=.40)
     noam colere "Il s'en prend à Tomas ?! Il sait très bien que Tomas va pas lui rentrer dedans !"
     nyra stress "Tomas m'a écrit. Je veux qu'on le fasse sortir, et je préfère ne pas être seule avec Julian s'il s'énerve."
     noam determine "On y va. Avant qu'ils se mettent à voter pour savoir qui a le droit de quitter la pièce."
     nyra neutre "Noam, écoute-moi. Si tu commences à l'insulter, on va perdre du temps. Laisse Tomas sortir d'abord."
 
+    $ kd_direct.end()
+    $ hideGroup()
     stop music fadeout 0.5
     play music "music/bgm_world_decline.mp3" fadein 0.6
 
     # Effet de course : le décor tremble tant qu'on court (secousse day3_run_shake).
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_163
-    scene couloir_dortoir at adaptive_fullscreen, day3_run_shake with fade
+    scene couloir_dortoir at adaptive_fullscreen, day3_polish_corner(1) with Dissolve(.2)
+    play day3_polish_ambience "audio/sfx_run.mp3" loop volume .34 fadein .45
 
     think "Nyra a déjà pris de l'avance. Je la rattrape au virage."
 
-    play sound sfx_run
-
     think "Nyra avale les couloirs. Je la suis de mon mieux, en essayant d'oublier que mes jambes n'ont pas signé pour une course-poursuite."
-
-    play sound sfx_run
 
     # Trois virages enchaînés : chaque réussite = du temps gagné, donc moins de
     # temps pour Julian d'user Tomas. Le total module l'influence sur Tomas.
@@ -784,14 +895,38 @@ label _3_PAUSE_CHAMBRE:
     if _return != "FAIL":
         $ day3_corridor_success += 1
 
+    scene couloir_dortoir at adaptive_fullscreen, day3_polish_corner(-1) with Dissolve(.12)
+    if _return == "FAIL":
+        play sound "audio/sfx_thud.mp3" volume .35
+        with hpunch
+        pause .28
+    else:
+        play sound "audio/sfx_qte_hit.wav" volume .20
+        pause .12
     call trace_qte_run(mg_id="trace_day3_corr2", title="VIRAGE 2/3", path_type="curve_right", time_limit=4.6, wait_time=0.3, tolerance=56, max_errors=4, anchor_x=960, anchor_y=650, required=False, show_results=False) from _call_day3_corr2
     if _return != "FAIL":
         $ day3_corridor_success += 1
 
+    scene couloir_cafeteria at adaptive_fullscreen, day3_polish_corner(1) with Dissolve(.12)
+    if _return == "FAIL":
+        play sound "audio/sfx_thud.mp3" volume .35
+        with hpunch
+        pause .28
+    else:
+        play sound "audio/sfx_qte_hit.wav" volume .20
+        pause .12
     call trace_qte_run(mg_id="trace_day3_corr3", title="VIRAGE 3/3", path_type="arc", time_limit=4.2, wait_time=0.25, tolerance=54, max_errors=4, anchor_x=960, anchor_y=650, required=False, show_results=False) from _call_day3_corr3
     if _return != "FAIL":
         $ day3_corridor_success += 1
 
+    scene couloir_cafeteria at adaptive_fullscreen, day3_polish_corner(-1) with Dissolve(.12)
+    if _return == "FAIL":
+        play sound "audio/sfx_thud.mp3" volume .35
+        with hpunch
+        pause .28
+    else:
+        play sound "audio/sfx_qte_hit.wav" volume .20
+        pause .12
     if day3_corridor_success == 3:
         $ unlock_succes("succes008")
 
@@ -806,12 +941,13 @@ label _3_PAUSE_CHAMBRE:
         else:
             store.tomas_corridor_delta = -2
 
+    stop day3_polish_ambience fadeout .4
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_164
     scene couloir_cafeteria at adaptive_fullscreen with fade
     think "La voix de Julian traverse la porte. Pour une fois, je souhaiterais qu'il ait réellement appris à faire des discours brefs."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_165
-    scene bg_repos at adaptive_fullscreen with fade
+    scene bg_repos at adaptive_fullscreen with Dissolve(.18)
 
     $ showGroup([
         ("noam", "neutre", 0.00),
@@ -820,6 +956,8 @@ label _3_PAUSE_CHAMBRE:
         ("tomas", "neutre", 0.85),
     ])
 
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.two_shot("julian", "tomas", duration=.40)
     if day3_corridor_success >= 2:
         think "On arrive juste au moment où Tomas essaie de mettre fin à la discussion. Sa voix est plus ferme que d'habitude. Ça ne suffit pas."
         tomas inquiet "Julian, je t'ai déjà répondu ! J'ai besoin de réfléchir. Tu peux me laisser passer ?"
@@ -830,9 +968,22 @@ label _3_PAUSE_CHAMBRE:
         tomas peur "MAIS J'EN SAIS RIEN ! Je te le répète depuis dix minutes !"
     julian sourire "On va au Conclave ensemble, tu annonces que tu es pour, et tu verras : personne ne te posera plus la question."
     tomas inquiet "Mais c'est TOI qui dis que je suis pour !"
+    $ kd_direct.shot("wide", duration=.3, hold=0)
     "Julian se retourne vers nous. Tomas en profite pour s'éloigner de lui."
+    $ kd_direct.place("julian", x=.85)
+    $ kd_direct.place("tomas", x=.48, depth=1)
+    pause .35
+    $ kd_direct.end(restore=False)
 
+    hide screen kami_broadcast_ui
     call refutation_run("j3_julian")
+    scene bg_repos at adaptive_fullscreen with Dissolve(.18)
+    $ showGroup([
+        ("noam", "colere", 0.02),
+        ("nyra", "neutre", 0.25),
+        ("tomas", "inquiet", 0.48),
+        ("julian", "colere", 0.85),
+    ])
     if _return[0] == "success":
         call play_noam_interupt
         if not day3_julian_clash_rewarded:
@@ -842,19 +993,28 @@ label _3_PAUSE_CHAMBRE:
     else:
         tomas colere "Je t'ai dit d'arrêter, Julian. Ça suffit !"
 
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("field", "noam", duration=.22, hold=0)
     noam colere "Julian ! Il vient de te dire qu'il voulait partir. Tu as un problème avec le mot non ?"
+    $ kd_direct.shot("reverse", "julian", duration=.22, hold=0)
     julian colere "Ah, Noam. Parfait. Nyra a recruté la police des bonnes intentions ?"
+    $ kd_direct.shot("medium", "nyra", duration=.35, hold=2)
     nyra neutre "Julian, il t'a dit non. Tu peux défendre ton texte devant les douze tout à l'heure, tu n'as pas besoin de le coincer ici."
     julian reflexion "Je lui explique pourquoi son choix compte. Vous voulez interdire les discussions maintenant ?"
     tomas inquiet "Non ! Tu veux que je dise que je TE soutiens ! Tu n'as même pas demandé ce qui me faisait hésiter !"
     julian hesitation "C'est... ce n'est pas ce que je voulais dire."
+    $ kd_direct.shot("field", "noam", duration=.2, hold=0)
     noam colere "On était derrière la porte. On t'a entendu lui dicter sa réponse !"
+    $ kd_direct.shot("reverse", "julian", duration=.2, hold=0)
     julian colere "Et toi, tu fais quoi depuis ce matin ? Tu te promènes en espérant que l'unanimité va tomber du plafond ?!"
     noam colere "Tu l'écoutes, au moins ?! Il te dit non depuis tout à l'heure !"
+    $ kd_direct.end()
     call cutin("julian") from _call_kd_cutin_3_julian
     julian colere "Tu crois que ça m'amuse ?! UN seul contre et trois jours d'efforts partent en fumée !"
     noam colere "Alors parle-lui du TEXTE ! Arrête de lui demander de sourire devant les caméras !"
     julian colere "Tu peux jouer les gentils parce que d'autres prennent le risque de défendre ce qu'ils croient juste !"
+    stop music fadeout .12
+    play sound "audio/sfx_thud.mp3" volume .28
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.fixed_close("tomas", duration=.12)
     tomas inquiet "MAIS VOUS ALLEZ VOUS TAIRE ?!"
@@ -863,25 +1023,34 @@ label _3_PAUSE_CHAMBRE:
     noam colere "Mais je suis venu parce que Julian te laissait pas..."
     tomas colere "ET TOI, TU FAIS QUOI LÀ ?! Tu réponds encore pour moi !"
     $ kd_direct.end()
+    pause .6
     noam hesitation "..."
     noam culpabilite "Ouais. Merde. Pardon, Tomas."
     julian hesitation "Tomas, je ne voulais pas..."
     tomas inquiet "NON ! Vous m'écoutez pour une fois !"
     tomas inquiet "J'ai peut-être envie de voter pour, d'accord ? Mais maintenant, j'ai surtout envie de vous envoyer promener tous les deux !"
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("nyra", "tomas", duration=.40)
     nyra raison "Noam, regarde Tomas deux secondes. Il essaie de vous parler depuis tout à l'heure."
     nyra neutre "Julian, laisse-nous. S'il te plaît, ne m'oblige pas à aller chercher les autres."
     julian colere "Très bien. Mais si une seule hésitation nous fait perdre, rappelez-vous qui aura essayé de l'éviter."
     noam colere "Et rappelle-toi que les gens ont le droit de te dire non !"
     julian colere "Oui. On verra."
 
-    hide julian with moveoutleft
+    $ kd_direct.shot("wide", duration=.25, hold=0)
+    $ kd_direct.leave("julian", fast=True)
+    $ kd_direct.end()
+    play sound sfx_door volume .35
 
     stop music fadeout 0.6
     play music "music/bgm_introspective_atmosphere.mp3" fadein 0.6
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "tomas", duration=.40)
     tomas hesitation "Je lui ai dit non à la discussion. Je sais pas pourquoi c'est plus difficile à comprendre qu'un non au vote."
     noam triste "J'étais venu t'aider. J'ai juste crié plus fort que lui. Désolé."
     tomas hesitation "Je veux que les choses changent, moi aussi. Mais si on supprime les rations et que les gens n'ont plus rien, ça va être de ma faute ?"
+    $ kd_direct.two_shot("nyra", "tomas", duration=.40)
     nyra neutre "Tomas, je ne vais pas te demander ce que tu comptes voter. Tu n'as rien à nous promettre, même après ce qu'on vient de faire."
     tomas inquiet "J'aurais juste voulu avoir peur tranquillement, vous voyez ? Sans que quelqu'un transforme ça en problème."
     noam determine "Prends le temps qui reste. On se retrouvera au Conclave."
@@ -889,6 +1058,7 @@ label _3_PAUSE_CHAMBRE:
     nyra sourire "Tu veux que je reste un peu ? Noam, je te rejoins au Conclave."
     think "Nyra reste auprès de Tomas. Je repars seul."
     think "J'ai envie de rattraper Julian pour lui dire ses quatre vérités. Après ce que Tomas vient de me dire, ce serait vraiment malin."
+    $ kd_direct.end()
     $ hideGroup()
 
     call START_FREE_TIME("_3_TRANSITION_CONCLAVE") from _call_START_FREE_TIME_3_rewrite
@@ -897,7 +1067,7 @@ label _3_PAUSE_CHAMBRE:
 label _3_TRANSITION_CONCLAVE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_166
-    scene couloir_dortoir at adaptive_fullscreen with fade
+    scene couloir_dortoir at adaptive_fullscreen, day3_polish_walk with Dissolve(.3)
     play music "music/bgm_calm_not_peace.mp3" fadein 1.0
 
     think "Le groupe avance vers la salle du Conclave. Pas de grandes discussions, plus de plaisanteries. On dirait une classe qui rejoint une salle d'examen."
@@ -917,6 +1087,8 @@ label _3_TRANSITION_CONCLAVE:
     "Lysa marche en retrait. Juste assez pour que ça se remarque."
     "Le groupe accélère quand le couloir se resserre. Elle, non. Elle traîne les pieds, exprès."
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "lysa", duration=.40)
     lysa triste "On marche vers une défaite avec un sérieux admirable."
     lysa triste "Et demain ? Rien n'aura bougé. On sera encore là à discuter dans trois jours."
     lysa blase "De toute façon, Kami peut nous couper les micros quand ça lui chante. Super pouvoir, hein ?"
@@ -928,12 +1100,16 @@ label _3_TRANSITION_CONCLAVE:
 
     "Lysa fait une moue déconfite alors qu'on approche de la porte du Conclave."
 
+    $ kd_direct.end()
     think "Sael ralentit à hauteur de Lysa. Elle la regarde un instant, puis lui barre doucement le passage."
     "Avant que Lysa puisse protester, Sael l'attire contre elle."
 
-    scene bg_cg014 at adaptive_fullscreen with fade
+    $ hideGroup()
+    scene bg_cg014 at adaptive_fullscreen, day3_polish_emotion with Dissolve(.45)
+    stop music fadeout .8
     $ unlock_gallery_image("bg_cg014")
 
+    pause .4
     sael "Bon. Viens là."
     lysa "Hé ! Tu fais quoi ?!"
     sael "Tu trembles. Et ça fait dix minutes que tu nous annonces la catastrophe."
@@ -948,6 +1124,7 @@ label _3_TRANSITION_CONCLAVE:
     sael sourire "Je t'en devrai deux si tu cesses de râler."
     lysa blase "Impossible. Tu me connais vraiment mal."
 
+    play music "music/bgm_calm_not_peace.mp3" fadein 1.1
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_167
     scene bg_conclave at adaptive_fullscreen with dissolve
 
@@ -976,10 +1153,12 @@ label _3_TRANSITION_CONCLAVE:
     scene bg_conclave at adaptive_fullscreen with fade
     pause 0.4
 
+    stop music fadeout .35
+    play sound "audio/sfx_metal_clank.mp3" volume .55
     "Les portes se referment. Un déclic net résonne derrière nous."
 
-    play sound sfx_door
-
+    play sound "audio/sfx_metal_open.mp3" volume .30
+    pause .25
     think "Le verrou claque. Je vérifie la poignée par réflexe."
     think "Bloquée. Un rappel discret que notre grand débat démocratique se déroule dans une cage."
 
@@ -1038,15 +1217,22 @@ label _3_DEBAT1_PHASE1:
     ])
 
     $ kd_queue_character_motion("ryn", "anger")
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "ryn", duration=.25, hold=1)
     ryn colere "C'EST QUOI CE PAVÉ ?! On a demandé le commerce, pas un concours de lecture !"
 
+    $ kd_direct.shot("medium", "tomas", duration=.4, hold=2)
     tomas inquiet "Attendez ! Si elle a ajouté une condition à la fin, on pourrait tout approuver sans s'en rendre compte. Il faut vérifier chaque phrase."
 
+    $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
     nyra raison "Tomas, vérifie les renvois. Si quelqu'un voit une condition qui n'était pas dans le texte d'hier, qu'il nous la lise. On va reprendre dans l'ordre."
 
     noam "Bon. Mettons les morceaux dans l'ordre. Je refuse de voter sur un texte qu'on ne comprend pas."
 
     # Wrapper complet : intro animée, tutoriel 1ère fois, retry avec malus, résultats avec rang
+    $ kd_direct.end()
+    $ hideGroup()
+    hide screen kami_broadcast_ui
     call debat_phase1_run(mg_id="fatal_assembly", title="FATAL ASSEMBLY") from _call_debat_phase1_run
 
     $ phase1_ok = debat_phase1_last_result.get("success", False)
@@ -1073,9 +1259,16 @@ label _3_DEBAT1_PHASE1:
         ("elias", "reflechit", 1.19),
     ])
 
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "lysa", duration=.5, hold=2)
     lysa reflexion "Attendez... « Autoriser le transport, la vente et l'échange de marchandises. » Très bien. Mais la suite..."
     $ kd_queue_character_motion("lysa", "emphasis")
+    stop music fadeout .2
+    $ kd_direct.shot("close", "lysa", duration=.4, hold=2)
     lysa colere "« En conséquence, le système de distribution de denrées est aboli. » Vous avez bien LU ce passage ?!"
+    pause .55
+    $ kd_direct.end()
+    play sound "audio/sfx_thud.mp3" volume .25
     call reactions([("elen", "peur"), ("ryn", "colere"), ("tomas", "peur")]) from _call_kd_reactions_3_abolition
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.simultaneous(("elen", "ryn", "tomas"))
@@ -1083,11 +1276,16 @@ label _3_DEBAT1_PHASE1:
     ryn colere "VOUS ÊTES MALADES ?! À LIMEN, ON MANGE QUOI QUAND LES BONS DISPARAISSENT ? LE TEXTE ?!"
     tomas peur "Non... hier, il n'y avait pas ça. Je l'aurais remarqué ! J'ai relu la phrase au moins dix fois !"
     $ kd_direct.end()
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("medium", "iris", duration=.3, hold=1)
     iris colere "KAMI ! Tu t'es bien gardée de nous prévenir de cette petite conséquence, hein ?!"
+    $ kd_direct.shot("medium", "mara", duration=.3, hold=1)
     mara colere "Et voilà ! On m'a traitée de rabat-joie parce que je voulais LIRE ! C'était vraiment trop demander ?!"
+    $ kd_direct.shot("medium", "nyra", duration=.35, hold=2)
     nyra stress "Mara, attends ! Kami, cette disposition est définitive ? Réponds à ça avant qu'on continue."
 
 
+    $ kd_direct.end()
     jump _3_DEBAT1_PHASE2
 
 # ============================================================================
@@ -1113,22 +1311,32 @@ label _3_DEBAT1_PHASE2:
         ("elias", "reflechit", 1.19),
     ])
 
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
     mara surpris "Merveilleux. On commande du commerce et on nous livre la fin des rations. La prochaine fois, demandons des serviettes : elle supprimera l'eau."
 
     $ kd_queue_character_motion("noam", "shock")
     noam surpris "Attends. La suppression des bons, c'était dans la proposition d'hier ?"
     tomas inquiet "NON ! J'ai tout relu ! Il n'y avait pas ça !"
+    $ kd_direct.two_shot("nyra", "ryn", duration=.40)
     nyra reflechit "Regardez les districts concernés. Rien n'est prévu pour ceux qui n'ont pas de commerces capables de remplacer les rations."
     ryn colere "Donc à Limen, demain, tu retires les bons et tu dis aux gens de se débrouiller ?!"
+    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
     kael inquiet "Demain ? Mais les cargaisons sont déjà programmées ! On peut pas changer toute la chaîne en une nuit !"
+    $ kd_direct.shot("medium", "lysa", duration=.4, hold=2)
     lysa reflechit "Attendez... Je crois que je vois ce qu'elle essaie de faire."
     noam surpris "Quoi ?!"
     lysa blase "Tu veux vendre ? Alors il faut acheter. Pour acheter, il faut des revenus. Elle nous force à entrer dans son nouveau système."
+    $ kd_direct.two_shot("ryn", "lysa", duration=.40)
     ryn colere "Et ceux qui n'ont rien, ils font quoi en attendant ?!"
     lysa colere "Justement, Ryn ! C'est ça le problème !"
     nyra reflechit "Kael a raison. Il faudrait des mois pour organiser les livraisons et la distribution. Même en s'y mettant aujourd'hui, on ne sera pas prêts demain."
+    $ kd_direct.shot("medium", "sael", duration=.5, hold=2)
     sael triste "Des mois qu'on n'a pas. Et les gens, eux, devront manger dès demain."
     sael reflechit "Kami ! Qui a demandé la fin des rations ? Donne-nous un nom !"
+    $ kd_direct.end()
+    stop music fadeout .35
+    pause .5
     "L'écran ne change pas."
     ryn colere "HÉ ! On te parle !"
     tomas inquiet "On ne peut pas vérifier qui a proposé quoi... C'est vraiment autorisé, ça ?"
@@ -1137,23 +1345,37 @@ label _3_DEBAT1_PHASE2:
 
     # ── Mini-jeu buzzer (Objection Protocol) : influence l'adhésion des PNJ ──
     pause 0.4
+    play music "music/bgm_system_override.mp3" fadein .6
     show screen kami_broadcast_ui
 
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     kami "Oh là là ! Mon audimat s'endort ! Vous avez réussi à transformer une crise mondiale en réunion de copropriété !"
-    kami "On change les règles du spectacle : un seul parle à la fois. J'ai pitié des oreilles de mes spectateurs."
-
-    "Les pupitres se transforment. Un micro et un buzzer émergent devant chacun de nous."
+    kami "Bon, on va faire autrement. Vous allez vous écouter deux minutes, même si ça vous fait mal."
 
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Micro vert : vous parlez. Vous n'êtes pas d'accord ? Vous BUZZEZ ! C'est tellement simple que même vous devriez y arriver."
+    kami "Noam ! Quand quelqu'un dit une bêtise, retrouve ce qui cloche et oppose-lui le bon argument. Et pas juste parce que sa tête ne te revient pas !"
     kami "Vous appelez ça la délibération. Moi, j'appelle ça une excellente émission."
 
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "À vos arguments ! Et essayez de ne pas vous tuer avant le vote, ça compliquerait le dépouillement."
 
 label day3_before_objection_protocol_minigame:
+    hide screen kami_broadcast_ui
     call refutation_run("j3_assemblee")
+    scene bg_conclave at adaptive_fullscreen with Dissolve(.2)
+    $ showGroup([
+        ("kael", "calme", -0.11),
+        ("iris", "fatigue", 0.02),
+        ("sael", "determine", 0.15),
+        ("elen", "inquiet", 0.28),
+        ("julian", "sourire", 0.41),
+        ("mara", "neutre", 0.54),
+        ("ryn", "reflechit", 0.67),
+        ("nyra", "triste", 0.80),
+        ("tomas", "hesitation", 0.93),
+        ("lysa", "reflexion", 1.06),
+        ("elias", "reflechit", 1.19),
+    ])
     if _return[0] == "success":
         call play_noam_interupt
         noam determine "Attendez. Le texte ouvre des échanges. Il ne garantit pas que ceux qui n'ont rien pourront acheter quoi que ce soit."
@@ -1185,12 +1407,16 @@ label day3_before_objection_protocol_minigame:
     kami "Justement. J'ai pensé que vous débattiez un peu trop dans le vide."
     kami "Alors regardez. En direct. Ce n'est pas une rediffusion."
 
-    scene bg_cg034 at adaptive_fullscreen,memory_idle with dissolve
+    stop music fadeout .35
+    hide screen kami_broadcast_ui
+    play sound "audio/sfx_static.mp3" volume .22
+    scene bg_cg034 at adaptive_fullscreen, day3_polish_limen with Dissolve(.2)
     show screen kd_j3_limen_feed(False)
 
     "Les écrans du Conclave basculent sur un plan de Limen. Une file devant un centre de distribution. Des gens qui poussent. Des cartons vides."
     hide screen kd_j3_limen_feed
 
+    show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Vos districts vous écoutent depuis ce matin. Ils savent qu'aujourd'hui, vous touchez aux rations."
     kami "Alors certains ont commencé à faire des réserves. À se battre pour un carton. Par anticipation."
@@ -1199,13 +1425,14 @@ label day3_before_objection_protocol_minigame:
     ryn "Ce sont… ce sont des gens de chez moi."
     $ bc_hide()
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    scene bg_cg034 at adaptive_fullscreen with dissolve
+    hide screen kami_broadcast_ui
+    scene bg_cg034 at adaptive_fullscreen, day3_polish_limen with Dissolve(.3)
     show screen kd_j3_limen_feed(True)
     kami "Douze mille trois cent quarante et un."
     kami "C'est le nombre de foyers de Limen sans ration complète à cette heure précise. Le chiffre monte pendant que vous hésitez."
     hide screen kd_j3_limen_feed
 
+    show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Alors dépêchez-vous de décider. Ils comptent sur vous."
     kami "Enfin… sur l'un de vous. Il en suffit d'un pour tout faire capoter, souvenez-vous."
@@ -1227,15 +1454,23 @@ label day3_before_objection_protocol_minigame:
         ("elias", "reflechit", 1.19),
     ])
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("medium", "ryn", duration=.55, hold=2)
     ryn triste "Elle nous met le couteau sous la gorge avec des vrais visages."
+    pause .5
+    play music "music/bgm_world_decline.mp3" fadein 1.5
 
+    $ kd_direct.two_shot("elen", "ryn", duration=.40)
     elen inquiet "Mais… du coup, c'est pire de ne rien faire, non ? Ils souffrent déjà."
 
     $ kd_queue_character_motion("mara", "emphasis")
+    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
     mara colere "Ou alors c'est exactement ce qu'elle veut qu'on pense. Paniquer, voter vite, se planter."
 
+    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "Je sais qu’ils ont faim, mais si on supprime les bons maintenant, ils risquent d’avoir encore moins à manger. On peut pas décider juste parce qu’elle nous fait peur."
 
+    $ kd_direct.end()
     jump _3_DEBAT1_PHASE3
 
 label _3_DEBAT1_PHASE3:
@@ -1244,10 +1479,7 @@ label _3_DEBAT1_PHASE3:
     $ restore_unlocked_arguments()
     $ day2_sync_argument_titles()
 
-    scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.0
-    show screen kami_broadcast_ui
-
+    hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_fatal_assembly.mp3" fadein 1.5
 
@@ -1267,12 +1499,15 @@ label _3_DEBAT1_PHASE3:
         ("elias", "reflechit", 1.19),
     ])
 
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("wide", duration=.4, hold=0)
     noam inquiet "On peut se calmer deux secondes ? Je n'arrive même plus à entendre ce qu'on dit !"
 
     $ kd_queue_character_motion("julian", "anger")
     julian colere "Entre deux cris ?! Ça fait un an que les gens manquent de tout ! Tu veux leur demander d'attendre encore combien de temps ?"
 
     $ kd_queue_character_motion("ryn", "anger")
+    $ kd_direct.end()
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.shot("field", "ryn", duration=.20, hold=0)
     ryn colere "Et ton grand projet, c'est quoi ?! On sacrifie Limen pour que Nexus se paie des nouveaux jouets ?!"
@@ -1284,6 +1519,8 @@ label _3_DEBAT1_PHASE3:
     ryn "...C'est pas ce que j'ai dit ! Enfin, si, mais c'est pas le problème !"
 
     $ kd_direct.end()
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
     mara taquin "Économise ta salive, Ryn. On n'a même pas encore le droit de cocher une case."
 
     elen joie "Mais imaginez ! Acheter quelque chose sans devoir raconter pourquoi on en a besoin à un distributeur !"
@@ -1291,12 +1528,14 @@ label _3_DEBAT1_PHASE3:
     # (combinaison « lysa raison » ajoutée dans images.rpy)
     lysa raison "Et tu paies comment, Elen ? Avec ton fameux sourire irrésistible ?"
     elen surpris "Oh, ça va ! Je parle pas de tout acheter d'un coup !"
+    $ kd_direct.shot("medium", "tomas", duration=.4, hold=2)
     tomas hesitation "Lysa a pas complètement tort... Mais hier, j'ai regardé les chiffres à la Forge. On produit parfois quatre fois moins qu'avant."
     ryn colere "Tu veux dire que les gens travaillent quatre fois moins ?!"
     tomas inquiet "Non ! Enfin... pas exactement ! On manque de pièces, de commandes, de tout !"
     nyra reflechit "Il y a aussi des gens qui produisent moins parce qu'ils n'ont aucun intérêt à faire davantage. Ne mettez pas tout sur le compte des pénuries."
     mara taquin "Fantastique. Même nos problèmes ont des problèmes."
 
+    $ kd_direct.end()
     # Cadrage de Kami : moins clownesque, plus prédatrice.
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with vpunch
@@ -1320,6 +1559,8 @@ label _3_DEBAT1_PHASE3:
         ("elias", "reflechit", 1.19),
     ])
 
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "elias", duration=.4, hold=2)
     elias colere "À la Forge, on remplit plus de formulaires qu'on répare de machines ! J'en peux plus !"
     elias "Et puis j'en ai marre de boire toujours le même café !"
     iris surpris "Hein ?"
@@ -1330,12 +1571,16 @@ label _3_DEBAT1_PHASE3:
     elias "Parce que j'ai pas le choix !"
     iris taquin "T'as surtout pas essayé l'eau."
     elias inquiet "Mais l'eau, c'est pas du café !"
+    $ kd_direct.shot("medium", "sael", duration=.4, hold=2)
     sael reflechit "Chez nous, on échange déjà des services. Mais dès qu'on manque d'un outil, il faut supplier Kami."
+    $ kd_direct.two_shot("lysa", "elias", duration=.40)
     lysa blase "Très bien. Et l'argent, il vient d'où ?"
     elias reflechit "Bah... du travail, non ?"
     lysa blase "Quel travail ? Payé par qui ?"
     elias inquiet "Je sais pas, moi ! C'est pas moi qui ai rédigé le texte !"
+    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "Kami ! Tu comptes les payer quand, les gens ? Parce que s'ils doivent attendre leur premier salaire pour manger..."
+    $ kd_direct.end()
 
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
@@ -1349,6 +1594,8 @@ label _3_DEBAT1_PHASE3:
 
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     kami "Vous serez libres de travailler. Ou de ne pas travailler. Attention : la liberté de ne rien gagner est incluse dans l'offre."
+    stop music fadeout .3
+    play sound "audio/sfx_audio_drop.wav" volume .22
     show screen kd_j3_contracts(3)
     kami "Et ceux qui refuseront de travailler ? Eh bien... il faudra se débrouiller. Les rations ne seront plus là pour attendre les retardataires. Motivant !"
     hide screen kd_j3_contracts
@@ -1370,20 +1617,27 @@ label _3_DEBAT1_PHASE3:
         ("elias", "reflechit", 1.19),
     ])
 
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "elen", duration=.4, hold=2)
     elen inquiet "Mais... ceux qui peuvent pas travailler ? Ils mangent quoi ?"
     julian reflexion "On ne peut pas rester avec les bons pour toujours ! Au moins, les gens pourront gagner leur vie !"
+    $ kd_direct.two_shot("ryn", "julian", duration=.40)
     ryn colere "Ah ouais ? Et les vieux, ils vont faire quoi ?! Tu les envoies travailler ?!"
     julian colere "Mais j'ai JAMAIS dit ça !"
     ryn colere "Alors réponds !"
     elias reflechit "Il y aura peut-être des petits travaux... enfin, si on peut encore travailler..."
     mara taquin "Merci, Elias. Tu viens d'inventer le travail pour ceux qui ne peuvent pas travailler."
     elias colere "Je cherche une solution, moi !"
+    $ kd_direct.shot("medium", "sael", duration=.4, hold=2)
     sael determine "Chez nous, quand quelqu'un n'a plus la force, on l'aide. On va pas le laisser crever au bord du champ !"
     lysa blase "Et si Kami met tous ses contrats à Nexus, vous faites quoi ? Vous payez le trajet avec des cailloux ?"
     julian colere "Vous pouvez me laisser finir au lieu de me faire dire n'importe quoi ?!"
+    $ kd_direct.shot("medium", "mara", duration=.3, hold=2)
     mara colere "JULIAN ! C'est Kami qui choisit les contrats ! Tu le comprends ? Elle enlève les rations et elle décide qui aura un salaire !"
+    $ kd_direct.shot("medium", "tomas", duration=.45, hold=2)
     tomas inquiet "E-Et le salaire... Il tombe quand ? Si quelqu'un commence demain, il mange demain aussi ?"
     nyra raison "Tomas, garde cette question. Kami, donne-nous une date pour les premiers contrats et dis-nous qui organise les livraisons. On ne peut pas décider sans ça."
+    $ kd_direct.end()
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Contrats disponibles dès l'entrée en vigueur ! Pour l'approvisionnement, vous découvrirez les joies de l'organisation humaine. Après tout, vous vouliez reprendre les choses en main !"
@@ -1402,11 +1656,15 @@ label _3_DEBAT1_PHASE3:
         ("lysa", "reflexion", 1.06),
         ("elias", "reflechit", 1.19),
     ])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "iris", duration=.4, hold=2)
     iris colere "Ah bah voilà ! Elle choisit qui travaille et nous laisse nous débrouiller avec le reste !"
+    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
     kael inquiet "Sur Orbite, on peut pas se permettre de rater une livraison. Pas une seule."
     noam inquiet "Mais on voulait autoriser les échanges ! Quand est-ce qu'on a demandé de retirer la nourriture aux gens ?!"
     sael neutre "Nous devrons choisir quand même. Mais personne ne devra prétendre qu'il n'avait pas compris les risques."
 
+    $ kd_direct.end()
     # ── Mini-jeu « Entretiens individuels » : un représentant à la fois ──
     play sound sfx_announce
     show screen kami_broadcast_ui
@@ -1422,7 +1680,9 @@ label _3_DEBAT1_PHASE3:
 
     hide screen kami_broadcast_ui
     play sound "audio/trailer/trl_impact_deep.wav"
+    stop music fadeout .45
     call j3_persuasion_run from _call_j3_persuasion_run
+    play music "music/bgm_fatal_assembly.mp3" fadein 1.2
 
     play sound sfx_announce
     show screen kami_broadcast_ui
@@ -1449,10 +1709,13 @@ label _3_DEBAT1_PHASE3:
     ])
     pause 0.3
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "On peut discuter encore des heures. On ne saura pas tout. À un moment, il faudra choisir en acceptant cette incertitude."
     nyra neutre "On a assez parlé pour savoir où chacun se situe. Relisez le texte si vous en avez besoin, mais je ne veux plus entendre quelqu'un réclamer une promesse de vote."
 
     # ── CLIFFHANGER 2 : le dernier indécis, avant le vote ──
+    $ kd_direct.end()
     think "Je cherche Kael du regard. Chaque mot du débat semble l'avoir un peu plus éloigné d'une réponse."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -1468,6 +1731,7 @@ label _3_DEBAT1_PHASE3:
     think "Reste Kael. Il m'avait dit qu'il déciderait devant le bulletin. Le bulletin n'est plus très loin."
 
     $ kd_direct.begin("intimate", auto=False)
+    stop music fadeout 1.2
     $ kd_direct.fixed_close("kael", duration=.55)
     kael inquiet "Je…"
 
@@ -1478,6 +1742,7 @@ label _3_DEBAT1_PHASE3:
 
     $ kd_direct.focus("kael")
     think "Il ouvre la bouche."
+    pause .55
     $ kd_direct.end()
 
     play sound sfx_announce
@@ -1497,6 +1762,8 @@ label _3_DEBAT1_PHASE3:
 
     # TEMPORAIRE : la route adoptée n'est pas encore complètement jouable.
     $ day3_force_rejection_temporary = True
+    hide screen kami_broadcast_ui
+    $ hideGroup()
     jump vote_phase3_final
 
 # ============================================================================
@@ -1513,6 +1780,7 @@ label _3_VOTE_POUR:
 
     pause 1.2
 
+    play sound "audio/sfx_victory.mp3" volume .5
     $ interject("ADOPTÉ", color="#5DFF9A")
 
     show screen kami_broadcast_ui
@@ -1541,10 +1809,13 @@ label _3_VOTE_POUR:
         ("mara", "rire_profond", 0.84),
     ])
 
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("julian", "elen", duration=.40)
     julian joie "ON A RÉUSSI ! VOUS VOUS RENDEZ COMPTE ?! C'est notre premier amendement !"
     elen joie "OUAAAAAIS ! Personne a dit non ! C'est pareil que tout le monde oui, hein ?"
     $ kd_queue_character_motion("julian", "laugh")
     julian rire "Elen, viens là ! Ryn ! Vous avez vu ? On a réussi !"
+    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
     ryn jaloux "Me touche pas."
     julian surpris "Oh, allez ! Même toi, tu peux être content cinq minutes !"
     ryn inquiet "Content ? Chez moi, y en a qui vont se retrouver sans rien à bouffer demain."
@@ -1553,18 +1824,24 @@ label _3_VOTE_POUR:
     mara rire_profond "Je me moque pas ! Je demande si on a encore des bons pour les petits fours."
     elen inquiet "Hé... Ryn ? Tu crois vraiment que ça va être aussi dur ?"
     ryn inquiet "J'en sais rien. C'est ça le pire."
+    $ kd_direct.shot("wide", duration=.45, hold=0)
     noam inquiet "Julian... laisse-le. On pourra fêter ça quand on saura ce qui se passe dehors."
     julian hesitation "Vous êtes incroyables. On a gagné, et j'ai l'impression d'être le seul à avoir le droit d'être heureux."
     mara taquin "Personne t'interdit de sourire. On te demande juste de pas écraser les pieds des autres en dansant."
+    $ kd_direct.end()
 
     $ showGroup([
         ("elen", "joie", 0.30),
         ("kael", "mefiant", 0.70),
     ])
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("medium", "kael", duration=.55, hold=3)
+    stop music fadeout .8
     kael mefiant "Il faut que les livraisons continuent. Même une seule cargaison perdue..."
     kael triste "Non. Ça va aller. Il le faut."
 
+    $ kd_direct.end()
     think "Julian sourit aux caméras. Elen cherche quelqu'un à serrer dans ses bras. Ryn détourne le regard."
     think "Kael murmure quelque chose à Nyra. Elle ne lui répond pas."
     think "Une victoire. Je suppose que c'est le mot."
@@ -1575,6 +1852,7 @@ label _3_VOTE_POUR:
     think "Il est dix-sept heures dix. Julian parle déjà de la prochaine réforme. Ryn passe devant lui sans un mot."
     think "Derrière moi, Julian essaie encore de faire trinquer quelqu'un. Je n'entends personne accepter."
 
+    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.6
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_184
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Dans le couloir, les voix de la fête se perdent derrière moi. Je n'arrive pas à décider si je devrais être fier ou inquiet."
@@ -1586,6 +1864,7 @@ label _3_VOTE_POUR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_186
     scene bg_chambre at adaptive_fullscreen with dissolve
+    scene bg_cg012 at adaptive_fullscreen, day3_polish_sleep with Dissolve(.55)
     think "Je tombe sur le lit. Demain, le monde sera différent."
     think "Et si les premières mauvaises nouvelles arrivent, personne ne pourra dire que nous n'étions pas prévenus."
 
@@ -1593,7 +1872,12 @@ label _3_VOTE_POUR:
     $ vote1 = "OUI"
     $ kami_grant_chapter_1_ending_reward("vote_oui")
 
+    stop music fadeout 1.2
+    window hide
+    scene black with Dissolve(.75)
+    pause .6
     call show_chapter_title("Fin du chapitre 1", "Chapitre 1 — Le poids d’une voix") from _call_show_chapter_title
+    window auto
 
     pause 3.0
 
@@ -1613,10 +1897,9 @@ label _3_VOTE_CONTRE:
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_187
     scene bg_conclave at adaptive_fullscreen with dissolve
     stop music fadeout 1.0
-    play music "music/bgm_system_override.mp3" fadein 2.0
+    pause .65
 
-    pause 1.2
-
+    play sound "audio/sfx_vote_contre.wav" volume .55
     $ interject("REJETÉ", color="#FF4D6D")
 
     show screen kami_broadcast_ui
@@ -1636,9 +1919,11 @@ label _3_VOTE_CONTRE:
     scene bg_conclave at adaptive_fullscreen with dissolve
     hide screen kami_broadcast_ui
 
-    play music "music/bgm_world_decline.mp3" fadein 2.0
     think "Rouge."
     think "L'écran s'éteint. Pas de cris, pas d'applaudissements. Rien."
+    pause .65
+    play sound "audio/sfx_creak.mp3" volume .55
+    with hpunch
     think "Puis Julian repousse sa chaise si violemment que tout le monde sursaute."
 
     $ showGroup([
@@ -1650,51 +1935,72 @@ label _3_VOTE_CONTRE:
         ("nyra", "raison", 1.14),
     ])
 
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("medium", "julian", duration=.22, hold=1)
+    play music "music/bgm_world_decline.mp3" fadein 1.5
     $ kd_queue_character_motion("julian", "shock")
     julian colere "NON ! On avait une chance ! Une vraie chance de changer quelque chose !"
 
     $ kd_queue_character_motion("ryn", "exhausted")
+    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
     ryn fatigue "On pouvait aussi condamner des gens à crever sans rations. C'est pas si simple."
 
     mara colere "Fantastique. On garde les pénuries, les formulaires et les files d'attente. On a sauvé notre petite routine !"
 
+    $ kd_direct.shot("close", "elen", duration=.55, hold=3)
     elen triste "Je... j'étais sûre qu'on y arriverait. Même juste pour une fois."
     elen triste "Je l'avais presque promis aux gens qui nous regardent..."
 
+    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
     kael doute "Je suis soulagé pour les livraisons. Enfin... non, pas vraiment. Les pénuries sont toujours là."
 
+    $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
     nyra raison "Julian, arrête. Tu n'as aucune idée de qui a voté non. Si tu veux qu'on puisse encore discuter demain, laisse les autres tranquilles."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .55
+    with vpunch
     think "Julian frappe brusquement la table. Elen sursaute et Tomas lui demande de se calmer, mais il ne l’écoute pas."
 
+    $ kd_direct.shot("field", "julian", duration=.20, hold=0)
     julian colere "Et ça, c'est censé être une décision responsable ?! On n'a même pas essayé !"
     julian colere "On va continuer à rationner des miettes pendant que les gens manquent de tout ! On avait une ouverture, et quelqu'un l'a refermée !"
 
+    $ kd_direct.shot("reverse", "ryn", duration=.20, hold=0)
     ryn colere "C'est la règle ! Tu voulais convaincre tout le monde. Tu n'as pas réussi !"
     ryn colere "Et celui qui a dit non avait peut-être des raisons ! Tu sais ce que Limen risquait de perdre ?!"
 
+    $ kd_direct.shot("field", "julian", duration=.18, hold=0)
     julian colere "ET TU SAIS CE QU'ON RISQUE EN CONTINUANT COMME AVANT ?!"
 
+    $ kd_direct.shot("reverse", "ryn", duration=.18, hold=0)
     ryn colere "BAISSE D'UN TON, OU JE VAIS TE FAIRE ASSEOIR !"
     mara colere "Pendant ce temps, ceux qui ont les moyens de contourner les règles continueront à se débrouiller. Quelle surprise."
     noam colere "Julian, arrête ! On ne peut pas refaire le scrutin en hurlant plus fort que les autres !"
+    $ kd_direct.shot("medium", "nyra", duration=.5, hold=3)
     nyra neutre "La séance est terminée. Je vous propose qu'on rentre chacun de notre côté. Si vous avez encore quelque chose à régler, faites-le quand vous serez calmés."
 
+    $ kd_direct.shot("wide", duration=.5, hold=0)
+    $ kd_direct.end()
     think "Julian examine les visages un à un. Personne ne soutient son regard longtemps."
 
     think "Je me lève sans dire au revoir. Les voix continuent derrière moi. Pour une fois, je n'ai plus envie d'essayer de les réunir."
 
     $ hideGroup()
 
+    stop music fadeout 1.2
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_189
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Le couloir est vide. J'entends encore Julian crier derrière la porte."
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_190
     scene bg_dortoir at adaptive_fullscreen with dissolve
+    play day3_polish_ambience "audio/sfx_clim.mp3" loop volume .09 fadein .45
     think "Je traverse le dortoir. La porte de chaque chambre me paraît être une bonne raison de ne parler à personne."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_191
     scene bg_chambre at adaptive_fullscreen with dissolve
+    stop day3_polish_ambience fadeout .4
+    scene bg_cg012 at adaptive_fullscreen, day3_polish_sleep with Dissolve(.55)
+    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.6
     think "Je m'effondre sur le lit, encore habillé. Je n'ai même pas la force de poser ma tablette."
     think "La voix de Julian me revient. Puis celle de Tomas dans la salle de repos."
     think "J'ai encore la voix de Tomas dans les oreilles. Et celle de Julian, juste après."
@@ -1704,7 +2010,12 @@ label _3_VOTE_CONTRE:
     $ vote1 = "NON"
     $ kami_grant_chapter_1_ending_reward("vote_non")
 
+    stop music fadeout 1.2
+    window hide
+    scene black with Dissolve(.75)
+    pause .6
     call show_chapter_title("Fin du chapitre 1", "Chapitre 1 — Le poids d’une voix") from _call_show_chapter_title_1
+    window auto
 
     pause 3.0
 

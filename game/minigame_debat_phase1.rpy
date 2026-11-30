@@ -1119,10 +1119,13 @@ screen noam_consent_screen():
     modal True
     zorder 260
 
-    add "images/background/debat/noam_agree.png" at adaptive_fullscreen
+    if current_day == 3:
+        add "images/background/debat/noam_agree.png" at adaptive_fullscreen, fa_cam_in
+    else:
+        add "images/background/debat/noam_agree.png" at adaptive_fullscreen
 
     on "show" action Play("sound", sfx_victory)
-    timer 2.8 action Return(True)
+    timer (1.9 if current_day == 3 else 2.8) action Return(True)
 
 
 # Animation :
@@ -1174,7 +1177,7 @@ label FA_START_ANIM:
     pause 0.60
 
     show fatal_assembly_5 as fa_title at adaptive_fullscreen, fa_title_slam
-    pause 1.20
+    pause (0.85 if current_day == 3 else 1.20)
 
-    pause 1.30
+    pause (0.35 if current_day == 3 else 1.30)
     return

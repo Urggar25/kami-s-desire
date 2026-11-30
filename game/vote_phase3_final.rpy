@@ -12,6 +12,8 @@ default vote_phase3_pending_votes = []
 default vote_phase3_tally_index = 0
 default vote_phase3_tally_done = False
 default vote_phase3_amendment_override = None
+# Réalisation J3 uniquement : pause après le premier bulletin décisif.
+default j3_vote_first_against_hold = False
 
 init python:
     import random
@@ -92,6 +94,9 @@ init python:
         store.vote_phase3_counts[rep_vote] += 1
         store.vote_phase3_tally_index += 1
 
+        if getattr(store, "current_day", 0) == 3 and rep_vote == "contre" and store.vote_phase3_counts["contre"] == 1:
+            store.j3_vote_first_against_hold = True
+
         if rep_vote == "pour":
             vote_phase3_safe_play("audio/sfx_vote_pour.wav", "audio/sfx_beep.mp3")
         elif rep_vote == "abstention":
@@ -119,6 +124,8 @@ init python:
 
     def vote_phase3_status_text():
         if not store.vote_phase3_tally_done:
+            if getattr(store, "current_day", 0) == 3 and store.vote_phase3_counts.get("contre", 0) > 0:
+                return "Amendement refusé — dépouillement en cours."
             if store.vote_phase3_tally_index <= 0:
                 return "En attente du premier bulletin..."
             return "Dépouillement en cours..."
@@ -204,6 +211,21 @@ transform vote_phase3_ballot_pop:
     easein 0.18 zoom 1.0
 
 
+transform j3_vote_urgent_pulse:
+    alpha .035
+    ease .32 alpha .12
+    ease .32 alpha .035
+    repeat
+
+transform j3_vote_verdict_flash:
+    alpha .28
+    easeout .65 alpha 0.0
+
+transform j3_vote_verdict_in:
+    alpha 0.0
+    zoom .97
+    easeout .3 alpha 1.0 zoom 1.0
+
 screen vote_screen(allowed_choices=None):
     modal True
     zorder 220
@@ -213,11 +235,14 @@ screen vote_screen(allowed_choices=None):
     # peuvent le préciser sans dupliquer toute l'interface.
     $ _vote_allowed_choices = allowed_choices if allowed_choices is not None else ("pour", "abstention", "contre")
     $ timer_ratio = float(vote_phase3_time_left) / 10.0
+    $ j3_urgent = current_day == 3 and vote_phase3_time_left <= 3
 
     add "bg_conclave" at adaptive_fullscreen
     add Solid("#020509CC")
     add Solid("#00000066")
     add Solid("#FFFFFF06", xsize=1920, ysize=20) at vote_phase3_scanline
+    if j3_urgent:
+        add Solid("#B94750") at j3_vote_urgent_pulse
 
     fixed:
         xfill True
@@ -243,13 +268,13 @@ screen vote_screen(allowed_choices=None):
                     xalign 0.5
                     spacing 72
                     text "VOTE EN COURS" size 34 color "#D7D2C8" font "fonts/Rajdhani-SemiBold.ttf" kerning 5
-                    text "[vote_phase3_time_left]s" size 34 color "#D7D2C8" font "fonts/Rajdhani-SemiBold.ttf" kerning 4
+                    text "[vote_phase3_time_left]s" size 34 color ("#FF8792" if j3_urgent else "#D7D2C8") font "fonts/Rajdhani-SemiBold.ttf" kerning 4
                 bar:
                     xalign 0.5
                     xsize 900
                     ysize 16
                     value AnimatedValue(value=timer_ratio, range=1.0, delay=0.20)
-                    left_bar Solid("#9CD7E6")
+                    left_bar Solid("#FF8792" if j3_urgent else "#9CD7E6")
                     right_bar Solid("#161A20")
 
         vbox:
@@ -270,11 +295,11 @@ screen vote_screen(allowed_choices=None):
             ypos 388
             spacing 46
             if "pour" in _vote_allowed_choices:
-                use vote_phase3_choice_card("pour", "+", "VOTE POUR", "Changer les règles", "#A7BE83", "#162016DD")
+                use vote_phase3_choice_card("pour", "+", "VOTE POUR", "Changer les règles", "#5DFF9A" if current_day == 3 else "#A7BE83", "#162016DD")
             if "abstention" in _vote_allowed_choices:
-                use vote_phase3_choice_card("abstention", "=", "ABSTENTION", "Laisser le système trancher", "#A9AAA6", "#1A1A1ADD")
+                use vote_phase3_choice_card("abstention", "=", "ABSTENTION", "Laisser le système trancher", "#F2B63E" if current_day == 3 else "#A9AAA6", "#1A1A1ADD")
             if "contre" in _vote_allowed_choices:
-                use vote_phase3_choice_card("contre", "-", "VOTE CONTRE", "Maintenir le cadre", "#B96455", "#221211DD")
+                use vote_phase3_choice_card("contre", "-", "VOTE CONTRE", "Maintenir le cadre", "#FF4D6D" if current_day == 3 else "#B96455", "#221211DD")
 
     timer 1.0 repeat True action If(
         vote_phase3_time_left > 0,
@@ -356,7 +381,10 @@ screen vote_phase3_tally_screen():
     $ total_votes = max(1, len(vote_phase3_results))
     $ progress_ratio = float(vote_phase3_tally_index) / float(total_votes)
     $ current_label = kd_tr(vote_phase3_current_vote.upper()) if vote_phase3_current_vote else "..."
-    $ current_color = {"pour": "#43A8FF", "abstention": "#F2B63E", "contre": "#FF4747"}.get(vote_phase3_current_vote, "#9BA7B4")
+    $ j3_tally = current_day == 3
+    $ pour_color = "#5DFF9A" if j3_tally else "#43A8FF"
+    $ contre_color = "#FF4D6D" if j3_tally else "#FF4747"
+    $ current_color = {"pour": pour_color, "abstention": "#F2B63E", "contre": contre_color}.get(vote_phase3_current_vote, "#9BA7B4")
 
     add "bg_conclave" at adaptive_fullscreen
     add Solid("#02060DE8")
@@ -420,9 +448,9 @@ screen vote_phase3_tally_screen():
 
         hbox:
             xpos 162 ypos 530 spacing 40
-            use vote_phase3_count_card("POUR", "pour", "#43A8FF", "+", vote_phase3_counts["pour"], total_votes)
+            use vote_phase3_count_card("POUR", "pour", pour_color, "+", vote_phase3_counts["pour"], total_votes)
             use vote_phase3_count_card("ABSTENTION", "abstention", "#F2B63E", "=", vote_phase3_counts["abstention"], total_votes)
-            use vote_phase3_count_card("CONTRE", "contre", "#FF4747", "-", vote_phase3_counts["contre"], total_votes)
+            use vote_phase3_count_card("CONTRE", "contre", contre_color, "-", vote_phase3_counts["contre"], total_votes)
 
         frame:
             xpos 162 ypos 842 xsize 1596 ysize 96
@@ -443,7 +471,7 @@ screen vote_phase3_tally_screen():
             vbox:
                 xalign 0.5 spacing 4
                 text "STATUT" xalign 0.5 size 20 color "#AEB8C2" font "fonts/Rajdhani-SemiBold.ttf" kerning 3
-                text kd_tr(vote_phase3_status_text()) xalign 0.5 text_align 0.5 size 31 color ("#FF6262" if vote_phase3_counts["contre"] > 0 else "#E8EEF4") font "fonts/Barlow-Light.ttf"
+                text kd_tr(vote_phase3_status_text()) xalign 0.5 text_align 0.5 size 31 color (contre_color if vote_phase3_counts["contre"] > 0 else pour_color if j3_tally and vote_phase3_tally_done else "#E8EEF4") font "fonts/Barlow-Light.ttf"
 
         bar:
             xpos 560 ypos 1060 xsize 800 ysize 8
@@ -452,16 +480,24 @@ screen vote_phase3_tally_screen():
             right_bar Solid("#1A2339")
 
     timer 0.9 repeat True action If(
-        vote_phase3_tally_done,
+        vote_phase3_tally_done or (j3_tally and j3_vote_first_against_hold),
         true=NullAction(),
         false=Function(vote_phase3_tally_step)
     )
 
-    timer 2.0 repeat True action If(
-        vote_phase3_tally_done,
-        true=Return(True),
-        false=NullAction()
-    )
+    if j3_tally:
+        if j3_vote_first_against_hold:
+            add Solid("#FF4D6D") at j3_vote_verdict_flash
+            timer 1.65 action SetVariable("j3_vote_first_against_hold", False)
+        elif vote_phase3_tally_done:
+            add Solid(pour_color if vote_phase3_counts["contre"] == 0 else contre_color) at j3_vote_verdict_flash
+            timer 1.8 action Return(True)
+    else:
+        timer 2.0 repeat True action If(
+            vote_phase3_tally_done,
+            true=Return(True),
+            false=NullAction()
+        )
 
 screen vote_phase3_count_card(title, key, color, icon, count, total_votes):
     frame:
@@ -504,10 +540,17 @@ label vote_phase3_final:
     scene black with dissolve
 
     # Vote joueur (ou timeout => abstention par défaut)
+    if current_day == 3:
+        play day3_polish_ambience "audio/sfx_heartbeat.mp3" loop volume .16 fadein .4
     $ _vote_result = renpy.call_screen("vote_screen")
+    if current_day == 3:
+        stop day3_polish_ambience fadeout .2
 
     if _vote_result == "pour":
         scene expression Solid("#0AFF8844")
+        with Dissolve(0.12)
+    elif current_day == 3 and vote_phase3_player_choice == "abstention":
+        scene expression Solid("#F2B63E44")
         with Dissolve(0.12)
     else:
         scene expression Solid("#FF2A2A44")
@@ -522,6 +565,7 @@ label vote_phase3_final:
     $ vote_phase3_pending_votes = list(vote_phase3_results)
     $ vote_phase3_tally_index = 0
     $ vote_phase3_tally_done = False
+    $ j3_vote_first_against_hold = False
 
     $ renpy.call_screen("vote_phase3_tally_screen")
 

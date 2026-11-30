@@ -559,6 +559,7 @@ screen j3_persuasion_screen():
 # Boucle de la séquence
 # ------------------------------------------------------------
 label j3_persuasion_run:
+    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
     $ restore_unlocked_arguments()
     $ day3_vote_bootstrap()
     $ day2_sync_argument_titles()
@@ -568,13 +569,16 @@ label j3_persuasion_run:
     hide screen kami_broadcast_ui
 
     while True:
-        scene bg_conclave at adaptive_fullscreen with dissolve
+        $ hideGroup()
+        scene bg_conclave at adaptive_fullscreen with Dissolve(.22)
         $ _j3p_pick = renpy.call_screen("j3_persuasion_screen")
         if _j3p_pick == "end" or _j3p_pick not in J3P_ORDER or j3p_actions_left() == 0:
             return
         if _j3p_pick not in j3p_done:
             $ _j3p_label = "j3p_" + _j3p_pick
+            play sound "audio/sfx_beep.mp3" volume .24
             call expression _j3p_label from _call_j3p_talk_expression
+            $ hideGroup()
         if j3p_actions_left() == 0:
             return
 
@@ -587,6 +591,8 @@ label j3_persuasion_duel(who):
     else:
         call refutation_run("j3p_" + who) from _call_refutation_run_j3p_duel
         $ _j3p_outcome = j3p_resolve(who, _return)
+        $ kd_queue_character_motion(who, "sigh" if _j3p_outcome in ("pour", "contre") else "exasperation")
+        pause .25
     $ renpy.block_rollback()
     return _j3p_outcome
 

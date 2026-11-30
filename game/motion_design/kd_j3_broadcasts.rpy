@@ -11,6 +11,16 @@ transform kd_j3_live_dot:
     linear .65 alpha 1.0
     repeat
 
+transform kd_j3_feed_scan:
+    yoffset -50
+    linear 5.2 yoffset 1080
+    repeat
+
+transform kd_j3_counter_reveal:
+    alpha .65
+    yoffset 5
+    easeout .28 alpha 1.0 yoffset 0
+
 screen kd_j3_limen_feed(show_count=False):
     zorder 40
     modal False
@@ -18,6 +28,7 @@ screen kd_j3_limen_feed(show_count=False):
     if show_count:
         timer 1.4 repeat True action SetScreenVariable("count", min(count + 1, 12347))
     add Solid("#07131c22")
+    add Solid("#B6E9FF0C", xsize=1920, ysize=3) at kd_j3_feed_scan
     frame:
         xpos 42
         ypos 36
@@ -38,7 +49,7 @@ screen kd_j3_limen_feed(show_count=False):
             vbox:
                 spacing 4
                 text _("FOYERS SANS RATION COMPLÈTE") size 23 color "#b9cfd9" xalign .5
-                text ("{:,}".format(count).replace(",", " ")) size 60 color "#ff7785" xalign .5
+                text ("{:,}".format(count).replace(",", " ")) size 60 color "#ff7785" xalign .5 at kd_j3_counter_reveal
         else:
             text _("CENTRE DE DISTRIBUTION") size 25 color "#b9cfd9" xalign .5
 
@@ -63,7 +74,7 @@ screen kd_j3_contracts(stage=1):
                             xsize 468
                             ysize 260
                             padding (25, 20)
-                            background Solid("#24303b" if stage == 3 and i == 2 else "#123b4d")
+                            background Solid("#24303b" if stage == 3 else "#123b4d")
                             at kd_j3_panel_in(i * .14)
                             vbox:
                                 spacing 18
@@ -76,4 +87,4 @@ screen kd_j3_contracts(stage=1):
                     padding (20, 15)
                     background Solid("#53232f")
                     at kd_j3_panel_in()
-                    text _("Aucune distribution gratuite.") size 32 color "#ffc0c7"
+                    text _("Aucune distribution gratuite.") size 32 color "#ffc0c7" at kd_j3_counter_reveal
