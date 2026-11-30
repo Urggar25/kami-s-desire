@@ -91,11 +91,6 @@ init python:
             "desc": "Kami reste silencieuse pendant les jours 7 et 8, puis revient le jour 9 en invoquant une maintenance.",
             "day": "J7–8", "origin": "CONCLAVE OS", "status": "ANOMALIE",
         },
-        "doppelganger": {
-            "category": "anomalies", "title": "UN DOUBLE ?",
-            "desc": "Kael adopte soudain une voix et un comportement méconnaissables juste avant le trou de mémoire de Noam.",
-            "day": "J15", "origin": "COULOIR DES DORTOIRS", "status": "IDENTITÉ SUSPECTE",
-        },
         "videos_supprimees": {
             "category": "preuves", "title": "VIDÉOS SUPPRIMÉES",
             "desc": "Une séquence entière des caméras du couloir a été effacée proprement des archives.",
@@ -306,6 +301,11 @@ init python:
             current = int(day_number())
         except Exception:
             current = 0
+
+        # Anciennes sauvegardes : Noam ne conserve pas cet indice du J15.
+        store.investigation_evidence.pop("doppelganger", None)
+        if store.investigation_selected_id == "doppelganger":
+            store.investigation_selected_id = None
 
         # Ne restaure que les faits de jours entièrement terminés afin de ne
         # jamais révéler à l'avance un élément du jour en cours.

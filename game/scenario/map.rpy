@@ -139,6 +139,12 @@ init python:
         return True
 
     def corridor_target_enabled(corridor_key, target_type, target_key):
+        if getattr(store, "current_scene_active", None) == "_15_0_1_1_0_ROUTE_CAFETERIA":
+            return corridor_key == "dortoir" and (target_type, target_key) == ("corridor", "cafeteria")
+
+        if getattr(store, "current_scene_active", None) == "_15_0_1_1_0_ROUTE_OBSERVATION":
+            return corridor_key == "cafeteria" and (target_type, target_key) == ("room", "observation")
+
         if getattr(store, "current_scene_active", None) == "_9_0_1_ROUTE_CONCLAVE":
             return corridor_key == "dortoir" and (target_type, target_key) == ("room", "conclave")
 
@@ -330,6 +336,18 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Julian")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
+
+    # J15 : Elen est facultative avant l'arrivée au couloir de la cafétéria.
+    if shown_corridor == "dortoir" and current_scene_active == "_15_0_1_1_0_ROUTE_CAFETERIA" and not j15_elen_route_seen:
+        imagebutton:
+            idle Transform(character_image("elen", "inquiet"), zoom=1.0)
+            hover Transform(character_image("elen", "sourire"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Elen")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J15_ELEN")
 
     # J14 : conversations facultatives, déclenchées par un clic sur le personnage.
     if shown_corridor == "cafeteria" and current_scene_active == "_14_0_1_1_0_ROUTE_CAFETERIA" and not j14_tomas_route_seen:
@@ -611,6 +629,8 @@ label CORRIDOR_NAVIGATION(start_corridor=None):
     if _corridor_action[0] == "corridor":
         $ kd_corridor_visit_pending = _corridor_action[1] != corridor_current
         $ corridor_current = _corridor_action[1]
+        if current_scene_active == "_15_0_1_1_0_ROUTE_CAFETERIA" and corridor_current == "cafeteria":
+            return "j15_cafeteria_arrival"
         jump CORRIDOR_NAVIGATION
 
     $ kd_corridor_visit_pending = True

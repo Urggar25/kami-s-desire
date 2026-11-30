@@ -76,24 +76,23 @@ label KD_ROUTE_J14_LYSA:
     $ hideGroup()
     return
 
+default j15_elen_route_seen = False
+
 label KD_ROUTE_J15_ELEN:
+    $ j15_elen_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Elen m'aperçoit près du passage vers l'Observation et lève timidement la main."
-    menu:
-        "Saluer Elen.":
-            $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])
-            elen "Tu vas retrouver Kael ?"
-            noam "Oui. Pourquoi ?"
-            elen "Je sais pas trop ce que vous préparez, mais vous aviez pas l'air très détendus."
-            noam reflexion "On doit vérifier certaines choses."
-            elen "Alors... bon courage."
-            noam sourire "C'est gentil."
-            elen sourire "Et si ça se passe mal, viens manger avec nous après. Enfin, même si ça se passe bien."
-            noam taquin "Je vais essayer de garder les deux options."
-            elen joie "Ça me va !"
-            $ hideGroup()
-        "Poursuivre vers l'Observation.":
-            pass
+    $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])
+    elen inquiet "Noam ! T'as mangé aujourd'hui ?"
+    noam reflexion "Ouais. J'ai trouvé de quoi manger dans ma chambre."
+    elen sourire "Ah, tant mieux ! Goumi a fait des trucs avec de la pomme, tu sais. Ils étaient un peu mous, mais je les ai trouvés super bons."
+    noam fatigue "Je passerai peut-être en prendre plus tard."
+    elen hesitation "Tu sais, pour l'autre jour... J'ai pas aimé quand tu m'as crié dessus."
+    noam hesitation "Ouais. J'aurais pas dû te repousser. Désolé."
+    elen inquiet "Je voulais juste que tu t'assoies. J'ai cru que t'allais tomber."
+    noam fatigue "Je sais."
+    elen sourire "Bon, je vais rejoindre les autres. Viens manger avec nous ce soir, si t'as envie."
+    noam sourire "Je vais essayer."
+    $ hideGroup()
     return
 
 label KD_ROUTE_J16_JULIAN:

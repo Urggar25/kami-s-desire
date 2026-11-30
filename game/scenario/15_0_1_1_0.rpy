@@ -8,17 +8,11 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
     scene bg_cg012 at adaptive_fullscreen with fade
     play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
 
-    "Je me réveille avant l’allumage automatique de la chambre, sans vraiment savoir si j’ai dormi ou si j’ai simplement passé la nuit les yeux fermés."
-    "La pénombre me convient bien. Tant qu’il fait sombre, je peux encore prétendre que la journée n’a pas commencé."
+    "Quand je me réveille, il fait encore sombre dans ma chambre. Je cherche ma tablette sous la couverture et manque de la faire tomber du lit."
+    "8h03. Je tends le bras vers l'interrupteur et allume la lumière. Le cache qu'Elias m'a donné hier tient toujours devant la caméra."
 
-    think "Jour 15..."
-    think "Et encore un vote."
-
-    "Je reste allongé quelques minutes, la couverture remontée jusqu’au ventre, en essayant de ne penser ni au Conclave, ni aux autres, ni à tout ce qui s’est passé depuis le dernier vote."
-
-    think "À 14h, ils voteront sur l’ouverture totale des archives d’ARCHIVE."
-    think "Sur le papier, ça ressemble presque à une bonne nouvelle. Rendre les informations accessibles, arrêter de décider à la place des gens de ce qu’ils ont le droit de savoir..."
-    think "Mais ici, chaque bonne idée finit toujours par cacher quelque chose."
+    "J'ai dû m'endormir habillé. Le col de mon tee-shirt me gêne et j'ai une trace rouge sur le bras à force d'avoir dormi dessus."
+    "Je me lève pour boire un peu d'eau. Il reste encore presque six heures avant le vote."
 
     play sound "audio/sfx_announce.mp3"
     show screen kami_broadcast_ui
@@ -45,58 +39,36 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
 
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
 
-    kami "Et toi, Noam ? Tu nous feras l’honneur de venir aujourd’hui ?"
-    kami "Ou tu préfères encore rester enfermé dans ta chambre pendant que les autres décident à ta place ?"
-
-    "Mon ventre se noue immédiatement. Elle sait parfaitement ce qu’elle fait, et surtout que tous les autres entendent mon nom au même moment."
-
-    noam inquiet "..."
-
+    kami "Au fait, certains de nos représentants ont décidé de redécorer mes caméras. Noam ? Tu m'entends ?"
+    noam agace "Malheureusement."
+    kami "Ah, tu es réveillé ! Je distingue à peine le coin de ton lit avec ce machin devant l'objectif. Quelle délicate attention de la part de Kael et Elias."
+    noam fatigue "T'as pas besoin de voir mon lit."
+    kami "Non, mais j'entends encore très bien ce que tu dis. On se verra à quatorze heures ?"
+    noam agace "On verra."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Oh, ne prends pas cet air-là. Je te taquine... enfin, pas complètement."
-    kami "À tout à l’heure, mes petits archivistes de l’apocalypse !"
+    kami "Je prends ça pour un peut-être ! Bonne matinée à tous les autres, aussi."
 
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with dissolve
 
-    "L’écran s’éteint et la chambre retrouve son silence, mais le calme d’avant a disparu avec lui."
-
-    think "Elle voulait que tout le monde se rappelle que je peux encore ne pas venir."
-    think "Comme s’ils avaient besoin de ça pour penser à moi."
-
-    "Je finis par me redresser et attrape la tablette posée près du lit. Elle vibre presque aussitôt dans ma main."
-
-    noam inquiet "Déjà...?"
-
-    "Le nom de Kael s’affiche."
+    "L'annonce se termine. Je regarde la caméra. J'ai un peu envie de lui dire autre chose, mais je ne tiens pas à ce que tout le Conclave en profite."
+    "Ma tablette vibre sur le lit."
 
     call messenger_play("kael", "kael", [
-        ("kael", "Tu es réveillé ?"),
-        ("noam", "Oui. J’ai entendu l’annonce."),
-        ("kael", "Tu comptes aller au vote ?"),
-        ("noam", "Je ne sais pas encore."),
-        ("kael", "Alors décide vite. C’est probablement notre meilleure occasion pour regarder les caméras."),
-        ("noam", "Tu veux faire ça pendant que tout le monde est au Conclave ?"),
-        ("kael", "Oui. La salle d’observation sera vide et les archives du huitième jour devraient enfin être déverrouillées."),
-        ("kael", "Si quelqu’un a pris la photo de Léa, on pourra peut-être le voir."),
-        ("noam", "Et si les images ont été supprimées ? On a déjà vu que certaines séquences pouvaient disparaître."),
-        ("kael", "Alors on cherchera ce qui reste."),
-        ("noam", "Et s’il ne reste rien ?"),
-        ("kael", "Je ne sais pas."),
-        ("noam", "Tu veux qu’on se retrouve avant ?"),
-        ("kael", "Non. Attends l’annonce du rassemblement. Je serai près de la salle d’observation."),
-        ("kael", "Viens seulement si tu es sûr."),
-        ("noam", "Je viendrai."),
-        ("kael", "Tu vas donc manquer le vote."),
-        ("noam", "Oui. Pour une fois, je vais laisser aux autres la responsabilité de sauver le monde."),
-        ("kael", "D’accord."),
+        ("kael", "T'as entendu Kami ?"),
+        ("noam", "Difficile de faire autrement."),
+        ("kael", "Je maintiens pour 13h30. Observation."),
+        ("kael", "Les archives du jour 8 devraient être accessibles pendant la synchronisation."),
+        ("noam", "Tu vas pas au vote ?"),
+        ("kael", "Non. Je vais essayer de retrouver ma photo."),
+        ("noam", "J'ai pas encore décidé."),
+        ("kael", "OK. Préviens-moi si tu changes d'avis."),
+        ("kael", "Et les caches tiennent ?"),
+        ("noam", "Le mien oui. Kami est ravie."),
+        ("kael", "Hahaha. Je vais le dire à Elias."),
     ]) from _call_messenger_j15_kael_matin
 
-    "La conversation s’arrête là. Je garde pourtant la tablette contre moi encore quelques secondes."
-
-    think "Je pourrais aller voter. Ce serait probablement la chose responsable à faire."
-    think "Mais si je veux comprendre ce qui nous arrive, je n’aurai peut-être pas une autre occasion."
+    "Je laisse la tablette sur le bureau et vais prendre une douche. J'en ressors en me demandant si je vais vraiment avoir le courage de passer à la cafétéria."
 
     jump _15_0_1_1_0_RATIONS
 
@@ -106,7 +78,7 @@ label _15_0_1_1_0_RATIONS:
     scene bg_chambre at adaptive_fullscreen with fade
     play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
 
-    "Une bonne heure passe sans que je quitte réellement le bord du lit. J’ai pris ma décision pour le vote, mais sortir de cette chambre reste une autre histoire."
+    "Vers dix heures, je suis de nouveau assis sur mon lit. J'ai passé une bonne partie de la matinée à relire mes notes sans réussir à me concentrer."
 
     play sound "audio/sfx_knock.mp3" volume 0.9
 
@@ -146,209 +118,130 @@ label _15_0_1_1_0_RATIONS:
 
     "Je relis la phrase une seconde fois, puis une troisième, comme si une signature allait finir par apparaître entre les mots."
 
-    think "Rester tranquille..."
+    "Je vérifie le verso. Rien. Je prends le sac et commence à sortir les provisions sur le bureau."
+    "Il y a même une petite boîte de biscuits. Je ne sais pas qui a choisi ça, mais je ne vais pas aller frapper à onze portes pour lui demander."
+    "J'en ouvre un paquet, puis je retourne près de la porte. Le couloir est toujours vide."
+    noam fatigue "Merci, hein..."
 
-    "Je ramène le sac dans la chambre et le pose sur le bureau. Le geste est attentionné, presque gentil, et c’est précisément ce qui me met mal à l’aise."
+    pause 0.7
+    stop music fadeout 2.0
+    scene black with fade
+    call show_custom_title("Quelques heures plus tard — 13h25")
+    $ current_period = "Après-midi"
+    scene bg_chambre at adaptive_fullscreen with fade
 
-    think "Quelqu’un a pensé à moi. Quelqu’un s’est dit que je n’avais peut-être pas envie de descendre manger avec les autres."
-    think "Mais cette personne n’a pas voulu rester trente secondes devant ma porte."
+    "J'ai mangé deux barres et une bonne partie des biscuits. Le reste est toujours sur mon bureau. Quand je consulte l'heure, je réalise que Kael va bientôt m'attendre."
+    "Je prends ma tablette et quitte la chambre. Je déciderai sur place."
 
-    "Je tourne la note entre mes doigts. Une partie de moi voudrait y voir une vraie attention ; l’autre n’arrive pas à oublier que personne n’a répondu quand j’ai demandé qui était là."
-
-    noam triste "Vous auriez quand même pu me parler..."
-
-    "Je laisse échapper un rire sans joie et ouvre l’une des barres protéinées."
-
-    think "Peut-être qu’ils ne veulent pas m’éviter. Peut-être qu’ils pensent juste me rendre service."
-    think "Et peut-être que je suis devenu tellement méfiant que je transforme tout en rejet."
-
-    "Je prends une bouchée sans vraiment avoir faim, puis replie la note au lieu de la froisser."
-
-    think "Je ne sais même plus quelle interprétation est la pire."
-
-    pause 2.0
-
-    call KD_ROUTE_J15_ELEN from _call_optional_kd_route_j15_elen
-    call OFFER_DAILY_EXPLORATION(
-        "_15_0_1_1_0_COULOIR", 1,
-        ["observation", "archive", "dortoir"],
-        _("Rejoindre Kael à l'Observation"), "observation"
-    ) from _call_offer_exploration_j15
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_86
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ current_scene_active = "_15_0_1_1_0_ROUTE_CAFETERIA"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    call CORRIDOR_NAVIGATION("dortoir") from _call_nav_j15_cafeteria
+    jump _15_0_1_1_0_COULOIR
 
 
 label _15_0_1_1_0_COULOIR:
 
-    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_86
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ current_scene_active = None
+    $ corridor_current = "cafeteria"
+    scene couloir_cafeteria at adaptive_fullscreen with dissolve
     play music "audio/music/bgm_tense_meeting.mp3" fadein 2.0
 
-    "Lorsque je sors enfin, des voix résonnent déjà au bout du couloir. Le groupe est en train de se rassembler avant de partir vers le Conclave, exactement comme Kael l’avait prévu."
-
-    "Ma tablette vibre."
-
-    call messenger_play("kael", "kael", [
-        ("kael", "Tu es sorti ?"),
-        ("noam", "Oui. Ils sont encore devant le couloir principal."),
-        ("kael", "Attends qu’ils partent. Je suis déjà près de la salle d’observation."),
-        ("noam", "J’arrive dès que je peux."),
-    ]) from _call_messenger_j15_kael_couloir
-
-    "Je range la tablette et commence à reculer pour reprendre un autre passage."
-
+    "J'entends Mara avant de tourner au bout du couloir. Elle parle assez fort pour que j'entende aussi Ryn lui répondre."
+    mara agace "Mais il est où, Kael ? Il devait être là, non ?"
+    ryn fatigue "Cherche pas, je sais déjà ce qu'il va nous sortir."
+    tomas raison "Il reste une demi-heure. On n'est pas obligés de partir tous en même temps."
     iris inquiet "Noam ?"
 
-    "Je m’arrête aussitôt. Sa voix est trop proche pour faire semblant de ne pas avoir entendu."
-
-    mara agace "Ah bah voilà. Je me demandais combien de temps tu comptais rester caché derrière le mur."
-    lysa blase "Technique impressionnante. Encore cinq secondes et on aurait tous oublié qu’il était là."
-
-    "Je reviens lentement dans leur champ de vision."
-
     $ showGroup([
-        ("mara", "colere", 0.08),
+        ("mara", "agace", 0.08),
         ("iris", "inquiet", 0.23),
         ("lysa", "blase", 0.38),
         ("tomas", "raison", 0.53),
         ("ryn", "colere", 0.68),
         ("sael", "mefiant", 0.84),
     ])
+
+    mara agace "T'écoutes aux portes, maintenant ? Tu peux venir nous parler, tu sais. Ça t'éviterait de passer tes journées à nous regarder de loin."
+    noam agace "Je viens littéralement d'arriver. Tu veux que je vous prévienne chaque fois que je passe dans un couloir ?"
+    mara colere "Je veux que tu viennes manger avec nous de temps en temps et que t'arrêtes de te barrer dès qu'on ouvre la bouche !"
+    noam colere "Et pour entendre quoi ? Ryn qui demande à tout le monde si je suis malade ?"
+    ryn colere "Hé, tu me lâches avec ça."
+    noam colere "Non, justement ! T'avais qu'à venir me parler au lieu de poser tes questions derrière mon dos."
+    iris inquiet "Attendez, on n'est pas obligés de recommencer là..."
+    sael mefiant "Noam, si tu avais répondu hier, on aurait peut-être pu discuter."
+    noam colere "DISCUTER ?!"
+    with hpunch
+    noam colere "Ton pote m'a plaqué contre un mur pendant que tu m'envoyais du sel dans la gueule ! Et c'est moi qui sais pas discuter ?!"
+    ryn colere "Tu veux qu'on parle de mon ventre, peut-être ?"
+    mara surpris "Attends, quoi ? Elle t'a vraiment jeté du sel dessus ?"
+    iris colere "Sael, je t'avais demandé de le laisser tranquille !"
+    sael determine "Ce n'est pas ce que tu crois."
+    noam colere "Ah bah vas-y, explique-lui ! Je suis curieux d'entendre ta version."
+    tomas inquiet "Est-ce qu'on pourrait éviter de faire ça ici ? Il y a une caméra juste au-dessus de nous."
+    mara agace "On s'en fout, Tomas, ça fait quinze jours qu'on passe à la télé !"
+    lysa blase "Mara, tu voulais qu'il vienne te parler. Il est là. Laisse-le au moins finir."
+    mara colere "Mais je veux pas qu'il vienne nous hurler dessus !"
+    noam agace "Alors me saute pas à la gorge dès que tu me vois."
+
     pause 0.5
 
-    noam hesitation "Salut."
+    iris inquiet "Tu vas où, au fait ? Tu viens au Conclave ?"
+    noam reflexion "J'allais vers l'Observation. Kael m'attend."
+    ryn colere "Bien sûr ! Il manquait plus que lui. Vous comptez encore nous planter tous les deux ?"
+    noam colere "J'ai pas dit que je venais pas ! Et arrête de me parler comme si t'étais mon père."
+    tomas raison "On va avoir besoin de savoir si vous comptez voter, quand même. Si vous avez quelque chose à faire, vous pouvez peut-être le faire après."
+    noam agace "J'ai essayé d'avoir des réponses après le dernier vote. Ça m'a bien réussi."
+    mara colere "Tu nous as traités de traîtres, Noam. Arrête de faire comme si c'était nous qui avions commencé."
+    noam colere "Et alors ?! Ça vous donne le droit de décider ce que je peux faire de mes journées ?"
 
-    mara agace "Non, attends, tu peux pas juste sortir d’un coin, dire 'salut' et espérer que tout le monde trouve ça normal."
-    noam fatigue "Je n’espérais pas vraiment ça."
+    "Nyra arrive du côté du dortoir, sa tablette ouverte."
+    nyra raison "Ryn, arrête de crier. On vous entend de l'autre couloir."
+    ryn agace "Demande-lui s'il compte voter, tiens."
+    nyra raison "Noam, tu connais le texte. Si tu veux t'abstenir, c'est ton droit. Mais viens le dire toi-même, au lieu de laisser les autres parler pour toi."
+    noam agace "Je vous dois pas un compte rendu de ce que je fais avec Kael."
+    nyra raison "Je ne t'en demande pas un. Je te demande de prendre une décision avant qu'on entre dans la salle."
+    iris inquiet "Vous pourriez lui laisser cinq minutes, non ?"
+    mara agace "Il a eu trois jours."
 
-    iris inquiet "Tu viens avec nous ?"
+    "Ma tablette vibre. Un message de Kael : « Je suis devant l'écran. »"
+    "Je relève la tête. Je pourrais suivre les autres et aller voter. Kael n'aurait qu'à m'attendre, ou à se débrouiller sans moi."
 
-    "Je croise son regard. Elle connaît déjà probablement la réponse."
+    jump _15_0_1_1_0_CHOIX_VOTE
 
-    noam triste "Non."
 
-    "Le groupe se tait aussitôt. Elen, un peu plus loin, baisse les yeux tandis que Ryn se raidit."
+label _15_0_1_1_0_CHOIX_VOTE:
 
-    ryn desaccord "Non parce que tu peux pas, ou non parce que t’as décidé qu’on pouvait se démerder sans toi ?"
+    menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Participer au vote": {"label": "_15_0_1_1_0_PARTICIPER_VOTE"}, "Rejoindre Kael": {"label": "_15_0_1_1_0_ROUTE_KAEL"}}):
+        "Qu'est-ce que je fais ?"
+        "Participer au vote":
+            jump _15_0_1_1_0_PARTICIPER_VOTE
+        "Rejoindre Kael":
+            jump _15_0_1_1_0_ROUTE_KAEL
 
-    noam culpabilite "J’ai décidé de ne pas venir."
 
-    mara colere "Sérieusement ? Aujourd’hui ?"
-    mara agace "On vote sur l’accès aux archives du monde entier et toi, tu choisis précisément ce jour-là pour nous faire ta disparition mystérieuse ?"
+label _15_0_1_1_0_PARTICIPER_VOTE:
+    # Route non développée : verrouillée dans critical_choice.
+    jump _15_0_1_1_0_CHOIX_VOTE
 
-    iris colere "Mara, tu crois vraiment que lui rentrer dedans va changer quelque chose ?"
-    mara colere "J’en sais rien, Iris ! Mais j’en ai un peu marre qu’on fasse tous comme si c’était normal."
 
-    tomas inquiet "Elle n’a pas complètement tort. Sans vouloir te faire la morale, Noam, chaque absence réduit encore nos possibilités de savoir ce que pense réellement le groupe avant le vote."
-    tomas raison "Et dans un système où l’unanimité compte... enfin, tu connais déjà le problème. Je vais pas te refaire un cours."
-    iris blase "Merci. J'ai eu peur que tu nous ressortes le tableau des abstentions."
-    tomas inquiet "Je n'ai pas de tableau des abstentions."
-    lysa blase "Tu as dit ça beaucoup trop vite."
-    tomas inquiet "J'ai un tableau des votes. C'est différent."
-    mara agace "Ah, tout va bien alors. Le jour où Noam disparaît, Tomas nous fait des statistiques."
-    noam fatigue "Je suis encore là, je vous signale."
-    lysa blase "Pour l'instant. Tu t'entraînes plutôt bien à disparaître."
+label _15_0_1_1_0_ROUTE_KAEL:
 
-    noam raison "Je le connais. Et je ne vous demande pas de dire que mon choix est raisonnable."
-    noam culpabilite "Je sais très bien ce que ça implique."
-
-    ryn colere "Alors pourquoi ?"
-
-    noam hesitation "Parce qu’il y a quelque chose que je dois vérifier."
-
-    ryn colere "Encore tes histoires de couloir ?"
-
-    iris inquiet "Ryn..."
-
-    ryn colere "Non, je veux comprendre. On a tous des trucs qui nous bouffent depuis des jours, mais on est quand même là."
-    ryn desaccord "Alors si lui se barre pendant le vote, j’aimerais au moins savoir pourquoi."
-
-    noam raison "Je ne peux pas tout expliquer maintenant."
-
-    mara rire "Ah, parfait. Donc en plus on a droit au mystère. Ça manquait à l’ambiance."
-
-    lysa blase "À sa décharge, notre quotidien ressemble déjà à une mauvaise émission où personne n’a le droit de connaître le scénario."
-
-    "Une voix calme arrive derrière moi."
-
-    kael fatigue "On devrait y aller."
-
-    "Je me retourne. Kael s’est approché sans bruit et s’arrête à côté de moi. Ryn comprend immédiatement."
-
-    ryn surpris "Ah. D’accord. Vous êtes deux."
-    ryn colere "C’est quoi le plan ? Vous disparaissez ensemble pendant que nous on vote et on fait semblant de ne rien voir ?"
-
-    kael calme "Ce n’est pas ton problème."
-
-    ryn colere2 "Si ça peut foutre le vote en l’air, si, ça devient mon problème."
-
-    kael fatigue "Tu veux vraiment qu’on ait cette discussion ici ?"
-    ryn colere "Moi, j’ai aucun problème avec ça."
-
-    kael calme "Évidemment."
-
-    "Ryn fait un pas vers lui. Sael lui attrape le bras avant qu’il n’aille plus loin."
-
-    sael mefiant "Ryn. Laisse."
-    ryn colere "Il se fout de ma gueule."
-    sael raison "Et tu vas faire quoi ? Le frapper avant un vote sur la transparence ? Très cohérent."
-
-    "Ryn serre la mâchoire, puis finit par reculer d’un demi-pas."
-
-    ryn fatigue "Fait chier..."
-
-    nyra raison "Noam, attends. Avant que vous partiez, j'aimerais qu'on se mette d'accord sur quelque chose."
-
-    "Nyra s’avance légèrement, sans colère apparente."
-
-    nyra raison "Je te demande ça sérieusement. Vous comptez être de retour ce soir ?"
-    noam surpris "Hein ? Oui. Enfin, j'espère."
-    nyra raison "D'accord. Et si vous vous perdez de vue en chemin, où est-ce que vous vous retrouvez ?"
-    noam hesitation "J'en sais rien. On avait prévu de rester ensemble."
-    nyra raison "Alors prenez le temps d'en parler avec Kael. Je ne vais pas vous suivre, mais je veux au moins savoir quand je dois commencer à m'inquiéter."
-    ryn colere "C'est bon, là ? Vous allez aussi lui préparer un panier-repas pour qu'il rate tranquillement le vote ?"
-    nyra raison "Non, Ryn. J'aurais préféré qu'ils restent au vote, mais ils ont déjà pris leur décision. Je ne vais pas les laisser partir sans leur poser ces questions."
-    iris inquiet "Ça veut pas dire qu'on approuve."
-    mara agace "On a compris, Iris. Personne lui a préparé une médaille."
-    "Je regarde Kael. Il me fixe comme s'il attendait de savoir si je vais finalement reculer."
-    noam fatigue "Vous avez raison pour une chose. C'est moi qui ai décidé de partir."
-    "Je déteste dire ça à voix haute. Au moins, cette fois, c'est vrai."
-
-    noam determine "D’accord. Je choisis de ne pas venir au vote."
-    noam culpabilite "Et si ça a des conséquences, je les assumerai."
-
-    iris inquiet "Tu dis toujours ça comme si tout devait forcément te retomber dessus."
-    noam triste "Peut-être que c’est plus simple comme ça."
-
-    lysa blase "Non. C’est juste plus pratique pour culpabiliser ensuite."
-
-    "Je tourne la tête vers elle. Lysa hausse simplement les épaules."
-
-    lysa blase "Quoi ? Tu voulais des échanges sincères."
-
-    mara agace "Pour une fois qu’elle parle comme une personne normale, profite."
-    lysa taquin "Merci Mara, ton soutien me bouleverse."
-
-    "Même Iris laisse échapper un bref souffle amusé, mais la tension ne disparaît pas."
-
-    elen inquiet "Noam... Kael... je sais pas ce que vous allez chercher, et j’imagine que vous voulez pas le dire."
-    elen triste "Mais revenez, d’accord ? J’ai pas envie qu’on commence à perdre des gens parce qu’on n’arrive plus à se parler."
-
-    kael triste "On reviendra."
-    noam triste "Oui."
-
-    iris colere "Et toi, tu manges vraiment quelque chose avant. La barre que t’as dû avaler tout seul dans ta chambre, ça compte pas comme un repas."
-    noam hesitation "Comment tu sais que j’ai mangé une barre ?"
-    iris taquin "Parce que t’as encore l’emballage qui dépasse de ta poche, Sherlock."
-
-    mara rire "Magnifique. On est au bord d’un nouveau drame collectif et elle vérifie son goûter."
-    iris colere "Va te faire foutre, Mara."
-    mara rire "Voilà, là je te reconnais."
-
-    "Kael me fait signe de le suivre. Cette fois, personne ne nous retient."
-    "Lorsque nous nous éloignons, je sens encore les regards dans mon dos, mais je ne cherche pas à savoir lesquels sont inquiets et lesquels sont en colère."
-
-    think "J’ai choisi de ne pas y aller."
-    think "Maintenant, il faut que ce choix serve à quelque chose."
-
+    noam determine "Je vais retrouver Kael. Faites votre vote sans moi."
+    mara colere "Putain, Noam..."
+    noam colere "Et arrête de me regarder comme ça. Je sais très bien ce que je fais."
+    iris inquiet "Noam, attends..."
+    noam fatigue "Pas maintenant, Iris."
+    nyra raison "Très bien. Tomas, on y va."
+    "Elle repart sans attendre que Ryn ait fini de protester. Iris reste une seconde de plus, puis suit les autres."
+    $ hideGroup()
+    $ current_scene_active = "_15_0_1_1_0_ROUTE_OBSERVATION"
+    call CORRIDOR_NAVIGATION("cafeteria") from _call_nav_j15_observation
+    $ current_scene_active = None
     jump _15_0_1_1_0_RENCONTRE_KAEL
 
 
@@ -367,47 +260,50 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
         ("kael", "neutre", 0.60),
     ])
 
-    "Il se dirige immédiatement vers le terminal, mais je reste debout quelques secondes derrière lui."
-
-    noam hesitation "Kael... pourquoi moi ?"
-    kael reflechit "Quoi ?"
-    noam raison "Tu sais te servir du terminal tout seul."
-    kael fatigue "Ouais. Et si l'écran me montre quelque chose que j'ai pas envie de voir, je fais quoi ? Je m'en parle à moi-même ?"
-    noam taquin "Avec moi, tu risques pas d'être mieux servi."
-    "Kael s'assoit. Il garde les mains au-dessus du clavier sans y toucher."
-    kael triste "Les autres commencent à m'éviter. Je peux pas vraiment leur en vouloir."
-    noam inquiet "Tu le sais pas, ça."
-    kael fatigue "Si. Mais j'ai pas envie d'en faire une discussion."
-    "Il ouvre les archives."
-    kael reflechit "J'ai regardé la photo de Léa avant de dormir. J'en suis sûr."
-    noam hesitation "La photo que tu gardais sous l'oreiller ?"
-    kael calme "Ouais."
-    noam raison "D'accord. On regarde."
-    kael fatigue "Et si je commence à raconter n'importe quoi, tu me le dis."
-    noam taquin "J'avais déjà prévu."
-
+    "Kael est assis devant une console, avec deux tasses de café à côté du clavier. Il en pousse une vers moi."
+    kael sourire "T'en as pas pris, ce matin ?"
+    noam fatigue "J'ai pas quitté ma chambre. Merci."
+    "Je bois une gorgée et manque de la recracher."
+    noam agace "Putain, c'est froid."
+    kael calme "Oui. Je l'ai pris à midi. Je savais pas à quelle heure t'allais venir."
+    noam fatigue "T'aurais pu me prévenir avant que je boive."
+    kael sourire "Je pensais pas que ça te dérangerait autant."
+    "Je pousse la tasse un peu plus loin. Kael fait de la place sur le terminal en déplaçant son propre matériel."
+    kael reflechit "Alors, ils ont dit quoi ?"
+    noam agace "Mara m'a engueulé, Ryn aussi. Sael était là, évidemment."
+    kael fatigue "J'ai croisé Ryn hier. Il m'a demandé si j'étais content d'avoir fait perdre les brouilleurs à tout le monde."
+    noam colere "Il me casse les couilles. Je lui ai rien demandé, moi."
+    kael calme "Ouais, enfin, moi je lui ai quand même fait perdre son brouilleur."
+    noam fatigue "C'est pas toi tout seul. Il y a eu un vote."
+    kael triste "Il a retenu que moi. Bref, assieds-toi, tu vas me faire mal au cou."
+    "Je tire la chaise d'à côté. Le pied accroche un câble et Kael le dégage d'un geste."
+    kael reflechit "Pour ton dessin, tu l'avais encore au soir du septième jour ?"
+    noam reflexion "Oui. Pourquoi ?"
+    kael calme "Bah, t'as probablement subi la même chose que moi. Autant regarder les deux chambres pendant qu'on a accès aux fichiers."
+    noam hesitation "Tu peux ouvrir les deux ?"
+    kael reflechit "On verra. Pour la tienne, il me faudra ton accès. Je veux d'abord retrouver ma photo."
+    noam reflexion "Vas-y. Je suis pas pressé."
+    "Il essaie de retrouver la bonne date. Je reprends ma tasse par habitude, puis la repose sans boire."
+    kael fatigue "Je l'avais regardée avant de me coucher. Je la laissais sous mon oreiller, tu sais. J'avais peur de la perdre en la trimballant partout."
+    noam inquiet "Tu l'avais jamais montrée à personne d'autre ?"
+    kael calme "Si, mais je l'ai pas laissée traîner. Attends, laisse-moi retrouver l'heure."
 
     call play_stat_dialogue("j15") from _call_play_stat_dialogue_14
 
-    kael "Je suis rentré vers 19h30. La photo était encore là."
-    "Il affiche les ouvertures de porte. Une liste d'heures défile."
-    noam reflexion "Tu comptes vraiment vérifier chaque entrée ?"
-    kael reflechit "Ça m'aide à savoir où je suis."
-    noam fatigue "On est dans la salle d'observation."
-    kael sourire "Merci, Noam."
-    "Il parcourt rapidement les données. Les horaires correspondent à ce dont il se souvient, jusqu'au retour du soir."
-    kael reflechit "Après 19h28, plus d'ouverture de porte enregistrée."
-    noam inquiet "Mais la photo a disparu."
-    kael fatigue "Ouais."
-    "Une coupure d'image apparaît sur la vidéo."
-    noam surpris "Attends. Là."
-    kael inquietude "Je l'ai vue."
-    "Kael revient en arrière. L'horodatage indique 21h17."
-    noam reflexion "T'étais où ?"
-    kael fatigue "Avec Elen, je crois. À la salle de repos. J'étais pas seul toute la soirée."
-    noam inquiet "On peut lui demander."
-    kael inquietude "Après. Regarde d'abord ce qu'il y a là."
+    kael reflechit "Je suis rentré vers 19h30. La photo était encore là."
+    "Il affiche les ouvertures de porte et fait défiler la liste."
+    kael reflechit "Attends, c'est pas le bon jour. Voilà."
+    noam reflexion "Il y a écrit aucune ouverture après 19h28."
+    kael calme "Ouais. C'est ça qui me fait chier. La photo a pas pu sortir toute seule de ma chambre."
+    "On attend que la vidéo se charge. Kael remue sa souris, puis ouvre un autre onglet par erreur."
+    noam fatigue "T'as cliqué sur quoi ?"
+    kael agace "Rien, deux secondes. Ce terminal rame depuis qu'on est arrivés."
+    "Une image apparaît enfin. Je reconnais les meubles de sa chambre, puis le compteur avance jusqu'à 21h17. Quelque chose bouge au bord de l'écran."
+    noam surpris "Attends, reviens un peu en arrière."
+    kael reflechit "Ouais, j'ai vu."
 
+    stop music fadeout 0.8
+    pause 0.7
 
     jump _15_0_1_1_0_VIDEO_KAEL
 
@@ -415,71 +311,50 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
 label _15_0_1_1_0_VIDEO_KAEL:
 
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 2.0
 
     $ showGroup([
         ("noam", "neutre", 0.30),
         ("kael", "neutre", 0.60),
     ])
 
-    "Kael repasse la séquence à vitesse normale. Cette fois, nous ne quittons plus l’écran des yeux."
-    "À 21h17, la porte de sa chambre s’ouvre."
-
-    "Kael entre."
-
+    "Kael ramène la vidéo au début de la séquence. À 21h17, la porte de sa chambre s'ouvre."
     tuto "Utilise la timeline, le ralenti et l'avance image par image. Inspecte directement les zones importantes."
     call investigation_video_run("kael_photo", "bg_chambre", False) from _call_investigation_video_kael
 
-    kael surpris "... Quoi ?"
-    "Sur l'écran, quelqu'un entre. Il a la même démarche que Kael."
-    "Kael pose brusquement la main sur le bouton de pause."
-    noam inquiet "Kael ?"
-    kael inquietude "Non. Attends..."
-    "Il recule de deux images. Le garçon filmé décroche la photo de Léa."
-    kael inquietude "TOUCHE PAS À ÇA !"
+    pause 0.8
+    kael surpris "Attends, attends. Reviens au moment où il rentre."
+    noam inquiet "Là ?"
+    kael inquietude "Regarde comment il marche. Regarde bien ses pieds. Je marche pas du tout comme ça !"
+    "Il se lève et fait quelques pas devant la console."
+    kael inquietude "Tu vois ? Moi, je pose le pied comme ça."
+    noam hesitation "Kael..."
+    kael colere "Quoi ? Regarde, putain !"
+    noam inquiet "Bah si. C'est comme ça que tu marches. Même quand tu viens à la cafétéria, tu fais ce truc avec ton épaule."
+    "Kael revient s'asseoir sans répondre. Il relance la séquence et ralentit au moment où l'homme se penche vers son lit."
+    kael inquietude "Non, non, touche pas à ça..."
+    "Il soulève l'oreiller, récupère la photo de Léa et la tient devant lui pendant un moment avant de la ranger dans sa veste."
+    kael colere "TOUCHE PAS À ÇA !"
+    with vpunch
     call kd_vn_reaction("kael", "inquietude", "#ff9c55")
-    "Je sursaute. Il vient de hurler sur son propre visage."
-    noam inquiet "C'est une vidéo. Il peut pas t'entendre."
-    kael fatigue "Je sais. Je sais, putain..."
-    "Il essaie d'éteindre l'écran, puis s'arrête."
-    kael inquietude "Relance. Non, attends. Je veux pas..."
-    noam hesitation "On peut arrêter."
-    kael inquietude "Non !"
-    "Le garçon glisse la photo dans sa veste et se tourne vers la caméra."
+    noam inquiet "Kael ! C'est la vidéo..."
+    kael fatigue "Je sais ! Laisse-moi regarder !"
 
-
-    play sound "audio/sfx_glitch.mp3" volume 0.9
-    with glitch_diss
-
-    scene bg_observation at adaptive_fullscreen with flash_red
-
-    $ showGroup([
-        ("noam", "surpris", 0.30),
-        ("kael", "surpris", 0.60),
-    ])
-
-    kael surpris "Remets-la."
-    noam hesitation "T'es sûr ?"
-    kael inquietude "Je t'ai dit de remettre la vidéo."
-    "Je la relance. Kael ne regarde pas tout de suite. Il attend que le personnage approche de la photo."
-    kael triste "C'est ma veste. C'est comme ça que je la tiens."
-    noam reflexion "Quelqu'un pourrait avoir copié..."
-    kael inquietude "Même ma façon de marcher ?!"
-    "Il se lève, recule, puis revient devant le terminal."
-    kael triste "J'ai jamais pris cette photo, Noam. Je peux oublier mon dîner, pas ça."
-    noam fatigue "D'accord. Je te crois."
-    kael inquietude "Alors pourquoi je suis là-dessus ?"
-    "Il tape du doigt sur son double jusqu'à laisser une marque sur l'écran."
-    noam reflexion "Attends. On dirait qu'il dit quelque chose."
-    kael surpris "Quoi ?"
-    noam hesitation "Peut-être « désolé ». Je suis pas sûr."
-    kael fatigue "Formidable. Je vole ma photo, puis je m'excuse. Tout va bien."
-    noam inquiet "Il y a peut-être quelqu'un qui te ressemble. Ou... je sais pas."
-    kael triste "Moi non plus."
-    "Un silence passe. Kael tire une chaise et s'y laisse tomber."
-    kael calme "On vérifie le fichier. Si c'est truqué, j'ai besoin de le savoir."
-    noam raison "Ouais. On va commencer par ça."
-
+    pause 1.0
+    "Le personnage sort de la chambre. Kael laisse la vidéo continuer sur le lit vide."
+    kael inquietude "Il a fait quoi, là ? Il est resté à la regarder... Pourquoi il fait ça ?"
+    noam hesitation "Je sais pas."
+    kael colere "Putain, je cherche cette photo depuis une semaine ! J'ai retourné toute ma chambre, j'ai demandé à Elias, j'ai même regardé dans la poubelle de la cafétéria !"
+    kael triste "Et c'est moi qui la prends ?"
+    "Il ramène la vidéo au passage de la porte."
+    play music "music/bgm_system_override.mp3" fadein 4.0
+    kael reflechit "Peut-être que quelqu'un s'est déguisé en moi. Il a pris les mêmes fringues, il a... je sais pas, il a fait un truc avec ses cheveux."
+    noam inquiet "Mais enfin, Kael, on est pas dans un jeu vidéo. Un déguisement, même bien fait, tu verrais forcément une différence."
+    kael inquietude "Tu peux agrandir son visage ?"
+    noam hesitation "Je peux essayer."
+    "J'agrandis l'image. Je n'arrive pas à distinguer un seul détail qui me permette de dire que ce n'est pas lui."
+    kael colere "C'est bon, arrête !"
+    "Il repousse ma main du terminal."
+    kael fatigue "Désolé. Je... Je veux voir si le fichier a été modifié."
 
     jump _15_0_1_1_0_ARCHIVES_CROISEES
 
@@ -494,38 +369,25 @@ label _15_0_1_1_0_ARCHIVES_CROISEES:
         ("kael", "inquietude", 0.60),
     ])
 
-    "Kael ouvre les contrôles du fichier. Je le laisse travailler, jusqu'à ce qu'il se frotte les yeux pour la troisième fois."
-    noam inquiet "Kael, t'as mal ?"
-    kael fatigue "Non. J'ai juste une vidéo qui me donne envie de jeter le terminal par la fenêtre."
-    noam fatigue "On est dans l'espace. Ce serait un gros problème."
-    kael calme "J'y ai pensé."
-    "Il vérifie la source, l'heure et les traces de modification."
-    kael reflechit "Rien. La caméra correspond. Aucune retouche enregistrée."
-    noam reflexion "Donc c'est vrai ?"
-    kael fatigue "J'ai dit « aucune retouche ». Pas « c'est vrai ». Tu peux me laisser cette différence ?"
-    noam hesitation "Ouais. Pardon."
-    "Il relance l'image au ralenti. Son double serre la photo exactement comme lui l'avait fait en me la montrant."
-    kael triste "Même ça..."
-    "Il ferme brusquement la vidéo."
-    noam surpris "Kael ?"
-    kael fatigue "J'en peux plus de me regarder voler la seule photo de ma sœur."
-    noam raison "On peut vérifier les autres caméras."
-    kael reflechit "Déjà fait. L'entrée est dans un angle mort."
-    noam fatigue "Évidemment."
-    "Il reste les yeux fixés sur l'écran noir."
-    kael inquietude "La silhouette que t'as vue dans le couloir... tu l'as vraiment vue ?"
-    noam hesitation "J'étais malade. J'ai vu un mouvement. Je peux pas te dire si c'était quelqu'un."
-    kael fatigue "Alors on a rien."
-    noam desaccord "On a la vidéo."
-    kael triste "Ouais. Justement."
-    "Il récupère sa tablette."
-    noam inquiet "Tu vas où ?"
-    kael fatigue "Dans ma chambre. J'ai besoin de chercher quelque chose que je peux toucher."
-    noam raison "Vas-y doucement. Je te rejoins."
-    kael calme "Merci."
+    "Kael ouvre les contrôles du fichier. Je le laisse faire pendant quelques minutes, mais il revient trois fois à la même page."
+    noam inquiet "Tu veux que je tienne quelque chose ?"
+    kael fatigue "Non. Il y a rien."
+    noam reflexion "Rien comment ?"
+    kael reflechit "La source est la bonne. L'heure aussi. Il n'y a pas de retouche enregistrée."
+    noam inquiet "Et dans les couloirs ?"
+    kael colere "J'ai regardé ! On voit pas cette partie de l'entrée. Attends, pardon, c'est pas contre toi."
+    "Il ouvre à nouveau l'image. On distingue la photo dans les mains de l'homme, mais Kael détourne la tête avant même que la séquence reprenne."
+    kael triste "Je vais retourner dans ma chambre."
+    noam inquiet "Maintenant ?"
+    kael fatigue "Ouais. J'ai regardé sous l'oreiller cinquante fois depuis le jour huit. Je vais peut-être regarder une cinquante et unième fois, j'en sais rien."
+    noam hesitation "Je viens avec toi ?"
+    kael calme "Non, reste. Regarde ton dessin, tant que le terminal est ouvert. Il devrait pas te demander mon code."
+    "Il prend sa tasse, puis la repose presque aussitôt."
+    kael triste "Si tu vois un truc bizarre, appelle-moi."
+    noam raison "Ouais."
     hide kael with dissolve
-    "Il sort sans refermer la vidéo. Je reste seul avec le visage figé sur l'écran."
-
+    stop music fadeout 2.0
+    "Il sort. L'image est toujours en pause."
 
     jump _15_0_1_1_0_CHAMBRE_NOAM_VIDEO
 
@@ -537,7 +399,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     "Je reste seul devant les écrans après son départ. La vidéo de sa chambre est toujours ouverte et son visage figé me regarde depuis le moniteur."
 
-    think "Si je veux éviter de faire exactement ce que je reproche aux autres, je dois vérifier avant de tirer une conclusion."
+    "Je laisse passer quelques secondes avant de fermer la vidéo. J'aurais préféré ne pas avoir à regarder la mienne tout de suite."
 
     "Je ferme son archive et entre mon propre code d’accès."
 
@@ -568,14 +430,14 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     "Je relance la séquence. Puis encore une fois, plus lentement."
 
-    "Même heure. Même geste. Même visage."
+    "Je finis par arrêter la vidéo sur son visage, juste avant qu'il se tourne vers mon lit."
 
     $ cam_reset(t=0.25)
     scene bg_observation at adaptive_fullscreen with memory_rip
 
     noam reflexion "C’est lui."
 
-    "La colère arrive seulement après. D’abord comme une chaleur dans la poitrine, puis comme quelque chose de beaucoup plus brutal."
+    "Je serre la souris si fort que le bouton se met à cliquer tout seul. Je la lâche."
 
     think "Il vient de passer une heure à me dire qu’il ne comprend pas comment il peut apparaître sur une vidéo."
     think "Et pendant tout ce temps, il savait peut-être très bien qu’il était venu dans ma chambre."
@@ -722,7 +584,7 @@ label _15_0_1_1_0_CONFRONTATION_KAEL:
 
     "Il sourit un peu plus. Ce n’est pas un sourire que je lui ai déjà vu."
     $ doppelganger_reveal(screamer=False, duration=0.92, restore_volume=0.78)
-    $ investigation_add("doppelganger")
+    # Aucune preuve persistante : Noam perd le souvenir de cette scène.
 
     kael sourire "Viens avec moi. Je vais tout t’expliquer."
 
