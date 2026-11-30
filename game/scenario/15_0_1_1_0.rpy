@@ -200,6 +200,7 @@ label _15_0_1_1_0_COULOIR:
     noam colere "Et alors ?! Ça vous donne le droit de décider ce que je peux faire de mes journées ?"
 
     "Nyra arrive du côté du dortoir, sa tablette ouverte."
+    $ showGroup([("mara", "agace", 0.12), ("iris", "inquiet", 0.30), ("nyra", "raison", 0.52), ("ryn", "colere", 0.72), ("tomas", "raison", 0.89)])
     nyra raison "Ryn, arrête de crier. On vous entend de l'autre couloir."
     ryn agace "Demande-lui s'il compte voter, tiens."
     nyra raison "Noam, tu connais le texte. Si tu veux t'abstenir, c'est ton droit. Mais viens le dire toi-même, au lieu de laisser les autres parler pour toi."
@@ -253,7 +254,7 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
     scene bg_observation at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 2.5
 
-    "La salle d’observation est vide comme prévu. Une lumière bleutée tombe des écrans sur les consoles tandis que Kael referme la porte derrière nous."
+    "Il n’y a personne d’autre que Kael dans la salle d’observation. Je referme la porte derrière moi."
 
     $ showGroup([
         ("noam", "neutre", 0.30),
@@ -297,7 +298,7 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
     kael calme "Ouais. C'est ça qui me fait chier. La photo a pas pu sortir toute seule de ma chambre."
     "On attend que la vidéo se charge. Kael remue sa souris, puis ouvre un autre onglet par erreur."
     noam fatigue "T'as cliqué sur quoi ?"
-    kael agace "Rien, deux secondes. Ce terminal rame depuis qu'on est arrivés."
+    kael fatigue "Rien, deux secondes. Ce terminal rame depuis tout à l'heure."
     "Une image apparaît enfin. Je reconnais les meubles de sa chambre, puis le compteur avance jusqu'à 21h17. Quelque chose bouge au bord de l'écran."
     noam surpris "Attends, reviens un peu en arrière."
     kael reflechit "Ouais, j'ai vu."
@@ -437,7 +438,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     noam reflexion "C’est lui."
 
-    "Je serre la souris si fort que le bouton se met à cliquer tout seul. Je la lâche."
+    "Je me rends compte que j’ai toujours le doigt sur le bouton de la souris. Je le retire et me redresse."
 
     think "Il vient de passer une heure à me dire qu’il ne comprend pas comment il peut apparaître sur une vidéo."
     think "Et pendant tout ce temps, il savait peut-être très bien qu’il était venu dans ma chambre."
