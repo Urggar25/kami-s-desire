@@ -743,11 +743,11 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     "Elle disparaît dans le couloir."
 
-    "Je reste seul avec la grille démontée."
+    "Je reste seul. Je regarde la grille que je viens de remettre en place."
 
     noam inquiet "..."
 
-    "Même ouverte, la bouche d'aération semble soudain beaucoup plus sombre qu'avant."
+    "Elle tient contre le mur, mais je sais maintenant à quel point il serait facile de la retirer de l'autre côté."
 
     jump _18_0_1_1_CAFETERIA_MIDI
 

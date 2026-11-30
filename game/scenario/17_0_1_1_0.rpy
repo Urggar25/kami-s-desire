@@ -116,12 +116,11 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     noam inquiet "Donc... tous ceux qui sont là l'ont."
 
-    ryn colere "Tous ceux qui sont ici."
-
     nyra reflexion "Et Kael ? Quelqu'un a pu voir son dossier ?"
 
     noam hesitation "Il a trouvé une référence bizarre dans son dossier. Il m'a envoyé vérifier le mien, mais il m'a pas dit le code."
-    nyra raison "Alors on ne compte pas le sien tant qu'on ne l'a pas vu."
+    nyra raison "Je vais lui demander. On ne compte pas le sien tant qu'il ne nous a pas confirmé la référence."
+    "Elle lui écrit sur sa tablette."
     noam "D'accord. Sael, tu peux leur montrer le livre ?"
     sael neutre "Oui. J'ai retrouvé le nom de la procédure dans un ancien manuel, mais il manque la page qui l'explique."
 
@@ -165,9 +164,11 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     elen peur "Mais... si c'est vrai, on devrait s'en souvenir, non ?"
 
-    noam inquiet "Moi, justement, je ne me souviens pas de plusieurs heures. Je sais pas si c'est lié, mais c'est pour ça que je vous en parle."
-
-    nyra neutre "Pas si quelque chose est arrivé à nos souvenirs. Mais on ne sait même pas si cette procédure les modifie réellement."
+    noam inquiet "Bah, justement. Si on nous a effacé quelque chose, comment tu veux qu'on s'en souvienne ?"
+    "La tablette de Nyra vibre."
+    nyra reflexion "Kael vient de me répondre. Il a M16 lui aussi."
+    elen peur "Donc... vraiment tous ?"
+    nyra neutre "Oui. Mais on ne sait toujours pas si cette procédure modifie réellement les souvenirs."
 
     mara colere "Ouais, bah je veux savoir quand on a utilisé ce truc sur moi. Et pourquoi."
 
@@ -485,6 +486,13 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     stop music fadeout 0.4
     "Plus personne ne bouge. Nyra pose sa tablette sur la table."
+
+    $ bc_show("noam", "surpris")
+    noam surpris "Le jour vingt-et-un ?"
+    $ bc_hide()
+
+    kami "Oui. Si votre mouvement de protestation se poursuit jusque-là, le Conclave prendra fin."
+
     $ bc_show("nyra", "neutre")
     nyra neutre "Attends. Si on reprend les votes avant le vingt-et-un, cette annulation n'a pas lieu ?"
     $ bc_hide()
@@ -501,12 +509,6 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     $ bc_show("ryn", "determine")
     ryn determine "On va pas déjà lui donner ce qu'elle veut. C'est toi qui nous as dit qu'il fallait arrêter !"
     $ bc_hide()
-
-    $ bc_show("noam", "surpris")
-    noam surpris "Le jour vingt-et-un ?"
-    $ bc_hide()
-
-    kami "Oui. Si votre mouvement de protestation se poursuit jusque-là, le Conclave prendra fin."
 
     $ bc_show("iris", "inquiet")
     iris inquiet "Attends. Il devait durer un mois."
@@ -891,9 +893,7 @@ label _17_0_1_1_OUVERTURE_VENTILATION:
     mara rire "On a traversé la station pour deux tournevis."
     noam fatigue "Je vais les garder. On sait jamais."
     mara "Ouais, garde au moins la lampe. Qu'on ait pas fait ça pour rien."
-    "Je saisis de nouveau les bords et tire. Cette fois, la plaque vient sans difficulté."
-
-    "Quand je la retire, un souffle d'air froid nous frappe immédiatement au visage."
+    "Je saisis de nouveau les bords et tire. Cette fois, la plaque vient sans difficulté, et un souffle d'air froid nous frappe au visage."
 
     mara surpris "Ah ouais."
     "J'éclaire l'intérieur. De l'extérieur, l'ouverture a l'air petite, mais le passage s'élargit immédiatement derrière le mur."
