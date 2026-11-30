@@ -904,6 +904,29 @@ screen j18_room_sparkle(delay=0.0):
         add Transform(Solid("#ECFAFF", xysize=(32, 3))) xalign 0.5 yalign 0.5
         add Transform(Solid("#FFFFFF", xysize=(11, 11)), rotate=45) xalign 0.5 yalign 0.5
 
+init python:
+    def j18_room_follow_mouse(camera_x, camera_y):
+        # get_mouse_pos utilise les coordonnées virtuelles de Ren'Py.
+        # Les adjustments du viewport fournissent la course réelle, même
+        # lorsque la résolution de la fenêtre diffère de 1920 x 1080.
+        mx, my = renpy.get_mouse_pos()
+        if mx < 0 or my < 0 or mx > 1920 or my > 1080:
+            return
+
+        # Atteindre les bords avant que le curseur quitte la fenêtre.
+        # Toute la surface utile reste accessible sans maintenir un clic.
+        nx = max(0.0, min(1.0, (float(mx) - 48.0) / 1824.0))
+        ny = max(0.0, min(1.0, (float(my) - 36.0) / 1008.0))
+        for adjustment, fraction in ((camera_x, nx), (camera_y, ny)):
+            target = adjustment.range * fraction
+            delta = target - adjustment.value
+            if abs(delta) < 0.5:
+                if delta:
+                    adjustment.change(target)
+            else:
+                adjustment.change(adjustment.value + delta * 0.18)
+
+
 screen investigation_room_inspection():
     modal True
     zorder 170
@@ -911,13 +934,17 @@ screen investigation_room_inspection():
     default selected_zone = None
     default camera_x = ui.adjustment()
     default camera_y = ui.adjustment()
-    default zoom_factor = 1.6
+    default zoom_factor = 2.25
 
     $ world_w = int(1920 * zoom_factor)
     $ world_h = int(1080 * zoom_factor)
     $ inspection_complete = len(inspected) >= len(J18_ROOM_INSPECTION_ORDER)
 
     add Solid("#020509")
+    # Mise à jour à 60 Hz sans reconstruire le screen ni interrompre les
+    # scintillements : le viewport se déplace avec les adjustments.
+    timer 0.016 repeat True action Function(j18_room_follow_mouse, camera_x, camera_y, _update_screens=False)
+
     # Le décor, les étoiles et les zones cliquables partagent les mêmes
     # coordonnées agrandies. Le viewport borne naturellement la caméra.
     viewport:
@@ -927,8 +954,8 @@ screen investigation_room_inspection():
         yadjustment camera_y
         xinitial 0.5
         yinitial 0.5
-        draggable True
-        arrowkeys True
+        draggable False
+        arrowkeys False
         mousewheel False
         fixed:
             xysize (world_w, world_h)
@@ -961,7 +988,7 @@ screen investigation_room_inspection():
         vbox:
             spacing 4
             text "ÉLÉMENTS OBSERVÉS : [len(inspected)] / [len(J18_ROOM_INSPECTION_ORDER)]" size 21 color "#DDF8FF" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
-            text "Faire glisser le décor • Cliquer sur les éclats" size 17 color "#A6BECC"
+            text "Déplacer la souris pour regarder • Cliquer sur les éclats" size 17 color "#A6BECC"
 
     if selected_zone is not None:
         $ selected = J18_ROOM_INSPECTION_ZONES[selected_zone]
