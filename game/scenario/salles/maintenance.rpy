@@ -120,7 +120,6 @@ label decouverte_salle_maintenance:
 
     $ decouverte_salle_maintenance = True
 
-    scene black
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
     think "La salle de maintenance ressemble davantage à l'intérieur d'une vraie station spatiale que les autres pièces. Ici, il y a enfin des outils, des câbles et des machines."
 
@@ -154,13 +153,20 @@ label decouverte_salle_maintenance:
     "Je me penche pour regarder un panneau de contrôle sur le flanc de la machine. Une petite touche tactile s'allume lorsque ma main passe devant."
     noam hesitation "Oups. J'ai fait quoi, là ?"
     kael surpris "Tu as touché quelque chose ?"
-    "Un grondement léger retentit dans le châssis. Les yeux du robot s'éclairent et son torse commence à se redresser."
+    play sound "audio/sfx_beep.mp3" volume 0.65
+    show screen day1_polish_readout(_("GROS BERTHE"), _("Initialisation…"))
+    $ kd_queue_character_motion("kael", "surprise")
+    with hpunch
+    "Le torse du robot commence à se redresser."
     noam peur "Euh, Kael ? Il vient de bouger !"
     kael determine "Recule, Noam. Ne touche plus à rien."
     "Je fais deux pas en arrière. Gros Berthe pivote lentement la tête dans notre direction et déploie un bras."
     noam inquiet "Il a pas un fusil caché là-dedans, au moins ?"
     kael reflechit "Normalement non, mais je préférerais ne pas vérifier en restant devant."
     "Un petit accessoire sort de son bras et se met à brosser le bord de son propre support. Le robot s'immobilise ensuite, comme s'il attendait qu'on l'applaudisse."
+    show screen day1_polish_readout(_("GROS BERTHE"), _("Routine d’entretien"))
+    pause 0.45
+    hide screen day1_polish_readout
     noam surpris "Attends... Il est en train de faire le ménage ?"
     kael sourire "On dirait. Tu as dû activer une routine d'entretien."
     noam rire "J'ai cru qu'on allait se faire découper en deux et il sort une brosse !"
@@ -180,6 +186,8 @@ label decouverte_salle_maintenance:
     noam rire "Promis. Je veux pas le déranger pendant son ménage."
     "Je quitte l'atelier en l'entendant reprendre une vérification des circuits. Derrière lui, Gros Berthe n'a plus rien d'effrayant, mais je garde mes distances avec ses commandes."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_5
     $ hideGroup()
     jump MAINTENANCE_TP

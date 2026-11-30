@@ -1,3 +1,55 @@
+
+# J1 polish : overlays purement Ren'Py, aucun asset supplémentaire.
+default day1_polish_pnc_hover = None
+
+transform day1_polish_red_pulse:
+    alpha 0.06
+    ease 0.60 alpha 0.24
+    ease 0.60 alpha 0.06
+    repeat
+
+screen day1_polish_emergency(message):
+    zorder 5
+    modal False
+    add Solid("#b50920") at day1_polish_red_pulse
+    frame:
+        xalign 0.5
+        yalign 0.06
+        background Solid("#230b16e8")
+        padding (18, 8)
+        text message size 28 color "#ff9ba5"
+
+transform day1_polish_readout_in:
+    alpha 0.0
+    yoffset -10
+    ease 0.22 alpha 1.0 yoffset 0
+
+screen day1_polish_readout(title, detail, warning=False):
+    zorder 8
+    modal False
+    frame at day1_polish_readout_in:
+        xalign 0.94
+        yalign 0.10
+        background Solid("#101c29ee")
+        padding (20, 12)
+        vbox:
+            spacing 6
+            text title size 27 color ("#ff9ba5" if warning else "#a5eaff")
+            text detail size 23 color "#e2edf5"
+
+transform day1_polish_slow_zoom:
+    align (0.5, 0.5)
+    zoom 1.0
+    ease 3.0 zoom 1.045
+
+transform day1_polish_treadmill:
+    align (0.5, 0.5)
+    zoom 1.035
+    yoffset -6
+    ease 0.16 yoffset 6
+    ease 0.16 yoffset -6
+    repeat
+
 default noam_room_jammer_on = True
 default choix_1_soir = "dormir"
 default day1_wake_edge_enabled = False
@@ -124,6 +176,13 @@ screen day1_wake_opening():
 init python:
     import time as _day1_wake_time
 
+    def day1_wake_activate_secret():
+        if store.day1_wake_edge_enabled and not store.day1_wake_edge_triggered:
+            store.day1_wake_edge_triggered = True
+            store.day1_wake_edge_enabled = False
+            renpy.hide_screen("day1_wake_edge_watch")
+            renpy.call_in_new_context("_1_WAKE_HIDDEN_SCENE")
+
     def day1_wake_edge_tick():
         if not store.day1_wake_edge_enabled or store.day1_wake_edge_triggered:
             return
@@ -137,12 +196,10 @@ init python:
         if store.day1_wake_edge_started is None:
             store.day1_wake_edge_started = now
         elif now - store.day1_wake_edge_started >= 3.0:
-            store.day1_wake_edge_triggered = True
-            store.day1_wake_edge_enabled = False
-            renpy.hide_screen("day1_wake_edge_watch")
-            renpy.call_in_new_context("_1_WAKE_HIDDEN_SCENE")
+            day1_wake_activate_secret()
 
 screen day1_wake_edge_watch():
+    key "K_F6" action Function(day1_wake_activate_secret)
     timer 0.08 repeat True action Function(day1_wake_edge_tick)
 
 # Reactions silencieuses du groupe : changement d'expression uniquement.
@@ -371,12 +428,12 @@ label _1_CANON:
     lysa blase "Ah ! Enfin ! J'ai cru que tu comptais dormir jusqu'au prochain Conclave."
     noam inquiet "Le prochain quoi...?"
     lysa taquin "Oh, rien. Juste la réunion la plus importante de ta vie. Tu peux te rendormir, si tu veux."
-    think "Cette voix me dit quelque chose. Le ton aussi. Agressivement rassurant."
-    think "J'ouvre péniblement les yeux. La fille qui m'a réveillé est penchée juste au-dessus de moi, assez près pour que son visage occupe presque tout mon champ de vision ; au-delà de son épaule, la salle reste indistincte."
+    think "Je connais cette voix... Lysa ?"
+    think "J'ai encore du mal à faire le point."
     lysa blase "Tu m'entends au moins ? Ça fait un moment que je te parle, et les autres commencent déjà à s'agiter."
     noam inquiet "Oui, je t'entends... T'es obligée de me secouer comme ça ?"
     lysa blase "Bah quoi ? J'allais pas te laisser dormir là toute la journée."
-    think "Je tourne un peu la tête pour regarder derrière elle. Les sièges et quelques silhouettes glissent dans mon champ de vision, sans qu'elle s'éloigne vraiment."
+    think "Il y a du monde derrière elle. Où est-ce qu'on m'a emmené ?"
     noam inquiet "J'ai la tête en vrac... On est où ?"
     lysa reflexion "Regarde autour de toi, tu devrais finir par deviner."
 
@@ -455,13 +512,13 @@ label _1_CANON:
 
     ryn colere "Quoi ?? Qu'est-ce que t'as dit !"
 
-    mara taquin "Ouuuh effraaayant !"
+    mara taquin "Oh, ça va. Je plaisantais."
     elen surpris "Hé, attendez ! Vous êtes sûrs qu'on est tous censés être là ?"
-    mara taquin "Non, on s'est réunis par hasard pour l'anniversaire du monsieur qui hurle."
+    mara taquin "Je sais pas. Demande-lui, il a l'air aussi perdu que nous."
     $ day1_group_release()
     call cutin("ryn") from _call_kd_cutin_1_ryn
     ryn colere "TU TE FOUS DE MOI ?!"
-    elen desaccord "Oh, moi j'avais pas prévu de cadeau..."
+    elen inquiet "Hé, mais... pourquoi il nous crie dessus ?"
     think "À peine réveillés, et il y a déjà deux conversations que personne ne contrôle."
 
     $ _cinema_manual_speaker_focus = False
@@ -487,14 +544,14 @@ label _1_CANON:
     iris inquiet "Tu ne changeras donc jamais."
     iris blase "On attend quoi ? Un miracle ? Une notice ? Quelqu'un de compétent ? On ne sait même pas ce qu'on doit faire."
     elias inquiet "On peut peut-être commencer par chercher une sortie ?"
-    iris desaccord "Formidable. Quelqu'un vient d'inventer la porte."
+    iris desaccord "Attends. Est-ce que quelqu'un a encore la tête qui tourne ? On sait même pas ce qu'ils nous ont fait respirer."
     show screen day1_group_glance("elias", "gene")
-    elias gene "Je proposais juste..."
+    elias gene "Un peu, oui. Mais ça va."
     kael calme "Pour sa défense, c'est pas la pire idée qu'on ait eue depuis notre réveil."
     ryn colere "Et c'était quoi, la pire ?!"
     kael calme "Je voulais pas désigner de volontaire."
 
-    nyra triste "Si elle voulait nous parler, elle l'aurait déjà fait. Ça sert à rien d'attendre devant un terminal."
+    nyra neutre "Kael, regarde le terminal. Les autres, vérifiez les sièges et les murs. On perd du temps à crier."
     nyra neutre "Elle contrôle tout ici. Il faut trouver ce qu'on peut faire sans elle."
 
     kael calme "D'accord, mais on ne sait pas encore ce qu'on peut faire sans elle."
@@ -538,13 +595,18 @@ label _1_CANON:
     noam reflexion "Ça veut dire quoi pour toi ?"
 
     lysa blase "J'en sais rien."
-    "Elle se dirige vers la porte puis tente de l'ouvrir."
+    $ kd_queue_character_motion("lysa", "surprise")
+    "Lysa s'approche du lecteur de la porte."
+    play sound "audio/sfx_beep.mp3" volume 0.65
     lysa colere "Putain, ça s'ouvre pas."
 
     tomas neutre "Tu as une erreur en particulier ?"
 
     lysa "Hein ? Euh attends..."
     lysa "Permission denied... C'est tout ce que ça dit."
+    show screen day1_polish_readout(_("ACCÈS REFUSÉ"), _("Tentatives : 1/3"), True)
+    pause 0.6
+    hide screen day1_polish_readout
 
     tomas reflechit "D-Donc ça te détecte et... Et il y a un système de permission par personne..."
     tomas raison "On devrait peut-être tous essayer ?"
@@ -552,7 +614,7 @@ label _1_CANON:
     lysa blase "Tu veux vraiment faire la queue pour te faire recaler par une porte ?"
     ryn colere "Tu préfères rester là à rien faire ?"
     nyra hesitation "Ryn, note les portes qui refusent de s'ouvrir. Si les messages sont différents, on aura au moins quelque chose à comparer."
-    mara taquin "Parfait. Un interrogatoire de poignées. On progresse."
+    mara neutre "Attendez, ça affiche vraiment un nom quand on pose la main ?"
 
     lysa blase "T'en as d'autres des idées de génie ?"
     lysa fatigue "Je vois pas pourquoi l'un d'entre nous aurait des permissions que les autres n'auraient pas."
@@ -572,7 +634,7 @@ label _1_CANON:
     ryn determine "Ça, je peux le faire."
     iris peur "Non ! C'est justement ce qu'il ne faut pas faire !"
     ryn colere "Tu veux décider à ma place ?"
-    sael raison "Personne ne touche à la porte pour l'instant."
+    sael raison "Ryn, recule. Personne ne touche à cette porte tant qu'on sait pas ce qui peut arriver."
     mara sourire "Pour une fois, je vote avec la porte."
 
     iris peur "Tu veux nous faire tuer ou quoi ?!"
@@ -592,7 +654,7 @@ label _1_CANON:
     sael "Donc il faut choisir. Soit on tente d'ouvrir la porte."
     sael "Soit on attend."
 
-    think "Une porte verrouillée. Douze inconnus. Et on me demande de trancher sur notre première mauvaise idée."
+    think "Ryn attend une réponse. J'ai pas tellement envie de m'approcher de cette porte."
 
     hide screen day1_group_glance
     $ day1_group_release()
@@ -658,9 +720,14 @@ label _1_CHOICE:
             think "Les caméras nous regardent, tout le monde nous regarde."
 
             ryn "Bon bouge de là !"
-            play sound sfx_thud volume 5.0
+            play sound sfx_thud volume 0.85
 
-            think "Il met rapidement sa main sur le capteur. La porte ne s'ouvre pas."
+            # aperçu discret du compteur avant la dernière tentative
+            think "Il pose sa main sur le capteur. La porte ne s'ouvre pas."
+            show screen day1_polish_readout(_("ACCÈS REFUSÉ"), _("Tentatives : 2/3"), True)
+            play sound "audio/sfx_beep.mp3" volume 0.55
+            pause 0.65
+            hide screen day1_polish_readout
 
             ryn "Raah, moi aussi je peux pas !"
             ryn "Allez au suivant ! Qu'on termine ça au plus vite."
@@ -688,7 +755,7 @@ label _1_CHOICE:
             think "Noam, Permission denied."
             noam triste "Fait chier, ça marche pas..."
 
-            play sound sfx_clim volume 5.0
+            play sound sfx_clim volume 0.85
             think "Je regarde plus en détail l'écran pour voir s'il y a d'autres indications."
             noam surpris "Hein, c'est quoi ça ?"
             think "Sur l'écran il est affiché en petit dans le coin supérieur droit : 3/3"
@@ -699,7 +766,9 @@ label _1_CHOICE:
 
             kael surpris "Hein ? T'en es sûr ?"
             kael doute "Ça ne pourrait pas être..."
-            kael peur "Oh non..."
+            kael peur "Noam, éloigne-toi de la porte !"
+            $ day1_group_reaction(kael="peur", iris="peur", mara="neutre", ryn="surpris")
+            pause 0.25
 
             noam peur "Quoi qu'est-ce qu'il y a ?!"
 
@@ -727,10 +796,10 @@ label _1_CHOICE:
                 think "Pourquoi j'ai... j'..."
             elif _day1_asphyxia_deaths == 2:
                 think "Ma gorge me brûle encore. Exactement comme avant."
-                think "Mon corps reconnaît la panique avant moi."
+                think "Merde, pas encore... Pourquoi je connais cette sensation ?"
             else:
                 think "Ma gorge reconnaît la brûlure."
-                think "Troisième fois. Même la peur commence à avoir un goût familier."
+                think "Non... Je sais ce qui va arriver."
 
             think "Put...a..."
 
@@ -747,7 +816,7 @@ label _1_CHOICE:
             jump _1_CHOICE_FATAL_END
 
         "Rester assis et écouter":
-            think "Je m'assois à une chaise et ne bouge pas."
+            think "Je retourne m'asseoir."
 
     $ roadmap_complete("choice_day1_door")
 
@@ -808,6 +877,13 @@ screen day1_conclave_pnc():
         "conclave3_porte_debaras": "_1_PNC_CONCLAVE_DEBARAS",
     })
 
+    frame:
+        xalign 0.98
+        yalign 0.03
+        background Solid("#101c29dd")
+        padding (14, 8)
+        text _("Rencontres : %d / 11") % len(day1_presentations_seen) size 23 color "#d9edf5"
+
     if conclave_scene == 1:
         imagebutton:
             idle Transform(character_image("lysa", "neutre"), zoom=1.00)
@@ -815,6 +891,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.18
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "lysa")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_LYSA")
 
         imagebutton:
@@ -823,6 +901,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.39
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "ryn")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_RYN")
 
         imagebutton:
@@ -831,6 +911,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.61
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "mara")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_MARA")
 
         imagebutton:
@@ -839,6 +921,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.82
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "elias")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_ELIAS")
 
     elif conclave_scene == 2:
@@ -848,6 +932,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.28
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "kael")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_KAEL")
 
         imagebutton:
@@ -856,6 +942,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.50
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "tomas")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_TOMAS")
 
         imagebutton:
@@ -864,6 +952,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.72
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "iris")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_IRIS")
 
     elif conclave_scene == 3:
@@ -873,6 +963,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.18
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "elen")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_ELEN")
 
         imagebutton:
@@ -881,6 +973,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.39
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "nyra")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_NYRA")
 
         imagebutton:
@@ -889,6 +983,8 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.61
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "julian")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_JULIAN")
 
         imagebutton:
@@ -897,11 +993,24 @@ screen day1_conclave_pnc():
             focus_mask True
             xalign 0.82
             yalign 1.00
+            hovered SetVariable("day1_polish_pnc_hover", "sael")
+            unhovered SetVariable("day1_polish_pnc_hover", None)
             action Jump("_1_PNC_CONCLAVE_SAEL")
+
+    if day1_polish_pnc_hover:
+        $ day1_hover_seen = day1_polish_pnc_hover in day1_presentations_seen
+        frame:
+            xalign 0.5
+            yalign 0.04
+            background Solid("#101c29dd")
+            padding (14, 8)
+            text (_("Déjà rencontré") if day1_hover_seen else _("Conversation disponible")) size 22 color ("#a9d8bd" if day1_hover_seen else "#a5eaff")
+
 
 
 label _1_PNC_CONCLAVE:
     $ pnc_room = "day1_conclave"
+    $ day1_polish_pnc_hover = None
     $ room_scene_indices["conclave"] = room_scene_current_number("conclave") or 1
     $ cam_reset(t=0.0)  # Point & click : aucun zoom cinéma sur les zones cliquables.
     call screen day1_conclave_pnc()
@@ -915,11 +1024,11 @@ label _1_PNC_CONCLAVE_SOFT_RETURN:
     $ hideGroup()
     $ _day1_pnc_scene = room_scene_current_number("conclave") or 1
     if _day1_pnc_scene == 1:
-        scene conclave1 at adaptive_fullscreen with Dissolve(0.45)
+        scene conclave1 at adaptive_fullscreen with Dissolve(0.18)
     elif _day1_pnc_scene == 2:
-        scene conclave2 at adaptive_fullscreen with Dissolve(0.45)
+        scene conclave2 at adaptive_fullscreen with Dissolve(0.18)
     else:
-        scene conclave3 at adaptive_fullscreen with Dissolve(0.45)
+        scene conclave3 at adaptive_fullscreen with Dissolve(0.18)
     jump _1_PNC_CONCLAVE
 
 
@@ -949,11 +1058,16 @@ label _1_PNC_CONCLAVE_FINISH:
 
 
 label _1_PNC_CONCLAVE_LYSA:
+    if "lysa" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("lysa", "neutre", 0.6)])
+        lysa "On en reparlera quand on sera sortis d'ici."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("lysa") if "lysa" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
     hide screen day1_conclave_pnc
-    scene bg_conclave at adaptive_fullscreen with fade
+    scene bg_conclave at adaptive_fullscreen with Dissolve(0.18)
 
     $ showGroup([
         ("noam", "reflexion", 0.3),
@@ -963,12 +1077,19 @@ label _1_PNC_CONCLAVE_LYSA:
     lysa blase "Surtout ne touche à rien sans prévenir."
     lysa colere "Ici, une erreur stupide pourrait tous nous tuer."
     noam "Comment tu le sens ?"
-    lysa blase "Je préfère ne pas y penser. On verra ce que ça donne."
+    lysa blase "J'ai vu ta tête quand tu t'es réveillé. Reste près de moi, au moins le temps qu'on comprenne ce qui se passe."
+    noam sourire "T'inquiète, je vais pas me rendormir."
+    lysa blase "C'est pas exactement ça qui m'inquiète."
     hide lysa
     jump _1_PNC_CONCLAVE_SOFT_RETURN
 
 
 label _1_PNC_CONCLAVE_RYN:
+    if "ryn" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("ryn", "neutre", 0.6)])
+        ryn "J'attends toujours qu'on m'explique ce bordel."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("ryn") if "ryn" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1005,11 +1126,16 @@ label _1_PNC_CONCLAVE_RYN:
 
 
 label _1_PNC_CONCLAVE_MARA:
+    if "mara" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("mara", "neutre", 0.6)])
+        mara "T'as déjà fait le tour ou tu t'ennuies ?"
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("mara") if "mara" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
     hide screen day1_conclave_pnc
-    scene bg_conclave at adaptive_fullscreen with fade
+    scene bg_conclave at adaptive_fullscreen with Dissolve(0.18)
 
     $ showGroup([
         ("noam", "reflexion", 0.3),
@@ -1034,6 +1160,11 @@ label _1_PNC_CONCLAVE_MARA:
 
 
 label _1_PNC_CONCLAVE_ELIAS:
+    if "elias" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("elias", "neutre", 0.6)])
+        elias "J'écoute encore cette ventilation."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("elias") if "elias" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1069,6 +1200,11 @@ label _1_PNC_CONCLAVE_ELIAS:
 
 
 label _1_PNC_CONCLAVE_KAEL:
+    if "kael" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("kael", "neutre", 0.6)])
+        kael "Toujours rien de neuf sur les permissions."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("kael") if "kael" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1095,6 +1231,11 @@ label _1_PNC_CONCLAVE_KAEL:
 
 
 label _1_PNC_CONCLAVE_TOMAS:
+    if "tomas" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("tomas", "neutre", 0.6)])
+        tomas "Je surveille l'écran, au cas où."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("tomas") if "tomas" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1130,6 +1271,11 @@ label _1_PNC_CONCLAVE_TOMAS:
 
 
 label _1_PNC_CONCLAVE_IRIS:
+    if "iris" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("iris", "neutre", 0.6)])
+        iris "Ça va, ta tête ?"
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("iris") if "iris" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1155,6 +1301,11 @@ label _1_PNC_CONCLAVE_IRIS:
 
 
 label _1_PNC_CONCLAVE_ELEN:
+    if "elen" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("elen", "neutre", 0.6)])
+        elen "Toujours pas trouvé les toilettes..."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("elen") if "elen" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1182,6 +1333,11 @@ label _1_PNC_CONCLAVE_ELEN:
 
 
 label _1_PNC_CONCLAVE_NYRA:
+    if "nyra" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("nyra", "neutre", 0.6)])
+        nyra "Je continue de vérifier la salle."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("nyra") if "nyra" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1199,13 +1355,18 @@ label _1_PNC_CONCLAVE_NYRA:
     nyra sourire "Kami nous a parlé de votes. À mon avis, c'est ici qu'on va devoir se mettre d'accord."
     nyra raison "Regarde de ton côté. S'il y a des instructions, appelle-moi."
     noam reflexion "Tu distribues toujours le boulot comme ça ?"
-    nyra sourire "Pardon, je te demande pas de travailler pour moi. Tu voulais savoir ce qu'il y avait ici, non ?"
+    nyra neutre "On est douze. Si chacun vérifie un coin, on aura fini plus vite. Après, tu fais ce que tu veux."
     noam inquiet "Ouais, mais je comptais quand même faire le tour à mon rythme."
     nyra neutre "D'accord. Je vais regarder les sièges, alors."
     jump _1_PNC_CONCLAVE_SOFT_RETURN
 
 
 label _1_PNC_CONCLAVE_JULIAN:
+    if "julian" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("julian", "neutre", 0.6)])
+        julian "Alors, tu as trouvé quelque chose ?"
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("julian") if "julian" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1231,6 +1392,11 @@ label _1_PNC_CONCLAVE_JULIAN:
 
 
 label _1_PNC_CONCLAVE_SAEL:
+    if "sael" in day1_presentations_seen:
+        hide screen day1_conclave_pnc
+        $ showGroup([("noam", "reflexion", 0.3), ("sael", "neutre", 0.6)])
+        sael "On attend encore un peu."
+        jump _1_PNC_CONCLAVE_SOFT_RETURN
     $ day1_presentations_seen.append("sael") if "sael" not in day1_presentations_seen else None
     if len(day1_presentations_seen) == 11:
         $ unlock_succes("succes005")
@@ -1790,7 +1956,7 @@ label _1_KAMI_APPARITION:
     show bg_diffusion_professeur as bg_diffusion_amour at adaptive_fullscreen
 
     kami "Mais attention !"
-    kami "Pour qu'un amendement soit adopté… Il faudra convaincre tous les autres !"
+    kami "Pour qu'un amendement soit adopté… Il ne faut aucun vote contre. Les abstentions ne bloquent rien."
 
     show bg_diffusion_colere as bg_diffusion_amour at adaptive_fullscreen
     show screen day1_kami_rule("veto")
@@ -1858,7 +2024,9 @@ label _1_KAMI_APPARITION:
     kami "Vous pouvez vous battre."
     kami "Vous pouvez mentir. D'ailleurs, certains ont sûrement commencé."
     kami "Vous pouvez voler. Pensez seulement à rendre ce que vous empruntez... ou pas."
+    stop music fadeout 0.35
     kami "Vous pouvez vous entretuer."
+    pause 0.8
     $ bc_show("elen", "peur", px=-80, py=-45, pz=0.85)
     elen peur "P-Pardon ?! Tu viens de dire quoi ?!"
     $ bc_hide()
@@ -1871,7 +2039,9 @@ label _1_KAMI_APPARITION:
     sael raison "Et si quelqu'un est blessé ?"
     $ bc_hide()
     kami "Vous vous débrouillerez. C'est le principe de la liberté."
-    think "La salle se tait. Même la femme qui se moquait de tout n'a pas trouvé de réponse."
+    show screen day1_kami_pair(("mara", "neutre"), ("iris", "inquiet"))
+    pause 0.75
+    hide screen day1_kami_pair
     $ bc_show("ryn", "colere", px=-80, py=-45, pz=0.85)
     ryn colere "Personne ici n'a l'intention de tuer qui que ce soit."
     $ bc_hide()
@@ -1927,6 +2097,8 @@ label _1_KAMI_APPARITION:
         ("julian", "rire", 0.89),
         ("kael", "neutre", 1.03),
         ("iris", "neutre", 1.13),
+        ("elias", "inquiet", 1.25),
+        ("sael", "raison", -0.21),
     ])
 
     ryn colere "Elle a vraiment dit qu'on pouvait se tuer ici ?!"
@@ -2059,13 +2231,12 @@ label KAMI_MESSAGE_APRES_VISITE:
     $ current_period = "Après-midi"
 
     think "À force de me balader, j'ai fini par oublier l'heure."
-    think "Ici, le temps a une façon de te faire croire qu'il s'est arrêté."
-    think "Et puis non. Il avance. Lentement, mais il ne recule jamais."
+    think "J'ai même pas pensé à regarder l'heure sur ma tablette."
 
     "Un écran mural grésille puis s'allume. Puis un autre. Et un autre encore."
     "Même signal, partout, identique."
 
-    play sound sfx_announce volume 5.0
+    play sound sfx_announce volume 0.85
 
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
 
@@ -2098,9 +2269,7 @@ label KAMI_MESSAGE_APRES_VISITE:
     scene expression door_room_background(_first_conclave_origin_room) at adaptive_fullscreen with dissolve
 
     think "Voilà, on y arrive."
-    think "À partir de là, le Conclave débute vraiment."
-    think "Ce n'est plus possible de faire marche arrière."
-    think "Enfin, ça n'a jamais été possible, mais bon…"
+    think "J'ai encore aucune idée de ce que je vais proposer."
 
     $ current_scene_active = "FIRST_CONCLAVE_ELEN_INTERACT"
     $ _first_conclave_origin_label = corridor_room_label(_first_conclave_origin_room)
@@ -2162,7 +2331,7 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     "Un grésillement interrompt le silence. L'écran central s'allume."
     $ hideGroup()
 
-    play sound sfx_announce volume 5.0
+    play sound sfx_announce volume 0.85
 
     $ bc_off()
     scene bg_diffusion_fier at adaptive_fullscreen with dissolve
@@ -2200,12 +2369,12 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     kami "Les détails administratifs sont sur vos tablettes. Ne comptez pas sur moi pour faire aussi le secrétariat."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Maintenant, vos amendements. Un texte par personne, dans l'urne, avant dix-huit heures. C'est obligatoire !"
-    kami "Un texte sera tiré au sort demain, puis un vote aura lieu tous les trois jours. Aucun vote contre pour adopter : les abstentions et les absences ne bloquent pas le résultat."
+    kami "Demain, à neuf heures, je tirerai un texte au sort. Les modalités de vote sont dans votre règlement."
     $ bc_show("ryn", "reflechit", px=-80, py=-45, pz=0.85)
-    ryn reflechit "Donc on peut perdre juste parce qu'un seul type n'est pas d'accord."
+    ryn reflechit "Et si le texte tiré est complètement débile, on peut le réécrire ?"
     $ bc_hide()
     $ bc_show("sael", "raison", px=-80, py=-45, pz=0.85)
-    sael raison "Ou gagner si personne ne s'y oppose."
+    sael raison "On le lira déjà avant de décider quoi que ce soit."
     $ bc_hide()
     $ bc_show("nyra", "neutre", px=-80, py=-45, pz=0.85)
     nyra neutre "Ne compte pas les gens qui t'écoutent comme des gens qui sont d'accord avec toi."
@@ -2237,9 +2406,8 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     mara sourire "Ça dépend des destinataires."
     $ bc_hide()
 
-    $ unlock_codex_page("reglement_conclave", with_notification=False)
     $ unlock_codex_page("commandements", with_notification=False)
-    show screen day1_codex_unlock_panel("Règlement du Conclave")
+    show screen day1_codex_unlock_panel("Commandements")
     pause 2.0
     hide screen day1_codex_unlock_panel
 
@@ -2311,7 +2479,11 @@ label _1_CONCLAVE_DEBAT_DEPOT:
     think "Les stylos commencent à gratter les feuilles. Kael cherche encore un regard, puis finit par baisser les yeux sur son texte."
 
     # --- Le chrono passe à 20 min (mise à jour dynamique) ---
+    window hide
+    with Dissolve(0.35)
+    pause 0.3
     $ day0_timer_set(20 * 60)
+    window auto
 
     elias reflechit "Oh merde, plus que vingt minutes ? J'ai même pas fini le titre !"
     ryn fatigue "Bon, moi c'est prêt."
@@ -2343,10 +2515,14 @@ label _1_CONCLAVE_DEBAT_DEPOT:
     noam inquiet "Ouais, un peu. Mais là, on va surtout manquer de temps."
     iris fatigue "Alors écrivez, tous les deux !"
     think "Je prends enfin mon stylo."
-    think "Je l'avais sous les yeux depuis le début. Il ne me manquait pas un outil, mais une idée que j'ose signer. Enfin... déposer anonymement."
+    think "J'ai déjà perdu assez de temps. Il faut que je choisisse."
 
     # --- Timer à 4 minutes ---
+    window hide
+    with Dissolve(0.35)
+    pause 0.3
     $ day0_timer_set(4 * 60)
+    window auto
     $ hideGroup()
     jump _1_proposition_amendement
 
@@ -2388,7 +2564,7 @@ label _1_proposition_amendement:
     play sound sfx_paper
     think "Je glisse ma feuille dans l'urne. Elle est un peu froissée, mais tant pis."
     think "C'est idiot, mais j'ai envie de la retenir par un coin."
-    think "Une feuille pliée, et soudain j'ai l'impression qu'elle pèse plus lourd que moi."
+    pause 0.3
     play sound sfx_drop
     $ impact(8, 0.2, "#3BCC82")
     voix "Amendement enregistré."
@@ -2475,13 +2651,13 @@ label _1_AMENDEMENT_DEPOSE:
     menu:
         "Que devrais-je faire ?"
 
-        "Aller se coucher":
+        "Je vais essayer de dormir.":
             $ choix_1_soir = "dormir"
             think "Je vais essayer de dormir. On verra bien si j'y arrive."
 
             jump _1_FIN_JOURNEE_DORTOIR
 
-        "Se rendre à la salle de repos (Optionnel)":
+        "Je vais voir s’il reste du monde en salle de repos.":
             $ choix_1_soir = "salle_repos"
             think "Je vais faire un tour à la salle de repos. Il y aura peut-être encore du monde."
 
@@ -2521,7 +2697,7 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
 
     think "Julian se laisse tomber dans un fauteuil avec juste assez de bruit pour rester au centre de la scène."
 
-    julian detendu "J'ai recommencé mon texte trois fois. Trois !"
+    julian detendu "Trois versions ! Et maintenant j'ai même plus le droit d'y toucher."
     mara taquin "Trois versions du même discours sur toi-même ?"
     julian sourire "Je voulais être précis."
     nyra taquin "Tu peux nous faire lire la dernière ? J'ai pas besoin des deux autres."
@@ -2558,9 +2734,7 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
 
     scene bg_cg010 at adaptive_fullscreen with dissolve
     $ unlock_gallery_image("bg_cg010")
-    show screen kami_broadcast_ui
-
-    "La porte s'ouvre. Tomas apparaît avec un plateau chargé de six tasses."
+    "Tomas apparaît avec un plateau chargé de six tasses."
 
     tomas hesitation "Euh… Bonsoir."
     tomas hesitation "J'ai entendu du bruit ici, alors..."
@@ -2598,7 +2772,7 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
     mara taquin "Quel dommage. On avait presque un premier incident."
     nyra sourire "Laissez-le boire un peu, vous allez finir par lui faire renverser sa tasse."
     julian sourire "Je vote pour qu'on laisse le thé tranquille."
-    think "Et, bizarrement, tout le monde a l'air d'accord."
+    pause 0.3
 
     $ bc_show("julian", "joie", px=-70, py=-50, pz=0.85)
     julian detendu "Merci, Tomas. Franchement, ça fait du bien."
@@ -2606,10 +2780,12 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
 
     pause 0.3
 
-    scene bg_cg010_1 at adaptive_fullscreen with dissolve
+    $ bc_hide()
+    hide screen kami_broadcast_ui
+    scene bg_cg010_1 at adaptive_fullscreen, day1_polish_slow_zoom with dissolve
     $ unlock_gallery_image("bg_cg010")
 
-    think "On se passe les tasses. Pendant un moment, personne ne parle de Kami."
+    think "On se passe les tasses. Personne ne parle."
     think "Ça sent le thé. Un vrai thé bien fort comme il faut. Pas un truc synthétique."
 
     nyra vide "Ça fait du bien, un truc chaud. Vous trouvez pas ?"
@@ -2662,7 +2838,7 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
     julian "Ouais, clairement !"
     julian vide "Excellente idée."
 
-    think "Ils se lèvent un à un. La parenthèse se referme."
+    think "Ils commencent à partir. Je reste encore un peu assis."
     think "Je garde ma tasse dans les mains encore un moment, même si elle est vide."
     think "Je devrais y aller aussi."
 
@@ -2841,13 +3017,20 @@ label _1_FIN_JOURNEE_DORTOIR:
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_137
     scene bg_chambre at adaptive_fullscreen, day1_room_discover with fade
 
-    think "Ma chambre est étrangement assez confortable."
+    think "Ah... C'est plus confortable que ce à quoi je m'attendais."
     think "Enfin seul. Je jette presque mes affaires et découvre un grand lit, une garde-robe..."
     think "Non, ce sont MES affaires ! Du matériel informatique. Près du bureau, le voyant vert fixe du brouilleur confirme qu'il est actif."
     $ noam_room_jammer_on = True
     show screen day1_jammer_status
 
-    think "Il y a une salle de bain privée. Une douche chaude est la première décision simple de la journée."
+    think "Il y a même une salle de bain privée."
+    menu:
+        "J’examine mes affaires avant de prendre une douche.":
+            think "Mes vêtements, mes affaires de travail... Ils ont vraiment tout préparé sans me demander."
+            think "Le bureau est déjà équipé. Et le brouilleur est actif. Au moins, je peux rester ici sans être diffusé en direct."
+        "Je vais prendre une douche.":
+            pass
+    think "Une douche chaude me fera du bien."
 
     pause 0.2
 
@@ -2873,7 +3056,7 @@ label _1_FIN_JOURNEE_DORTOIR:
     pause 1.25
     hide screen day1_sleep_lids
 
-    think "Je ferme les yeux. Les voix du Conclave me reviennent une à une. Douze représentants, une seule voix contre pour tout arrêter... et demain, l'une de nos feuilles deviendra l'affaire de tous."
+    think "J'essaie de dormir, mais je repense à ce que les autres ont pu écrire. Et si c'était mon texte qui sortait demain ?"
     think "J'essaye de me souvenir de qui a souri pendant l'annonce."
     think "Je préfère arrêter de compter."
     think "Le sommeil finit par gagner."

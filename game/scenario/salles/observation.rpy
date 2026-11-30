@@ -172,7 +172,6 @@ label decouverte_salle_observation:
 
     $ decouverte_salle_observation = True
 
-    scene black
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
     think "La salle d'observation doit donner sur l'extérieur. J'ai presque peur de découvrir à quoi ressemble la Terre depuis ici."
 
@@ -191,13 +190,15 @@ label decouverte_salle_observation:
     lysa surpris "Ah, Noam. À cette foutue radio. Elle refuse d'envoyer quoi que ce soit."
     "Sur l'écran de la console, un numéro de destinataire est déjà composé. Lysa appuie de nouveau sur le bouton d'appel."
     play sound "audio/sfx_beep.mp3"
-    "Une notification rouge s'affiche : « ÉMISSION INTERDITE — AUTORISATION REFUSÉE »."
+    show screen day1_polish_readout(_("ÉMISSION INTERDITE"), _("Autorisation refusée"), True)
+    pause 0.4
     lysa colere "Mais allez ! Je veux juste passer un appel, pas prendre le contrôle de la station !"
     noam inquiet "Tu essaies de joindre quelqu'un sur Terre ?"
     lysa blase "Non, le service de livraison de pizzas. Évidemment que j'essaie de joindre quelqu'un !"
     "Elle fait défiler les fréquences et cherche une autre option pour lancer l'appel."
     think "Elle n'a pas l'air de vouloir abandonner. Pourtant, j'ai lu quelque chose à ce sujet dans le règlement sur ma tablette."
     noam determine "Lysa, attends !"
+    hide screen day1_polish_readout
     $ hideGroup()
     call day1_noam_radio_interruption from _call_day1_noam_radio_interruption_observation
     $ day1_radio_result = _return
@@ -248,8 +249,11 @@ label decouverte_salle_observation:
     $ hideGroup()
     scene bg_observation at adaptive_fullscreen
 
-    "Je m'avance. La Terre s'étend derrière la vitre, immense et pourtant inaccessible. Un vaisseau traverse lentement notre champ de vision, si près que je distingue ses balises."
-    "Pendant un instant, j'oublie complètement la dispute de Lysa avec la console."
+    scene bg_observation at adaptive_fullscreen, day1_polish_slow_zoom with Dissolve(0.35)
+    window hide
+    pause 1.5
+    window auto
+    "Je m'avance jusqu'à la vitre."
 
     $ showGroup([
         ("noam", "reflexion", 0.22),
@@ -286,6 +290,8 @@ label decouverte_salle_observation:
     lysa sourire "Parfait. Maintenant, laisse-moi deux minutes avec ma vue."
     "Je lui laisse la place. En revenant vers la porte, je remarque que la console de communication affiche toujours « ÉMISSION INTERDITE »."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_6
     $ hideGroup()
     jump OBSERVATION_TP

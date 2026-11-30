@@ -269,6 +269,16 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             unhovered SetVariable("corridor_ui_target", None)
             action Return((target_type, target_key))
 
+    if current_day == 1:
+        $ day1_visited_count = sum((decouverte_salle_archive, decouverte_cafeteria, decouverte_salle_canon, decouverte_gymnase, decouverte_infirmerie, decouverte_salle_maintenance, decouverte_salle_observation, decouverte_salle_repos, decouverte_sas, decouverte_stockage))
+        if day1_visited_count < 10:
+            frame:
+                xalign 0.98
+                yalign 0.04
+                padding (14, 8)
+                background Solid("#101c29dd")
+                text _("Salles découvertes : %d / 10") % day1_visited_count size 23 color "#d9edf5"
+
     # Ambient sprite is a non-interactive layer. Navigation stays available.
     default ambient_visible = ambient_encounter is not None
     if ambient_visible and ambient_encounter is not None and current_scene_active != "_9_0_1_ROUTE_CONCLAVE" and not kd_j78_corridor_encounters(shown_corridor):

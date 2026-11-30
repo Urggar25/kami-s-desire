@@ -213,7 +213,6 @@ label decouverte_cafeteria:
 
     $ decouverte_cafeteria = True
 
-    scene black
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
     think "Une cafétéria. Après tout ce qui vient de se passer, je mangerais bien quelque chose de normal."
 
@@ -239,13 +238,15 @@ label decouverte_cafeteria:
     elen vide "Très rassurant. Bon, allez, goûte, toi."
     noam vide "Pourquoi moi ?!"
     elen vide "Parce que tu viens d'arriver et que tu n'as pas encore eu le temps de me dire non !"
-    "Je prends une toute petite bouchée. La texture est étrange, et je dois faire un effort pour ne pas grimacer."
+    "Je prends une toute petite bouchée."
+    with hpunch
+    pause 0.3
     noam vide "Je crois que mon moral vient de baisser."
     goumi vide "Analyse nutritionnelle : objectif atteint à cent pour cent."
     elen vide "Ah bah super ! On est malheureux, mais en parfaite santé !"
     "Elle éclate de rire et repose la coupelle hors de portée."
 
-    scene bg_cg008_1 at adaptive_fullscreen with fade
+    scene bg_cg008_1 at adaptive_fullscreen, day1_polish_slow_zoom with Dissolve(0.25)
     noam vide "Tu peux lui demander de nous faire quelque chose de vraiment bon, plutôt ?"
     elen vide "Avec plaisir. Et cette fois, je vais être très précise."
     goumi vide "Je suis Goumi, unité culinaire autonome. Toutes les recettes réalisables à partir des stocks peuvent être demandées."
@@ -273,7 +274,9 @@ label decouverte_cafeteria:
     goumi vide "Je ne peux pas éprouver de plaisir."
     elen taquin "Oui, on avait remarqué."
 
-    "Quelques instants plus tard, le compartiment s'ouvre sur deux parts de gâteau, cette fois parfaitement appétissantes."
+    play sound "audio/sfx_beep.mp3" volume 0.45
+    $ kd_queue_character_motion("elen", "surprise")
+    "Deux parts de gâteau arrivent."
     goumi vide "Commande terminée. Je vous rappelle que mes horaires de service sont de six heures à quatorze heures, puis de dix-sept heures à vingt-deux heures."
     noam surpris "Il a vraiment des horaires, lui ?"
     elen sourire "Oui, monsieur tient à sa recharge. On dirait presque qu'il est syndiqué."
@@ -288,6 +291,8 @@ label decouverte_cafeteria:
     noam rire "Quel courage."
     "Goumi récupère la coupelle grise pendant que nous terminons le gâteau. Pour une fois depuis notre arrivée, j'ai presque l'impression de passer une pause normale."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_1
     $ hideGroup()
     jump CAFETERIA_TP

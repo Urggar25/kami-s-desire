@@ -93,7 +93,6 @@ label decouverte_salle_canon:
 
     $ decouverte_salle_canon = True
 
-    scene black
     play music "music/bgm_calm_not_peace.mp3" fadein 1.0
     think "J'ai aperçu cette salle sur le plan. J'aimerais bien comprendre pourquoi Kami tient à garder son canon aussi près de nous."
 
@@ -127,7 +126,9 @@ label decouverte_salle_canon:
     noam surpris "C'est toi qui as fait quelque chose ?"
     ryn colere "Non ! Bouge pas, laisse-moi lire."
     play music "music/bgm_system_override.mp3" fadein 1.0
-    "La mention « SANCTION EN PRÉPARATION » apparaît au-dessus des coordonnées. Ryn se penche brusquement sur l'écran."
+    show screen day1_polish_emergency(_("SANCTION EN PRÉPARATION"))
+    $ kd_queue_character_motion("ryn", "surprise")
+    "Ryn se penche brusquement sur l'écran."
     ryn surpris "Attends..."
     noam inquiet "Quoi ?"
     ryn inquiet "Cette région... Je connais ce coin."
@@ -149,19 +150,24 @@ label decouverte_salle_canon:
         ("ryn", "determine", 0.78),
     ])
 
-    "Nous reculons vers la vitre. Le canon pivote lentement tandis que les éclairages de sécurité passent au rouge."
+    "Nous reculons vers la vitre. Le canon commence à pivoter."
     ryn inquiet "J'arrive même pas à lire la position exacte... Si ça se trouve, c'est à des centaines de kilomètres de chez moi."
     noam hesitation "C'est possible. On n'en sait rien."
     ryn colere2 "Ouais, ben c'est ça qui me rend dingue !"
     play sound sfx_gresillement
     "La vitre s'assombrit d'un coup. Le sol tremble sous nos pieds."
-    play sound sfx_laser_canon volume 8.0
+    show screen day1_polish_emergency(_("SANCTION EN COURS"))
+    play sound sfx_laser_canon volume 1.0
     with vpunch
+    pause 0.6
     "Un éclat blanc traverse la pièce. Je porte instinctivement les bras devant mon visage, même si le tir est dirigé loin de nous."
 
-    "Lorsque les écrans redeviennent lisibles, le compte à rebours a disparu. Une nouvelle ligne indique simplement : « SANCTION EXÉCUTÉE »."
+    hide screen day1_polish_emergency
+    show screen day1_polish_readout(_("SANCTION EXÉCUTÉE"), _("Coordonnées indisponibles"), True)
+    pause 0.5
     noam desespoir "Il a vraiment tiré..."
-    "Ryn retourne immédiatement à la console, mais les coordonnées ont déjà été effacées."
+    hide screen day1_polish_readout
+    "Ryn retourne immédiatement à la console."
     ryn colere "Mais remets-les ! Je veux savoir où t'as tiré, saloperie !"
     noam inquiet "Ryn..."
     ryn colere2 "Il y a des gens qui vivent là-bas, Noam. Des familles ! Et moi je suis coincé ici à regarder un écran qui veut même pas me dire où ils sont !"
@@ -176,6 +182,8 @@ label decouverte_salle_canon:
     noam neutre "Je viens avec toi."
     "Je jette un dernier regard à l'écran. La machine est déjà revenue à son état initial, prête à recommencer."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_2
     $ hideGroup()
     jump CANON_TP

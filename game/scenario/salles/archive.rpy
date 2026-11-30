@@ -114,7 +114,6 @@ label decouverte_salle_archive:
 
     $ decouverte_salle_archive = True
 
-    scene black
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
     think "Des archives, ça devrait au moins nous permettre de comprendre un peu mieux où on a atterri. Enfin, si Kami a prévu de nous laisser lire quelque chose."
 
@@ -159,34 +158,42 @@ label decouverte_salle_archive:
     tomas neutre "En principe oui. Tu veux essayer avec ton nom ?"
     noam sourire "Pourquoi pas ? Tu vas peut-être découvrir que j'ai raté un rendez-vous administratif."
 
-    "Tomas tape mon prénom, puis sélectionne un résultat. Ma photo apparaît aussitôt, accompagnée de mon district d'origine et de plusieurs informations personnelles."
+    play sound "audio/sfx_beep.mp3" volume 0.5
+    show screen day1_polish_readout(_("REGISTRE DE POPULATION"), _("Recherche : Noam…"))
+    pause 0.5
+    show screen day1_polish_readout(_("DOSSIER : NOAM"), _("District : Harmonie"))
+    "Ma photo apparaît sur la console."
 
     noam surpris "Ah ouais, c'est rapide. Je savais même pas que cette photo existait encore."
     tomas joie "Tu vois ! C'est exactement ça qui est fascinant. Ces données doivent venir de plusieurs registres et..."
     "Il s'interrompt. Son doigt reste immobile au-dessus de l'écran."
     noam reflexion "Quoi ?"
     tomas mefiant "Attends. Je veux vérifier un truc avant de dire une bêtise."
-    "Je me penche à mon tour. Parmi les rubriques de ma fiche, l'une est intitulée « DATE DE DÉCÈS ». Le champ est vide."
+    show screen day1_polish_readout(_("DOSSIER : NOAM"), _("DATE DE DÉCÈS : —"), True)
+    pause 0.5
     noam inquiet "C'est normal, ce truc ?"
     tomas panne "Sur certains registres, oui, bien sûr ! On prépare une fiche avec toutes les informations possibles, même celles qui ne serviront que plus tard. Enfin, ça ne veut pas dire que..."
     noam desaccord "Tomas, j'ai compris. Je te demande juste pourquoi c'est là."
     tomas reflechit "Je sais pas. Mais ce n'est peut-être qu'un modèle standard."
     noam inquiet "Tu peux ouvrir une autre fiche ?"
-    "Il cherche le nom d'un autre représentant. La photo change, mais la même rubrique apparaît en bas de l'écran."
+    show screen day1_polish_readout(_("AUTRE REPRÉSENTANT"), _("DATE DE DÉCÈS : —"), True)
+    "Il ouvre une autre fiche."
     tomas mefiant "Bon. C'est bien un champ prévu pour tout le monde."
     noam reflexion "Tout le monde dans le Conclave ou tous les habitants de la Terre ?"
     tomas surpris "Bonne question. Attends, je vais regarder un dossier qui n'est pas lié à nous."
 
     "Il lance une nouvelle recherche. Cette fois, avant même que le résultat s'affiche, une fenêtre rouge recouvre la console."
 
-    "« AUTORISATION EXPIRÉE — SESSION INTERROMPUE »"
+    play sound "audio/sfx_beep.mp3" volume 0.75
+    show screen day1_polish_readout(_("AUTORISATION EXPIRÉE"), _("Session interrompue"), True)
 
     noam surpris "C'est toi qui as fait ça ?"
     tomas panne "Non ! J'ai juste lancé une recherche ! Enfin, normalement, j'ai juste lancé une recherche..."
     "Il appuie deux fois sur le bouton de retour. La console refuse de réagir."
     noam inquiet "Tu crois qu'on a déclenché une alarme ?"
     tomas panne "J'espère pas. Je voulais pas fouiller dans des dossiers confidentiels, moi. Enfin si, un peu, mais je pensais pas que ça..."
-    "Le message disparaît et l'écran revient tranquillement au catalogue de départ."
+    hide screen day1_polish_readout
+    "Le catalogue réapparaît."
 
     noam taquin "Bon, on est toujours vivants. C'est encourageant."
     tomas rire "Ouais. Et nos dates de décès sont toujours vides, normalement."
@@ -199,6 +206,8 @@ label decouverte_salle_archive:
 
     "Je lui laisse la console. En sortant de cette partie des archives, je me surprends à repenser à cette rubrique absurde au bas de ma fiche. J'aurais préféré ne jamais savoir qu'elle existait."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES
     $ hideGroup()
     jump ARCHIVE_TP

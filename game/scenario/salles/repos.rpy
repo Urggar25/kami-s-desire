@@ -169,7 +169,6 @@ label decouverte_salle_repos:
 
     $ decouverte_salle_repos = True
 
-    scene black
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
     think "J'entends quelqu'un célébrer une victoire derrière la porte de la salle de repos. Visiblement, certains ont trouvé comment s'occuper."
 
@@ -179,7 +178,7 @@ label decouverte_salle_repos:
 
     scene bg_cg007 at adaptive_fullscreen with fade
     $ unlock_gallery_image("bg_cg007")
-    play sound sfx_balle volume 3.0
+    play sound sfx_balle volume 0.85
 
     julian vide "Et de six ! Je suis vraiment trop bon à ce jeu."
     iris vide "Tu joues tout seul, abruti. Même une chaise ferait un meilleur adversaire."
@@ -190,8 +189,11 @@ label decouverte_salle_repos:
     iris vide "Il va surtout t'expliquer pendant vingt minutes pourquoi chacune de ses erreurs était volontaire."
 
     "Je prends place de l'autre côté du baby-foot. Julian commence aussitôt à commenter son jeu, ce qui me laisse assez de temps pour récupérer la balle."
-    play sound sfx_balle volume 2.0
+    play sound sfx_balle volume 0.85
+    with hpunch
+    show screen day1_polish_readout(_("BUT !"), _("Noam ouvre le score"))
     noam vide "Ah, c'est bon, j'ai marqué."
+    hide screen day1_polish_readout
     julian vide "Oui, enfin, je te laissais prendre tes marques. Un gentleman ne gagne jamais dès la première minute."
     iris vide "Oh, c'est beau, ça. Tu pourrais le broder sur un coussin."
     julian vide "Riez tant que vous voulez. Vous verrez quand j'aurai repris l'avantage."
@@ -220,8 +222,10 @@ label decouverte_salle_repos:
     iris taquin "Allez, pousse-toi. Je vais lui montrer comment on fait."
     julian surpris "Toi ? Tu viens de dire que ce jeu était stupide."
     iris neutre "Il l'est. Mais toi aussi, et je te supporte depuis tout à l'heure."
-    "Elle prend ma place, remet la balle en jeu et marque presque immédiatement."
-    play sound sfx_balle volume 3.0
+    "Elle prend ma place et marque presque immédiatement."
+    $ kd_queue_character_motion("julian", "surprise")
+    with hpunch
+    play sound sfx_balle volume 0.85
     julian surpris "Attends, attends ! J'étais pas prêt !"
     iris taquin "Moi non plus. C'est fou, hein ?"
     "Julian se concentre et cesse enfin de parler. Les deux échangent quelques balles, puis Iris marque de nouveau, avant qu'il puisse reprendre son souffle."
@@ -229,7 +233,11 @@ label decouverte_salle_repos:
     julian surpris "Je reconnais qu'elle se défend, mais il ne faut pas tirer de conclusions trop rapides."
     iris colere "Tu veux une conclusion ? Regarde le score."
 
-    "Iris gagne la partie sur un dernier tir qui laisse Julian immobile devant les poignées. Elle recule et époussette ses mains avec un air parfaitement satisfait."
+    play sound sfx_balle volume 0.85
+    show screen day1_polish_readout(_("MATCH TERMINÉ"), _("Victoire : Iris"))
+    $ kd_queue_character_motion("julian", "recoil")
+    pause 0.6
+    hide screen day1_polish_readout
     iris sourire "Voilà. Maintenant, je vais pouvoir m'asseoir tranquille."
     julian fatigue "C'est une humiliation organisée. Vous vous êtes ligués contre moi."
     noam taquin "Je te connaissais même pas il y a cinq minutes."
@@ -249,6 +257,8 @@ label decouverte_salle_repos:
     iris taquin "Il est trop tard pour ça. Tu peux plutôt venir prendre un café."
     "Je les laisse se chamailler. Derrière moi, Julian réclame déjà une revanche qu'Iris refuse avec beaucoup trop de satisfaction."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_7
     $ hideGroup()
     jump REPOS_TP

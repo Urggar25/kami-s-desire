@@ -154,9 +154,8 @@ label decouverte_gymnase:
 
     $ decouverte_gymnase = True
 
-    scene black
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
-    think "Un gymnase. Si on doit passer un mois ici, je suppose que c'est toujours mieux que de tourner en rond dans les couloirs."
+    elias "Mais c’est quoi ce réglage à la con ?!"
 
     call MAYBE_PLAY_SCRIPTED_DOOR("gymnase", "bg_gymnase") from _call_MAYBE_PLAY_SCRIPTED_DOOR_338
     scene bg_gymnase at adaptive_fullscreen with fade
@@ -185,13 +184,19 @@ label decouverte_gymnase:
     "Je pose les pieds sur le tapis. Elias manipule l'écran avec l'assurance de quelqu'un qui connaît parfaitement ce qu'il fait."
     noam hesitation "Dis, c'est normal qu'il y ait marqué « entraînement intensif » ?"
     elias surpris "Quoi ? Non, attends, bouge pas, je vais..."
-    "Le tapis démarre beaucoup trop vite. Je m'agrippe à la barre avant de perdre l'équilibre."
+    camera master at day1_polish_treadmill
+    play sound "audio/sfx_beep.mp3" volume 0.7
+    $ kd_queue_character_motion("elias", "surprise")
+    "Le tapis démarre beaucoup trop vite. Je m'agrippe à la barre."
     noam peur "ELIAS ! ARRÊTE CE TRUC !"
     elias panique "PUTAIN, MAIS OÙ IL EST, LE BOUTON ?!"
     "Il tape sur deux commandes sans succès, puis se penche sous la console. Je continue de courir sur place en essayant de ne pas me retrouver par terre."
     noam desespoir "IL EST JUSTE DEVANT TOI, LE GROS BOUTON ROUGE !"
     elias panique "AH, MERDE, OUAIS !"
-    "Il appuie sur l'arrêt d'urgence. Le tapis ralentit brutalement et je manque de basculer en avant."
+    camera master
+    with vpunch
+    play sound "audio/sfx_beep.mp3" volume 0.5
+    "Le tapis s'arrête. Je manque de basculer en avant."
     noam inquiet "T'aurais pu me tuer avec ton échauffement !"
     elias fatigue "Je sais, je sais ! Désolé, j'ai confondu les deux programmes. Je voulais juste te montrer comment ça marchait."
     "Je descends en gardant une main sur la barre. Elias me regarde, visiblement plus inquiet que moi maintenant que le danger est passé."
@@ -215,6 +220,8 @@ label decouverte_gymnase:
     elias rire "Voilà ! Et la prochaine fois, je touche plus aux tapis. Enfin... pas avant d'avoir lu la notice."
     "Je le quitte alors qu'il cherche déjà cette fameuse notice dans le tiroir. J'espère simplement que personne ne lui demandera une nouvelle démonstration avant qu'il l'ait trouvée."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_3
     $ hideGroup()
     jump GYMNASE_TP

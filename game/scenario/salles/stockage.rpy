@@ -121,7 +121,6 @@ label decouverte_stockage:
 
     $ decouverte_stockage = True
 
-    scene black
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
     think "J'imaginais une petite réserve, mais la porte de la salle de stockage est presque aussi large que celle d'un entrepôt."
 
@@ -148,7 +147,8 @@ label decouverte_stockage:
     call kd_play_character_intro("nyra") from _call_kd_intro_nyra_j1
     noam sourire "Je peux t'aider ?"
     nyra reflechit "Pourquoi pas. Tu peux regarder ce qu'il y a dans cette caisse et me dire combien de lampes tu trouves ?"
-    "Je soulève le couvercle. Plusieurs lampes sont rangées dans des compartiments en mousse."
+    "Je soulève le couvercle."
+    show screen day1_polish_readout(_("INVENTAIRE"), _("Lampes : 6"))
     noam neutre "Six. Et elles ont l'air toutes neuves."
     nyra raison "Six, d'accord. C'est ce que le terminal annonçait."
 
@@ -158,6 +158,7 @@ label decouverte_stockage:
     noam sourire "Au cas où il y ait une panne de courant."
     nyra neutre "D'accord. Mais il n'en restera que cinq pour les autres représentants et les salles techniques."
     noam desaccord "Bon... Je vais la reposer."
+    hide screen day1_polish_readout
     nyra sourire "C'est toi qui décides."
     noam taquin "Tu sais très bien ce que tu fais, là."
     nyra taquin "Je t'ai juste donné le nombre."
@@ -182,6 +183,8 @@ label decouverte_stockage:
     noam rire "Là, je reconnais que ça se tient."
     "Elle reprend son inventaire en me remerciant d'un signe de tête. Je quitte la réserve en faisant bien attention à ne rien emporter par erreur."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_9
     $ hideGroup()
     jump STOCKAGE_TP

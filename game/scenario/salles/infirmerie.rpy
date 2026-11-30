@@ -145,7 +145,6 @@ label decouverte_infirmerie:
 
     $ decouverte_infirmerie = True
 
-    scene black
     play music "music/bgm_cold_metadata.mp3" fadein 1.0
     think "Je préfère savoir où se trouve l'infirmerie avant que quelqu'un ait réellement besoin d'y venir."
 
@@ -176,17 +175,24 @@ label decouverte_infirmerie:
     noam hesitation "Et ça, c'est quoi ?"
     sael neutre "Des casiers mortuaires."
     noam surpris "Des... quoi ?"
-    "Je me rapproche pour lire les étiquettes. La première porte le nom d'Elias. La suivante, celui de Mara."
+    stop music fadeout 0.6
+    show screen day1_polish_readout(_("CASIERS MORTUAIRES"), _("Elias  /  Mara"))
+    pause 0.55
     noam inquiet "Sael, viens voir. Il y a les noms des représentants dessus."
     "Elle me rejoint, regarde les deux premiers casiers, puis passe au suivant. Cette fois, c'est mon prénom."
     noam peur "Attends. Ils ont vraiment mis mon nom sur un tiroir à cadavre ?"
-    "Sael ne répond pas. Elle parcourt le reste de la rangée, compte les compartiments du regard et s'arrête devant le dernier."
+    show screen day1_polish_readout(_("CASIER MORTUAIRE"), _("NOAM"), True)
+    pause 0.8
+    hide screen day1_polish_readout
+    "Sael ne répond pas. Elle compte les compartiments."
     noam inquiet "Dis quelque chose, parce que là, je commence sérieusement à flipper."
     sael mefiant "Douze."
     noam desaccord "J'ai vu qu'il y en avait douze. C'est justement ça le problème."
     "Sael saisit la poignée du casier portant mon nom. Avant que je puisse protester, elle le tire légèrement vers elle."
     noam peur "Hé ! Qu'est-ce que tu fais ?!"
-    "Le compartiment glisse dans un bruit métallique. Il est vide. Sael le referme, puis ouvre celui d'à côté."
+    play sound sfx_door volume 0.55
+    pause 0.55
+    "Il est vide. Sael le referme, puis ouvre celui d'à côté."
     noam inquiet "Tu peux m'expliquer pourquoi tu fais ça ?"
     sael raison "Je vérifie qu'ils sont vides."
     "Elle inspecte encore deux compartiments. Je la regarde faire, incapable de décider si son calme me rassure ou me fait encore plus peur."
@@ -204,7 +210,8 @@ label decouverte_infirmerie:
     noam inquiet "Tu penses qu'elle s'attend à ce qu'on se tue entre nous ?"
     sael reflechit "Je sais pas ce qu'elle attend. Et je vais pas inventer une réponse pour te rassurer."
 
-    "Elle revient vers l'armoire médicale, en sort quelques compresses et une bande, puis les dispose dans une petite pochette."
+    play music "music/bgm_cold_metadata.mp3" fadein 1.5
+    "Elle revient vers l'armoire médicale et prépare une petite pochette."
 
     noam reflexion "Tu fais quoi, maintenant ?"
     sael neutre "Une trousse. Si quelqu'un se blesse loin d'ici, on pourra au moins arrêter le sang."
@@ -219,6 +226,8 @@ label decouverte_infirmerie:
 
     "Je range la pochette. Sael retourne aux armoires, mais je la vois jeter un dernier coup d'œil à la morgue avant de reprendre son inventaire."
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_4
     $ hideGroup()
     jump INFIRMERIE_TP

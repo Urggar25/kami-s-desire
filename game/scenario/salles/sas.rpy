@@ -166,7 +166,6 @@ label decouverte_sas:
 
     $ decouverte_sas = True
 
-    scene black
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
     think "Si une navette doit nous apporter de la nourriture chaque semaine, elle passera forcément par le sas. Je veux au moins voir à quoi ressemble notre seule porte vers l'extérieur."
 
@@ -196,16 +195,25 @@ label decouverte_sas:
     mara taquin "Allez, fais pas ta chochotte. Tiens celui-là, je m'occupe du reste."
 
     "Je maintiens la commande. Mara en active une seconde. Une alarme sonore se déclenche aussitôt, accompagnée d'un message rouge sur le terminal."
-    play sound sfx_beep
+    show screen day1_polish_emergency(_("DÉPRESSURISATION EN COURS"))
+    play sound sfx_beep volume 0.85
+    with hpunch
     noam peur "DÉPRESSURISATION EN COURS ?! MARA, C'EST QUOI CE BORDEL ?!"
     mara stress "Hein ?! Mais non, c'est pas possible ! Lâche le bouton !"
-    "Je retire ma main. L'alarme continue de retentir tandis qu'un compte à rebours apparaît."
+    "Je retire ma main. Le compte à rebours continue."
+    play sound sfx_beep volume 0.75
     noam desespoir "ÇA S'ARRÊTE PAS !"
     mara colere "J'AI VU ! Pousse-toi, laisse-moi regarder !"
     "Mara frappe plusieurs fois sur l'écran. Le compte à rebours atteint zéro, puis disparaît brusquement."
-    "« SIMULATION TERMINÉE — AUCUNE DÉPRESSURISATION EFFECTUÉE »"
+    hide screen day1_polish_emergency
+    stop sound fadeout 0.15
+    show screen day1_polish_readout(_("SIMULATION TERMINÉE"), _("Aucune dépressurisation effectuée"))
+    pause 0.8
+    hide screen day1_polish_readout
 
-    "Il nous faut plusieurs secondes pour comprendre. Mara relit le message, puis commence à rire."
+    pause 0.5
+    $ kd_queue_character_motion("mara", "laugh")
+    "Mara relit le message, puis commence à rire."
     mara rire "Ah non, mais quelle bande de cons ! Ils ont mis un simulateur sur le même écran que les commandes !"
     noam desaccord "Tu trouves ça drôle ?! J'ai cru qu'on allait mourir !"
     mara rire "Bah oui, justement ! T'as vu ta tête ? On aurait dit que t'allais traverser le plafond !"
@@ -238,6 +246,8 @@ label decouverte_sas:
     noam taquin "Je dirai surtout que tu m'as presque fait faire une crise cardiaque."
     mara rire "Ça marche aussi !"
 
+    hide screen day1_polish_readout
+    hide screen day1_polish_emergency
     call CHECK_ALL_SALLES_VISITEES from _call_CHECK_ALL_SALLES_VISITEES_8
     $ hideGroup()
     jump LIVRAISON_TP
