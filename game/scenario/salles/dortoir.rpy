@@ -5,7 +5,7 @@ label DORTOIR_TP:
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_334
     scene bg_dortoir at adaptive_fullscreen
 
-    if current_scene_active in ("_2_ROUTE_CAFETERIA", "_3_ROUTE_CAFETERIA"):
+    if current_scene_active in ("_2_ROUTE_CAFETERIA", "_3_ROUTE_CAFETERIA", "_2_ROUTE_CHAMBRE_SOIR"):
         $ pnc_room = "pnc_dortoir"
         call screen pnc_dortoir()
         jump DORTOIR_TP
@@ -25,6 +25,9 @@ label DORTOIR_TP:
 label CHAMBRE_TP:
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_335
     scene bg_chambre at adaptive_fullscreen
+
+    if current_scene_active == "_2_ROUTE_CHAMBRE_SOIR":
+        jump _2_CHAMBRE_SOIR
 
     if current_scene_active in ("_2_ROUTE_CAFETERIA", "_3_ROUTE_CAFETERIA"):
         $ pnc_room = "pnc_chambre"
@@ -77,7 +80,7 @@ screen pnc_dortoir():
     else:
         add automatic_scene_lighting(room_interaction_layer(corridor_door_path, "dortoir", "art")) at (j10_heat if current_day == 10 else Transform())
 
-    if social_free_time_active():
+    if social_free_time_active() or current_scene_active == "_2_ROUTE_CHAMBRE_SOIR":
         $ chambre_door_path = "images/background/interact/dortoir/porte.png"
         imagebutton:
             idle room_interaction_null()

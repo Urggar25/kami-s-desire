@@ -1087,8 +1087,31 @@ label _2_GYMNASE:
 
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("elias", "noam", duration=.40)
-    elias joie "Tu sens ?! Ça, c'est le progrès ! Enfin... la douleur, c'est pas automatiquement du progrès. Mais tu t'es débrouillé !"
-    elias raison "Reviens de temps en temps. Avec de l'entraînement, on pourra même discuter pendant que tu pousses."
+    # Réactions uniquement : les résultats et les récompenses du minijeu restent inchangés.
+    if mg_was_success and mg_final_score >= 40:
+        $ kd_queue_character_motion("elias", "surprise")
+        elias joie "Ah ouais, Noam ! Je pensais pas que t'en ferais autant."
+        $ kd_direct.shot("reaction", "iris", duration=.35, hold=2)
+        iris surpris "Attends, t'en avais déjà fait avant ?"
+        noam sourire "Pas avec quelqu'un qui me crie dessus toutes les dix secondes."
+        iris sourire "Bon, c'était pas mal. Mais repose-toi avant de vouloir recommencer."
+        elias joie "Tu reviens quand tu veux !"
+    elif mg_was_success:
+        elias sourire "Ça va, t'as tenu ! La prochaine fois, essaie de garder le même rythme jusqu'au bout."
+        $ kd_direct.shot("medium", "iris", duration=.4, hold=2)
+        iris reflexion "Et respire, surtout. Je t'ai vu bloquer ta respiration."
+        noam inquiet "J'essayais déjà de pas lâcher la barre..."
+        elias raison "C'est normal. On reprendra plus doucement la prochaine fois."
+    else:
+        $ kd_direct.shot("medium", "elias", duration=.4, hold=2)
+        elias inquiet "Attends, attends, je la prends. Relâche tes mains."
+        play sound "audio/sfx_metal_clank.mp3" volume .35
+        $ kd_direct.shot("reaction", "iris", duration=.35, hold=2)
+        iris inquiet "Noam, t'as mal quelque part ? Aux épaules, au dos ?"
+        noam inquiet "Non, c'est juste que mes bras tremblent."
+        iris reflexion "D'accord. Assieds-toi un peu et bois. On va pas continuer comme ça."
+        elias gene "Désolé, j'aurais dû te faire commencer avec moins de poids."
+        noam neutre "Ça va, Elias. On réessaiera une autre fois."
 
     $ kd_direct.shot("medium", "iris", duration=.55, hold=3)
     iris determine "Ou tu viens ici simplement parce que tu as envie de casser quelque chose et qu'on préfère te laisser une barre."
@@ -1098,10 +1121,16 @@ label _2_GYMNASE:
 
     $ kd_direct.two_shot("noam", "elias", duration=.40)
     noam neutre "J'ai des bras en coton. On peut les échanger contre des neufs ?"
-    elias joie "Demain, tu vas découvrir des muscles dont tu ignorais l'existence !"
-    iris sourire "Et pas de plainte ce soir. Tu es entré de ton plein gré."
-    noam sourire "Tu m'as déjà condamné aux haltères avant que j'aie dit oui !"
-    elias rire "Regarde le positif : tu peux toujours marcher !"
+    if mg_was_success:
+        elias joie "Demain, tu vas découvrir des muscles dont tu ignorais l'existence !"
+        iris sourire "Et pas de plainte ce soir. Tu es entré de ton plein gré."
+        noam sourire "Tu m'as déjà condamné aux haltères avant que j'aie dit oui !"
+        elias rire "Regarde le positif : tu peux toujours marcher !"
+    else:
+        elias gene "Tu veux que je te rapporte une bouteille ?"
+        iris raison "Oui, fais ça. Et Noam, si t'as encore mal demain, tu passes me voir à l'infirmerie."
+        noam sourire "D'accord. Mais plus de sport aujourd'hui."
+        elias sourire "Promis."
     noam taquin "On en reparle quand j'essaierai de porter ma fourchette."
 
     $ kd_direct.shot("retreat", duration=.5, hold=0)
@@ -1215,12 +1244,18 @@ label _2_CAFETERIA_SOIR:
     pause .35
     hide screen day2_quick_vote_notes
 
+    # Retour manuel : les couloirs restent accessibles, seule la chambre termine la journée.
+    $ current_scene_active = "_2_ROUTE_CHAMBRE_SOIR"
+    $ corridor_current = "cafeteria"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_153
     scene couloir_cafeteria at adaptive_fullscreen with Dissolve(.3)
-    pause .25
-    call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_154
-    scene bg_dortoir at adaptive_fullscreen with Dissolve(.3)
-    pause .25
+    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    jump OPEN_CONCLAVE_MAP
+
+label _2_CHAMBRE_SOIR:
+    $ current_scene_active = None
+    $ pnc_room = None
+    stop music fadeout .5
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_155
     scene bg_chambre at adaptive_fullscreen with Dissolve(.3)
     pause .25

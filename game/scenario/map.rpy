@@ -182,30 +182,19 @@ init python:
                 )
             return False
 
-        if getattr(store, "current_scene_active", None) == "_2_ROUTE_GYMNASE":
-            if corridor_key == "cafeteria":
-                return (target_type, target_key) == ("corridor", "dortoir")
-            if corridor_key == "dortoir":
-                return target_type == "corridor" and target_key in ("cafeteria", "infirmerie")
-            if corridor_key == "infirmerie":
-                return (target_type, target_key) == ("room", "gymnase") or (target_type == "corridor" and target_key == "dortoir")
-            return False
+        # J2 : tous les liens physiques du plan sont autorisés. Les pièces
+        # restent filtrées par étape pour ne pas court-circuiter les scènes.
+        day2_destinations = {
+            "_2_ROUTE_CAFETERIA": ("cafeteria", "dortoir"),
+            "_2_ROUTE_OBSERVATION": ("cafeteria", "observation"),
+            "_2_ROUTE_GYMNASE": ("gymnase",),
+            "_2_ROUTE_CAFETERIA_SOIR": ("cafeteria",),
+            "_2_ROUTE_CHAMBRE_SOIR": ("dortoir",),
+        }
+        if stage in day2_destinations:
+            return target_type == "corridor" or (target_type == "room" and target_key in day2_destinations[stage])
 
-        if getattr(store, "current_scene_active", None) == "_2_ROUTE_CAFETERIA_SOIR":
-            if corridor_key == "infirmerie":
-                return (target_type, target_key) == ("corridor", "dortoir")
-            if corridor_key == "dortoir":
-                return target_type == "corridor" and target_key in ("infirmerie", "cafeteria")
-            if corridor_key == "cafeteria":
-                return (target_type, target_key) == ("room", "cafeteria") or (target_type == "corridor" and target_key == "dortoir")
-            return False
-
-        if getattr(store, "current_scene_active", None) == "_2_ROUTE_OBSERVATION":
-            return target_type == "corridor" or (
-                target_type == "room" and target_key in ("cafeteria", "observation")
-            )
-
-        if getattr(store, "current_scene_active", None) in ("_2_ROUTE_CAFETERIA", "_3_ROUTE_CAFETERIA"):
+        if stage == "_3_ROUTE_CAFETERIA":
             if corridor_key == "dortoir":
                 return (target_type, target_key) in (
                     ("room", "dortoir"),
@@ -612,7 +601,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                 text "OBJECTIF" size 18 color "#6FA6C6"
                 text ({"_16_ROUTE_CAFETERIA": "Chercher Kael à la cafétéria", "_16_ROUTE_STOCKAGE": "Rejoindre Nyra au stockage", "_16_ROUTE_KAEL": "Retourner dans la chambre", "_16_ROUTE_ARCHIVES": "Consulter son dossier aux archives"}[current_scene_active]) size 26 color "#A6D8FF"
 
-    elif current_scene_active == "_4_0_ROUTE_CHAMBRE_SOIR":
+    elif current_scene_active in ("_2_ROUTE_CHAMBRE_SOIR", "_4_0_ROUTE_CHAMBRE_SOIR"):
         frame:
             xalign 0.03
             yalign 0.97
@@ -623,7 +612,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                 text "OBJECTIF" size 18 color "#6FA6C6"
                 text "Rejoindre sa chambre" size 26 color "#A6D8FF"
 
-    elif current_scene_active in ("_4_0_ROUTE_CAFETERIA", "_6_0_1_ROUTE_CAFETERIA"):
+    elif current_scene_active in ("_2_ROUTE_CAFETERIA", "_4_0_ROUTE_CAFETERIA", "_6_0_1_ROUTE_CAFETERIA"):
         frame:
             xalign 0.03
             yalign 0.97
