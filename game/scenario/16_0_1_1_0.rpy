@@ -4,6 +4,7 @@ label _16_0_1_1_0_REVEIL_CHAMBRE:
     $ current_period = "Matin"
     $ current_day = 16
     $ noam_has_juliette_drawing = False
+    $ investigation_forget_j15()
 
     scene black with dissolve
     play sound "audio/sfx_heartbeat.mp3" fadein 0.8
@@ -21,33 +22,23 @@ label _16_0_1_1_0_REVEIL_CHAMBRE:
 
     "Je me redresse lentement et aussitôt une douleur sourde me traverse le crâne. Je ferme les yeux, une main contre mon front, puis j'essaie simplement de me rappeler comment je suis rentré ici."
 
-    noam inquiet "Hier soir..."
+    "Je prends ma tablette et vérifie l'heure. Le dernier message de Kael est toujours là, celui où il me disait qu'il était devant l'écran."
 
-    "La salle d'observation me revient. Les vidéos. La photo de Léa dans les mains de Kael. Puis l'enregistrement de ma propre chambre, avec Kael qui entre et repart avec le dessin de Juliette."
+    noam reflexion "Attends..."
 
-    noam reflexion "Après ça, je suis parti le chercher..."
+    "Je me souviens de la dispute dans le couloir. J'ai dit à Iris que je n'irais pas voter, puis j'ai ouvert la porte de la salle d'observation."
 
-    "Je me souviens du couloir. Je me souviens de l'avoir aperçu plus loin et de l'avoir appelé. Je me souviens même d'avoir accéléré pour le rattraper."
-    "Et ensuite, rien. Plus rien."
+    "J'essaie de me rappeler où était Kael quand je suis entré. Je n'arrive même pas à me souvenir de l'avoir vu."
 
-    noam hesitation "... Non."
+    noam inquiet "Qu'est-ce que j'ai foutu après ?"
 
-    "Je recommence à réflechir depuis le début, plus lentement, comme si j'avais simplement sauté une étape. La vidéo. Le dessin. Le couloir. Kael."
+    "Je regarde de nouveau la date sur la tablette. On est bien le seizième jour. J'ai encore mes vêtements de la veille, mais mes chaussures sont rangées à côté du lit."
 
-    noam inquiet "Je l'ai trouvé... Je sais que je l'ai trouvé. Je lui ai parlé."
-    think "Mais de quoi ...?"
+    "J'ai dû rentrer, me déchausser et me coucher. Je n'ai aucun souvenir d'avoir fait ça. Je ne sais même pas si j'ai mangé hier soir."
 
-    "J'en suis certain sans réussir à expliquer pourquoi. Il s'est passé quelque chose d'important, quelque chose qui devrait être juste là, à quelques secondes de portée, mais chaque fois que j'essaie de l'attraper, ma tête se vide complètement."
+    noam colere "Putain, c'est pas possible..."
 
-    noam colere "Allez... réfléchis."
-
-    "Je ferme les yeux plus fort, comme si ça pouvait aider. J'essaie de retrouver sa voix, l'endroit où on était, ce que je lui ai dit. Une image menace de revenir, puis disparaît avant même que je puisse la reconnaître."
-
-    noam colere "Putain !"
-    $ shake(7, 0.22)
-
-    "Je frappe du plat de la main contre le matelas. La douleur dans mon crâne pulse immédiatement plus fort et je regrette mon geste."
-    "Ce n'est pas un souvenir flou. Ce n'est pas le genre de soirée où tout finit par se mélanger avec la fatigue. C'est un trou net. Je sais ce qu'il y avait juste avant, je sais que quelque chose est venu après, mais entre les deux il n'y a absolument rien."
+    "Je reste assis quelques minutes, en essayant de retrouver ne serait-ce qu'un bout de la conversation que j'étais censé avoir avec Kael."
 
     "Je me lève et manque de perdre l'équilibre. En passant devant le miroir, je remarque seulement à quel point j'ai mauvaise mine : les yeux rouges, le visage tiré et cette expression d'idiot qui cherche une réponse sur son propre visage."
 
@@ -102,7 +93,7 @@ label _16_0_1_1_CAFETERIA_TENSION_ARRIVEE:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music "music/bgm_world_decline.mp3" fadein 2.0
 
-    "Je quitte les dortoirs en marchant moins vite que d'habitude. Ma tête s'est un peu calmée, mais le vide est toujours là, lourd, impossible à ignorer. À chaque fois que j'essaie de penser à Kael, je reviens exactement au même point : je l'ai cherché, je l'ai trouvé... et après, plus rien."
+    "Je quitte les dortoirs en marchant moins vite que d'habitude. Ma tête va un peu mieux, mais j'ai beau essayer, je n'arrive pas à me rappeler ce que j'ai fait après avoir ouvert la porte de l'Observation."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_99
     scene bg_cafeteria at adaptive_fullscreen with dissolve
@@ -246,132 +237,53 @@ label _16_0_1_1_CORRIDOR_KAEL:
 
     kael fatigue "Noam."
 
-    "Je me retourne. Kael est à quelques mètres, seul. Il a l'air encore plus fatigué que la veille et garde sa tablette serrée contre lui comme s'il craignait qu'on puisse la lui arracher."
+    "Je me retourne. Kael est à quelques mètres, seul. Il a les yeux rouges et tient sa tablette contre lui."
 
     $ showGroup([
         ("noam", "inquiet", 0.30),
         ("kael", "fatigue", 0.62),
     ])
 
-    noam surpris "Kael..."
-
-    "Je cherche instinctivement ce qui devrait venir après son nom. Une accusation, une question, n'importe quoi. Rien n'arrive assez clairement pour sortir."
-
-    kael fatigue "Qu'est-ce que tu veux encore ?"
-
-    "Je le fixe quelques secondes, déstabilisé par la question."
-
-    noam hesitation "Hein ? Je veux te parler de la vidéo."
-
-    kael inquietude "Encore ça ?! Tu veux que je..."
-
-    noam colere "Putain mais Kael, on te voit prendre ta propre photo. Celle dont tu jurais ne pas savoir où elle était passée."
-
+    noam surpris "Ah, justement, je voulais te voir."
+    kael fatigue "T'es rentré à quelle heure, hier ?"
+    noam hesitation "J'allais te demander la même chose."
+    kael inquietude "Comment ça ?"
+    noam fatigue "Je sais que je suis venu te retrouver, mais... Je me suis réveillé ce matin dans ma chambre et j'ai aucune idée de ce qu'on a fait."
+    kael surpris "Quoi ?"
+    noam inquiet "Je me souviens d'avoir ouvert la porte. C'est tout. Je me souviens même pas de t'avoir dit bonjour."
+    "Kael me regarde sans répondre. Il déverrouille sa tablette, puis la verrouille presque aussitôt."
+    kael inquietude "Attends. T'es sérieux ?"
+    noam agace "Bah oui ! Pourquoi je te raconterais ça ?"
+    kael fatigue "On a passé un bon moment devant le terminal. T'as même râlé parce que le café était froid."
+    noam surpris "On a trouvé ma... enfin, ta photo ?"
+    "Il jette un coup d'œil vers la caméra au-dessus de nous."
+    kael fatigue "J'ai retourné toute ma chambre hier soir. Elle est toujours pas là."
+    noam inquiet "Et les enregistrements ? On a trouvé quelque chose ?"
+    kael hesitation "J'ai essayé de rouvrir les fichiers ce matin. Les passages qu'on avait consultés ne sont plus accessibles."
+    noam desaccord "Encore ? Mais tu te rappelles de ce qu'il y avait dessus, toi !"
+    kael inquietude "Oui. Enfin, je crois. Mais là, tu viens de me dire que t'as oublié toute une après-midi."
+    noam agace "Ça veut pas dire que toi aussi !"
+    kael fatigue "J'en sais rien, Noam. J'ai pas dormi de la nuit, j'ai passé des heures à essayer de comprendre ce que j'avais vu et maintenant je peux même plus le vérifier."
+    noam colere "Mais tu peux me dire ce que c'était, au moins !"
     call cutin("kael") from _call_kd_cutin_16_kael
-    kael colere "Tu crois que je le sais pas ?! Tu crois que je ne m'en rappelle pas ?!"
-    kael fatigue "Hier, j'ai quitté la salle parce que je voulais retourner fouiller ma chambre. Tu es resté devant les écrans."
-    kael colere "J'ai tout fouillé ! TOUT ! Je ne l'ai pas retrouvé ! Où j'aurais bien pû la mettre hein ?"
-    kael triste "J'y ai passé toute la soirée..."
-
-    "Je secoue immédiatement la tête."
-
-    noam desaccord "Quoi ? Tu y as passé toute la soirée. Mais... On était ensemble hier soir !"
-
-    "Kael blanchit à vue d'oeil."
-
-    kael "Qu'est-ce que tu racconte ? J'ai fouillé ma chambre toute la soirée, je ne t'ai pas vu après avoir quitté la salle d'observation."
-
-    noam colere "Pourquoi tu le nies ?!"
-
-    kael fatigue "Où ?"
-
-    "La question me coupe net. Je sais que je l'ai trouvé. Je pourrais le jurer. Pourtant, dès que j'essaie de replacer un mur, une porte ou même sa position dans le couloir, tout se dérobe."
-
-    kael inquietude "Où est-ce que tu m'as vu, Noam ?"
-
-    noam colere "J'en sais rien ! C'était... C'était dans le couloir je crois !"
-
-    "Ma voix résonne dans le couloir. Kael jette immédiatement un regard vers les caméras au-dessus de nous, puis fait un pas plus près."
-
-    kael fatigue "Baisse d'un ton."
-
-    noam colere "Me demande pas de baisser d'un ton alors que tu viens de me dire que tu ne m'as pas vu alors qu'on s'est reparlé hier soir !"
-    noam triste "Putain, ça colle pas !"
-
-    kael triste "Je te dis seulement ce dont je me rappelle."
-
-    noam colere "J'ai regardé l'enregistrement de ma chambre. Tu étais dessus Kael, c'est toi qui a pris le dessin de Juliette !"
-    noam reflechit "Je me rappelle être sorti pour te chercher. Je me rappelle t'avoir trouvé..."
-
-    "Je m'arrête. Les derniers mots ont plus de mal à sortir."
-
-    noam inquiet "Et après... Plus rien, je n'ai plus aucun souvenir de ce qu'il s'est passé après ça !"
-
-    "Le silence change immédiatement entre nous. Kael ne semble pas soulagé. Au contraire, il recule légèrement et son regard devient plus méfiant."
-
-    kael fatigue "Rien du tout ?"
-
-    noam desaccord "Je me suis réveillé ce matin dans ma chambre. Je sais même pas comment je suis rentré."
-
-    kael fatigue "On ne sait même pas ce qui s'est passé. Et vu ce qu'on a découvert hier... Tu avais raison, vaut mieux pas en parler aux autres."
-
-    noam desaccord "Quel rapport avec les autres ?"
-
-    kael "Donc on me voit prendre la photo de ma sœur. Je m'en souviens pas. Et après, on me voit entrer chez toi pour prendre ton dessin. C'est ça ?"
-    kael triste "Pour l'instant, je me méfie de tout."
-
-    noam surpris "Hein ? De moi ?!"
-
-    kael fatigue "Tu viens de m'apprendre que tu as passé une partie de la soirée à me chercher et que tu ne te rappelles plus de ce qui s'est passé après m'avoir trouvé. Tu veux vraiment que je fasse comme si ça ne me posait aucune question ?"
-    kael reflexion "Ou du moins, de notre mémoire. Avec ce qu'on a vu hier, je ne fais plus confiance à mes souvenirs."
-
-    "La remarque me met en colère, surtout parce que je n'arrive pas à lui répondre honnêtement."
-
-    kael fatigue "Je ne t'accuse pas. J'essaie de te faire comprendre le problème. Hier encore, moi non plus je ne pensais pas avoir fait quoi que ce soit."
-    kael "Et... Disons que j'ai mes raisons de croire qu'il y a un problème bien plus grave."
-
-    noam "Quoi encore ?"
-
-    kael "Le vote d'hier a été validé, beaucoup plus d'informations sont accessibles. Pas tout, mais suffisamment pour consulter certaines données qui nous concernent directement."
-
-    "Je le regarde, je ne comprends pas où il veut en venir."
-
-    kael fatigue "Je te conseille d'aller consulter ton dossier médical. Je..."
-
-    noam surpris "Depuis quand j'ai un dossier médical ici ?!"
-
-    kael "Aucune idée, depuis qu'on est arrivés, j'imagine. J'ai vu qu'il était accessible en fouillant dans la salle des archives, alors... J'ai regardé."
-
-    "Il hésite à continuer. Son regard repart vers la caméra, puis revient sur moi."
-
-    kael fatigue "Il y a une mention que je ne comprends pas. Mais ça ne sert à rien de trop t'en dire. Va voir par toi-même."
-    kael fatigue "Je suis sérieux. Je veux pas te souffler ce que j'ai lu avant que tu regardes toi-même. Si tu trouves rien, tant mieux. Si tu trouves la même chose... Alors c'est sans doute plus grave que ce qu'on imagine."
-
-    "Je n'aime pas la manière dont il dit ça. Encore moins la peur qu'il essaie visiblement de cacher derrière son calme."
-
-    noam inquiet "Et tu comptes faire quoi, toi ?"
-
-    kael "Retourner dans ma chambre. J'ai vraiment envie de croiser personne."
-
-    noam desaccord "Nyra nous a dit que tu agissais bizarrement."
-
-    kael "Parce que tu crois que je peux faire comme si de rien n'était après avoir vu la vidéo d'hier ?!"
-    kael colere "C'est impossible. J'ai trop de questions en tête et aucune réponse !"
-
-    "Il me contourne sans attendre de réponse."
-
-    noam "Kael. Attends."
-
-    "Il s'arrête sans se retourner."
-
-    noam hesitation "Hier... tu es sûr que je ne suis jamais venu te parler ?"
-
-    kael fatigue "Si j'en crois mes souvenirs, je suis sûr. Mais je ne les crois plus, alors je ne sais pas."
-
-    "Il repart vers les dortoirs. Je le regarde s'éloigner jusqu'à ce qu'il disparaisse au prochain croisement."
-
-    think "Mon dossier médical, il est dans la salle des archives, c'est ça ?"
-    "Je n'ai aucune envie d'aller fouiller là-dedans. Ce qui suffit largement à me convaincre que je dois le faire."
+    kael colere "Pas ici !"
+    "Je regarde la caméra à mon tour. Kael baisse la voix."
+    kael fatigue "Je veux pas que tu repartes avec une version des faits que tu tiens uniquement de moi. Surtout si t'as vraiment oublié tout ça."
+    noam inquiet "Alors je fais quoi ?"
+    kael reflexion "T'as regardé le résultat du vote ?"
+    noam hesitation "Non. J'ai pas eu le temps."
+    kael calme "Il est passé. On a accès à plus de choses depuis hier. Ce matin, je suis allé voir aux Archives et j'ai trouvé mon dossier médical."
+    noam surpris "On a des dossiers médicaux ?"
+    kael fatigue "Apparemment. Il y a un truc dedans que je comprends pas. Regarde le tien, s'il te plaît. Je préfère que tu le voies sans que je te dise quoi chercher."
+    noam inquiet "Ça concerne ma mémoire ?"
+    kael fatigue "Je sais pas. C'est justement pour ça que je veux que tu ailles voir."
+    noam hesitation "Et toi ?"
+    kael triste "Je vais essayer de dormir un peu. Si t'arrives à lire quelque chose, viens me trouver."
+    "Il fait quelques pas vers le dortoir avant que je le rappelle."
+    noam inquiet "Kael ? C'est toi qui m'as ramené dans ma chambre ?"
+    kael fatigue "Non. Quand je suis parti de l'Observation, t'étais encore devant le terminal."
+    noam surpris "Ah..."
+    "Il repart. Je reste devant la caméra, avec encore moins de réponses qu'en sortant de ma chambre."
 
     $ hideGroup()
     call KD_ROUTE_J16_TOMAS from _call_optional_kd_route_j16_tomas
@@ -517,7 +429,7 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
     noam colere "Putain..."
 
     "Je repense au couloir de l'infirmerie, aux minutes que j'avais mises sur le compte de la chaleur. Puis à ce qui s'est passé chez Sael, à ce cri que personne d'autre n'avait entendu."
-    "Et hier, j'ai retrouvé Kael. Après ça, je n'arrive toujours pas à me rappeler ce qui s'est passé."
+    "Et hier, je suis entré dans la salle d'observation. Je ne sais même pas ce que Kael et moi avons regardé."
 
     sael inquiet "Mais... Qu'est-ce que ça veut dire ?"
 

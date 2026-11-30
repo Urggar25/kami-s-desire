@@ -249,7 +249,104 @@ label _15_0_1_1_0_ROUTE_KAEL:
     jump _15_0_1_1_0_RENCONTRE_KAEL
 
 
+# Montage subjectif : aucune réplique réelle ni progression des minijeux.
+# Les fragments ne sont pas des indices consultables dans l'historique.
+transform kd_j15_memory_blur(amount=20, shift=0, scale=1.06):
+    subpixel True
+    xalign 0.5 yalign 0.5
+    blur amount
+    zoom scale
+    xoffset shift
+    ease 0.32 xoffset (-shift) zoom (scale + 0.025)
+
+screen kd_j15_memory_montage():
+    modal True
+    zorder 950
+    default tick = 0
+
+    # 88 dixièmes de seconde, sans avance manuelle.
+    timer 0.10 repeat True action If(tick >= 87, Return(), SetScreenVariable("tick", tick + 1))
+    key "dismiss" action NullAction()
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()
+    key "skip" action NullAction()
+    key "fast_skip" action NullAction()
+    key "game_menu" action NullAction()
+    key "hide_windows" action NullAction()
+
+    add Solid("#080b11")
+    if tick < 58:
+        # Même composition qu'une scène normale, mais les plans se télescopent.
+        $ phase = (tick // 4) % 4
+        $ bg = ("bg_observation" if tick < 20 else ("bg_chambre" if tick < 34 else ("bg_cg041" if tick < 43 else "bg_observation")))
+        fixed:
+            xysize (1920, 1080)
+            at kd_j15_memory_blur(26 if tick < 43 else 32, 18 if phase % 2 else -18, 1.07)
+            add bg:
+                xysize (1920, 1080)
+                fit "cover"
+            if tick < 20 or tick >= 43:
+                add character_image("kael", ("neutre", "reflechit", "inquietude", "colere")[phase]):
+                    xalign 0.68 yalign 1.0
+                add character_image("noam", ("neutre", "hesitation", "inquiet", "colere")[phase]):
+                    xalign 0.30 yalign 1.0
+            # Imitation de la boîte de dialogue, avec des lignes illisibles.
+            frame:
+                xpos 95 ypos 825 xsize 1730 ysize 225
+                background Solid("#0b111de8")
+                add Solid("#68849c") xpos 20 ypos 12 xsize 190 ysize 5
+                add Solid("#9aabbc") xpos 24 ypos 50 xsize (1050 + phase * 105) ysize 17
+                add Solid("#8195a9") xpos 24 ypos 90 xsize (730 + phase * 125) ysize 14
+                add Solid("#52687c") xpos 24 ypos 133 xsize (440 + phase * 100) ysize 11
+        add Solid("#080d18") alpha (0.20 + 0.065 * phase)
+    elif tick < 65:
+        # Réutilisation du sourire existant, isolé et brouillé.
+        fixed:
+            xysize (1920, 1080)
+            at kd_j15_memory_blur(18, 8, 1.10)
+            add Solid("#030407")
+            add "images/effects/doppelganger_eyes.svg" at _doppel_eyes_reveal
+            add "images/effects/doppelganger_smile.svg" at _doppel_smile_reveal
+        add Solid("#05070b") alpha 0.35
+    elif tick < 70:
+        add Solid("#080b11")
+    elif tick < 74:
+        fixed:
+            xysize (1920, 1080)
+            at kd_j15_memory_blur(35, -22, 1.13)
+            add "bg_cg033":
+                xysize (1920, 1080)
+                fit "cover"
+        add Solid("#111522") alpha 0.42
+    else:
+        add Solid("#000000")
+
+
 label _15_0_1_1_0_RENCONTRE_KAEL:
+
+    # L'animation de porte a déjà été jouée par CORRIDOR_NAVIGATION.
+    # Le dernier souvenir de Noam est le franchissement du seuil.
+    $ current_period = "Après-midi"
+    $ renpy.block_rollback()
+    window hide
+    stop music fadeout 0.15
+    scene black
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 0.4
+    play sound "audio/sfx_gresillement.mp3" volume 0.5
+    call screen kd_j15_memory_montage
+    stop music fadeout 0.15
+    stop sound fadeout 0.1
+    scene black
+    $ investigation_forget_j15()
+    $ current_period = "Soir"
+    $ renpy.block_rollback()
+    call end_day("16") from _call_end_day_j15_memory
+    $ renpy.block_rollback()
+    jump _16_0_1_1_0_REVEIL_CHAMBRE
+
+
+# Ancien après-midi : conservé pour le travail de réminiscence, hors route normale.
+label _15_0_1_1_0_SOUVENIR_ARCHIVE:
 
     $ current_period = "Après-midi"
 

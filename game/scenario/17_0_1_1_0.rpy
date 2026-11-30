@@ -1094,7 +1094,7 @@ label _17_0_1_1_DANS_VENTILATION:
 
     "Le passage ne sert pas seulement à distribuer l'air. Il longe tout le secteur. Et surtout, il est assez grand pour qu'une personne puisse aller d'une chambre à l'autre sans jamais mettre un pied dans le couloir."
 
-    "Je repense immédiatement aux vidéos. Kael dans ma chambre. Sa photo disparue. Le dessin de Juliette."
+    "Je repense à mon dessin disparu, à la photo de Kael et à ma porte qui était pourtant verrouillée."
 
     noam panne "..."
 

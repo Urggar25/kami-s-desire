@@ -122,31 +122,37 @@ init python:
             "day": "J13", "origin": "COMPARAISON DU DESSIN", "status": "INEXPLIQUÉ",
         },
         "video_kael": {
+            "manual_only": True,
             "category": "evenements", "title": "VIDÉO DE KAEL — 21:17",
             "desc": "Une archive authentifiée montre Kael prenant la photo de Léa, ce qu'il nie avoir fait.",
             "day": "J8", "origin": "ARCHIVES CAMÉRA", "status": "CONTRADICTION",
         },
         "levres_kael": {
+            "manual_only": True,
             "category": "anomalies", "title": "MOUVEMENT DES LÈVRES",
             "desc": "Kael semble prononcer quelque chose juste avant de quitter la pièce. Peut-être « désolé ».",
             "day": "J8", "origin": "ANALYSE IMAGE PAR IMAGE", "status": "LECTURE INCERTAINE",
         },
         "video_noam": {
+            "manual_only": True,
             "category": "evenements", "title": "INTRUSION DANS LA CHAMBRE",
             "desc": "À 02:14, une personne ayant l'apparence de Kael entre chez Noam et prend le dessin.",
             "day": "J7–8", "origin": "ARCHIVES CAMÉRA", "status": "CONTRADICTION",
         },
         "hyp_trou_memoire": {
+            "manual_only": True,
             "category": "hypotheses", "title": "MÉMOIRE DE KAEL ALTÉRÉE",
             "desc": "Kael pourrait avoir agi sans conserver de souvenir accessible de ses gestes.",
             "day": "J15", "origin": "VIDÉO + TÉMOIGNAGE", "status": "NON CONFIRMÉ",
         },
         "hyp_video_falsifiee": {
+            "manual_only": True,
             "category": "hypotheses", "title": "VIDÉO FALSIFIÉE",
             "desc": "Les archives pourraient avoir été altérées sans laisser de trace détectable.",
             "day": "J15", "origin": "MÉTADONNÉES CAMÉRA", "status": "NON CONFIRMÉ",
         },
         "hyp_ressemblance_kael": {
+            "manual_only": True,
             "category": "hypotheses", "title": "QUELQU'UN RESSEMBLE À KAEL",
             "desc": "Une troisième possibilité existe : l'individu filmé pourrait ne pas être Kael.",
             "day": "J15", "origin": "RECOUPEMENT", "status": "NON CONFIRMÉ",
@@ -292,6 +298,16 @@ init python:
         except Exception:
             return False
 
+    def investigation_forget_j15():
+        # Les entrées appartiennent à l'après-midi effacé, pas au joueur.
+        erased = {"video_kael", "levres_kael", "video_noam", "hyp_trou_memoire",
+                  "hyp_video_falsifiee", "hyp_ressemblance_kael", "doppelganger"}
+        store.investigation_evidence = {k: v for k, v in store.investigation_evidence.items() if k not in erased}
+        store.investigation_links = [link for link in store.investigation_links if not erased.intersection(link)]
+        store.investigation_video_findings = {k: v for k, v in store.investigation_video_findings.items() if k not in ("kael_photo", "noam_room")}
+        if store.investigation_selected_id in erased:
+            store.investigation_selected_id = None
+
     def investigation_sync_legacy_save():
         if not investigation_story_available():
             return
@@ -301,6 +317,10 @@ init python:
             current = int(day_number())
         except Exception:
             current = 0
+
+        # Anciennes sauvegardes : l'après-midi du J15 a été effacé.
+        if current >= 16:
+            investigation_forget_j15()
 
         # Anciennes sauvegardes : Noam ne conserve pas cet indice du J15.
         store.investigation_evidence.pop("doppelganger", None)
