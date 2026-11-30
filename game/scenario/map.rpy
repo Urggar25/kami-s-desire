@@ -139,6 +139,11 @@ init python:
         return True
 
     def corridor_target_enabled(corridor_key, target_type, target_key):
+        stage = getattr(store, "current_scene_active", None)
+        if stage in ("_16_ROUTE_CAFETERIA", "_16_ROUTE_STOCKAGE", "_16_ROUTE_KAEL", "_16_ROUTE_ARCHIVES"):
+            destination = {"_16_ROUTE_CAFETERIA": "cafeteria", "_16_ROUTE_STOCKAGE": "stockage", "_16_ROUTE_KAEL": None, "_16_ROUTE_ARCHIVES": "archive"}[stage]
+            return target_type == "corridor" or (target_type == "room" and target_key == destination)
+
         if getattr(store, "current_scene_active", None) == "_15_0_1_1_0_ROUTE_CAFETERIA":
             return corridor_key == "dortoir" and (target_type, target_key) == ("corridor", "cafeteria")
 
@@ -237,6 +242,8 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
     $ corridor_heat = j10_heat_cafeteria if shown_corridor == "cafeteria" else j10_heat
     if current_day == 10:
         add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen, corridor_heat
+    elif current_scene_active == "_16_ROUTE_CAFETERIA":
+        add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen, j16_headache_pulse
     else:
         add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen
 
@@ -254,7 +261,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             focus_mask (interaction_path if current_day == 10 else True)
             xpos 0
             ypos 0
-            at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen])
+            at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen, j16_headache_pulse] if current_scene_active == "_16_ROUTE_CAFETERIA" else [cover_screen])
             sensitive target_enabled
             hovered SetVariable("corridor_ui_target", target_text if target_enabled else "Accès indisponible")
             unhovered SetVariable("corridor_ui_target", None)
@@ -336,6 +343,18 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Julian")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
+
+    # J16 : Julian reste facultatif, visible sur le chemin.
+    if shown_corridor == "dortoir" and current_scene_active == "_16_ROUTE_CAFETERIA" and not j16_julian_seen:
+        imagebutton:
+            idle Transform(character_image("julian", "sourire"), zoom=1.0)
+            hover Transform(character_image("julian", "inquiet"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Julian")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J16_JULIAN_WALK")
 
     # J15 : Elen est facultative avant l'arrivée au couloir de la cafétéria.
     if shown_corridor == "dortoir" and current_scene_active == "_15_0_1_1_0_ROUTE_CAFETERIA" and not j15_elen_route_seen:
@@ -545,6 +564,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                         size 20
                         color "#DCE8F7"
 
+    elif current_scene_active in ("_16_ROUTE_CAFETERIA", "_16_ROUTE_STOCKAGE", "_16_ROUTE_KAEL", "_16_ROUTE_ARCHIVES"):
+        frame:
+            xalign 0.03
+            yalign 0.97
+            background Solid("#0b1118d0")
+            padding (16, 12)
+            vbox:
+                spacing 5
+                text "OBJECTIF" size 18 color "#6FA6C6"
+                text ({"_16_ROUTE_CAFETERIA": "Chercher Kael à la cafétéria", "_16_ROUTE_STOCKAGE": "Rejoindre Nyra au stockage", "_16_ROUTE_KAEL": "Chercher Kael dans les dortoirs", "_16_ROUTE_ARCHIVES": "Consulter son dossier aux archives"}[current_scene_active]) size 26 color "#A6D8FF"
+
     elif current_scene_active == "_4_0_ROUTE_CHAMBRE_SOIR":
         frame:
             xalign 0.03
@@ -612,6 +642,10 @@ label CORRIDOR_NAVIGATION(start_corridor=None):
     if start_corridor is not None:
         $ corridor_current = start_corridor
         $ kd_corridor_visit_pending = True
+
+    if current_scene_active == "_16_ROUTE_KAEL" and corridor_current == "dortoir":
+        $ scripted_room_current = "couloir_dortoir"
+        return "j16_kael_arrival"
 
     $ corridor_ui_target = None
     $ _kd_corridor_encounter = kd_corridor_roll(corridor_current) if kd_corridor_visit_pending else None

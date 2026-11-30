@@ -1,305 +1,213 @@
-label _16_0_1_1_0_REVEIL_CHAMBRE:
+default j16_julian_seen = False
 
+transform j16_wake_look:
+    subpixel True
+    zoom 1.24
+    xalign 0.5 yalign 0.5
+    blur 22
+    ease 0.32 blur 8
+    ease 0.42 xalign 0.05
+    ease 0.60 xalign 0.95
+    ease 0.38 xalign 0.5 blur 0
+
+transform j16_headache_pulse:
+    blur 0
+    pause 1.25
+    ease 0.48 blur 11
+    ease 0.72 blur 2
+    pause 0.65
+    ease 0.45 blur 18
+    ease 0.85 blur 0
+    pause 2.8
+    repeat
+
+label _16_0_1_1_0_REVEIL_CHAMBRE:
     $ cafeteria_food_level = "low"
     $ current_period = "Matin"
     $ current_day = 16
     $ noam_has_juliette_drawing = False
+    $ j16_julian_seen = False
     $ investigation_forget_j15()
-
-    scene black with dissolve
-    play sound "audio/sfx_heartbeat.mp3" fadein 0.8
-    pause 1.0
-
-    "J'ouvre les yeux avec l'impression d'avoir dormi dix minutes et dix heures à la fois. Ma tête pèse une tonne, ma bouche est sèche et pendant quelques secondes je reste allongé sans même savoir pourquoi quelque chose me paraît aussi profondément anormal."
-
-    scene bg_chambre at adaptive_fullscreen with dissolve
+    window hide
+    scene black
+    play sound "audio/sfx_heartbeat.mp3" loop volume 0.65
     play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
-
-    noam panne "..."
-
-    "Je fixe le plafond en attendant que mon cerveau se remette en marche. La chambre est la même que d'habitude, mes affaires sont à leur place, la lumière passe entre les stores... pourtant cette sensation ne part pas."
-    "Il manque quelque chose. Pas un objet. Quelque chose dans ma tête."
-
-    "Je me redresse lentement et aussitôt une douleur sourde me traverse le crâne. Je ferme les yeux, une main contre mon front, puis j'essaie simplement de me rappeler comment je suis rentré ici."
-
-    "Je prends ma tablette et vérifie l'heure. Le dernier message de Kael est toujours là, celui où il me disait qu'il était devant l'écran."
-
-    noam reflexion "Attends..."
-
-    "Je me souviens de la dispute dans le couloir. J'ai dit à Iris que je n'irais pas voter, puis j'ai ouvert la porte de la salle d'observation."
-
-    "J'essaie de me rappeler où était Kael quand je suis entré. Je n'arrive même pas à me souvenir de l'avoir vu."
-
-    noam inquiet "Qu'est-ce que j'ai foutu après ?"
-
-    "Je regarde de nouveau la date sur la tablette. On est bien le seizième jour. J'ai encore mes vêtements de la veille, mais mes chaussures sont rangées à côté du lit."
-
-    "J'ai dû rentrer, me déchausser et me coucher. Je n'ai aucun souvenir d'avoir fait ça. Je ne sais même pas si j'ai mangé hier soir."
-
-    noam colere "Putain, c'est pas possible..."
-
-    "Je reste assis quelques minutes, en essayant de retrouver ne serait-ce qu'un bout de la conversation que j'étais censé avoir avec Kael."
-
-    "Je me lève et manque de perdre l'équilibre. En passant devant le miroir, je remarque seulement à quel point j'ai mauvaise mine : les yeux rouges, le visage tiré et cette expression d'idiot qui cherche une réponse sur son propre visage."
-
-    noam triste "Qu'est-ce qui s'est passé... ?"
-
+    scene bg_cg012 at adaptive_fullscreen, j16_wake_look
+    with vpunch
+    pause 1.8
+    window show
+    noam peur "Quoi ?!"
+    "Je me redresse d'un coup et manque de tomber du lit. Je regarde de chaque côté de moi, puis vers la porte. Je suis dans ma chambre."
+    noam inquiet "Mais... j'étais dans le couloir, là !"
+    "Je venais d'ouvrir la porte de l'Observation. Je devais retrouver Kael. J'en suis certain, c'était il y a quelques secondes."
+    $ j10_malaise_focus(0, 20, 0.30)
+    noam colere "Aïe... Putain !"
+    pause 0.45
+    $ j10_malaise_focus(20, 0, 1.4)
+    "J'appuie mes deux mains contre mes tempes. J'ai tellement mal que j'ai du mal à garder les yeux ouverts."
+    scene bg_chambre at adaptive_fullscreen with dissolve
+    "Mes chaussures sont au pied du lit. J'ai encore mes vêtements de la veille. Je regarde la porte, puis mon lit. Comment je suis arrivé là ?"
+    noam inquiet "Kael ?"
+    "Personne ne répond. Je reste assis au bord du lit, incapable de décider si je dois me lever ou attendre que ça passe."
+    stop sound fadeout 0.8
     play sound "audio/sfx_announce.mp3"
-    pause 1.0
     show screen kami_broadcast_ui
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-
-    kami "Bonjour, mes chers représentants. J'espère que cette nouvelle journée vous trouve dans une forme éclatante."
-
+    kami "Bonjour, mes chers représentants ! Bienvenue dans votre seizième journée au Conclave !"
+    noam peur "Seizième ?!"
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Enfin... certains plus que d'autres."
-
-    "Je relève immédiatement les yeux vers l'écran."
-
-    noam inquiet "..."
-
-    kami "Aucun vote n'est prévu aujourd'hui. Profitez-en pour vous reposer, discuter, réfléchir à vos merveilleux choix passés... ou simplement essayer de passer quelques heures sans vous accuser mutuellement de quelque chose."
-
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-
-    kami "Je sais, je sais. Je vous en demande beaucoup."
-
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-
-    kami "Bonne journée à tous."
-
+    kami "Pas de vote aujourd'hui ! Vous avez donc tout le loisir de profiter des merveilleux équipements mis à votre disposition."
+    kami "Et, si possible, de faire un peu moins de bruit dans les couloirs qu'hier. Bonne journée !"
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with dissolve
-
-    "L'écran s'éteint. Je reste encore quelques secondes devant lui, avec la désagréable impression que sa remarque m'était destinée sans pouvoir en être sûr."
-
-    noam reflexion "Kael..."
-
-    "Je pourrais aller le voir tout de suite. Une partie de moi en a envie. Une autre refuse de débarquer devant lui sans même savoir ce que j'ai fait ou dit la veille."
-    "La faim finit par trancher à ma place. Je n'ai presque rien dans le ventre et rester seul ici à forcer sur un souvenir qui ne revient pas ne m'avance à rien."
-
+    "Je saisis ma tablette et vérifie la date. Jour seize. Je regarde la date une deuxième fois."
+    noam inquiet "Non... Attends, c'est pas possible."
+    "Je cherche la conversation avec Kael. Il m'avait envoyé un message juste avant que je parte le retrouver."
+    call messenger_review("kael", "kael", "Relire les messages de Kael") from _call_j16_messenger_review
+    "Le dernier message est bien celui d'hier. Rien après. J'ai beau remonter la conversation, je ne trouve rien qui m'aide à comprendre comment j'ai passé le reste de la journée."
+    "Je voudrais rester au lit, mais si Kael est à la cafétéria, je pourrai enfin lui demander ce qu'on a fait."
+    noam fatigue "Faut que je le trouve."
     jump _16_0_1_1_CAFETERIA_TENSION
 
-
 label _16_0_1_1_CAFETERIA_TENSION:
-    call KD_ROUTE_J16_JULIAN from _call_optional_kd_route_j16_julian
-    # Navigation libre jusqu'à la destination de l'objectif.
-    call START_EXPLORATION_LIBRE("_16_0_1_1_CAFETERIA_TENSION_ARRIVEE", title="Rejoindre la cafétéria", destination_room="cafeteria") from _call_exploration__16_0_1_1_CAFETERIA_TENSION
+    $ current_scene_active = "_16_ROUTE_CAFETERIA"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_j16_exit_bed
+    scene couloir_dortoir at adaptive_fullscreen
+    "Je dois m'appuyer contre le mur dès que je sors de ma chambre. Je reste un moment comme ça, le temps que le couloir arrête de tourner."
+    call CORRIDOR_NAVIGATION("dortoir") from _call_j16_nav_cafeteria
+    $ current_scene_active = None
+    jump _16_0_1_1_CAFETERIA_TENSION_ARRIVEE
+
+label KD_ROUTE_J16_JULIAN_WALK:
+    $ j16_julian_seen = True
+    scene couloir_dortoir at adaptive_fullscreen
+    $ showGroup([("julian", "sourire", 0.65), ("noam", "fatigue", 0.30)])
+    julian sourire "Ah, Noam ! Je savais bien que tu finirais par sortir de ta chambre."
+    "Je retire ma main du mur. J'ai à peine le temps de faire un pas que je dois m'y appuyer de nouveau."
+    julian inquiet "Oh. Attends, t'as vraiment l'air mal. Tu veux que je t'emmène à l'infirmerie ?"
+    noam fatigue "Non, non. C'est juste ma tête."
+    julian sourire "Allons, je ne vais tout de même pas abandonner un homme en détresse au milieu d'un couloir. Allez, prends mon bras."
+    noam agace "Julian, j'arrive à marcher."
+    julian "Tu viens de te tenir au mur deux fois en dix secondes."
+    noam fatigue "Je vais à la cafétéria. Laisse-moi y aller, s'il te plaît."
+    julian hesitation "Bon... comme tu veux. Mais si tu tombes, je vais être obligé de te porter et franchement, ça m'arrange pas."
+    "Il me laisse passer. Je garde une main près du mur."
+    $ hideGroup()
+    return
 
 label _16_0_1_1_CAFETERIA_TENSION_ARRIVEE:
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_98
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    scene bg_cafeteria at adaptive_fullscreen
     play music "music/bgm_world_decline.mp3" fadein 2.0
-
-    "Je quitte les dortoirs en marchant moins vite que d'habitude. Ma tête va un peu mieux, mais j'ai beau essayer, je n'arrive pas à me rappeler ce que j'ai fait après avoir ouvert la porte de l'Observation."
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_99
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
-
-    "La cafétéria est déjà bien remplie quand j'arrive. Mara et Elias discutent près du buffet, Iris râle parce que quelqu'un a encore laissé une tasse vide sur la table et Elen essaie visiblement de convaincre Ryn de manger autre chose que du pain."
-    "Pendant quelques secondes, personne ne fait particulièrement attention à moi, et ça me va très bien."
-
+    "Je repère Elias près du buffet et plusieurs personnes autour d'une table. Je cherche Kael, mais je ne le vois nulle part."
     $ showGroup([
-        ("mara", "agace", 0.06),
-        ("iris", "neutre", 0.20),
-        ("lysa", "blase", 0.34),
-        ("elen", "joie", 0.48),
-        ("nyra", "neutre", 0.62),
-        ("ryn", "fatigue", 0.76),
+        ("mara", "agace", 0.06), ("iris", "neutre", 0.20),
+        ("lysa", "blase", 0.34), ("elen", "joie", 0.48),
+        ("nyra", "neutre", 0.62), ("ryn", "fatigue", 0.76),
         ("elias", "neutre", 0.90),
     ])
-
-    elen joie "Noam ! Il reste du café si tu veux. Enfin, je crois que c'est encore du café. Elias a dit qu'il était vraiment mauvais aujourd'hui."
-
-    elias fatigue "J'ai dit qu'il avait goût de flotte. C'est différent."
-
-    iris neutre "Non, pour une fois il a raison. Même moi j'arrive pas à finir le mien, et pourtant je suis prête à boire n'importe quoi le matin."
-
-    mara agace "Waouh. Iris qui abandonne avant la fin d'une plainte, ça par contre c'est inquiétant."
-
-    iris colere "Je peux reprendre si ça te manque."
-
-    "Je prends une tasse sans vraiment suivre la conversation et m'assois au bout de la table. Le bruit autour de moi devrait aider, mais il me donne surtout l'impression d'avoir la tête encore plus pleine."
-
-    lysa blase "T'as une sale tête."
-
-    noam desaccord "Merci."
-
-    lysa taquin "De rien. J'essayais de trouver une formulation douce, mais j'ai abandonné."
-
-    "Je porte la tasse à mes lèvres et réalise seulement à ce moment-là que je n'ai pas mis de sucre. Je la repose presque immédiatement."
-
-    iris inquiet "Attends... toi, tu bois jamais ton café comme ça."
-
-    noam hesitation "J'ai oublié."
-
-    mara agace "Bon, là ça devient grave. Quelqu'un appelle Sael, Noam a oublié son sucre."
-
-    elen inquiet "Non mais sérieusement, tu vas bien ?"
-
-    "Je relève les yeux. Cette fois, plusieurs personnes me regardent. Pas parce que j'ai fait une entrée dramatique ou parce que quelqu'un leur a raconté quoi que ce soit. Juste parce que je suis assis devant eux depuis deux minutes sans vraiment être là."
-
-    noam desaccord "J'ai mal dormi. C'est tout."
-
-    iris inquiet "Tu trembles un peu."
-
-    noam colere "J'ai dit que ça allait."
-
-    "Ma réponse part beaucoup plus sèchement que prévu. Iris se fige et je m'en veux immédiatement."
-
-    noam culpabilite "Désolé. C'était pas contre toi."
-
-    iris neutre "Ouais... j'avais compris."
-
-    "Elle retourne à son assiette sans insister. Les autres aussi font semblant de reprendre leur conversation, mais l'ambiance vient clairement de perdre quelque chose."
-
-    nyra reflexion "Quelqu'un a vu Kael depuis ce matin ? Il n'est pas venu manger."
-
-    "Je relève la tête avant même d'avoir le temps de faire semblant que ça ne m'intéresse pas."
-
-    noam inquiet "Il est où ?"
-
-    nyra neutre "Je l'ai croisé dans les dortoirs assez tôt. Il était devant sa chambre."
-
-    mara mefiant "Et ? Vu ta tête, y'a un 'mais'."
-
-    nyra "Il m'a demandé si j'avais vu quelqu'un entrer chez lui cette nuit. Ensuite, il a voulu savoir si les caméras fonctionnaient et qui pouvait consulter les enregistrements."
-
-    ryn fatigue "Ça lui ressemble pas."
-
-    nyra reflexion "Je lui ai proposé de regarder les relevés avec lui. Il n'a pas voulu."
-
-    elias inquiet "Il s'est fait voler autre chose ?"
-
-    nyra "Il ne m'a rien dit de plus. Il a même regardé deux fois derrière moi avant de fermer sa porte. Je l'ai laissé tranquille."
-
+    iris agace "Mais goûte ! C'est dégueulasse, même en mettant du sucre."
+    elias fatigue "Bah oui, ça a un goût de flotte."
+    "Elias tend pourtant la main vers la tasse d'Iris."
+    elias "Tu vas la finir ? Il ne faudrait pas le jeter."
+    iris surpris "T'es sérieux ? Tiens, prends-la."
+    "Mara m'aperçoit. Elle se penche vers Ryn et lui dit quelque chose que j'entends à peine."
+    mara mefiant "{size=-10}Il a fini par sortir, lui.{/size}"
+    ryn fatigue "{size=-10}Laisse tomber.{/size}"
+    elen joie "Salut Noam ! Tu veux du café ?"
+    noam fatigue "Ouais, merci. Kael est pas venu ?"
+    "Ryn repousse sa chaise et va déposer son assiette. Mara continue de manger sans me répondre."
+    "Je prends une tasse et m'assois au bout de la table. La place à côté de moi reste libre."
+    iris inquiet "Tu prends pas de sucre aujourd'hui ?"
+    noam hesitation "Ah... Si. J'ai oublié."
+    iris inquiet "T'as une sale tête. Tu veux que je regarde ?"
+    noam fatigue "C'est bon, j'ai juste mal à la tête."
+    lysa blase "Laisse-le, Iris."
+    "Je cherche le sucre, mais il est devant Mara. Elle le pousse vers Elen sans me regarder."
+    elen inquiet "Euh, tiens Noam."
+    noam "Merci."
+    "J'entends Ryn revenir derrière moi."
+    ryn agace "{size=-10}Et après ça revient comme si de rien n'était...{/size}"
+    noam agace "Tu parles de moi ?"
+    mara agace "T'as décidé hier que t'avais mieux à faire que voter avec nous. Fais ce que tu veux, maintenant."
+    iris colere "Mara, il vient d'arriver."
+    mara "Bah oui, aujourd'hui il a trouvé le temps."
+    "Je laisse ma tasse sur la table. J'ai envie de lui répondre, mais j'ai tellement mal au crâne que je renonce."
+    noam fatigue "Je cherche Kael. Quelqu'un l'a vu ?"
+    nyra reflexion "Je l'ai croisé tôt dans les dortoirs. Il m'a demandé si les caméras fonctionnaient et qui pouvait consulter les enregistrements. Il ne voulait pas que je l'aide."
+    noam inquiet "Il t'a dit pourquoi ?"
+    nyra "Non. Il a fermé sa porte. Je ne vais pas la forcer."
     call play_stat_dialogue("j16") from _call_play_stat_dialogue_15
-
-    mara mefiant "Super. Maintenant Kael vérifie tout le couloir avant de fermer sa porte. Il va finir par démonter sa chambre."
-
-    lysa blase "Je donne encore trois jours avant qu'on commence tous à dormir avec une chaise sous la poignée."
-
-    ryn desaccord "On peut pas le laisser tout vérifier dans son coin. Et si quelqu'un est réellement entré chez lui ?"
-
-    nyra raison "Ryn, je vais essayer de lui parler plus tard. Si on débarque tous devant sa chambre, il ne nous dira plus rien. Laissez-moi au moins lui demander s'il veut de l'aide."
-
-    "Je serre les doigts autour de ma tasse."
-
-    think "Il pense quoi, exactement ?"
-
-    "Une nouvelle fois, j'essaie de me rappeler ce qu'il s'est passé après l'avoir retrouvé hier. Une pression se forme derrière mes yeux, mais rien ne vient."
-
+    "J'essaie de me rappeler ce que j'ai fait après avoir ouvert la porte de l'Observation. Une douleur remonte derrière mes yeux."
+    $ j10_malaise_focus(0, 14, 0.30)
+    pause 0.35
+    $ j10_malaise_focus(14, 0, 0.9)
     elen inquiet "Noam ?"
-
-    noam colere "Quoi ?"
-
-    elen "Rien... Tu serres ta tasse super fort."
-
-    "Je desserre immédiatement les doigts."
-
-    noam hesitation "Je suis juste fatigué."
-
-    mara agace "Ouais, ça on avait compris."
-
-    noam colere "Alors arrêtez de me demander toutes les trente secondes si ça va !"
-
-    "Cette fois, le silence tombe franchement. Même Mara ne trouve rien à répondre tout de suite."
-
-    noam culpabilite "... Pardon."
-
-    "Je pousse ma chaise en arrière avant que quelqu'un puisse reprendre. J'ai à peine touché à mon petit-déjeuner."
-
-    iris inquiet "Tu vas où ?"
-
-    noam desaccord "Prendre l'air."
-
-    lysa blase "Dans une station spatiale. Excellent plan."
-
-    "Malgré moi, un souffle m'échappe presque comme un rire. Ça ne dure pas."
-
-    noam "Je reviens plus tard."
-
-    "Je quitte la cafétéria sans expliquer davantage. Je sens les regards dans mon dos jusqu'à ce que la porte se referme."
-
+    noam fatigue "Ça va... Désolé."
+    "Nyra regarde sa tablette et se lève."
+    nyra raison "Je vais au stockage. Goumi me donne des quantités qui ne correspondent pas à mes relevés. Noam, si tu as deux minutes, viens. J'aimerais que quelqu'un vérifie les chiffres avec moi."
+    noam hesitation "Maintenant ?"
+    nyra "Quand tu veux, mais avant midi. Je serai là-bas."
+    "Elle récupère sa tasse. Je bois une dernière gorgée et me lève à mon tour."
+    $ hideGroup()
+    $ current_scene_active = "_16_ROUTE_STOCKAGE"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_j16_exit_cafe
+    call CORRIDOR_NAVIGATION("cafeteria") from _call_j16_nav_stockage
+    $ current_scene_active = None
     call KD_EXTRA_J16_NYRA from _call_kd_extra_j16_nyra
+    "Je vais retourner du côté des dortoirs. Avec un peu de chance, Kael sera encore dans sa chambre."
+    $ current_scene_active = "_16_ROUTE_KAEL"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_sas") from _call_j16_exit_stockage
+    call CORRIDOR_NAVIGATION("sas") from _call_j16_nav_kael
+    $ current_scene_active = None
     jump _16_0_1_1_CORRIDOR_KAEL
 
-
 label _16_0_1_1_CORRIDOR_KAEL:
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_100
-    scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    scene couloir_dortoir at adaptive_fullscreen
     play music "music/bgm_fatal_assembly.mp3" fadein 1.5
-
-    "Je n'ai même pas décidé où aller quand une voix m'arrête derrière moi."
-
-    kael fatigue "Noam."
-
-    "Je me retourne. Kael est à quelques mètres, seul. Il a les yeux rouges et tient sa tablette contre lui."
-
-    $ showGroup([
-        ("noam", "inquiet", 0.30),
-        ("kael", "fatigue", 0.62),
-    ])
-
-    noam surpris "Ah, justement, je voulais te voir."
-    kael fatigue "T'es rentré à quelle heure, hier ?"
-    noam hesitation "J'allais te demander la même chose."
-    kael inquietude "Comment ça ?"
-    noam fatigue "Je sais que je suis venu te retrouver, mais... Je me suis réveillé ce matin dans ma chambre et j'ai aucune idée de ce qu'on a fait."
-    kael surpris "Quoi ?"
-    noam inquiet "Je me souviens d'avoir ouvert la porte. C'est tout. Je me souviens même pas de t'avoir dit bonjour."
-    "Kael me regarde sans répondre. Il déverrouille sa tablette, puis la verrouille presque aussitôt."
-    kael inquietude "Attends. T'es sérieux ?"
-    noam agace "Bah oui ! Pourquoi je te raconterais ça ?"
-    kael fatigue "On a passé un bon moment devant le terminal. T'as même râlé parce que le café était froid."
-    noam surpris "On a trouvé ma... enfin, ta photo ?"
-    "Il jette un coup d'œil vers la caméra au-dessus de nous."
-    kael fatigue "J'ai retourné toute ma chambre hier soir. Elle est toujours pas là."
-    noam inquiet "Et les enregistrements ? On a trouvé quelque chose ?"
-    kael hesitation "J'ai essayé de rouvrir les fichiers ce matin. Les passages qu'on avait consultés ne sont plus accessibles."
-    noam desaccord "Encore ? Mais tu te rappelles de ce qu'il y avait dessus, toi !"
-    kael inquietude "Oui. Enfin, je crois. Mais là, tu viens de me dire que t'as oublié toute une après-midi."
-    noam agace "Ça veut pas dire que toi aussi !"
-    kael fatigue "J'en sais rien, Noam. J'ai pas dormi de la nuit, j'ai passé des heures à essayer de comprendre ce que j'avais vu et maintenant je peux même plus le vérifier."
-    noam colere "Mais tu peux me dire ce que c'était, au moins !"
+    kael fatigue "Noam ?"
+    $ showGroup([("noam", "inquiet", 0.30), ("kael", "fatigue", 0.62)])
+    noam inquiet "Ah putain, enfin ! Dis-moi, je suis rentré à quelle heure hier ?"
+    kael inquietude "Comment je suis censé savoir ça ?"
+    noam fatigue "Je me suis réveillé ce matin et je te jure que j'ai aucun souvenir d'hier après-midi. Je me souviens d'avoir ouvert la porte de l'Observation et après... rien."
+    "Kael me dévisage. Il ouvre la bouche, puis regarde sa tablette."
+    kael reflexion "Attends... Ça aurait un rapport avec ça ?"
+    noam inquiet "Avec quoi ?"
+    kael fatigue "Non, rien. T'es sûr que tu te souviens vraiment de rien ?"
+    noam colere "Mais oui ! Dis-moi ce qu'on a fait ! On a regardé les caméras ?"
+    kael inquietude "Les enregistrements ne sont plus accessibles. J'ai essayé de les rouvrir ce matin."
+    noam surpris "Et ce qu'il y avait dessus ?"
+    kael fatigue "Je vais pas te raconter ça ici."
+    noam agace "Alors on va ailleurs !"
+    kael "Non. Écoute, j'ai besoin de vérifier un truc avant de t'en parler."
+    noam colere "Tu me dis qu'on a vu quelque chose, que les images ont disparu et maintenant tu refuses de m'expliquer ? Tu te rends compte de ce que tu me demandes ?!"
+    kael fatigue "Arrête de crier, s'il te plaît."
+    think "Il sait quelque chose. Pourquoi il veut pas me le dire ?"
+    call refutation_run("j16_kael_memory") from _call_refutation_j16_kael_memory
     call cutin("kael") from _call_kd_cutin_16_kael
-    kael colere "Pas ici !"
-    "Je regarde la caméra à mon tour. Kael baisse la voix."
-    kael fatigue "Je veux pas que tu repartes avec une version des faits que tu tiens uniquement de moi. Surtout si t'as vraiment oublié tout ça."
-    noam inquiet "Alors je fais quoi ?"
-    kael reflexion "T'as regardé le résultat du vote ?"
-    noam hesitation "Non. J'ai pas eu le temps."
-    kael calme "Il est passé. On a accès à plus de choses depuis hier. Ce matin, je suis allé voir aux Archives et j'ai trouvé mon dossier médical."
-    noam surpris "On a des dossiers médicaux ?"
-    kael fatigue "Apparemment. Il y a un truc dedans que je comprends pas. Regarde le tien, s'il te plaît. Je préfère que tu le voies sans que je te dise quoi chercher."
-    noam inquiet "Ça concerne ma mémoire ?"
-    kael fatigue "Je sais pas. C'est justement pour ça que je veux que tu ailles voir."
-    noam hesitation "Et toi ?"
-    kael triste "Je vais essayer de dormir un peu. Si t'arrives à lire quelque chose, viens me trouver."
-    "Il fait quelques pas vers le dortoir avant que je le rappelle."
-    noam inquiet "Kael ? C'est toi qui m'as ramené dans ma chambre ?"
-    kael fatigue "Non. Quand je suis parti de l'Observation, t'étais encore devant le terminal."
-    noam surpris "Ah..."
-    "Il repart. Je reste devant la caméra, avec encore moins de réponses qu'en sortant de ma chambre."
-
+    kael colere "Le vote d'hier a été adopté ! Tu n'étais pas là, mais les accès ont changé. J'ai trouvé des trucs dans les Archives que je pouvais pas consulter avant."
+    noam surpris "Quoi ?"
+    kael fatigue "Ton dossier médical. Va le lire. Je suis allé voir le mien ce matin et il y a une référence bizarre. Je veux savoir si tu as la même."
+    noam inquiet "Et si j'ai rien ?"
+    kael "Alors on cherchera autre chose. Mais regarde avant de revenir me voir."
+    noam fatigue "Kael... C'est toi qui m'as ramené dans ma chambre ?"
+    kael "Non. Quand je suis parti de l'Observation, t'étais encore devant le terminal."
+    "Il s'éloigne vers les chambres. Je le laisse partir, même si j'ai toujours envie de le rattraper."
     $ hideGroup()
-    call KD_ROUTE_J16_TOMAS from _call_optional_kd_route_j16_tomas
-    call OFFER_DAILY_EXPLORATION(
-        "_16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER", 2,
-        ["archive", "cafeteria", "maintenance"],
-        _("Rejoindre les archives"), "archive"
-    ) from _call_offer_exploration_j16
+    $ current_scene_active = "_16_ROUTE_ARCHIVES"
+    call CORRIDOR_NAVIGATION("dortoir") from _call_j16_nav_archives
+    $ current_scene_active = None
+    jump _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER
 
 
 label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
 
     $ current_period = "Après-midi"
 
-    call MAYBE_PLAY_SCRIPTED_DOOR("archive", "bg_archive") from _call_MAYBE_PLAY_SCRIPTED_DOOR_101
-    scene bg_archive at adaptive_fullscreen with dissolve
+    scene bg_archive at adaptive_fullscreen
     play music "music/bgm_cold_metadata.mp3" fadein 2.0
 
     "Les Archives sont presque vides à cette heure-ci. Je croise seulement deux terminaux allumés au fond de la salle et personne devant les rayonnages principaux."
@@ -385,7 +293,7 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
     noam "Non. C'est lui qui m'a dit de regarder mon dossier. J'ai pas tout compris mais il semblait avoir trouvé un truc bizarre dedans."
     noam reflechit "Alors ça doit être ça..."
 
-    sael "Donc ça fait trois. Raaah, faut vraiment trouver ce que ça veut dire !"
+    sael "Deux, alors. Peut-être trois. Bon, viens m'aider, on va bien finir par trouver."
 
     "Elle tourne encore quelques pages. Une première fois trop vite, puis elle revient en arrière."
 
@@ -433,14 +341,10 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
 
     sael inquiet "Mais... Qu'est-ce que ça veut dire ?"
 
-    $ horror_audio_cut(duration=0.34, restore_volume=0.72)
-    play sound "audio/sfx_glitch.mp3" volume 0.7
-    with signal_stutter
-
-    "Le terminal derrière nous émet soudain un grésillement. Quand je me retourne, mon dossier est toujours ouvert, mais la ligne M16 n'est plus visible à l'écran."
-
-    sael mefiant "Pourquoi diable il y a écrit Accès mnésique ?!"
-    sael colere "Qu'est-ce que c'est sensé vouloir dire..."
+    "Je retourne devant le terminal et montre à Sael les deux dates. La référence M16 est toujours affichée."
+    sael mefiant "Accès mnésique... Attends, toi aussi t'as eu un problème de mémoire ?"
+    noam inquiet "Hier. Je me rappelle même pas être rentré dans ma chambre."
+    sael inquiet "Mais... Pourquoi on nous a rien dit ?!"
 
     noam colere "Qu'on nous a trifouillé la mémoire !"
 

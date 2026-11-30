@@ -111,6 +111,21 @@ init python:
         renpy.restart_interaction()
         return True
 
+    def messenger_begin_review(thread_id, contact_id, objective_text):
+        history = list((getattr(store, "messenger_threads", {}) or {}).get(thread_id, []) or [])
+        if not history:
+            return False
+        store.messenger_active_thread = thread_id
+        store.messenger_active_contact = contact_id
+        store.messenger_active_start = 0
+        store.messenger_active_end = len(history)
+        store.messenger_revealed_count = len(history)
+        store.messenger_scroll_y = ui.adjustment()
+        store.messenger_scroll_pending = True
+        store.messenger_objective_text = objective_text
+        store.messenger_objective_active = True
+        return True
+
     def messenger_visible_messages():
         thread_id = getattr(store, "messenger_active_thread", None)
         if not thread_id:
@@ -383,5 +398,10 @@ screen messenger_conversation():
 label messenger_play(thread_id, contact_id, messages, objective_text="Consulter les messages", notify=True):
     $ _messenger_started = messenger_begin(thread_id, contact_id, messages, objective_text, notify)
     if _messenger_started:
+        call screen messenger_objective_gate
+    return
+
+label messenger_review(thread_id, contact_id, objective_text="Relire les messages"):
+    if messenger_begin_review(thread_id, contact_id, objective_text):
         call screen messenger_objective_gate
     return

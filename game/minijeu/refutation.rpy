@@ -280,7 +280,7 @@ init -1 python:
                         self.lives = 0
                         renpy.sound.play("audio/sfx_interrupt_impact.wav", channel="kd_fx")
                     if self.line_t >= self.line_time + 0.9:
-                        self.result = ("failure", "reglement_conclave")
+                        self.result = ("failure", self.data.get("enemy_fragment_id", "reglement_conclave"))
                         return self.result
                     return None
                 if self.line_t >= self.line_time:
@@ -675,13 +675,13 @@ screen refutation_screen(refutation_id):
                 xsize 1100
                 ysize 260
                 padding (52, 38)
-                text _("Tu ne peux pas me cacher ça."):
+                text data.get("enemy_line_prefix", _("Tu ne peux pas me cacher ça.")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 54
                     color "#ffffff"
                     xpos 0
                     ypos 0
-                text (_("Tu dois me le dire") + " !"):
+                text (data.get("enemy_line_fault", _("Tu dois me le dire")) + " !"):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 54
                     color RF_RED
@@ -815,7 +815,7 @@ screen refutation_screen(refutation_id):
                     kerning 10
                     outlines [(4, RF_CYAN, 0, 0)]
                     xalign 0.5
-                text (_("Écoute Kami. Brise les pensées parasites en cliquant dessus.") if data.get("parasite_thoughts") else _("Réfute une affirmation ou confirme-la avec une preuve.") if data.get("confirmations") else _("Trouve la faille. Injecte le bon fragment.")):
+                text (data.get("parasite_instruction", _("Écoute Kami. Brise les pensées parasites en cliquant dessus.")) if data.get("parasite_thoughts") else _("Réfute une affirmation ou confirme-la avec une preuve.") if data.get("confirmations") else _("Trouve la faille. Injecte le bon fragment.")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 34
                     color RF_AMBER
@@ -873,7 +873,7 @@ screen refutation_screen(refutation_id):
             xsize 500
             padding (24, 14)
             vbox:
-                text _("KAMI // ARGUMENT"):
+                text (data.get("enemy_name", "KAMI") + " // " + _("ARGUMENT")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 24
                     color RF_KAMI
@@ -900,12 +900,12 @@ screen refutation_screen(refutation_id):
                 xalign 0.42
                 ypos 535
                 padding (38, 18)
-                text _("RÉFUTATION — KAMI"):
+                text (_("RÉFUTATION") + " — " + data.get("enemy_name", "KAMI")):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 64
                     color RF_KAMI
             if rf.line_t >= rf.line_time:
-                text _("KAMI REMPORTE LE DÉBAT"):
+                text (data.get("enemy_name", "KAMI") + " " + _("REMPORTE LE DÉBAT")):
                     xalign 0.5
                     ypos 625
                     font "fonts/Rajdhani-SemiBold.ttf"

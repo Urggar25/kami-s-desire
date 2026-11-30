@@ -211,7 +211,7 @@ label _15_0_1_1_0_COULOIR:
 
     "Ma tablette vibre dans ma poche."
     call messenger_play("kael", "kael", [
-        ("kael", "Je suis devant l'écran."),
+        ("kael", "Je suis déjà dans la salle d'observation. C'est quoi le bordel ? Il y a un problème ?"),
     ], objective_text="Lire le message de Kael") from _call_messenger_j15_kael_couloir
     "Je range ma tablette et relève la tête. Je pourrais suivre les autres et aller voter. Kael n'aurait qu'à m'attendre, ou à se débrouiller sans moi."
 

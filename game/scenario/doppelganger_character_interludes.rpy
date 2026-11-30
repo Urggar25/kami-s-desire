@@ -46,28 +46,28 @@ label KD_EXTRA_J13_LYSA:
     return
 
 label KD_EXTRA_J16_NYRA:
-    scene bg_stockage at adaptive_fullscreen with dissolve
+    scene bg_stockage at adaptive_fullscreen
     $ showGroup([("nyra", "reflexion", 0.35), ("noam", "fatigue", 0.65)])
-    "En passant par le stockage, je trouve Nyra devant un terminal. Elle compare deux relevés en pointant chaque ligne du doigt."
-    noam "Encore un inventaire ?"
-    nyra raison "Regarde ça. J'ai comparé ce qui sort du stockage avec les repas distribués, et il manque des rations."
-    noam reflexion "On mange plus que prévu ?"
-    nyra "Pas seulement une fois. Les écarts reviennent régulièrement, en dehors des repas. Je veux savoir si quelqu'un se sert ou si le relevé est faux."
-    noam "Tu sais qui ?"
-    nyra "Non. J'ai une estimation de ce qui manque chaque jour, c'est tout."
-    noam "Et tu comptes faire quoi ?"
-    nyra determine "Je vais reprendre les horaires. Si tu vois quelqu'un prendre des portions supplémentaires, ne lui dis rien sur le moment. Préviens-moi."
-    noam "Attends, tu vas quand même pas faire surveiller les gens pour quelques biscuits ?"
-    nyra colere "Je ne vais sanctionner personne, Noam."
-    noam desaccord "Je sais bien. Mais là, tu viens quand même de me demander de te rapporter ce que les gens mangent."
-    nyra raison "D'accord, oublie ça. Je vais terminer mes vérifications toute seule."
-    "Elle fait défiler les dates sur l'écran."
-    nyra raison "On est douze et on dépend de ces livraisons. Si quelqu'un a besoin de manger davantage, je peux aussi m'arranger pour qu'on lui prévoie une portion. Mais il faut que je le sache."
-    noam reflexion "Ça pourrait être plusieurs personnes."
-    nyra "Oui. Et tu as raison, j'ai peut-être supposé trop vite que c'était une seule personne."
-    noam "Tu veux de l'aide ?"
-    nyra neutre "Pas pour l'instant, merci. Et garde ça pour toi, s'il te plaît. J'ai pas envie que Mara commence à interroger tout le monde à table."
-    "Elle revient à son relevé avant même que j'aie répondu."
+    "Nyra est penchée sur le terminal. Elle me fait signe de venir regarder."
+    nyra raison "Regarde la colonne de droite. J'ai repris les registres de la livraison d'hier : on est censés avoir de quoi tenir toute la semaine. Sauf que les quantités baissent beaucoup plus vite que prévu."
+    noam fatigue "On est douze. C'est pas évident de prévoir exactement ce qu'on mange."
+    nyra "Justement, Kami a noté nos habitudes alimentaires. Elle sait même combien de portions on prend d'habitude. Et les quantités livrées en tiennent compte."
+    noam "Ah bon ?"
+    nyra raison "Oui. Elle a prévu deux fois plus de nourriture pour Elen que pour chacun des autres."
+    noam surpris "Deux fois ?!"
+    nyra neutre "Deux fois. J'ai vérifié. Je ne sais pas comment elle fait, mais elle mange tout."
+    "Nyra fait défiler les relevés. Elle revient deux fois sur la même ligne."
+    nyra reflexion "Même en comptant les portions supplémentaires, je n'arrive pas à retrouver ce qui manque. Et ça ne correspond pas à un seul repas."
+    noam inquiet "Quelqu'un pourrait garder des trucs dans sa chambre."
+    nyra "Oui. Mais ça devrait apparaître dans les sorties. Je vais recompter les stocks moi-même."
+    noam hesitation "Tu veux que je t'aide à compter ?"
+    nyra raison "Non, ça ira. T'as l'air de tenir debout par miracle. Si tu vois quelqu'un repartir avec des provisions, dis-le-moi, mais ne va pas l'accuser."
+    "Elle revient au terminal. Je repense au sac qu'on m'a laissé hier matin."
+    noam fatigue "Au fait... on m'a déposé un sac de nourriture devant ma porte hier. Je sais pas qui."
+    nyra surpris "Un sac entier ?"
+    noam "Oui, de quoi tenir plusieurs jours."
+    nyra reflexion "D'accord. Ça peut expliquer une partie des écarts. Je vais le noter. Si tu apprends qui te l'a apporté, préviens-moi."
+    noam "Ouais."
     $ hideGroup()
     return
 
