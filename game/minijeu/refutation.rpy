@@ -572,7 +572,11 @@ screen refutation_screen(refutation_id):
         # afficher son écran de diffusion plutôt qu'une image inexistante.
         for index, entry in enumerate(data["statements"]):
             if rf.line == index and rf.intro <= 0:
-                if entry[0] == "kami":
+                if rf.enemy_counter_active() and data.get("enemy_speaker"):
+                    add Transform(character_image(data["enemy_speaker"], data.get("enemy_expression", "colere")), zoom=1.5) at rf_speaker_in:
+                        xpos 1060
+                        ypos -10
+                elif entry[0] == "kami":
                     add Transform(("bg_diffusion_" + entry[1]) if renpy.has_image("bg_diffusion_" + entry[1]) else "bg_diffusion_professeur", zoom=0.55) at rf_speaker_in:
                         xpos 1050
                         ypos 110

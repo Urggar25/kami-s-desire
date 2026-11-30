@@ -63,6 +63,7 @@ label _16_0_1_1_0_REVEIL_CHAMBRE:
     "Je saisis ma tablette et vérifie la date. Jour seize. Je regarde la date une deuxième fois."
     noam inquiet "Non... Attends, c'est pas possible."
     "Je cherche la conversation avec Kael. Il m'avait envoyé un message juste avant que je parte le retrouver."
+    $ j15_restore_kael_history()
     call messenger_review("kael", "kael", "Relire les messages de Kael") from _call_j16_messenger_review
     "Le dernier message est bien celui d'hier. Rien après. J'ai beau remonter la conversation, je ne trouve rien qui m'aide à comprendre comment j'ai passé le reste de la journée."
     "Je voudrais rester au lit, mais si Kael est à la cafétéria, je pourrai enfin lui demander ce qu'on a fait."
@@ -188,7 +189,7 @@ label _16_0_1_1_CORRIDOR_KAEL:
     think "Il sait quelque chose. Pourquoi il veut pas me le dire ?"
     call refutation_run("j16_kael_memory") from _call_refutation_j16_kael_memory
     call cutin("kael") from _call_kd_cutin_16_kael
-    kael colere "Le vote d'hier a été adopté ! Tu n'étais pas là, mais les accès ont changé. J'ai trouvé des trucs dans les Archives que je pouvais pas consulter avant."
+    kael colere "Le vote d'hier a été adopté ! Tu n'étais pas là, mais les accès ont changé. J'ai trouvé des trucs dans les Archives que je pouvais pas consulter avant. Ça ne prouve pas ce qui t'est arrivé, mais arrête de dire qu'on n'a aucune piste."
     noam surpris "Quoi ?"
     kael fatigue "Ton dossier médical. Va le lire. Je suis allé voir le mien ce matin et il y a une référence bizarre. Je veux savoir si tu as la même."
     noam inquiet "Et si j'ai rien ?"

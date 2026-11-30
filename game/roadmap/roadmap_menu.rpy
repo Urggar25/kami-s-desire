@@ -2039,6 +2039,8 @@ init -2 python:
             return "roadmap_resume_day3_debate"
         if node_id == "split_day_5":
             return "roadmap_resume_day5_choice"
+        if node_id == "critical_choice_j15_vote":
+            return "roadmap_resume_j15_choice"
         return label
 
     def roadmap_jump_to_node(node_id):
@@ -2549,3 +2551,13 @@ style roadmap_legend_text:
     font "fonts/Barlow-Light.ttf"
     size 18
     color "#7f9dad"
+
+# Rejouer le choix du J15 avec sa scène et ses messages, pas sur un écran vide.
+label roadmap_resume_j15_choice:
+    $ j15_restore_kael_history()
+    $ corridor_current = "cafeteria"
+    $ scripted_room_current = "couloir_cafeteria"
+    scene couloir_cafeteria at adaptive_fullscreen
+    play music "audio/music/bgm_tense_meeting.mp3" fadein 1.0
+    $ showGroup([("mara", "agace", 0.12), ("iris", "inquiet", 0.30), ("nyra", "raison", 0.52), ("ryn", "colere", 0.72), ("tomas", "raison", 0.89)])
+    jump _15_0_1_1_0_CHOIX_VOTE

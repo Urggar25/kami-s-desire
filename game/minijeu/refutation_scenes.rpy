@@ -289,7 +289,7 @@ init python:
         statements=[
             ("noam", "colere", _("Tu sais ce qu'on a vu et tu refuses de me le dire !")),
             ("kael", "fatigue", _("J'ai essayé de retrouver les enregistrements. Ils ne sont plus accessibles.")),
-            ("noam", "inquiet", _("Je me souviens même pas d'être entré dans la salle !")),
+            ("noam", "inquiet", _("Je me souviens juste d'avoir ouvert la porte !")),
             ("kael", "reflexion", _("Attends, il y a peut-être quelque chose qu'on peut vérifier.")),
             ("noam", "colere", _("[[Rien ne permet d'expliquer ma perte de mémoire]] !")),
         ],
@@ -298,5 +298,6 @@ init python:
         parasite_lines=(_("J'étais dans le couloir !"), _("Il me cache quelque chose."), _("Pourquoi j'ai oublié ?"), _("J'ai mal à la tête."), _("Il faut qu'il me réponde.")),
         parasite_instruction=_("Écoute Kael. Brise les pensées parasites en cliquant dessus."),
         enemy_name="KAEL", enemy_fragment=_("Vote adopté"), enemy_fragment_id="vote_adopte",
-        enemy_line_prefix=_(""), enemy_line_fault=_("Rien ne permet d'expliquer ma perte de mémoire"),
+        enemy_line_prefix=_("Rien ne permet"), enemy_line_fault=_("d'expliquer ma perte de mémoire"),
+        enemy_speaker="kael", enemy_expression="colere",
     )

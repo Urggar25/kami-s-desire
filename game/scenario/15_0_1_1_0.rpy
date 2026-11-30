@@ -1,3 +1,26 @@
+init python:
+    def j15_restore_kael_history():
+        # Les téléportations roadmap recréent le store sans messages précédents.
+        # Reconstruire uniquement une conversation qui a déjà eu lieu dans le récit.
+        if store.messenger_threads.get("kael"):
+            return
+        history = [
+            ("kael", "T'as entendu Kami ?"),
+            ("noam", "Difficile de faire autrement."),
+            ("kael", "Je maintiens pour 13h30. Observation."),
+            ("kael", "Les archives du jour 8 devraient être accessibles pendant la synchronisation."),
+            ("noam", "Tu vas pas au vote ?"),
+            ("kael", "Non. Je vais essayer de retrouver ma photo."),
+            ("noam", "J'ai pas encore décidé."),
+            ("kael", "OK. Préviens-moi si tu changes d'avis."),
+            ("kael", "Et les caches tiennent ?"),
+            ("noam", "Le mien oui. Kami est ravie."),
+            ("kael", "Hahaha. Je vais le dire à Elias."),
+            ("kael", "Je suis déjà dans la salle d\u0027observation. C\u0027est quoi le bordel ? Il y a un problème ?"),
+        ]
+        store.messenger_threads["kael"] = [{"sender": sender, "text": message} for sender, message in history]
+        store.messenger_thread_contacts["kael"] = "kael"
+
 label _15_0_1_1_0_REVEIL_CHAMBRE:
 
     $ cafeteria_food_level = "medium"

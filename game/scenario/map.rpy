@@ -258,7 +258,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             # Les teinter lorsqu'ils sont désactivés crée alors des bandes visibles.
             insensitive automatic_scene_lighting(interaction_path)
             # Le shader ne modifie pas la géométrie des zones cliquables.
-            focus_mask (interaction_path if current_day == 10 else True)
+            focus_mask (interaction_path if current_day == 10 or current_scene_active == "_16_ROUTE_CAFETERIA" else True)
             xpos 0
             ypos 0
             at ([cover_screen, corridor_heat] if current_day == 10 else [cover_screen, j16_headache_pulse] if current_scene_active == "_16_ROUTE_CAFETERIA" else [cover_screen])
