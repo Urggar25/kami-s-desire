@@ -35,8 +35,9 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     noam "Je bouge pas."
 
-    "J'entends ses pas s'éloigner dans ma chambre, puis la porte se refermer."
+    $ hideP("mara")
     $ hideGroup()
+    "J'entends ses pas s'éloigner dans ma chambre, puis la porte se refermer."
     "Le silence revient aussitôt."
 
     pause 1.0
@@ -64,13 +65,14 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     pause 1.5
 
-    $ showP("mara", "rire", 0.72)
     mara "Noam ?"
 
     "Je sursaute si fort que mon coude frappe la paroi."
 
     noam surpris "Putain !"
 
+    "Une lumière apparaît au loin. Mara rampe jusqu'au croisement."
+    $ showP("mara", "rire", 0.72)
     mara rire "Eh bah, t'es vraiment à cran."
     $ danger_off()
 
@@ -78,7 +80,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     mara "J'ai appelé deux fois. C'est toi qui répondais pas."
 
-    "Sa lampe apparaît au loin, puis Mara rampe jusqu'à moi. Elle souffle en s'installant tant bien que mal dans le passage."
+    "Elle souffle en s'installant tant bien que mal à côté de moi."
 
     $ showGroup([
         ("noam", "inquiet", 0.34),
@@ -166,9 +168,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
 label _18_0_1_1_SALLE_ROBOTS:
 
-    scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 2.0
-
+    # Garder le conduit jusqu'au franchissement réel de la grille.
     $ showGroup([
         ("noam", "surpris", 0.34),
         ("mara", "taquin", 0.66),
@@ -189,6 +189,9 @@ label _18_0_1_1_SALLE_ROBOTS:
     mara "Quelle galanterie."
 
     "Je me glisse de l'autre côté et descends prudemment. Mes pieds rencontrent enfin un sol stable."
+    $ hideGroup()
+    scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
+    play music "music/bgm_system_override.mp3" fadein 2.0
 
     "La pièce est plus grande que je le pensais. Très basse par endroits, encombrée de câbles et de structures métalliques, elle ressemble moins à une salle normale qu'à un espace qu'on aurait construit entre deux autres zones du Conclave."
 
@@ -199,6 +202,7 @@ label _18_0_1_1_SALLE_ROBOTS:
     noam "Viens voir."
 
     "Elle passe à son tour, jure en accrochant sa manche, puis se redresse à côté de moi."
+    $ showP("mara", "surpris", 0.70)
 
     $ unlock_gallery_image("bg_cg046")
     $ hideGroup()
@@ -206,8 +210,12 @@ label _18_0_1_1_SALLE_ROBOTS:
     scene bg_cg046 at adaptive_fullscreen with flash_white
 
     $ investigation_add("salle_goumi")
-    tuto "Déplace le curseur sur la salle. Observe les cinq éléments, puis relie la pièce à un indice du dossier."
+    tuto "Fais glisser le décor pour regarder autour de toi. Clique sur les petits éclats lumineux pour examiner les éléments de la salle."
     call investigation_room_run from _call_investigation_room_j18
+    $ investigation_add("batteries_retrouvees")
+    $ investigation_add("goumi_demonte", notify=False)
+    if investigation_has("materiel_technique_manquant"):
+        $ _investigation_add_link("salle_goumi", "materiel_technique_manquant")
     $ investigation_add("mara_exploration", notify=False)
 
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
@@ -216,6 +224,8 @@ label _18_0_1_1_SALLE_ROBOTS:
         ("mara", "mefiant", 0.66),
     ])
 
+    noam reflexion "Les batteries... Elias cherchait justement du matériel comme ça."
+    mara mefiant "Ouais. Faudra lui demander si c'est bien les siennes quand on le retrouvera."
     "Je m'approche d'un autre conduit qui quitte la pièce sur le côté. Il est plus large que celui des dortoirs et descend légèrement avant de se diviser en plusieurs branches."
 
     noam reflexion "Ça continue."

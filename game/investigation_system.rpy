@@ -884,134 +884,103 @@ screen investigation_image_inspection(sequence="juliette_copy"):
                 sensitive complete action Return(found)
 
 
+# Scintillement discret : pas de flash plein écran, ni de nouvelles textures.
+transform j18_inspection_sparkle(delay=0.0):
+    alpha 0.0
+    zoom 0.6
+    pause delay
+    block:
+        ease 0.35 alpha 0.9 zoom 1.0
+        ease 0.48 alpha 0.0 zoom 0.72
+        pause 1.35
+        repeat
+
+screen j18_room_sparkle(delay=0.0):
+    fixed at j18_inspection_sparkle(delay):
+        xysize (56, 56)
+        # Deux losanges superposés : étoile à quatre pointes, sans dépendance de police.
+        add Transform(Solid("#DFF7FF", xysize=(7, 7)), rotate=45) xalign 0.5 yalign 0.5
+        add Transform(Solid("#ECFAFF", xysize=(3, 32))) xalign 0.5 yalign 0.5
+        add Transform(Solid("#ECFAFF", xysize=(32, 3))) xalign 0.5 yalign 0.5
+        add Transform(Solid("#FFFFFF", xysize=(11, 11)), rotate=45) xalign 0.5 yalign 0.5
+
 screen investigation_room_inspection():
     modal True
-    zorder 150
+    zorder 170
     default inspected = []
-    default hovered_zone = None
-    default link_mode = False
-    default link_choice = None
-    default link_feedback = None
-    default mouse_tick = 0
+    default selected_zone = None
+    default camera_x = ui.adjustment()
+    default camera_y = ui.adjustment()
+    default zoom_factor = 1.6
 
+    $ world_w = int(1920 * zoom_factor)
+    $ world_h = int(1080 * zoom_factor)
     $ inspection_complete = len(inspected) >= len(J18_ROOM_INSPECTION_ORDER)
 
-    if hovered_zone is not None and not link_mode:
-        $ hovered = J18_ROOM_INSPECTION_ZONES[hovered_zone]
-        add Transform("bg_salle_goumi_cachee", xysize=(1920, 1080)) at j18_room_hover_focus
-    else:
-        add Transform("bg_salle_goumi_cachee", xysize=(1920, 1080))
+    add Solid("#020509")
+    # Le décor, les étoiles et les zones cliquables partagent les mêmes
+    # coordonnées agrandies. Le viewport borne naturellement la caméra.
+    viewport:
+        id "j18_room_camera"
+        xysize (1920, 1080)
+        xadjustment camera_x
+        yadjustment camera_y
+        xinitial 0.5
+        yinitial 0.5
+        draggable True
+        arrowkeys True
+        mousewheel False
+        fixed:
+            xysize (world_w, world_h)
+            add Transform("bg_salle_goumi_cachee", xysize=(world_w, world_h))
+            for index, zone_id in enumerate(J18_ROOM_INSPECTION_ORDER):
+                $ zone = J18_ROOM_INSPECTION_ZONES[zone_id]
+                $ zx, zy, zw, zh = zone["rect"]
+                $ center_x = int((zx + zw * 0.5) * zoom_factor)
+                $ center_y = int((zy + zh * 0.5) * zoom_factor)
+                button:
+                    xpos int(zx * zoom_factor)
+                    ypos int(zy * zoom_factor)
+                    xsize int(zw * zoom_factor)
+                    ysize int(zh * zoom_factor)
+                    padding (0, 0)
+                    background None
+                    hover_background None
+                    action [SetScreenVariable("selected_zone", zone_id), SetScreenVariable("inspected", inspected + ([] if zone_id in inspected else [zone_id]))]
+                if zone_id not in inspected:
+                    fixed:
+                        xpos center_x ypos center_y
+                        anchor (0.5, 0.5)
+                        xysize (56, 56)
+                        use j18_room_sparkle(index * 0.29)
 
-    if not link_mode:
-        for zone_id in J18_ROOM_INSPECTION_ORDER:
-            $ zone = J18_ROOM_INSPECTION_ZONES[zone_id]
-            $ zx, zy, zw, zh = zone["rect"]
-            button:
-                xpos zx ypos zy xsize zw ysize zh
-                padding (0, 0)
-                background None
-                hover_background None
-                hovered [
-                    SetScreenVariable("hovered_zone", zone_id),
-                    SetScreenVariable("inspected", inspected + ([] if zone_id in inspected else [zone_id])),
-                ]
-                unhovered If(hovered_zone == zone_id, SetScreenVariable("hovered_zone", None), NullAction())
-                action NullAction()
+    frame:
+        xpos 42 ypos 38
+        padding (18, 12)
+        background Solid("#06121DE6")
+        vbox:
+            spacing 4
+            text "ÉLÉMENTS OBSERVÉS : [len(inspected)] / [len(J18_ROOM_INSPECTION_ORDER)]" size 21 color "#DDF8FF" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
+            text "Faire glisser le décor • Cliquer sur les éclats" size 17 color "#A6BECC"
 
-        frame:
-            xpos 42 ypos 38
-            padding (18, 12)
-            background Solid("#06121DE6")
-            text "ÉLÉMENTS OBSERVÉS : [len(inspected)] / 5" size 21 color "#DDF8FF" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
-
-        textbutton "OUVRIR LE DOSSIER D'ENQUÊTE":
-            xpos 42 ypos 99 xsize 330 ysize 54
-            text_size 15 text_color "#BCEEFF" text_font "fonts/Rajdhani-SemiBold.ttf"
-            background Solid("#071522E8") hover_background Solid("#5CD3FF38")
-            action [Function(investigation_sync_legacy_save), Show("investigation_dossier", persistent_access=True)]
-
-        if hovered_zone is not None:
-            timer 0.04 repeat True action SetScreenVariable("mouse_tick", mouse_tick + 1)
-            $ mouse_x, mouse_y = renpy.get_mouse_pos()
-            $ bubble_x = min(max(mouse_x + 30, 24), 1350)
-            $ bubble_y = min(max(mouse_y + 34, 24), 885)
-            fixed at j18_comic_bubble_in:
-                xpos bubble_x ypos bubble_y
-                xsize 546 ysize 154
-                add Solid("#020407CC") xpos 7 ypos 8 xsize 532 ysize 132
-                add Solid("#F5F0E4") xpos 0 ypos 0 xsize 532 ysize 132
-                add Solid("#111820") xpos 0 ypos 0 xsize 532 ysize 5
-                add Solid("#111820") xpos 0 ypos 127 xsize 532 ysize 5
-                add Solid("#111820") xpos 0 ypos 0 xsize 5 ysize 132
-                add Solid("#111820") xpos 527 ypos 0 xsize 5 ysize 132
-                add Transform(Solid("#111820"), rotate=45) xpos 28 ypos 116 xsize 28 ysize 28
-                add Transform(Solid("#F5F0E4"), rotate=45) xpos 31 ypos 114 xsize 22 ysize 22
-                text hovered["speaker"] xpos 24 ypos 15 size 14 color "#D43F58" bold True font "fonts/Rajdhani-SemiBold.ttf" kerning 2
-                text hovered["hover"] xpos 24 ypos 43 xmaximum 480 size 21 color "#111820" font "fonts/Barlow-Light.ttf" line_spacing 3
-
-        if inspection_complete:
-            textbutton "RELIER LA SALLE AU DOSSIER":
-                xpos 1450 ypos 972 xsize 420 ysize 66
-                text_size 17 text_color "#071017" text_font "fonts/Rajdhani-SemiBold.ttf"
-                background Solid("#5CD3FF") hover_background Solid("#8AE5FF")
-                action [
-                    SetScreenVariable("hovered_zone", None),
-                    SetScreenVariable("link_mode", True),
-                    SetScreenVariable("link_choice", None),
-                    SetScreenVariable("link_feedback", None),
-                ]
-
-    else:
-        $ available_links = [(eid, entry) for eid, entry in investigation_entries() if eid != "salle_goumi"]
-
-        add Solid("#02070AEF")
-
-        frame:
-            xpos 510 ypos 105 xsize 900 ysize 870
-            padding (34, 30)
-            background Solid("#07121CF8")
+    if selected_zone is not None:
+        $ selected = J18_ROOM_INSPECTION_ZONES[selected_zone]
+        frame at j18_comic_bubble_in:
+            xalign 0.5 ypos 850
+            xsize 820
+            padding (26, 18)
+            background Solid("#F5F0E4")
             vbox:
-                spacing 18
-                text "RELIER LA SALLE CACHÉE" size 30 color "#F1F8FB" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
-                text "Quel élément déjà consigné explique ce que vous venez de découvrir ici ?" size 19 color "#9EB5C1" xmaximum 820 font "fonts/Barlow-Light.ttf"
-                add Solid("#5CD3FF55") xsize 820 ysize 2
-                viewport:
-                    xsize 820 ysize 555
-                    mousewheel True
-                    draggable True
-                    scrollbars "vertical"
-                    vbox:
-                        spacing 8
-                        for evidence_id, evidence_entry in available_links:
-                            textbutton evidence_entry["title"]:
-                                xsize 785 ysize 56
-                                text_size 15
-                                text_color ("#071017" if link_choice == evidence_id else "#D8E8EF")
-                                background Solid("#5CD3FF" if link_choice == evidence_id else "#102431")
-                                hover_background Solid("#1A4052")
-                                action [SetScreenVariable("link_choice", evidence_id), SetScreenVariable("link_feedback", None)]
-                textbutton "CONFIRMER LE LIEN":
-                    xsize 820 ysize 60
-                    text_size 17 text_color ("#071017" if link_choice else "#607582")
-                    background Solid("#5CD3FF" if link_choice else "#15232B")
-                    sensitive (link_choice is not None)
-                    action If(
-                        link_choice == "materiel_technique_manquant",
-                        true=[
-                            Function(investigation_add, "batteries_retrouvees"),
-                            Function(_investigation_add_link, "salle_goumi", "materiel_technique_manquant"),
-                            Return(inspected),
-                        ],
-                        false=SetScreenVariable("link_feedback", "CE LIEN NE TIENT PAS.")
-                    )
-                if link_feedback:
-                    text link_feedback xalign 0.5 size 15 color "#FF8DA4" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
+                spacing 6
+                text selected["speaker"] size 18 color "#D43F58" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
+                text selected["hover"] size 25 color "#111820" font "fonts/Barlow-Light.ttf" xmaximum 760
 
-            textbutton "RETOUR À L'INSPECTION":
-                xpos 34 ypos 786 xsize 820 ysize 54
-                text_size 15 text_color "#C5EFFF" text_font "fonts/Rajdhani-SemiBold.ttf"
-                background Solid("#102431") hover_background Solid("#1A4052")
-                action [SetScreenVariable("link_mode", False), SetScreenVariable("link_choice", None), SetScreenVariable("link_feedback", None)]
+    if inspection_complete:
+        textbutton "TERMINER L'EXPLORATION":
+            xpos 1450 ypos 972 xsize 420 ysize 66
+            text_size 17 text_color "#071017" text_font "fonts/Rajdhani-SemiBold.ttf"
+            background Solid("#5CD3FF") hover_background Solid("#8AE5FF")
+            action Return(inspected)
 
 
 screen conduit_exploration(mode="survey"):
