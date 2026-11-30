@@ -230,20 +230,20 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
     add Solid("#000")
     $ corridor_heat = j10_heat_cafeteria if shown_corridor == "cafeteria" else j10_heat
     if current_day == 10:
-        add corridor_background(shown_corridor) at cover_screen, corridor_heat
+        add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen, corridor_heat
     else:
-        add corridor_background(shown_corridor) at cover_screen
+        add automatic_scene_lighting(corridor_background(shown_corridor)) at cover_screen
 
     for target_type, target_key, texture_name, target_text in CORRIDOR_INTERACTIONS[shown_corridor]:
         $ target_enabled = corridor_target_enabled(shown_corridor, target_type, target_key)
         $ interaction_path = corridor_interaction_path(shown_corridor, texture_name)
 
         imagebutton:
-            idle interaction_path
-            hover Transform(interaction_path, matrixcolor=BrightnessMatrix(0.25))
+            idle automatic_scene_lighting(interaction_path)
+            hover automatic_scene_lighting(Transform(interaction_path, matrixcolor=BrightnessMatrix(0.25)))
             # Les calques de couloir couvrent parfois une grande partie du décor.
             # Les teinter lorsqu'ils sont désactivés crée alors des bandes visibles.
-            insensitive interaction_path
+            insensitive automatic_scene_lighting(interaction_path)
             # Le shader ne modifie pas la géométrie des zones cliquables.
             focus_mask (interaction_path if current_day == 10 else True)
             xpos 0
@@ -330,6 +330,29 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Julian")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
+
+    # J14 : conversations facultatives, déclenchées par un clic sur le personnage.
+    if shown_corridor == "cafeteria" and current_scene_active == "_14_0_1_1_0_ROUTE_CAFETERIA" and not j14_tomas_route_seen:
+        imagebutton:
+            idle Transform(character_image("tomas", "raison"), zoom=1.0)
+            hover Transform(character_image("tomas", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Tomas")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J14_TOMAS")
+
+    if shown_corridor == "cafeteria" and current_scene_active == "_14_0_1_1_0_ROUTE_SAEL" and not j14_lysa_route_seen:
+        imagebutton:
+            idle Transform(character_image("lysa", "blase"), zoom=1.0)
+            hover Transform(character_image("lysa", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Lysa")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J14_LYSA")
 
     # Rencontre du jour 4 réellement facultative : le joueur clique sur Nyra
     # avant d'entrer en cafétéria, comme les rencontres du jour 2 et du jour 3.
@@ -615,14 +638,14 @@ label PLAY_DOOR_OPEN(next_background=None, heat_cafeteria_corridor=False):
 
     play sound "audio/sfx_door.mp3"
 
-    show expression "images/background/interact/animation/door_open/porte1.png" as door_open_fg at adaptive_fullscreen
+    show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte1.png") as door_open_fg at adaptive_fullscreen
     with None
     $ renpy.pause(0.18, hard=True)
 
-    show expression "images/background/interact/animation/door_open/porte2.png" as door_open_fg at adaptive_fullscreen
+    show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte2.png") as door_open_fg at adaptive_fullscreen
     $ renpy.pause(0.18, hard=True)
 
-    show expression "images/background/interact/animation/door_open/porte3.png" as door_open_fg at adaptive_fullscreen
+    show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte3.png") as door_open_fg at adaptive_fullscreen
     $ renpy.pause(0.42, hard=True)
 
     hide door_open_fg with Dissolve(0.14)

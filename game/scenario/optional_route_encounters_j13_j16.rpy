@@ -41,24 +41,39 @@ label KD_ROUTE_J13_ELIAS:
             pass
     return
 
-label KD_ROUTE_J14_LYSA:
+default j14_tomas_route_seen = False
+default j14_lysa_route_seen = False
+
+label KD_ROUTE_J14_TOMAS:
+    $ j14_tomas_route_seen = True
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    "Lysa arrive en sens inverse et ralentit en me voyant rejoindre les dortoirs."
-    menu:
-        "Répondre à Lysa.":
-            $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
-            lysa "Tu retournes déjà te coucher ?"
-            noam "Non. J'ai quelqu'un à voir."
-            lysa taquin "Mystérieux. Je dois deviner ou tu vas me le dire ?"
-            noam "Je vais parler à Sael."
-            lysa neutre "Ah. Bon courage, alors."
-            noam reflexion "Pourquoi ?"
-            lysa "Parce que vous avez tous les deux la tête de gens qui ont une conversation désagréable en retard."
-            noam fatigue "C'est pas complètement faux."
-            lysa blase "Évite juste de revenir encore plus énervé."
-            $ hideGroup()
-        "Continuer vers les dortoirs.":
-            pass
+    $ showGroup([("tomas", "raison", 0.35), ("noam", "fatigue", 0.65)])
+    tomas raison "Noam ! Tu as lu la proposition de demain ?"
+    noam fatigue "Nyra vient de m'en parler. Je vais manger, là."
+    tomas raison "Tu n'imagines même pas tout ce que les gens ignorent. J'ai vu énormément de choses à ARCHIVE, des choses dont je n'ai pas le droit de parler à cause des Commandements et des règles de censure. Même quand quelqu'un me pose une question dont je connais la réponse, je dois faire attention à ce que je lui dis."
+    tomas raison "Et ça ne concerne pas uniquement les grands dossiers. Je me souviens d'une demande toute simple, sur un document qui avait été publié des années auparavant. La personne voulait seulement savoir pourquoi elle ne pouvait plus le consulter. Je connaissais la réponse, mais pour lui expliquer le motif du retrait, il fallait déjà que je révèle une information qui n'était plus publique."
+    tomas reflechit "Le problème, c'est que les différents niveaux d'accès n'ont pas tous été définis en même temps. Certaines restrictions viennent des Commandements, d'autres des procédures internes. Il y a aussi les documents dont le contenu est accessible mais pas les annexes. Et pour les annexes, ça dépend encore du type de document."
+    tomas raison "D'ailleurs, il faudrait que je vous explique comment on classe les demandes. On a un système assez particulier, mais il faut commencer par les catégories qui existaient avant Kami, sinon on ne comprend pas pourquoi on en a conservé certaines. Alors, il y a d'abord les documents qui..."
+    "Mon ventre gargouille. Je fais un pas vers la cafétéria, puis un deuxième. Tomas regarde toujours droit devant lui."
+    hide noam with dissolve
+    tomas raison "Et dans cette catégorie, il y a deux sous-catégories. Enfin, il y en avait trois à l'origine, mais ça, c'est un autre problème..."
+    "Je m'éloigne discrètement. Il continue à parler."
+    $ hideGroup()
+    return
+
+label KD_ROUTE_J14_LYSA:
+    $ j14_lysa_route_seen = True
+    scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
+    lysa "Tu retournes déjà te coucher ?"
+    noam "Non, je vais voir Sael. Elle m'a demandé de passer dans sa chambre."
+    lysa neutre "Ah. Elle m'a rien dit, à moi. Ça va, sinon ? T'as pu manger tranquillement ?"
+    noam fatigue "À peu près. Mara avait pas l'air ravie de me voir."
+    lysa "Ouais, elle est encore énervée. Laisse-lui un peu de temps."
+    noam reflexion "Tu crois que ça va aller avec Sael ?"
+    lysa blase "J'en sais rien, Noam. J'étais pas là quand elle t'a parlé. Si ça part en engueulade, t'es pas obligé de rester."
+    noam "Ouais. À plus tard."
+    $ hideGroup()
     return
 
 label KD_ROUTE_J15_ELEN:

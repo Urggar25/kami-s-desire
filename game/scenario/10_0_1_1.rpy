@@ -374,6 +374,13 @@ label _10_0_1_1_RETOUR_ELIAS:
     "J'ai fini. Je vérifie sur ma tablette que j'ai bien noté les trois relevés avant de retourner à la maintenance."
     "En arrivant au croisement, j'entends un petit claquement derrière la cloison. Ça ressemble au bruit que j'ai entendu près des relais."
     "Je range ma tablette et m'approche du mur."
+    # Le premier accès mnésique est volontairement elliptique. Le joueur
+    # ne dispose que du même trou de mémoire que Noam.
+    scene black with Dissolve(0.15)
+    pause 0.35
+    scene couloir_infirmerie at adaptive_fullscreen, j10_heat with dissolve
+    "J'ai la main contre la cloison. Je ne sais plus très bien pourquoi je me suis arrêté là."
+    "Je ressors ma tablette pour vérifier mes relevés. Il s'est écoulé plusieurs minutes depuis le dernier. J'ai dû rester planté ici sans m'en rendre compte."
     jump _10_0_1_1_DOPPELGANGER
 
 

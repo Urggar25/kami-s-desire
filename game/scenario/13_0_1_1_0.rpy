@@ -1,10 +1,6 @@
-transform j13_observation_night:
-    matrixcolor BrightnessMatrix(-0.25)
-
 transform j13_observation_sunrise:
-    matrixcolor BrightnessMatrix(-0.25)
-    ease 4.0 matrixcolor BrightnessMatrix(0.10) * TintMatrix("#fff0db")
-    ease 2.0 matrixcolor BrightnessMatrix(0.0)
+    matrixcolor TintMatrix("#aeb8cf") * SaturationMatrix(0.80) * BrightnessMatrix(-0.20)
+    ease 4.0 matrixcolor TintMatrix("#fff8ed") * SaturationMatrix(1.02) * BrightnessMatrix(0.025)
 
 
 label _13_0_1_1_0_REVEIL_CHAMBRE:
@@ -90,7 +86,7 @@ label _13_0_1_1_0_REVEIL_CHAMBRE:
 
 label _13_0_1_1_0_OBSERVATION:
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation")
-    scene bg_observation at adaptive_fullscreen, j13_observation_night with dissolve
+    scene bg_observation at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
 
     "Il n'y a personne devant les consoles. Je prends un siège près de la baie vitrée et m'y installe de travers, une jambe repliée sous l'autre."
@@ -101,9 +97,10 @@ label _13_0_1_1_0_OBSERVATION:
     "Je reste là un bon moment. Lorsque le Soleil commence à apparaître derrière la Terre, je dois me décaler pour ne plus l'avoir en plein dans les yeux."
 
     window hide
-    show bg_observation at adaptive_fullscreen, j13_observation_sunrise
+    show expression "images/background/scene/observation1.png" as bg_observation at adaptive_fullscreen, j13_observation_sunrise
     pause 4.0
     $ current_period = "Matin"
+    show bg_observation at adaptive_fullscreen
     window show
 
     play sound sfx_announce

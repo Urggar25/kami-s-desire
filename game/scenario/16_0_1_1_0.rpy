@@ -405,7 +405,8 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
 
     noam inquiet "M16... ?"
 
-    "Je clique dessus. Rien ne s'ouvre. Pas de description, pas de date détaillée, pas de compte rendu. Juste ce code posé là comme s'il était censé suffire."
+    "Je clique dessus. Rien ne s'ouvre. Pas de description ni de compte rendu. En revanche, deux dates figurent dans l'historique : jour dix et jour quinze."
+    "Je vérifie la première. C'est le jour où j'ai fait mon malaise. Je ne me souviens pas d'avoir passé d'examen ce jour-là."
 
     noam desaccord "Évidemment."
 
@@ -515,7 +516,8 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
 
     noam colere "Putain..."
 
-    "Je repense à mon réveil. Au couloir. À Kael que je suis certain d'avoir retrouvé sans être capable de me rappeler un seul mot après ça."
+    "Je repense au couloir de l'infirmerie, aux minutes que j'avais mises sur le compte de la chaleur. Puis à ce qui s'est passé chez Sael, à ce cri que personne d'autre n'avait entendu."
+    "Et hier, j'ai retrouvé Kael. Après ça, je n'arrive toujours pas à me rappeler ce qui s'est passé."
 
     sael inquiet "Mais... Qu'est-ce que ça veut dire ?"
 
