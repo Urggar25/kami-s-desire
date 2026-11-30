@@ -1,3 +1,5 @@
+default j17_lysa_seen = False
+
 label _17_0_1_1_0_ANNONCE_KAMI:
     call show_chapter_title("Début du chapitre 6", "Chapitre 6 — Derrière les murs") from _call_show_chapter_title_21
 
@@ -11,12 +13,11 @@ label _17_0_1_1_0_ANNONCE_KAMI:
 
     "Je n'ai presque pas dormi. Chaque fois que je fermais les yeux, je revoyais la même ligne dans ce vieux livre des Archives."
 
-    "Et puis le trou revient. La salle d'observation. Kael. Le couloir... et après, plus rien."
+    "Je reviens toujours au même souvenir : la porte de l'Observation, avant-hier. Je n'arrive pas à me rappeler ce qu'il y avait de l'autre côté."
 
     noam inquiet "..."
 
-    "Sael avait promis qu'on en parlerait aux autres dès le matin. Une partie de moi voudrait encore attendre, juste le temps de comprendre ce que M16 veut vraiment dire."
-    "Mais après avoir vu la mention disparaître sous nos yeux, garder ça pour nous n'aurait plus eu aucun sens."
+    "Hier soir, on est restés devant le dossier avec Sael sans trouver d'autre explication. La mention M16 est toujours là. Si d'autres l'ont aussi, il faut qu'on le sache."
 
     noam reflexion "Il faut qu'ils sachent."
 
@@ -26,22 +27,27 @@ label _17_0_1_1_0_ANNONCE_KAMI:
 
 
 label _17_0_1_1_CAFETERIA_M16:
-    call KD_ROUTE_J17_LYSA from _call_optional_kd_route_j17_lysa
-    # Navigation libre jusqu'à la destination de l'objectif.
-    call START_EXPLORATION_LIBRE("_17_0_1_1_CAFETERIA_M16_ARRIVEE", title="Rejoindre la cafétéria", destination_room="cafeteria") from _call_exploration__17_0_1_1_CAFETERIA_M16
+    $ j17_lysa_seen = False
+    $ current_scene_active = "_17_ROUTE_CAFETERIA"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_102
+    scene couloir_dortoir at adaptive_fullscreen
+    "Je vais leur demander de regarder leurs dossiers. J'espère simplement qu'ils accepteront de m'écouter."
+    call CORRIDOR_NAVIGATION("dortoir") from _call_j17_nav_cafeteria
+    $ current_scene_active = None
+    jump _17_0_1_1_CAFETERIA_M16_ARRIVEE
 
 label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_102
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
-
-    "Je prends la direction de la cafétéria. Plus j'approche, moins j'ai envie d'y entrer. Je sais déjà que ça va partir en vrille dès qu'on parlera de M16."
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_103
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_cafeteria at adaptive_fullscreen
     play music "music/bgm_world_decline.mp3" fadein 2.0
 
-    "Presque tout le monde est déjà là. Kael manque encore à l'appel, mais cette fois personne ne semble vraiment surpris."
+    if j17_lysa_seen:
+        "Lysa a dû transmettre mon message. Presque tout le monde est là. Kael manque à l'appel."
+    else:
+        "J'arrive au moment du petit-déjeuner. Presque tout le monde est là, sauf Kael. Au moins, je n'aurai pas besoin d'aller les chercher un par un."
     "Sael est debout près d'une table avec le vieux livre des Archives posé devant elle. Elle ne mange pas. Elle attend."
 
     $ showGroup([
@@ -60,49 +66,24 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
 
     elen joie "Salut Noam ! J'allais justement prendre du café. Tu veux que je t'en—"
-
-    sael neutre "Attends."
-
-    "Elen se retourne vers elle, surprise. Sael pose une main sur le livre."
-
-    sael "Avant de continuer, ouvrez vos dossiers médicaux."
-
-
-    mara agace "Bonjour à toi aussi."
-
-    iris fatigue "Pourquoi ?"
-
-    sael "Cherchez une mention. M16."
-
-    "Le ton qu'elle emploie suffit à faire disparaître les quelques conversations encore en cours."
-
-
-    elias inquiet "C'est quoi, M16 ?"
-
-    sael "Regardez d'abord."
-
-    mara mefiant "Tu sais que quand quelqu'un dit ça, ça donne jamais envie de regarder ?"
-
-
-    lysa blase "Moi ça me donne surtout envie de retourner me coucher."
-
-    nyra reflexion "Attends, Sael, montre-moi où tu l'as trouvée dans ton dossier. Je veux comparer avec le mien."
-
-    sael "Oui."
-
-    "Nyra ne pose pas d'autre question. Elle sort sa tablette et commence à naviguer dans les menus. Les autres finissent par faire pareil, les uns après les autres."
-
-
-    iris colere "Attendez... depuis quand on peut consulter ça ?"
-
-    tomas neutre "Depuis le dernier amendement, je crois. Une partie des restrictions a sauté avec le vote et... enfin, visiblement ça aussi."
-
-    iris colere "Évidemment. Et personne n'a pensé à nous prévenir."
-
-    mara agace "Tu veux qu'on mette une alerte à chaque nouveau bouton qui apparaît ?"
-
-    iris "Je veux juste éviter de découvrir par hasard que quelqu'un garde un dossier médical sur moi depuis deux semaines !"
-
+    noam inquiet "Attends, Elen. Est-ce que vous pouvez m'écouter deux minutes ? J'ai quelque chose à vous dire."
+    mara agace "Si c'est pour le vote, je vais finir de manger d'abord."
+    noam "Ça n'a rien à voir avec le vote. Enfin... je sais pas encore. Avant-hier, après vous avoir quittés dans le couloir, je suis allé à l'Observation. Je n'ai plus aucun souvenir de ce qui s'est passé ensuite. Je me suis réveillé hier matin dans ma chambre."
+    iris surpris "Comment ça, aucun souvenir ?"
+    noam inquiet "Rien. Je sais même pas comment je suis rentré. Hier, Kael m'a dit de regarder mon dossier médical et j'ai trouvé une référence à une procédure que je connais pas. Sael l'a aussi."
+    sael neutre "J'ai vérifié dans mon dossier. C'est la même référence."
+    ryn desaccord "Et vous avez découvert ça quand ?"
+    noam "Hier après-midi, aux Archives. Vous pouvez regarder dans vos dossiers, maintenant. Il y a une partie médicale dans le menu."
+    nyra reflexion "Montre-moi où."
+    "Je lui indique le chemin sur sa tablette. Elen pose sa tasse pour faire pareil."
+    noam raison "Cherchez M16. Chez moi, c'est indiqué deux fois, les jours dix et quinze."
+    iris colere "Depuis quand il y a un dossier médical sur moi ?! J'ai pas envie de découvrir qu'on me fiche en permanence !"
+    tomas raison "Iris, Kami sait tout sur tout. Ce genre de dossier existait déjà avant notre arrivée. Archive en traitait souvent, tout était inscrit dedans : les soins, les prescriptions, les examens... Tu ne découvrais juste pas forcément ce que Kami conservait."
+    iris agace "C'est censé me rassurer, ça ?"
+    tomas inquiet "Non, je t'explique d'où viennent ces documents. Avec le dernier vote, on a enfin accès à une partie d'entre eux."
+    noam "Je veux pas qu'on lise les dossiers des autres. Regardez juste si vous trouvez M16 chez vous."
+    mara mefiant "Et si je trouve rien ?"
+    noam "Dis-le-moi aussi."
 
     elen inquiet "Je crois que je l'ai."
 
@@ -130,30 +111,19 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     julian inquietude "... Pareil."
 
-    "Plus personne ne parle. Je savais qu'on allait tous avoir la même mention, mais la voir apparaître sur chaque écran me retourne quand même l'estomac."
+    "Je regarde les tablettes autour de moi. Je n'aurais jamais imaginé qu'autant de personnes aient la même référence."
 
 
-    noam inquiet "Donc on l'a tous."
+    noam inquiet "Donc... tous ceux qui sont là l'ont."
 
     ryn colere "Tous ceux qui sont ici."
 
     nyra reflexion "Et Kael ? Quelqu'un a pu voir son dossier ?"
 
-    noam hesitation "Oui."
-
-    "Plusieurs regards se tournent vers moi. Je réalise trop tard que j'ai répondu trop vite."
-
-
-    mara mefiant "Comment tu sais ça ?"
-
-    noam "Il me l'a dit hier."
-
-
-    ryn "Et il savait ce que ça voulait dire ?"
-
-    noam "Non." id j17_m16_noam_non
-
-    sael neutre "Moi, oui. Maintenant."
+    noam hesitation "Il a trouvé une référence bizarre dans son dossier. Il m'a envoyé vérifier le mien, mais il m'a pas dit le code."
+    nyra raison "Alors on ne compte pas le sien tant qu'on ne l'a pas vu."
+    noam "D'accord. Sael, tu peux leur montrer le livre ?"
+    sael neutre "Oui. J'ai retrouvé le nom de la procédure dans un ancien manuel, mais il manque la page qui l'explique."
 
     "Elle ouvre le livre à la page marquée, le fait pivoter et le pousse au centre de la table."
 
@@ -195,7 +165,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     elen peur "Mais... si c'est vrai, on devrait s'en souvenir, non ?"
 
-    "Je baisse instinctivement les yeux. Sael me regarde brièvement, mais ne dit rien."
+    noam inquiet "Moi, justement, je ne me souviens pas de plusieurs heures. Je sais pas si c'est lié, mais c'est pour ça que je vous en parle."
 
     nyra neutre "Pas si quelque chose est arrivé à nos souvenirs. Mais on ne sait même pas si cette procédure les modifie réellement."
 
@@ -220,11 +190,9 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     sael "J'en ai cherché trois. C'était la seule référence que j'ai trouvée."
 
 
-    nyra raison "Attendez. On a tous la même référence et aucun de nous ne sait ce qu'elle signifie."
-
-    "Sa voix n'est pas forte, mais elle coupe progressivement le brouhaha."
-
-    nyra "Sael a déjà cherché dans les archives. Inutile de recommencer chacun de notre côté. Kami, on a besoin de toi."
+    noam colere "Attendez ! On peut passer la journée à chercher ce que ça veut dire, mais il y a quelqu'un ici qui a accès à ces dossiers."
+    nyra raison "Noam a raison. On lui demande avant de tirer d'autres conclusions."
+    noam "Kami ! Tu nous entends ?"
 
     ryn "Kami !"
 
@@ -248,8 +216,8 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
 
-    $ bc_show("tomas", "inquiet")
-    tomas inquiet "M16. Ça veut dire quoi exactement ?"
+    $ bc_show("noam", "inquiet")
+    noam inquiet "On a trouvé M16 dans nos dossiers médicaux. Ça veut dire quoi exactement ?"
     $ bc_hide()
 
     kami "Je ne peux pas répondre à cette question."
@@ -338,11 +306,17 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     kami "Et je maintiens ce que j'ai dit. Je ne peux prendre part à aucune manigance du Conclave."
 
-    $ bc_show("tomas", "neutre")
-    tomas "Ce n'est pas une réponse."
+    $ bc_show("noam", "colere")
+    noam colere "Donc quelque chose a été fait sur nous tous, et ça a un rapport avec le Conclave !"
     $ bc_hide()
-
-    kami "C'est pourtant la seule que je peux vous donner."
+    $ bc_show("noam", "inquiet")
+    noam inquiet "Et ma perte de mémoire du quinzième jour, ça a un lien avec ce truc ?"
+    $ bc_hide()
+    kami "Je ne peux pas répondre à cette question."
+    $ bc_show("tomas", "neutre")
+    tomas "Donc là encore, tu refuses de nous dire si ça fait partie de tes règles internes."
+    $ bc_hide()
+    kami "Je ne vous donnerai pas davantage d'informations."
 
     $ bc_show("ryn", "colere")
     ryn colere "Tu sais quelque chose."
@@ -509,7 +483,24 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     kami "Jusqu'au jour vingt-et-un."
     with flash_red
 
-    "Plus personne ne bouge."
+    stop music fadeout 0.4
+    "Plus personne ne bouge. Nyra pose sa tablette sur la table."
+    $ bc_show("nyra", "neutre")
+    nyra neutre "Attends. Si on reprend les votes avant le vingt-et-un, cette annulation n'a pas lieu ?"
+    $ bc_hide()
+    kami "Exactement !"
+    $ bc_show("nyra", "raison")
+    nyra raison "Alors personne ne s'engage pour quatre jours. On va d'abord discuter de cette condition."
+    $ bc_hide()
+    $ bc_show("elen", "joie")
+    elen joie "Mais quatre jours, ça nous laisse plein de temps pour la faire changer d'avis ! On n'a même pas de vote aujourd'hui !"
+    $ bc_hide()
+    $ bc_show("nyra", "colere")
+    nyra colere "Elen, ce n'est pas ce que je viens de dire."
+    $ bc_hide()
+    $ bc_show("ryn", "determine")
+    ryn determine "On va pas déjà lui donner ce qu'elle veut. C'est toi qui nous as dit qu'il fallait arrêter !"
+    $ bc_hide()
 
     $ bc_show("noam", "surpris")
     noam surpris "Le jour vingt-et-un ?"
@@ -550,7 +541,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
 
     $ bc_show("nyra", "colere")
-    nyra colere "Tu préfères annuler tous les votes plutôt que nous expliquer une référence dans nos dossiers ? Tu es sérieuse ?"
+    nyra colere "Je veux que tu nous confirmes une chose : si un seul représentant propose de reprendre les votes, est-ce que ça suffit ? Je ne veux pas qu'on décide sous le coup de cette annonce."
     $ bc_hide()
 
     kami "Je n'ai pas besoin de répondre à votre protestation."
@@ -604,60 +595,32 @@ label _17_0_1_1_APRES_PROTESTATION:
 
     tomas inquiet "Quatre jours."
 
-    nyra fatigue "Oui, Tomas. J'ai mal évalué sa réaction. Je pensais qu'elle tenait davantage à ce qu'on termine le Conclave."
-
-    tomas "Bon, alors on fait quoi ? Je veux pas qu'on cède maintenant, mais on peut pas tenir quatre jours sans avoir de solution derrière."
-
-    ryn colere "On en trouvera un."
-
-    tomas "Comment ?"
-
-    ryn "J'en sais rien, mais continuer à voter en souriant, c'est pas un plan non plus."
-
-
-    iris colere "Et on fait quoi si le jour vingt-et-un arrive et qu'on sait toujours rien ? On rentre chez nous avec une jolie mention 'procédure d'accès mnésique' dans le dossier et on reprend notre vie ?"
-
-    lysa blase "Personnellement, j'avais prévu de faire comme si tout ça n'était jamais arrivé. Vu le thème du moment, quelqu'un pourra peut-être m'aider."
-
-    iris colere "Lysa."
-
-    lysa "Quoi ? Je préfère encore faire une blague de merde que commencer à paniquer."
-
-    "Cette fois, personne ne lui répond."
-
-    elen inquiet "On va trouver quelque chose."
-
-
-    mara neutre "T'as rangé la pancarte imaginaire ?"
-
-    elen colere "J'essayais juste de garder tout le monde ensemble !"
-
-    mara "Je sais."
-
-    "Le ton de Mara est étrangement doux. Elen détourne les yeux."
-
-
+    nyra neutre "Écoutez-moi. On ne peut pas se permettre de perdre neuf jours de Conclave. J'ai lancé cette proposition sans connaître les conséquences. Maintenant qu'on les connaît, je veux qu'on la revoie."
+    elias colere "Attends, on va lui céder juste parce qu'elle nous menace ?"
+    nyra raison "Je parle de revoir notre décision. Pas d'oublier M16."
+    ryn colere "C'est exactement ce qu'elle attend !"
+    tomas raison "Non, Ryn, laisse-la finir. On a encore des amendements à défendre."
+    elen determine "Mais on a quatre jours ! Si on reste tous ensemble, elle peut pas nous ignorer éternellement. On peut aller lui demander tous les matins, tous les soirs, jusqu'à ce qu'elle nous réponde."
+    nyra colere "Elen, elle vient littéralement de dire qu'elle pouvait nous ignorer."
+    elen inquiet "Oui, mais si on arrête maintenant, on n'aura même pas essayé !"
+    mara "Pour une fois, je suis d'accord avec Elen. On peut pas faire comme si on avait rien découvert."
+    iris colere "Je veux savoir ce qu'on nous a fait. Je ne vais pas voter demain en faisant semblant que tout va bien."
+    julian hesitation "Il y a quand même une différence entre refuser demain et rentrer chez nous le vingt-et-un."
+    elias determine "Bah on commence par demain."
+    "Elen acquiesce vivement. Ryn et Mara font de même."
+    nyra raison "Non. Ne prenez pas déjà une décision pour demain. Je veux qu'on se réunisse avant le prochain vote. Si vous refusez quand même de reprendre, je ne pourrai pas vous obliger."
+    tomas inquiet "C'est ce que j'essayais de dire tout à l'heure."
+    nyra fatigue "Je sais."
     call play_stat_dialogue("j17") from _call_play_stat_dialogue_16
-
-    nyra neutre "Pour aujourd'hui, je maintiens ma position. Mais Tomas a raison sur un point : il faut qu'on sache ce qu'on fait si elle ne cède pas."
-
-    tomas reflechit "Et demain ?"
-
-    nyra "On se retrouve demain et on en reparle. Si quelqu'un veut changer d'avis d'ici là, qu'il nous en parle. Je ne déciderai pas à sa place."
-
-    ryn desaccord "Moi je change pas d'avis."
-
-    nyra "D'accord. Mais laisse aussi Tomas nous dire ce qu'il en pense demain."
-    tomas reflechit "Alors demain, j'aimerais qu'on discute aussi de la possibilité d'arrêter le boycott. Même si tu n'en as pas envie."
-    nyra neutre "D'accord. Je t'écouterai."
+    elen joie "On va trouver une solution. On a réussi à faire passer des trucs bien plus compliqués que ça !"
+    "Nyra ne répond pas. Elle récupère sa tablette pendant qu'Elen commence à expliquer à Elias comment ils pourraient s'organiser."
 
     "Je reste un peu en retrait. Tout le monde discute désormais des quatre jours qui nous restent, de ce qu'on pourrait demander à Kami, de ce qu'on peut encore consulter dans les Archives."
     "Moi, je n'arrive pas à quitter M16 des yeux."
 
     think "Tout le monde l'a."
 
-    "Je devrais peut-être leur dire que j'ai réellement perdu une partie de ma soirée. Sael le sait. Kael aussi, plus ou moins."
-    "Mais tant que je comprends pas ce qui m'est arrivé, j'ai aucune envie de balancer ça devant tout le monde. Pas encore."
+    "Je leur ai raconté mon trou de mémoire et ça ne m'a pas rapproché d'une réponse. Maintenant, tout le monde se dispute sur les votes."
 
 
     noam hesitation "Je vais retourner dans ma chambre."
@@ -691,7 +654,7 @@ label _17_0_1_1_CHAMBRE_BRUIT:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_105
     scene couloir_dortoir at adaptive_fullscreen with dissolve
 
-    "M16. Les dossiers. Les règles internes de Kami. La fin du Conclave avancée au jour vingt-et-un. Et au milieu de tout ça, les dernières heures de ma journée d'hier qui n'existent simplement plus."
+    "M16. Les dossiers. Les règles internes de Kami. La fin du Conclave avancée au jour vingt-et-un. Et au milieu de tout ça, les heures d'avant-hier dont je ne me souviens toujours pas."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_106
     scene chambre1 at adaptive_fullscreen with dissolve
@@ -713,7 +676,7 @@ label _17_0_1_1_CHAMBRE_BRUIT:
     noam inquiet "C'était quoi, ça ?"
 
     "Le bruit vient du mur, près du plafond."
-    "Je m'approche de la bouche d'aération au-dessus du bureau. Jusqu'ici, je n'y avais jamais vraiment prêté attention. Une grille rectangulaire, quatre vis, rien de particulier."
+    "Je m'approche de la bouche d'aération au-dessus du bureau. Jusqu'ici, je n'y avais jamais vraiment prêté attention. Une plaque rectangulaire, presque au ras du mur, rien de particulier."
 
     "Je reste immobile quelques secondes, l'oreille tendue."
 
@@ -725,18 +688,9 @@ label _17_0_1_1_CHAMBRE_BRUIT:
 
     noam desaccord "Évidemment."
 
-    "Je grimpe sur la chaise pour atteindre les vis. À première vue, elles ne sont pas abîmées, mais la grille semble légèrement décollée sur un côté."
-
-    noam reflexion "Ça a toujours été comme ça ?"
-
-    "Impossible à dire."
-
-    "Je passe les doigts derrière le bord et tire plus fort."
-
-    noam colere "Allez..."
-
-    "Rien. La grille est solidement vissée."
-
+    "Je grimpe sur la chaise pour regarder de plus près. La plaque dépasse légèrement sur un côté, mais je ne vois aucun système de fixation."
+    noam reflexion "Ça s'enlève comment, ce truc ?"
+    "Je passe les doigts sous le bord et tire un peu. Ça résiste. Je n'ose pas forcer davantage."
 
     "Un nouveau frottement résonne derrière, plus loin cette fois."
 
@@ -744,7 +698,7 @@ label _17_0_1_1_CHAMBRE_BRUIT:
 
     noam peur "... Il y a quelque chose là-dedans."
 
-    "La première personne à laquelle je pense est Elias. Puis je repense au matin. M16 dans douze dossiers. Des règles que Kami refuse de révéler. Kael barricadé dans sa chambre."
+    "La première personne à laquelle je pense est Elias. Puis je repense au matin. M16 dans tous les dossiers qu'on a pu consulter. Des règles que Kami refuse de révéler. Kael barricadé dans sa chambre."
     "Je n'ai aucune envie de courir dans le couloir en criant que quelque chose se déplace dans les murs."
 
     noam reflexion "Des outils."
@@ -867,7 +821,7 @@ label _17_0_1_1_MARA_MAINTENANCE:
 
     noam "Pourquoi ?"
 
-    mara agace "Parce qu'on sait pas ce qu'ils ont foutu comme vis dans ta chambre, génie."
+    mara agace "Parce qu'on sait pas comment elle est fixée, ta plaque. Prends aussi un truc plat pour faire levier."
 
     "Je prends les deux. Elle récupère une petite lampe portative et une pince."
 
@@ -925,46 +879,29 @@ label _17_0_1_1_OUVERTURE_VENTILATION:
 
     mara "Merci pour la démonstration."
 
-    "Je soupire et commence à dévisser la grille. Les deux premières vis viennent facilement. La troisième résiste davantage."
-
-    noam reflexion "Celle-là est serrée à mort."
-
-    mara "Passe-moi ça."
-
-    noam "Je peux le faire."
-
-    mara colere "Noam."
-
-    "Je lui tends le tournevis. Elle force une seconde, grimace, puis la vis tourne enfin."
-
-    mara rire "Et voilà."
-
-    noam "Très impressionnant."
-
-    mara taquin "Tu peux applaudir si tu veux."
-
-    "La dernière vis tombe sur le bureau. Je retiens la grille avant qu'elle ne bascule."
-
+    "Je prends le tournevis plat et cherche un endroit où l'insérer. Mara se penche au-dessus de mon épaule."
+    mara mefiant "Attends. Y a même pas de vis."
+    noam "Je sais, c'est pour ça que j'essaie de trouver comment ça s'ouvre."
+    mara "Passe-moi la plaque."
+    noam desaccord "Comment ça, passe-moi..."
+    "Elle saisit le bord inférieur et tire franchement. La plaque se détache d'un coup avec un claquement sec. Je la rattrape avec elle."
+    mara surpris "Oh."
+    noam surpris "Mais attends... C'est des aimants ?"
+    "Sur l'envers, quatre fixations aimantées dépassent du cadre. Mara approche la plaque du mur et elle se remet en place toute seule."
+    mara rire "On a traversé la station pour deux tournevis."
+    noam fatigue "Je vais les garder. On sait jamais."
+    mara "Ouais, garde au moins la lampe. Qu'on ait pas fait ça pour rien."
+    "Je saisis de nouveau les bords et tire. Cette fois, la plaque vient sans difficulté."
 
     "Quand je la retire, un souffle d'air froid nous frappe immédiatement au visage."
 
     mara surpris "Ah ouais."
-
-    "J'éclaire l'intérieur avec la lampe. Je m'attendais à un conduit étroit, tout juste assez large pour laisser passer l'air. Ce n'est pas du tout ce qu'il y a derrière le mur."
-
-    noam surpris "C'est énorme."
-
-    mara taquin "Je vais être mature et ne rien dire."
-
-    noam "Merci."
-
-    mara "J'ai dit que j'allais rien dire. Pas que j'avais rien pensé."
-
-    "Le passage fait presque la largeur de mes épaules et descend légèrement avant de partir sur la gauche. Les parois sont métalliques, renforcées par endroits, avec suffisamment d'espace pour qu'une personne puisse s'y déplacer en rampant."
-
-    noam inquiet "C'est pas une simple ventilation."
-
-    mara mefiant "Non." id j17_ventilation_mara_non
+    "J'éclaire l'intérieur. De l'extérieur, l'ouverture a l'air petite, mais le passage s'élargit immédiatement derrière le mur."
+    noam surpris "Regarde jusqu'au fond ! On pourrait presque se mettre à quatre pattes là-dedans."
+    mara reflexion "Même Tomas pourrait rentrer. Il faudrait juste qu'il arrive à passer les épaules à l'entrée."
+    noam "Et encore. Il y a largement la place une fois dedans."
+    mara mefiant "Pourquoi ils ont besoin d'un conduit aussi gros ?"
+    "Je dirige la lampe vers le premier virage. Je n'en vois pas le bout."
 
     "Je passe la lampe sur le sol. Une fine couche de poussière recouvre la tôle, sauf à certains endroits où elle semble avoir été frottée."
 
@@ -982,7 +919,7 @@ label _17_0_1_1_OUVERTURE_VENTILATION:
 
     noam surpris "Tu veux que j'aille dedans ?"
 
-    mara taquin "Je veux savoir où ça mène. Et c'est toi qui as les épaules les moins larges."
+    mara taquin "Je veux savoir où ça mène. Et comme c'est ta chambre, je te laisse l'honneur."
 
     noam hesitation "On devrait peut-être chercher Elias d'abord."
 
@@ -1035,9 +972,6 @@ label _17_0_1_1_DANS_VENTILATION:
     $ flashlight_on()
 
     $ investigation_add("traces_conduit")
-    tuto "Explore quelques embranchements. La carte se construit au fil de tes choix et aucun détour ne peut te bloquer."
-    call investigation_conduit_run("survey") from _call_investigation_conduit_j17
-    $ investigation_add("conduits_chambres")
 
     # Noam est le point de vue : seul dans le conduit, son sprite reste caché.
     $ showP("mara", "mefiant", 0.72)
@@ -1093,6 +1027,7 @@ label _17_0_1_1_DANS_VENTILATION:
     "Je commence à compter."
 
     "Le passage ne sert pas seulement à distribuer l'air. Il longe tout le secteur. Et surtout, il est assez grand pour qu'une personne puisse aller d'une chambre à l'autre sans jamais mettre un pied dans le couloir."
+    $ investigation_add("conduits_chambres")
 
     "Je repense à mon dessin disparu, à la photo de Kael et à ma porte qui était pourtant verrouillée."
 

@@ -159,7 +159,7 @@ label _16_0_1_1_CAFETERIA_TENSION_ARRIVEE:
     call CORRIDOR_NAVIGATION("cafeteria") from _call_j16_nav_stockage
     $ current_scene_active = None
     call KD_EXTRA_J16_NYRA from _call_kd_extra_j16_nyra
-    "Je vais retourner du côté des dortoirs. Avec un peu de chance, Kael sera encore dans sa chambre."
+    "J'ai encore mal à la tête. Je vais rentrer dans ma chambre et m'allonger un peu. Je chercherai Kael plus tard."
     $ current_scene_active = "_16_ROUTE_KAEL"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_sas") from _call_j16_exit_stockage
     call CORRIDOR_NAVIGATION("sas") from _call_j16_nav_kael
@@ -172,18 +172,34 @@ label _16_0_1_1_CORRIDOR_KAEL:
     kael fatigue "Noam ?"
     $ showGroup([("noam", "inquiet", 0.30), ("kael", "fatigue", 0.62)])
     noam inquiet "Ah putain, enfin ! Dis-moi, je suis rentré à quelle heure hier ?"
-    kael inquietude "Comment je suis censé savoir ça ?"
+    kael inquietude "Comment je suis censé savoir ça ? T'es pas rentré avec moi."
+    noam inquiet "Je sais pas. J'espérais que tu m'avais accompagné ou que tu m'avais vu rentrer. Ça fait depuis ce matin que j'essaie de comprendre."
+    kael fatigue "Attends, t'as bu quelque chose hier ? T'as fait un malaise ?"
+    noam agace "J'en sais rien, justement !"
     noam fatigue "Je me suis réveillé ce matin et je te jure que j'ai aucun souvenir d'hier après-midi. Je me souviens d'avoir ouvert la porte de l'Observation et après... rien."
     "Kael me dévisage. Il ouvre la bouche, puis regarde sa tablette."
     kael reflexion "Attends... Ça aurait un rapport avec ça ?"
     noam inquiet "Avec quoi ?"
-    kael fatigue "Non, rien. T'es sûr que tu te souviens vraiment de rien ?"
+    kael fatigue "Non, attends. Quand tu dis rien, tu parles de notre discussion ou de toute l'après-midi ?"
+    noam inquiet "Je me rappelle la dispute devant la cafétéria. J'ai reçu ton message et je suis parti te rejoindre. Je me rappelle même avoir posé la main sur la porte. Après, je me réveille dans mon lit."
+    kael reflexion "Et tu n'as pas retrouvé un message de toi, une note, n'importe quoi sur ta tablette ?"
+    noam fatigue "J'ai tout relu. Le dernier truc que j'ai reçu, c'est toi qui me demandais pourquoi j'étais en retard."
+    "Kael regarde de nouveau sa tablette, puis la range."
+    kael inquietude "C'est vraiment pas normal, Noam."
+    noam agace "Merci, j'avais remarqué."
     noam colere "Mais oui ! Dis-moi ce qu'on a fait ! On a regardé les caméras ?"
     kael inquietude "Les enregistrements ne sont plus accessibles. J'ai essayé de les rouvrir ce matin."
     noam surpris "Et ce qu'il y avait dessus ?"
     kael fatigue "Je vais pas te raconter ça ici."
-    noam agace "Alors on va ailleurs !"
-    kael "Non. Écoute, j'ai besoin de vérifier un truc avant de t'en parler."
+    noam agace "Alors on va dans ma chambre. La caméra est cachée. Enfin, tu sais très bien pourquoi."
+    kael "Non, et elle entend quand même. C'est pas ça, le problème."
+    noam colere "Mais quel est le problème, alors ? Je t'ai fait quelque chose hier ? On s'est engueulés ?"
+    kael inquietude "Non ! Pas quand j'étais avec toi, en tout cas. Je ne sais pas ce que t'as fait ensuite."
+    noam "Bon, bah raconte-moi au moins ce moment-là. Même si c'est pas important."
+    kael fatigue "Tu vas me demander de te le prouver, et j'ai plus rien à te montrer. J'ai besoin de vérifier un truc avant."
+    noam inquiet "C'est à ce point-là ?"
+    "Il ne répond pas. Il jette un coup d'œil vers le croisement."
+    noam agace "Kael, je te demande pas de me trouver une explication. Je te demande ce que j'ai vu."
     noam colere "Tu me dis qu'on a vu quelque chose, que les images ont disparu et maintenant tu refuses de m'expliquer ? Tu te rends compte de ce que tu me demandes ?!"
     kael fatigue "Arrête de crier, s'il te plaît."
     think "Il sait quelque chose. Pourquoi il veut pas me le dire ?"
@@ -192,10 +208,21 @@ label _16_0_1_1_CORRIDOR_KAEL:
     kael colere "Le vote d'hier a été adopté ! Tu n'étais pas là, mais les accès ont changé. J'ai trouvé des trucs dans les Archives que je pouvais pas consulter avant. Ça ne prouve pas ce qui t'est arrivé, mais arrête de dire qu'on n'a aucune piste."
     noam surpris "Quoi ?"
     kael fatigue "Ton dossier médical. Va le lire. Je suis allé voir le mien ce matin et il y a une référence bizarre. Je veux savoir si tu as la même."
+    noam inquiet "Pourquoi tu me parles d'un dossier médical ? Ça a un rapport avec ce qu'on a regardé hier ?"
+    kael reflexion "Je ne sais pas. J'ai cherché le code dans les archives informatiques et je tombe sur rien. C'est peut-être une vieille référence, mais si tu l'as aussi, ça vaut le coup de chercher."
+    noam fatigue "Tu pouvais pas commencer par ça ?"
+    kael fatigue "Je pensais que tu te souvenais de la veille ! Je voulais justement te parler de ce que j'avais trouvé ce matin."
     noam inquiet "Et si j'ai rien ?"
-    kael "Alors on cherchera autre chose. Mais regarde avant de revenir me voir."
+    kael "Alors on cherchera autre chose. Mais regarde avant de revenir me voir. Je veux pas te mettre une idée en tête et que tu te mettes à chercher uniquement ce qui m'arrange."
+    noam "Tu sais que ça me rassure absolument pas, ce que tu racontes."
+    kael fatigue "Moi non plus."
     noam fatigue "Kael... C'est toi qui m'as ramené dans ma chambre ?"
     kael "Non. Quand je suis parti de l'Observation, t'étais encore devant le terminal."
+    noam inquiet "Et j'avais l'air normal quand tu m'as laissé ?"
+    kael reflexion "T'étais encore en train de chercher dans les archives. Tu m'as même pas demandé de t'attendre."
+    "J'essaie de me représenter la scène, mais je n'arrive pas à retrouver le moindre souvenir."
+    noam fatigue "D'accord. Je vais aller voir."
+    kael "Fais attention à toi, quand même."
     "Il s'éloigne vers les chambres. Je le laisse partir, même si j'ai toujours envie de le rattraper."
     $ hideGroup()
     $ current_scene_active = "_16_ROUTE_ARCHIVES"
@@ -245,56 +272,39 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
         ("sael", "reflechit", 0.64),
     ])
 
-    noam surpris "Qu'est-ce que tu fais ici à cette heure-là ?"
-
-    sael reflechit "Je cherche une référence."
-
-    noam "Laquelle ?"
-
-    "Elle ne répond pas tout de suite. Son doigt descend le long d'une colonne, s'arrête, puis repart sur la page suivante."
-
-    sael "M16."
-
-    "Je tourne immédiatement la tête vers mon écran."
-
-    noam inquiet "Où as-tu entendu parler de ce truc ?"
-
-    "Sael relève enfin les yeux vers moi."
-
-    sael mefiant "Pourquoi, tu sais ce que c'est ?"
-
-    noam "Non, je viens de le trouver dans mon dossier médical."
-
-    "Son expression change à peine, mais elle referme lentement le livre qu'elle tenait."
-
-    sael neutre "Moi aussi."
-
-    noam "Hein ? Depuis quand tu sais qu'on peut les consulter ?"
-
-    sael raison "Depuis ce matin. Je cherchais une ancienne fiche de soins dans le système. Le menu n'était pas là avant alors j'ai cliqué par curiosité."
-    sael mefiant "J'essaye de trouver à quoi ça correspond depuis ce matin. Y'a rien sur internet, alors je regarde dans les archives papiers."
-    sael reflechit "Je me suis dis que ça devait avoir un lien avec le médical, alors j'ai été cherché quelques bouquants dans l'infirmerie directement."
-
-    "Elle prend le deuxième ouvrage, beaucoup plus épais, et l'ouvre à une série d'abréviations médicales."
-
-    sael "Les vieux protocoles ont parfois été archivés sur papier. Les systèmes changent. Les livres restent."
-
-    noam "Et tu penses que l'abréviation est là-dedans ?"
-
-    sael "Elle doit bien être quelque part. On ne note pas un truc dans un dossier médical sans pouvoir retrouver ce que c'est."
-
-    "Je m'approche de la table. Pour la première fois depuis mon réveil, ma frustration laisse place à quelque chose de plus froid."
-
-    noam inquiet "En tout cas on est plusieurs à l'avoir. Donc ça doit être un point commune. Kael aussi l'a sans doute."
-
-    "Sael s'arrête une fraction de seconde."
-
-    sael mefiant "Tu as vu son dossier ? Comment tu as fais ? Ils sont bloqu..."
-
-    noam "Non. C'est lui qui m'a dit de regarder mon dossier. J'ai pas tout compris mais il semblait avoir trouvé un truc bizarre dedans."
-    noam reflechit "Alors ça doit être ça..."
-
-    sael "Deux, alors. Peut-être trois. Bon, viens m'aider, on va bien finir par trouver."
+    noam surpris "Tu comptes lire tout ça aujourd'hui ?"
+    sael reflechit "J'espère bien que non. J'en ai déjà parcouru deux autres et je commence à en avoir marre."
+    noam "Tu cherches quoi ?"
+    "Elle garde un doigt entre deux pages."
+    sael "Une référence. M16."
+    "Je tourne la tête vers le terminal."
+    noam inquiet "Attends, M16 ?! C'est dans ton dossier aussi ?"
+    sael mefiant "Aussi ? Montre-moi."
+    "Je lui fais une place devant l'écran."
+    sael reflechit "Ah oui, c'est exactement la même chose. Par contre, je n'ai pas deux dates dans le mien."
+    noam "Tu sais depuis quand on a accès à tout ça ?"
+    sael raison "Ce matin, j'ai cherché une ancienne fiche de soins. Le menu était nouveau, alors j'ai regardé mon dossier. J'ai essayé de retrouver cette référence sur les terminaux, puis j'ai demandé à Goumi s'il connaissait le code."
+    noam "Et ?"
+    sael agace "Il m'a expliqué comment prendre rendez-vous à l'infirmerie. Je lui ai posé la question trois fois, de trois façons différentes."
+    noam fatigue "Ah, super."
+    sael "Du coup j'ai pris quelques bouquins à l'infirmerie. Il y a des listes de protocoles à la fin, mais elles ne sont même pas classées dans le même ordre d'un livre à l'autre."
+    "Elle me tend le plus épais des ouvrages."
+    sael neutre "Tiens, regarde dans celui-là. Moi je termine le mien."
+    noam inquiet "Kael m'a envoyé ici. Il a trouvé un truc étrange dans son dossier ce matin."
+    sael reflechit "M16 ?"
+    noam "Il ne m'a pas donné la référence. Il voulait que je regarde par moi-même."
+    sael mefiant "Donc on ne sait pas si c'est la même chose. Tu lui demanderas quand tu le reverras."
+    noam "Ouais."
+    "J'ouvre le livre. Les premières pages sont couvertes de codes qui ne me disent rien."
+    noam fatigue "Il y en a combien, là ?"
+    sael "Beaucoup. Cherche les M, pas besoin de tout lire."
+    noam "Je suis dans les M ! M04, M07... M52. Pourquoi ils passent de sept à cinquante-deux ?"
+    sael reflechit "Parce qu'ils les ont classés par spécialité. Regarde le sommaire plutôt."
+    "Je retourne au début du livre. Sael continue de feuilleter le sien."
+    noam inquiet "Ce qui me dérange, c'est la date. Le dix, j'ai fait un malaise. Et le quinze... J'ai un gros problème avec cette journée."
+    sael mefiant "Tu veux dire quoi ?"
+    noam hesitation "Je t'expliquerai. Déjà, j'aimerais savoir ce que c'est."
+    "Elle me regarde un instant, puis reprend sa recherche."
 
     "Elle tourne encore quelques pages. Une première fois trop vite, puis elle revient en arrière."
 
@@ -335,19 +345,21 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
         ("sael", "mefiant", 0.64),
     ])
 
-    noam colere "Putain..."
-
-    "Je repense au couloir de l'infirmerie, aux minutes que j'avais mises sur le compte de la chaleur. Puis à ce qui s'est passé chez Sael, à ce cri que personne d'autre n'avait entendu."
-    "Et hier, je suis entré dans la salle d'observation. Je ne sais même pas ce que Kael et moi avons regardé."
-
-    sael inquiet "Mais... Qu'est-ce que ça veut dire ?"
-
-    "Je retourne devant le terminal et montre à Sael les deux dates. La référence M16 est toujours affichée."
-    sael mefiant "Accès mnésique... Attends, toi aussi t'as eu un problème de mémoire ?"
-    noam inquiet "Hier. Je me rappelle même pas être rentré dans ma chambre."
-    sael inquiet "Mais... Pourquoi on nous a rien dit ?!"
-
-    noam colere "Qu'on nous a trifouillé la mémoire !"
+    noam inquiet "Accès mnésique... C'est la mémoire, non ?"
+    sael mefiant "Oui, mais le mot 'accès' ne dit pas ce qu'ils font. Il manque justement la partie qui devait l'expliquer."
+    noam "Tu crois qu'ils ont arraché la page exprès ?"
+    sael "Je ne vais pas te dire que quelqu'un l'a fait exprès sans savoir depuis quand elle manque. Il faudrait trouver un autre exemplaire."
+    "Je retourne devant le terminal et lui montre les dates. La référence M16 est toujours affichée."
+    noam inquiet "Le dix, c'est le jour de mon malaise. Et le quinze, c'était hier. Je me rappelle avoir ouvert la porte de l'Observation et... c'est tout. Après, je me suis réveillé ce matin dans mon lit."
+    sael surpris "Attends. Tu as oublié toute l'après-midi ?"
+    noam "Oui. Même le trajet pour rentrer. Kael me dit qu'on a parlé, mais je me souviens même pas de l'avoir vu."
+    sael inquiet "Et tu avais bu ? Pris un médicament ?"
+    noam agace "Non, pas avant d'y aller, en tout cas. C'est ça qui me fout la trouille : je peux même pas te dire ce que j'ai fait après."
+    "Sael regarde les deux dates, puis revient au livre."
+    sael reflechit "Moi, je n'arrive pas à associer la date de mon dossier à quoi que ce soit. Mais si je l'ai oubliée..."
+    noam inquiet "Tu penses qu'il y a un rapport ?"
+    "Elle relit le code à voix basse."
+    sael peur "M16... Peut-être qu'on nous a trifouillé la mémoire ?!"
 
     $ hideGroup()
     scene black with dissolve

@@ -35,10 +35,10 @@ init 4 python:
             _sd_option("espace", "On devrait lui laisser un peu d'air au lieu de lui tomber dessus.", "sd_j16_espace"),
             _sd_option("discret", "On peut demander discrètement si quelqu'un l'a vu ce matin.", "sd_j16_discret"),
         ]},
-        "j17": {"prompt": "Nyra propose de maintenir le boycott des votes.", "options": [
+        "j17": {"prompt": "Nyra veut revoir le boycott, mais le groupe refuse de reculer.", "options": [
             _sd_option("plan", "D'accord, mais demain il nous faut un plan. On peut pas juste attendre.", "sd_j17_plan"),
             _sd_option("autres", "On devrait aller voir ceux qui ont l'air le plus mal depuis l'annonce.", "sd_j17_autres"),
-            _sd_option("calme", "On garde notre position aujourd'hui. Pas question de décider dans la panique.", "sd_j17_calme"),
+            _sd_option("calme", "On peut en reparler demain avant de décider si on vote ou pas.", "sd_j17_calme"),
             _sd_option("conditions", "Si Kami recommence à nous menacer, on lui demande de répéter les conditions devant tout le monde.", "sd_j17_conditions", requires={"audace": 3}),
         ]},
         "j18": {"prompt": "Mara veut explorer le conduit supérieur.", "options": [

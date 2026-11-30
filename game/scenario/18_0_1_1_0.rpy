@@ -174,7 +174,7 @@ label _18_0_1_1_SALLE_ROBOTS:
         ("mara", "taquin", 0.66),
     ])
 
-    "La grille tient avec quatre vis identiques à celles de ma chambre. Cette fois, j'ai gardé le tournevis."
+    "La grille ressemble à celle de ma chambre. Je prends appui contre la paroi pour tirer sur les bords : les aimants résistent un instant."
 
     mara taquin "Regarde-moi ça. Une nuit dans les murs et monsieur devient déjà professionnel du cambriolage."
 
@@ -182,7 +182,7 @@ label _18_0_1_1_SALLE_ROBOTS:
 
     mara "Non, non. Je critique beaucoup mieux quand quelqu'un d'autre travaille."
 
-    "Je retire la dernière vis et retiens la grille avant qu'elle ne tombe. L'ouverture est juste assez large pour passer."
+    "La grille se détache d'un coup. Je la retiens avant qu'elle ne tombe. L'ouverture est juste assez large pour passer."
 
     noam "Je passe en premier."
 
@@ -681,7 +681,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     mara "Bien sûr."
 
-    "Je récupère la grille et la pose devant l'ouverture sans la revisser."
+    "Je récupère la grille et la remets sur ses aimants."
 
     noam reflexion "On doit en parler à Elias."
 
@@ -1001,7 +1001,7 @@ label _18_0_1_1_ELIAS_GRILLE:
         ("elias", "neutre", 0.70),
     ])
 
-    "Elias s'accroupit devant la grille simplement posée contre le mur. Il l'écarte, éclaire l'intérieur avec sa tablette et reste silencieux un moment."
+    "Elias s'approche de la grille, la tire pour la dégager de ses aimants et éclaire l'intérieur avec sa tablette. Il reste silencieux un moment."
 
     elias neutre "..."
 
@@ -1091,11 +1091,11 @@ label _18_0_1_1_ELIAS_GRILLE:
 
     elias "Alors pour une fois, vous avez eu une bonne idée."
 
-    "Il remet la grille devant l'ouverture et revisse seulement deux attaches."
+    "Il remet la grille sur son cadre. Les aimants se referment avec un claquement sec."
 
-    noam "Pourquoi pas les quatre ?"
+    noam "Tu peux pas la bloquer ?"
 
-    elias "Parce que si on doit la rouvrir demain, j'ai pas envie de perdre dix minutes."
+    elias "Pas avec ce que j'ai sur moi. Je peux te préparer quelque chose, mais il faut que je retourne à l'atelier."
 
     noam "Et si quelque chose veut entrer cette nuit ?"
 

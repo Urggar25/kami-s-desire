@@ -140,6 +140,8 @@ init python:
 
     def corridor_target_enabled(corridor_key, target_type, target_key):
         stage = getattr(store, "current_scene_active", None)
+        if stage == "_17_ROUTE_CAFETERIA":
+            return target_type == "corridor" or (target_type == "room" and target_key == "cafeteria")
         if stage in ("_16_ROUTE_CAFETERIA", "_16_ROUTE_STOCKAGE", "_16_ROUTE_KAEL", "_16_ROUTE_ARCHIVES"):
             destination = {"_16_ROUTE_CAFETERIA": "cafeteria", "_16_ROUTE_STOCKAGE": "stockage", "_16_ROUTE_KAEL": None, "_16_ROUTE_ARCHIVES": "archive"}[stage]
             return target_type == "corridor" or (target_type == "room" and target_key == destination)
@@ -343,6 +345,18 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Julian")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
+
+    # J17 : Noam peut solliciter Lysa en chemin, sans imposer la rencontre.
+    if shown_corridor == "dortoir" and current_scene_active == "_17_ROUTE_CAFETERIA" and not j17_lysa_seen:
+        imagebutton:
+            idle Transform(character_image("lysa", "blase"), zoom=1.0)
+            hover Transform(character_image("lysa", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Lysa")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J17_LYSA")
 
     # J16 : Julian reste facultatif, visible sur le chemin.
     if shown_corridor == "dortoir" and current_scene_active == "_16_ROUTE_CAFETERIA" and not j16_julian_seen:
@@ -564,6 +578,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                         size 20
                         color "#DCE8F7"
 
+    elif current_scene_active == "_17_ROUTE_CAFETERIA":
+        frame:
+            xalign 0.03
+            yalign 0.97
+            background Solid("#0b1118d0")
+            padding (16, 12)
+            vbox:
+                spacing 5
+                text "OBJECTIF" size 18 color "#6FA6C6"
+                text "Rejoindre la cafétéria" size 26 color "#A6D8FF"
+
     elif current_scene_active in ("_16_ROUTE_CAFETERIA", "_16_ROUTE_STOCKAGE", "_16_ROUTE_KAEL", "_16_ROUTE_ARCHIVES"):
         frame:
             xalign 0.03
@@ -573,7 +598,7 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             vbox:
                 spacing 5
                 text "OBJECTIF" size 18 color "#6FA6C6"
-                text ({"_16_ROUTE_CAFETERIA": "Chercher Kael à la cafétéria", "_16_ROUTE_STOCKAGE": "Rejoindre Nyra au stockage", "_16_ROUTE_KAEL": "Chercher Kael dans les dortoirs", "_16_ROUTE_ARCHIVES": "Consulter son dossier aux archives"}[current_scene_active]) size 26 color "#A6D8FF"
+                text ({"_16_ROUTE_CAFETERIA": "Chercher Kael à la cafétéria", "_16_ROUTE_STOCKAGE": "Rejoindre Nyra au stockage", "_16_ROUTE_KAEL": "Retourner dans la chambre", "_16_ROUTE_ARCHIVES": "Consulter son dossier aux archives"}[current_scene_active]) size 26 color "#A6D8FF"
 
     elif current_scene_active == "_4_0_ROUTE_CHAMBRE_SOIR":
         frame:

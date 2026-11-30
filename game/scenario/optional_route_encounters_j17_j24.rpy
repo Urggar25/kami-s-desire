@@ -2,23 +2,21 @@
 # Dialogues courts, sans indice indispensable et sans effet sur l'intrigue.
 
 label KD_ROUTE_J17_LYSA:
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Lysa m'aperçoit au croisement. Elle cesse de faire défiler sa tablette."
-    menu:
-        "Parler à Lysa.":
-            $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
-            lysa "T'as la tête de quelqu'un qui va annoncer une catastrophe."
-            noam fatigue "Tu peux éviter les blagues, aujourd'hui ?"
-            lysa neutre "D'accord. Qu'est-ce qui se passe ?"
-            noam "Il faut que je parle aux autres de M16."
-            lysa reflexion "Tu sais quelque chose qu'on ignore ?"
-            noam hesitation "Je sais surtout que ce qu'on croit savoir ne tient pas debout."
-            lysa "Alors dis-leur clairement. On commence tous à en avoir assez des demi-réponses."
-            noam neutre "Je vais essayer."
-            lysa blase "Essaie surtout de ne pas tout garder pour toi."
-            $ hideGroup()
-        "Continuer vers la cafétéria.":
-            pass
+    $ j17_lysa_seen = True
+    scene couloir_dortoir at adaptive_fullscreen
+    $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
+    noam "Lysa ! T'as deux minutes ?"
+    lysa neutre "Si c'est pour que je te prête encore mon café, non."
+    noam inquiet "Non, j'ai besoin d'un service. Tu pourrais dire aux autres de venir à la cafétéria ? J'ai un truc important à leur expliquer."
+    lysa reflexion "À tout le monde ? Tu sais que la moitié d'entre eux fait encore la gueule quand on prononce ton nom ?"
+    noam fatigue "Je sais. C'est justement pour ça que je préfère que ce soit toi qui leur demandes."
+    lysa "Bon. Je leur envoie un message, mais il va falloir que tu leur parles toi-même. Je vais pas leur promettre que tu as une bonne nouvelle."
+    noam "Non, surtout pas."
+    lysa inquiet "C'est si grave que ça ?"
+    noam hesitation "Je préfère vous le dire à tous en même temps."
+    lysa neutre "D'accord. Va à la cafétéria, je vais essayer de les faire venir."
+    noam "Merci."
+    $ hideGroup()
     return
 
 label KD_ROUTE_J18_JULIAN:
