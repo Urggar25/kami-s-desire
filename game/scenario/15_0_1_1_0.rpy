@@ -251,21 +251,32 @@ label _15_0_1_1_0_ROUTE_KAEL:
 
 # Montage subjectif : aucune réplique réelle ni progression des minijeux.
 # Les fragments ne sont pas des indices consultables dans l'historique.
-transform kd_j15_memory_blur(amount=20, shift=0, scale=1.06):
+transform kd_j15_memory_blur(amount=62, shift=0, scale=1.17):
     subpixel True
     xalign 0.5 yalign 0.5
     blur amount
     zoom scale
     xoffset shift
-    ease 0.32 xoffset (-shift) zoom (scale + 0.025)
+    yoffset -12
+    # Pulsation continue de la mise au point, sans retour à une image nette.
+    linear 0.055 blur (amount + 20) xoffset (-shift) yoffset 18 zoom (scale + 0.045)
+    linear 0.075 blur (amount - 6) xoffset (shift * 0.6) yoffset -15 zoom (scale + 0.015)
+    repeat
+
+transform kd_j15_memory_smile:
+    xalign 0.5 yalign 0.5
+    alpha 0.0
+    zoom 0.94
+    linear 0.055 alpha 0.85 zoom 1.06
+    linear 0.105 alpha 0.36 zoom 1.15
 
 screen kd_j15_memory_montage():
     modal True
     zorder 950
     default tick = 0
 
-    # 88 dixièmes de seconde, sans avance manuelle.
-    timer 0.10 repeat True action If(tick >= 87, Return(), SetScreenVariable("tick", tick + 1))
+    # 56 ticks de 80 ms : 4,48 secondes nominales.
+    timer 0.08 repeat True action If(tick >= 55, Return(), SetScreenVariable("tick", tick + 1))
     key "dismiss" action NullAction()
     key "rollback" action NullAction()
     key "rollforward" action NullAction()
@@ -274,50 +285,53 @@ screen kd_j15_memory_montage():
     key "game_menu" action NullAction()
     key "hide_windows" action NullAction()
 
-    add Solid("#080b11")
-    if tick < 58:
-        # Même composition qu'une scène normale, mais les plans se télescopent.
-        $ phase = (tick // 4) % 4
-        $ bg = ("bg_observation" if tick < 20 else ("bg_chambre" if tick < 34 else ("bg_cg041" if tick < 43 else "bg_observation")))
-        fixed:
-            xysize (1920, 1080)
-            at kd_j15_memory_blur(26 if tick < 43 else 32, 18 if phase % 2 else -18, 1.07)
-            add bg:
+    add Solid("#04060a")
+    if tick < 45:
+        # Plans de 80 à 160 ms ; aucun flash blanc ni retour à pleine luminosité.
+        # Les deux fragments spéciaux sont volontairement très brefs.
+        if 27 <= tick < 29:
+            fixed:
                 xysize (1920, 1080)
-                fit "cover"
-            if tick < 20 or tick >= 43:
-                add character_image("kael", ("neutre", "reflechit", "inquietude", "colere")[phase]):
-                    xalign 0.68 yalign 1.0
-                add character_image("noam", ("neutre", "hesitation", "inquiet", "colere")[phase]):
-                    xalign 0.30 yalign 1.0
-            # Imitation de la boîte de dialogue, avec des lignes illisibles.
-            frame:
-                xpos 95 ypos 825 xsize 1730 ysize 225
-                background Solid("#0b111de8")
-                add Solid("#68849c") xpos 20 ypos 12 xsize 190 ysize 5
-                add Solid("#9aabbc") xpos 24 ypos 50 xsize (1050 + phase * 105) ysize 17
-                add Solid("#8195a9") xpos 24 ypos 90 xsize (730 + phase * 125) ysize 14
-                add Solid("#52687c") xpos 24 ypos 133 xsize (440 + phase * 100) ysize 11
-        add Solid("#080d18") alpha (0.20 + 0.065 * phase)
-    elif tick < 65:
-        # Réutilisation du sourire existant, isolé et brouillé.
-        fixed:
-            xysize (1920, 1080)
-            at kd_j15_memory_blur(18, 8, 1.10)
-            add Solid("#030407")
-            add "images/effects/doppelganger_eyes.svg" at _doppel_eyes_reveal
-            add "images/effects/doppelganger_smile.svg" at _doppel_smile_reveal
-        add Solid("#05070b") alpha 0.35
-    elif tick < 70:
-        add Solid("#080b11")
-    elif tick < 74:
-        fixed:
-            xysize (1920, 1080)
-            at kd_j15_memory_blur(35, -22, 1.13)
-            add "bg_cg033":
+                at kd_j15_memory_blur(42, 18, 1.12)
+                add Solid("#030407")
+                add "images/effects/doppelganger_eyes.svg" at kd_j15_memory_smile
+                add "images/effects/doppelganger_smile.svg" at kd_j15_memory_smile
+            add Solid("#020408") alpha 0.57
+        elif 35 <= tick < 37:
+            fixed:
                 xysize (1920, 1080)
-                fit "cover"
-        add Solid("#111522") alpha 0.42
+                at kd_j15_memory_blur(78, -42, 1.20)
+                add "bg_cg033":
+                    xysize (1920, 1080)
+                    fit "cover"
+            add Solid("#030509") alpha 0.77
+        elif 29 <= tick < 33:
+            # Une très courte interruption, comme une perte de perception.
+            add Solid("#04060a")
+        else:
+            $ phase = tick % 4
+            $ shot = (tick // 2) % 4
+            $ bg = ("bg_observation", "bg_chambre", "bg_cg041", "bg_observation")[shot]
+            fixed:
+                xysize (1920, 1080)
+                at kd_j15_memory_blur((62, 82, 69, 92)[phase], (36, -48, 25, -32)[phase], 1.19)
+                add bg:
+                    xysize (1920, 1080)
+                    fit "cover"
+                if shot == 0 or shot == 3:
+                    add ("kael " + ("neutre", "reflechit", "inquietude", "colere")[phase]):
+                        xalign 0.68 yalign 1.0
+                    add ("noam " + ("neutre", "hesitation", "inquiet", "colere")[phase]):
+                        xalign 0.30 yalign 1.0
+                frame:
+                    xpos 95 ypos 825 xsize 1730 ysize 225
+                    background Solid("#0b111de8")
+                    add Solid("#68849c") xpos 20 ypos 12 xsize 190 ysize 5
+                    add Solid("#9aabbc") xpos 24 ypos 50 xsize (1050 + phase * 105) ysize 17
+                    add Solid("#8195a9") xpos 24 ypos 90 xsize (730 + phase * 125) ysize 14
+                    add Solid("#52687c") xpos 24 ypos 133 xsize (440 + phase * 100) ysize 11
+            # Obscurité constante : seules des formes restent perceptibles.
+            add Solid("#030509") alpha (0.70 + 0.025 * phase)
     else:
         add Solid("#000000")
 
@@ -329,13 +343,12 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
     $ current_period = "Après-midi"
     $ renpy.block_rollback()
     window hide
-    stop music fadeout 0.15
+    stop music fadeout 0.0
+    stop sound fadeout 0.0
     scene black
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 0.4
-    play sound "audio/sfx_gresillement.mp3" volume 0.5
+    play sound "audio/sfx_heartbeat.mp3" loop volume 0.85
     call screen kd_j15_memory_montage
-    stop music fadeout 0.15
-    stop sound fadeout 0.1
+    stop sound fadeout 0.0
     scene black
     $ investigation_forget_j15()
     $ current_period = "Soir"
