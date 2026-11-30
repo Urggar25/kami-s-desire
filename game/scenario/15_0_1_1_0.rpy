@@ -209,8 +209,11 @@ label _15_0_1_1_0_COULOIR:
     iris inquiet "Vous pourriez lui laisser cinq minutes, non ?"
     mara agace "Il a eu trois jours."
 
-    "Ma tablette vibre. Un message de Kael : « Je suis devant l'écran. »"
-    "Je relève la tête. Je pourrais suivre les autres et aller voter. Kael n'aurait qu'à m'attendre, ou à se débrouiller sans moi."
+    "Ma tablette vibre dans ma poche."
+    call messenger_play("kael", "kael", [
+        ("kael", "Je suis devant l'écran."),
+    ], objective_text="Lire le message de Kael") from _call_messenger_j15_kael_couloir
+    "Je range ma tablette et relève la tête. Je pourrais suivre les autres et aller voter. Kael n'aurait qu'à m'attendre, ou à se débrouiller sans moi."
 
     jump _15_0_1_1_0_CHOIX_VOTE
 
@@ -252,7 +255,7 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_87
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 2.5
+    play music "audio/music/bgm_low_tension.mp3" fadein 2.5
 
     "Il n’y a personne d’autre que Kael dans la salle d’observation. Je referme la porte derrière moi."
 
@@ -270,8 +273,8 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
     noam fatigue "T'aurais pu me prévenir avant que je boive."
     kael sourire "Je pensais pas que ça te dérangerait autant."
     "Je pousse la tasse un peu plus loin. Kael fait de la place sur le terminal en déplaçant son propre matériel."
-    kael reflechit "Alors, ils ont dit quoi ?"
-    noam agace "Mara m'a engueulé, Ryn aussi. Sael était là, évidemment."
+    kael fatigue "Au fait, je vous ai entendus depuis la salle. Même avec la porte fermée. Ça va ?"
+    noam agace "Mara m'a engueulé, Ryn aussi. J'ai même pas eu le temps de passer devant la cafétéria."
     kael fatigue "J'ai croisé Ryn hier. Il m'a demandé si j'étais content d'avoir fait perdre les brouilleurs à tout le monde."
     noam colere "Il me casse les couilles. Je lui ai rien demandé, moi."
     kael calme "Ouais, enfin, moi je lui ai quand même fait perdre son brouilleur."
@@ -323,6 +326,7 @@ label _15_0_1_1_0_VIDEO_KAEL:
     call investigation_video_run("kael_photo", "bg_chambre", False) from _call_investigation_video_kael
 
     pause 0.8
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 2.0
     kael surpris "Attends, attends. Reviens au moment où il rentre."
     noam inquiet "Là ?"
     kael inquietude "Regarde comment il marche. Regarde bien ses pieds. Je marche pas du tout comme ça !"
@@ -347,7 +351,6 @@ label _15_0_1_1_0_VIDEO_KAEL:
     kael colere "Putain, je cherche cette photo depuis une semaine ! J'ai retourné toute ma chambre, j'ai demandé à Elias, j'ai même regardé dans la poubelle de la cafétéria !"
     kael triste "Et c'est moi qui la prends ?"
     "Il ramène la vidéo au passage de la porte."
-    play music "music/bgm_system_override.mp3" fadein 4.0
     kael reflechit "Peut-être que quelqu'un s'est déguisé en moi. Il a pris les mêmes fringues, il a... je sais pas, il a fait un truc avec ses cheveux."
     noam inquiet "Mais enfin, Kael, on est pas dans un jeu vidéo. Un déguisement, même bien fait, tu verrais forcément une différence."
     kael inquietude "Tu peux agrandir son visage ?"
@@ -363,7 +366,6 @@ label _15_0_1_1_0_VIDEO_KAEL:
 label _15_0_1_1_0_ARCHIVES_CROISEES:
 
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.5
 
     $ showGroup([
         ("noam", "hesitation", 0.30),
@@ -396,7 +398,7 @@ label _15_0_1_1_0_ARCHIVES_CROISEES:
 label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+    play music "audio/music/bgm_cold_metadata_slow.mp3" fadein 2.0
 
     "Je reste seul devant les écrans après son départ. La vidéo de sa chambre est toujours ouverte et son visage figé me regarde depuis le moniteur."
 
@@ -414,6 +416,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
     call investigation_video_run("noam_room", "bg_cg041", True) from _call_investigation_video_noam
 
     $ unlock_gallery_image("bg_cg041")
+    play music "audio/music/bgm_horror_pulse.mp3" fadeout 0.25 fadein 1.0
     play sound "audio/sfx_static.mp3" volume 0.45
     scene bg_cg041 at adaptive_fullscreen with signal_stutter
     $ cam_move(fx=0.57, fy=0.42, z=1.13, t=6.0)
@@ -536,7 +539,7 @@ label _15_0_1_1_0_CONFRONTATION_KAEL:
 
     $ current_period = "Soir"
 
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.0
+    play music "audio/music/bgm_horror_reveal.mp3" fadeout 0.5 fadein 1.0
 
     $ showGroup([
         ("noam", "colere", 0.30),
