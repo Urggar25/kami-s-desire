@@ -140,6 +140,8 @@ init python:
 
     def corridor_target_enabled(corridor_key, target_type, target_key):
         stage = getattr(store, "current_scene_active", None)
+        if stage == "_19_ROUTE_CHAMBRE":
+            return target_type == "corridor" or (target_type == "room" and target_key in ("repos", "dortoir"))
         if stage in ("_18_ROUTE_MAINTENANCE", "_18_ROUTE_OBSERVATION"):
             destination = {"_18_ROUTE_MAINTENANCE": "maintenance", "_18_ROUTE_OBSERVATION": "observation"}[stage]
             return target_type == "corridor" or (target_type == "room" and target_key == destination)
@@ -349,6 +351,18 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Julian")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
+
+    # J19 : Elen peut être interpellée lors des retours vers la chambre.
+    if shown_corridor == "cafeteria" and current_scene_active == "_19_ROUTE_CHAMBRE" and not j19_elen_seen:
+        imagebutton:
+            idle Transform(character_image("elen", "inquiet"), zoom=1.0)
+            hover Transform(character_image("elen", "sourire"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Elen")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J19_ELEN")
 
     # J18 : Julian est facultatif à la sortie de la cafétéria.
     if shown_corridor == "cafeteria" and current_scene_active == "_18_ROUTE_MAINTENANCE" and not j18_julian_seen:
@@ -593,6 +607,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                     text "Zones visitées : [len(exploration_libre_seen_rooms)]/[exploration_libre_required_visits]":
                         size 20
                         color "#DCE8F7"
+
+    elif current_scene_active == "_19_ROUTE_CHAMBRE":
+        frame:
+            xalign 0.03
+            yalign 0.97
+            background Solid("#0b1118d0")
+            padding (16, 12)
+            vbox:
+                spacing 5
+                text "OBJECTIF" size 18 color "#6FA6C6"
+                text "Rejoindre sa chambre" size 26 color "#A6D8FF"
 
     elif current_scene_active in ("_18_ROUTE_MAINTENANCE", "_18_ROUTE_OBSERVATION"):
         frame:

@@ -1,3 +1,7 @@
+default j19_elen_seen = False
+default j19_julian_seen = False
+default j19_mara_refutation_success = False
+
 label _19_0_1_1_0_REVEIL_CHAMBRE:
 
     $ current_period = "Nuit"
@@ -18,8 +22,7 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
 
     noam peur "..."
 
-    "Je reste parfaitement immobile, les yeux ouverts dans le noir. Mon premier réflexe est de regarder le bureau devant la grille d'aération."
-    "Il n'a pas bougé."
+    "Je reste immobile, les yeux ouverts dans le noir. La lumière de ma tablette est encore allumée. La grille n'a pas bougé depuis que je me suis rendormi."
 
     pause 1.0
 
@@ -54,7 +57,7 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
 
     noam inquiet "Super..."
 
-    "Je pousse le bureau pour libérer la grille et passe mes doigts sur les vis. Elles sont toujours à leur place."
+    "Je m'approche de la ventilation et passe mes doigts sur le cadre. Les aimants tiennent toujours."
 
     think "Donc personne n'est entré."
 
@@ -70,7 +73,7 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
 
     "Je parle tout seul maintenant. Parfait."
 
-    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "couloir_dortoir") from _call_j19_chambre_exit
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_j19_chambre_exit
     scene couloir_dortoir at adaptive_fullscreen with dissolve
 
     "Je sors avec une seule idée en tête : trouver Elias avant qu'il ne disparaisse encore je ne sais où."
@@ -82,132 +85,65 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
         ("mara", "neutre", 0.72),
     ])
 
-    mara "Putain, t'as une tête affreuse."
+    mara "Salut. Tu vas prendre un café ?"
 
-    noam inquiet "Merci."
+    noam "Je cherche Elias. Tu l'as revu depuis qu'on s'est quittés hier ?"
 
-    mara taquin "Avec plaisir. J'allais dire que t'avais l'air d'avoir passé la nuit dans un mur, mais ça aurait été un peu trop facile."
+    "Mara s'arrête à ma hauteur."
 
-    "Je la regarde quelques secondes."
+    mara reflexion "Depuis qu'on s'est quittés ? Quand ça ?"
 
-    noam "Justement, il faut que je te parle de ça."
+    noam "Quand on est sortis des conduits. Tu devais essayer de le retrouver pour lui parler de la salle des Goumi."
 
-    mara "De quoi ?"
+    "Elle me regarde sans comprendre. Je crois d'abord qu'elle se fout de moi."
 
-    noam reflexion "Du réseau."
+    mara mefiant "Attends, qu'est-ce que tu racontes ? J'étais dans ma chambre hier soir."
 
-    mara "Quel réseau ?"
+    noam inquiet "Mara, on a passé des heures derrière les murs. T'es même revenue me chercher avec ta lampe après être partie chercher Elias."
 
-    "Je fronce les sourcils."
+    mara colere "Mais je suis jamais rentrée dans tes conduits ! De quoi tu parles, bordel ?"
 
-    noam "Les conduits. Hier."
-
-    mara reflexion "..."
-
-    noam "La salle avec les Goumi. La branche qu'on n'a pas explorée."
-
-    "Le sourire de Mara disparaît lentement."
-
-    mara mefiant "Noam... de quoi tu parles ?"
-
-    noam hesitation "Arrête."
-
-    mara colere "J'arrête quoi ?"
-
-    noam "On a passé la moitié de la nuit dans les conduits d'aération tous les deux."
-
-    mara stress "Pardon ?! On a quoi ?!"
-
-    "Sa voix résonne dans tout le couloir. Deux portes s'ouvrent presque immédiatement plus loin."
-
-    mara colere "Tu viens de dire quoi ?!"
-
-    noam inquiet "Mara, baisse d'un ton."
-
-    mara colere "Non mais attends, tu veux VRAIMENT me faire croire que t'es allé te balader derrière les chambres cette nuit ?!"
-    call kd_vn_reaction("mara", "colere", "#ff9c55")
-
-    noam "Avec toi !"
+    "Je cherche son regard. Elle ne sourit pas."
 
     call cutin("mara", expr="colere_noire") from _call_kd_cutin_19_mara
     mara colere_noire "Mais j'étais pas avec toi !"
 
     $ investigation_add("mara_exploration", notify=False)
-    $ investigation_add("mara_nie")
-    call objection_protocol_run("Je n'étais pas avec toi hier soir.", "mara_exploration", ("conduits_chambres", "salle_goumi")) from _call_objection_mara_j19
-    $ j19_mara_objection = _return
-    if j19_mara_objection[1] == "correct":
-        $ interject("CONTRADICTION", color="#5CD3FF")
-        think "Mon souvenir est précis. Le tournevis, sa manche accrochée à la grille, sa voix derrière moi. Et pourtant elle a l'air aussi certaine que moi."
-    elif j19_mara_objection[1] == "insufficient":
-        think "Ça prouve que le réseau existe. Pas que Mara y était avec moi."
-    elif j19_mara_objection[1] == "wrong":
-        think "Non. Cet élément n'a rien à voir avec ce qu'elle vient de nier."
+    $ hideGroup()
+    call refutation_run("j19_mara_exploration") from _call_objection_mara_j19
+    $ j19_mara_refutation_success = (_return[0] == "success") if isinstance(_return, (tuple, list)) else bool(_return)
+    scene couloir_dortoir at adaptive_fullscreen
+    $ showGroup([("noam", "inquiet", 0.28), ("mara", "mefiant", 0.72)])
+
+    if j19_mara_refutation_success:
+        noam determine "Dans le passage étroit, ma manche s'est coincée. C'est toi qui l'as dégagée avec le tournevis. Tu m'as même dit que tu commençais à pouvoir facturer tes interventions."
+        "Elle ouvre la bouche, puis hésite. Je ne sais pas si c'est le détail qui la trouble ou le fait que j'en sois aussi certain."
     else:
-        think "Je laisse passer la phrase. Les deux versions restent là, impossibles à superposer."
+        "J'essaie de lui expliquer dans quel ordre on a visité les conduits, mais je me perds dans mes explications. Je finis par lui raconter comment elle a libéré ma manche avec le tournevis."
+        mara agace "Tu peux me donner tous les détails que tu veux, Noam. Ça veut pas dire que j'y étais."
 
-    noam panne "..."
+    mara colere "Je te jure que j'étais dans ma chambre. Je suis même pas allée chercher Elias !"
 
-    "Je la fixe. Elle ne sourit pas. Elle n'a pas l'air de jouer."
+    $ investigation_add("mara_nie")
+    "Je n'arrive pas à lui faire changer de version. Ce qui me gêne le plus, c'est qu'elle a l'air aussi convaincue que moi."
 
-    mara colere "J'étais dans ma chambre, espèce de taré !"
+    mara mefiant "Attends. Quand tu parles de conduits derrière les murs, tu veux dire qu'il y en a aussi derrière ma chambre ?"
 
-    noam inquiet "Non. Tu es venue me rejoindre dans le conduit. Tu m'as dit que t'avais pas trouvé Elias."
+    noam hesitation "Oui. Ça dessert une bonne partie du Conclave, pas seulement les dortoirs."
 
-    mara "Je suis jamais allée chercher Elias !"
+    "Mara se tourne vers la ventilation du couloir. Sa voix monte tellement qu'une porte s'ouvre à quelques mètres de nous."
 
-    "Le silence tombe entre nous."
-
-    noam panne "..."
-
-    mara mefiant "Attends..."
-    mara mefiant "Quand tu dis 'derrière les chambres'..."
-
-    "Elle pointe lentement du doigt le mur à côté de nous."
-
-    mara "Tu veux dire qu'il y a vraiment un passage là-dedans ?"
-
-    noam hesitation "Oui."
-
-    mara stress "Et ça donne sur quoi ?"
-
-    noam "Sur toutes les chambres. Enfin... pas seulement. On peut rejoindre une bonne partie du Conclave."
-
-    mara stress "QUOI ?!"
-
-    "Une troisième porte s'ouvre. Cette fois, c'est Iris qui apparaît, visiblement ravie d'avoir été réveillée par nos cris."
-
-    $ showGroup([
-        ("iris", "neutre", 0.28),
-        ("noam", "fatigue", 0.50),
-        ("mara", "neutre", 0.72),
-    ])
-
+    $ showGroup([("iris", "neutre", 0.28), ("noam", "fatigue", 0.50), ("mara", "stress", 0.72)])
     iris colere "Vous pouvez pas vous engueuler moins fort ?!"
+    mara colere "Noam vient de me dire qu'il y a un passage entre nos chambres ! Apparemment, on pourrait se balader derrière nos lits sans que personne le sache."
 
-    mara colere "Non ! Parce que monsieur vient de m'apprendre qu'il peut passer derrière ma chambre par les murs !"
+    "Iris me fixe. D'autres portes commencent à s'ouvrir."
 
-    iris panne "..."
+    noam inquiet "J'allais justement en parler à Elias. Il a regardé ma grille hier, il sait qu'il y a quelque chose derrière."
 
-    iris colere "PARDON ?!"
+    iris "On va à la cafétéria. Tu vas expliquer ça aux autres avant que tout le monde entende une version différente."
 
-    noam desaccord "C'est pas du tout ce que j'ai dit."
-
-    mara "C'est exactement ce que t'as dit !"
-
-    noam "J'ai dit que le réseau dessert toutes les chambres !"
-
-    iris colere "C'est pire !"
-
-    "À ce stade, plusieurs personnes sont déjà sorties de leur chambre."
-
-    noam colere "Super."
-
-    mara colere "Non, justement. Tout le monde doit savoir ça."
-
-    noam "Mara—"
-
-    mara "Oh non. Là tu vas tout nous expliquer sale pervers."
+    "Mara ne me laisse pas le temps de protester. Elle sort sa tablette pour prévenir le groupe."
 
     $ hideGroup()
 
@@ -252,17 +188,7 @@ label _19_0_1_1_RESEAU_PUBLIC:
 
     mara "Et moi je sais où j'étais !"
 
-    julian hesitation "On peut peut-être éviter de transformer ça en procès matrimonial avant d'avoir compris ce qu'il se passe ?"
-
-    mara colere "Il n'y a aucun mariage ici, merci beaucoup."
-
-    lysa blase "Dommage. J'aurais bien aimé voir la cérémonie dans les conduits."
-
-    noam "Très drôle."
-
-    elen inquiet "Mais du coup... quelqu'un peut vraiment venir dans nos chambres ?"
-
-    "La question coupe immédiatement les plaisanteries."
+    elen inquiet "Mais du coup... quelqu'un pourrait vraiment entrer dans nos chambres ?"
 
     elias ecoute "Si les grilles donnent directement sur le réseau, oui."
 
@@ -282,13 +208,7 @@ label _19_0_1_1_RESEAU_PUBLIC:
 
     "Elias croise les bras et regarde la ventilation au-dessus de la cafétéria comme s'il découvrait soudain qu'elle pouvait l'observer."
 
-    tomas reflechit "Attends. Je veux revenir sur un point."
-
-    noam "Lequel ?"
-
-    tomas "Attends. T'as dit que le réseau passait pas seulement derrière les chambres."
-
-    noam "Non. Il traverse une grande partie du Conclave."
+    tomas reflechit "Tu disais que le réseau ne passait pas seulement derrière les chambres. Est-ce que tu pourrais nous dire jusqu'où tu es allé ?"
 
     nyra raison "Noam, donne-nous les endroits que tu as reconnus. Même si tu ne sais pas comment ils sont reliés, ça nous aidera."
 
@@ -306,7 +226,7 @@ label _19_0_1_1_RESEAU_PUBLIC:
 
     tomas raison "Ça explique pourquoi le réseau existe. Pas pourquoi il passe juste derrière nos lits."
 
-    lysa blase "Tu veux dire qu'une réponse soulève encore plus de questions ? Quelle surprise."
+    "Lysa regarde la grille au-dessus de nous sans rien dire."
 
     call play_stat_dialogue("j19") from _call_play_stat_dialogue_18
 
@@ -336,55 +256,19 @@ label _19_0_1_1_RESEAU_PUBLIC:
 
     mara "Moi aussi. Et on commence par les chambres des filles."
 
-    noam surpris "Pourquoi les filles ?"
+    noam inquiet "Je veux surtout qu'on s'occupe de la mienne aussi. J'ai entendu quelque chose deux nuits de suite."
 
-    mara colere "Tu poses vraiment la question ?"
+    iris "On comprend, mais tu n'es pas le seul à dormir derrière une grille."
 
-    noam "Parce que j'entends les mêmes bruits que vous !"
+    "Elias frappe dans ses mains pour que tout le monde l'écoute."
 
-    mara "Oui, mais toi t'as déjà fait le tour du propriétaire !"
+    elias ecoute "Je peux poser des plaques, mais je ne pourrai pas faire douze chambres en une journée. Il faut que vous me laissiez le temps de préparer les fixations."
 
-    noam colere "J'ai pas espionné qui que ce soit !"
+    sael raison "Commence par les femmes, puis on verra ce qu'il reste à faire."
 
-    iris colere "Noam, même si t'as rien fait, tu comprends quand même que c'est légèrement inquiétant ?"
+    elias fatigue "D'accord. Noam, si tu veux m'aider, on gagnera peut-être du temps."
 
-    noam "Oui. Justement. C'est pour ça que je veux qu'Elias condamne aussi ma grille."
-
-    mara taquin "Ah, voilà. Le début du repentir."
-
-    noam colere "Mais quel repentir ?!"
-
-    lysa taquin "Laisse tomber. Plus tu te défends, plus ça devient mauvais."
-
-    noam "Merci du soutien."
-
-    lysa sourire "Toujours là pour toi."
-
-    elias "Bon."
-
-    "Elias frappe deux fois dans ses mains pour couper court au brouhaha."
-
-    elias ecoute "Je peux poser des plaques. Pas sur douze chambres en cinq minutes."
-
-    sael raison "Commence par les femmes."
-
-    ryn "Ouais."
-
-    noam desaccord "Je suis littéralement celui qui a entendu quelque chose derrière sa grille toute la nuit."
-
-    iris colere "Et nous, on vient littéralement d'apprendre qu'un tunnel passe derrière notre lit."
-
-    elias fatigue "Je vais commencer par les filles."
-
-    noam panne "..."
-
-    mara content "Merci Elias. Un gentleman. Contrairement à certains."
-
-    noam "Je vais arrêter de répondre."
-
-    tomas "Ça serait probablement plus prudent."
-
-    "Quelques rires nerveux parcourent la pièce, mais ils disparaissent vite."
+    "J'acquiesce, même si j'aurais préféré qu'il commence par ma chambre."
 
     nyra reflexion "D'abord, on sécurise les grilles. Ensuite on décide qui retourne dans les conduits, et pour chercher quoi."
 
@@ -415,6 +299,10 @@ label _19_0_1_1_RESEAU_PUBLIC:
 
     $ hideGroup()
 
+    "Je vais repasser par ma chambre avant d'aller aider Elias."
+    call KD_J19_RETOUR_CHAMBRE from _call_j19_manual_return_morning
+    "Je range rapidement mes affaires. Quand Elias me prévient qu'il commence les travaux, je vais le rejoindre."
+
     jump _19_0_1_1_SECURISATION
 
 
@@ -433,81 +321,19 @@ label _19_0_1_1_SECURISATION:
         ("elias", "fatigue", 0.70),
     ])
 
-    elias fatigue "Tiens ça."
+    elias fatigue "Remonte un peu ton côté, s'il te plaît. La plaque pèse quinze kilos et j'ai pas envie de la prendre sur les doigts pendant que je perce."
 
-    noam "Je tiens."
-
-    elias "Non, tu tiens de travers."
-
-    noam "C'est une plaque, Elias."
-
-    elias colere "Et elle pèse quinze kilos. Si tu la tiens de travers pendant que je perce, elle me tombe sur les doigts."
-
-    noam "D'accord."
-
-    "Je remonte légèrement mon côté."
-
-    elias "Voilà. Là tu tiens."
-
-    noam taquin "C'est toujours un plaisir de travailler avec toi."
-
-    elias "J'aurais pu faire ça tout seul."
-
-    noam "Tu te plains depuis une heure que t'as trop de chambres à faire."
-
-    elias "Je me plains parce que j'ai trop de chambres à faire. Ça veut pas dire que j'ai envie d'aide mal faite."
+    "Je remonte la plaque et la maintiens contre le cadre pendant qu'il pose les fixations."
 
     "Il termine de fixer la plaque devant la grille de Lysa et vérifie les attaches une par une."
 
-    noam reflexion "Ça tiendra ?"
+    noam reflexion "Ça tiendra si quelqu'un essaie de l'ouvrir depuis l'intérieur du conduit ?"
 
-    elias "À moins qu'un abruti arrive avec une perceuse de l'autre côté, ouais."
+    elias "J'ai fixé la plaque sur le cadre. Il faudrait des outils pour la faire sauter. Mais je te promets pas de finir la tienne aujourd'hui : j'ai encore celles des filles à faire."
 
-    noam inquiet "Et de l'autre côté ?"
+    noam inquiet "Donc je vais passer une autre nuit avec ce truc derrière mon lit."
 
-    "Il lève les yeux vers moi."
-
-    elias "Noam."
-
-    noam "Quoi ?"
-
-    elias "Arrête."
-
-    noam desaccord "J'essaie juste de comprendre."
-
-    elias "Non. Là tu nourris ton cerveau avec de la merde et tu le regardes paniquer."
-
-    noam "C'est facile à dire quand ta grille sera condamnée."
-
-    elias "Ma grille sera pas condamnée aujourd'hui."
-
-    noam surpris "Pourquoi ?"
-
-    elias "Parce qu'il y en a six avant."
-
-    noam "Six ?"
-
-    elias "Iris, Mara, Sael, Elen, Lysa, Nyra."
-
-    noam panne "..."
-
-    elias "Puis les autres demain si j'ai le temps."
-
-    noam "Donc la mienne reste ouverte cette nuit."
-
-    elias "Oui."
-
-    noam inquiet "Super."
-
-    elias "T'as survécu jusque-là."
-
-    noam "Je pensais pas qu'il y avait un passage derrière mon mur jusque-là."
-
-    elias "Et maintenant tu le sais. Donc tu mets ton bureau devant et tu dors."
-
-    noam "J'ai déjà fait ça."
-
-    elias "Alors continue."
+    elias "Noam, je fais ce que je peux. Si tu entends quelque chose, viens me chercher comme on en a parlé hier. Ne démonte surtout pas la grille."
 
     "Il récupère sa caisse à outils et se dirige vers la chambre suivante."
 
@@ -527,11 +353,11 @@ label _19_0_1_1_SECURISATION:
 
     noam "Elle t'a pas cherché ?"
 
-    elias "Non."
+    elias "Je l'ai pas croisée. Hier matin, j'avais un message d'elle qui disait que vous me cherchiez, mais ça ne me dit pas où elle était pendant la nuit."
 
-    noam panne "..."
+    noam inquiet "Donc elle t'a bien écrit..."
 
-    elias "Mais j'étais pas dans ma chambre toute la nuit non plus. J'ai pu la rater."
+    elias "Oui. Ça ne prouve pas qu'elle est entrée dans les conduits avec toi."
 
     noam "Elle m'a dit qu'elle avait fait le tour de la maintenance, de la cafétéria, de la salle de repos..."
 
@@ -607,40 +433,86 @@ label _19_0_1_1_SECURISATION:
     "Et bizarrement, ça me fout encore plus mal que si elle avait juste menti."
 
     $ hideGroup()
-    call KD_ROUTE_J19_ELEN from _call_optional_kd_route_j19_elen
-    call OFFER_DAILY_EXPLORATION(
-        "_19_0_1_1_SOIREE", 1,
-        ["maintenance", "observation", "conclave", "dortoir"],
-        _("Retourner au dortoir"), "dortoir"
-    ) from _call_offer_exploration_j19
+    "Je décide de rentrer dans ma chambre."
+    call KD_J19_RETOUR_CHAMBRE from _call_offer_exploration_j19
+    jump _19_0_1_1_SOIREE
+
+
+# Deux trajets du J19 utilisent les mêmes rencontres facultatives.
+label KD_J19_RETOUR_CHAMBRE:
+    $ current_scene_active = "_19_ROUTE_CHAMBRE"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    $ scripted_room_current = "cafeteria"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_j19_route_exit_cafeteria
+    $ corridor_current = "cafeteria"
+
+label KD_J19_RETOUR_COULOIR:
+    call CORRIDOR_NAVIGATION(corridor_current) from _call_j19_route_corridor
+    if _return == "repos":
+        jump KD_J19_REPOS
+    if _return == "dortoir":
+        jump KD_J19_DORTOIR
+    jump KD_J19_RETOUR_COULOIR
+
+label KD_J19_REPOS:
+    scene bg_repos at adaptive_fullscreen
+    call screen kd_j19_repos_route
+    if _return == "julian":
+        $ j19_julian_seen = True
+        call KD_EXTRA_J19_JULIAN from _call_kd_extra_j19_julian
+        jump KD_J19_REPOS
+    $ corridor_current = "cafeteria"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_j19_repos_exit
+    jump KD_J19_RETOUR_COULOIR
+
+label KD_J19_DORTOIR:
+    scene bg_dortoir at adaptive_fullscreen
+    call screen pnc_dortoir
+    if _return == "j19_chambre":
+        call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j19_chambre_return
+        scene bg_chambre at adaptive_fullscreen
+        $ current_scene_active = None
+        return
+    $ corridor_current = "dortoir"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_j19_dortoir_exit
+    jump KD_J19_RETOUR_COULOIR
+
+screen kd_j19_repos_route():
+    modal True
+    zorder 200
+    add bg_repos at cover_screen
+    if not j19_julian_seen:
+        imagebutton:
+            idle Transform(character_image("julian", "sourire"), zoom=1.0)
+            hover Transform(character_image("julian", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            action Return("julian")
+            tooltip _("Parler à Julian")
+    frame:
+        xalign 0.03
+        yalign 0.97
+        background Solid("#0b1118d0")
+        padding (16, 12)
+        vbox:
+            spacing 6
+            text _("OBJECTIF : Rejoindre sa chambre") size 24 color "#A6D8FF"
+            textbutton _("Retour au couloir") action Return("exit")
 
 
 label _19_0_1_1_SOIREE:
-    call KD_EXTRA_J19_JULIAN from _call_kd_extra_j19_julian
-
     $ current_period = "Soir"
 
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ scripted_room_current = "chambre"
+    scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
 
-    "Quand je retourne vers ma chambre, Elias est encore en train de travailler plusieurs portes plus loin. Une perceuse résonne dans le couloir, puis s'arrête."
-
-    "Les chambres de Mara, Iris, Sael et Elen sont déjà sécurisées. Il lui en reste encore deux pour finir celles des filles."
-
-    noam reflexion "La mienne demain."
-
-    "Je le dis à voix basse, comme si le fait de le formuler pouvait accélérer le temps."
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j19_chambre_return
-    scene bg_chambre at adaptive_fullscreen with dissolve
-
-    "Ma grille est exactement dans le même état que ce matin. Deux vis serrées, deux autres faciles à retirer."
-
-    "Je pousse de nouveau le bureau devant. Puis je reste debout quelques secondes à le regarder."
-
-    noam desaccord "Ça suffit."
-
-    "Je vérifie quand même qu'il touche bien le mur."
+    "Depuis ma chambre, j'entends encore la perceuse d'Elias. Il lui reste deux grilles à sécuriser avant d'avoir fini celles des filles."
+    "La mienne sera pour demain. Je vérifie les aimants de la grille, puis j'éteins la lumière près du bureau."
 
     "Je passe une partie de la soirée à essayer de lire sans retenir une seule phrase. Chaque fois qu'un bruit traverse la structure du Conclave, mes yeux remontent automatiquement vers la grille."
 
@@ -700,7 +572,7 @@ label _19_0_1_1_SOIREE:
 
     scene bg_chambre at adaptive_fullscreen with vpunch
 
-    "Je repousse brutalement le bureau, ouvre la porte et sors presque en courant."
+    "J’ouvre la porte et sors presque en courant."
 
     jump _19_0_1_1_CHASSE
 
@@ -757,10 +629,10 @@ label _19_0_1_1_CHASSE:
     "Je serre la poignée et quitte la cafétéria."
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j19_chase_return
+    scene bg_chambre at adaptive_fullscreen with dissolve
 
-    "De retour dans ma chambre, le bureau est toujours déplacé."
-
-    "J'enlève les deux vis qui maintiennent la grille. Cette fois je ne prends même pas le temps de réfléchir."
+    "De retour dans ma chambre, je tire sur les bords de la grille pour la dégager de ses aimants. Cette fois je ne prends même pas le temps de réfléchir."
 
     noam determine "Je vais voir ce qu'il y a là-dedans."
 
@@ -880,8 +752,6 @@ label _19_0_1_1_CADAVRE:
 
     "Puis la lumière éclaire une main."
 
-    $ investigation_add("corps_mara")
-
     $ unlock_gallery_image("bg_cg040")
     scene bg_cg040 at adaptive_fullscreen with creep_diss
     $ cam_move(fx=0.53, fy=0.44, z=1.12, t=6.5)
@@ -919,48 +789,42 @@ label _19_0_1_1_CADAVRE:
 
     think "Non." id j19_cadavre_non_1
 
-    "Je l'ai vue ce matin."
+    "Je lui ai parlé ce matin. Elle était encore avec Elen cet après-midi."
 
-    think "Non."
+    noam inquiet "Mara ? Qu'est-ce que tu fais là ?"
 
-    "Elle m'a traité de pervers. Elle a crié dans le couloir. Elle a prévenu tout le monde."
+    "Je pose le couteau sur le bord de la table et m'approche. Elle ne réagit pas quand je l'appelle de nouveau."
 
-    think "Non."
+    noam "Mara, réveille-toi. C'est moi."
 
-    "Elle était à la cafétéria cet après-midi."
+    "Je lui prends doucement l'épaule et la secoue. Sa tête bouge avec le reste de son corps, mais ses yeux restent fermés."
 
-    "Ma lampe tremble de plus en plus."
+    noam peur "Mara ! Arrête, c'est pas drôle !"
 
-    noam peur "Mara ?"
+    "Je la secoue plus fort. Je cherche un mouvement de sa poitrine, le moindre signe qu'elle m'entend. Rien."
 
-    "Aucune réponse."
-
-    "Je fais encore un pas et tends la main, sans réussir à la toucher."
-
-    noam desespoir "Mara..."
-
-    "Son torse ne bouge pas."
-
-    "Je reste là, le couteau pendant stupidement au bout de ma main, incapable de comprendre ce que je suis en train de regarder."
+    "Je prends son poignet. Sa peau est froide. Mes doigts tremblent tellement que je dois m'y reprendre à deux fois avant de réussir à les maintenir en place."
 
     pause 1.5
+
+    "Je ne sens aucun battement. Je change de poignet, persuadé que j'ai mal placé mes doigts."
+
+    pause 1.2
+
+    "Toujours rien."
+
+    noam desespoir "Non... non, Mara..."
+
+    $ investigation_add("corps_mara")
+
+    "Je reste penché sur elle, incapable de lâcher sa main."
 
     $ horror_audio_cut(duration=0.40, restore_volume=0.68)
     play sound "audio/sfx_duct_scrape.wav" volume 0.86
 
-    "Un bruit métallique retentit derrière moi."
-
-    "Je me retourne brutalement."
+    "Un bruit métallique retentit derrière moi. Je lâche son poignet et récupère le couteau sur la table avant de me retourner."
 
     $ cam_reset(t=0.0)
-    scene black with vpunch
-
-    stop music fadeout 0.5
-    $ danger_off()
-
-    pause 1.0
-
-    pause 1.0
-
+    # Noam reste conscient : le compteur change sans quitter le décor.
     call end_day("20") from _call_end_day_20
     jump _20_0_1_1_0_REVEIL

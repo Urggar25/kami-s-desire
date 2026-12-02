@@ -41,22 +41,17 @@ label KD_ROUTE_J18_JULIAN:
     return
 
 label KD_ROUTE_J19_ELEN:
-    scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    "Elen me rejoint près de la sortie, tandis que les voix des autres résonnent encore derrière elle."
-    menu:
-        "Rester quelques instants avec Elen.":
-            $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])
-            elen "Tu rentres déjà ? Il reste encore du monde."
-            noam "J'ai besoin de me poser un peu."
-            elen "Tu pourrais rester avec nous. Ça te changerait peut-être les idées."
-            noam reflexion "Je crois pas que ça suffirait."
-            elen inquiet "Tu sais, t'es pas obligé de régler tous tes problèmes tout seul."
-            noam "Je sais. Mais ce soir, j'aimerais juste être tranquille."
-            elen sourire "D'accord. Si tu changes d'avis, on sera encore là un moment."
-            noam sourire "Merci, Elen."
-            elen "Essaie au moins de dormir un peu."
-            $ hideGroup()
-        "Retourner directement au dortoir.":
-            pass
+    $ j19_elen_seen = True
+    scene couloir_cafeteria at adaptive_fullscreen
+    $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])
+
+    elen "Noam, t'as une minute ? J'ai l'impression que Mara t'en veut vraiment."
+    noam "Elle est persuadée qu'elle était pas avec moi hier. Je sais même plus comment lui expliquer."
+    elen inquiet "Je sais pas ce qui s'est passé, mais ça sert à rien de vous disputer devant tout le monde. On pourrait peut-être lui reparler quand elle sera plus calme."
+    noam "Je vais rentrer dans ma chambre pour l'instant."
+    elen "D'accord. Si tu as besoin de parler à quelqu'un, tu peux m'envoyer un message. Même si c'est juste pour te changer les idées."
+    noam "Merci, Elen."
+
+    $ hideGroup()
     return
 

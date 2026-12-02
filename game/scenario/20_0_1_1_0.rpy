@@ -24,7 +24,7 @@ transform j20_kael_approach(z=1.0):
 label _20_0_1_1_0_REVEIL:
 
     $ cafeteria_food_level = "null"
-    $ current_period = "Matin"
+    $ current_period = "Nuit"
     $ current_day = 20
     # À compter du J20, la Mara visible dans cette route est son double.
     # Le sprite conserve les bras/expressions habituels, seul le corps change.
@@ -37,18 +37,11 @@ label _20_0_1_1_0_REVEIL:
     play music "audio/music/bgm_horror_pulse.mp3" fadein 1.0
     $ danger_on()
 
-    "Je reste devant la table, la lampe braquée sur le visage de Mara."
-    "Ma main tremble. J'essaie de la tenir avec l'autre, sans résultat."
-
-    noam peur "Mara...?"
-
-    "Elle ne bouge pas."
-    think "Vérifie son pouls."
-    "Je fais un pas, puis je m'arrête."
-
-    "Un bruit métallique résonne dans le conduit derrière moi."
+    "Je braque la lampe vers l'ouverture du conduit. Je ne vois rien d'autre que la grille entrouverte."
 
     noam peur "Qui est là ?" id j20_reveil_silence_noam
+
+    "Je n'obtiens aucune réponse. Je jette un dernier regard à Mara. Il faut que j'aille chercher Iris."
 
     "Je recule, puis je cours."
 
@@ -75,6 +68,7 @@ label _20_0_1_1_0_REVEIL:
 
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
 
+    $ current_period = "Matin"
     scene bg_cafeteria at adaptive_fullscreen with vpunch
 
     stop music fadeout 0.5
@@ -119,7 +113,7 @@ label _20_0_1_1_0_REVEIL:
 
     tomas inquiet "Tu as vérifié son pouls ?"
 
-    noam desaccord "Non. J'ai paniqué. Mais elle respirait pas, Tomas."
+    noam desaccord "Oui. Aux deux poignets. Je sentais rien et elle respirait pas."
 
     sael mefiant "Ça suffit pour qu'on vérifie."
 
@@ -184,10 +178,10 @@ label _20_0_1_1_0_REVEIL:
     iris reflexion "Attends. Tu dis que t'as vu son corps ? Pas quelqu'un qui lui ressemble ?"
     noam colere "Son visage. Ses cheveux. Tout."
     iris inquiet "Et elle était vraiment morte ? T'as vérifié ?"
-    noam agace "Elle était froide."
-    iris reflexion "Tu l'as touchée, alors ?"
-    noam hesitation "Je... non. Pas vraiment."
-    iris inquiet "Alors comment tu—"
+    noam agace "Elle était froide. Je l'ai secouée, j'ai essayé de la réveiller. J'ai vérifié son pouls deux fois."
+    iris reflexion "D'accord. Mais tu étais dans le noir, tu paniquais. Il faut qu'on vérifie nous-mêmes."
+    noam hesitation "Je sais ce que j'ai senti. Ou plutôt ce que j'ai pas senti."
+    iris inquiet "Je ne dis pas que tu mens, Noam."
 
     noam colere "Non !"
 

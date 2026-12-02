@@ -154,6 +154,31 @@ init python:
     )
 
     refutation_register(
+        "j19_mara_exploration", title=_("MARA — UN SOUVENIR IMPOSSIBLE"), bg="couloir_dortoir",
+        statements=[
+            ("mara", "mefiant", _("Tu mélanges peut-être [[deux conversations différentes]].")),
+            ("noam", "inquiet", _("Je me souviens de la salle des Goumi et du passage derrière ma chambre.")),
+            ("mara", "colere", _("Je te dis que [[je n'étais pas avec toi dans les conduits]] !")),
+            ("mara", "agace", _("Même si cette salle existe, [[ça ne prouve pas que j'y étais]].")),
+            ("noam", "reflexion", _("Il faut que je lui rappelle quelque chose que nous avons vécu ensemble.")),
+        ],
+        fragments=[
+            ("mara_exploration", _("Souvenir : exploration avec Mara"), lambda: investigation_has("mara_exploration")),
+            ("salle_goumi", _("Salle cachée des Goumi"), lambda: investigation_has("salle_goumi")),
+            ("conduits_chambres", _("Réseau des conduits"), lambda: investigation_has("conduits_chambres")),
+        ],
+        solution={(2, 0): "mara_exploration"},
+        miss={
+            (0, 0): _("Je ne peux pas établir ce qu'elle se rappelle."),
+            ("salle_goumi", 2, 0): _("L'existence de la salle ne prouve pas que Mara était avec moi."),
+            ("conduits_chambres", 2, 0): _("Le réseau existe, mais cet indice ne dit rien sur la présence de Mara."),
+            (3, 0): _("Elle a raison : la salle n'est pas une preuve de sa présence. Je dois lui rappeler notre exploration."),
+            "default": _("Je dois m'appuyer sur un souvenir précis de ce qu'on a vécu ensemble."),
+        },
+        lives=3, line_time=7.0,
+    )
+
+    refutation_register(
         "j20_defense", title=_("NOAM — SOUS PRESSION"), bg="bg_infirmerie",
         statements=[
             ("lysa", "inquiet", _("Tu dis avoir vu Mara morte, mais [[personne n'a retrouvé son corps]].")),

@@ -214,7 +214,7 @@ init python:
         },
         "corps_mara": {
             "category": "evenements", "title": "CORPS DE MARA",
-            "desc": "Noam découvre le corps de Mara sur la table centrale de la salle cachée.",
+            "desc": "Noam découvre Mara inerte sur la table centrale de la salle cachée. Il tente de la réveiller et ne perçoit aucun pouls aux poignets.",
             "day": "J19", "origin": "SALLE CACHÉE", "status": "OBSERVATION DIRECTE",
         },
         "mara_vivante": {

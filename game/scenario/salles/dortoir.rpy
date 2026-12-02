@@ -80,7 +80,7 @@ screen pnc_dortoir():
     else:
         add automatic_scene_lighting(room_interaction_layer(corridor_door_path, "dortoir", "art")) at (j10_heat if current_day == 10 else Transform())
 
-    if social_free_time_active() or current_scene_active == "_2_ROUTE_CHAMBRE_SOIR":
+    if social_free_time_active() or current_scene_active in ("_2_ROUTE_CHAMBRE_SOIR", "_19_ROUTE_CHAMBRE"):
         $ chambre_door_path = "images/background/interact/dortoir/porte.png"
         imagebutton:
             idle room_interaction_null()
@@ -88,7 +88,7 @@ screen pnc_dortoir():
             focus_mask room_interaction_layer(chambre_door_path, "dortoir", "art")
             xpos 0
             ypos 0
-            action Jump("DORTOIR_ENTER_CHAMBRE")
+            action (Return("j19_chambre") if current_scene_active == "_19_ROUTE_CHAMBRE" else Jump("DORTOIR_ENTER_CHAMBRE"))
 
     if current_scene_active == "_2_ROUTE_CAFETERIA" and not day2_cafeteria_route_nyra_seen:
         imagebutton:
@@ -118,10 +118,10 @@ screen pnc_dortoir():
         ypos 0
         hovered SetScreenVariable("corridor_door_hovered", True)
         unhovered SetScreenVariable("corridor_door_hovered", False)
-        action [
+        action (Return("j19_exit") if current_scene_active == "_19_ROUTE_CHAMBRE" else [
             SetVariable("corridor_current", "dortoir"),
             Jump("EXIT_ROOM_TO_CORRIDOR")
-        ]
+        ])
 
 label _2_ROUTE_CAFETERIA_NYRA:
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_336
