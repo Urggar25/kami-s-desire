@@ -594,6 +594,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                         size 20
                         color "#DCE8F7"
 
+    elif current_scene_active in ("_18_ROUTE_MAINTENANCE", "_18_ROUTE_OBSERVATION"):
+        frame:
+            xalign 0.03
+            yalign 0.97
+            background Solid("#0b1118d0")
+            padding (16, 12)
+            vbox:
+                spacing 5
+                text "OBJECTIF" size 18 color "#6FA6C6"
+                text ("Retrouver Elias à la maintenance" if current_scene_active == "_18_ROUTE_MAINTENANCE" else "Rejoindre la salle d'observation") size 26 color "#A6D8FF"
+
     elif current_scene_active == "_17_ROUTE_CAFETERIA":
         frame:
             xalign 0.03
