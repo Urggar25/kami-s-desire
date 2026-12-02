@@ -911,6 +911,9 @@ label _26_0_1_1_0_1_BILAN:
     jump _26_0_1_1_0_1_REUNION
 
 label _26_0_1_1_0_1_REUNION:
+    jump _26_0_1_1_0_1_TRIAL_NEW
+
+    # Ancienne réunion conservée pour la compatibilité des sauvegardes.
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_tense_meeting.mp3" fadein 0.7
     "La place de Tomas est vide. J'ai beau le savoir, je regarde quand même sa chaise avant de m'asseoir."

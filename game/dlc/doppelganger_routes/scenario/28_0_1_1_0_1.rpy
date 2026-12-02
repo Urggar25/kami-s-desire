@@ -171,6 +171,11 @@ default j28a_detours = 0
 default j28a_air_traced = False
 
 label _28_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _28_0_1_1_0_1_A_ENTRY
+    jump _28_0_1_1_0_1_B_ENTRY
+
+    # Ancienne route conservée pour la compatibilité des sauvegardes.
     $ current_day = 28
     $ day_id = 28
     $ current_period = "Matin"

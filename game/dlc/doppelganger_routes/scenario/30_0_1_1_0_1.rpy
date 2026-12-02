@@ -5,6 +5,11 @@ default j30a_tomas_truth = False
 default j30a_nyra_escaped = False
 
 label _30_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _30_0_1_1_0_1_A_ENTRY
+    jump _30_0_1_1_0_1_B_ENTRY
+
+    # Ancienne route conservée pour la compatibilité des sauvegardes.
     $ current_day = 30
     $ day_id = 30
     $ current_period = "Matin"

@@ -176,6 +176,11 @@ default j27a_sael = False
 default j27a_appareil_absent = False
 
 label _27_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _27_0_1_1_0_1_A_ENTRY
+    jump _27_0_1_1_0_1_B_ENTRY
+
+    # Ancienne route conservée pour la compatibilité des sauvegardes.
     $ current_day = 27
     $ day_id = 27
     $ current_period = "Matin"

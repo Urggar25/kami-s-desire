@@ -173,6 +173,11 @@ default j29a_contradiction = False
 default j29a_nyra_detained = False
 
 label _29_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _29_0_1_1_0_1_A_ENTRY
+    jump _29_0_1_1_0_1_B_ENTRY
+
+    # Ancienne route conservée pour la compatibilité des sauvegardes.
     $ current_day = 29
     $ day_id = 29
     $ current_period = "Matin"
