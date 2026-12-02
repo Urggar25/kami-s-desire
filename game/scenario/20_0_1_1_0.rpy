@@ -90,36 +90,54 @@ label _20_0_1_1_0_REVEIL:
     call cutin("noam", expr="desespoir", color="#ff2e55") from _call_kd_cutin_20_noam
     noam desespoir "{shout}MARA EST MORTE !{/shout}"
 
-    "Plus personne ne parle."
-    call reactions([("ryn", "surpris"), ("elen", "peur"), ("iris", "inquiet")]) from _call_kd_reactions_20_mara
+    "Une chaise racle violemment le sol. Ryn se lève et Elen lâche son gobelet sur la table."
+    call reactions([("ryn", "surpris"), ("elen", "choque"), ("iris", "inquiet"), ("kael", "peur")]) from _call_kd_reactions_20_mara
 
     ryn surpris "Quoi ?" id j20_cafeteria_ryn_quoi
 
-    noam desespoir "Dans la salle des Goumi. Sur la table de maintenance. Elle bougeait plus."
+    noam desespoir "Dans la salle des Goumi ! Je viens de la trouver sur la table de maintenance."
 
-    elen peur "Attends... Mara ?"
+    elen peur "Non... Attends, tu parles bien de Mara ?"
 
-    noam colere "Oui, Mara !"
+    noam "Oui. Je l'ai appelée, je l'ai secouée, elle réagissait pas..."
 
-    iris inquiet "Noam. Le couteau."
+    ryn colere "Mais QU'EST-CE QUI S'EST PASSÉ ?! Qui lui a fait ça ?"
 
-    "Je baisse les yeux."
+    with hpunch
 
-    noam inquiet "Je l'avais dans les conduits. C'est tout."
+    "Elen porte une main à sa bouche. Elle essaie de dire quelque chose, mais les larmes lui montent aux yeux avant qu'elle puisse terminer sa phrase."
 
-    lysa inquiet "Pose-le. Après tu recommences depuis le début."
+    elen triste "Mais je lui ai parlé hier soir... Elle allait bien..."
 
-    noam colere "J'ai pas besoin de recommencer ! Venez voir !"
+    "Elle éclate en sanglots. Lysa se lève aussitôt et la prend par les épaules."
 
-    tomas inquiet "Tu as vérifié son pouls ?"
+    lysa triste "Elen, assieds-toi. On va aller voir ce qui s'est passé, d'accord ?"
 
-    noam desaccord "Oui. Aux deux poignets. Je sentais rien et elle respirait pas."
+    kael inquietude "Dans la salle des Goumi ? Mais comment elle aurait pu entrer là-dedans ?"
 
-    sael mefiant "Ça suffit pour qu'on vérifie."
+    iris inquiet "Noam, regarde-moi. Pourquoi t'as un couteau dans la main ?"
 
-    "Des pas arrivent derrière moi avant que quelqu'un puisse répondre."
+    "Je baisse les yeux. J'avais complètement oublié que je le tenais encore."
 
-    mara neutre "Vérifier quoi ?"
+    noam inquiet "Je l'avais pris parce que j'entendais quelque chose dans les conduits. Je lui ai rien fait."
+
+    ryn colere2 "Attends, t'as trouvé Mara morte et tu débarques ici avec un couteau ?!"
+
+    sael raison "Ryn, laisse Iris lui parler."
+
+    iris inquiet "Tu as vérifié son pouls ? Est-ce qu'elle respirait ?"
+
+    noam desespoir "J'ai regardé aux deux poignets. Je sentais rien. Sa poitrine bougeait pas."
+
+    "Tomas se lève à son tour, renversant presque sa chaise."
+
+    tomas stress "Il faut qu'on y aille tout de suite ! Si elle est encore en vie, on peut peut-être..."
+
+    iris determine "Je vais prendre ma trousse. Noam, montre-moi où elle est."
+
+    "Elen essaie de se lever à son tour, mais Lysa la retient. Des pas arrivent derrière moi."
+
+    mara neutre "Où est qui ?"
 
     $ horror_audio_cut(duration=0.52, restore_volume=0.70)
     $ unlock_gallery_image("bg_cg044")
@@ -128,92 +146,98 @@ label _20_0_1_1_0_REVEIL:
     $ cam_move(fx=0.67, fy=0.44, z=1.13, t=5.5)
 
     "Je me retourne."
-    $ doppelganger_reveal(screamer=False, duration=0.86, restore_volume=0.70)
+    $ doppelganger_reveal(screamer=False, duration=0.86, restore_volume=0.70, show_smile=False)
 
-    "Mara est dans l'encadrement de la porte."
+    "Mara est dans l'encadrement de la porte. Elle regarde tour à tour Elen, Ryn et le couteau que je tiens."
 
-    mara neutre "Pourquoi vous me regardez tous comme ça ?"
-
-    noam panne "..."
-
-    mara mefiant "Noam ?"
-
-    "Je recule d'un pas quand elle s'approche."
-
-    noam peur "Ne viens pas plus près."
-
-    mara colere "Pardon ?"
-
-    noam peur "Reste là."
-
-    mara colere "Mais qu'est-ce que t'as encore foutu ?"
-
-    noam desespoir "Je viens de te voir morte."
-
-    "Elle me fixe sans répondre. Pendant une seconde, même Mara ne trouve rien à dire."
+    mara mefiant "Qu'est-ce qui se passe ? Pourquoi Elen pleure ?"
 
     $ cam_reset(t=0.25)
     $ danger_off()
     scene bg_cafeteria at adaptive_fullscreen with memory_rip
+
+    # Tous les représentants présents restent visibles pendant la confrontation.
     $ showGroup([
-        ("noam", "desespoir", 0.28),
-        ("mara", "stress", 0.72),
+        ("noam", "desespoir", 0.04),
+        ("lysa", "inquiet", 0.155),
+        ("ryn", "colere", 0.27),
+        ("tomas", "surpris", 0.385),
+        ("elen", "triste", 0.50),
+        ("iris", "inquiet", 0.615),
+        ("kael", "inquietude", 0.73),
+        ("sael", "mefiant", 0.845),
+        ("mara", "mefiant", 0.96),
     ])
 
-    mara stress "Je crois que t'as vraiment besoin de dormir."
+    "Elen relève la tête. Elle reste bouche bée quelques secondes, puis quitte sa chaise et se précipite vers Mara."
 
-    noam colere "Je sais ce que j'ai vu !"
+    elen triste "Mara ! Putain, Mara..."
 
-    mara colere "Et moi je sais que je suis devant toi, là ! Tu veux que je fasse quoi de plus, que je me pince pour te rassurer ?"
+    "Elle la serre dans ses bras en continuant de pleurer. Mara garde les bras levés, complètement perdue."
 
-    noam panne "Non..."
+    mara surpris "Mais qu'est-ce que t'as ?"
+
+    noam peur "Ne la touche pas !"
+
+    "Ma voix fait sursauter Elen. Ryn se tourne vers moi et frappe la table du plat de la main."
+
+    ryn colere2 "{shout}TU TE FOUS DE NOTRE GUEULE ?!{/shout}"
+
+    with hpunch
+
+    noam desespoir "Non ! Je viens de la voir, je te jure que—"
+
+    ryn colere2 "Regarde-la ! Elle est juste devant toi ! Tu trouves ça drôle de nous raconter des conneries pareilles ? Regarde Elen, bordel !"
+
+    elen triste "Ryn..."
+
+    noam inquiet "Mais il y avait quelqu'un sur la table, je l'ai touchée, c'était elle !"
+
+    mara stress "Tu lui as dit que j'étais morte ?"
+
+    "Elen recule un peu et s'essuie les joues. Je tente de lui expliquer, mais Ryn ne me laisse pas finir."
+
+    ryn colere "Tu veux quoi, Noam ? Qu'on panique tous avec toi ? Elle est vivante ! Arrête, c'est pas drôle !"
+
+    noam desespoir "J'essaye pas de vous faire une blague ! Je sais pas comment elle peut être ici, mais je vous jure que..."
+
+    "Je regarde les autres en espérant que quelqu'un me vienne en aide. Tomas baisse les yeux. Kael me fixe sans rien dire. Elen reste agrippée au bras de Mara."
 
     $ investigation_add("mara_vivante")
 
-    ryn desaccord "Noam. Elle est là."
+    lysa inquiet "Ryn, ça suffit. Laisse-le poser son couteau avant de lui hurler dessus."
 
-    noam colere "Je la regarde ! C'est justement pour ça que je vous demande de venir avec moi ! Il y avait un corps sur cette table, et ce corps avait son visage !"
+    iris reflexion "Noam, écoute-moi. Tu dis que tu as vu quelqu'un qui avait le visage de Mara, et que tu as essayé de la réveiller. C'est bien ça ?"
 
-    "Iris fixe Mara."
-    iris reflexion "Attends. Tu dis que t'as vu son corps ? Pas quelqu'un qui lui ressemble ?"
-    noam colere "Son visage. Ses cheveux. Tout."
-    iris inquiet "Et elle était vraiment morte ? T'as vérifié ?"
-    noam agace "Elle était froide. Je l'ai secouée, j'ai essayé de la réveiller. J'ai vérifié son pouls deux fois."
-    iris reflexion "D'accord. Mais tu étais dans le noir, tu paniquais. Il faut qu'on vérifie nous-mêmes."
-    noam hesitation "Je sais ce que j'ai senti. Ou plutôt ce que j'ai pas senti."
-    iris inquiet "Je ne dis pas que tu mens, Noam."
+    noam inquiet "Oui. Mais c'était pas juste quelqu'un qui lui ressemblait... J'ai pris son pouls. Elle était froide, Iris."
 
-    noam colere "Non !"
+    mara colere "Eh bah désolée, mais moi je suis bien là ! J'ai passé la nuit dans ma chambre, et je viens juste d'arriver."
 
-    noam colere "Me dites pas que j'ai rêvé. Venez voir la table. Après, vous pourrez décider que je suis fou."
+    "Je cherche quelque chose à lui répondre. Rien de ce que je pourrais dire n'expliquerait pourquoi elle est debout devant moi."
 
-    mara colere "Moi, je vais nulle part avec toi tant que t'as ce couteau."
+    sael raison "On peut vérifier la salle. Ça nous évitera de continuer à nous accuser sans savoir ce qui s'est passé."
 
-    noam agace "Très bien."
+    noam desespoir "Oui. Venez avec moi, je vous montrerai exactement où elle était."
+
+    iris determine "D'abord, tu poses le couteau."
 
     "Je le pose lentement sur une table, manche tourné vers l'extérieur."
 
-    noam determine "Maintenant, qui vient ?"
+    iris reflexion "J'y vais. Kael, tu viens avec nous ?"
 
-    "Un silence passe."
+    kael inquietude "Oui. Je peux vous aider à retrouver le passage."
 
-    iris reflexion "J'y vais."
+    ryn colere "Moi aussi. Je veux voir ce qu'il nous raconte depuis tout à l'heure."
 
-    kael inquietude "Moi aussi."
+    iris desaccord "Non. Il y a assez de monde dans ces conduits à trois. Reste ici avec Elen."
 
-    ryn determine "Je peux venir si—"
+    "Ryn serre les mâchoires, puis s'écarte. Elen ne lâche toujours pas Mara."
 
-    iris desaccord "Non. Kael connaît les conduits, moi je garde un œil sur Noam. À trois, ça suffit."
+    mara stress "Et si y'a rien, Noam ?"
 
-    noam colere "J'ai pas besoin d'être surveillé."
+    "Je la regarde. J'aimerais pouvoir lui répondre, mais je n'arrive même plus à être certain de ce que je devrais lui dire."
 
-    iris blase "Tu as passé la nuit avec un couteau dans une bouche d'aération. On en reparlera."
-
-    mara stress "Et si y'a rien ?"
-
-    "Je tourne la tête vers elle."
-
-    noam desespoir "Elle était là."
+    noam desespoir "Elle était là..."
 
     $ hideGroup()
 
@@ -1318,19 +1342,15 @@ label _20_0_1_1_LYSA_SAEL:
         ("sael", "neutre", 0.82),
     ])
 
-    lysa blase "T'as une tête affreuse."
+    lysa inquiet "Iris nous a dit que t'étais réveillé. On voulait entendre ta version avant que les autres décident de ce qu'on allait faire."
 
-    noam colere "Détache-moi."
+    noam colere "Alors détache-moi. Ça fait combien de temps que je suis là ?"
 
-    lysa taquin "Bonjour Lysa. Merci d'être venue. Non, surtout, ne change rien."
+    lysa reflexion "Quelques heures. Iris nous a expliqué ce qui s'est passé dans la salle des Goumi."
 
-    noam agace "Ça fait combien de temps que je suis là ?"
+    noam colere "Elle m'a frappé et vous m'avez attaché. Vous pourriez au moins commencer par me laisser m'asseoir."
 
-    lysa reflexion "Quelques heures. Iris t'a pas raté, mais apparemment elle savait exactement où frapper pour t'éteindre sans te casser quelque chose."
-
-    noam colere "Iris m'a mis KO et vous m'avez attaché. Ma politesse attendra."
-
-    "Lysa soupire, puis s'approche du lit. Malgré son ton, elle me regarde attentivement, surtout la tempe."
+    "Lysa s'approche du lit et regarde les sangles à mes poignets. Elle hésite à y toucher, puis jette un coup d'œil à Sael."
 
     lysa fatigue "Je vais le dire sans me foutre de toi : t'as déconné. Tu débarques avec un couteau, Mara est devant toi, puis Iris te demande de laisser la lame au sol et tu la ramasses."
 
@@ -1351,17 +1371,9 @@ label _20_0_1_1_LYSA_SAEL:
     else:
         lysa fatigue "Je te crois quand tu dis avoir eu peur. Mais ça ne suffit pas à expliquer le couteau."
 
-    lysa blase "Tu vois, rien que cette phrase, elle résume assez bien le problème."
-
-    noam agace "Lysa..."
-
     lysa fatigue "Je te crois quand tu dis que t'as vu Mara. Mais tu peux pas nous demander d'agir comme si elle était morte alors qu'elle est debout devant nous."
 
-    noam colere "Arrête de dire 'dans ma tête'."
-
-    lysa blase "Tu veux que je dise quoi ? Qu'elle est morte et vivante en même temps ?"
-
-    noam colere "Je veux que tu admettes qu'il y a quelque chose qui colle pas !"
+    noam colere "Je te demande pas de me croire sur parole ! Je veux juste que tu admettes qu'il y a quelque chose qui colle pas !"
 
     sael raison "Personne ne dit le contraire."
 

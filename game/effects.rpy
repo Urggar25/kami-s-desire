@@ -298,23 +298,24 @@ transform _doppel_screamer:
         linear 0.025 xoffset 0 yoffset 0
         repeat
 
-screen doppelganger_reveal_overlay(screamer=False):
+screen doppelganger_reveal_overlay(screamer=False, show_smile=True):
     zorder 945
 
     add Solid("#000000") at _doppel_dark_in
     add "images/effects/doppelganger_eyes.svg" at _doppel_eyes_reveal
-    if screamer:
-        add "images/effects/doppelganger_smile.svg" at _doppel_screamer
-    else:
-        add "images/effects/doppelganger_smile.svg" at _doppel_smile_reveal
+    if show_smile:
+        if screamer:
+            add "images/effects/doppelganger_smile.svg" at _doppel_screamer
+        else:
+            add "images/effects/doppelganger_smile.svg" at _doppel_smile_reveal
 
 init python:
-    def doppelganger_reveal(screamer=False, duration=1.05, restore_volume=0.72):
+    def doppelganger_reveal(screamer=False, duration=1.05, restore_volume=0.72, show_smile=True):
         """Isole un visage impossible dans le noir, avec un impact optionnel."""
         duration = max(0.68, float(duration))
         renpy.music.set_volume(0.04, delay=0.08, channel="music")
         renpy.play("audio/sfx_gresillement.mp3", channel="sound")
-        renpy.show_screen("doppelganger_reveal_overlay", screamer=bool(screamer))
+        renpy.show_screen("doppelganger_reveal_overlay", screamer=bool(screamer), show_smile=bool(show_smile))
         renpy.pause(0.48, hard=True)
         if screamer:
             renpy.play("audio/sfx_exclamation_horror.mp3", channel="sound")
