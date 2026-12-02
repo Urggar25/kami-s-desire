@@ -19,24 +19,25 @@ label KD_ROUTE_J17_LYSA:
     $ hideGroup()
     return
 
+default j18_julian_seen = False
+
 label KD_ROUTE_J18_JULIAN:
-    scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    "Julian est près de la sortie de la cafétéria. Il me regarde passer, puis m'interpelle."
-    menu:
-        "Répondre à Julian.":
-            $ showGroup([("julian", "hesitation", 0.35), ("noam", "fatigue", 0.65)])
-            julian "Tu cherches quelqu'un ?"
-            noam "Elias. Je dois lui demander quelque chose."
-            julian "Tu l'as déjà raté ce matin, non ?"
-            noam reflexion "Je veux surtout lui parler avant qu'il disparaisse encore dans un atelier."
-            julian taquin "Vu le bruit qu'il fait, il devrait être facile à retrouver."
-            noam "C'est sérieux, Julian."
-            julian neutre "J'avais compris. Tu n'as même pas souri."
-            noam fatigue "Désolé."
-            julian sourire "Va le voir. Je garde mes meilleures plaisanteries pour quand tu reviendras."
-            $ hideGroup()
-        "Poursuivre vers la maintenance.":
-            pass
+    $ j18_julian_seen = True
+    scene couloir_cafeteria at adaptive_fullscreen
+    $ showGroup([("julian", "neutre", 0.35), ("noam", "fatigue", 0.65)])
+
+    noam "Julian, t'as entendu Nyra tout à l'heure ?"
+    julian "Oui. Et elle n'est pas la seule à commencer à douter. Tomas compte déjà le nombre de votes qu'on risque de perdre."
+    noam "Tu crois qu'on devrait continuer malgré tout ?"
+    julian "Évidemment. Il fallait s'attendre à ce que Kami nous mette la pression. Je suis simplement étonné que Nyra soit la première à céder."
+    noam reflexion "Elle a pas complètement tort. Si elle annule vraiment le Conclave, on risque de passer à côté de choses importantes."
+    julian "Et si on reprend maintenant, on lui apprend exactement comment nous faire obéir la prochaine fois. Tu peux être certain que je ne vais pas lui donner cette satisfaction."
+    noam "T'as l'air plutôt sûr de toi."
+    julian sourire "Quelqu'un doit bien l'être. Si les autres commencent à hésiter, je vais leur rappeler pourquoi on a pris cette décision. J'espère que tu feras de même."
+    noam "Je dois surtout trouver Elias, là."
+    julian "Très bien. Mais réfléchis à ce que je viens de te dire."
+
+    $ hideGroup()
     return
 
 label KD_ROUTE_J19_ELEN:

@@ -193,9 +193,9 @@ init python:
             "day": "J18", "origin": "RÉSEAU TECHNIQUE", "status": "LOCALISÉ",
         },
         "batteries_retrouvees": {
-            "category": "preuves", "title": "BATTERIES VOLÉES RETROUVÉES",
-            "desc": "Deux batteries correspondant au matériel volé reposent dans la salle des Goumi.",
-            "day": "J18", "origin": "SALLE CACHÉE", "status": "CONFIRMÉ",
+            "category": "preuves", "title": "UNE BATTERIE VOLÉE LOCALISÉE",
+            "desc": "Une seule des deux batteries signalées volées semble se trouver dans la salle des Goumi. La seconde reste introuvable.",
+            "day": "J18", "origin": "SALLE CACHÉE", "status": "PARTIELLEMENT LOCALISÉ",
         },
         "goumi_demonte": {
             "category": "preuves", "title": "GOUMI DÉMONTÉ",
@@ -239,7 +239,7 @@ init python:
         "batteries": {
             "rect": (1690, 650, 230, 330),
             "speaker": "MARA",
-            "hover": "Attends... c'est pas le matos qu'Elias cherchait ?",
+            "hover": "Cette batterie ressemble à celles qu'Elias cherchait. Je ne vois pas l'autre.",
         },
         "goumi_intact": {
             "rect": (920, 205, 285, 345),

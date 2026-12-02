@@ -510,7 +510,8 @@ image noam_salle_bain = DynamicDisplayable(automatic_scene_image_dynamic, "image
 # dynamique, Ren'Py l'affiche brut, sans l'étalonnage de current_period.
 image bg_laboratoire = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_laboratoire.png")
 image bg_conduit_reseau = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_conduit_reseau.png")
-image bg_cavite_technique = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scenes/bg_cavite_technique.png")
+# J18 : réutilise le conduit existant avec un cadrage resserré.
+image bg_cavite_technique = Transform(DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_conduit_reseau.png"), crop_relative=True, crop=(0.12, 0.12, 0.76, 0.76))
 image bg_salle_goumi_cachee = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_salle_goumi_cachee.png")
 image bg_navette = "images/background/scene/bg_navette.png"
 

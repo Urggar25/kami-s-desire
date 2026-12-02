@@ -140,6 +140,9 @@ init python:
 
     def corridor_target_enabled(corridor_key, target_type, target_key):
         stage = getattr(store, "current_scene_active", None)
+        if stage in ("_18_ROUTE_MAINTENANCE", "_18_ROUTE_OBSERVATION"):
+            destination = {"_18_ROUTE_MAINTENANCE": "maintenance", "_18_ROUTE_OBSERVATION": "observation"}[stage]
+            return target_type == "corridor" or (target_type == "room" and target_key == destination)
         if stage == "_17_ROUTE_CAFETERIA":
             return target_type == "corridor" or (target_type == "room" and target_key == "cafeteria")
         if stage in ("_16_ROUTE_CAFETERIA", "_16_ROUTE_STOCKAGE", "_16_ROUTE_KAEL", "_16_ROUTE_ARCHIVES"):
@@ -346,6 +349,18 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Julian")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J12_JULIAN")
+
+    # J18 : Julian est facultatif à la sortie de la cafétéria.
+    if shown_corridor == "cafeteria" and current_scene_active == "_18_ROUTE_MAINTENANCE" and not j18_julian_seen:
+        imagebutton:
+            idle Transform(character_image("julian", "neutre"), zoom=1.0)
+            hover Transform(character_image("julian", "sourire"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", "Parler à Julian")
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("KD_ROUTE_J18_JULIAN")
 
     # J17 : Noam peut solliciter Lysa en chemin, sans imposer la rencontre.
     if shown_corridor == "dortoir" and current_scene_active == "_17_ROUTE_CAFETERIA" and not j17_lysa_seen:

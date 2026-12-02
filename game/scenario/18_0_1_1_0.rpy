@@ -224,8 +224,11 @@ label _18_0_1_1_SALLE_ROBOTS:
         ("mara", "mefiant", 0.66),
     ])
 
-    noam reflexion "Les batteries... Elias cherchait justement du matériel comme ça."
-    mara mefiant "Ouais. Faudra lui demander si c'est bien les siennes quand on le retrouvera."
+    noam reflexion "Cette batterie ressemble à celles qu'Elias nous avait décrites."
+    mara mefiant "Il en cherchait deux, non ?"
+    noam "Oui. Je n'en vois qu'une qui corresponde."
+    mara "On lui montrera où elle est. L'autre est toujours dans la nature, alors."
+    "Je préfère laisser la batterie en place jusqu'à ce qu'Elias puisse la voir."
     "Je m'approche d'un autre conduit qui quitte la pièce sur le côté. Il est plus large que celui des dortoirs et descend légèrement avant de se diviser en plusieurs branches."
 
     noam reflexion "Ça continue."
@@ -398,7 +401,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
 label _18_0_1_1_ZONE_ETROITE:
 
-    scene bg_cavite_technique at adaptive_fullscreen with dissolve
+    scene bg_cavite_technique at adaptive_fullscreen, haunted_background with dissolve
 
     $ showGroup([
         ("noam", "desaccord", 0.34),
@@ -665,6 +668,8 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     "Mara sort à son tour, beaucoup moins élégamment qu'elle ne l'aurait probablement souhaité."
 
+    $ showGroup([("noam", "fatigue", 0.34), ("mara", "agace", 0.66)])
+
     mara colere "Putain de grille."
 
     noam sourire "Très gracieux."
@@ -677,7 +682,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     noam "Y'a un réseau entier derrière les murs. Les chambres, la salle de repos, le stockage... et sûrement encore plein d'autres salles."
 
-    mara "Avec une pièce pleine de Goumi au milieu."
+    mara "Avec deux Goumi dans une salle planquée et une des batteries d'Elias. L'autre, on sait toujours pas où elle est."
 
     noam "Et d'autres passages qu'on n'a pas explorés."
 
@@ -729,7 +734,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     noam "Pourquoi ?"
 
-    mara "Parce qu'il est bientôt midi, que t'as passé la nuit à ramper dans des conduits et que t'as une tête à faire peur à Iris. Bois un truc, lave-toi et respire cinq minutes."
+    mara "Parce qu'il est bientôt midi et qu'on n'a pas dormi. Prends une douche, mange un truc. Je te préviens si je le trouve."
 
     noam "Je vais bien."
 
@@ -752,6 +757,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
     mara content "Ouais, bon. Commence pas à devenir sentimental, ça va me mettre mal à l'aise."
 
     "Elle disparaît dans le couloir."
+    $ hideGroup()
 
     "Je reste seul. Je regarde la grille que je viens de remettre en place."
 
@@ -764,15 +770,19 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
 label _18_0_1_1_CAFETERIA_MIDI:
 
+    $ scripted_room_current = "chambre"
+    window hide
+    scene black with Dissolve(0.8)
+    pause 0.6
+    scene bg_chambre at adaptive_fullscreen with Dissolve(0.8)
+    window show
+    "Je prends une douche, puis je m'allonge sur le lit. Je pensais fermer les yeux cinq minutes."
+    "Quand je regarde ma tablette, il est presque midi. Mara ne m'a toujours rien envoyé."
+    "Je m'habille et décide d'aller manger avant de chercher Elias."
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_130
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
-
-    "Une douche et vingt minutes assis sur mon lit suffisent à me faire sentir presque humain. Presque."
-
-    "En sortant de ma chambre, je jette malgré moi un regard vers le mur derrière lequel passe le conduit. Rien ne le distingue des autres."
-
-    "C'est probablement ça qui me dérange le plus."
+    "En sortant, je vérifie que ma porte est verrouillée."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_131
     scene bg_cafeteria at adaptive_fullscreen with dissolve
@@ -789,92 +799,40 @@ label _18_0_1_1_CAFETERIA_MIDI:
     ])
 
     elen "Noam ! T'étais où ? On t'a pas vu ce matin."
+    noam "J'avais des choses à faire. Vous avez commencé sans moi ?"
+    elen "On vient de s'installer. Prends une chaise."
 
-    noam hesitation "J'ai mal dormi."
+    "Je m'assois avec eux. Tomas a posé sa tablette sur la table ; Nyra la tourne vers elle."
 
-    iris fatigue "Waouh, ça se voit pas du tout."
+    tomas reflechit "J'ai regardé le calendrier. Si Kami met fin au Conclave au jour vingt-et-un, il nous reste trois jours."
+    nyra "C'est pour ça que je veux qu'on reprenne les votes."
+    ryn colere "Pardon ?"
+    elen surpris "Mais c'est toi qui nous as dit de refuser de voter !"
+    nyra "Oui. Et j'ai sous-estimé ce que nous risquions de perdre. J'ai cru qu'elle finirait par céder si on lui refusait les votes. Pour l'instant, rien ne l'indique."
+    lysa blase "On a tenu une journée, Nyra."
+    nyra "Et dans trois jours, nous pouvons être renvoyés chez nous sans avoir obtenu la moindre réponse. On ne sait même pas ce qu'elle comptait nous soumettre ensuite."
+    ryn "Alors on retourne gentiment s'asseoir autour de sa table comme si rien ne s'était passé ?"
+    nyra "On continue à exiger des explications. Mais si une proposition peut améliorer la vie des gens de nos districts, je ne vois pas au nom de quoi nous devrions la refuser."
+    elen inquiet "Attends, moi j'ai déjà préparé des pancartes ! J'en ai fait pour ceux qui voulaient se joindre à nous cet après-midi."
+    nyra "Elen, je ne vais pas défendre une mauvaise décision simplement parce que tu as passé du temps à fabriquer des pancartes."
+    elen "C'est pas la question ! On s'est engagés ensemble. On peut pas annoncer à tout le monde qu'on change d'avis dès le lendemain."
+    iris fatigue "Et Kami, elle va retenir quoi ? Qu'il suffit de nous donner une date limite et qu'on obéit ?"
+    tomas "Je comprends ce que tu dis, Nyra, mais on pourrait au moins attendre de voir si elle réagit aujourd'hui."
+    nyra "Non. Je veux qu'on se mette d'accord avant le prochain vote. Si vous avez une autre stratégie, expliquez-la-moi."
+    ryn colere "On en avait une. Tu viens de décider toute seule qu'elle était mauvaise."
 
-    lysa blase "Laisse-le. Il teste une nouvelle technique : avoir l'air plus mort chaque jour."
+    "Nyra le regarde sans répondre tout de suite."
 
-    noam taquin "Ça marche ?"
+    nyra "Je viens de vous dire que je m'étais trompée. Vous pouvez me le reprocher autant que vous voulez, ça ne changera rien au problème."
+    lysa "Elle nous a toujours donné aucune explication sur M16. J'ai pas envie de lui offrir ce qu'elle veut."
+    noam reflexion "Et si le prochain vote n'a rien à voir avec les dossiers ?"
+    iris "On n'en sait rien, justement."
 
-    lysa "Très bien. Encore deux jours et on te met dans le stockage."
+    "Tomas essaie de reprendre la parole, mais Ryn commence à parler en même temps. Elen leur demande de baisser le ton."
 
-    "Je m'assois avec eux et prends quelque chose à manger."
+    nyra "Très bien. Réfléchissez-y. Mais je refuse qu'on laisse passer une mesure importante juste pour prouver à Kami qu'on est capables de lui tenir tête."
 
-    "Pendant quelques minutes, personne ne parle de M16, des votes ou de Kami. Ça ressemble presque à un déjeuner normal."
-
-    "Presque."
-
-    tomas reflechit "J'ai recalculé le temps qu'il nous reste."
-
-    iris agace "Et voilà. C'était trop beau."
-
-    tomas "Désolé."
-
-    nyra "Non, continue, Tomas. Je veux entendre ce que tu as calculé."
-
-    tomas "Si on tient jusqu'au jour vingt-et-un, on perd le prochain vote. Et très probablement tout le reste avant le départ."
-
-    ryn colere "On le sait."
-
-    tomas "Je sais. Je dis juste que maintenant... chaque journée qu'on perd, on la récupérera pas."
-
-    nyra reflexion "Et si on reprend demain, elle saura qu'elle peut nous faire renoncer en nous menaçant d'annuler le Conclave. Il faut aussi compter ça dans les risques."
-
-    iris "Donc on a le choix entre perdre du temps et perdre du temps autrement. Fantastique."
-
-    elen inquiet "On peut peut-être encore la faire changer d'avis."
-
-    lysa blase "Avec quoi ? Ta pancarte ?"
-
-    elen "Elle était bien, ma pancarte."
-
-    iris "Elle était écrite sur un carton de livraison."
-
-    elen "Ça lui donnait un côté authentique."
-
-    "Ryn laisse échapper un rire bref malgré lui."
-
-    ryn taquin "Je la trouvais pas mal."
-
-    nyra "Laissez-la avec sa pancarte. Elle y a passé un moment, quand même."
-
-    elen "Merci. Je sais bien qu'un carton va pas suffire à convaincre Kami."
-
-    "Son sourire retombe un peu."
-
-    elen inquiet "Je veux juste pas qu'on commence à se retourner les uns contre les autres encore une fois."
-
-    nyra "Je vais essayer de faire en sorte qu'on puisse encore discuter. Mais je ne peux pas te promettre qu'on sera tous d'accord."
-
-    tomas "Ça risque quand même d'arriver si on n'est pas tous d'accord sur la durée du boycott."
-
-    ryn colere "Tu veux déjà reprendre ?"
-
-    tomas desaccord "J'ai pas dit ça."
-
-    ryn "T'en parles beaucoup pour quelqu'un qui veut pas le faire."
-
-    tomas "Parce que quelqu'un doit parler des conséquences avant qu'on arrive au jour vingt et un en faisant semblant de les découvrir."
-
-    nyra "Ryn, je lui ai demandé de faire ce calcul. Si tu veux t'en prendre à quelqu'un parce qu'on envisage de reprendre les votes, parle-moi."
-
-    "Ryn se renfonce dans sa chaise, visiblement peu convaincu."
-
-    lysa blase "C'est quand même magnifique. On a organisé notre première grève hier et vingt-quatre heures plus tard on débat déjà de quand l'arrêter."
-
-    iris "Bienvenue dans la révolution."
-
-    elen "On pourrait faire un planning."
-
-    "Tout le monde se tourne vers elle."
-
-    elen surpris "Quoi ?"
-
-    iris "Rien. Continue de ne surtout pas comprendre pourquoi c'est drôle."
-
-    "Quelques rires étouffés parcourent la table. La tension retombe juste assez pour qu'on recommence à manger."
+    "Personne ne lui donne vraiment raison. Elen reprend sa tablette et Ryn finit son repas sans la regarder."
 
     "Je profite du moment pour regarder autour de moi."
 
@@ -910,100 +868,59 @@ label _18_0_1_1_CAFETERIA_MIDI:
 
 
 label _18_0_1_1_CHERCHE_ELIAS:
-    call KD_ROUTE_J18_JULIAN from _call_optional_kd_route_j18_julian
-    # Navigation libre vers l'objectif avant la scène scénarisée.
-    call START_EXPLORATION_LIBRE("_18_0_1_1_CHERCHE_ELIAS_ARRIVEE", title="Retrouver Elias à la maintenance", destination_room="maintenance") from _call_exploration__18_0_1_1_CHERCHE_ELIAS
+    $ current_scene_active = "_18_ROUTE_MAINTENANCE"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    $ scripted_room_current = "cafeteria"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_j18_cafeteria_exit
+    scene couloir_cafeteria at adaptive_fullscreen
+    "Je vais commencer par chercher Elias à la maintenance."
+    call CORRIDOR_NAVIGATION("cafeteria") from _call_exploration__18_0_1_1_CHERCHE_ELIAS
+    $ current_scene_active = None
+    jump _18_0_1_1_CHERCHE_ELIAS_ARRIVEE
 
 label _18_0_1_1_CHERCHE_ELIAS_ARRIVEE:
 
-    scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    $ scripted_room_current = "maintenance"
+    scene bg_maintenance at adaptive_fullscreen
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
 
-    "Après le repas, je quitte la cafétéria avec une seule idée en tête : retrouver Elias."
+    "La salle est vide. Je fais le tour des établis et vérifie derrière les machines, mais Elias n'est pas là."
+    "Je retourne dans le couloir, en espérant le croiser près des chambres."
 
-    "Je commence par la salle de maintenance."
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("maintenance", "bg_maintenance") from _call_j18_maintenance_door
-    scene bg_maintenance at adaptive_fullscreen with dissolve
-
-    "Il n'y a personne."
-
-    noam desaccord "Évidemment."
-
-    "Je vérifie rapidement les établis et les quelques outils laissés en place, sans toucher à rien. Rien n'indique où il est parti."
-
-    "Je ressors."
-
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_maintenance", "couloir_maintenance") from _call_j18_maintenance_exit
+    scene couloir_maintenance at adaptive_fullscreen
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ scripted_room_current = "couloir_dortoir"
 
-    "Je passe ensuite par les dortoirs. Au moment où j'arrive près de sa chambre, la porte s'ouvre."
+    "J'arrive devant les chambres quand une porte s'ouvre un peu plus loin."
+    $ showGroup([("noam", "neutre", 0.30)])
+    "Elias sort dans le couloir. Je l'appelle et il se tourne vers moi."
+    $ showGroup([("noam", "neutre", 0.30), ("elias", "fatigue", 0.70)])
 
-    $ showGroup([
-        ("noam", "neutre", 0.30),
-        ("elias", "fatigue", 0.70),
-    ])
+    elias fatigue "Ah, salut. Mara m'a envoyé un message, vous me cherchez depuis cette nuit ?"
+    noam "Oui. Il y a un passage derrière la grille d'aération de ma chambre. On a réussi à rentrer dedans et on a trouvé une salle avec des Goumi."
+    elias inquiet "Attends, vous êtes rentrés dans les conduits ? Tous les deux ?"
+    noam "On a commencé par suivre les grilles, puis—"
+    elias colere "Mais t'es complètement inconscient, Noam ! Tu ne sais même pas à quoi servent ces conduits ! Il suffit qu'une pièce se mette en marche pendant que t'es dedans, et je fais quoi, moi, pour te sortir de là ?"
+    noam "On a surtout essayé de comprendre où ça menait. Mara m'a rejoint quand je lui ai demandé de l'aide."
+    elias "Et ça aurait changé quoi si vous étiez restés coincés tous les deux ? Pourquoi vous m'avez pas attendu ?"
+    noam hesitation "On aurait dû. Désolé. On a aussi trouvé une des deux batteries qui avaient disparu."
 
-    elias fatigue "Ah."
+    "Il s'interrompt et me regarde."
 
-    noam surpris "Elias."
+    elias inquiet "Une des batteries ? T'es sûr ?"
+    noam "Elle ressemblait à celles que tu nous avais décrites. On l'a laissée là-bas."
+    elias "Bon. Montre-moi déjà par où vous êtes entrés. Je veux voir cette grille avant de décider quoi que ce soit."
 
-    elias "Quoi ?"
-
-    noam "Je te cherchais."
-
-    elias "Pourquoi ?"
-
-    "Je regarde instinctivement autour de nous."
-
-    noam hesitation "Pas ici."
-
-    elias inquiet "Ça commence bien."
-
-    noam "J'ai trouvé quelque chose cette nuit."
-
-    elias "Quel genre de quelque chose ?"
-
-    noam "Un passage derrière ma chambre."
-
-    "Il me fixe quelques secondes."
-
-    elias "Un passage ?"
-
-    noam "Un réseau de maintenance. Enfin... un vrai passage. On peut ramper dedans."
-
-    elias inquiet "T'es entré ?"
-
-    noam "Oui."
-
-    elias colere "Putain, Noam..."
-
-    noam "Mara était avec moi."
-
-    elias "C'est censé améliorer l'idée ?"
-
-    noam "Pas vraiment."
-
-    "Il passe une main sur son visage."
-
-    elias fatigue "Montre-moi."
-
-    noam "Maintenant ?"
-
-    elias "Tu voulais me trouver, non ?"
-
-    noam "Oui."
-
-    elias "Alors montre."
-
-    "Son ton ne laisse pas vraiment de place au débat."
-
-    "Nous prenons la direction de ma chambre."
-
+    $ hideGroup()
     jump _18_0_1_1_ELIAS_GRILLE
-
 
 label _18_0_1_1_ELIAS_GRILLE:
 
+    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j18_elias_room
     scene bg_chambre at adaptive_fullscreen with dissolve
 
     $ showGroup([
@@ -1013,51 +930,13 @@ label _18_0_1_1_ELIAS_GRILLE:
 
     "Elias s'approche de la grille, la tire pour la dégager de ses aimants et éclaire l'intérieur avec sa tablette. Il reste silencieux un moment."
 
-    elias neutre "..."
-
-    noam "Alors ?"
-
-    elias "C'est pas juste une gaine d'air."
-
-    noam "On avait remarqué."
-
-    elias colere "Merci."
-
-    "Il passe une main sur le bord métallique."
-
-    elias "Y'a des renforts. Des passages de câbles. Le fond est fait pour supporter du poids."
-
-    noam "Des robots ?"
-
-    elias "Possible."
-
-    noam "On a trouvé une salle avec deux Goumi derrière les dortoirs."
-
-    "Il relève immédiatement la tête."
-
-    elias inquiet "Deux Goumi ?"
-
-    noam "Un entier, un démonté. Des établis, des pièces."
-
-    elias "Et vous avez touché à quoi ?"
-
-    noam "À rien."
-
-    elias "Bien."
-
-    noam "Tu connaissais cet endroit ?"
-
-    elias "Non."
-
-    "Il répond sans hésitation."
-
-    elias "La maintenance où je bosse, c'est les portes, les outils, les petits trucs. Pas ces machins-là."
-
-    noam reflexion "Donc y'a bien des zones qu'on nous a jamais montrées."
-
-    elias "Ça, on le savait déjà un peu."
-
-    noam "Pas à ce point-là."
+    elias neutre "C'est renforcé jusque dans le fond. Tu vois les passages de câbles sur les côtés ? À mon avis, c'est fait pour supporter beaucoup plus que le simple flux d'air."
+    noam "Des robots ? Il y avait deux Goumi dans la salle, dont un complètement démonté."
+    elias inquiet "Vous avez touché à quelque chose ? La batterie, les robots ?"
+    noam "Non, on a juste regardé. Il y avait des outils et des pièces un peu partout."
+    elias "Heureusement. Moi, on m'a montré l'atelier où je travaille, les portes et les équipements qu'on utilise tous les jours. Je ne connais pas cette salle."
+    noam reflexion "Alors il y a des endroits auxquels on n'est pas censés avoir accès."
+    elias "Apparemment. Mais on ne va pas retourner là-dedans sans savoir ce qui peut bouger à l'intérieur."
 
     "Il éclaire encore l'intérieur, puis se redresse."
 
@@ -1103,41 +982,14 @@ label _18_0_1_1_ELIAS_GRILLE:
 
     "Il remet la grille sur son cadre. Les aimants se referment avec un claquement sec."
 
-    noam "Tu peux pas la bloquer ?"
-
-    elias "Pas avec ce que j'ai sur moi. Je peux te préparer quelque chose, mais il faut que je retourne à l'atelier."
-
-    noam "Et si quelque chose veut entrer cette nuit ?"
-
-    "Il s'arrête."
-
-    elias inquiet "Quelque chose ?"
-
-    noam hesitation "J'ai entendu du bruit dans le conduit."
-
-    elias "Quand ?"
-
-    noam "Cette nuit. Plusieurs fois."
-
-    "Il regarde la grille, puis moi."
-
-    elias "Mets le bureau devant."
-
-    noam "Tu crois vraiment que—"
-
-    elias "J'en sais rien. Mais ça coûte rien."
-
-    "Il se lève."
-
-    elias "Et si t'entends encore quelque chose, tu viens me chercher. Tu rentres pas dedans tout seul."
-
-    noam "Promis."
-
-    elias "Promis pour de vrai."
-
-    noam taquin "Oui, papa."
-
-    elias colere "Va te faire foutre."
+    noam "Cette nuit j'ai entendu du bruit, plusieurs fois. Tu crois que quelque chose pourrait passer par ici ?"
+    elias "Une ventilation, ça fait du bruit. Il y a de l'air qui circule, des vibrations dans les parois, parfois des changements de pression. C'est normal."
+    noam "C'était plus un frottement. Comme si quelque chose se déplaçait."
+    elias reflexion "Il doit y avoir des robots qui passent par ces conduits. Tu te souviens de celui qui a démonté tous les brouilleurs ? Il a bien fallu qu'il accède aux chambres d'une manière ou d'une autre."
+    noam inquiet "Tu crois que c'est ce que j'ai entendu ?"
+    elias "C'est possible. Mais si tu entends encore quelque chose, viens me chercher au lieu de démonter la grille. Je regarderai avec toi."
+    noam "D'accord."
+    elias "Je suis sérieux, Noam. Laisse la ventilation tranquille cette nuit."
 
     "Il sort sans attendre ma réponse."
 
@@ -1149,132 +1001,78 @@ label _18_0_1_1_ELIAS_GRILLE:
 label _18_0_1_1_APRES_MIDI_CALME:
 
     $ current_period = "Après-midi"
+    $ current_scene_active = "_18_ROUTE_OBSERVATION"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
 
-    scene bg_observation at adaptive_fullscreen with dissolve
+    "Je n'ai pas envie de rester dans ma chambre. Je vais aller m'asseoir dans la salle d'observation."
+
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_j18_observation_exit
+    call CORRIDOR_NAVIGATION("dortoir") from _call_j18_observation_walk
+    $ current_scene_active = None
+    jump _18_0_1_1_OBSERVATION_ARRIVEE
+
+label _18_0_1_1_OBSERVATION_ARRIVEE:
+
+    $ scripted_room_current = "observation"
+    scene bg_observation at adaptive_fullscreen
     play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
 
-    "Je passe une partie de l'après-midi dans la salle d'observation. Pas vraiment pour regarder la planète, plutôt parce qu'il n'y a aucune grille d'aération directement derrière ma tête."
+    "Je choisis un fauteuil assez loin des murs et regarde la Terre. Lysa vient s'asseoir à côté de moi quelques minutes plus tard."
 
-    "C'est ridicule. Je le sais. Ça ne m'empêche pas de choisir ma place en fonction."
+    $ showGroup([("noam", "neutre", 0.25), ("lysa", "blase", 0.75)])
 
-    $ showGroup([
-        ("noam", "neutre", 0.25),
-        ("lysa", "blase", 0.75),
-    ])
+    lysa "J'ai croisé Nyra. Elle essaie encore de convaincre les autres de reprendre les votes."
+    noam "Et toi, elle t'a convaincue ?"
+    lysa "Non. Enfin... je comprends ce qu'elle raconte. Mais ça me gonfle qu'on soit déjà en train de discuter du prochain vote alors qu'on sait toujours pas ce que Kami nous a fait."
+    noam "À cause des dossiers ?"
+    lysa "Évidemment. Elle nous balance M16, elle refuse de répondre, et maintenant elle menace de nous renvoyer chez nous. C'est quoi, cette façon de faire ?"
 
-    lysa "Tu sais que tu fais peur à voir ?"
+    "Elle passe son pouce sur le bord de l'accoudoir."
 
-    noam "On me l'a déjà dit aujourd'hui."
+    lysa "J'ai relu mon dossier ce matin. J'arrêtais pas de chercher une information que j'aurais pu vérifier toute seule."
+    noam reflexion "Tu as trouvé quelque chose ?"
+    lysa "Non. C'est justement ça qui m'inquiète. Tout ce que je sais de ma vie, je le tiens de mes souvenirs. Si quelqu'un a pu y toucher, comment je fais pour savoir ce qui est vrai ?"
+    noam "Ça voudrait pas dire que tout est faux. On a peut-être juste oublié une partie de ce qui nous est arrivé."
+    lysa "Mais qui te dit que c'est seulement des oublis ? Si elle peut retirer des souvenirs, pourquoi elle pourrait pas en ajouter ?"
 
-    lysa "Ah. Donc je suis pas originale. Décevant."
+    "Je repense à mon réveil, il y a deux jours."
 
-    "Elle s'assoit sur le fauteuil voisin sans me demander mon avis."
+    noam hesitation "Tu penses qu'on pourrait se rappeler de choses qui n'ont jamais eu lieu ?"
+    lysa "J'en sais rien. Ce serait déjà pas mal qu'on sache si c'est possible. Parce que je peux te décrire des gens de chez moi, les endroits où j'ai grandi, des trucs complètement insignifiants dont je me souviens depuis des années."
+    lysa "Et si je rentre et que je découvre que ces gens n'existent pas ?"
+    noam "Lysa..."
+    lysa "Je sais, ça paraît complètement con. Mais j'arrivais pas à m'enlever ça de la tête ce matin."
+    noam "Non, ça paraît pas con. J'y ai pensé aussi."
 
-    lysa "Tu fuis quelqu'un ?"
+    "Elle me regarde, un peu surprise."
 
-    noam "Non."
+    lysa inquiet "Sérieusement ?"
+    noam "Oui. Quand je me suis réveillé avant-hier, j'étais persuadé de savoir où j'étais quelques secondes avant. Sauf que j'avais perdu des heures."
+    lysa "Tu vois... C'est de ça que j'aimerais qu'elle nous parle. Pas qu'elle nous menace de tout annuler dès qu'on pose une question."
 
-    lysa "Quelque chose ?"
+    "Elle souffle et se renfonce dans son fauteuil."
 
-    "Je tourne la tête vers elle."
+    lysa "J'espère vraiment qu'on aura l'occasion de vérifier certaines choses quand on rentrera."
+    noam "Moi aussi."
 
-    noam "Pourquoi tu demandes ça ?"
-
-    lysa taquin "Parce que t'as choisi le seul siège de cette salle qui n'est pas collé à un mur."
-
-    "Je regarde mon fauteuil."
-
-    noam panne "..."
-
-    lysa "Bravo Sherlock."
-
-    noam sourire "J'avais pas remarqué."
-
-    lysa "Bien sûr."
-
-    "Elle regarde la planète derrière la vitre."
-
-    lysa blase "Tout le monde devient bizarre ici. J'imagine que c'est contagieux."
-
-    noam reflexion "Tu regrettes le boycott ?"
-
-    lysa "Non."
-
-    "Elle répond immédiatement."
-
-    lysa "Je regrette juste qu'on ait aucun plan derrière."
-
-    noam "Nyra pense qu'on peut encore mettre la pression."
-
-    lysa "Nyra pense toujours qu'un problème finit par céder si tu le regardes assez froidement."
-
-    noam "Et toi ?"
-
-    lysa "Moi je pense que Kami peut attendre quatre jours sans dormir, sans manger et sans commencer à paniquer."
-
-    "Elle soupire."
-
-    lysa "Nous, beaucoup moins."
-
-    noam "Tu veux reprendre les votes ?"
-
-    lysa "J'en sais rien."
-
-    "Elle tourne enfin la tête vers moi."
-
-    lysa triste "Et c'est ça qui m'emmerde."
-
-    "Je reste silencieux."
-
-    lysa "On voulait une réponse. Maintenant on a juste une date de départ."
-
-    noam reflexion "On a encore trois jours."
-
-    lysa blase "Ouais. Garde espoir. C'est gratuit."
-
-    "Un petit sourire apparaît au coin de ses lèvres."
-
-    lysa taquin "Enfin, jusqu'au moment où ça te tue."
-
-    noam sourire "Toujours aussi rassurante."
-
-    lysa "Je fais de mon mieux."
-
-    "Nous restons encore quelques minutes devant la vitre sans parler."
-
-    "Pour la première fois depuis ce matin, je réussis presque à oublier les conduits."
+    "Nous restons devant la vitre. Lysa finit par sortir sa tablette, mais elle ne l'allume pas tout de suite."
 
     $ hideGroup()
-    call START_FREE_TIME("_18_0_1_1_SOIR_CHAMBRE") from _call_START_FREE_TIME_J18
+    call START_FREE_TIME("_18_0_1_1_SOIR_CHAMBRE", start_corridor="cafeteria") from _call_START_FREE_TIME_J18
 
 
 label _18_0_1_1_SOIR_CHAMBRE:
 
     $ current_period = "Soir"
-
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ scripted_room_current = "chambre"
+    scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
 
-    "Quand je retourne vers ma chambre, le couloir des dortoirs est presque vide."
-
-    "Je ralentis devant chaque porte sans vraiment le vouloir. Derrière le mur, je sais maintenant qu'un autre passage suit exactement le même trajet."
-
-    "Deux couloirs parallèles. L'un éclairé, visible, surveillé. L'autre plongé dans le noir."
-
-    noam inquiet "..."
-
-    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j18_chambre_door
-    scene bg_chambre at adaptive_fullscreen with dissolve
-
-    "La première chose que je regarde en entrant, c'est la grille."
-
-    "Toujours en place."
-
-    "Je ferme la porte, puis pousse mon bureau de quelques centimètres devant l'ouverture. Pas complètement. Juste assez pour qu'il fasse du bruit si quelqu'un essaie de la déplacer."
-
-    noam desaccord "C'est ridicule."
-
-    "Je le laisse quand même."
+    "De retour dans ma chambre, je verrouille la porte et regarde aussitôt la grille. Elle est toujours bien fixée."
+    "Je repense à ce qu'Elias m'a dit et je laisse l'aération dégagée. J'écarte simplement ce qui traîne sur le bureau pour pouvoir voir la grille depuis mon lit."
 
     "Je m'allonge sans enlever immédiatement mes vêtements. Mon corps est épuisé, mais ma tête refuse encore de ralentir."
 
@@ -1297,61 +1095,42 @@ label _18_0_1_1_SOIR_CHAMBRE:
 
     stop music fadeout 2.0
 
-    "Puis un léger frottement me réveille."
+    play sound "audio/sfx_duct_scrape.wav" volume 0.38
+    "Un bruit de métal me tire du sommeil. Je mets quelques secondes à comprendre qu'il vient de ma chambre."
+
     $ danger_on()
     $ cam_move(fx=0.72, fy=0.48, z=1.13, t=9.0)
 
-    noam panne "..."
-
     "Je ne bouge pas." id j18_nuit_immobile
+    "Le frottement s'interrompt. Je distingue à peine la grille dans le noir."
 
-    "Le bruit revient."
+    think "C'est la ventilation. Elias me l'a dit."
 
+    pause 2.0
     play sound "audio/sfx_duct_scrape.wav" volume 0.72
 
-    "Quelque chose glisse lentement contre le métal, quelque part derrière le mur."
+    "Le bruit reprend, beaucoup plus près. Cette fois, j'entends aussi quelque chose cogner contre les parois, à intervalles irréguliers."
+    "Je me redresse lentement sans quitter la grille des yeux. Ma tablette est sur la table de chevet, à portée de main."
 
-    "Je tourne les yeux vers le bureau."
+    play sound "audio/sfx_metal_clank.mp3" volume 0.65
+    pause 0.8
 
-    "Il n'a pas bougé."
-
-    "Le frottement se rapproche."
-
+    "La grille vibre. Je distingue un mouvement très bref entre deux ouvertures, mais je n'arrive pas à voir ce que c'est."
     noam peur "..."
-
-    "Je retiens ma respiration."
-
-    "Un léger grincement résonne juste derrière la grille."
-
-    "Puis plus rien."
+    "Je prends ma tablette et cherche le nom d'Elias. Avant que je puisse lui écrire, j'entends un nouveau frottement, juste au niveau de la grille."
 
     pause 2.5
 
-    "Je reste allongé, les yeux ouverts dans l'obscurité."
+    "Quelque chose reste là, de l'autre côté. Je n'entends plus que ma respiration."
 
-    "Une seconde. Deux. Dix."
+    play sound "audio/sfx_metal_clank.mp3" volume 0.45
+    pause 0.6
+    play sound "audio/sfx_duct_scrape.wav" volume 0.45
 
-    "Rien."
+    "Le bruit s'éloigne enfin. J'attends encore, la tablette à la main. Je ne parviens pas à me convaincre que c'était simplement un robot."
 
-    "Je commence presque à croire que le bruit s'est arrêté quand quelque chose heurte doucement la paroi."
-
-    play sound "audio/sfx_metal_clank.mp3" volume 0.72
-    pause 0.8
-
-    "Une seule fois."
-
-    "Puis le frottement repart dans l'autre sens."
-
-    "Il s'éloigne lentement jusqu'à disparaître complètement."
-
-    noam peur "..."
-
-    "Je ne me lève pas. Je n'appelle personne."
-
-    "Je reste simplement là, les yeux fixés sur la grille, avec une certitude que je n'avais pas encore ce matin."
-
-    play sound "audio/sfx_tinnitus.wav" volume 0.55
-    "{cps=9}Ce réseau n'est pas vide.{/cps}"
+    play sound "audio/sfx_tinnitus.wav" volume 0.40
+    "Je laisse la lumière de ma tablette allumée jusqu'à ce que le silence me paraisse supportable."
 
     $ cam_reset(t=0.0)
     scene black with dread_pix
