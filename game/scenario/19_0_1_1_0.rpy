@@ -483,7 +483,17 @@ label KD_J19_DORTOIR:
 screen kd_j19_repos_route():
     modal True
     zorder 200
-    add bg_repos at cover_screen
+    add Solid("#000")
+    use room_scene_background("repos")
+    if room_scene_stem("repos") == "repos1":
+        $ exit_path = "images/background/interact/repos/repos1/porte_couloir_cafeteria.png"
+        imagebutton:
+            idle room_interaction_null()
+            hover automatic_scene_lighting(room_interaction_hover_with_overlays(exit_path, "repos"))
+            focus_mask room_interaction_layer(exit_path, "repos", "art")
+            xpos 0
+            ypos 0
+            action Return("exit")
     if not j19_julian_seen:
         imagebutton:
             idle Transform(character_image("julian", "sourire"), zoom=1.0)
@@ -493,6 +503,8 @@ screen kd_j19_repos_route():
             yalign 1.0
             action Return("julian")
             tooltip _("Parler à Julian")
+    use room_scene_navigation_band("repos", -1, 0)
+    use room_scene_navigation_band("repos", 1, config.screen_width - ROOM_SCENE_NAV_WIDTH)
     frame:
         xalign 0.03
         yalign 0.97
@@ -572,7 +584,7 @@ label _19_0_1_1_SOIREE:
 
     scene bg_chambre at adaptive_fullscreen with vpunch
 
-    "J’ouvre la porte et sors presque en courant."
+    "J'ouvre la porte et sors presque en courant."
 
     jump _19_0_1_1_CHASSE
 
