@@ -337,3 +337,14 @@ Pour chaque ajout ou modification future :
 | Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
 |---|---|---|---|
 | Contrats de continuité de la refonte | Compare les flags, conditions, labels et appels suivis des 50 fichiers de journées au commit de départ ; signale les écarts à examiner sans remplacer le lint Ren'Py. | `tools/refonte_inventory.py`, `docs/refonte/baseline.json` | `python tools/refonte_inventory.py --check` |
+
+
+## Procès de Tomas et assaut (DLC, J26–J30)
+
+| Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
+|---|---|---|---|
+| Déposition interactive de Nyra | Permet de poursuivre la délibération normale ou de relever une contradiction sur un mot de la déposition ; ouvre alors la Réfutation existante. | `game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy` | `call screen kd_tomas_trial_transcript` |
+| Contre-enquête secrète | Réutilise le mini-jeu Réfutation pour vérifier la connaissance d'un élément du rapport privé ; le verdict correct ouvre la branche cachée de la roadmap. | `game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy` | `call refutation_run("kd_tomas_secret_badge")` |
+| Carte de crise du Conclave | Présente l'état des secteurs de la station en crise et une interaction de déplacement scénarisée, sans modifier la carte standard. | `game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy` | `call screen kd_tomas_emergency_map` |
+| Alerte rouge de l'assaut | Pulsation rouge légère et mention d'alerte pendant l'intrusion, retirées avant le changement de jour. | `game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy` | `show screen kd_tomas_alarm_overlay; hide screen kd_tomas_alarm_overlay` |
+| Nœud narratif secret | Masque totalement un nœud de roadmap avant sa découverte (hors mode développeur). | `game/roadmap/roadmap_menu.rpy` | `"hidden_until_discovered": True` |

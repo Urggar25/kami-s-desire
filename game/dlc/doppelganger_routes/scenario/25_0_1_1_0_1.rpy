@@ -253,6 +253,7 @@ label _25_0_1_1_0_1_OBSERVATION:
     "Il tient un petit appareil métallique avec une diode qui s'allume puis s'éteint. Il le tourne entre ses mains, comme pour trouver une référence."
     noam reflexion "C'est quoi, ça ?"
     tomas neutre "Aucune idée. Je l'ai vu posé près du pupitre."
+    tomas reflexion "Je demanderai à Kael demain. Il saura peut-être à quoi ça sert."
     "Il repose l'objet sans faire d'histoire, puis retourne à l'écran."
     $ j25_01_appareil_remarque = True
     tomas raison "Bon. Je crois que j'ai une piste pour Keyper."
