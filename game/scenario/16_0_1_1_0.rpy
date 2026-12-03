@@ -336,6 +336,7 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
     pause .3
     "Je clique dessus. Rien ne s'ouvre. Pas de description ni de compte rendu. En revanche, deux dates figurent dans l'historique : jour dix et jour quinze."
     "Je vérifie la première. C'est le jour où j'ai fait mon malaise. Je ne me souviens pas d'avoir passé d'examen ce jour-là."
+    "Je repense aux vitamines que Sael m'a données au douzième jour, avant le vote. J'ai commencé à perdre les pédales peu après, mais la première date du dossier est encore plus ancienne. Ça n'explique rien."
 
     noam desaccord "Évidemment."
 
