@@ -950,13 +950,19 @@ label splashscreen:
         return
 
     scene black
-    # Le presplash natif (game/presplash.png) est déjà affiché avant
-    # l'initialisation du moteur. Ce carton est la séquence commerciale.
-    call screen kd_commercial_boot
-    if _return == "skip":
-        stop sound
-    else:
-        stop sound fadeout 0.15
+    # Le presplash natif est maintenant noir. Un seul logo est présenté.
+    $ _kd_boot_durations = (4.6, 8.0, 7.0) if not persistent.kd_cinematic_boot_v2_seen else (3.2, 5.2, 4.6)
+    $ _kd_boot_shot = 0
+    play sound "audio/infinara_cinematic.wav"
+    while _kd_boot_shot < 3:
+        call screen kd_commercial_boot(_kd_boot_shot, _kd_boot_durations[_kd_boot_shot])
+        if _return == "skip":
+            $ _kd_boot_shot = 3
+        else:
+            $ _kd_boot_shot += 1
+    $ kd_boot_mark_seen()
+    stop sound fadeout 0.55
+    scene black
 
     if not persistent.kd_evolution_ack:
         call screen kd_evolution_information(first_launch=True)

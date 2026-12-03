@@ -302,6 +302,7 @@ init python:
     build.classify('game/presplash.png', 'all')
     build.classify('game/**.png', 'image')
     build.classify('game/**.jpg', 'image')
+    build.classify('game/gui/kd_boot/**.svg', 'image')
 
     build.classify('game/**.rpy', 'script')
     build.classify('game/**.rpyc', 'script')

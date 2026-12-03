@@ -1,29 +1,62 @@
-# Introduction cinématographique, après le presplash natif.
-# Les images optionnelles sont des cartons complets ; les autres langues
-# conservent une composition native, sans texte incrusté ni ressource manquante.
-default persistent.kd_cinematic_boot_seen = False
+# Infinara — séquence animée en couches, indépendante du presplash natif.
+default persistent.kd_cinematic_boot_v2_seen = False
 
-transform kd_boot_card:
+transform kd_boot_text(delay=0.0, rise=12):
     alpha 0.0
-    ease 0.65 alpha 1.0
-
-transform kd_boot_text(delay=0.0):
-    alpha 0.0
-    yoffset 8
+    yoffset rise
     pause delay
-    ease 0.65 alpha 1.0 yoffset 0
+    ease 0.75 alpha 1.0 yoffset 0
 
-transform kd_boot_orbit:
+transform kd_boot_space_pan(duration):
     xalign 0.5
     yalign 0.5
-    zoom 1.01
-    linear 9.0 zoom 1.045
+    zoom 1.08
+    xoffset -23
+    yoffset 12
+    linear duration zoom 1.15 xoffset 23 yoffset -12
 
-transform kd_boot_blackout(duration):
+transform kd_boot_star_drift(duration, dx=28, dy=-12):
+    xalign 0.5
+    yalign 0.5
+    zoom 1.06
+    xoffset 0
+    yoffset 0
+    linear duration xoffset dx yoffset dy
+
+transform kd_boot_ring(duration):
+    xalign 0.5
+    yalign 0.40
+    rotate_pad True
+    rotate -32
+    alpha 0.0
+    zoom 0.87
+    parallel:
+        ease 1.0 alpha 0.8
+    parallel:
+        ease duration rotate 9 zoom 1.0
+
+transform kd_boot_symbol:
+    xalign 0.5
+    yalign 0.40
+    alpha 0.0
+    zoom 0.87
+    pause 0.35
+    ease 1.2 alpha 1.0 zoom 1.0
+
+transform kd_boot_flare:
+    xalign 0.5
+    yalign 0.40
+    alpha 0.0
+    zoom 0.3
+    pause 0.55
+    ease 0.65 alpha 0.65 zoom 1.0
+    ease 1.2 alpha 0.16 zoom 1.15
+
+transform kd_boot_fade(duration):
     alpha 1.0
     ease 0.55 alpha 0.0
-    pause max(0.0, duration - 1.10)
-    ease 0.55 alpha 1.0
+    pause max(0.0, duration - 1.20)
+    ease 0.65 alpha 1.0
 
 init python:
     KD_BOOT_COPY = {
@@ -73,153 +106,117 @@ init python:
     def kd_boot_copy(index):
         return KD_BOOT_COPY.get(preferences.language, KD_BOOT_COPY[None])[index]
 
-    def kd_boot_art(stage):
-        paths = (
-            "gui/kd_boot/infinara.png",
-            "gui/kd_boot/fiction_fr.png",
-            "gui/kd_boot/evolution_fr.png",
-        )
-        if stage != 0 and preferences.language not in (None, "french"):
-            return None
-        return paths[stage] if renpy.loadable(paths[stage]) else None
-
     def kd_boot_mark_seen():
-        if not persistent.kd_cinematic_boot_seen:
-            persistent.kd_cinematic_boot_seen = True
+        if not persistent.kd_cinematic_boot_v2_seen:
+            persistent.kd_cinematic_boot_v2_seen = True
             renpy.save_persistent()
 
-screen kd_commercial_boot():
+screen kd_commercial_boot(shot, duration):
     modal True
     zorder 290
-    default stage = 0
-    default first_view = not persistent.kd_cinematic_boot_seen
-    $ duration = ((3.4, 8.0, 7.0) if first_view else (2.0, 4.5, 4.0))[stage]
-    $ art = kd_boot_art(stage)
+    timer duration action Return("next")
+    key "dismiss" action Return("next")
+    key "game_menu" action Return("skip")
+    key "K_ESCAPE" action Return("skip")
 
-    add Solid("#030507")
+    add Solid("#020407")
+    if shot == 0:
+        # Plan 1 : le ciel dérive indépendamment du mouvement orbital.
+        add Transform("gui/main_menu_kami/bg_orbit.png", fit="cover", xysize=(1920, 1080)) at kd_boot_space_pan(duration)
+        add Solid("#02050CC8")
+        add "gui/kd_boot/stars_far.svg" at kd_boot_star_drift(duration, 16, -8)
+        add "gui/kd_boot/stars_near.svg" at kd_boot_star_drift(duration, 52, -24)
 
-    if stage == 0:
-        timer duration action SetScreenVariable("stage", 1)
-        if renpy.loadable("audio/infinara_signature.wav"):
-            timer 0.05 action Play("sound", "audio/infinara_signature.wav")
-        if art:
-            add Transform(art, fit="cover", xysize=(1920, 1080))
-        else:
-            add Transform("gui/main_menu_kami/bg_orbit.png", fit="cover", xysize=(1920, 1080)) at kd_boot_orbit
-            add Solid("#02060C95")
-            add "gui/kd_boot/infinara_emblem.svg" xalign 0.5 ypos 245 xysize (360, 250) at kd_boot_text(0.1)
-            text "INFINARA":
-                font "fonts/Barlow-Light.ttf"
-                size 104
-                kerning 25
-                color "#F1F6FA"
-                xalign 0.5 ypos 515
-                at kd_boot_text(0.35)
-            text "I N T E R A C T I V E":
-                font "fonts/Barlow-Light.ttf"
-                size 28
-                color "#B9D2DF"
-                xalign 0.5 ypos 650
-                at kd_boot_text(0.55)
+        # Le logo est réellement assemblé par trois couches animées.
+        add "gui/kd_boot/flare.svg" at kd_boot_flare
+        add "gui/kd_boot/ring.svg" at kd_boot_ring(duration)
+        add "gui/kd_boot/symbol.svg" at kd_boot_symbol
+        text "INFINARA":
+            font "fonts/Barlow-Light.ttf"
+            size 104
+            kerning 26
+            color "#F1F6FA"
+            xalign 0.5 ypos 600
+            at kd_boot_text(0.95, 10)
+        text "I N T E R A C T I V E":
+            font "fonts/Barlow-Light.ttf"
+            size 27
+            color "#ABC6D6"
+            xalign 0.5 ypos 737
+            at kd_boot_text(1.35, 7)
 
-    elif stage == 1:
-        timer duration action SetScreenVariable("stage", 2)
-        if art:
-            add Transform(art, fit="cover", xysize=(1920, 1080))
-        else:
-            add "gui/kd_boot/infinara_emblem.svg" xalign 0.5 ypos 105 xysize (150, 104) alpha 0.65
-            text kd_boot_copy(0):
-                font kd_boot_font(True)
-                size 58
-                kerning (2 if preferences.language == "chinese" else 6)
-                color "#F2F4F6"
-                text_align 0.5
-                xalign 0.5 ypos 255
-                xmaximum 1600
-                at kd_boot_text(0.05)
-            add Solid("#9BB4C0") xalign 0.5 ypos 345 xysize (64, 1)
-            text kd_boot_copy(1):
-                font kd_boot_font()
-                size 36
-                color "#D1D8DE"
-                text_align 0.5
-                xalign 0.5 ypos 410
-                xmaximum 1320
-                line_spacing 12
-                at kd_boot_text(0.22)
-            text kd_boot_copy(2):
-                font kd_boot_font()
-                size 29
-                color "#AAB5BF"
-                text_align 0.5
-                xalign 0.5 ypos 670
-                xmaximum 1300
-                at kd_boot_text(0.42)
-            text kd_boot_copy(6):
-                font kd_boot_font()
-                size 24
-                color "#93A3AE"
-                xalign 0.5 ypos 930
-                at kd_boot_text(0.7)
+    elif shot == 1:
+        # Plan 2 : interruption sobre. Le texte arrive par groupes lisibles.
+        add Solid("#050608")
+        text kd_boot_copy(0):
+            font kd_boot_font(True)
+            size 52
+            kerning (2 if preferences.language == "chinese" else 5)
+            color "#F2F4F6"
+            text_align 0.5
+            xalign 0.5 ypos 250
+            xmaximum 1600
+            at kd_boot_text(0.10)
+        add Solid("#889BA7") xalign 0.5 ypos 334 xysize (56, 1) at kd_boot_text(0.26, 0)
+        text kd_boot_copy(1):
+            font kd_boot_font()
+            size 36
+            color "#D1D8DE"
+            text_align 0.5
+            xalign 0.5 ypos 400
+            xmaximum 1320
+            line_spacing 12
+            at kd_boot_text(0.35)
+        text kd_boot_copy(2):
+            font kd_boot_font()
+            size 29
+            color "#AAB5BF"
+            text_align 0.5
+            xalign 0.5 ypos 675
+            xmaximum 1300
+            at kd_boot_text(0.75)
+        text kd_boot_copy(6):
+            font kd_boot_font()
+            size 24
+            color "#84929B"
+            xalign 0.5 ypos 930
+            at kd_boot_text(1.2, 0)
 
     else:
-        timer duration action [Function(kd_boot_mark_seen), Return("complete")]
-        if art:
-            add Transform(art, fit="cover", xysize=(1920, 1080))
-        else:
-            add Transform("gui/main_menu_kami/bg_orbit.png", fit="cover", xysize=(1920, 1080)) at kd_boot_orbit
-            add Solid("#02070D88")
-            add Solid("#A0CADB") xpos 145 ypos 245 xysize (75, 2)
-            text "KAMI'S DESIRES":
-                font "fonts/Barlow-Light.ttf"
-                size 28
-                kerning 5
-                color "#C2DAE6"
-                xpos 145 ypos 165
-                at kd_boot_text(0.05)
-            text kd_boot_copy(3):
-                font kd_boot_font(True)
-                size 72
-                color "#F3F6F9"
-                xpos 145 ypos 290
-                xmaximum 1250
-                at kd_boot_text(0.18)
-            text kd_boot_copy(4):
-                font kd_boot_font()
-                size 34
-                color "#DFE7EC"
-                xpos 145 ypos 495
-                xmaximum 1000
-                line_spacing 9
-                at kd_boot_text(0.4)
-            text kd_boot_copy(5):
-                font kd_boot_font(True)
-                size 30
-                color "#D2E1E9"
-                xpos 145 ypos 800
-                xmaximum 1200
-                at kd_boot_text(0.6)
-            text "INFINARA":
-                font "fonts/Barlow-Light.ttf"
-                size 25
-                kerning 7
-                color "#BACDD7"
-                xalign 0.92 ypos 980
-
-    # L'obturateur n'intercepte aucun clic. Chaque branche dispose de son
-    # propre transform afin que le fondu redémarre au changement de carton.
-    if stage == 0:
-        add Solid("#000000") at kd_boot_blackout(duration)
-    elif stage == 1:
-        add Solid("#000000") at kd_boot_blackout(duration)
-    else:
-        add Solid("#000000") at kd_boot_blackout(duration)
-
-    # Clic / Entrée / Espace : avancer. Échap : passer l'introduction.
-    # L'accusé de lecture de l'édition évolutive reste géré par splashscreen.
-    if stage < 2:
-        key "dismiss" action SetScreenVariable("stage", stage + 1)
-    else:
-        key "dismiss" action [Function(kd_boot_mark_seen), Return("complete")]
-    key "game_menu" action [Function(kd_boot_mark_seen), Return("skip")]
-    key "K_ESCAPE" action [Function(kd_boot_mark_seen), Return("skip")]
+        # Plan 3 : travelling orbital. Le décor et les étoiles restent
+        # mobiles sous les titres, qui sont ancrés à l'écran.
+        add Transform("gui/main_menu_kami/bg_orbit.png", fit="cover", xysize=(1920, 1080)) at kd_boot_space_pan(duration)
+        add "gui/kd_boot/stars_far.svg" at kd_boot_star_drift(duration, -12, 8)
+        add "gui/kd_boot/stars_near.svg" at kd_boot_star_drift(duration, -45, 22)
+        add "gui/kd_boot/left_shade.svg"
+        text "KAMI'S DESIRES":
+            font "fonts/Barlow-Light.ttf"
+            size 30
+            kerning 6
+            color "#B9D2DF"
+            xpos 150 ypos 150
+            at kd_boot_text(0.15)
+        add Solid("#B8D7E4") xpos 150 ypos 233 xysize (65, 2) at kd_boot_text(0.35, 0)
+        text kd_boot_copy(3):
+            font kd_boot_font(True)
+            size 72
+            color "#F3F6F9"
+            xpos 150 ypos 280
+            xmaximum 1200
+            at kd_boot_text(0.40)
+        text kd_boot_copy(4):
+            font kd_boot_font()
+            size 35
+            color "#DDE7EE"
+            xpos 150 ypos 495
+            xmaximum 975
+            line_spacing 9
+            at kd_boot_text(0.85)
+        text kd_boot_copy(5):
+            font kd_boot_font(True)
+            size 29
+            color "#D2E1E9"
+            xpos 150 ypos 820
+            xmaximum 1200
+            at kd_boot_text(1.35)
+    add Solid("#000000") at kd_boot_fade(duration)
