@@ -47,6 +47,7 @@ label _12_0_1_1_REVEIL_CHAMBRE:
 
 
 label _12_0_1_1_PNC_BOUCLE:
+    # Un seul écran appelé à la fois ; aucune interaction ne reste empilée.
     scene bg_chambre at adaptive_fullscreen
     call screen pnc_chambre_j12()
     if isinstance(_return, str) and _return in ("_12_0_1_1_aeration", "_12_0_1_1_sous_lit", "_12_0_1_1_tiroir_lit", "_12_0_1_1_television", "_12_0_1_1_placard", "_12_0_1_1_bureau", "_12_0_1_1_salle_de_bain", "_12_0_1_1_brouilleur", "_12_0_1_1_tablette", "_12_0_1_1_photo_juliette", "_12_0_1_1_recoucher"):
@@ -290,9 +291,9 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     $ kd_direct.shot("reaction", "noam", hold=0)
     goumi vide "Non. Le stock est anormalement bas."
     noam reflechit "Anormalement ?"
-    scene cafeteria2 at adaptive_fullscreen, kd_cg_frame(.54,.42,1.0,1.065,1.8) with dissolve
     $ kd_direct.end()
     $ hideGroup()
+    scene cafeteria2 at adaptive_fullscreen, kd_cg_frame(.54,.42,1.0,1.065,1.8) with dissolve
     goumi vide "Les réserves ont diminué plus vite que prévu. J'ai réduit les portions jusqu'à la livraison du jour quatorze."
     $ investigation_add("manque_nourriture")
     noam inquiet "On est toujours douze."

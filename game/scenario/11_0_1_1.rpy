@@ -176,6 +176,7 @@ label _11_0_1_1_APRES_REVEIL:
     nyra reflechit "Il réclame les enregistrements de sa chambre depuis hier. Je lui ai proposé de venir avec lui, mais Kami ne lui répondait pas."
 
     $ kd_direct.end()
+    $ hideGroup()
     call show_custom_title("Une bonne heure plus tard") from _call_show_custom_title_2
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ showGroup([
@@ -450,6 +451,7 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     call refutation_run("j11_kami_refus") from _call_refutation_j11_kami_refus
     $ j11011_refutation_result = _return
     $ hideGroup()
+    $ cam_reset(t=0.0)
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
     kami "Le règlement du Conclave m'interdit de dévoiler les manigances qui ont lieu à bord ou d'y prendre part. Même si je connais la réponse, je ne peux pas te la donner."

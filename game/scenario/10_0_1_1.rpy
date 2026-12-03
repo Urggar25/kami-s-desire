@@ -61,7 +61,7 @@ label _10_0_1_1_REVEIL_CHAMBRE:
     noam fatigue "Mais il fait combien, là-dedans... ?"
     "La pièce est étouffante. Je repousse la couverture du pied et tends la main vers la bouche d'aération, sans sentir le moindre courant d'air."
     noam desaccord "Super. Deux jours sans Kami, une nuit avec le canon... et maintenant on nous fait cuire."
-    "Je regarde l’écran mural. Rien. Pas d’annonce, pas de bulletin triomphal sur les tirs d’hier."
+    "Je regarde l'écran mural. Rien. Pas d'annonce, pas de bulletin triomphal sur les tirs d'hier."
     think "D'habitude, je me serais réjoui de ce silence. Là, je voudrais juste savoir si les tirs se sont arrêtés."
     scene chambre3 at adaptive_fullscreen, j10_heat, kd_cg_frame(.54,.55,1.0,1.065,1.8) with dissolve
     "Je m'approche du bureau. La place du dessin de Juliette est toujours vide."
@@ -833,6 +833,7 @@ label _10_0_1_1_APRES_ALIBIS:
     sael reflechit "Il regardait devant lui comme si quelqu'un lui parlait."
     noam desaccord "Personne ne me parlait !"
     $ kd_direct.end()
+    $ kd_polish_reset()
     stop music fadeout .5
     # Conserver le cadrage pendant le malaise. Le flou affecte aussi
     # les représentants, pas seulement le décor, et épargne le dialogue.

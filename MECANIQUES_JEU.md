@@ -368,3 +368,12 @@ Le J29 de la branche Sael réexamine obligatoirement la déposition et la fiche 
 | Glitch portrait Kami | Déplacements/variations d'opacité du calque transparent de Kami uniquement, niveaux 0 à 4. | `game/kami_diffusion.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ kd_set_kami_glitch(3)` puis `$ kd_set_kami_glitch(0)` |
 | Réaction silencieuse | Mouvement discret chez un auditeur visible à la prochaine réplique indiquée; la sortie dirigée nettoie aussi le groupe en mode désactivé ou accéléré. | `game/motion_design/kd_scene_polish.rpy`, `game/script.rpy` | `$ kd_listen("ryn", "sael", "suspicion")` |
 | Réinitialisation | Efface les états locaux de polissage. | `game/motion_design/kd_scene_polish.rpy` | `$ kd_polish_reset()` |
+
+## Intégration du polissage J10–J12 (route Éidons)
+
+| Nom | Description | Fichier source | Exemple |
+|---|---|---|---|
+| Mirage thermique progressif J10 | Réutilise le shader thermique avec une amplitude croissante selon les relais déjà inspectés, quel que soit leur ordre ; conserve le couloir chaud et le malaise final spécifiques. | `game/motion_design/kd_j10_heat.rpy`, `game/scenario/10_0_1_1.rpy` | `scene bg_archive at adaptive_fullscreen, j10_heat(0.0022 + 0.00055 * len(j10011_relays_checked))` |
+| P&C nocturne J12 | Le même écran et les mêmes zones retournent une cible à une boucle unique ; les trois indices minimum restent obligatoires pour sortir. Les cadrages utilisent les décors existants, sans déformer les masques de clic. | `game/scenario/12_0_1_1.rpy` | `jump _12_0_1_1_PNC_BOUCLE` |
+
+Le directeur de dialogue est désactivé avant les cut-ins, les interfaces de mini-jeu et la caméra manuelle du malaise. Le débat PARADOX conserve ses trois phases, ses résultats et son calcul de vote ; la direction visuelle des branches ne donne aucun avantage à une position. Aucun nouvel asset graphique ou sonore, aucune nouvelle interface.
