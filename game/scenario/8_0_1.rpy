@@ -29,7 +29,7 @@ label _8_0_1_REVEIL_CHAMBRE:
     "Je tends la main vers ma tablette, et je repense immédiatement au dessin. Je l'ai cherché jusqu'à une heure ridicule hier soir, mais une partie de moi s'attend encore à le voir sur le bureau."
     scene bg_chambre at adaptive_fullscreen with dissolve
     noam fatigue "Je suis quand même pas capable de perdre une feuille dans une pièce aussi petite..."
-    "Juliette m'avait fait promettre de ne pas regarder le dessin avant qu'elle ait terminé. J'avais essayé de lui apporter un goûter pendant qu'elle s'occupait de mon nez et elle m'avait littéralement chassé de sa chambre. Quand elle me l'a enfin donné, j'ai découvert qu'elle m'avait dessiné avec le pull que je portais tout le temps à la maison."
+    "Juliette m'avait fait promettre de ne pas regarder le dessin avant qu'elle ait terminé. J'avais essayé de lui apporter un goûter pendant qu'elle s'occupait de mon nez et elle m'avait littéralement chassé de sa chambre. Quand elle me l'a enfin donné, j'ai découvert qu'elle m'avait dessiné avec le pull que je portais tout le temps à la maison. Elle avait aussi dessiné sa peluche et elle-même au dos de la feuille."
     "Je me souviens très bien de l'avoir regardé hier matin. C'est après que j'ai du mal à me rappeler ce que j'ai fait."
     if j701_lysa_search_help:
         play sound sfx_knock
