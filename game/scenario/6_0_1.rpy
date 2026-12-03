@@ -62,7 +62,6 @@ label _6_0_1_REVEIL_CHAMBRE:
     play music "music/bgm_system_override.mp3" fadein 0.8
     kami "Debout, bande de pri... pri... privilégiés ! Dans quelques heures, vous déciderez si..."
     play sound "audio/sfx_glitch.mp3"
-    with hpunch
     kami "Si des millions de personnes ont le droit de rendre visite à leurs voisins !"
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Rendez-vous au Conclave à quatorze heures. Pas une minute en ret... en ret..."
