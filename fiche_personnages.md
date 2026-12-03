@@ -89,7 +89,7 @@ Il s'agit du **ressenti de Noam au début**, et non d'un bilan de leurs relation
 
 | Personnage | Ressenti initial de Noam |
 |---|---|
-| **Lysa** | **Une confiance née dès leur rencontre au Conclave.** Elle vient du même district. Il se sent assez libre avec elle pour parler franchement, et son cynisme lui paraît plus rassurant qu'hostile. |
+| **Lysa** | **Une confiance née dès leur première rencontre.** Elle vient du même district. Il se sent assez libre avec elle pour parler franchement, et son cynisme lui paraît plus rassurant qu'hostile. |
 | **Iris** | **Sa partenaire de chamailleries.** Elle râle, le reprend et le pique ; paradoxalement, il se sent vite assez à l'aise pour lui répondre sur le même ton. |
 | **Elen** | **Sa présence réconfortante.** Il se sent accueilli sans avoir à faire ses preuves. Son optimisme lui fait du bien, même lorsqu'il le trouve naïf. |
 | **Mara** | **Celle qui le déstabilise.** Ses provocations et son assurance le prennent souvent de court. Elle l'intimide un peu, sans qu'il la déteste. |
@@ -178,7 +178,7 @@ Ces relations décrivent **ce que Lysa ressent au début du Conclave**, sans ant
 
 | Personnage | Ressenti initial de Lysa |
 |---|---|
-| **Noam** | **Une confiance née dès leur rencontre au Conclave.** Elle apprécie qu'il écoute sans vouloir l'impressionner et qu'elle puisse parler franchement avec lui. Elle voit ses esquives et le taquine pour le pousser à réagir. |
+| **Noam** | **Une confiance née dès leur première rencontre.** Elle apprécie qu'il écoute sans vouloir l'impressionner et qu'elle puisse parler franchement avec lui. Elle voit ses esquives et le taquine pour le pousser à réagir. |
 | **Iris** | **Une râleuse sans intérêt à ses yeux.** Iris critique tout, mais Lysa ne la voit pas proposer grand-chose. Se plaindre sans agir l'ennuie profondément ; elle ne cherche pas particulièrement sa compagnie. |
 | **Elen** | **Une idéaliste désespérante.** Son optimisme l'exaspère autant qu'il révèle ce que Lysa n'ose plus espérer. Elle se moque de sa naïveté sans forcément lui vouloir du mal. |
 | **Mara** | **Une provocatrice amusante.** Certaines plaisanteries la font rire, mais son besoin de provoquer pour attirer l'attention lui paraît assez transparent. |
