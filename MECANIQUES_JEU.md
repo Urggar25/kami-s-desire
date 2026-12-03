@@ -394,3 +394,13 @@ Le polissage J13–J15 réemploie le directeur de dialogue, les cadrages de CG, 
 | Révélation de la salle cachée | CG046 dans la pénombre, sans flash blanc ; caméra réinitialisée avant l'inspection existante, dont les zones et la progression restent intactes. | `game/scenario/18_0_1_1_0.rpy` | `scene bg_cg046 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.50,.47,1.0,1.055,2.4)` |
 
 Le réveil J16 conserve son animation spécifique, le minijeu de réfutation et la révélation M16. Les échanges entre représentants pendant l'ultimatum J17 reviennent au décor de la cafétéria. Les effets de caméra et d'éclairage sont nettoyés avant les interfaces interactives et en sortie des conduits. Aucun nouvel asset ou écran.
+
+## Intégration du polissage J19–J21 (route Éidons)
+
+| Nom | Description | Fichier source | Exemple |
+|---|---|---|---|
+| QTE de poursuite et confrontation | Suspend la vignette de danger et la lampe pendant les tracés, restaure les effets après récupération du résultat ; paramètres et conséquences inchangés. | `game/scenario/19_0_1_1_0.rpy`, `game/scenario/20_0_1_1_0.rpy`, `game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy` | `$ danger_off()` avant `call trace_qte_sequence(...)` |
+| Dialogue depuis le lit | Noam attaché n'est pas affiché debout ; Lysa et Sael sont cadrées depuis son point de vue, et les observations utilisent les décors existants. | `game/scenario/20_0_1_1_0.rpy` | `$ showGroup([("lysa","blase",.32),("sael","neutre",.72)])` |
+| Distinction des deux Noam | Utilise le tag d'image existant `dg_noam` dans le face-à-face, sans nouvelle texture ; le double ligoté reste hors champ hors CG pour ne pas le représenter debout. | `game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy`, `game/images.rpy` | `show dg_noam fatigue at j21_dg_noam_approach(0.96)` |
+
+Le polissage conserve les choix, les fins, les déverrouillages et les animations spécifiques des révélations ; les quatre fins DLC conservent leurs écrans et leurs intitulés. Le nettoyage des effets (caméra, danger, lampe et volume) précède les écrans de fin. Aucun écran ni ressource ajoutés.

@@ -29,6 +29,13 @@ label _21_0_1_1_0_1_REVEIL:
     $ j20_kael_depart_choice = "leave"
     $ noam_has_juliette_drawing = False
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene black
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
 
@@ -38,6 +45,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     "Aujourd'hui, on rentre. Pour une fois, Mara, la salle des Goumi et M16 peuvent attendre."
 
+    # Le réveil reste paisible en contraste avec la veille.
     scene bg_chambre at adaptive_fullscreen with dissolve
 
     "Je me redresse lentement et regarde la grille d'aération au fond de la chambre."
@@ -60,13 +68,13 @@ label _21_0_1_1_0_1_REVEIL:
     kami "Ooooh... Regardez-moi ces petites têtes."
     kami "Vous avez presque l'air heureux ce matin."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Je me demande bien pourquoi."
     kami "Ah oui ! C'est vrai."
     kami "Aujourd'hui, vous rentrez chez vous."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    scene bg_diffusion_champagne at adaptive_fullscreen with Dissolve(.12)
 
     kami "Votre merveilleux taxi spatial s'amarrera au Conclave à quatorze heures."
     kami "Et à seize heures..."
@@ -76,22 +84,22 @@ label _21_0_1_1_0_1_REVEIL:
     kami "Pouf."
     kami "Plus de Conclave. Plus de votes. Plus de moi."
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.12)
 
     kami "Enfin... pour vous."
     kami "Je vais essayer de survivre à cette séparation."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Alors profitez bien de vos dernières heures ensemble."
     kami "Rangez vos petites affaires. Faites vos adieux aux murs. Vérifiez deux fois vos badges si ça peut vous rassurer."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.12)
 
     kami "Et surtout, ne perdez rien."
     kami "Je ne ferai PAS demi-tour parce que l'un de vous a oublié une chaussette sous son lit."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
 
     kami "Seize heures. Soyez prêts."
     kami "Ce serait vraiment dommage de rater votre propre départ."
@@ -130,33 +138,41 @@ label _21_0_1_1_0_1_REVEIL:
         ("kael", "calme", 0.76),
         ("mara", "neutre", 0.92),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
+    $ kd_direct.shot("medium", "elen", hold=0)
     elen joie "J'ai officiellement décidé que mon premier repas sur Terre serait tellement gras que Sael fera un malaise juste en le regardant."
 
     tomas reflexion "Tu sais qu'après trois semaines de rationnement, ton estomac va probablement—"
 
+    $ kd_direct.two_shot("elen", "tomas", duration=.35)
     elen rire "Tomas."
 
     tomas surpris "Quoi ?"
 
     elen "Ne ruine pas mon rêve avec de la science."
 
+    $ kd_direct.two_shot("mara", "iris", duration=.35)
     mara sourire "Laisse-la se détruire l'estomac en paix. C'est beau, une jeune femme qui a encore des projets."
 
     iris blase "Ses projets tiennent dans une friteuse."
 
     elen "Vous êtes juste jaloux parce que j'ai déjà organisé ma vie après seize heures."
 
+    $ kd_direct.shot("reaction", "noam", hold=0)
     noam fatigue "Moi, j'aimerais déjà arriver à seize heures."
 
     "Je m'assois avec eux."
 
     "Mara est juste en face, bien vivante, en train de voler quelque chose dans l'assiette de Tomas pendant qu'il proteste."
 
+    $ kd_direct.two_shot("mara", "tomas", duration=.35)
     tomas colere "H-Hé !"
 
     mara taquin "Trop lent."
 
+    $ kd_direct.shot("close", "noam", hold=0)
     "Je la fixe une seconde de trop."
 
     mara mefiant "Quoi ?"
@@ -167,6 +183,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     noam fatigue "J'ai juste mal dormi."
 
+    $ kd_direct.two_shot("mara", "noam", duration=.35)
     mara taquin "Ah. Donc maintenant quand tu dors mal tu me regardes comme si j'étais revenue d'entre les morts ? Charmant."
 
     "Mon estomac se serre."
@@ -177,6 +194,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     iris determine "Lâche-le un peu."
 
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara mefiant "Je plaisantais."
 
     iris "Bah plaisante ailleurs."
@@ -187,6 +205,8 @@ label _21_0_1_1_0_1_REVEIL:
 
     iris fatigue "Tiens. Bois."
 
+    $ kd_direct.profile("intimate")
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     noam surpris "C'est quoi ?"
 
     iris blase "Un grille-pain."
@@ -197,6 +217,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     "Elle réalise ce qu'elle vient de dire et ferme les yeux une demi-seconde."
 
+    $ kd_direct.shot("close", "iris", hold=0)
     iris gene "Enfin... merde. Tu m'as compris."
 
     noam fatigue "Ouais."
@@ -207,6 +228,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     iris blase "Ne rends pas ça gênant."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     "Je bois une gorgée. Elle attend quand même de me voir avaler avant de reprendre son propre verre."
 
     kael doute "Noam..."
@@ -217,6 +239,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     noam reflexion "Celle où tu m'as demandé si j'abandonnais quelqu'un sur la station ?"
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris surpris "Attends, quoi ?"
 
     kael doute "C'était pas exactement ça."
@@ -227,6 +250,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     iris blase "Il y aura pas de prochaine fois. On se casse aujourd'hui."
 
+    $ kd_direct.shot("wide", hold=0)
     "Kael sourit à peine. Puis son regard revient vers moi."
 
     kael inquietude "Je voulais juste dire que... enfin..."
@@ -237,6 +261,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     noam reflexion "Sur le fait de partir ?"
 
+    $ kd_direct.two_shot("noam", "kael", duration=.35)
     kael "Ouais. Quand une sortie existe, si rester change rien..."
 
     "Il s'arrête."
@@ -247,6 +272,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     "Il répète mes mots doucement, comme s'il voulait voir ce qu'ils donnent à voix haute."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris reflexion "Vous êtes vraiment bizarres tous les deux aujourd'hui."
 
     noam fatigue "Ça fait vingt jours qu'on est bizarres."
@@ -257,6 +283,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     "La blague tombe, mais quelque chose dans son expression reste fermé."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     "Iris tape deux fois du doigt sur la table."
 
     iris determine "Bon. Nouvelle règle pour la journée."
@@ -267,8 +294,10 @@ label _21_0_1_1_0_1_REVEIL:
 
     noam "C'est très large comme définition."
 
+    $ kd_direct.shot("close", "iris", hold=0)
     iris colere "Très bien. Pas de conduit, pas de salle cachée, pas de cadavre, pas de couteau, et si jamais une idée commence par 'je vais juste vérifier', tu viens me voir avant."
 
+    $ kd_direct.shot("reaction", "noam", hold=0)
     noam surpris "Le couteau..."
 
     iris inquiet "Quoi, le couteau ?"
@@ -279,6 +308,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     noam "Je devrais peut-être le récupérer avant de partir."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris colere "Non."
 
     noam "C'est quand même mon couteau."
@@ -291,14 +321,18 @@ label _21_0_1_1_0_1_REVEIL:
 
     "Elle me coupe net."
 
+    $ kd_direct.profile("intimate")
+    $ kd_direct.shot("close", "iris", hold=0)
     iris fatigue "Je sais que tu voulais pas me faire de mal. C'est pas le sujet."
 
     "Sa voix redescend."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris inquiet "Je veux juste qu'aujourd'hui, pendant quelques heures, t'arrêtes de chercher un problème à résoudre. Laisse-moi au moins ça."
 
     "Je reste silencieux."
 
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam fatigue "D'accord."
 
     iris "D'accord quoi ?"
@@ -307,12 +341,15 @@ label _21_0_1_1_0_1_REVEIL:
 
     "Elle souffle enfin."
 
+    $ kd_direct.shot("wide", hold=0)
     iris fatigue "Merci."
 
     "Au bout de la table, Kael relève très légèrement les yeux."
 
     "Puis il recommence à boire."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     jump _21_0_1_1_0_1_MILIEU_JOURNEE
@@ -337,16 +374,16 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
     kami "Bonne nouvelle, mes petits voyageurs."
     kami "Votre navette est bien arrivée."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Vous pouvez arrêter de regarder les plafonds en vous demandant si je vais changer d'avis à la dernière seconde."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
 
     kami "Départ dans deux heures."
     kami "Deux. Heures."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.12)
 
     kami "Ça devrait être largement suffisant pour douze adultes responsables."
     kami "Donc, naturellement, je m'attends à une catastrophe."
@@ -357,6 +394,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     "Deux heures. Je suis soulagé, mais je continue de surveiller chaque bruit."
 
+    stop music fadeout .45
     play sound "audio/sfx_duct_scrape.wav" volume 0.42
 
     "Un bruit métallique résonne au-dessus de moi."
@@ -375,6 +413,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     "Je repars."
 
+    $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with dissolve
 
     "Quand je rentre dans ma chambre, je m'arrête sur le seuil."
@@ -383,6 +422,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     noam panne "..."
 
+    show bg_chambre at adaptive_fullscreen, kd_cg_frame(0.53,0.28,1.0,1.06,2.1)
     "Un centimètre, pas plus. Je pourrais jurer qu'elle était fermée ce matin."
 
     "Je pose mon sac sur le lit."
@@ -395,9 +435,13 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     "Avant, je pouvais au moins faire confiance à mes propres yeux. Maintenant, une grille mal fermée suffit à me faire douter."
 
+    show bg_chambre at adaptive_fullscreen
+    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.8 volume 0.55
     play sound sfx_door
 
-    show iris neutre at center with dissolve
+    $ showGroup([("iris","neutre",.67),("noam","fatigue",.33)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
 
     iris "T'es prêt ?"
 
@@ -405,6 +449,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     "Elle suit mon regard jusqu'à la grille entrouverte."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris inquiet "Tu vas pas y retourner."
 
     noam fatigue "Non."
@@ -415,6 +460,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     noam "Même là."
 
+    $ kd_direct.shot("reaction", "iris", hold=0)
     "Elle reste silencieuse une seconde, puis hoche la tête."
 
     iris fatigue "D'accord."
@@ -429,6 +475,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     "Je ferme mon sac."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris inquiet "J'ai encore deux trucs à récupérer. Je reviens dans cinq minutes."
 
     noam "Je bouge pas."
@@ -437,10 +484,12 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     noam surpris "Pourquoi ?"
 
+    $ kd_direct.shot("close", "iris", hold=0)
     iris fatigue "Parce qu'hier, j'ai passé mon temps à te dire quoi faire, quoi pas toucher, où aller... et ça nous a presque explosé à la gueule."
 
     "Elle s'approche et remet machinalement le col de ma veste en place."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris gene "Alors aujourd'hui... fais juste pas le con."
 
     noam "Ça, je peux essayer."
@@ -451,31 +500,40 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     noam "D'accord. Je ferai pas le con."
 
+    $ kd_direct.shot("reaction", "noam", hold=0)
     "Elle garde les doigts sur mon col une seconde de trop avant de retirer sa main."
 
     iris fatigue "Bien."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     "Elle se dirige vers la porte, puis s'arrête."
 
     iris "Noam."
 
     noam "Hm ?"
 
+    $ kd_direct.shot("close", "iris", hold=0)
     iris inquiet "Si quelque chose te paraît bizarre... viens me chercher."
 
     noam "Promis."
 
     "Cette fois, elle accepte la réponse."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris taquin "Cinq minutes. Essaie de survivre jusque-là."
 
     noam blase "Je vais faire un effort."
 
-    hide iris with dissolve
+    $ kd_direct.leave("iris", fast=True)
+    $ kd_direct.end()
+    $ hideGroup()
+    $ cam_reset(t=0.0)
+    stop music fadeout .45
     play sound sfx_door
 
     "La porte se referme. La chambre paraît tout de suite beaucoup plus vide."
 
+    stop sound fadeout .3
     pause 0.8
 
     jump _21_0_1_1_0_1_DOPPELGANGER
@@ -483,12 +541,15 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
 label _21_0_1_1_0_1_DOPPELGANGER:
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2
+    stop music fadeout .2
     $ danger_on()
 
     "Je range un dernier vêtement dans mon sac."
 
+    show bg_chambre at adaptive_fullscreen, kd_cg_frame(0.53,0.29,1.0,1.065,2.3)
     play sound "audio/sfx_duct_scrape.wav" volume 0.62
 
     "Le bruit revient."
@@ -511,6 +572,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     "Elle bouge vraiment."
 
+    play sound "audio/sfx_metal_open.mp3" volume .7
     play sound "audio/sfx_metal_open.mp3"
 
     "La plaque bascule vers l'extérieur."
@@ -529,9 +591,11 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     "Il se redresse."
 
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.55
     $ doppelganger_reveal(screamer=False, duration=0.85, restore_volume=0.65)
 
-    show noam fatigue at j21_dg_noam_approach(0.96) with creep_diss
+    show bg_chambre at adaptive_fullscreen
+    show dg_noam fatigue at j21_dg_noam_approach(0.96) with creep_diss
 
     "Je me regarde."
 
@@ -571,6 +635,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     "Il bloque."
 
+    stop music fadeout 1.1
     dg_noam doute "Je sais pas comment le dire sans avoir l'air complètement dingue."
 
     noam colere "Essaie."
@@ -601,6 +666,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam "Pourquoi ? Parce que c'est ta sœur ?"
 
+    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.8 volume 0.38
     noam colere "Oui. MA sœur."
 
     dg_noam colere "Et tu crois que, quand je pense à elle, je vois quoi ? Un fichier ?"
@@ -615,7 +681,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     noam inquiet "Et tu veux quoi de moi ?"
 
-    show noam inquiet at j21_dg_noam_approach(1.05) with dissolve
+    show dg_noam inquiet at j21_dg_noam_approach(1.05) with dissolve
 
     "Il fait un pas."
 
@@ -641,7 +707,8 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam colere "Tu crois que j'ai envie de faire ça ?!"
 
-    show noam colere at j21_dg_noam_approach(1.14) with dissolve
+    stop music fadeout .7
+    show dg_noam colere at j21_dg_noam_approach(1.14) with dissolve
 
     "Il avance encore. Cette fois je recule."
 
@@ -671,6 +738,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam inquiet "Je veux pas te tuer."
 
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.55
     noam "Arrête. T'as un couteau dans la main."
 
     dg_noam "Parce que si je viens sans rien, tu fais quoi ? Tu m'offres ton badge et ta place ?"
@@ -681,7 +749,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     "Sa voix se brise presque sur le mot."
 
-    show noam desespoir at j21_dg_noam_approach(1.24) with dissolve
+    show dg_noam desespoir at j21_dg_noam_approach(1.24) with dissolve
 
     dg_noam "Si tu montes dans cette navette, moi je reste ici. C'est fini. J'ai même pas une autre identité, pas un autre endroit où aller. Rien."
 
@@ -709,11 +777,12 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam colere "PARCE QUE MOI AUSSI JE VEUX VIVRE !"
 
+    pause .15
     pause 0.5
 
     "Sa voix remplit la chambre. Il baisse aussitôt le ton et jette un regard vers la porte."
 
-    show noam desespoir at j21_dg_noam_approach(1.34) with dissolve
+    show dg_noam desespoir at j21_dg_noam_approach(1.34) with dissolve
 
     dg_noam desespoir "Moi aussi, je veux retrouver Juliette. Ouvrir la porte et la voir me sauter dessus comme si j'étais parti trois ans."
 
@@ -737,7 +806,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam fatigue "Je te demande rien. Je sais déjà que tu diras non."
 
-    show noam inquiet at j21_dg_noam_approach(1.46) with dissolve
+    show dg_noam inquiet at j21_dg_noam_approach(1.46) with dissolve
 
     "Il s'approche encore."
 
@@ -751,16 +820,19 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     noam peur "Attends. On peut encore parler."
 
-    show noam colere at j21_dg_noam_approach(1.60) with Dissolve(0.18)
+    play sound "audio/sfx_breath.mp3" volume .22
+    show dg_noam colere at j21_dg_noam_approach(1.60) with Dissolve(0.18)
 
     "Il avance."
 
+    $ cam_reset(t=0.0)
+    stop sound fadeout .3
     jump _21_0_1_1_0_1_QTE
 
 
 label _21_0_1_1_0_1_QTE:
 
-    scene bg_chambre at adaptive_fullscreen with vpunch
+    scene bg_chambre at adaptive_fullscreen
 
     "Je recule au moment où il se jette sur moi."
 
@@ -804,6 +876,9 @@ label _21_0_1_1_0_1_QTE:
             {"path_type": "s_curve", "time_limit": 0.76, "wait_time": 0.14, "tolerance": 21, "max_errors": 1, "anchor_x": 920, "anchor_y": 610, "start_radius": 56},
         ]
 
+    $ danger_off()
+    $ cam_reset(t=0.0)
+    stop sound fadeout .3
     call trace_qte_sequence(
         j21_leave_trace_steps,
         "bg_chambre",
@@ -812,6 +887,7 @@ label _21_0_1_1_0_1_QTE:
         show_tutorial=False
     ) from _call_trace_qte_sequence_j21_leave
     $ j21_leave_trace_result = _return
+    $ danger_on()
 
     if j21_leave_trace_result["success"]:
         $ j21_leave_qte_success = True
@@ -822,7 +898,7 @@ label _21_0_1_1_0_1_QTE:
 
 label _21_0_1_1_0_1_QTE_ECHEC:
 
-    scene bg_chambre at adaptive_fullscreen with vpunch
+    scene bg_chambre at adaptive_fullscreen
     play sound "audio/sfx_thud.mp3" volume 1.0
     call impact_fx("brutal", direction="left") from _call_impact_fx_1
 
@@ -897,6 +973,7 @@ label _21_0_1_1_0_1_QTE_ECHEC:
 
     "Lui aussi."
 
+    $ cam_reset(t=0.0)
     scene black with suffocation_cut
     stop music fadeout 1.5
     $ danger_off()
@@ -905,6 +982,13 @@ label _21_0_1_1_0_1_QTE_ECHEC:
 
     "Puis plus rien."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     pause 2.0
 
     jump _21_0_1_1_0_1_FIN_A_MA_PLACE
@@ -913,13 +997,20 @@ label _21_0_1_1_0_1_QTE_ECHEC:
 label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     # La narration quitte Noam : l'original est mort.
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_chambre at adaptive_fullscreen with creep_diss
     play music "audio/music/bgm_epilogue_cold.mp3" fadein 2.0
 
     "Noam reste assis au sol. Il regarde le corps devant lui, puis le sang sur ses doigts."
 
     $ unlock_gallery_image("bg_cg067")
-    scene bg_cg067 at adaptive_fullscreen with creep_diss
+    scene bg_cg067 at adaptive_fullscreen, kd_cg_frame(0.5,0.46,1.0,1.075,2.8) with creep_diss
 
     "Il ferme les yeux."
 
@@ -930,7 +1021,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
     scene bg_chambre at adaptive_fullscreen with dissolve
 
     show kael doute at left with dissolve
-    show noam fatigue at right with dissolve
+    show dg_noam fatigue at right with dissolve
 
     "Kael sort à son tour."
 
@@ -962,6 +1053,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     "Le sang est nettoyé comme il peut l'être."
 
+    $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with dissolve
 
     "Noam récupère le badge, le téléphone et le sac. Tout ce qui permet de dire qu'il est Noam."
@@ -980,6 +1072,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     play sound sfx_door
 
+    show dg_noam fatigue at right with dissolve
     show iris inquiet at left with dissolve
 
     iris "Noam ?"
@@ -1000,6 +1093,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     dg_noam "Oui."
 
+    pause .2
     iris blase "T'as encore cette tête bizarre."
 
     dg_noam "Quelle tête ?"
@@ -1016,6 +1110,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     iris "On rentre."
 
+    $ cam_reset(t=0.0)
     scene black with dissolve
 
     play sound sfx_announce
@@ -1025,11 +1120,12 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
     kami "Dix minutes avant fermeture du sas."
     kami "Dix petites minutes. Je sais, le temps passe vite quand on s'amuse."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.12)
     kami "Alors bougez-vous."
 
     hide screen kami_broadcast_ui
 
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_navette at adaptive_fullscreen, shuttle_background with fade
 
     "Les représentants prennent place à bord."
@@ -1055,6 +1151,13 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     pause 1.0
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     call screen kd_ending_reached(
         "À ma place",
         "ENDING 03 // JOUR 21"
@@ -1066,7 +1169,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
 label _21_0_1_1_0_1_QTE_REUSSITE:
 
-    scene bg_chambre at adaptive_fullscreen with vpunch
+    scene bg_chambre at adaptive_fullscreen
 
     "Je pousse son poignet sur le côté au dernier moment."
 
@@ -1098,6 +1201,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     "Sur son visage, je retrouve exactement ma peur et ma rage."
 
     play sound sfx_door
+    stop sound fadeout .3
     scene bg_chambre at adaptive_fullscreen with vpunch
 
     iris colere "NOAM ?!"
@@ -1107,7 +1211,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     "Iris reste dans l'encadrement, une main encore sur la poignée. Son sac lui échappe et tombe lourdement."
 
     $ unlock_gallery_image("bg_cg058")
-    scene bg_cg058 at adaptive_fullscreen with signal_stutter
+    scene bg_cg058 at adaptive_fullscreen, kd_cg_frame(0.5,0.46,1.0,1.055,2.3) with signal_stutter
 
     iris panne "..."
 
@@ -1121,6 +1225,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     dg_noam colere "Parce qu'il allait pas gentiment me laisser—"
 
+    stop music fadeout .6
     iris colere "FERMEZ-LA ! LES DEUX !"
 
     "Le silence tombe une demi-seconde."
@@ -1165,13 +1270,16 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     $ danger_off()
     stop music fadeout 1.0
 
+    scene bg_chambre at adaptive_fullscreen with dissolve
     show iris peur at left with dissolve
+    # Le double est au sol, hors champ : pas de sprite debout. Son tag dg_noam reste distinct.
     show noam fatigue at right with dissolve
 
     "Iris reste debout devant lui."
 
     "Elle a blêmi."
 
+    pause .25
     iris panne "Noam..."
     call kd_vn_reaction("iris", "peur", "#8fd8ff")
 
@@ -1185,6 +1293,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Sa voix craque presque. Elle se passe une main sur le visage."
 
+    pause .3
     iris peur "Je sais même pas lequel regarder."
 
     dg_noam fatigue "On n'a pas le temps pour ça."
@@ -1197,6 +1306,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Elle se tourne vers moi."
 
+    show iris inquiet at left with Dissolve(.18)
     iris "Dis-moi un truc que lui peut pas savoir."
 
     noam panne "Iris..."
@@ -1219,6 +1329,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     iris fatigue "Putain..."
 
+    $ cam_reset(t=0.0)
     play sound sfx_announce
     scene bg_diffusion_professeur at adaptive_fullscreen with signal_stutter
     show screen kami_broadcast_ui
@@ -1226,12 +1337,14 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     kami "Petit rappel pédagogique."
     kami "Il vous reste trente minutes avant fermeture du sas."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
     kami "Trente minutes, c'est très long."
     kami "Sauf quand on a quelque chose d'important à régler, évidemment."
 
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with signal_stutter
+    show iris fatigue at left with dissolve
+    show noam fatigue at right with dissolve
 
     "Le message nous coupe tous les trois."
 
@@ -1245,12 +1358,14 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     dg_noam "Ça change quoi ?"
 
+    pause .25
     noam colere "KAEL EN EST UN ?"
 
     "Il ne répond pas."
 
     "Encore une fois, ça suffit."
 
+    show iris surpris at left with Dissolve(.18)
     iris surpris "Kael ?"
 
     noam "Sa question hier."
@@ -1297,6 +1412,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Personne ne parle pendant quelques secondes."
 
+    $ cam_reset(t=0.0)
     play sound sfx_announce
     scene bg_diffusion_zen at adaptive_fullscreen with signal_stutter
     show screen kami_broadcast_ui
@@ -1304,11 +1420,13 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     kami "Vingt minutes."
     kami "Vous voyez ? Même sans vote, je peux encore vous offrir un joli compte à rebours."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
     kami "Profitez-en. C'est probablement le dernier."
 
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with signal_stutter
+    show iris inquiet at left with dissolve
+    show noam fatigue at right with dissolve
 
     iris inquiet "On fait quoi ?"
 
@@ -1322,6 +1440,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     dg_noam "Non, attends."
 
+    play sound "audio/sfx_metal_creak.mp3" volume .2
     "Il tire sur ses liens."
 
     dg_noam "Tu vas vraiment me laisser ici ?"
@@ -1334,6 +1453,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     dg_noam "S'il te plaît."
 
+    stop sound fadeout .3
     noam fatigue "Je t'ai déjà répondu hier."
 
     "Il se fige."
@@ -1344,6 +1464,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     noam "La navette part."
 
+    pause .25
     dg_noam colere "PUTAIN !"
 
     "Il se débat brutalement."
@@ -1352,6 +1473,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     noam determine "On y va."
 
+    show iris triste at left with Dissolve(.18)
     "Iris reste immobile."
 
     noam "Si on rate cette navette, ça fera juste..."
@@ -1374,8 +1496,10 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Iris ramasse le couteau."
 
+    $ cam_reset(t=0.0)
     "Puis elle me rejoint dans le couloir."
 
+    play sound "audio/sfx_door.mp3" volume .3
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music "audio/music/bgm_epilogue_cold.mp3" fadein 1.5
 
@@ -1401,6 +1525,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "On accélère."
 
+    stop sound fadeout .3
     play sound sfx_announce
     scene bg_diffusion_colere at adaptive_fullscreen with signal_stutter
     show screen kami_broadcast_ui
@@ -1408,7 +1533,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     kami "Quinze minutes !"
     kami "Je commence à reconnaître ce délicieux parfum de panique de dernière minute."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
     kami "Allez. Un dernier effort."
     kami "Je serais presque triste d'en perdre un maintenant."
 
@@ -1417,6 +1542,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Au bout du couloir, Kael apparaît."
 
+    show couloir_dortoir at adaptive_fullscreen
     show kael calme at center with dissolve
 
     "Il marche vers le sas avec son sac sur l'épaule."
@@ -1433,6 +1559,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Puis sur le couteau qu'elle tient encore."
 
+    show kael doute at center with Dissolve(.18)
     "Quelque chose change dans son expression. Pas de surprise : une déception brève."
 
     noam panne "..."
@@ -1447,6 +1574,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     kael "Alors viens."
 
+    hide kael with dissolve
     "Il reprend sa marche."
 
     "Iris me regarde."
@@ -1457,12 +1585,23 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     "Je repars."
 
+    $ cam_reset(t=0.0)
     jump _21_0_1_1_0_1_FIN_LAISSE_DERRIERE
 
 
 label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_navette at adaptive_fullscreen, shuttle_background with fade
+    play music "audio/music/bgm_epilogue_cold.mp3" fadein 1.8 volume 0.65
+    show iris inquiet at left with dissolve
+    show noam fatigue at right with dissolve
 
     "Les portes se ferment derrière nous. Je reste debout une seconde de trop avant de m'asseoir."
 
@@ -1486,6 +1625,7 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     iris fatigue "Avec ton 'je sais'. Là, t'as le droit de pas savoir quoi faire."
 
+    show iris fatigue at left with Dissolve(.18)
     "Je tourne enfin la tête vers elle."
 
     noam "J'ai laissé quelqu'un derrière."
@@ -1498,12 +1638,14 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     iris triste "Ouais."
 
+    pause .35
     "Sa main vient chercher la mienne entre les sièges."
 
     iris fatigue "Et toi aussi."
 
     "Je serre ses doigts sans répondre."
 
+    $ cam_reset(t=0.0)
     play sound sfx_announce
     scene bg_diffusion_champagne at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
@@ -1511,11 +1653,11 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
     kami "Eh bien... voilà."
     kami "Vous y êtes."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
     kami "Bon retour sur Terre, mes chers représentants."
     kami "Essayez de ne pas tout casser trop vite."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
     kami "J'aimerais pouvoir prétendre que vous allez me manquer."
 
     pause 0.4
@@ -1525,18 +1667,22 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     hide screen kami_broadcast_ui
     scene bg_navette at adaptive_fullscreen, shuttle_background with dissolve
+    show iris fatigue at left with dissolve
+    show noam fatigue at right with dissolve
 
     "La navette tremble."
 
     "Puis le Conclave commence à s'éloigner."
 
+    stop music fadeout .45
     scene black with dissolve
 
     "Dans ma chambre, quelqu'un tire encore sur ses liens."
 
+    $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with creep_diss
 
-    show noam fatigue at center with dissolve
+    # Le double est toujours immobilisé : garder la pièce vide, depuis son point de vue.
 
     "L'autre Noam a cessé de crier. Il est assis contre le bord du lit, les poignets toujours attachés. Le silence de la station revient peu à peu."
 
@@ -1547,13 +1693,14 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
     kami "Et voilà."
     kami "Vaisseau désarrimé."
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.12)
     kami "Ils sont partis."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.12)
     kami "Enfin... presque tous."
 
     hide screen kami_broadcast_ui
+    $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with signal_stutter
 
     "Il ferme les yeux."
@@ -1567,7 +1714,7 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
     "Il regarde la porte fermée."
 
     $ unlock_gallery_image("bg_cg059")
-    scene bg_cg059 at adaptive_fullscreen with creep_diss
+    scene bg_cg059 at adaptive_fullscreen, kd_cg_frame(0.5,0.46,1.0,1.065,3.2) with creep_diss
 
     dg_noam "Deux personnes coincées au lieu d'une."
 
@@ -1578,6 +1725,13 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     pause 1.0
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     call screen kd_ending_reached(
         "Celui qu'on laisse derrière",
         "ENDING 04 // JOUR 21"

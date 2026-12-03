@@ -1,18 +1,26 @@
 # Fin alternative payante : préservée du script original J20.
 # Déverrouillée uniquement lorsque le DLC « Les autres vies » est installé.
 label kd_dlc_la_peau_des_autres:
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene black
     stop music fadeout 0.25
     pause 1.5
 
     # À partir d'ici, Noam n'est plus le narrateur.
     # La narration passe volontairement à un point de vue externe.
-    scene bg_salle_goumi_cachee at adaptive_fullscreen with creep_diss
+    scene bg_salle_goumi_cachee at adaptive_fullscreen, kd_cg_frame(0.5,0.52,1.0,1.05,2.1) with creep_diss
 
     "Noam ne voit pas Kael se redresser."
 
     pause 0.8
 
+    $ kd_set_light("night")
     play sound "audio/sfx_duct_scrape.wav" volume 0.74
 
     "Il ne voit pas non plus la grille d'aération bouger derrière lui."
@@ -53,7 +61,8 @@ label kd_dlc_la_peau_des_autres:
 
     "Les deux corps sont emportés dans le conduit."
 
-    scene bg_conduit_reseau at adaptive_fullscreen with creep_diss
+    $ cam_reset(t=0.0)
+    scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with creep_diss
 
     "Le trajet dure plusieurs minutes."
 
@@ -67,7 +76,9 @@ label kd_dlc_la_peau_des_autres:
 
     pause 0.8
 
-    scene bg_laboratoire at adaptive_fullscreen with creep_diss
+    $ cam_reset(t=0.0)
+    stop music fadeout .45
+    scene bg_laboratoire at adaptive_fullscreen, kd_cg_frame(0.52,0.46,1.0,1.04,2.3) with creep_diss
 
     "La pièce ressemble vaguement à une infirmerie."
 
@@ -80,8 +91,8 @@ label kd_dlc_la_peau_des_autres:
     "Quelque chose flotte à l'intérieur."
 
     $ unlock_gallery_image("bg_cg054")
-    call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg054 at adaptive_fullscreen with creep_diss
+    # La révélation est progressive, sans flash blanc.
+    scene bg_cg054 at adaptive_fullscreen, kd_cg_frame(0.5,0.44,1.0,1.085,3.8) with creep_diss
 
     pause 0.7
 
@@ -107,6 +118,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Faiblement."
 
+    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.6 volume 0.5
     "Kael s'approche de la machine."
 
     "Il ouvre un compartiment, retire plusieurs pièces, en ajoute d'autres."
@@ -125,6 +137,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Kael appuie sur l'écran."
 
+    $ renpy.music.set_volume(.35, delay=.5, channel="music")
     play sound "audio/sfx_tinnitus.wav" volume 0.38
 
     "La machine démarre."
@@ -155,7 +168,8 @@ label kd_dlc_la_peau_des_autres:
 
     "C'est celui d'Iris."
 
-    scene bg_cg054_1 at adaptive_fullscreen with memory_rip
+    stop sound fadeout .3
+    scene bg_cg054_1 at adaptive_fullscreen, kd_cg_frame(0.52,0.45,1.0,1.07,2.6) with memory_rip
 
     pause 1.0
 
@@ -163,6 +177,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Le corps s'effondre contre la paroi."
 
+    stop music fadeout .45
     play sound "audio/sfx_metal_open.mp3"
 
     "La porte s'ouvre."
@@ -191,13 +206,14 @@ label kd_dlc_la_peau_des_autres:
 
     "Le second Noam sourit."
 
+    $ cam_reset(t=0.0)
     scene bg_laboratoire at adaptive_fullscreen with dissolve
 
     "Quelques minutes plus tard, une porte latérale s'ouvre."
 
     "La lumière s'allume automatiquement."
 
-    scene bg_cavite_technique at adaptive_fullscreen with creep_diss
+    scene bg_cavite_technique at adaptive_fullscreen, kd_cg_frame(0.5,0.49,1.0,1.065,2.6) with creep_diss
 
     "Des corps sont entassés contre le fond de la pièce."
 
@@ -214,6 +230,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Le vrai Kael."
 
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.8 volume 0.35
     $ horror_audio_cut(duration=0.42, restore_volume=0.45)
 
     "Kael traîne le Noam inconscient dans la pièce."
@@ -235,7 +252,7 @@ label kd_dlc_la_peau_des_autres:
     "Ses cheveux sont encore humides."
 
     $ unlock_gallery_image("bg_cg055")
-    scene bg_cg055 at adaptive_fullscreen with creep_diss
+    scene bg_cg055 at adaptive_fullscreen, kd_cg_frame(0.52,0.44,1.0,1.07,3.2) with creep_diss
 
     "Elle regarde Mara."
 
@@ -255,12 +272,20 @@ label kd_dlc_la_peau_des_autres:
 
     kael sourire "Je vais tout t'expliquer !"
 
+    $ cam_reset(t=0.0)
     scene black with signal_stutter
     stop music fadeout 0.2
     $ danger_off()
 
     pause 1.2
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     call screen kd_ending_reached(
         _("La peau des autres"),
         _("ENDING 01 // JOUR 20")

@@ -26,6 +26,7 @@ label _20_0_1_1_0_REVEIL:
     $ cafeteria_food_level = "null"
     $ current_period = "Nuit"
     $ current_day = 20
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     # À compter du J20, la Mara visible dans cette route est son double.
     # Le sprite conserve les bras/expressions habituels, seul le corps change.
     $ mara_dg_body_locked = True
@@ -458,6 +459,8 @@ label _20_0_1_1_IRIS_CONFRONTATION:
     $ kd_direct.shot("reaction", "noam", hold=0)
 
     "Ça devrait être facile."
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Lâcher le couteau":{"label":"_20_0_1_1_LACHER_COUTEAU","pack":"doppelganger_routes"},"Garder le couteau":{"label":"_20_0_1_1_GARDER_COUTEAU"}}):
         "Que faire du couteau ?"
 
@@ -837,19 +840,21 @@ label _20_0_1_1_KAEL_QUESTION:
     ])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.shot("close", "kael", hold=0)
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     menu (screen="critical_choice", noam_expr="reflexion", cc_targets={"Je monte dans la navette.":{"label":"_20_0_1_1_KAEL_PARTIR","pack":"doppelganger_routes"},"Je reste s'il y a encore une chance de le sortir.":{"label":"_20_0_1_1_KAEL_RESTER","pack":"doppelganger_routes"}}):
         "Si demain la navette arrive... mais que quelqu'un reste coincé ici ?"
 
         "Je monte dans la navette.":
             $ j20_kael_depart_choice = "leave"
-        $ kd_direct.end()
-        $ cam_reset(t=0.0)
+            $ kd_direct.end()
+            $ cam_reset(t=0.0)
             jump _20_0_1_1_KAEL_PARTIR
 
         "Je reste s'il y a encore une chance de le sortir.":
             $ j20_kael_depart_choice = "stay"
-        $ kd_direct.end()
-        $ cam_reset(t=0.0)
+            $ kd_direct.end()
+            $ cam_reset(t=0.0)
             jump _20_0_1_1_KAEL_RESTER
 
 

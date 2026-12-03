@@ -15,7 +15,14 @@ label _21_0_1_1_0_0_REVEIL:
     $ current_period = "Matin"
     $ j20_kael_depart_choice = "stay"
     $ noam_has_juliette_drawing = False
-    scene bg_chambre at adaptive_fullscreen with fade
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(2.0,1.0) with fade
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
     "Je me réveille avant l'annonce de Kami avec l'impression d'avoir raté quelque chose."
     "Puis je vois le sac contre le bureau."
@@ -33,31 +40,39 @@ label _21_0_1_1_0_0_REVEIL:
         ("tomas", "hesitation", 0.50),
         ("lysa", "blase", 0.78),
     ])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     elen joie "J'ai tout pris ! Enfin... normalement."
     tomas hesitation "Tu viens de dire exactement la phrase qu'on dit juste avant de découvrir qu'on a oublié quelque chose."
     elen rire "Mais non ! J'ai vérifié deux fois."
     lysa blase "Donc t'as probablement oublié deux fois la même chose."
+    $ kd_direct.shot("medium", "elen", hold=0)
     elen colere "Vous êtes vraiment incapables d'être positifs cinq minutes."
     tomas hesitation "Moi, je suis positif."
     lysa blase "T'as recompilé mentalement ta valise trois fois depuis que je suis sortie de ma chambre."
     tomas surpris "Comment tu—"
     lysa blase "Parce que tu comptes à voix haute."
+    $ kd_direct.shot("reaction", "tomas", hold=0)
     "Tomas ferme immédiatement la bouche."
     noam taquin "Bonjour."
     elen joie "Noam ! T'es prêt ?"
     noam fatigue "Normalement."
     tomas reflexion "Voilà. Lui aussi."
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa blase "Magnifique. Trois adultes et pas une certitude."
     "Elle a son sac sur une épaule, à peine rempli. Le mien paraît énorme à côté."
     noam surpris "C'est tout ce que t'as ?"
     lysa blase "J'ai pas emménagé ici."
     elen colere "Moi non plus !"
+    $ kd_direct.two_shot("lysa", "noam", duration=.35)
     lysa blase "Ton sac a l'air de contenir un cadavre."
     elen surpris "Il contient pas de cadavre."
     lysa blase "Merci Elen. C'était important de le préciser."
     "Je souris malgré moi."
     think "Ça ressemble presque à un départ normal."
     "Presque."
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
     # Durée : ~1m40
     # Total : ~1m40
@@ -89,10 +104,13 @@ label _21_0_1_1_0_0_SAS:
         ("elen", "joie"),
         ("noam", "reflexion"),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("ryn", "elias", duration=.35)
 
     ryn fatigue "C'est quoi ça ?"
     elias neutre "Une livraison."
     ryn colere "Oui, j'avais vu. Je parle de la navette."
+    $ kd_direct.two_shot("mara", "iris", duration=.35)
     mara taquin "Peut-être qu'on rentre dans les cartons."
     iris blase "Je te laisse celui marqué fragile."
     mara "Sympa."
@@ -101,37 +119,54 @@ label _21_0_1_1_0_0_SAS:
 
     "Personne ne répond vraiment. Au début, les discussions reprennent quand même : Elen parle déjà de ce qu'elle mangera en rentrant, Julian de la première chose qu'il publiera, Tomas vérifie l'heure toutes les deux minutes."
 
+    $ kd_direct.shot("medium", "elen", hold=0)
     elen joie "Moi je vous le dis, premier arrêt : un vrai resto."
     sael fatigue "Tu parles de nourriture depuis ton réveil."
     elen "Parce que c'est important."
+    $ kd_direct.two_shot("julian", "elen", duration=.35)
     julian "Je peux difficilement lui donner tort."
     lysa blase "Profitez. Dans dix minutes vous allez parler de vos lits."
     iris "Moi j'y pense déjà."
 
+    $ kd_direct.profile("intimate")
+    $ kd_direct.shot("wide", hold=0)
+    stop music fadeout 1.0
     "Les minutes passent. Petit à petit, les conversations deviennent plus courtes."
 
     pause 0.6
 
+    $ kd_direct.two_shot("tomas", "julian", duration=.35)
     tomas inquiet "Elle a combien de retard, là ?"
     julian "Douze minutes."
     tomas "T'as compté aussi ?"
     julian "J'ai regardé l'heure, Tomas."
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa fatigue "Je vous avoue que je m'attendais un peu à ce qu'il y ait un problème."
     tomas "Pourquoi ?"
     lysa blase "Parce qu'ici, quand quelque chose doit être simple, ça finit rarement simple."
+    $ kd_direct.shot("close", "elen", hold=0)
     elen inquiet "Elle va venir quand même."
+    $ kd_direct.two_shot("nyra", "elen", duration=.35)
     nyra raison "Elen, assieds-toi si tu veux. On va attendre encore un peu, mais je n'ai aucune confirmation qu'elle arrive."
     elen "Merci Nyra."
     nyra "J'aimerais autant que toi savoir ce qui se passe."
 
+    $ kd_direct.profile("confrontation")
+    $ kd_direct.shot("medium", "ryn", hold=0)
     ryn colere "KAMI !"
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     call kd_vn_reaction("ryn", "colere", "#ff9c55")
     "Sa voix claque dans le sas."
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.two_shot("nyra", "ryn", duration=.35)
     nyra raison "Ryn, elle nous entend. Laisse-lui le temps de répondre."
     ryn "Alors qu'elle réponde."
     sael fatigue "Crier changera rien."
     ryn colere "Je sais, Sael."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     play sound sfx_announce
     stop music fadeout 0.5
 
@@ -141,26 +176,28 @@ label _21_0_1_1_0_0_SAS:
 
     kami "Oooh... vous êtes tous là."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Les sacs, les mines impatientes, les petits regards vers le sas..."
     kami "Vous étiez vraiment prêts à me quitter."
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.12)
 
     kami "Je devrais être vexée."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    scene bg_diffusion_champagne at adaptive_fullscreen with Dissolve(.12)
 
     kami "Heureusement, j'ai une excellente nouvelle !"
     kami "Vous allez finalement pouvoir profiter encore un peu de ma compagnie."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.12)
 
+    stop music fadeout .45
     kami "La navette de retour ne viendra pas aujourd'hui."
 
     $ shake(8, 0.24)
 
+    pause .3
     pause 0.6
 
     hide screen kami_broadcast_ui
@@ -180,35 +217,48 @@ label _21_0_1_1_0_0_SAS:
         ("elen", "joie"),
         ("noam", "reflexion"),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     ryn colere "QUOI ?!"
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     call kd_vn_reaction("ryn", "colere", "#ff9c55")
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("medium", "ryn", hold=0)
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris colere "Non. Non, tu vas pas nous faire ça maintenant."
+    $ kd_direct.shot("close", "noam", hold=0)
     noam colere "Pourquoi elle vient pas ?"
+    $ kd_direct.shot("medium", "elen", hold=0)
     elen inquiet "Attends, on devait partir aujourd'hui !"
+    $ kd_direct.shot("medium", "julian", hold=0)
     julian inquiet "Kami, tout le monde est prêt."
 
+    $ kd_direct.end()
+    $ hideGroup()
+    $ cam_reset(t=0.0)
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
 
     kami "Je sais, je sais."
     kami "Mais vous oubliez un petit détail : le Conclave devait initialement durer trente jours."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    scene bg_diffusion_einstein at adaptive_fullscreen with Dissolve(.12)
 
     kami "Le départ du jour vingt-et-un n'était qu'une possibilité."
     kami "Une petite faveur, en quelque sorte."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Et certains de vos chers collègues m'ont fait savoir qu'ils souhaitaient continuer."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
 
     kami "Ils veulent continuer les débats, les votes..."
     kami "Bref, continuer à améliorer le monde !"
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
 
     kami "Vous voyez ? Il reste encore de vrais passionnés parmi vous."
 
@@ -229,9 +279,12 @@ label _21_0_1_1_0_0_SAS:
         ("elen", "joie"),
         ("noam", "reflexion"),
     ])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     mara colere "Qui ?"
     nyra determine "Combien de personnes ont fait cette demande ? Est-ce qu'une seule suffit ?"
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas inquiet "Et ça suffit pour annuler notre départ ?"
     ryn colere "Donne les noms."
     noam colere "On devait partir ensemble."
@@ -240,41 +293,46 @@ label _21_0_1_1_0_0_SAS:
     elen inquiet "Mais... pourquoi quelqu'un voudrait encore voter ?"
     julian inquiet "Ça, j'aimerais bien le savoir aussi."
 
+    $ kd_direct.end()
+    $ hideGroup()
+    $ cam_reset(t=0.0)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
 
     kami "Oui, Noam."
     kami "Ensemble."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
 
     kami "Et regardez comme je respecte parfaitement votre souhait."
     kami "Personne ne part seul."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.12)
 
     kami "Quant aux noms..."
     kami "Non."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Vous allez encore passer neuf jours ensemble."
     kami "Je ne vais quand même pas vous mâcher tout le travail."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
 
+    stop music fadeout .45
     kami "Le Conclave se poursuivra donc jusqu'au jour trente, comme prévu à l'origine."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    scene bg_diffusion_champagne at adaptive_fullscreen with Dissolve(.12)
 
     kami "Et puisque vous êtes déjà au sas, votre livraison vous attend."
     kami "Je vous laisse ranger tout ça. Ça vous occupera les mains pendant que vous cherchez qui remercier."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Allez, courage."
     kami "Neuf jours, ça passe très vite."
 
+    $ cam_reset(t=0.0)
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene sas1 at adaptive_fullscreen with dissolve
@@ -294,24 +352,30 @@ label _21_0_1_1_0_0_SAS:
         ("elen", "joie"),
         ("noam", "reflexion"),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     pause 0.4
 
+    $ kd_direct.shot("close", "ryn", hold=0)
     ryn colere "Bon. Qui a demandé ça ?"
     mara colere "Tu crois vraiment que la personne va lever la main maintenant ?"
     ryn "J'en sais rien, mais j'aimerais bien qu'elle assume."
     tomas inquiet "Ryn, on sait même pas combien ils sont."
     ryn "Ça change quoi ?"
+    $ kd_direct.two_shot("nyra", "ryn", duration=.35)
     nyra raison "Ryn, je veux aussi savoir qui nous a fait rester. Mais si tu commences à interroger les autres ici, tu vas obtenir des accusations, pas des réponses."
     ryn colere "Quelqu'un vient de nous rajouter neuf jours ici."
     nyra "Oui, j'ai entendu. Et ça m'emmerde autant que toi."
     sael determine "Et gueuler sur tout le monde n'en enlèvera aucun."
     ryn "Vous êtes tous super calmes, ça fait plaisir."
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris colere "Je suis pas calme du tout."
     elen triste "Moi non plus."
     julian inquiet "Personne ne l'est."
     lysa fatigue "Je suis énervée. Je suis juste pas surprise."
     noam inquiet "Pas surprise ?"
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa fatigue "Je pensais pas que ce serait aussi simple, c'est tout."
     noam reflexion "Pourquoi ?"
     lysa blase "Regarde les vingt derniers jours."
@@ -322,6 +386,7 @@ label _21_0_1_1_0_0_SAS:
 
     ryn fatigue "Moi, je range rien maintenant."
 
+    $ kd_direct.two_shot("nyra", "elen", duration=.35)
     nyra "Laisse ton sac là si tu veux. On s'occupera du rangement plus tard."
 
     "Il repart sans répondre. Elen reste encore quelques secondes à regarder la baie vide avant de reprendre son sac."
@@ -332,12 +397,16 @@ label _21_0_1_1_0_0_SAS:
 
     "Personne ne lui répond. Elen remet son sac sur son épaule, puis le laisse retomber au sol."
 
+    $ kd_direct.profile("casual")
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa blase "Bon. Les cartons vont pas se ranger tout seuls, et je refuse de passer neuf jours à les regarder."
     noam fatigue "Je t'aide."
     elen "Moi aussi."
     julian "Je viens."
     nyra raison "Elen, Julian, venez avec moi. On va au moins mettre les provisions à l'abri."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     # Durée : ~4m40
@@ -358,19 +427,25 @@ label _21_0_1_1_0_0_LIVRAISON:
         ("lysa", "blase"),
         ("noam", "fatigue"),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     nyra raison "Les étiquettes sont prêtes. Elen, tu prends la nourriture. Julian, le médical. Si vous ne savez pas où va quelque chose, laissez-le de côté."
     elen joie "Ça va, je sais faire !"
     lysa blase "Oui, mais ne range pas une seringue avec la soupe, cette fois."
     elen "Je ferai pas ça."
+    $ kd_direct.shot("medium", "julian", hold=0)
     julian sourire "Je suis prêt à témoigner en ta faveur si ça arrive."
     elen colere "Vous êtes chiants."
     noam fatigue "On commence ?"
     nyra "Oui. Les caisses douteuses au stockage, je les vérifierai avec Elias."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     # Réutilisation du mini-jeu de tri déjà introduit au J7.
+    $ cam_reset(t=0.0)
     call rangement_play from _call_rangement_day21_stay
 
     scene bg_stockage at adaptive_fullscreen with dissolve
@@ -383,21 +458,26 @@ label _21_0_1_1_0_0_LIVRAISON:
         ("noam", "fatigue"),
         ("elias", "neutre"),
     ])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     elen content "Voilà ! Franchement, on s'en est bien sortis."
     lysa blase "Tu as lancé un câble de maintenance dans la caisse de l'infirmerie."
     elen "Une fois."
     julian sourire "Et elle l'a repris."
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa "Après avoir été regardée par quatre personnes."
     elen "Ça compte quand même."
 
     "Julian pousse une caisse destinée à la cafétéria près de la porte pendant qu'Elen ramène la suivante, toujours occupée à défendre son bilan."
 
+    $ kd_direct.two_shot("lysa", "noam", duration=.35)
     "Avec Lysa, je termine les dernières caisses. Elias, lui, est assis un peu plus loin avec le terminal de stock posé sur un genou."
 
     "Depuis quelques minutes, il ne range presque plus rien."
 
     noam reflexion "Tu cherches quoi ?"
+    $ kd_direct.shot("close", "elias", hold=0)
     elias fatigue "Attends."
 
     "Il ouvre une caisse, pousse des câbles sur le côté, la referme, puis passe à la suivante."
@@ -408,6 +488,7 @@ label _21_0_1_1_0_0_LIVRAISON:
 
     noam "Elias ?"
     elias ecoute "Les plaques."
+    $ kd_direct.two_shot("elias", "noam", duration=.35)
     noam reflexion "Quelles plaques ?"
     elias ecoute "Celles que j'ai utilisées hier dans les dortoirs."
     noam "Les plaques métalliques ?"
@@ -418,6 +499,7 @@ label _21_0_1_1_0_0_LIVRAISON:
     elias fatigue "J'en ai utilisé six."
     lysa "Et elles devaient revenir aujourd'hui ?"
     elias "Ouais. Le Conclave remet automatiquement dans la livraison suivante ce qu'on utilise."
+    $ kd_direct.shot("medium", "elias", hold=0)
     noam reflexion "Tout ?"
     elias "Tout ce qui fait partie du stock. Les vis, les forets, les fixations, les câbles... les plaques aussi."
 
@@ -428,16 +510,23 @@ label _21_0_1_1_0_0_LIVRAISON:
     elias "Ça aussi."
     "Puis une troisième."
     elias colere "Même ça."
+    stop music fadeout .45
+    $ kd_direct.shot("reaction", "noam", hold=0)
     noam "Mais pas les plaques."
     elias "Voilà."
 
     lysa blase "Elles sont peut-être au sas."
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     call play_stat_dialogue("j21") from _call_play_stat_dialogue
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "elias", hold=0)
 
     elias "J'ai regardé."
     noam "Dans une autre caisse ?"
     elias "Aussi."
 
+    $ kd_direct.shot("close", "elias", hold=0)
     "Il fait défiler le terminal, agacé."
 
     noam "Le registre dit quoi ?"
@@ -448,6 +537,7 @@ label _21_0_1_1_0_0_LIVRAISON:
     lysa "Tomas est encore au sas avec les listes."
     elias "Ouais."
 
+    $ kd_direct.shot("wide", hold=0)
     "Elias se lève d'un coup."
 
     elias colere "Je vais le voir."
@@ -458,16 +548,20 @@ label _21_0_1_1_0_0_LIVRAISON:
     "Il attrape le terminal et part vers la porte."
 
     # Retirer Elias du groupe déclenche l'animation de sortie définie par showGroup().
+    $ kd_direct.end()
     $ showGroup([
         ("elen", "content"),
         ("julian", "sourire"),
         ("lysa", "blase"),
         ("noam", "fatigue"),
     ])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     "Sa silhouette disparaît dans le couloir."
 
     elen surpris "Il a perdu quoi ?"
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Des plaques de métal."
     elen "Ah."
     julian "Et c'est grave ?"
@@ -478,8 +572,11 @@ label _21_0_1_1_0_0_LIVRAISON:
 
     elen "Bon. Tant qu'il nous démonte pas les murs."
 
+    $ kd_direct.shot("medium", "julian", hold=0)
     julian rire "Ne lui donne pas d'idée."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     # Durée : ~3m20
@@ -497,12 +594,15 @@ label _21_0_1_1_0_0_MANIFESTE:
         ("noam", "reflexion", 0.72),
         ("nyra", "raison", 0.94),
     ])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.two_shot("elias", "tomas", duration=.35)
 
     elias colere "Là. Regarde."
     tomas hesitation "Je regarde."
     elias "La ligne des plaques."
     tomas "Je l'ai."
 
+    play sound "audio/sfx_beep.mp3" volume .16
     "Tomas agrandit le détail de la livraison."
 
     noam "Alors ?"
@@ -512,39 +612,50 @@ label _21_0_1_1_0_0_MANIFESTE:
 
     "Il descend un peu plus bas."
 
+    stop music fadeout .45
+    $ kd_direct.shot("close", "tomas", hold=0)
     tomas inquiet "Et elles figurent aussi sur le bordereau d'arrivée."
     noam reflexion "Donc elles étaient dans la capsule."
     tomas "Oui. Enfin... le bordereau dit qu'elles sont arrivées avec cette livraison."
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias colere "Donc elles sont arrivées."
 
+    $ kd_direct.two_shot("nyra", "tomas", duration=.35)
     nyra raison "Le registre s'arrête à la réception. Si quelqu'un a déplacé les plaques ensuite, on ne le verra pas ici."
     noam "Donc impossible de savoir où elles sont maintenant."
     tomas "Exactement."
 
+    $ kd_direct.shot("close", "elias", hold=0)
     elias "Mais elles étaient là."
 
     pause 0.4
 
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Ça peut être une erreur sur le bordereau ?"
     tomas hesitation "Possible."
     elias colere "Tout le reste est bon."
     tomas "Je sais, mais—"
+    $ kd_direct.two_shot("elias", "tomas", duration=.35)
     elias "Les vis sont là. Les fixations sont là. Les câbles sont là. Les forets sont là."
     noam inquiet "Sauf les plaques."
     elias fatigue "Sauf les plaques."
 
+    $ kd_direct.shot("medium", "nyra", hold=0)
     nyra "Même les caisses dont les étiquettes ne correspondaient pas ?"
     elias "Deux fois."
     noam "Trois, pour certaines."
     elias colere "Merci."
 
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas reflexion "Une caisse peut avoir été ouverte avant qu'on commence à ranger."
     nyra "Ou quelqu'un a validé un bordereau qui n'était pas exact. Il faut garder cette possibilité."
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias "Ou quelqu'un les a prises."
     noam reflexion "Pourquoi quelqu'un ferait ça ?"
 
     "Elias secoue la tête, déjà agacé de ne pas avoir de réponse."
 
+    $ kd_direct.shot("reaction", "elias", hold=0)
     elias fatigue "J'en sais rien."
     nyra raison "D'accord. Alors ne commençons pas à chercher un voleur avant d'avoir vérifié la livraison."
 
@@ -565,6 +676,7 @@ label _21_0_1_1_0_0_MANIFESTE:
     noam reflexion "Tu peux utiliser autre chose ?"
     elias fatigue "Je peux bricoler."
     tomas surpris "Avec quoi ?"
+    $ kd_direct.two_shot("elias", "noam", duration=.35)
     elias "Du métal."
     tomas "Merci, ça aide beaucoup."
     elias colere "Des caches, des panneaux inutilisés, des vieux morceaux de châssis. Je vais trouver."
@@ -582,6 +694,8 @@ label _21_0_1_1_0_0_MANIFESTE:
 
     "Nyra nous regarde partir, puis récupère le terminal pour finir de vérifier le reste de la livraison."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     # Durée : ~2m40
@@ -596,17 +710,21 @@ label _21_0_1_1_0_0_RECUPERATION:
         ("tomas", "reflexion", 0.50),
         ("noam", "fatigue", 0.80),
     ])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     elias ecoute "Ça."
     tomas surpris "Non."
     elias "Pourquoi ?"
     tomas "Parce que c'est le cache d'un répartiteur électrique."
     elias "Il est éteint."
     tomas "Aujourd'hui."
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias fatigue "Fait chier."
     "Elias passe au panneau suivant."
     elias "Ça."
     tomas "Oui."
     elias surpris "Sérieux ?"
+    $ kd_direct.two_shot("tomas", "elias", duration=.35)
     tomas "C'est une plaque de protection d'un ancien support de stockage. Le support n'existe plus."
     elias "Enfin."
     "Il attrape son tournevis."
@@ -617,11 +735,13 @@ label _21_0_1_1_0_0_RECUPERATION:
     "Je maintiens la plaque pendant qu'il retire les fixations."
     tomas reflexion "Tu sais que ça sera plus fin que les autres."
     elias "Je doublerai."
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas "Et les attaches ne sont pas au même entraxe."
     elias "Je reperce."
     tomas "Et—"
     elias colere "Tomas."
     tomas hesitation "Oui ?"
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias "Si t'as une solution meilleure, je prends."
     "Tomas ouvre la bouche, réfléchit, puis la referme."
     tomas "Non."
@@ -632,12 +752,14 @@ label _21_0_1_1_0_0_RECUPERATION:
     elias sourire "Voilà."
     noam "Une."
     elias fatigue "Il m'en faut au moins dix comme ça."
+    $ kd_direct.two_shot("noam", "elias", duration=.35)
     noam "Tu viens de dire qu'il t'en restait six."
     elias "Parce que celle-là est fine. Je double."
     noam "Ah."
     tomas "Je t'avais prévenu."
     elias "Toi, ça va."
     "Tomas sourit malgré lui."
+    $ kd_direct.end()
     $ hideGroup()
     scene bg_stockage at adaptive_fullscreen with dissolve
 
@@ -650,6 +772,8 @@ label _21_0_1_1_0_0_RECUPERATION:
         ("tomas", "reflexion"),
         ("noam", "fatigue"),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     "On croise Mara et Ryn avec une plaque presque aussi large que le couloir."
 
@@ -662,11 +786,13 @@ label _21_0_1_1_0_0_RECUPERATION:
     tomas "Non. Elles sont sur le bordereau d'arrivée, mais physiquement on n'a rien."
     ryn "Bizarre."
     elias colere "Merci."
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara taquin "Laisse-le, il vit très mal le deuil."
     elias "Vous voulez aider ou juste parler ?"
 
     "Ryn attrape aussitôt un bord de la plaque."
 
+    $ kd_direct.shot("medium", "ryn", hold=0)
     ryn "Donne."
     noam surpris "Sérieux ?"
     ryn fatigue "Ça pèse rien."
@@ -677,11 +803,14 @@ label _21_0_1_1_0_0_RECUPERATION:
     elias "Non."
     mara "Trop tard."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .2
+    $ kd_direct.shot("wide", hold=0)
     "À cinq dans le couloir, le transport devient surtout une question de ne pas se marcher dessus."
 
     elias "Tournez."
     ryn "Je tourne."
     tomas "Pas autant !"
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara "Vous êtes catastrophiques."
     noam "Tu peux vraiment aider, sinon."
     mara "Je vous aide moralement."
@@ -700,6 +829,8 @@ label _21_0_1_1_0_0_RECUPERATION:
 
     "Mara sourit et repart avec Ryn."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     # Durée : ~2m30
@@ -716,6 +847,8 @@ label _21_0_1_1_0_0_DORTOIRS:
         ("tomas", "reflexion", 0.50),
         ("noam", "fatigue", 0.82),
     ])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("elias", "noam", duration=.35)
     elias fatigue "Tiens droit."
     noam "Je tiens droit."
     elias "Non."
@@ -726,9 +859,11 @@ label _21_0_1_1_0_0_DORTOIRS:
     noam colere "Merci Tomas."
     tomas hesitation "Pardon."
     elias "Un peu à droite."
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Comme ça ?"
     elias "Voilà."
     "La perceuse démarre."
+    $ kd_direct.shot("wide", hold=0)
     play sound sfx_drill
     "Le métal vibre contre mes paumes."
     "Quand Elias coupe enfin l'outil, il vérifie les attaches une par une."
@@ -736,6 +871,8 @@ label _21_0_1_1_0_0_DORTOIRS:
     tomas reflexion "Moins bien que les vraies plaques."
     elias "Oui."
     tomas "Mais ça tiendra."
+    stop sound fadeout .3
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias "Voilà."
     noam "Il t'en reste combien ?"
     elias fatigue "Trop."
@@ -746,6 +883,7 @@ label _21_0_1_1_0_0_DORTOIRS:
     "Il répond tellement vite que Tomas n'insiste pas."
     noam reflexion "Tu veux vraiment finir aujourd'hui ?"
     elias "Ouais."
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Pourquoi ?"
     elias colere "Parce que j'ai commencé."
     "Il ramasse sa perceuse."
@@ -756,6 +894,7 @@ label _21_0_1_1_0_0_DORTOIRS:
     elias ecoute "Je sais ce que j'ai pris. Je sais ce qui devait revenir. Si je commence à accepter que six plaques se volatilisent juste parce que 'bah peut-être', autant arrêter de tenir un stock."
     tomas reflexion "Je peux revérifier les logs ce soir."
     elias "Tu vas trouver la même chose."
+    $ kd_direct.two_shot("tomas", "elias", duration=.35)
     tomas "Probablement."
     elias "Alors dors."
     tomas surpris "C'est toi qui me dis ça ?"
@@ -763,12 +902,15 @@ label _21_0_1_1_0_0_DORTOIRS:
     tomas "Tu comptes dormir, toi ?"
     "Elias regarde la plaque suivante."
     elias "On verra."
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
     # Durée : ~1m40
     # Total : ~15m10
 
 label _21_0_1_1_0_0_SOIR:
     $ current_period = "Nuit"
+    $ kd_set_light("night")
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 1.0
     "Le soir, la cafétéria est plus silencieuse que d'habitude."
@@ -779,6 +921,8 @@ label _21_0_1_1_0_0_SOIR:
         ("tomas", "hesitation", 0.50),
         ("noam", "fatigue", 0.80),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     tomas hesitation "À cette heure-ci..."
     lysa "Non."
     tomas surpris "J'ai encore rien dit."
@@ -786,6 +930,7 @@ label _21_0_1_1_0_0_SOIR:
     noam "Moi pas."
     lysa "Il allait nous rappeler qu'on devrait déjà être dans la navette."
     "Tomas baisse les yeux."
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas "Oui."
     noam fatigue "Merci."
     tomas inquiet "Désolé."
@@ -796,6 +941,7 @@ label _21_0_1_1_0_0_SOIR:
     tomas "Oui mais pourquoi ?"
     lysa "Aucune idée."
     tomas "Ça te travaille pas ?"
+    $ kd_direct.shot("close", "lysa", hold=0)
     lysa blase "Si. Mais je peux rien en faire."
     noam reflexion "Pour une fois, t'as pas une théorie catastrophique ?"
     lysa "J'en ai douze."
@@ -806,6 +952,7 @@ label _21_0_1_1_0_0_SOIR:
     tomas "C'est étonnamment raisonnable."
     lysa blase "Merci. Ça me dégoûte."
     noam "Et les plaques ?"
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas reflexion "Je revérifierai demain."
     lysa "Pourquoi ?"
     tomas "Parce que ça m'énerve aussi."
@@ -816,6 +963,7 @@ label _21_0_1_1_0_0_SOIR:
     "Une perceuse démarre au loin."
     pause 0.4
     lysa "Et Elias va probablement démonter la station entière avant d'accepter ça."
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Il a déjà commencé."
     tomas "Techniquement, tout ce qu'il a démonté aujourd'hui était inutilisé."
     lysa blase "Tu vas vraiment défendre ça devant Kami quand il aura arraché un mur porteur ?"
@@ -826,6 +974,7 @@ label _21_0_1_1_0_0_SOIR:
     noam fatigue "On devait rentrer aujourd'hui."
     "Cette fois, personne ne plaisante."
     tomas inquiet "Ouais."
+    $ kd_direct.two_shot("noam", "lysa", duration=.35)
     lysa fatigue "Ouais."
     "Je regarde ma tasse."
     noam "Neuf jours."
@@ -835,6 +984,8 @@ label _21_0_1_1_0_0_SOIR:
     tomas "Des maths plutôt déprimantes."
     lysa "C'est les meilleures."
     "On reste encore quelques minutes à parler de la nourriture du lendemain et du rapport que Tomas refuse d'abandonner. Personne ne reparle de la navette."
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
     # Durée : ~1m50
     # Total : ~17m00
@@ -847,6 +998,8 @@ label _21_0_1_1_0_0_FIN_JOURNEE:
         ("elias", "fatigue", 0.35),
         ("noam", "fatigue", 0.65),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("elias", "noam", duration=.35)
     "Il est assis par terre devant une plaque fraîchement fixée, la perceuse posée entre ses jambes."
     noam "Tu comptes t'arrêter ?"
     elias fatigue "Ouais."
@@ -856,6 +1009,7 @@ label _21_0_1_1_0_0_FIN_JOURNEE:
     elias "Merci Tomas."
     noam taquin "Je prends ça comme un compliment."
     "Il souffle du nez."
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias ecoute "J'en ai fait deux de plus."
     noam "Avec les plaques de fortune ?"
     elias "Ouais. C'est moche."
@@ -866,24 +1020,29 @@ label _21_0_1_1_0_0_FIN_JOURNEE:
     noam reflexion "Elias."
     elias "Quoi ?"
     noam "Si les vraies plaques réapparaissent demain..."
+    $ kd_direct.shot("close", "elias", hold=0)
     elias fatigue "Je vais être très content."
     noam "Et si elles réapparaissent pas ?"
     "Il regarde le morceau de métal devant lui."
+    $ kd_direct.two_shot("elias", "noam", duration=.35)
     elias "Je continuerai sans."
     noam "Ça te suffit ?"
     elias ecoute "Non."
     pause 0.3
     elias fatigue "Mais c'est mieux que de rester planté à attendre qu'on me rende ce qu'on m'a pris."
+    $ kd_direct.shot("reaction", "noam", hold=0)
     "Je hoche la tête."
     noam "Bonne nuit."
     elias "Ouais."
     "Je rentre dans ma chambre."
+    $ kd_direct.end()
     $ hideGroup()
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
     "Mon sac est toujours contre le bureau. Je prends un tee-shirt propre à l'intérieur, puis je referme la fermeture sans le défaire."
     "Ce matin, je pensais ne passer que quelques heures de plus dans cette pièce. Maintenant, il me reste neuf jours."
     "Je m'allonge sans me changer complètement."
+    show bg_chambre at adaptive_fullscreen, kd_cg_frame(0.53,0.28,1.0,1.055,2.2)
     think "Quelqu'un a demandé à continuer les votes."
     "Je ne sais pas qui. Six plaques ont disparu d'une livraison. Je ne sais pas pourquoi."
     "J'essaie de ne pas relier les deux juste parce qu'ils sont arrivés le même jour."
@@ -892,6 +1051,13 @@ label _21_0_1_1_0_0_FIN_JOURNEE:
     pause 0.8
     "Puis elle s'arrête."
     stop music fadeout 1.5
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     call end_day("22", sleeping=True) from _call_j21_stay_end_day_22
     jump _22_0_1_1_0_0_REVEIL
     # Durée : ~1m20

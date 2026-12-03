@@ -28,8 +28,16 @@ label _21_0_1_1_0_REVEIL:
     $ day_id = 21
     $ noam_has_juliette_drawing = False
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    $ kd_set_light("night")
     scene black
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.5
+    stop music fadeout .2
     $ danger_on()
 
     "Je ne sais pas combien de temps j'ai dormi. Dix minutes, peut-être. Une heure."
@@ -78,6 +86,7 @@ label _21_0_1_1_0_REVEIL:
 
     noam desespoir "SAEL !"
 
+    play sound "audio/sfx_metal_creak.mp3" volume .18
     "Je tire encore sur mes liens."
 
     noam "LYSA !"
@@ -88,14 +97,16 @@ label _21_0_1_1_0_REVEIL:
 
     noam peur "Quelqu'un m'entend ?!"
 
+    stop sound fadeout .3
     play sound sfx_door
 
     "La porte de l'infirmerie s'ouvre."
 
     pause 0.7
 
-    scene bg_infirmerie at adaptive_fullscreen with creep_diss
+    scene bg_infirmerie at adaptive_fullscreen, kd_sensory_focus(3.0,1.2) with creep_diss
 
+    play music "audio/music/bgm_low_tension.mp3" fadein 2 volume 0.45
     show mara neutre at center with dissolve
 
     "Mara entre."
@@ -124,18 +135,23 @@ label _21_0_1_1_0_REVEIL:
 
     noam surpris "Attends..."
 
+    show bg_infirmerie at adaptive_fullscreen, kd_cg_frame(0.77,0.37,1.0,1.055,1.7)
     "Elle s'approche de la caméra."
 
     noam peur "Mara... qu'est-ce que tu fous ?"
 
+    stop music fadeout .45
+    play sound "audio/sfx_metal_clank.mp3" volume .13
     "Elle fixe le cache devant l'objectif."
 
     pause 0.5
 
     noam colere "MARA !"
 
+    show bg_infirmerie at adaptive_fullscreen
     "Elle se retourne."
 
+    show mara sourire at center with Dissolve(.18)
     "Cette fois, elle sourit. Un petit sourire calme qui ne lui ressemble pas."
 
     noam peur "Enlève ça."
@@ -153,6 +169,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Elle avance jusqu'au lit."
 
+    play sound "audio/sfx_metal_creak.mp3" volume .22
     "Je me débats assez fort pour faire grincer toute la structure."
 
     noam "Mara, arrête !"
@@ -163,6 +180,7 @@ label _21_0_1_1_0_REVEIL:
 
     noam peur "Ne me touche pas."
 
+    stop sound fadeout .3
     "Son sourire ne disparaît pas."
 
     mara sourire "Tu fais vraiment beaucoup de bruit."
@@ -183,6 +201,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Mon cœur cogne si fort que j'ai l'impression de l'entendre dans mes oreilles."
 
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.45
     play sound "audio/sfx_duct_scrape.wav" volume 0.88
 
     "Puis, derrière elle, la grille d'aération bouge."
@@ -199,6 +218,7 @@ label _21_0_1_1_0_REVEIL:
     $ horror_audio_cut(duration=0.48, restore_volume=0.60)
     $ horror_music_slow(fadeout=0.25, fadein=0.60)
     $ unlock_gallery_image("bg_cg045")
+    $ cam_reset(t=0.0)
     scene bg_cg045 at adaptive_fullscreen with signal_stutter
     $ cam_move(fx=0.78, fy=0.32, z=1.13, t=6.5)
 
@@ -255,7 +275,8 @@ label _21_0_1_1_0_REVEIL:
     "L'autre moi tourne la tête vers le plateau médical et prend un scalpel."
 
     $ unlock_gallery_image("bg_cg056")
-    scene bg_cg056 at adaptive_fullscreen with creep_diss
+    $ cam_reset(t=0.0)
+    scene bg_cg056 at adaptive_fullscreen, kd_cg_frame(0.5,0.45,1.0,1.075,3) with creep_diss
 
     noam panne "..."
 
@@ -269,6 +290,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Il revient vers moi."
 
+    pause .3
     noam desespoir "Mara... détache-moi. S'il te plaît."
 
     "Elle me regarde sans bouger."
@@ -293,6 +315,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Son visage est maintenant juste au-dessus du mien."
 
+    stop music fadeout .7
     "Il me regarde une dernière fois. Cette fois, il ne sourit plus."
 
     noam peur "Attends..."
@@ -300,6 +323,7 @@ label _21_0_1_1_0_REVEIL:
     pause 0.5
 
     play sound "audio/sfx_tinnitus.wav" volume 0.62
+    $ cam_reset(t=0.0)
     scene black with suffocation_cut
     $ shake(16, 0.40)
 
@@ -317,6 +341,13 @@ label _21_0_1_1_0_REVEIL:
     stop music fadeout 2.0
     $ danger_off()
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     pause 3.0
 
     jump _21_0_1_1_EPILOGUE
@@ -326,6 +357,9 @@ label _21_0_1_1_EPILOGUE:
 
     $ current_period = "Matin"
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_navette at adaptive_fullscreen, shuttle_background with fade
 
     pause 1.2
@@ -336,6 +370,7 @@ label _21_0_1_1_EPILOGUE:
 
     "Les représentants sont sanglés sur deux rangées. Au début, personne ne trouve quoi dire."
 
+    # Les plans de la navette restent calmes : pas de révélation anticipée.
     show elen joie at left with dissolve
     show iris fatigue at right with dissolve
 
@@ -347,6 +382,7 @@ label _21_0_1_1_EPILOGUE:
 
     iris blase "Oui, merci Elen, j'avais remarqué."
 
+    pause .25
     "Elen rit doucement avant de se retourner vers la planète."
 
     hide elen with dissolve
@@ -365,6 +401,7 @@ label _21_0_1_1_EPILOGUE:
 
     "Tomas hoche la tête, presque amusé malgré lui."
 
+    pause .2
     hide tomas with dissolve
     hide ryn with dissolve
 
@@ -378,6 +415,7 @@ label _21_0_1_1_EPILOGUE:
 
     "Il observe la Terre."
 
+    pause .2
     show lysa blase at left with dissolve
     show noam sourire at right with dissolve
 
@@ -393,6 +431,7 @@ label _21_0_1_1_EPILOGUE:
 
     lysa taquin "Ouais. Presque heureux."
 
+    show bg_navette at adaptive_fullscreen, shuttle_background
     "Noam regarde de nouveau par le hublot."
 
     noam sourire "Je suis juste content de rentrer."
@@ -412,8 +451,10 @@ label _21_0_1_1_EPILOGUE:
     "Lysa se détourne. Noam garde les yeux sur la planète."
 
     $ unlock_gallery_image("bg_cg049")
+    $ cam_reset(t=0.0)
     scene bg_cg049 at adaptive_fullscreen with dissolve
     $ cam_move(fx=0.73, fy=0.42, z=1.18, t=4.5)
+    pause .35
     "Puis, lentement, son sourire s'élargit."
     $ doppelganger_reveal(screamer=False, duration=0.90, restore_volume=0.0)
 
@@ -425,6 +466,13 @@ label _21_0_1_1_EPILOGUE:
 
     pause 1.2
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     call screen kd_ending_reached(
         "Le compte est bon",
         "ENDING 02 // JOUR 21"
