@@ -227,7 +227,8 @@ label _15_0_1_1_0_COULOIR:
     noam colere "DISCUTER ?!"
     with hpunch
     noam colere "Ton pote m'a plaqué contre un mur pendant que tu m'envoyais du sel dans la gueule ! Et c'est moi qui sais pas discuter ?!"
-    ryn colere "Tu veux qu'on parle de mon ventre, peut-être ?"
+    ryn colere "Tu veux qu'on parle de mon ventre, peut-être ? J'essayais de savoir ce qui t'arrivait, moi."
+    noam colere "En me plaquant contre un mur ? Me touche plus, Ryn. Je te préviens."
     $ kd_direct.shot("reaction", "mara", hold=0)
     mara surpris "Attends, quoi ? Elle t'a vraiment jeté du sel dessus ?"
     $ kd_direct.two_shot("iris", "sael", duration=.32)
