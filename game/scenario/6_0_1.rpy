@@ -1032,7 +1032,7 @@ label _6_0_1_APRES_COUPURE:
     julian "Je n'ai plus envie de parler de ça."
     noam inquiet "Tu vas où ?"
     julian "Dans ma chambre."
-    nyra "Julian, tu peux attendre dans le couloir si tu veux, mais il faut être là pour le scrutin dans quelques minutes."
+    nyra "Julian, tu peux attendre dans le couloir si tu veux, mais j'aimerais que tu sois là pour le scrutin dans quelques minutes."
     julian "J'ai entendu."
     elen inquiet "Tu peux pas partir comme ça..."
     julian "Si. Regarde."
