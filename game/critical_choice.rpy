@@ -34,7 +34,8 @@ init python:
     # ne sont pas ecrits : la presence du label ne suffit pas a la rendre jouable.
     # Liste des entrees volontairement non accessibles dans la version gratuite.
     CC_UNFINISHED_LABELS = {
-        "_5_0_0_JULIAN",               # Route Mystere : J6 absent.
+        "_5_0_0_JULIAN",               # Route Mystere : J6 non jouable.
+        "_6_0_0_REVEIL_CHAMBRE",      # Label de secours, pas une route disponible.
         "_5_1_PHARMACIE",             # J6_1_1 absent.
         "_7_1_0_DECLARER_PLACEHOLDER", # Declaration d'Anya : suite apres J7 absente.
         "_15_0_1_1_0_PARTICIPER_VOTE", # J15 : branche vote a developper.
