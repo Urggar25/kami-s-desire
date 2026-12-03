@@ -943,26 +943,20 @@ label _init_cinema_params:
 
 
 label splashscreen:
-    # La bande-annonce se lance via Start() : on saute le logo d'intro,
-    # sinon le joueur subit 11 s de cartons avant le premier plan.
+    # Le trailer conserve son chemin rapide. La validation de l'édition
+    # évolutive reste obligatoire lors du prochain lancement normal.
     if persistent.trl_skip_splash:
         $ persistent.trl_skip_splash = False
         return
 
     scene black
-    with Dissolve(0.5)
-
-    scene expression "images/background/cg/bg_initialisation.png" at adaptive_fullscreen
-    with Dissolve(1.0)
-    $ renpy.pause(4.0, hard=True)
-    scene black
-    with Dissolve(1.0)
-
-    scene expression "images/background/cg/bg_studio.png" at adaptive_fullscreen
-    with Dissolve(1.0)
-    $ renpy.pause(4.0, hard=True)
-    scene black
-    with Dissolve(1.0)
+    # Le presplash natif (game/presplash.png) est déjà affiché avant
+    # l'initialisation du moteur. Ce carton est la séquence commerciale.
+    call screen kd_commercial_boot
+    if _return == "skip":
+        stop sound
+    else:
+        stop sound fadeout 0.15
 
     if not persistent.kd_evolution_ack:
         call screen kd_evolution_information(first_launch=True)

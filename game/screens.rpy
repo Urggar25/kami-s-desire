@@ -993,6 +993,9 @@ screen about():
 
             text kd_evo("about_intro")
             text kd_evo("about_body")
+            null height 18
+            text _("ŒUVRE DE FICTION")
+            text _("Les personnages, lieux, organisations et événements de cette œuvre sont fictifs. Toute ressemblance avec des personnes ou des faits réels serait purement fortuite.")
             textbutton kd_evo("about") style "kd_evolution_button" action Show("kd_evolution_information")
             null height 20
 

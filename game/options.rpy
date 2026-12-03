@@ -298,6 +298,8 @@ init python:
     
     ## Pour archiver les fichiers, choisissez la valeur « archive ».
     
+    # Le moteur affiche ce fichier AVANT de pouvoir ouvrir les archives RPA.
+    build.classify('game/presplash.png', 'all')
     build.classify('game/**.png', 'image')
     build.classify('game/**.jpg', 'image')
 

@@ -420,3 +420,13 @@ Le polissage conserve les choix, les fins, les déverrouillages et les animation
 Maintenance : retirer les IDs de `KD_EVOLUTION_PENDING_NODES` uniquement après validation de la route concernée ; ajouter les nouvelles divergences dans `KD_EVOLUTION_DIVERGENCES`. Les notifications reposent sur les nouveaux IDs du catalogue, pas sur une date promise. Les découvertes ne restaurent pas automatiquement un état narratif futur : la reprise via roadmap doit être configurée et testée séparément. Textes FR/EN/ZH/PT intégrés au dictionnaire KD_EVOLUTION_TEXT.
 
 La sélection FR/EN/ZH/PT est disponible dès le premier écran. Le registre est consultable depuis le menu principal, et la présentation depuis À propos. Les résultats conservés sont également affichés dans les détails des nœuds correspondants lorsqu’ils existent.
+
+
+## Introduction commerciale — Infinara
+
+| Écran / mécanique | Description | Source | Appel |
+|---|---|---|---|
+| Préchargement natif Infinara | Affiche le logo du studio pendant le démarrage réel du moteur ; image hors archive RPA. | `game/presplash.png`, `game/options.rpy` | Détection automatique par Ren'Py au lancement. |
+| Introduction commerciale | Trois cartons animés en 7 secondes : studio, fiction, titre et narration évolutive ; saut au clic, à Entrée ou Échap. Les repères indiquent les cartons et non un pourcentage de chargement. | `game/kd_commercial_boot.rpy` | `call screen kd_commercial_boot` depuis `label splashscreen`. |
+
+Le splash ne modifie ni les sauvegardes ni la validation persistante de l'édition évolutive. Cette dernière reste requise après le splash normal. Le chemin de capture trailer est conservé. Les textes de l'introduction et le rappel dans À propos sont localisés en FR/EN/ZH/PT. Le préchargement natif réutilise le blob du visuel Infinara existant. Aucun nouveau graphisme n'est requis.
