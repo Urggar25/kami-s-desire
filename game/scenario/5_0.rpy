@@ -420,7 +420,7 @@ label _5_0_REVEIL_CHAMBRE:
     $ j50_observation_followup = False
 
     $ blink()
-    think "J'ai encore du mal à croire que le vote d'hier soit terminé. Demain, on recommence."
+    think "J'ai l'impression qu'on vient à peine de finir de se disputer pour le premier vote. Demain, on recommence."
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Je récupère ma tablette sur le bureau. Rien de neuf, à part le rappel du prochain scrutin."
     noam neutre "Déjà..."
