@@ -5,12 +5,15 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
     $ current_period = "Nuit"
     $ noam_has_juliette_drawing = False
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ kd_set_light("night")
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background
-    play music "music/bgm_cold_metadata.mp3" fadein 2.0
+    stop music fadeout .2
     $ danger_on()
     $ flashlight_on()
 
-    $ showP("mara", "stress", 0.72)
+    # Mara est encore dans la chambre, hors du champ de vision.
 
     "Le bruit résonne encore quelque part dans le conduit."
     "Je reste figé, une main posée contre la paroi métallique, comme si le simple fait de bouger pouvait prévenir ce qui se trouve plus loin de ma présence."
@@ -35,13 +38,16 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     noam "Je bouge pas."
 
-    $ hideP("mara")
+
     $ hideGroup()
+    play sound "audio/sfx_door.mp3" volume .18
     "J'entends ses pas s'éloigner dans ma chambre, puis la porte se refermer."
     "Le silence revient aussitôt."
 
+    play sound "audio/sfx_breath.mp3" volume .24
     pause 1.0
 
+    stop sound fadeout .4
     "Je regarde une dernière fois la treizième grille devant moi. Derrière, la pièce technique reste plongée dans l'obscurité. Rien ne bouge."
     "Ça devrait me rassurer. Ça ne marche pas."
 
@@ -67,6 +73,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     mara "Noam ?"
 
+    play sound "audio/sfx_thud.mp3" volume .24
     "Je sursaute si fort que mon coude frappe la paroi."
 
     noam surpris "Putain !"
@@ -75,6 +82,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
     $ showP("mara", "rire", 0.72)
     mara rire "Eh bah, t'es vraiment à cran."
     $ danger_off()
+    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.8 volume 0.45
 
     noam colere "Tu pouvais prévenir avant de gueuler dans le conduit !"
 
@@ -82,10 +90,10 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     "Elle souffle en s'installant tant bien que mal à côté de moi."
 
-    $ showGroup([
-        ("noam", "inquiet", 0.34),
-        ("mara", "agace", 0.66),
-    ])
+    # Vue subjective : aucun sprite debout dans le conduit.
+
+
+
 
     mara agace "J'ai fait le tour. Pas d'Elias."
 
@@ -103,6 +111,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 
     noam "Ouais."
 
+    $ hideP("mara")
     "Mara s'approche à son tour de la grille et éclaire la pièce."
 
     mara reflexion "..."
@@ -169,10 +178,10 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
 label _18_0_1_1_SALLE_ROBOTS:
 
     # Garder le conduit jusqu'au franchissement réel de la grille.
-    $ showGroup([
-        ("noam", "surpris", 0.34),
-        ("mara", "taquin", 0.66),
-    ])
+    # Vue subjective : aucun sprite debout dans le conduit.
+
+
+
 
     "La grille ressemble à celle de ma chambre. Je prends appui contre la paroi pour tirer sur les bords : les aimants résistent un instant."
 
@@ -182,16 +191,18 @@ label _18_0_1_1_SALLE_ROBOTS:
 
     mara "Non, non. Je critique beaucoup mieux quand quelqu'un d'autre travaille."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .33
     "La grille se détache d'un coup. Je la retiens avant qu'elle ne tombe. L'ouverture est juste assez large pour passer."
 
     noam "Je passe en premier."
 
     mara "Quelle galanterie."
 
+    stop music fadeout .6
     "Je me glisse de l'autre côté et descends prudemment. Mes pieds rencontrent enfin un sol stable."
     $ hideGroup()
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 2.0
+    # Laisser le silence accompagner la première découverte.
 
     "La pièce est plus grande que je le pensais. Très basse par endroits, encombrée de câbles et de structures métalliques, elle ressemble moins à une salle normale qu'à un espace qu'on aurait construit entre deux autres zones du Conclave."
 
@@ -202,33 +213,38 @@ label _18_0_1_1_SALLE_ROBOTS:
     noam "Viens voir."
 
     "Elle passe à son tour, jure en accrochant sa manche, puis se redresse à côté de moi."
-    $ showP("mara", "surpris", 0.70)
+    # Mara vient d'entrer dans la salle, la CG révèle ce qu'elle voit.
 
     $ unlock_gallery_image("bg_cg046")
     $ hideGroup()
-    call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg046 at adaptive_fullscreen with flash_white
+    # Pas de flash : la lampe reste la seule source de lumière.
+    scene bg_cg046 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.50,.47,1.0,1.055,2.4) with dissolve
 
     $ investigation_add("salle_goumi")
     tuto "Fais glisser le décor pour regarder autour de toi. Clique sur les petits éclats lumineux pour examiner les éléments de la salle."
+    $ cam_reset(t=0.0)
     call investigation_room_run from _call_investigation_room_j18
+    stop sound fadeout .25
     $ investigation_add("batteries_retrouvees")
     $ investigation_add("goumi_demonte", notify=False)
     if investigation_has("materiel_technique_manquant"):
         $ _investigation_add_link("salle_goumi", "materiel_technique_manquant")
     $ investigation_add("mara_exploration", notify=False)
 
+    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.8 volume 0.45
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
     $ showGroup([
         ("noam", "surpris", 0.34),
         ("mara", "mefiant", 0.66),
     ])
+    # La salle permet de se tenir debout, contrairement au conduit.
 
     noam reflexion "Cette batterie ressemble à celles qu'Elias nous avait décrites."
     mara mefiant "Il en cherchait deux, non ?"
     noam "Oui. Je n'en vois qu'une qui corresponde."
     mara "On lui montrera où elle est. L'autre est toujours dans la nature, alors."
     "Je préfère laisser la batterie en place jusqu'à ce qu'Elias puisse la voir."
+    $ hideGroup()
     "Je m'approche d'un autre conduit qui quitte la pièce sur le côté. Il est plus large que celui des dortoirs et descend légèrement avant de se diviser en plusieurs branches."
 
     noam reflexion "Ça continue."
@@ -255,20 +271,22 @@ label _18_0_1_1_SALLE_ROBOTS:
 
     "Je passe à nouveau dans le conduit. Mara me suit sans discuter."
 
+    $ cam_reset(t=0.0)
     jump _18_0_1_1_RESEAU_CONCLAVE
 
 
 label _18_0_1_1_RESEAU_CONCLAVE:
 
     $ current_period = "Matin"
+    $ kd_set_light("night")
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 2.0
+    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.5 volume 0.5
     $ flashlight_on()
 
-    $ showGroup([
-        ("noam", "reflexion", 0.34),
-        ("mara", "mefiant", 0.66),
-    ])
+    # Vue subjective : aucun sprite debout dans le conduit.
+
+
+
 
     "Cette partie du réseau est beaucoup plus confortable. Je peux avancer à quatre pattes sans me cogner constamment les épaules contre les parois."
 
@@ -284,6 +302,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
     mara "Pas encore."
 
+    show bg_conduit_reseau at adaptive_fullscreen, kd_cg_frame(.60,.46,1.04,1.09,2.7)
     "Nous continuons. Une première grille apparaît sur notre droite. Je coupe ma lampe et m'approche doucement."
 
     "De l'autre côté, des chaises sont empilées près d'une table basse. Même dans la pénombre, je reconnais immédiatement la salle de repos."
@@ -294,6 +313,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
     "Elle se penche par-dessus mon épaule pour regarder."
 
+    show bg_conduit_reseau at adaptive_fullscreen, kd_cg_frame(.42,.53,1.04,1.09,2.7)
     mara reflexion "Donc ça passe vraiment partout."
 
     "Nous repartons. Plus loin, une nouvelle bifurcation descend légèrement. À travers une autre grille, j'aperçois des rangées d'étagères."
@@ -308,6 +328,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
     mara rire "Très utile, monsieur le guide."
 
+    stop music fadeout .7
     "Nous avançons encore. À chaque nouvelle ouverture, le même malaise revient. Ce n'est pas juste quelques gaines techniques. Il y a presque un deuxième Conclave derrière les murs."
 
     "On pourrait faire une bonne partie du Conclave sans croiser personne dans les couloirs."
@@ -362,6 +383,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
     noam "Quoi ?"
 
+    show bg_conduit_reseau at adaptive_fullscreen, kd_cg_frame(.54,.28,1.03,1.10,3.0)
     "Mara éclaire au-dessus de nous. Un conduit secondaire part presque verticalement sur quelques mètres avant de tourner."
 
     mara reflexion "T'avais vu ça ?"
@@ -382,10 +404,12 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
     mara "Là, on sait même pas où ça mène. Si on veut comprendre le réseau, c'est plus intéressant."
 
+    show bg_conduit_reseau at adaptive_fullscreen, kd_cg_frame(.52,.62,1.04,1.09,2.3)
     "Je regarde à nouveau vers le bas. La lumière derrière la grille est blanche, beaucoup plus forte que celle des autres salles, mais d'ici je ne distingue absolument rien."
 
     noam reflexion "..." id j18_reseau_silence_noam
 
+    $ cam_reset(t=0.0)
     call play_stat_dialogue("j18") from _call_play_stat_dialogue_17
 
     mara "On regarde cinq minutes et après on redescend si tu veux."
@@ -396,6 +420,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
 
     "Quelques secondes plus tard, la lumière blanche disparaît derrière nous."
 
+    $ cam_reset(t=0.0)
     jump _18_0_1_1_ZONE_ETROITE
 
 
@@ -403,11 +428,12 @@ label _18_0_1_1_ZONE_ETROITE:
 
     scene bg_cavite_technique at adaptive_fullscreen, haunted_background with dissolve
 
-    $ showGroup([
-        ("noam", "desaccord", 0.34),
-        ("mara", "taquin", 0.66),
-    ])
+    # Vue subjective : aucun sprite debout dans le conduit.
 
+
+
+
+    play music "audio/music/bgm_cold_metadata.mp3" fadein 2 volume 0.3
     "Le nouveau passage se resserre rapidement. Je dois avancer presque à plat ventre, les bras tendus devant moi pour pousser la lampe."
 
     noam desaccord "Tu pouvais pas choisir le conduit le plus large ?"
@@ -448,6 +474,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
     mara "On a commencé une carrière, autant aller jusqu'au bout."
 
+    play sound "audio/sfx_metal_creak.mp3" volume .18
     "Je soupire et glisse la lame contre la première attache. Elle résiste."
 
     mara "Force un peu."
@@ -472,12 +499,15 @@ label _18_0_1_1_ZONE_ETROITE:
 
     "Je lui tends. Pendant qu'elle éclaire le mécanisme, je me penche davantage."
 
+    play sound "audio/sfx_thud.mp3" volume .34
+    stop music fadeout .35
     "Un bruit sourd résonne derrière la trappe."
 
     noam inquiet "T'as entendu ?"
 
     mara "Ouais."
 
+    pause .55
     "Nous restons silencieux."
 
     "Le bruit ne revient pas."
@@ -492,6 +522,8 @@ label _18_0_1_1_ZONE_ETROITE:
 
     "Je regarde la trappe, puis le passage derrière nous."
 
+    show bg_cavite_technique at adaptive_fullscreen, kd_cg_frame(.50,.49,1.06,1.15,3.8)
+    play sound "audio/sfx_breath.mp3" volume .28
     "Depuis quelques minutes, j'ai l'impression de manquer d'air. C'est sûrement dans ma tête, mais plus j'avance, plus cet endroit me serre."
 
     noam hesitation "Non."
@@ -510,6 +542,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
     mara "C'était un peu le but."
 
+    show bg_cavite_technique at adaptive_fullscreen, kd_cg_frame(.50,.49,1.15,1.18,2.4)
     noam inquiet "Je sais. Mais j'ai pas envie de rester ici."
 
     "Elle me regarde sans répondre immédiatement."
@@ -528,6 +561,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
     "Mon ton sort plus sec que prévu. Elle lève immédiatement une main."
 
+    stop sound fadeout .35
     mara "D'accord. On sort."
 
     "Je récupère le tournevis et commence à reculer vers l'ouverture."
@@ -578,8 +612,10 @@ label _18_0_1_1_ZONE_ETROITE:
 
     "Je reprends ma progression."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .47
     "Quelques secondes plus tard, un bruit métallique retentit derrière nous. Plus net cette fois."
 
+    pause .3
     "Je m'arrête."
 
     mara stress "Continue."
@@ -592,6 +628,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
     "Je continue sans regarder derrière moi."
 
+    $ cam_reset(t=0.0)
     jump _18_0_1_1_RETOUR_RESEAU
 
 
@@ -599,12 +636,13 @@ label _18_0_1_1_RETOUR_RESEAU:
 
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with dissolve
 
-    $ showGroup([
-        ("noam", "fatigue", 0.34),
-        ("mara", "taquin", 0.66),
-    ])
+    # Vue subjective : aucun sprite debout dans le conduit.
+
+
+
 
     "Le conduit principal me paraît immense quand nous le retrouvons enfin. Je m'assois quelques secondes contre la paroi et prends une longue inspiration."
+    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.6 volume 0.38
 
     mara "Ça va mieux ?"
 
@@ -659,9 +697,12 @@ label _18_0_1_1_RETOUR_RESEAU:
 
 label _18_0_1_1_SORTIE_CHAMBRE:
 
+    stop sound fadeout .3
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
     $ flashlight_off()
     $ hideGroup()
-    scene bg_chambre at adaptive_fullscreen with dissolve
+    scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(5.0,1.5) with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
 
     "Je descends maladroitement sur mon bureau et manque de faire tomber la lampe. Quand mes pieds touchent enfin le sol de ma chambre, j'ai presque envie de m'allonger directement par terre."
@@ -669,6 +710,8 @@ label _18_0_1_1_SORTIE_CHAMBRE:
     "Mara sort à son tour, beaucoup moins élégamment qu'elle ne l'aurait probablement souhaité."
 
     $ showGroup([("noam", "fatigue", 0.34), ("mara", "agace", 0.66)])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("mara", "noam", duration=.32)
 
     mara colere "Putain de grille."
 
@@ -678,6 +721,8 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     "Elle remet ses cheveux en place et regarde l'ouverture derrière nous."
 
+    $ kd_direct.profile("intimate")
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara reflexion "Donc... résumé."
 
     noam "Y'a un réseau entier derrière les murs. Les chambres, la salle de repos, le stockage... et sûrement encore plein d'autres salles."
@@ -686,6 +731,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     noam "Et d'autres passages qu'on n'a pas explorés."
 
+    $ kd_direct.two_shot("mara", "noam", duration=.32)
     mara "Et un petit trou de merde dans lequel monsieur a décidé de faire une crise de claustrophobie."
 
     noam desaccord "J'ai pas fait une crise."
@@ -696,8 +742,10 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     mara "Bien sûr."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .32
     "Je récupère la grille et la remets sur ses aimants."
 
+    $ kd_direct.two_shot("mara", "noam", duration=.32)
     noam reflexion "On doit en parler à Elias."
 
     mara "Oui."
@@ -710,12 +758,14 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     noam "Pourquoi à moi ?"
 
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara "Parce que si tu vas dire maintenant à Ryn qu'on peut ramper derrière sa chambre, il va passer les quatre prochains jours avec un meuble devant sa ventilation et une crise de nerfs dès que quelqu'un tousse dans le couloir."
 
     noam "C'est pas complètement faux."
 
     mara "Et vu l'ambiance depuis hier, j'suis pas sûre que rajouter 'au fait, y'a des passages secrets derrière vos lits' soit notre meilleure idée du siècle."
 
+    $ kd_direct.two_shot("noam", "mara", duration=.32)
     noam reflexion "On vérifie d'abord avec Elias."
 
     mara "Voilà. Pour une fois que tu dis un truc intelligent."
@@ -724,6 +774,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     mara rire "Je sais. C'est mon charme naturel."
 
+    $ kd_direct.shot("wide", hold=0)
     "Elle se dirige vers la porte, puis s'arrête."
 
     mara "Je vais essayer de le trouver encore une fois."
@@ -734,6 +785,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     noam "Pourquoi ?"
 
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara "Parce qu'il est bientôt midi et qu'on n'a pas dormi. Prends une douche, mange un truc. Je te préviens si je le trouve."
 
     noam "Je vais bien."
@@ -748,23 +800,30 @@ label _18_0_1_1_SORTIE_CHAMBRE:
 
     "Elle ouvre la porte."
 
+    $ kd_direct.profile("intimate")
+    $ kd_direct.shot("close", "noam", hold=0)
     noam "Mara."
 
     "Elle se retourne."
 
     noam "Merci d'être revenue."
 
+    $ kd_direct.shot("reaction", "mara", hold=0)
     mara content "Ouais, bon. Commence pas à devenir sentimental, ça va me mettre mal à l'aise."
 
+    $ kd_direct.leave("mara", fast=True)
+    $ kd_direct.end()
     "Elle disparaît dans le couloir."
     $ hideGroup()
 
+    scene chambre3 at adaptive_fullscreen, kd_cg_frame(.54,.30,1.0,1.055,2.4) with dissolve
     "Je reste seul. Je regarde la grille que je viens de remettre en place."
 
     noam inquiet "..."
 
     "Elle tient contre le mur, mais je sais maintenant à quel point il serait facile de la retirer de l'autre côté."
 
+    $ cam_reset(t=0.0)
     jump _18_0_1_1_CAFETERIA_MIDI
 
 
@@ -789,14 +848,16 @@ label _18_0_1_1_CAFETERIA_MIDI:
 
     "La cafétéria est moins bruyante que d'habitude. Presque tout le monde parle bas. Personne n'a vraiment digéré la décision d'hier."
 
-    $ showGroup([
-        ("nyra", "neutre", 0.10),
-        ("tomas", "reflechit", 0.25),
-        ("lysa", "blase", 0.40),
-        ("iris", "fatigue", 0.55),
-        ("elen", "neutre", 0.70),
-        ("ryn", "fatigue", 0.85),
-    ])
+    $ showGroup([("nyra", "neutre"), ("tomas", "reflechit"), ("lysa", "blase"), ("iris", "fatigue"), ("elen", "neutre"), ("ryn", "fatigue"), ("noam", "fatigue")])
+
+
+
+
+
+
+
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     elen "Noam ! T'étais où ? On t'a pas vu ce matin."
     noam "J'avais des choses à faire. Vous avez commencé sans moi ?"
@@ -804,10 +865,12 @@ label _18_0_1_1_CAFETERIA_MIDI:
 
     "Je m'assois avec eux. Tomas a posé sa tablette sur la table ; Nyra la tourne vers elle."
 
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas reflechit "J'ai regardé le calendrier. Si Kami met fin au Conclave au jour vingt-et-un, il nous reste trois jours."
     nyra "C'est pour ça que je veux qu'on reprenne les votes."
     ryn colere "Pardon ?"
     elen surpris "Mais c'est toi qui nous as dit de refuser de voter !"
+    $ kd_direct.shot("close", "nyra", hold=0)
     nyra "Oui. Et j'ai sous-estimé ce que nous risquions de perdre. J'ai cru qu'elle finirait par céder si on lui refusait les votes. Pour l'instant, rien ne l'indique."
     lysa blase "On a tenu une journée, Nyra."
     nyra "Et dans trois jours, nous pouvons être renvoyés chez nous sans avoir obtenu la moindre réponse. On ne sait même pas ce qu'elle comptait nous soumettre ensuite."
@@ -816,6 +879,7 @@ label _18_0_1_1_CAFETERIA_MIDI:
     elen inquiet "Attends, moi j'ai déjà préparé des pancartes ! J'en ai fait pour ceux qui voulaient se joindre à nous cet après-midi."
     nyra "Elen, je ne vais pas défendre une mauvaise décision simplement parce que tu as passé du temps à fabriquer des pancartes."
     elen "C'est pas la question ! On s'est engagés ensemble. On peut pas annoncer à tout le monde qu'on change d'avis dès le lendemain."
+    $ kd_direct.two_shot("nyra", "iris", duration=.32)
     iris fatigue "Et Kami, elle va retenir quoi ? Qu'il suffit de nous donner une date limite et qu'on obéit ?"
     tomas "Je comprends ce que tu dis, Nyra, mais on pourrait au moins attendre de voir si elle réagit aujourd'hui."
     nyra "Non. Je veux qu'on se mette d'accord avant le prochain vote. Si vous avez une autre stratégie, expliquez-la-moi."
@@ -824,22 +888,32 @@ label _18_0_1_1_CAFETERIA_MIDI:
     "Nyra le regarde sans répondre tout de suite."
 
     nyra "Je viens de vous dire que je m'étais trompée. Vous pouvez me le reprocher autant que vous voulez, ça ne changera rien au problème."
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa "Elle nous a toujours donné aucune explication sur M16. J'ai pas envie de lui offrir ce qu'elle veut."
     noam reflexion "Et si le prochain vote n'a rien à voir avec les dossiers ?"
     iris "On n'en sait rien, justement."
 
+    $ kd_direct.two_shot("tomas", "ryn", duration=.32)
     "Tomas essaie de reprendre la parole, mais Ryn commence à parler en même temps. Elen leur demande de baisser le ton."
 
     nyra "Très bien. Réfléchissez-y. Mais je refuse qu'on laisse passer une mesure importante juste pour prouver à Kami qu'on est capables de lui tenir tête."
 
+    $ kd_direct.shot("wide", hold=0)
     "Personne ne lui donne vraiment raison. Elen reprend sa tablette et Ryn finit son repas sans la regarder."
 
     "Je profite du moment pour regarder autour de moi."
 
+    $ kd_direct.end()
+    $ hideGroup()
+    scene bg_cafeteria at adaptive_fullscreen, kd_cg_frame(.58,.26,1.0,1.065,2.7) with dissolve
     "Au-dessus d'une porte, une grille d'aération se fond presque complètement dans le mur."
 
     noam panne "..."
 
+    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ showGroup([("nyra","neutre"), ("tomas","reflechit"), ("lysa","blase"), ("iris","fatigue"), ("elen","neutre"), ("ryn","fatigue"), ("noam","fatigue")])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("lysa", "noam", duration=.32)
     lysa "Elle t'a fait quoi ?"
 
     noam surpris "Quoi ?" id j18_cafeteria_noam_quoi
@@ -852,6 +926,7 @@ label _18_0_1_1_CAFETERIA_MIDI:
 
     noam hesitation "Rien. Je suis juste fatigué."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.32)
     iris fatigue "Tu devrais vraiment dormir cet après-midi."
 
     noam "Ouais."
@@ -862,6 +937,7 @@ label _18_0_1_1_CAFETERIA_MIDI:
 
     "Je veux d'abord parler à Elias."
 
+    $ kd_direct.end()
     $ hideGroup()
 
     jump _18_0_1_1_CHERCHE_ELIAS
@@ -877,6 +953,8 @@ label _18_0_1_1_CHERCHE_ELIAS:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_j18_cafeteria_exit
     scene couloir_cafeteria at adaptive_fullscreen
     "Je vais commencer par chercher Elias à la maintenance."
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
     call CORRIDOR_NAVIGATION("cafeteria") from _call_exploration__18_0_1_1_CHERCHE_ELIAS
     $ current_scene_active = None
     jump _18_0_1_1_CHERCHE_ELIAS_ARRIVEE
@@ -896,25 +974,35 @@ label _18_0_1_1_CHERCHE_ELIAS_ARRIVEE:
     $ scripted_room_current = "couloir_dortoir"
 
     "J'arrive devant les chambres quand une porte s'ouvre un peu plus loin."
+    play sound "audio/sfx_door.mp3" volume .22
     $ showGroup([("noam", "neutre", 0.30)])
     "Elias sort dans le couloir. Je l'appelle et il se tourne vers moi."
     $ showGroup([("noam", "neutre", 0.30), ("elias", "fatigue", 0.70)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("elias", "noam", duration=.32)
 
     elias fatigue "Ah, salut. Mara m'a envoyé un message, vous me cherchez depuis cette nuit ?"
     noam "Oui. Il y a un passage derrière la grille d'aération de ma chambre. On a réussi à rentrer dedans et on a trouvé une salle avec des Goumi."
+    $ kd_direct.shot("reaction", "elias", hold=0)
     elias inquiet "Attends, vous êtes rentrés dans les conduits ? Tous les deux ?"
     noam "On a commencé par suivre les grilles, puis—"
+    $ kd_direct.profile("confrontation")
+    $ kd_direct.shot("close", "elias", hold=0)
     elias colere "Mais t'es complètement inconscient, Noam ! Tu ne sais même pas à quoi servent ces conduits ! Il suffit qu'une pièce se mette en marche pendant que t'es dedans, et je fais quoi, moi, pour te sortir de là ?"
     noam "On a surtout essayé de comprendre où ça menait. Mara m'a rejoint quand je lui ai demandé de l'aide."
     elias "Et ça aurait changé quoi si vous étiez restés coincés tous les deux ? Pourquoi vous m'avez pas attendu ?"
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam hesitation "On aurait dû. Désolé. On a aussi trouvé une des deux batteries qui avaient disparu."
 
     "Il s'interrompt et me regarde."
 
+    $ kd_direct.shot("reaction", "elias", hold=0)
     elias inquiet "Une des batteries ? T'es sûr ?"
     noam "Elle ressemblait à celles que tu nous avais décrites. On l'a laissée là-bas."
+    $ kd_direct.two_shot("elias", "noam", duration=.32)
     elias "Bon. Montre-moi déjà par où vous êtes entrés. Je veux voir cette grille avant de décider quoi que ce soit."
 
+    $ kd_direct.end()
     $ hideGroup()
     jump _18_0_1_1_ELIAS_GRILLE
 
@@ -927,7 +1015,13 @@ label _18_0_1_1_ELIAS_GRILLE:
         ("noam", "neutre", 0.30),
         ("elias", "neutre", 0.70),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("elias", "noam", duration=.32)
 
+    $ kd_direct.end()
+    $ hideGroup()
+    scene chambre3 at adaptive_fullscreen, kd_cg_frame(.55,.28,1.0,1.07,2.2) with dissolve
+    play sound "audio/sfx_metal_open.mp3" volume .24
     "Elias s'approche de la grille, la tire pour la dégager de ses aimants et éclaire l'intérieur avec sa tablette. Il reste silencieux un moment."
 
     elias neutre "C'est renforcé jusque dans le fond. Tu vois les passages de câbles sur les côtés ? À mon avis, c'est fait pour supporter beaucoup plus que le simple flux d'air."
@@ -938,28 +1032,36 @@ label _18_0_1_1_ELIAS_GRILLE:
     noam reflexion "Alors il y a des endroits auxquels on n'est pas censés avoir accès."
     elias "Apparemment. Mais on ne va pas retourner là-dedans sans savoir ce qui peut bouger à l'intérieur."
 
+    scene bg_chambre at adaptive_fullscreen with dissolve
+    $ showGroup([("noam","neutre",.30),("elias","neutre",.70)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("elias", "noam", duration=.32)
     "Il éclaire encore l'intérieur, puis se redresse."
 
     elias "Je vais pas rentrer maintenant."
 
     noam surpris "Pourquoi ?"
 
+    $ kd_direct.shot("close", "elias", hold=0)
     elias "Parce que vous avez déjà foutu vos mains partout sans savoir si le sol tient, si y'a de l'électricité, des pièces mobiles ou je sais pas quoi."
 
     noam "On a fait attention."
 
     elias "C'est ce que disent les gens juste avant de casser un truc."
 
+    $ kd_direct.two_shot("noam", "elias", duration=.32)
     noam taquin "Ça t'arrive jamais ?"
 
     "Il me regarde."
 
+    $ kd_direct.shot("reaction", "elias", hold=0)
     elias colere "Très drôle."
 
     noam sourire "Un peu."
 
     "Il soupire."
 
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias "Je vais préparer deux lampes correctes, une corde et de quoi bloquer les grilles. On y retourne demain si on doit y retourner."
 
     noam "Pourquoi demain ?"
@@ -972,6 +1074,7 @@ label _18_0_1_1_ELIAS_GRILLE:
 
     "Je m'assois au bord du lit."
 
+    $ kd_direct.two_shot("elias", "noam", duration=.32)
     noam reflexion "Tu crois qu'on doit prévenir les autres ?"
 
     elias "Pas tant qu'on sait pas ce que c'est."
@@ -980,21 +1083,28 @@ label _18_0_1_1_ELIAS_GRILLE:
 
     elias "Alors pour une fois, vous avez eu une bonne idée."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .37
     "Il remet la grille sur son cadre. Les aimants se referment avec un claquement sec."
 
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Cette nuit j'ai entendu du bruit, plusieurs fois. Tu crois que quelque chose pourrait passer par ici ?"
     elias "Une ventilation, ça fait du bruit. Il y a de l'air qui circule, des vibrations dans les parois, parfois des changements de pression. C'est normal."
     noam "C'était plus un frottement. Comme si quelque chose se déplaçait."
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias reflexion "Il doit y avoir des robots qui passent par ces conduits. Tu te souviens de celui qui a démonté tous les brouilleurs ? Il a bien fallu qu'il accède aux chambres d'une manière ou d'une autre."
     noam inquiet "Tu crois que c'est ce que j'ai entendu ?"
     elias "C'est possible. Mais si tu entends encore quelque chose, viens me chercher au lieu de démonter la grille. Je regarderai avec toi."
     noam "D'accord."
+    $ kd_direct.two_shot("elias", "noam", duration=.32)
     elias "Je suis sérieux, Noam. Laisse la ventilation tranquille cette nuit."
 
+    $ kd_direct.leave("elias", fast=True)
+    $ kd_direct.end()
     "Il sort sans attendre ma réponse."
 
     $ hideGroup()
 
+    $ cam_reset(t=0.0)
     jump _18_0_1_1_APRES_MIDI_CALME
 
 
@@ -1023,6 +1133,8 @@ label _18_0_1_1_OBSERVATION_ARRIVEE:
     "Je choisis un fauteuil assez loin des murs et regarde la Terre. Lysa vient s'asseoir à côté de moi quelques minutes plus tard."
 
     $ showGroup([("noam", "neutre", 0.25), ("lysa", "blase", 0.75)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "lysa", duration=.32)
 
     lysa "J'ai croisé Nyra. Elle essaie encore de convaincre les autres de reprendre les votes."
     noam "Et toi, elle t'a convaincue ?"
@@ -1032,35 +1144,48 @@ label _18_0_1_1_OBSERVATION_ARRIVEE:
 
     "Elle passe son pouce sur le bord de l'accoudoir."
 
+    $ kd_direct.shot("close", "lysa", hold=0)
     lysa "J'ai relu mon dossier ce matin. J'arrêtais pas de chercher une information que j'aurais pu vérifier toute seule."
     noam reflexion "Tu as trouvé quelque chose ?"
     lysa "Non. C'est justement ça qui m'inquiète. Tout ce que je sais de ma vie, je le tiens de mes souvenirs. Si quelqu'un a pu y toucher, comment je fais pour savoir ce qui est vrai ?"
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Ça voudrait pas dire que tout est faux. On a peut-être juste oublié une partie de ce qui nous est arrivé."
     lysa "Mais qui te dit que c'est seulement des oublis ? Si elle peut retirer des souvenirs, pourquoi elle pourrait pas en ajouter ?"
 
     "Je repense à mon réveil, il y a deux jours."
 
+    $ kd_direct.two_shot("noam", "lysa", duration=.32)
     noam hesitation "Tu penses qu'on pourrait se rappeler de choses qui n'ont jamais eu lieu ?"
     lysa "J'en sais rien. Ce serait déjà pas mal qu'on sache si c'est possible. Parce que je peux te décrire des gens de chez moi, les endroits où j'ai grandi, des trucs complètement insignifiants dont je me souviens depuis des années."
+    $ kd_direct.shot("close", "lysa", hold=0)
+    $ kd_listen("lysa", "noam", "hesitate")
     lysa "Et si je rentre et que je découvre que ces gens n'existent pas ?"
     noam "Lysa..."
     lysa "Je sais, ça paraît complètement con. Mais j'arrivais pas à m'enlever ça de la tête ce matin."
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Non, ça paraît pas con. J'y ai pensé aussi."
 
     "Elle me regarde, un peu surprise."
 
+    $ kd_direct.shot("reaction", "lysa", hold=0)
     lysa inquiet "Sérieusement ?"
+    $ kd_direct.shot("close", "noam", hold=0)
     noam "Oui. Quand je me suis réveillé avant-hier, j'étais persuadé de savoir où j'étais quelques secondes avant. Sauf que j'avais perdu des heures."
     lysa "Tu vois... C'est de ça que j'aimerais qu'elle nous parle. Pas qu'elle nous menace de tout annuler dès qu'on pose une question."
 
     "Elle souffle et se renfonce dans son fauteuil."
 
+    $ kd_direct.two_shot("noam", "lysa", duration=.32)
     lysa "J'espère vraiment qu'on aura l'occasion de vérifier certaines choses quand on rentrera."
     noam "Moi aussi."
 
+    $ kd_direct.shot("wide", hold=0)
     "Nous restons devant la vitre. Lysa finit par sortir sa tablette, mais elle ne l'allume pas tout de suite."
 
+    $ kd_direct.end()
     $ hideGroup()
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
     call START_FREE_TIME("_18_0_1_1_SOIR_CHAMBRE", start_corridor="cafeteria") from _call_START_FREE_TIME_J18
 
 
@@ -1068,12 +1193,16 @@ label _18_0_1_1_SOIR_CHAMBRE:
 
     $ current_period = "Soir"
     $ scripted_room_current = "chambre"
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
 
+    scene chambre3 at adaptive_fullscreen, kd_cg_frame(.52,.30,1.0,1.04,2.0) with dissolve
     "De retour dans ma chambre, je verrouille la porte et regarde aussitôt la grille. Elle est toujours bien fixée."
     "Je repense à ce qu'Elias m'a dit et je laisse l'aération dégagée. J'écarte simplement ce qui traîne sur le bureau pour pouvoir voir la grille depuis mon lit."
 
+    scene bg_chambre at adaptive_fullscreen with dissolve
     "Je m'allonge sans enlever immédiatement mes vêtements. Mon corps est épuisé, mais ma tête refuse encore de ralentir."
 
     think "La pièce des Goumi. Le réseau. Toutes ces grilles."
@@ -1092,6 +1221,8 @@ label _18_0_1_1_SOIR_CHAMBRE:
     "Quelques minutes passent. Peut-être davantage."
 
     $ current_period = "Nuit"
+    $ kd_set_light("night")
+    scene chambre3 at adaptive_fullscreen
 
     stop music fadeout 2.0
 
@@ -1113,6 +1244,7 @@ label _18_0_1_1_SOIR_CHAMBRE:
     "Je me redresse lentement sans quitter la grille des yeux. Ma tablette est sur la table de chevet, à portée de main."
 
     play sound "audio/sfx_metal_clank.mp3" volume 0.65
+    $ shake(3, .15)
     pause 0.8
 
     "La grille vibre. Je distingue un mouvement très bref entre deux ouvertures, mais je n'arrive pas à voir ce que c'est."
@@ -1124,6 +1256,7 @@ label _18_0_1_1_SOIR_CHAMBRE:
     "Quelque chose reste là, de l'autre côté. Je n'entends plus que ma respiration."
 
     play sound "audio/sfx_metal_clank.mp3" volume 0.45
+    $ shake(2, .12)
     pause 0.6
     play sound "audio/sfx_duct_scrape.wav" volume 0.45
 
@@ -1132,6 +1265,7 @@ label _18_0_1_1_SOIR_CHAMBRE:
     play sound "audio/sfx_tinnitus.wav" volume 0.40
     "Je laisse la lumière de ma tablette allumée jusqu'à ce que le silence me paraisse supportable."
 
+    stop sound fadeout .45
     $ cam_reset(t=0.0)
     scene black with dread_pix
     $ danger_off()
@@ -1139,5 +1273,7 @@ label _18_0_1_1_SOIR_CHAMBRE:
 
     pause 1.0
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
     call end_day("19") from _call_end_day_19
     jump _19_0_1_1_0_REVEIL_CHAMBRE

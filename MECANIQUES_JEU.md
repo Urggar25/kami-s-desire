@@ -385,3 +385,12 @@ Le directeur de dialogue est désactivé avant les cut-ins, les interfaces de mi
 | Découverte du dessin J13 | Les quatre différences gardent leurs zones, leur ordre libre et leurs réactions ; bruitage de papier discret sur les trois premières catégories et impact horrifique inchangé pour la cicatrice. | `game/minijeu/sept_differences_j13.rpy` | `play sound "audio/sfx_paper.mp3" volume 0.28` |
 
 Le polissage J13–J15 réemploie le directeur de dialogue, les cadrages de CG, les états nocturnes et sensoriels, ainsi que les portraits de diffusion. La réminiscence J14 conserve le noir et l'acouphène, sans matérialiser le souvenir dans la pièce. Le montage mnésique J15 et les scènes de réminiscence archivées restent inchangés. Aucun nouvel écran, menu, asset ou changement de règles.
+
+## Intégration du polissage J16–J18 (route Éidons)
+
+| Nom | Description | Fichier source | Exemple |
+|---|---|---|---|
+| Conduits en vue subjective | Retire les sprites debout des passages étroits ; conserve le faisceau automatique, le décor réel, les indices et les dialogues. Les personnages réapparaissent dans les espaces praticables. | `game/scenario/17_0_1_1_0.rpy`, `game/scenario/18_0_1_1_0.rpy`, `game/effects.rpy` | `$ flashlight_on()` puis `$ flashlight_off()` |
+| Révélation de la salle cachée | CG046 dans la pénombre, sans flash blanc ; caméra réinitialisée avant l'inspection existante, dont les zones et la progression restent intactes. | `game/scenario/18_0_1_1_0.rpy` | `scene bg_cg046 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.50,.47,1.0,1.055,2.4)` |
+
+Le réveil J16 conserve son animation spécifique, le minijeu de réfutation et la révélation M16. Les échanges entre représentants pendant l'ultimatum J17 reviennent au décor de la cafétéria. Les effets de caméra et d'éclairage sont nettoyés avant les interfaces interactives et en sortie des conduits. Aucun nouvel asset ou écran.
