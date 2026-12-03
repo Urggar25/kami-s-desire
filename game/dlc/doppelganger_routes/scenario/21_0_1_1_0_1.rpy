@@ -573,7 +573,6 @@ label _21_0_1_1_0_1_DOPPELGANGER:
     "Elle bouge vraiment."
 
     play sound "audio/sfx_metal_open.mp3" volume .7
-    play sound "audio/sfx_metal_open.mp3"
 
     "La plaque bascule vers l'extérieur."
 
@@ -1093,12 +1092,8 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     dg_noam "Oui."
 
-    pause .2
-    iris blase "T'as encore cette tête bizarre."
-
-    dg_noam "Quelle tête ?"
-
-    iris "Celle où t'essaies de me convaincre que tout va bien."
+    show iris inquiet at left with Dissolve(.18)
+    pause .4
 
     "Noam sourit faiblement."
 

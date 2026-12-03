@@ -838,9 +838,6 @@ label _20_0_1_1_KAEL_QUESTION:
         ("noam", "reflexion", 0.30),
         ("kael", "doute", 0.70),
     ])
-    $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("close", "kael", hold=0)
-    $ kd_direct.end()
     $ cam_reset(t=0.0)
     menu (screen="critical_choice", noam_expr="reflexion", cc_targets={"Je monte dans la navette.":{"label":"_20_0_1_1_KAEL_PARTIR","pack":"doppelganger_routes"},"Je reste s'il y a encore une chance de le sortir.":{"label":"_20_0_1_1_KAEL_RESTER","pack":"doppelganger_routes"}}):
         "Si demain la navette arrive... mais que quelqu'un reste coincé ici ?"

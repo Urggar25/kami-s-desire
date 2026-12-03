@@ -865,7 +865,6 @@ label _19_0_1_1_CADAVRE:
 
     "Puis sur la grande table de maintenance au centre de la pièce."
 
-    pause .3
     pause 1.0
 
     "Je m'arrête."
