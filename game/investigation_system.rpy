@@ -790,19 +790,19 @@ screen investigation_video(sequence="kael_photo", background="bg_chambre", alarm
             else:
                 if frame_index >= 4:
                     textbutton "◎ ENTRÉE DIRECTE":
-                        xpos 190 ypos 245 xsize 240 ysize 62
+                        xpos 1110 ypos 235 xsize 240 ysize 62
                         text_size 17 text_color "#FFFFFF"
                         background Solid("#FF6B8A22") hover_background Solid("#FF6B8A55")
                         action [SetScreenVariable("found", found + ([] if "entry" in found else ["entry"])), Function(investigation_video_note, sequence, "entry")]
                 if frame_index >= 10:
                     textbutton "◎ DESSIN":
-                        xpos 760 ypos 330 xsize 170 ysize 62
+                        xpos 240 ypos 345 xsize 170 ysize 62
                         text_size 17 text_color "#FFFFFF"
                         background Solid("#FF6B8A22") hover_background Solid("#FF6B8A55")
                         action [SetScreenVariable("found", found + ([] if "drawing" in found else ["drawing"])), Function(investigation_video_note, sequence, "drawing", "video_noam")]
                 if frame_index >= 16:
                     textbutton "◎ REGARD VERS LE LIT":
-                        xpos 930 ypos 235 xsize 270 ysize 62
+                        xpos 720 ypos 190 xsize 270 ysize 62
                         text_size 17 text_color "#FFFFFF"
                         background Solid("#FF6B8A22") hover_background Solid("#FF6B8A55")
                         action [SetScreenVariable("found", found + ([] if "look" in found else ["look"])), Function(investigation_video_note, sequence, "look")]
