@@ -488,8 +488,8 @@ label _8_0_1_APRES_MIDI_KAEL_CRISE:
     "Il s'arrête devant nous. Elias se redresse sur sa chaise."
     ryn inquiet "Non, je suis pas entré chez toi. Qu'est-ce qui se passe ?"
     $ kd_direct.two_shot("kael", "elias", duration=.32)
-    kael reflechit "Elias, tu étais avec Nyra pour les livraisons hier. Tu n'as pas vu quelqu'un près de ma porte, même juste en passant ?"
-    elias inquiet "Je me souviens d'avoir croisé des gens, mais je serais incapable de te dire devant quelle chambre. Je regardais surtout où je posais les caisses."
+    kael reflechit "Elias, t'es passé dans le couloir des chambres hier soir ? T'as vu quelqu'un près de ma porte ?"
+    elias inquiet "J'ai croisé du monde, ouais, mais je serais incapable de te dire devant quelle chambre."
     "Kael commence à repartir. Je me lève avant qu'il atteigne la porte."
     $ kd_direct.two_shot("noam", "kael", duration=.32)
     noam inquiet "Attends, Kael. On pourra peut-être t'aider si tu nous dis ce que tu cherches."
