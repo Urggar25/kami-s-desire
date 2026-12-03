@@ -648,17 +648,17 @@ label _10_0_1_1_2_ANNONCE_KAMI:
     julian "Tu ne peux pas décider de retirer notre vie privée sur un coup de tête !"
     $ bc_hide()
     scene bg_diffusion_zen at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Vos brouilleurs perturbent mes capteurs audio et vidéo. Tant qu'ils fonctionnent, je ne peux ni vous entendre ni vous observer dans les zones qu'ils couvrent."
+    kami "Vos caméras et vos microphones enregistrent toujours. Les brouilleurs empêchent la transmission en direct depuis les zones qu'ils couvrent : je ne peux ni vous entendre ni vous observer sur le moment."
     $ bc_show("iris", "reflechit", px=-70, py=-50, pz=0.85)
     iris "Et les enregistrements ? Tu peux les récupérer ?"
     $ bc_hide()
     scene bg_diffusion_amour at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Pas pendant le brouillage, Iris. Je ne reçois pas vos conversations en direct."
+    kami "Pas avant sept jours, Iris. Les enregistrements protégés restent inaccessibles jusque-là."
     $ bc_show("elias", "reflechit", px=-70, py=-50, pz=0.85)
     elias "Donc si quelqu'un entre dans une chambre, tu ne le vois pas non plus ?"
     $ bc_hide()
     scene bg_diffusion_professeur at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "C'est exactement le problème. Les enregistrements sont indisponibles pendant la période de brouillage."
+    kami "Exactement. Même si vous retirez le brouilleur entre-temps, je ne pourrai pas consulter ces enregistrements avant la fin des sept jours."
     $ unlock_dossier_arg("p4_preuves")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam inquiet "Donc si quelqu'un entre dans une chambre..."
