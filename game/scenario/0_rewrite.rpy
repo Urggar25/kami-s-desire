@@ -715,7 +715,7 @@ label d0_memory_conclave:
     scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
     kami "Mais c'est de VOTRE FAUTE, tout ça ! Je vous rappelle que j'ai été entraînée sur VOS données !"
     scene bg_diffusion_professeur at adaptive_fullscreen,memory_idle with dissolve
-    kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Une proposition ne pourra être adoptée que si tous les suffrages exprimés sont favorables."
+    kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Pour adopter une proposition, il faudra au moins un vote pour et aucun vote contre."
     scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
     kami "Je ne vous rends pas vraiment le pouvoir. Je vous offre seulement l'occasion de travailler avec moi."
     kami "Chaque district fournira deux représentants. Vous ne les élirez pas : le hasard est bien plus juste, et surtout plus amusant."
