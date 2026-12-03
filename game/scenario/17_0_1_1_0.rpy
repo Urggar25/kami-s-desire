@@ -548,7 +548,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
 
-    kami "Vous êtes libres de refuser de participer. Aucune règle ne vous oblige à déposer une proposition, débattre ou voter."
+    kami "Votre participation au Conclave et le dépôt initial des amendements étaient obligatoires. En revanche, aucun règlement ne vous oblige à assister aux scrutins, à débattre ou à émettre un suffrage. Un bulletin absent compte comme une abstention."
 
     $ bc_show("ryn", "desaccord")
     ryn desaccord "C'est tout ?"
