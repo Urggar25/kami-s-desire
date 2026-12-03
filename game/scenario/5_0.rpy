@@ -1261,6 +1261,17 @@ label _5_0_NUIT_RETOUR:
         jump _6_0_1_REVEIL_CHAMBRE
 
 
+label _6_0_0_REVEIL_CHAMBRE:
+    # R08 : ancienne sauvegarde / carte des routes / accès développeur.
+    # Ce point d'entrée de secours ne déverrouille pas le pack Mystère.
+    $ kd_polish_reset()
+    $ hideGroup()
+    scene black with dissolve
+    narrator "Cette branche du récit n'est pas encore disponible. Pour poursuivre, chargez une sauvegarde antérieure au choix du jour 5 et choisissez la salle d'observation."
+    $ renpy.full_restart()
+    return
+
+
 label _5_0_SAEL_PNC:
     $ _j50_sael_choice = renpy.call_screen("j50_sael_room_pnc")
     if _j50_sael_choice == "sortir":
