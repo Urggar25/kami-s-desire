@@ -951,7 +951,7 @@ Sael ne considère pas Kami comme une simple intelligence artificielle : elle la
 - **Rôle :** Représentant d'Orbite au Conclave.
 - **Origine sociale :** Milieu technique et industriel d'Orbite.
 - **Activité avant le Conclave :** Ingénieur spécialisé dans les systèmes informatiques, les réseaux et les infrastructures critiques.
-- **Situation familiale :** Possède une petite sœur, Mira, de trois ans sa cadette.
+- **Situation familiale :** Possède une petite sœur, Léa, de trois ans sa cadette.
 
 ## 2. Caractère
 
@@ -1024,7 +1024,7 @@ Cette attitude donne parfois l'impression qu'il est indifférent ou qu'il n'éco
 - A progressivement développé des compétences techniques exceptionnelles.
 - S'est spécialisé dans le fonctionnement des infrastructures critiques et les moyens de les sécuriser.
 - A appris à diagnostiquer des problèmes techniques complexes et à identifier les failles des systèmes.
-- A grandi avec sa petite sœur Mira, de trois ans sa cadette.
+- A grandi avec sa petite sœur Léa, de trois ans sa cadette.
 - A développé envers elle un instinct protecteur particulièrement puissant.
 - Sa sœur possède un caractère indépendant et débrouillard, ce qui provoque régulièrement des inquiétudes chez Kael.
 - A pris l'habitude de surveiller discrètement sa sécurité et de lui rappeler régulièrement de faire attention.
