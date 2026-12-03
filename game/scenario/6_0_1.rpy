@@ -1050,7 +1050,7 @@ label _6_0_1_APRES_COUPURE:
     "Il reste onze représentants dans la salle. La chaise vide de Julian attire davantage mon regard que l'écran."
     elias peur "On a le droit de voter s'il est parti ?"
     nyra raison "Son absence compte comme une abstention. Ça ne bloque pas le vote, je ne vais pas le ramener de force."
-    ryn colere "Alors pourquoi elle nous demande encore de voter ?!"
+    ryn colere "Alors qu'est-ce qu'on attend ?! Qu'on en finisse !"
     kael reflechit "Parce que la procédure est lancée."
     "Une sonnerie propre, parfaitement normale, résonne dans la salle."
     kami "Le scrutin est ouvert. Vous pouvez voter."
