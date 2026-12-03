@@ -30,11 +30,14 @@ label _20_0_1_1_0_REVEIL:
     # Le sprite conserve les bras/expressions habituels, seul le corps change.
     $ mara_dg_body_locked = True
     $ noam_has_juliette_drawing = False
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ kd_set_light("night")
 
     $ unlock_gallery_image("bg_cg040")
     scene bg_cg040 at adaptive_fullscreen
     $ flashlight_on(pattern=0)
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.0
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 1 volume 0.7
     $ danger_on()
 
     "Je braque la lampe vers l'ouverture du conduit. Je ne vois rien d'autre que la grille entrouverte."
@@ -45,13 +48,16 @@ label _20_0_1_1_0_REVEIL:
 
     "Je recule, puis je cours."
 
+    play sound "audio/sfx_duct_scrape.wav" volume .44
     scene bg_conduit_reseau at adaptive_fullscreen with vpunch
     $ flashlight_on(pattern=4)
 
     "Je remonte dans le réseau avec la lampe dans une main et le couteau dans l'autre. Mon épaule cogne contre la tôle. Je continue."
     think "Va chercher les autres."
 
+    stop sound fadeout .3
     $ flashlight_off()
+    $ kd_set_sensory("pain")
     scene bg_chambre at adaptive_fullscreen with dissolve
 
     "Je sors de la grille trop vite et tombe à genoux dans ma chambre."
@@ -62,13 +68,18 @@ label _20_0_1_1_0_REVEIL:
     "Je me relève avec."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_200
+    play sound "audio/sfx_run.mp3" volume .48
     scene couloir_dortoir at adaptive_fullscreen with dissolve
 
     "Je traverse le dortoir. Une porte s'ouvre sur mon passage ; je ne m'arrête pas."
 
+    stop sound fadeout .3
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
 
     $ current_period = "Matin"
+    $ kd_set_light()
+    $ kd_set_sensory()
+    $ cam_reset(t=0.0)
     scene bg_cafeteria at adaptive_fullscreen with vpunch
 
     stop music fadeout 0.5
@@ -87,30 +98,40 @@ label _20_0_1_1_0_REVEIL:
         ("sael", "surpris", 0.96),
     ])
 
+    $ cam_reset(t=0.0)
     call cutin("noam", expr="desespoir", color="#ff2e55") from _call_kd_cutin_20_noam
     noam desespoir "{shout}MARA EST MORTE !{/shout}"
+    stop music fadeout .45
 
     "Une chaise racle violemment le sol. Ryn se lève et Elen lâche son gobelet sur la table."
+    play sound "audio/sfx_thud.mp3" volume .28
     call reactions([("ryn", "surpris"), ("elen", "choque"), ("iris", "inquiet"), ("kael", "peur")]) from _call_kd_reactions_20_mara
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
+    $ kd_direct.shot("reaction", "ryn", hold=0)
     ryn surpris "Quoi ?" id j20_cafeteria_ryn_quoi
 
     noam desespoir "Dans la salle des Goumi ! Je viens de la trouver sur la table de maintenance."
 
+    $ kd_direct.shot("close", "elen", hold=0)
     elen peur "Non... Attends, tu parles bien de Mara ?"
 
     noam "Oui. Je l'ai appelée, je l'ai secouée, elle réagissait pas..."
 
+    $ kd_direct.shot("close", "ryn", hold=0)
     ryn colere "Mais QU'EST-CE QUI S'EST PASSÉ ?! Qui lui a fait ça ?"
 
     with hpunch
 
+    $ kd_direct.shot("reaction", "elen", hold=0)
     "Elen porte une main à sa bouche. Elle essaie de dire quelque chose, mais les larmes lui montent aux yeux avant qu'elle puisse terminer sa phrase."
 
     elen triste "Mais je lui ai parlé hier soir... Elle allait bien..."
 
     "Elle éclate en sanglots. Lysa se lève aussitôt et la prend par les épaules."
 
+    $ kd_direct.two_shot("lysa", "elen", duration=.35)
     lysa triste "Elen, assieds-toi. On va aller voir ce qui s'est passé, d'accord ?"
 
     kael inquietude "Dans la salle des Goumi ? Mais comment elle aurait pu entrer là-dedans ?"
@@ -119,6 +140,7 @@ label _20_0_1_1_0_REVEIL:
 
     "Je baisse les yeux. J'avais complètement oublié que je le tenais encore."
 
+    $ kd_direct.shot("close", "noam", hold=0)
     noam inquiet "Je l'avais pris parce que j'entendais quelque chose dans les conduits. Je lui ai rien fait."
 
     ryn colere2 "Attends, t'as trouvé Mara morte et tu débarques ici avec un couteau ?!"
@@ -133,12 +155,17 @@ label _20_0_1_1_0_REVEIL:
 
     tomas stress "Il faut qu'on y aille tout de suite ! Si elle est encore en vie, on peut peut-être..."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris determine "Je vais prendre ma trousse. Noam, montre-moi où elle est."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    play sound "audio/sfx_door.mp3" volume .2
     "Elen essaie de se lever à son tour, mais Lysa la retient. Des pas arrivent derrière moi."
 
     mara neutre "Où est qui ?"
 
+    stop sound fadeout .3
     $ horror_audio_cut(duration=0.52, restore_volume=0.70)
     $ unlock_gallery_image("bg_cg044")
     $ hideGroup()
@@ -168,43 +195,54 @@ label _20_0_1_1_0_REVEIL:
         ("sael", "mefiant", 0.845),
         ("mara", "mefiant", 0.96),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     "Elen relève la tête. Elle reste bouche bée quelques secondes, puis quitte sa chaise et se précipite vers Mara."
 
+    $ kd_direct.two_shot("elen", "mara", duration=.35)
     elen triste "Mara ! Putain, Mara..."
 
     "Elle la serre dans ses bras en continuant de pleurer. Mara garde les bras levés, complètement perdue."
 
     mara surpris "Mais qu'est-ce que t'as ?"
 
+    $ kd_direct.shot("close", "noam", hold=0)
     noam peur "Ne la touche pas !"
 
     "Ma voix fait sursauter Elen. Ryn se tourne vers moi et frappe la table du plat de la main."
 
+    $ kd_direct.two_shot("ryn", "noam", duration=.35)
     ryn colere2 "{shout}TU TE FOUS DE NOTRE GUEULE ?!{/shout}"
 
     with hpunch
 
     noam desespoir "Non ! Je viens de la voir, je te jure que—"
 
+    $ kd_direct.shot("close", "ryn", hold=0)
     ryn colere2 "Regarde-la ! Elle est juste devant toi ! Tu trouves ça drôle de nous raconter des conneries pareilles ? Regarde Elen, bordel !"
 
+    $ kd_direct.shot("reaction", "elen", hold=0)
     elen triste "Ryn..."
 
     noam inquiet "Mais il y avait quelqu'un sur la table, je l'ai touchée, c'était elle !"
 
+    $ kd_direct.two_shot("mara", "elen", duration=.35)
     mara stress "Tu lui as dit que j'étais morte ?"
 
     "Elen recule un peu et s'essuie les joues. Je tente de lui expliquer, mais Ryn ne me laisse pas finir."
 
+    $ kd_direct.two_shot("ryn", "noam", duration=.35)
     ryn colere "Tu veux quoi, Noam ? Qu'on panique tous avec toi ? Elle est vivante ! Arrête, c'est pas drôle !"
 
     noam desespoir "J'essaye pas de vous faire une blague ! Je sais pas comment elle peut être ici, mais je vous jure que..."
 
+    $ kd_direct.shot("isolate", "noam", hold=0)
     "Je regarde les autres en espérant que quelqu'un me vienne en aide. Tomas baisse les yeux. Kael me fixe sans rien dire. Elen reste agrippée au bras de Mara."
 
     $ investigation_add("mara_vivante")
 
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa inquiet "Ryn, ça suffit. Laisse-le poser son couteau avant de lui hurler dessus."
 
     iris reflexion "Noam, écoute-moi. Tu dis que tu as vu quelqu'un qui avait le visage de Mara, et que tu as essayé de la réveiller. C'est bien ça ?"
@@ -217,6 +255,7 @@ label _20_0_1_1_0_REVEIL:
 
     sael raison "On peut vérifier la salle. Ça nous évitera de continuer à nous accuser sans savoir ce qui s'est passé."
 
+    $ kd_direct.shot("close", "noam", hold=0)
     noam desespoir "Oui. Venez avec moi, je vous montrerai exactement où elle était."
 
     iris determine "D'abord, tu poses le couteau."
@@ -231,6 +270,7 @@ label _20_0_1_1_0_REVEIL:
 
     iris desaccord "Non. Il y a assez de monde dans ces conduits à trois. Reste ici avec Elen."
 
+    $ kd_direct.two_shot("ryn", "mara", duration=.35)
     "Ryn serre les mâchoires, puis s'écarte. Elen ne lâche toujours pas Mara."
 
     mara stress "Et si y'a rien, Noam ?"
@@ -239,6 +279,8 @@ label _20_0_1_1_0_REVEIL:
 
     noam desespoir "Elle était là..."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     jump _20_0_1_1_SALLE_GOUMI
@@ -250,11 +292,11 @@ label _20_0_1_1_SALLE_GOUMI:
     play music "music/bgm_cold_metadata.mp3" fadein 1.5
     $ flashlight_on()
 
-    $ showGroup([
-        ("noam", "determine", 0.18),
-        ("iris", "inquiet", 0.50),
-        ("kael", "inquietude", 0.82),
-    ])
+    # Vue subjective : les voix restent audibles, sans sprite debout.
+
+
+
+
 
     "Iris rampe derrière moi. Kael ferme la marche."
 
@@ -279,6 +321,7 @@ label _20_0_1_1_SALLE_GOUMI:
     "Je descends le premier sans attendre les autres."
 
     $ hideGroup()
+    $ cam_reset(t=0.0)
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
 
     $ showGroup([
@@ -286,24 +329,29 @@ label _20_0_1_1_SALLE_GOUMI:
         ("iris", "inquiet", 0.50),
         ("kael", "inquietude", 0.82),
     ])
+    $ kd_direct.begin("horror", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     "Je saute dans la salle et braque la lampe vers la table."
 
+    stop music fadeout .45
     pause 1.0
 
     noam panne "..."
 
     "{cps=10}Elle est vide.{/cps}"
-    with flash_white
+    pause .45
 
     "Je regarde la table d'à côté. Puis le sol."
 
     noam peur "Non..."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris inquiet "Noam ?"
 
     noam peur "Elle était là."
 
+    $ kd_direct.shot("close", "noam", hold=0)
     "Je m'approche de la table et passe ma main sur la surface métallique."
 
     noam colere "Là ! Sur le dos, la tête de ce côté !"
@@ -314,6 +362,7 @@ label _20_0_1_1_SALLE_GOUMI:
 
     "Je regarde sous la table, derrière les deux Goumi, puis dans les espaces de rangement ouverts sous l'établi."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris reflexion "Noam, arrête. Si quelqu'un a déplacé un corps, il l'a pas rangé dans un tiroir."
 
     noam colere "Donc tu admets que quelqu'un a pu le déplacer ?"
@@ -324,16 +373,20 @@ label _20_0_1_1_SALLE_GOUMI:
 
     iris inquiet "Je pense surtout que tu dors presque plus et que t'es terrifié. Ça veut pas dire que tu mens."
 
+    $ kd_direct.profile("confrontation")
+    $ kd_direct.shot("close", "noam", hold=0)
     noam colere "Arrêtez tous avec ça ! J'étais fatigué, oui. J'avais peur, oui. Ça ne transforme pas une table vide en cadavre !"
 
     kael inquietude "Maintenant, elle est vide."
 
+    $ kd_direct.shot("reaction", "kael", hold=0)
     "Je me retourne brutalement vers lui."
 
     noam colere "Tu veux dire quoi par là ?"
 
     kael doute "Qu'on est venus vérifier. Et qu'il n'y a personne."
 
+    $ kd_direct.two_shot("noam", "kael", duration=.35)
     noam colere "Tu crois que je mens ?"
 
     kael doute "Je crois que tu l'as vue. Mais avec M16, ça ne prouve pas qu'elle était là."
@@ -342,6 +395,7 @@ label _20_0_1_1_SALLE_GOUMI:
 
     noam desespoir "Je l'ai vue..."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     iris triste "Je sais."
 
     noam colere "Ne me parle pas comme si j'étais malade."
@@ -350,12 +404,15 @@ label _20_0_1_1_SALLE_GOUMI:
 
     "Je fais un pas vers elle, plus par frustration que par intention réelle, et mon pied heurte quelque chose au sol."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     play sound sfx_drop
 
     "Le couteau glisse sur le métal."
 
     "Je baisse les yeux."
 
+    pause .25
     noam surpris "..." id j20_couteau_silence_noam
 
     iris peur "Ne le ramasse pas."
@@ -374,6 +431,7 @@ label _20_0_1_1_SALLE_GOUMI:
 
     iris colere "Noam, ne fais pas ça."
 
+    play sound "audio/sfx_metal_clank.mp3" volume .25
     "Je referme ma main sur le manche et me redresse."
 
     noam agace "Voilà. Maintenant on remonte."
@@ -389,12 +447,15 @@ label _20_0_1_1_IRIS_CONFRONTATION:
         ("iris", "determine", 0.52),
         ("kael", "inquietude", 0.82),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
 
     iris determine "Pose-le."
 
     "Je regarde Iris, puis le couteau."
 
     "Je pourrais simplement ouvrir la main."
+    $ kd_direct.shot("reaction", "noam", hold=0)
 
     "Ça devrait être facile."
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Lâcher le couteau":{"label":"_20_0_1_1_LACHER_COUTEAU","pack":"doppelganger_routes"},"Garder le couteau":{"label":"_20_0_1_1_GARDER_COUTEAU"}}):
@@ -418,6 +479,8 @@ label _20_0_1_1_GARDER_COUTEAU:
         ("kael", "inquietude", 0.82),
     ])
     $ danger_on()
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
 
     noam colere "Non. Je le garde."
 
@@ -425,6 +488,7 @@ label _20_0_1_1_GARDER_COUTEAU:
 
     noam colere "Je vais attaquer personne. Je veux juste pas rester désarmé pendant que quelqu'un se balade dans les murs."
 
+    $ kd_direct.shot("close", "iris", hold=0)
     "Elle avance d'un pas."
 
     noam inquiet "Iris, reste où tu es."
@@ -433,17 +497,20 @@ label _20_0_1_1_GARDER_COUTEAU:
 
     noam colere "Arrête de me parler comme à un débile !"
 
+    $ kd_direct.shot("medium", "noam", hold=0)
     "Je lève le bras, simplement pour lui faire signe de reculer."
 
     "Je n'ai pas le temps de terminer mon geste."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ flashlight_off()
     scene bg_salle_goumi_cachee at adaptive_fullscreen with vpunch
 
     "Iris attrape mon poignet, tourne sur elle-même et me fait perdre l'équilibre avec une facilité qui me laisse à peine le temps de comprendre ce qu'elle vient de faire."
 
     $ unlock_gallery_image("bg_cg052")
-    scene bg_cg052 at adaptive_fullscreen with flash_white
+    scene bg_cg052 at adaptive_fullscreen with vpunch
 
     noam surpris "Qu'est-ce que—?!"
 
@@ -456,6 +523,8 @@ label _20_0_1_1_GARDER_COUTEAU:
             {"path_type": "arc", "time_limit": 0.80, "wait_time": 0.16, "tolerance": 22, "max_errors": 1, "anchor_x": 1020, "anchor_y": 650, "start_radius": 58},
         ]
 
+    $ danger_off()
+    $ cam_reset(t=0.0)
     call trace_qte_sequence(
         j20_iris_trace_steps,
         "bg_cg052",
@@ -465,6 +534,7 @@ label _20_0_1_1_GARDER_COUTEAU:
     ) from _call_trace_qte_sequence_j20_iris
     $ j20_iris_trace_result = _return
 
+    $ danger_on()
     if j20_iris_trace_result["success"]:
         jump _20_0_1_1_IRIS_QTE_REUSSITE
 
@@ -476,11 +546,15 @@ label _20_0_1_1_LACHER_COUTEAU:
         call screen kd_dlc_locked_notice
         jump _20_0_1_1_IRIS_CONFRONTATION
 
+    $ cam_reset(t=0.0)
     $ danger_off()
 
     "Je garde le manche serré une seconde de plus, puis j'ouvre la main."
 
     play sound sfx_drop
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
+    stop music fadeout .45
 
     "Le couteau tombe entre nous et glisse sur le sol métallique."
 
@@ -496,6 +570,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     noam surpris "..."
 
+    $ kd_direct.shot("close", "iris", hold=0)
     iris colere "Non, ça va pas, espèce d'abruti."
 
     noam inquiet "Iris..."
@@ -506,6 +581,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     noam hesitation "Je bouge pas."
 
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
     "À la place, ses bras passent autour de moi."
 
     noam surpris "..."
@@ -516,6 +592,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     noam gene "Euh..."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris triste "Ferme-la deux secondes."
 
     "Alors je ferme la bouche."
@@ -536,6 +613,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     "Je baisse les yeux."
 
+    $ kd_direct.shot("reaction", "noam", hold=0)
     noam fatigue "Moi non plus."
 
     "Kael détourne la tête."
@@ -556,6 +634,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     iris colere "Non. Tu vas pas essayer."
 
+    $ kd_direct.two_shot("noam", "iris", duration=.35)
     noam fatigue "D'accord. Je vais pas recommencer."
 
     "Elle finit par me lâcher et recule juste assez pour me regarder."
@@ -566,6 +645,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     "Mon regard tombe une dernière fois sur le couteau."
 
+    $ kd_direct.shot("reaction", "kael", hold=0)
     "Il est resté au milieu de la salle."
 
     "Je pourrais le reprendre."
@@ -574,6 +654,8 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     kael inquietude "On devrait y aller."
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
     scene bg_conduit_reseau at adaptive_fullscreen with dissolve
     $ flashlight_on(pattern=2)
@@ -618,7 +700,9 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     "Cette fois, même elle n'a rien à me proposer."
 
-    scene bg_chambre at adaptive_fullscreen with dissolve
+    $ flashlight_off()
+    $ cam_reset(t=0.0)
+    scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(3.0,1.2) with dissolve
     $ flashlight_off()
 
     "Nous ressortons enfin du conduit dans ma chambre."
@@ -630,6 +714,8 @@ label _20_0_1_1_LACHER_COUTEAU:
         ("iris", "inquiet", 0.52),
         ("kael", "doute", 0.82),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("iris", "noam", duration=.35)
 
     iris inquiet "Je vais prévenir les autres qu'on a rien trouvé."
 
@@ -639,6 +725,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     noam fatigue "Je sais."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris fatigue "Je vais juste leur dire qu'il n'y avait plus de corps. C'est la seule chose qu'on sait."
 
     "Elle hésite une seconde avant de sortir."
@@ -651,12 +738,14 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     noam fatigue "Moi aussi. Enfin... oui. Je reste là."
 
+    $ kd_direct.leave("iris", fast=True)
     "Elle me lance encore un regard méfiant, puis ouvre la porte."
 
     iris reflexion "Kael ?"
 
     kael doute "J'arrive."
 
+    stop sound fadeout .3
     "Iris sort."
 
     play sound sfx_door
@@ -667,6 +756,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     kael doute "Ouais."
 
+    $ kd_direct.two_shot("kael", "noam", duration=.35)
     "Il regarde la grille ouverte derrière nous."
 
     kael doute "Je voulais juste..."
@@ -675,7 +765,11 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     noam reflexion "Quoi ?"
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     call play_stat_dialogue("j20") from _call_play_stat_dialogue_19
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("kael", "noam", duration=.35)
 
     kael doute "Non, rien."
 
@@ -729,6 +823,8 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     kael inquietude "Alors ?"
 
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
 label _20_0_1_1_KAEL_QUESTION:
 
     # Second point de bifurcation majeur de la route "lâcher le couteau".
@@ -739,15 +835,21 @@ label _20_0_1_1_KAEL_QUESTION:
         ("noam", "reflexion", 0.30),
         ("kael", "doute", 0.70),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("close", "kael", hold=0)
     menu (screen="critical_choice", noam_expr="reflexion", cc_targets={"Je monte dans la navette.":{"label":"_20_0_1_1_KAEL_PARTIR","pack":"doppelganger_routes"},"Je reste s'il y a encore une chance de le sortir.":{"label":"_20_0_1_1_KAEL_RESTER","pack":"doppelganger_routes"}}):
         "Si demain la navette arrive... mais que quelqu'un reste coincé ici ?"
 
         "Je monte dans la navette.":
             $ j20_kael_depart_choice = "leave"
+        $ kd_direct.end()
+        $ cam_reset(t=0.0)
             jump _20_0_1_1_KAEL_PARTIR
 
         "Je reste s'il y a encore une chance de le sortir.":
             $ j20_kael_depart_choice = "stay"
+        $ kd_direct.end()
+        $ cam_reset(t=0.0)
             jump _20_0_1_1_KAEL_RESTER
 
 
@@ -756,6 +858,8 @@ label _20_0_1_1_KAEL_PARTIR:
         call screen kd_dlc_locked_notice
         jump _20_0_1_1_IRIS_CONFRONTATION
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "kael", duration=.35)
 
     noam reflexion "Je monte."
 
@@ -771,6 +875,7 @@ label _20_0_1_1_KAEL_PARTIR:
 
     kael inquietude "Ouais..."
 
+    $ kd_direct.shot("reaction", "kael", hold=0)
     kael doute "Je vois."
 
     noam inquiet "T'avais quelqu'un en tête ?"
@@ -785,6 +890,7 @@ label _20_0_1_1_KAEL_PARTIR:
 
     "Il hoche la tête, comme s'il venait de prendre une décision qui n'a rien à voir avec moi."
 
+    $ kd_direct.end()
     jump _20_0_1_1_LACHER_FIN_JOURNEE
 
 
@@ -794,6 +900,8 @@ label _20_0_1_1_KAEL_RESTER:
         jump _20_0_1_1_IRIS_CONFRONTATION
 
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "kael", duration=.35)
     noam reflexion "Je reste."
 
     kael surpris "Tu resterais ?"
@@ -806,6 +914,7 @@ label _20_0_1_1_KAEL_RESTER:
 
     "Kael baisse légèrement les yeux."
 
+    $ kd_direct.shot("close", "kael", hold=0)
     kael doute "Même si c'est pas... quelqu'un que tu connais vraiment ?"
 
     noam reflexion "Ça change quoi ?"
@@ -816,6 +925,7 @@ label _20_0_1_1_KAEL_RESTER:
 
     "Kael reste silencieux longtemps."
 
+    $ kd_direct.shot("reaction", "noam", hold=0)
     kael inquietude "D'accord."
 
     noam surpris "D'accord ?"
@@ -834,6 +944,7 @@ label _20_0_1_1_KAEL_RESTER:
 
     "Mais son regard, lui, reste ailleurs."
 
+    $ kd_direct.end()
     jump _20_0_1_1_LACHER_FIN_JOURNEE
 
 
@@ -843,6 +954,7 @@ label _20_0_1_1_LACHER_FIN_JOURNEE:
 
     "Kael finit par rejoindre Iris dans le couloir."
 
+    $ kd_direct.leave("kael", fast=True)
     play sound sfx_door
 
     $ hideGroup()
@@ -853,6 +965,7 @@ label _20_0_1_1_LACHER_FIN_JOURNEE:
     pause 0.6
 
     $ current_period = "Nuit"
+    $ kd_set_light("night")
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
 
@@ -872,6 +985,10 @@ label _20_0_1_1_LACHER_FIN_JOURNEE:
 
     think "Pourquoi il voulait savoir ça ?"
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ flashlight_off()
+    $ danger_off()
     stop music fadeout 1.5
 
     call show_chapter_title("Fin du chapitre 6", "Chapitre 6 — Derrière les murs") from _call_show_chapter_title_22
@@ -890,7 +1007,8 @@ label _20_0_1_1_IRIS_QTE_ECHEC:
 
 
     $ unlock_gallery_image("bg_cg047")
-    scene bg_cg047 at adaptive_fullscreen with flash_white
+    $ cam_reset(t=0.0)
+    scene bg_cg047 at adaptive_fullscreen with dissolve
 
     "Le couteau tombe. J'essaie de me dégager, mais Iris garde mon bras bloqué contre la table."
 
@@ -907,7 +1025,7 @@ label _20_0_1_1_IRIS_QTE_ECHEC:
     "Je force pour me relever. Iris change d'appui et me déséquilibre encore."
     "Son poing arrive sur le côté."
 
-    scene bg_cg047 at adaptive_fullscreen with vpunch
+    show bg_cg047 at adaptive_fullscreen, kd_sensory_focus(5.0,1.2)
     play sound "audio/sfx_thud.mp3" volume 0.95
     call impact_fx("critical", direction="left") from _call_impact_fx_13
 
@@ -921,6 +1039,9 @@ label _20_0_1_1_IRIS_QTE_ECHEC:
 
     "Tout devient noir avant même que je touche complètement le sol."
 
+    $ cam_reset(t=0.0)
+    $ flashlight_off()
+    $ kd_polish_reset()
     scene black with dissolve
     $ danger_off()
 
@@ -979,8 +1100,9 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
     pause 0.6
 
     $ unlock_gallery_image("bg_cg053")
-    scene bg_cg053 at adaptive_fullscreen with flash_white
+    scene bg_cg053 at adaptive_fullscreen, kd_cg_frame(0.5,0.47,1.0,1.08,2.5) with dissolve
 
+    stop music fadeout .45
     "Iris ne bouge plus."
 
     noam panne "..."
@@ -1023,6 +1145,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
 
     # La CG reste importante pour la blessure d'Iris, puis on revient
     # explicitement dans la salle pour isoler Kael à l'écran.
+    $ cam_reset(t=0.0)
     scene bg_salle_goumi_cachee at adaptive_fullscreen with memory_rip
     $ hideGroup()
     hide iris
@@ -1031,6 +1154,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
 
     $ renpy.music.set_volume(0.34, delay=1.0, channel="music")
 
+    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.4 volume 0.48
     show kael neutre at j20_kael_approach(0.96) with dissolve
     pause 1.0
 
@@ -1175,6 +1299,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
 
     pause 0.5
 
+    $ cam_reset(t=0.0)
     scene black with suffocation_cut
     stop music fadeout 0.25
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
@@ -1183,8 +1308,8 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
 
     # L'édition gratuite se termine sans dévoiler le laboratoire ni l'origine
     # des doubles. Le joueur peut prolonger l'épilogue avec le pack installé.
-    scene black with suffocation_cut
-    stop music fadeout 0.25
+    # Le noir se prolonge après la perte de conscience.
+    stop sound fadeout .4
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     $ danger_off()
     pause 1.5
@@ -1196,6 +1321,11 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
     "Elle est bizarrement familière."
     "Et après ça, plus rien."
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ flashlight_off()
+    $ danger_off()
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     call screen kd_ending_reached("Derrière la grille", "FIN GRATUITE // JOUR 20", button_text=("CONTINUER" if kd_dlc_unlocked("doppelganger_routes") else None))
     $ _ending_screen_closed = _return
 
@@ -1210,7 +1340,10 @@ label _20_0_1_1_INFIRMERIE:
 
     $ current_period = "Après-midi"
 
-    scene bg_infirmerie at adaptive_fullscreen with fade
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ kd_set_sensory("pain")
+    scene bg_infirmerie at adaptive_fullscreen, kd_sensory_focus(7.0,1.5) with fade
     play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
 
     "Je reviens à moi avec une douleur sourde sur le côté de la tête. Pendant quelques secondes, je reste complètement immobile, incapable de remettre les événements dans l'ordre."
@@ -1227,6 +1360,7 @@ label _20_0_1_1_INFIRMERIE:
 
     noam colere "Non, mais vous êtes sérieux ?!"
 
+    play sound "audio/sfx_metal_creak.mp3" volume .2
     "Je tire une première fois dessus. Rien ne cède."
 
     noam colere "Hé ! Il y a quelqu'un ?!"
@@ -1241,6 +1375,7 @@ label _20_0_1_1_INFIRMERIE:
 
     "Ma voix traverse la pièce et s'écrase contre la porte fermée. Personne ne vient."
 
+    show bg_infirmerie at adaptive_fullscreen, kd_sensory_pain
     "Je me débats encore quelques secondes avant que la douleur dans ma tête m'oblige à arrêter."
 
     noam fatigue "Putain..."
@@ -1275,6 +1410,8 @@ label _20_0_1_1_INFIRMERIE:
 
     "Toujours rien." id j20_infirmerie_toujours_rien
 
+    $ cam_reset(t=0.0)
+    $ kd_set_sensory()
     menu:
         "Rester immobile ou examiner la pièce ?"
 
@@ -1294,18 +1431,22 @@ label _20_0_1_1_OBSERVER_INFIRMERIE:
 
         "Le moniteur" if "moniteur" not in _j20_infirmerie_points:
             $ _j20_infirmerie_points.append("moniteur")
+            scene bg_infirmerie at adaptive_fullscreen, kd_cg_frame(.28,.42,1.0,1.07,1.5) with dissolve
             "Le moniteur derrière mon épaule affiche mon rythme cardiaque, mais une seconde courbe reste figée sous la mienne. Elle porte la même heure de réveil."
             think "Pourquoi il y a une seconde courbe ?"
             jump _20_0_1_1_OBSERVER_INFIRMERIE
 
         "Les sangles" if "sangles" not in _j20_infirmerie_points:
             $ _j20_infirmerie_points.append("sangles")
+            scene bg_infirmerie at adaptive_fullscreen, kd_cg_frame(.50,.75,1.0,1.06,1.5) with dissolve
             "Je cesse de tirer et suis la sangle jusqu'au bord du lit. La boucle n'est pas médicale : quelqu'un l'a remplacée par une fermeture de caisse, serrée à la main."
             think "Ce n'est pas un protocole automatique. Quelqu'un a pris le temps de m'attacher."
             jump _20_0_1_1_OBSERVER_INFIRMERIE
 
         "La porte" if "porte" not in _j20_infirmerie_points:
             $ _j20_infirmerie_points.append("porte")
+            scene bg_infirmerie at adaptive_fullscreen, kd_cg_frame(.77,.46,1.0,1.06,1.5) with dissolve
+            play sound "audio/sfx_door.mp3" volume .12
             "Sous la porte, une ombre coupe brièvement la lumière du couloir. Elle s'arrête lorsque je retiens ma respiration, puis repart sans entrer."
             noam inquiet "Je sais que vous êtes là."
             "Les pas ne répondent pas."
@@ -1336,22 +1477,27 @@ label _20_0_1_1_LYSA_SAEL:
 
     "La porte s'ouvre enfin."
 
-    $ showGroup([
-        ("noam", "fatigue", 0.26),
-        ("lysa", "blase", 0.62),
-        ("sael", "neutre", 0.82),
-    ])
+    $ showGroup([("lysa", "blase", 0.32), ("sael", "neutre", 0.72)])
+
+
+
+
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("lysa", "sael", duration=.35)
 
     lysa inquiet "Iris nous a dit que t'étais réveillé. On voulait entendre ta version avant que les autres décident de ce qu'on allait faire."
 
     noam colere "Alors détache-moi. Ça fait combien de temps que je suis là ?"
 
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa reflexion "Quelques heures. Iris nous a expliqué ce qui s'est passé dans la salle des Goumi."
 
     noam colere "Elle m'a frappé et vous m'avez attaché. Vous pourriez au moins commencer par me laisser m'asseoir."
 
+    $ kd_direct.shot("close", "lysa", hold=0)
     "Lysa s'approche du lit et regarde les sangles à mes poignets. Elle hésite à y toucher, puis jette un coup d'œil à Sael."
 
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa fatigue "Je vais le dire sans me foutre de toi : t'as déconné. Tu débarques avec un couteau, Mara est devant toi, puis Iris te demande de laisser la lame au sol et tu la ramasses."
 
     noam desaccord "Je ne voulais attaquer personne."
@@ -1364,6 +1510,8 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam colere "J'étais pas hors de contrôle. J'étais énervé parce que personne ne m'écoutait."
     noam fatigue "Bon. Vous voulez une explication ? Alors écoutez jusqu'au bout."
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     call refutation_run("j20_defense")
     if _return[0] == "success":
         call play_noam_interupt
@@ -1371,6 +1519,10 @@ label _20_0_1_1_LYSA_SAEL:
     else:
         lysa fatigue "Je te crois quand tu dis avoir eu peur. Mais ça ne suffit pas à expliquer le couteau."
 
+    scene bg_infirmerie at adaptive_fullscreen
+    $ showGroup([("lysa","fatigue",.32),("sael","neutre",.72)])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.two_shot("lysa", "sael", duration=.35)
     lysa fatigue "Je te crois quand tu dis que t'as vu Mara. Mais tu peux pas nous demander d'agir comme si elle était morte alors qu'elle est debout devant nous."
 
     noam colere "Je te demande pas de me croire sur parole ! Je veux juste que tu admettes qu'il y a quelque chose qui colle pas !"
@@ -1382,6 +1534,7 @@ label _20_0_1_1_LYSA_SAEL:
     noam agace "Alors détache-moi."
 
     sael neutre "Non." id j20_infirmerie_sael_non
+    $ kd_direct.shot("medium", "sael", hold=0)
 
     noam colere "Pourquoi ?"
 
@@ -1389,6 +1542,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam colere "Parce que je suis attaché !"
 
+    $ kd_direct.shot("medium", "lysa", hold=0)
     lysa blase "C'est vrai que le concept tourne un peu en rond."
 
     noam colere "Ça t'amuse ?!"
@@ -1417,6 +1571,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam colere "Je savais que t'allais dire ça."
 
+    $ kd_direct.shot("close", "sael", hold=0)
     sael raison "Parce que c'est possible."
 
     noam colere "C'est pratique. Depuis M16, tout ce qui vous arrange pas devient un faux souvenir."
@@ -1435,6 +1590,8 @@ label _20_0_1_1_LYSA_SAEL:
 
     "Je tire brusquement sur les sangles, plus fort que je ne le voulais."
 
+    $ kd_direct.profile("confrontation")
+    $ kd_direct.shot("medium", "sael", hold=0)
     sael mefiant "Noam."
 
     noam colere "Quelqu'un connaissait cette salle ! Il a déplacé le corps et demain il peut partir avec nous !"
@@ -1443,6 +1600,9 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam colere "ARRÊTEZ DE ME DIRE DE ME CALMER !"
 
+    stop music fadeout .45
+    $ kd_direct.shot("close", "sael", hold=0)
+    play sound "audio/sfx_paper.mp3" volume .22
     "Sael ouvre immédiatement le petit meuble à côté du lit et en sort une seringue encore emballée."
 
     noam surpris "..." id j20_infirmerie_seringue_silence
@@ -1453,12 +1613,14 @@ label _20_0_1_1_LYSA_SAEL:
 
     sael neutre "Non."
 
+    $ kd_direct.shot("reaction", "lysa", hold=0)
     lysa blase "Pour une fois, je te conseille vraiment de la croire."
 
     "Je regarde la seringue, puis Sael. Elle n'a même pas besoin de hausser le ton."
 
     "Je relâche lentement mes bras."
 
+    $ kd_direct.two_shot("lysa", "sael", duration=.35)
     noam hesitation "D'accord... D'accord, je me calme."
 
     sael calme "Bien."
@@ -1473,6 +1635,8 @@ label _20_0_1_1_LYSA_SAEL:
 
     "Je respire plus lentement. Cette fois, je fais réellement l'effort de ne pas crier."
 
+    $ kd_direct.profile("intimate")
+    $ kd_direct.shot("medium", "sael", hold=0)
     noam raison "Je vous demande même plus de croire que Mara est morte. Juste... admettez qu'il y a quelqu'un ici qui en sait beaucoup plus que nous."
 
     "Lysa ne répond pas immédiatement."
@@ -1487,6 +1651,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam determine "Il y a un traître parmi nous."
 
+    $ kd_direct.shot("close", "lysa", hold=0)
     lysa reflexion "Tu as un nom ?"
 
     noam fatigue "Non."
@@ -1501,6 +1666,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     sael raison "Peut-être."
 
+    $ kd_direct.shot("reaction", "lysa", hold=0)
     noam agace "Tu vois ? Même toi tu l'envisages."
 
     sael raison "J'envisage tout. Ça veut pas dire que je vais pointer quelqu'un du doigt sans la moindre preuve."
@@ -1515,6 +1681,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     lysa fatigue "Mais toi, tu restes ici. Plus de conduits, plus de chasse au cadavre et plus de couteau."
 
+    $ kd_direct.two_shot("lysa", "sael", duration=.35)
     noam colere "Tu dis ça comme si c'était une habitude."
 
     lysa taquin "Une fois suffit largement."
@@ -1543,6 +1710,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     sael neutre "Nous devrions y aller."
 
+    $ kd_direct.shot("wide", hold=0)
     noam inquiet "Attendez."
 
     sael neutre "Quoi encore ?"
@@ -1557,6 +1725,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam colere "Lysa..."
 
+    $ kd_direct.shot("close", "lysa", hold=0)
     lysa fatigue "Dors, Noam. Pour une fois, essaie juste de ne rien résoudre pendant quelques heures."
 
     "Sael ouvre la porte."
@@ -1569,6 +1738,10 @@ label _20_0_1_1_LYSA_SAEL:
 
     "Elles échangent un regard, mais aucune ne répond."
 
+    $ kd_direct.leave("lysa", fast=True)
+    $ kd_direct.leave("sael", fast=True)
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
     $ hideGroup()
 
     play sound sfx_door
@@ -1581,6 +1754,7 @@ label _20_0_1_1_LYSA_SAEL:
 label _20_0_1_1_FIN:
 
     $ current_period = "Nuit"
+    $ kd_set_light("night")
 
     scene bg_infirmerie at adaptive_fullscreen with dissolve
     play music "music/bgm_cold_metadata.mp3" fadein 2.0
@@ -1594,6 +1768,7 @@ label _20_0_1_1_FIN:
 
     noam fatigue "..." id j20_fin_silence_noam
 
+    show bg_infirmerie at adaptive_fullscreen, kd_cg_frame(.55,.42,1.0,1.045,2.2)
     "Je ferme les yeux, puis les rouvre presque aussitôt."
 
     "Demain, la navette arrivera. Si j'ai raison, le responsable pourra monter avec nous."
@@ -1606,6 +1781,10 @@ label _20_0_1_1_FIN:
 
     "Je regarde la grille d'aération, hors de portée depuis le lit."
 
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    $ flashlight_off()
+    $ danger_off()
     stop music fadeout 2.0
     call show_chapter_title("Fin du chapitre 6", "Chapitre 6 — Derrière les murs") from _call_show_chapter_title_23
     call end_day("21") from _call_j20_end_day_21
