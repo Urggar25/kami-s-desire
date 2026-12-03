@@ -645,8 +645,9 @@ label _7_0_1_REVEIL_CHAMBRE:
     $ j701_julian_rapport = "neutre"
     $ j701_evidence_note = False
     $ current_period = "Matin"
+    $ kd_polish_reset()
     $ cafeteria_food_level = "high"
-    scene bg_cg012 at adaptive_fullscreen with dissolve
+    scene bg_cg012 at adaptive_fullscreen, kd_cg_frame(.5,.46,1.0,1.05,2.4) with dissolve
     $ blink()
     pause 0.5
     play sound sfx_knock
@@ -654,6 +655,7 @@ label _7_0_1_REVEIL_CHAMBRE:
     lysa "Noam ? C'est moi."
     "Je remonte la couverture jusqu'à mon nez. On frappe de nouveau."
     noam "Ouais, j'arrive..."
+    play sound sfx_knock volume .7
     lysa "Il est presque midi, t'es toujours au lit ?"
     "Je regarde ma tablette. 11 h 40."
     noam "Merde !"
@@ -661,7 +663,7 @@ label _7_0_1_REVEIL_CHAMBRE:
     "Je me traîne jusqu'à la porte et l'entrouvre. Une silhouette passe au bout du couloir."
     noam "Rentre, s'il te plaît. J'ai pas envie que tout le monde me voie en pyjama."
     call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg025 at adaptive_fullscreen with dissolve
+    scene bg_cg025 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.075,3.0) with dissolve
     $ unlock_gallery_image("bg_cg025")
     "Je referme la porte derrière elle."
     lysa "T'as raté le petit déjeuner. Nyra a commencé à ranger les livraisons, et Iris appelle Kami depuis huit heures. Elle est même allée emmerder Goumi à la cafétéria."
@@ -676,9 +678,9 @@ label _7_0_1_REVEIL_CHAMBRE:
             lysa "J'ai vérifié ta porte deux fois ce matin. J'allais finir par demander à quelqu'un de venir l'ouvrir."
             noam "Ah... Désolé, je devais vraiment dormir comme une masse."
             lysa "T'as le droit de dormir. Préviens-moi juste si tu comptes passer la journée ici."
-        "Au moins, personne n'est venu commenter ma tronche au réveil.":
-            noam "Au moins, personne n'est venu commenter ma tronche au réveil."
-            lysa "Je peux encore m'en charger si ça te manque."
+        "On devrait peut-être profiter du calme tant que ça dure.":
+            noam "On devrait peut-être profiter du calme tant que ça dure."
+            lysa "Profites-en, alors. Nyra va pas te laisser dormir toute la journée."
             "Je ramasse mon pantalon."
     play sound sfx_knock
     nyra "Lysa ? Tu es là ?"
@@ -689,9 +691,9 @@ label _7_0_1_REVEIL_CHAMBRE:
     lysa "Prends ton temps. Je vais commencer avec elle."
     "Elle ressort. Je soulève le dessin de Juliette pour dégager ma chaussette, puis je le repose soigneusement sur le bureau."
     $ unlock_gallery_image("bg_cg026")
-    scene bg_cg026 at adaptive_fullscreen with dissolve
+    scene bg_cg026 at adaptive_fullscreen, kd_cg_frame(.52,.55,1.0,1.065,2.6) with dissolve
     "Je prends mes vêtements et file dans la salle de bain."
-    scene bg_cg026_1 at adaptive_fullscreen with dissolve
+    scene bg_cg026_1 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.0,1.045,2.0) with dissolve
     window hide
     $ chibi_montage_play(CHIBI_MONTAGE_J701_NOAM)
     window auto
@@ -699,8 +701,11 @@ label _7_0_1_REVEIL_CHAMBRE:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_281
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     $ showGroup([("nyra", "neutre", 0.80), ("lysa", "blase", 0.51), ("noam", "neutre", 0.21)])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     nyra "Bonjour, Noam. Prends celle-ci par dessous, pas par les poignées : le fond est déchiré."
     "Je me baisse. Le fond commence effectivement à céder."
+    $ kd_direct.shot("medium", "nyra", hold=0)
     nyra "Les références sont incomplètes. Lysa, termine les caisses que tu as ouvertes. Noam, sépare le médical de la nourriture. Je vais vérifier les manifestes."
     noam "Attends, il y a combien de caisses au total ? On est que trois ?"
     nyra "Nous trois. Ça ira si on se répartit le travail."
@@ -709,9 +714,12 @@ label _7_0_1_REVEIL_CHAMBRE:
     "Nyra sort une liasse de feuilles. L'une d'elles est un quadrillage dessiné à la main."
     noam "Tu fais encore tes tableaux sur papier ?"
     nyra "Sur Orbite, je gardais toujours une copie papier des stocks. Quand un terminal tombe en panne, je veux quand même savoir combien de repas il reste."
+    $ kd_direct.two_shot("nyra", "lysa", duration=.32)
+    $ kd_listen("lysa", "nyra", "hesitate")
     lysa "Eh, je veux bien t'aider, mais me fais pas remplir trois formulaires pour un paquet de pâtes. Et arrête de me dire toutes les deux minutes comment je dois tenir mon carton."
     nyra "C'est pas pour Kami, Lysa. Si la prochaine livraison est incomplète, tu seras contente de savoir ce qu'il y a dans la réserve. Un trait sur la feuille, ça suffit pour tes pâtes."
     "Je pose le carton sur le sol. Il contient des pansements, de la nourriture et un appareil emballé."
+    $ kd_direct.end()
     noam "Bon, j'ai du médical et de la nourriture dans la même caisse. Tu veux qu'on note chaque truc séparément ?"
     menu:
         "Passe-moi une feuille, je vais tout noter.":
@@ -724,17 +732,25 @@ label _7_0_1_REVEIL_CHAMBRE:
             $ j701_nyra_sorting = "rapide"
             noam "On met de côté les colis qui posent problème ? Si on range le reste, on sera déjà débarrassés de la moitié."
             nyra "D'accord, bonne idée. Note l'emplacement des colis douteux et ne les laisse pas dans le passage."
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     "Au bout d'un moment, Lysa revient avec trois verres d'eau et un paquet de biscuits trouvé parmi les rations."
     lysa "Vous en voulez ?"
     nyra "Attends, Lysa ! Donne-moi deux secondes, je dois encore noter ce paquet."
     "Lysa tient le paquet fermé pendant que Nyra termine sa ligne."
     nyra "C'est bon. Et garde-m'en un, quand même."
     "Elle en prend un elle aussi. Je m'assieds sur la caisse vide."
+    $ kd_direct.shot("medium", "nyra", hold=0)
     nyra "Pas celle-là !"
+    play sound sfx_thud volume .5
+    with vpunch
     "Trop tard. Le carton s'écrase sous moi."
+    $ kd_direct.shot("reaction", "noam", hold=0)
+    $ kd_listen("noam", "lysa", "surprise")
     noam "Aïe... C'est bon, j'ai rien cassé ?"
     "Lysa me tend la main. Nyra récupère la feuille qui a glissé sous mon pied."
     "On termine le rangement sans autre incident. J'ai toujours faim."
+    $ kd_direct.end()
     $ hideGroup()
     jump _7_0_1_CAFETERIA
 
@@ -749,17 +765,21 @@ label _7_0_1_CAFETERIA_ARRIVEE:
         ("iris", "fatigue"), ("julian", "sourire"), ("lysa", "neutre"),
         ("elias", "neutre"), ("mara", "neutre"), ("kael", "fatigue"), ("elen", "joie")
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("elen", "julian", duration=.32)
     elen colere "Non ! Ne t'assieds pas là, Julian. C'est ma place et c'était mon gâteau."
     julian "Elen, je n'ai jamais vu ton nom sur cette assiette."
     elen "Je t'ai demandé de me le garder pendant que j'allais chercher de l'eau !"
     "Elle dépose son verre devant lui. Julian regarde l'assiette vide."
     julian "Je pensais que tu étais partie. Je te propose de te céder mon dessert demain. Un dessert entier."
     elen "Mais demain il y aura peut-être des yaourts !"
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias "Tiens, prends le mien. Franchement, j'aime pas trop le truc au-dessus."
     elen "C'est de la crème, Elias. Et non, mange-le, toi."
     "Elias garde son assiette en l'air. Mara en prélève un morceau avec sa fourchette."
     elias "Wesh ! Je l'ai pas donné à tout le monde !"
     mara "Bah fallait la poser."
+    $ kd_direct.two_shot("elen", "julian", duration=.32)
     "Elen essaie de récupérer l'assiette de Julian, découvre qu'il ne reste vraiment rien, puis lui confisque sa serviette."
     julian "Je peux au moins finir de déjeuner proprement ?"
     elen "Non."
@@ -768,6 +788,7 @@ label _7_0_1_CAFETERIA_ARRIVEE:
     noam "Me mêle pas à ça, j'ai déjà passé ma matinée à porter des caisses."
     elen "Oh ! Il reste du gâteau au comptoir ?"
     "Elle repart aussitôt. Elle revient avec un morceau et le mange debout, hors de portée de Julian."
+    $ kd_direct.shot("medium", "elen", hold=0)
     elen "Che choir on fait quelque chose. J'en ai marre de manger et de rentrer chacun dans cha chambre..."
     iris "Avale avant de parler, Elen."
     "Elen termine sa bouchée."
@@ -776,17 +797,23 @@ label _7_0_1_CAFETERIA_ARRIVEE:
     elen "On n'a pas d'argent."
     mara "On trouvera un truc. J'ai besoin de me divertir, là."
     "Lysa me fait passer le pain. Iris ne mange presque pas."
+    $ kd_direct.profile("debate")
+    $ kd_direct.shot("medium", "iris", hold=0)
+    $ kd_listen("iris", "kael", "interest")
     iris "Vous avez essayé les terminaux de vos chambres ce matin ?"
     elias "Le mien s'allume. Mais y a pas Kami dessus, si c'est ça."
     iris "Elle nous a demandé de l'aider hier. J'ai envoyé des requêtes depuis tous les terminaux accessibles, et même quand elle refusait de me répondre, avant, je pouvais au moins identifier un refus. Là je n'ai rien."
     mara "Perso, ça m'a fait du bien de pas entendre sa voix au réveil. Ça faisait un an que j'avais pas eu une matinée comme ça."
+    $ kd_direct.two_shot("iris", "mara", duration=.32)
     iris colere "Mais elle est peut-être en panne ! C'est pas un concours pour savoir qui la déteste le plus."
     mara "Tu crois que je vais pleurer parce qu'elle peut plus nous dire quoi faire ?"
+    $ kd_direct.shot("close", "iris", hold=0)
     "Iris repose sa fourchette."
     iris "Tu te rends compte de ce qu'elle est capable de faire ? Elle gère des millions de situations en même temps et elle arrive quand même à nous répondre individuellement. Rien que la façon dont elle adapte ses réponses, j'aimerais comprendre comment elle fait. Et là, elle ne répond plus à rien."
     iris "Si quelque chose est capable de la mettre dans cet état, j'aimerais le savoir avant que ça touche autre chose."
     lysa "Tu lui prêtes beaucoup de bonnes intentions, quand même."
     iris "J'ai pas parlé de ses intentions."
+    $ kd_direct.shot("medium", "elias", hold=0)
     elias "Moi j'aimerais surtout savoir si dehors c'est pareil. À Axiome, avant Kami, dans mon quartier, on évitait de rentrer seuls le soir. J'ai pas envie que ça recommence."
     mara "Chez moi, on avait des murs de trois mètres pour pas voir ce qui se passait dehors. Depuis Kami, j'ai enfin pu ouvrir la porte à des gens qui avaient besoin d'un endroit où dormir. Et je vais pas non plus lui donner raison sur tout pour ça."
     julian "Nous avons voté hier. Il me semble que nous pourrions, exceptionnellement, profiter de l'occasion pour reprendre une discussion sans qu'une voix nous impose l'ordre du jour."
@@ -794,10 +821,13 @@ label _7_0_1_CAFETERIA_ARRIVEE:
     julian "Je ne t'ai pas demandé de présider la discussion."
     "Je ravale ce que j'allais lui répondre. Elen me montre le jeu de cartes qu'elle a rapporté."
     elen "On pourra choisir les règles ce soir. Il y en a plein que je connais pas."
+    $ kd_direct.shot("medium", "kael", hold=0)
+    $ kd_listen("kael", "iris", "surprise")
     kael reflechit "Iris, j'ai comparé les journaux des relais ce matin. Il manque une partie des données extérieures. Je ne sais pas encore à quel niveau."
     iris "Tu aurais pu me le dire !"
     kael "Je n'avais rien de fiable à te donner."
     iris "Tu m'envoies ce que tu as, même si c'est incomplet. Je vais regarder depuis l'infirmerie."
+    $ kd_direct.leave("iris", fast=True)
     "Elle se lève. Elen écarte son verre pour la laisser passer."
     "Kael se lève avec sa tablette branchée à une batterie externe."
     elias "Kael, t'as même pas fini ton pain. Tu veux que je te garde le reste ?"
@@ -805,6 +835,7 @@ label _7_0_1_CAFETERIA_ARRIVEE:
     "Lysa me pousse une assiette avec un morceau de gâteau."
     lysa "Tiens. Si tu repasses à l'infirmerie, garde-en un bout pour Iris."
     noam "Je vais voir."
+    $ kd_direct.end()
     $ hideGroup()
     jump _7_0_1_TEMPS_LIBRE_1
 
@@ -820,39 +851,54 @@ label _7_0_1_APRES_MIDI_TOMAS_CANON:
     tomas "Noam ? Tu es disponible ?"
     "J'ouvre la porte."
     $ showGroup([("tomas", "inquiet", 0.50)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas "Excuse-moi de te déranger. J'ai besoin d'un deuxième avis sur des relevés que j'ai trouvés ce matin. Si tu as quelques minutes, j'ai laissé la console ouverte au canon."
     noam "Si c'est encore des calculs, t'aurais peut-être dû demander à quelqu'un de plus compétent."
     tomas "Justement, je préfère que tu découvres les données sans savoir ce que j'ai obtenu. Ça ne prendra pas très longtemps."
     noam "Bon, laisse-moi récupérer ma veste."
+    $ kd_direct.end()
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("canon", "bg_canon") from _call_MAYBE_PLAY_SCRIPTED_DOOR_286
     scene bg_canon at adaptive_fullscreen with dissolve
     play music "music/bgm_low_tension.mp3" fadein 1.5
     $ showGroup([("tomas", "inquiet", 0.30), ("noam", "neutre", 0.70)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("tomas", "noam", duration=.32)
     "Tomas connecte sa tablette à la console."
     tomas reflechit "J'ai pris l'habitude de regarder les registres de sanctions. À Archive, j'avais accès à beaucoup de documents sur l'ancien monde, mais les chiffres de l'époque ne sont pas toujours comparables aux nôtres. Je voulais voir ce qu'il était possible de reconstituer sur cette dernière année."
     noam "Les sanctions ? Tu passes ton temps libre à compter des morts ?"
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas "Pas exactement. Enfin... oui, parfois. Ce qui m'intéresse, c'est ce que les relevés permettent de vérifier. Depuis hier, les quatre flux régionaux présentent des erreurs et les valeurs arrivent dans le désordre."
     tomas "J'ai essayé de retrouver les dernières valeurs stables. Je me suis trompé deux fois sur le flux de l'Est et, à ce stade, j'ai peur de choisir les chiffres qui confirment ce que je crois avoir vu."
     noam "Montre-moi comment on fait. Je vais essayer sans regarder ton résultat."
     tomas "Tu as les quatre commandes ici. Trouve la dernière valeur stable de chaque flux, puis valide-les séparément."
+    $ kd_direct.end()
     call j701_play_console from _call_j701_play_console
     scene bg_canon at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.0
+    stop music fadeout 0.3
     $ showGroup([("tomas", "inquiet", 0.30), ("noam", "neutre", 0.70)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("close", "noam", hold=0)
     "Le total s'affiche."
     noam surpris "Zéro ? Attends, c'est le nombre de personnes exécutées ?"
+    $ kd_direct.shot("close", "tomas", hold=0)
+    $ kd_listen("tomas", "noam", "surprise")
     tomas "C'est ce que j'ai obtenu aussi. J'ai regardé les enregistrements précédents pour vérifier que le tableau n'était pas vide depuis le début."
     "Il remonte jusqu'à la veille. Des dizaines de lignes s'affichent."
     noam "Donc depuis ce qu'on a vu hier... plus aucune exécution enregistrée ?"
     tomas "Aucune sur les quatre flux que nous pouvons consulter. Mais je n'ai pas accès à l'archive complète. Ça peut être un problème de transmission, une interruption des sanctions, ou autre chose que nous ne voyons pas."
+    $ kd_direct.two_shot("tomas", "noam", duration=.32)
+    play music "music/bgm_low_tension.mp3" fadein 1.2
     noam "Zéro... Ça fait bizarre de voir ça. J'espère vraiment que le chiffre est bon."
     "Tomas remonte quelques lignes et agrandit le graphique."
     tomas "Moi aussi. Mais regarde, les enregistrements se sont arrêtés alors que les terminaux présentent encore des anomalies. Si on ne reçoit plus certaines données, un total de zéro ne veut pas forcément dire qu'il ne s'est rien passé."
     noam "Ah... D'accord."
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas "Je vais garder une copie des relevés et refaire la comparaison demain. J'aimerais que ça reste entre nous pour le moment. Enfin, j'hésite à demander à Kael de vérifier les fichiers quand il aura un peu de temps."
     noam "Tu préfères attendre d'être sûr, c'est ça ?"
     tomas "Oui. Je voulais surtout savoir si quelqu'un d'autre arrivait au même résultat."
+    $ kd_direct.end()
     call play_stat_dialogue("d7_0_1") from _call_stat_dialogue_d7_0_1
     menu:
         "D'accord, ça reste entre nous jusqu'à demain.":
@@ -871,6 +917,7 @@ label _7_0_1_APRES_MIDI_TOMAS_CANON:
     jump _7_0_1_SOIREE_TENSION_LEGERE
 
 label _7_0_1_SOIREE_TENSION_LEGERE:
+    $ current_period = "Soir"
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_287
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
@@ -880,28 +927,37 @@ label _7_0_1_SOIREE_TENSION_LEGERE:
         ("kael", "fatigue"), ("elias", "inquiet"), ("mara", "neutre"),
         ("elen", "sourire"), ("noam", "neutre")
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     elen "Noam ! Prends une chaise. On joue au menteur. J'ai récupéré les cartes qui manquaient sous le canapé de la salle de repos."
+    $ kd_direct.shot("medium", "mara", hold=0)
+    $ kd_listen("mara", "noam", "hesitate")
     mara "On met un gage à celui qui perd ?"
     noam "NON !"
     "Mara n'avait même pas terminé sa phrase."
     mara "Mais je t'ai encore rien proposé !"
     noam "La dernière fois que t'as commencé une phrase comme ça, j'ai regretté de t'avoir écoutée. On joue aux cartes. C'est tout."
     elen "Moi je veux bien des gages, mais des trucs gentils."
+    $ kd_direct.two_shot("mara", "elen", duration=.32)
     "Mara se penche vers elle et lui murmure quelque chose. Elen ouvre de grands yeux."
     elen "Ah non, je suis d'accord avec Noam."
     "On finit par distribuer. Elias repousse ses cartes vers Elen."
     elias inquiet "J'vais regarder, moi."
+    $ kd_direct.shot("medium", "julian", hold=0)
     "Julian remporte deux parties de suite. À la troisième, il pose ses dernières cartes et se lève pour saluer."
     julian sourire "Mes chers collègues, vous avez devant vous un joueur dont l'honnêteté n'a d'égal que le talent."
     lysa "Tu nous caches tes cartes depuis dix minutes."
+    $ kd_direct.shot("close", "julian", hold=0)
     "Julian se tourne vers la caméra de surveillance."
     julian "Et pour les archives du Conclave : Julian ne ment JA-MAIS !"
     "Il attend quelques secondes, comme s'il espérait des applaudissements. Elen ramasse le paquet."
     elen "Tu peux te rasseoir maintenant ?"
+    $ kd_direct.two_shot("iris", "noam", duration=.32)
     "Je perds la manche suivante. Iris récupère mes cartes en soupirant."
     iris "Mais t'as gardé que des rois ! Qu'est-ce que tu voulais que je fasse avec ça ?"
     "Julian se redresse. Iris pose deux cartes face cachée."
     iris "Deux dames."
+    $ kd_direct.two_shot("julian", "iris", duration=.32)
     julian "MENTEUSE !"
     "Il retourne les cartes avant même qu'elle puisse retirer sa main. Deux rois."
     iris colere "Attends ! C'est Noam qui m'a déconcentrée !"
@@ -909,14 +965,17 @@ label _7_0_1_SOIREE_TENSION_LEGERE:
     julian "Je vous remercie, Iris. Je n'avais encore jamais vu quelqu'un annoncer lui-même sa stratégie à ses adversaires."
     "Iris pousse le tas vers moi, puis le reprend."
     iris "Redistribue. Je veux rejouer."
+    $ kd_direct.shot("reaction", "elias", hold=0)
     "Elias fixe son verre. Il n'a pas touché aux cartes."
     elias inquiet "..."
     "La manche suivante dure un moment. Julian, qui n'a plus qu'une carte, se redresse déjà sur sa chaise."
     julian "J'espère que vous êtes prêts à assister à ma quatrième victoire. Elen, à toi."
+    $ kd_direct.two_shot("elen", "julian", duration=.32)
     elen "Attends... Je crois que j'ai encore une dame. Voilà, une dame."
     julian "Tu mens."
     "Il retourne la carte. Une dame."
     "Elen regarde sa main vide. Julian doit ramasser tout le tas."
+    $ kd_direct.end()
     elen joie "J'AI GAGNÉ !"
     $ _j701_elen_state = char_state.get("elen", {})
     $ renpy.show("elen joie", tag="elen", at_list=[char_group_move(_j701_elen_state.get("x", 0.85), _j701_elen_state.get("y", 1.0), _j701_elen_state.get("x", 0.85), _j701_elen_state.get("group_scale", 1.0), _j701_elen_state.get("group_scale", 1.0)), j701_elen_hop], layer=_j701_elen_state.get("layer", "master"), zorder=_j701_elen_state.get("zorder", 0))
@@ -924,9 +983,13 @@ label _7_0_1_SOIREE_TENSION_LEGERE:
     "Elle bondit de sa chaise, les bras en l'air."
     elen "J'ai gagné contre Julian ! Mara, t'as vu ?!"
     mara "Je te jure que j'ai cru qu'elle avait posé la mauvaise carte."
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("reaction", "julian", hold=0)
     "Julian reste immobile devant le tas qu'il doit reprendre. Il finit par regarder sa dernière carte."
     julian "Je... Je demande une revanche."
     "Elen est déjà partie montrer sa victoire à Kael, qui n'a suivi que la moitié de la partie."
+    $ kd_direct.profile("intimate")
+    $ kd_direct.shot("medium", "elias", hold=0)
     "Iris repose son paquet et regarde Elias."
     iris "Elias, ça va ? T'as pas joué une seule fois depuis qu'on est là."
     elias "J'arrive pas à retrouver mon matos. Je voulais continuer à réparer le gros robot de la maintenance, mais il manque des pièces et même sa batterie a disparu."
@@ -935,31 +998,42 @@ label _7_0_1_SOIREE_TENSION_LEGERE:
     lysa "Ah non. Il est déjà suffisamment dégueulasse quand il bouge pas. Préviens-moi avant de faire ça."
     elias "J'te jure que je l'aurais pas laissé sortir de la maintenance."
     noam "T'as cherché où ? Si quelqu'un a déplacé les pièces pendant la livraison, elles sont peut-être dans une caisse."
+    $ kd_direct.shot("close", "elias", hold=0)
     elias "J'ai vérifié les cartons, mais j'ai pas fait tous les placards. Ça m'énerve, j'étais presque prêt. Il manque aussi la batterie de rechange, le micro-soudeur, les trois stabilisateurs et les outils de coupe."
     kael "On a récupéré beaucoup de matériel ce matin. Il a peut-être été emprunté."
+    $ kd_direct.shot("medium", "noam", hold=0)
     noam "Viens, je vais regarder avec toi."
     lysa "Je vous accompagne. Mais si vous essayez de l'allumer, je me casse."
     elen "On laisse les cartes ici, alors ?"
     julian "Certainement pas. Je tiens à obtenir ma revanche."
     "Elen rassemble les cartes pendant que nous nous levons."
+    $ kd_direct.end()
     $ hideGroup()
     call j701_investigation from _call_j701_investigation
     jump _7_0_1_FIN_JOURNEE
 
 label _7_0_1_FIN_JOURNEE:
+    $ current_period = "Nuit"
+    $ kd_set_light("night")
     "Après avoir laissé Elias ranger ses outils, je retourne vers les chambres."
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_288
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 1.5
-    $ showGroup([("noam", "neutre", 0.50)])
+    $ showGroup([("elen", "inquiet", 0.35), ("noam", "neutre", 0.70)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("elen", "noam", duration=.32)
     "Elen attend devant la chambre de Ryn avec une assiette recouverte d'un mouchoir."
     noam "Il a pas mangé avec nous ?"
     elen "Non. Je lui ai gardé une part. Il m'a dit tout à l'heure qu'il voulait qu'on le laisse tranquille, alors je vais juste la poser ici."
     noam "Tu pourrais lui laisser un message. Il va peut-être pas ouvrir avant demain."
+    $ kd_direct.shot("close", "elen", hold=0)
     elen "Je lui en ai déjà envoyé un. Je sais pas quoi lui dire depuis le vote. J'ai peur de l'énerver encore plus quand j'essaie de lui remonter le moral."
     "Elle dépose l'assiette près de la porte."
     elen "Au moins, s'il a faim, il aura quelque chose."
     noam "Je crois que c'est une bonne idée."
+    $ kd_direct.end()
+    $ kd_direct.leave("elen", fast=True)
+    $ hideGroup()
     "On se sépare devant les chambres."
     "Ma tablette vibre. Tomas m'a envoyé un message."
     if j701_tomas_secret_kept:
@@ -967,17 +1041,22 @@ label _7_0_1_FIN_JOURNEE:
     else:
         call messenger_play("j7_tomas_releves", "tomas", [("tomas", "Kael a reçu les fichiers. Il regarde demain."), ("noam", "Merci.")], objective_text="Lire le message de Tomas") from _call_j701_messenger_tomas_kael
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_289
-    scene bg_chambre at adaptive_fullscreen with dissolve
+    stop music fadeout .45
+    scene chambre3 at adaptive_fullscreen, kd_cg_frame(.54,.55,1.0,1.10,2.2) with dissolve
     "Je retire ma veste. Le tiroir de mon bureau est entrouvert."
     "Je m'approche pour le fermer."
     noam surpris "Hein ?"
+    pause .3
     "Le dessin de Juliette n'est plus à côté du cadre."
+    play sound sfx_thud volume .25
     "Je soulève le cadre, puis la tablette. Je vide le tiroir."
     noam "Non, attends... Je l'ai pas rangé là."
     "Ce matin, je l'ai déplacé pour récupérer ma chaussette. Je l'ai remis à sa place. J'en suis sûr."
     "Je sors la boîte dans laquelle je l'avais transporté jusqu'au Conclave. Elle est vide."
+    play music "music/bgm_low_tension.mp3" fadein 1.8
     think "Putain. Non."
     "Je revois Juliette me faire répéter que je serais là pour son anniversaire. Elle avait insisté pour que je fasse attention au dessin pendant le voyage."
+    scene bg_chambre at adaptive_fullscreen with dissolve
     "Je regarde sous le lit. Rien."
     noam inquiet "Qui est entré ici ?"
     "Je prends ma tablette. Le nom de Lysa apparaît dans mes conversations récentes."
@@ -988,10 +1067,12 @@ label _7_0_1_FIN_JOURNEE:
         "Non, je préfère chercher encore un peu tout seul.":
             "J'écris à Lysa, puis j'efface le message. Je veux encore vérifier avant de lui en parler."
     $ noam_has_juliette_drawing = False
+    scene chambre2 at adaptive_fullscreen, kd_cg_frame(.55,.48,1.0,1.075,1.8) with dissolve
     "Je pose la boîte vide sur le bureau. Je vérifie la serrure de ma porte."
     "Elle affiche VERROUILLÉE."
     "Ça ne m'aide pas autant que je l'espérais."
     $ hideGroup()
+    $ kd_polish_reset()
     scene black with fade
     call end_day("8", sleeping=True) from _call_end_day_11
     jump _8_0_1_REVEIL_CHAMBRE
