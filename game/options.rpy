@@ -83,7 +83,7 @@ define config.version = "I.1.2"
 define gui.about = _p("""
 Visual novel de tension, de votes et de survie sociale dans le Conclave orbital.
 
-Version de développement. Les choix, les arguments et les liens de personnage peuvent encore évoluer.
+Édition évolutive. Découvrez une première histoire gratuite et de nouvelles chronologies au fil des mises à jour.
 """)
 
 

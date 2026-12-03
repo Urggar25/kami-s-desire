@@ -772,7 +772,8 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     $ hideGroup()
     call show_chapter_title("Fin du chapitre 3", "Chapitre 3 — La confiance ne suffit pas") from _call_show_chapter_title_26
     # La suite du vote adopté n'est pas encore écrite : convergence provisoire.
-    call screen kd_route_vote_convergence
+    $ kd_evolution_record("j09_gatherings")
+    call screen kd_route_vote_convergence("j09_gatherings")
     $ j901_vote_adopte = False
     call end_day("10") from _call_end_day_13
     jump _10_0_1_1_REVEIL_CHAMBRE

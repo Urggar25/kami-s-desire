@@ -1947,6 +1947,7 @@ init -2 python:
             store.roadmap_unlocked_nodes.append(node_id)
         if node_id not in store.roadmap_discovered_nodes:
             store.roadmap_discovered_nodes.append(node_id)
+        kd_evolution_remember_node(node_id)
         if set_current:
             store.roadmap_current_node = node_id
         renpy.restart_interaction()
@@ -2027,6 +2028,8 @@ init -2 python:
         return "unknown"
 
     def roadmap_status_label(node):
+        if kd_evolution_pending(node) and not store.roadmap_dev_mode:
+            return kd_evo("upcoming")
         status = roadmap_status(node)
         if roadmap_is_ending(node):
             return kd_tr({
@@ -2048,6 +2051,8 @@ init -2 python:
 
     def roadmap_can_teleport(node):
         if not node or not roadmap_should_show(node) or not node.get("teleportable", False):
+            return False
+        if not store.roadmap_dev_mode and kd_evolution_pending(node):
             return False
         label = node.get("label")
         if not label or not renpy.has_label(label):
@@ -2381,6 +2386,7 @@ label roadmap_perform_teleport:
 label before_main_menu:
     if getattr(persistent, "kd_roadmap_transfer", None):
         $ renpy.run(Start())
+    $ kd_evolution_refresh_catalog()
     return
 
 ################################################################################
@@ -2395,6 +2401,7 @@ screen roadmap_menu(focus_node_id=None, initial_zoom=None):
     default selected_node_id = roadmap_selected_or_latest(roadmap_selected_node)
     default map_zoom = initial_zoom if initial_zoom is not None else 0.78
     default map_filter = "all"
+    $ evolution_stats = kd_evolution_stats()
 
     $ visible_nodes = [node for node in ROADMAP_NODES if roadmap_is_timeline_node(node) and roadmap_should_show(node) and (map_filter == "all" or (map_filter == "day" and roadmap_is_day(node)) or (map_filter == "choice" and roadmap_is_divergence(node)) or (map_filter == "debate" and roadmap_is_major_event(node) and not roadmap_is_divergence(node)) or (map_filter == "ending" and roadmap_is_ending(node)))]
     $ map_w, map_h = roadmap_map_size(visible_nodes)
@@ -2436,7 +2443,7 @@ screen roadmap_menu(focus_node_id=None, initial_zoom=None):
                 xpos 26
                 ypos 10
                 style "roadmap_title_text"
-            text "Chronologie surveillée // Kami.observe(branches=true)":
+            text (kd_evo("sequences") + " %d/%d   •   " % evolution_stats[:2] + kd_evo("endings") + " %d/%d" % evolution_stats[2:]):
                 xpos 30
                 ypos 70
                 style "roadmap_meta_text"
@@ -2489,6 +2496,11 @@ screen roadmap_menu(focus_node_id=None, initial_zoom=None):
                         style "roadmap_filter_button"
                         selected map_filter == filter_key
                         action [SetScreenVariable("map_filter", filter_key), SetScreenVariable("selected_node_id", None), SetVariable("roadmap_selected_node", None)]
+
+            textbutton kd_evo("register"):
+                xpos 1135 ypos 154
+                style "roadmap_filter_button"
+                action Show("kd_evolution_register")
 
             hbox:
                 xpos 32
@@ -2648,6 +2660,8 @@ screen roadmap_node_details(node):
                     spacing 14
                     text roadmap_display_title(node) style "roadmap_details_title_text"
                     text roadmap_status_label(node) style "roadmap_status_text"
+                    if kd_evolution_pending(node) and not roadmap_dev_mode:
+                        text kd_evo("unreleased") style "roadmap_body_text"
                     add Solid("#3a9fca66") xsize 444 ysize 1
 
                     text roadmap_display_summary(node) style "roadmap_body_text"

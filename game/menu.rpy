@@ -350,6 +350,8 @@ screen main_menu():
                 textbutton _("CRÉDITS") style "kami_small_button" action ShowMenu("about")
                 textbutton _("QUITTER") style "kami_small_button" action Quit(confirm=True)
 
+    use kd_evolution_menu_panel
+
     # --- Bas de l'écran : signature institutionnelle --------------------------
     text "© CONCLAVE.ORBITAL — COMMANDEMENTS ENREGISTRÉS":
         style "kami_meta_text"

@@ -404,3 +404,17 @@ Le réveil J16 conserve son animation spécifique, le minijeu de réfutation et 
 | Distinction des deux Noam | Utilise le tag d'image existant `dg_noam` dans le face-à-face, sans nouvelle texture ; le double ligoté reste hors champ hors CG pour ne pas le représenter debout. | `game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy`, `game/images.rpy` | `show dg_noam fatigue at j21_dg_noam_approach(0.96)` |
 
 Le polissage conserve les choix, les fins, les déverrouillages et les animations spécifiques des révélations ; les quatre fins DLC conservent leurs écrans et leurs intitulés. Le nettoyage des effets (caméra, danger, lampe et volume) précède les écrans de fin. Aucun écran ni ressource ajoutés.
+
+
+## Édition évolutive — information publique
+
+| Écran / mécanique | Description | Source | Appel |
+|---|---|---|---|
+| Information premier lancement | Validation persistante et présentation des mises à jour gratuites / extensions payantes. | `game/kd_evolution.rpy` | `call screen kd_evolution_information(first_launch=True)` |
+| Registre des divergences | Conserve les résultats J3/J9/J12 indépendamment des variables de la route active ; ne débloque pas de téléportation. | `game/kd_evolution.rpy` | `$ kd_evolution_record("j03_trade")` |
+| Convergence transparente | Explique le passage à une autre chronologie et offre un retour au menu. | `game/unfinished_route_redirect.rpy` | `call screen kd_route_vote_convergence("j03_trade")` |
+| Statuts des choix | Distingue la publication future, le DLC et la disponibilité. | `game/critical_choice.rpy` | `menu (screen="critical_choice", cc_targets=...):` |
+| Informations du menu et registre | Affiche la nature évolutive du jeu, les divergences et les ajouts visibles depuis la visite précédente. | `game/kd_evolution.rpy` | `use kd_evolution_menu_panel` |
+| Statistiques du catalogue | Compte les nœuds jouables recensés et découverts ; exclut les ébauches et les DLC absents. | `game/kd_evolution.rpy` | `$ evolution_stats = kd_evolution_stats()` |
+
+Maintenance : retirer les IDs de `KD_EVOLUTION_PENDING_NODES` uniquement après validation de la route concernée ; ajouter les nouvelles divergences dans `KD_EVOLUTION_DIVERGENCES`. Les notifications reposent sur les nouveaux IDs du catalogue, pas sur une date promise. Les découvertes ne restaurent pas automatiquement un état narratif futur : la reprise via roadmap doit être configurée et testée séparément. Textes FR/EN/ZH/PT intégrés au dictionnaire KD_EVOLUTION_TEXT.

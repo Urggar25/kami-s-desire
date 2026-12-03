@@ -173,9 +173,9 @@ screen kd_dlc_qte_retry():
         padding (43, 36)
         vbox:
             spacing 22
-            text "UNE AUTRE ISSUE EXISTE" size 39 color "#F4FCFF" xalign 0.5
-            text "Cette issue mène à une autre branche, comprise dans « L’Origine ». Vous pouvez recommencer cette séquence pour découvrir la fin gratuite." size 25 color "#D6EAF4"
-            textbutton "RECOMMENCER LA SÉQUENCE" action Return() xalign 0.5
+            text kd_evo("retry_title") size 39 color "#F4FCFF" xalign 0.5
+            text kd_evo("retry_body") size 25 color "#D6EAF4"
+            textbutton kd_evo("retry") action Return() xalign 0.5
 
 screen kd_dlc_extend_j20():
     modal True

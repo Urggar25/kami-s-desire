@@ -1227,7 +1227,8 @@ label _12_0_1_1_APRES_EXPLOSION:
     call end_day("13", sleeping=True) from _call_end_day_12_0_1_1
     # L'autre branche J13 n'a pas encore de scénario.
     if getattr(store, "j12011_wire_result", "security") != "security":
-        call screen kd_route_vote_convergence
+        $ kd_evolution_record("j12_debate")
+        call screen kd_route_vote_convergence("j12_debate")
     jump _13_0_1_1_0_REVEIL_CHAMBRE
 
     # Durée : 1m35

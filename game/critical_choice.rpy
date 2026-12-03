@@ -72,6 +72,15 @@ init python:
             spec = {"label": spec}
         return cc_option_status(spec.get("label"), spec.get("pack")), spec.get("pack")
 
+    def cc_public_status(status, pack):
+        if status in ("coming_soon", "unreleased"):
+            return kd_evo("upcoming")
+        if status == "dlc":
+            return kd_evo("dlc")
+        if pack == "doppelganger_routes":
+            return kd_evo("installed")
+        return kd_evo("available")
+
     def cc_positions(n):
         return CC_LAYOUT.get(n, CC_LAYOUT[2])
 
@@ -257,12 +266,19 @@ screen critical_choice(items, noam_expr="reflexion", cc_targets=None, cc_prompt=
             at cc_panel_in(0.15 + idx * 0.08)
             text i.caption:
                 style "cc_option_text"
-                align (0.5, 0.5)
+                align (0.5, 0.39)
+                size 32
                 color ("#758493" if _cc_locked else "#D6F2FF")
                 hover_color ("#758493" if _cc_locked else "#06131F")
             if _cc_locked:
                 add CC_DIR + "/lock.svg":
                     xpos 16 yalign 0.5 xysize (37, 43)
+            text cc_public_status(_cc_status, _cc_pack):
+                font "fonts/Rajdhani-SemiBold.ttf"
+                size 20
+                color ("#D2AD72" if _cc_status == "dlc" else ("#A8BAC7" if _cc_locked else "#8ADFF2"))
+                hover_color ("#D2AD72" if _cc_locked else "#06131F")
+                xalign 0.5 yalign 0.92
 
     # Cartes narratives compactes. Deux colonnes strictes, sans collision
     # avec la silhouette centrale ni l'interface de confirmation.
@@ -297,18 +313,18 @@ screen critical_choice(items, noam_expr="reflexion", cc_targets=None, cc_prompt=
                 # Hiérarchie lisible : titre, chiffres, image, une seule accroche.
                 if _locked:
                     add CC_DIR + "/lock.svg" xpos 22 ypos 19 xsize 35 ysize 40
-                    text "STORY PACK : ???" xpos 72 ypos 16:
+                    text cc_public_status(_status, _pack) xpos 72 ypos 16:
                         font "fonts/Rajdhani-SemiBold.ttf"
                         size 32 color "#B8C0CC"
-                    text "NON ANNONCÉ" xpos 72 ypos 53:
+                    text (kd_evo("paid") if _status == "dlc" else kd_evo("no_date")) xpos 72 ypos 53:
                         font "fonts/Rajdhani-SemiBold.ttf"
                         size 21 color "#A5B0BB"
                 else:
                     add Solid("#66DBF0") xpos 25 ypos 27 xsize 21 ysize 21
-                    text ("STORY PACK : " + CC_STORY_PACKS.get(_pack, {}).get("title", "À VENIR")).upper() xpos 70 ypos 16:
+                    text cc_public_status(_status, _pack) xpos 70 ypos 16:
                         font "fonts/Rajdhani-SemiBold.ttf"
                         size 31 color "#F3FCFF"
-                    text ("JOURS 5–30     •     7 FINS" if _pack == "origine" else "CONTENU ADDITIONNEL") xpos 70 ypos 53:
+                    text (kd_evo("content") if _pack == "origine" else kd_evo("installed")) xpos 70 ypos 53:
                         font "fonts/Rajdhani-SemiBold.ttf"
                         size 22 color "#8BE3F3"
                 add Solid(_card_border + "80") xpos 20 ypos 87 xsize 500 ysize 2

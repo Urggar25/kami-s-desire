@@ -964,6 +964,9 @@ label splashscreen:
     scene black
     with Dissolve(1.0)
 
+    if not persistent.kd_evolution_ack:
+        call screen kd_evolution_information(first_launch=True)
+
     return
 
 label patreon_ending:
