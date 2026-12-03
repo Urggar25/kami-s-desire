@@ -865,7 +865,7 @@ label _7_0_1_APRES_MIDI_TOMAS_CANON:
     $ showGroup([("tomas", "inquiet", 0.30), ("noam", "neutre", 0.70)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("tomas", "noam", duration=.32)
-    "Tomas connecte sa tablette à la console."
+    "Tomas connecte sa tablette à la console. L'heure s'affiche dans un coin de l'écran : il est 14 h 52."
     tomas reflechit "J'ai pris l'habitude de regarder les registres de sanctions. À Archive, j'avais accès à beaucoup de documents sur l'ancien monde, mais les chiffres de l'époque ne sont pas toujours comparables aux nôtres. Je voulais voir ce qu'il était possible de reconstituer sur cette dernière année."
     noam "Les sanctions ? Tu passes ton temps libre à compter des morts ?"
     $ kd_direct.shot("medium", "tomas", hold=0)
@@ -963,6 +963,9 @@ label _7_0_1_SOIREE_TENSION_LEGERE:
     iris colere "Attends ! C'est Noam qui m'a déconcentrée !"
     noam "Tu viens de dire à voix haute ce que t'avais dans les mains !"
     julian "Je vous remercie, Iris. Je n'avais encore jamais vu quelqu'un annoncer lui-même sa stratégie à ses adversaires."
+    iris agace "T'as toujours été aussi insupportable quand tu gagnes."
+    julian "Toujours ?"
+    iris "Depuis qu'on est ici, oui. Bon, tu mélanges ou je le fais ?"
     "Iris pousse le tas vers moi, puis le reprend."
     iris "Redistribue. Je veux rejouer."
     $ kd_direct.shot("reaction", "elias", hold=0)
