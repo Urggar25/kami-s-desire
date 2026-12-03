@@ -165,9 +165,9 @@ label _9_0_1_CONCLAVE_ANNONCE:
     # La diffusion est fermée avant le retour au plan collectif.
     play music "music/bgm_world_decline.mp3" fadein 1.0
     $ showGroup([
-        ("tomas", "inquiet", 0.10), ("lysa", "blase", 0.27),
-        ("ryn", "fatigue", 0.43), ("sael", "inquiet", 0.57),
-        ("noam", "inquiet", 0.73), ("kael", "fatigue", 0.90), ("julian", "sourire"), ("mara", "neutre"), ("iris", "inquiet"),
+        ("tomas", "inquiet"), ("lysa", "blase"),
+        ("ryn", "fatigue"), ("sael", "inquiet"),
+        ("noam", "inquiet"), ("kael", "fatigue"), ("julian", "sourire"), ("mara", "neutre"), ("iris", "inquiet"),
     ])
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.shot("wide", hold=0)
@@ -360,7 +360,7 @@ label _9_0_1_CONCLAVE_DEBAT_PARTIE_2:
     sael determine "Non. S'il s'agit de Kami, tu ne feras qu'aggraver les choses."
     ryn colere "Et toi, tu voudrais qu'on attende ?!"
     sael neutre "Je voudrais que tu me laisses finir une phrase."
-    play sound sfx_thud volume .4
+    play sound "audio/sfx_thud.mp3" volume .4
     $ kd_direct.react("ryn","anger")
     "Ryn ouvre la bouche, se ravise, puis frappe le dossier de sa chaise."
     noam reflechit "Certains nous ont entendus. C'est déjà ça."

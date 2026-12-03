@@ -742,7 +742,7 @@ label _7_0_1_REVEIL_CHAMBRE:
     "Elle en prend un elle aussi. Je m'assieds sur la caisse vide."
     $ kd_direct.shot("medium", "nyra", hold=0)
     nyra "Pas celle-là !"
-    play sound sfx_thud volume .5
+    play sound "audio/sfx_thud.mp3" volume .5
     with vpunch
     "Trop tard. Le carton s'écrase sous moi."
     $ kd_direct.shot("reaction", "noam", hold=0)
@@ -827,8 +827,8 @@ label _7_0_1_CAFETERIA_ARRIVEE:
     iris "Tu aurais pu me le dire !"
     kael "Je n'avais rien de fiable à te donner."
     iris "Tu m'envoies ce que tu as, même si c'est incomplet. Je vais regarder depuis l'infirmerie."
-    $ kd_direct.leave("iris", fast=True)
     "Elle se lève. Elen écarte son verre pour la laisser passer."
+    $ kd_direct.leave("iris", fast=True)
     "Kael se lève avec sa tablette branchée à une batterie externe."
     elias "Kael, t'as même pas fini ton pain. Tu veux que je te garde le reste ?"
     kael "Je vais l'emporter, merci."
@@ -1031,8 +1031,8 @@ label _7_0_1_FIN_JOURNEE:
     "Elle dépose l'assiette près de la porte."
     elen "Au moins, s'il a faim, il aura quelque chose."
     noam "Je crois que c'est une bonne idée."
-    $ kd_direct.end()
     $ kd_direct.leave("elen", fast=True)
+    $ kd_direct.end()
     $ hideGroup()
     "On se sépare devant les chambres."
     "Ma tablette vibre. Tomas m'a envoyé un message."
@@ -1048,7 +1048,7 @@ label _7_0_1_FIN_JOURNEE:
     noam surpris "Hein ?"
     pause .3
     "Le dessin de Juliette n'est plus à côté du cadre."
-    play sound sfx_thud volume .25
+    play sound "audio/sfx_thud.mp3" volume .25
     "Je soulève le cadre, puis la tablette. Je vide le tiroir."
     noam "Non, attends... Je l'ai pas rangé là."
     "Ce matin, je l'ai déplacé pour récupérer ma chaussette. Je l'ai remis à sa place. J'en suis sûr."

@@ -179,7 +179,7 @@ label _8_PNC_TIROIR:
 
     $ pnc_flags["tiroir"] = True
     scene chambre1 at adaptive_fullscreen, kd_cg_frame(0.7,0.65,1.0,1.1,1.4) with dissolve
-    play sound sfx_thud volume .25
+    play sound "audio/sfx_thud.mp3" volume .25
     "Je tire sur le tiroir qui coince. J'avais rangé ma chaussette dedans hier en rentrant, et c'est à ce moment-là que j'ai commencé à chercher la feuille."
     think "J'étais déjà inquiet de ne plus la voir. Je ne l'ai donc pas rangée ici en même temps que mes affaires."
     "Je referme le tiroir. Cette fois, je suis sûr de ce souvenir."
@@ -510,7 +510,7 @@ label _8_0_1_APRES_MIDI_KAEL_CRISE:
     kael colere "Ça fait trois heures que j'entends les mêmes choses ! On me demande si j'ai vérifié mes poches, si j'ai regardé sous le lit, si j'ai pas confondu avec un autre jour. J'ai beau expliquer où je la range, personne ne m'écoute."
     $ kd_direct.two_shot("lysa", "kael", duration=.32)
     lysa neutre "Je t'écoute. Tu veux retrouver ta photo, et on va essayer de t'aider. Assieds-toi un peu, tu es essoufflé."
-    play sound sfx_thud volume .4
+    play sound "audio/sfx_thud.mp3" volume .4
     $ kd_direct.react("kael", "anger")
     "Kael repousse la chaise sans s'asseoir."
     kael "Je ne veux pas m'asseoir, je veux qu'on me dise ce qui s'est passé dans ma chambre. Si quelqu'un y est entré, j'ai besoin de savoir qui c'est."
