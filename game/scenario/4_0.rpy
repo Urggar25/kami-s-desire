@@ -98,7 +98,7 @@ label _4_0_REVEIL_CHAMBRE:
     think "Elle soutenait que les bras, c'était pour que je puisse lui attraper des choses sur les étagères. Et que la tête... non, elle n'avait pas voulu expliquer la tête."
     "Je me souviens lui avoir demandé pourquoi j'avais six doigts à une main."
     think "« C'est pour les jours où t'en perds un. » Elle avait répondu ça sans même lever les yeux de ses feutres."
-    "Je lisse un coin de la feuille. Il reste une toute petite tache violette près de mon épaule."
+    "Je lisse un coin de la feuille. Il reste une toute petite tache violette près de mon épaule. Au verso, elle s'est dessinée avec sa peluche. Elle avait insisté pour que je garde les deux dessins sur la même feuille."
     think "Je me demande ce qu'elle dessine en ce moment."
     "Je repose le dessin bien à plat, loin du bord du bureau. Pas question de le laisser tomber derrière un meuble."
 
