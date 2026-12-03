@@ -900,6 +900,9 @@ label _18_0_1_1_CAFETERIA_MIDI:
 
     $ kd_direct.shot("wide", hold=0)
     "Personne ne lui donne vraiment raison. Elen reprend sa tablette et Ryn finit son repas sans la regarder."
+    elen "Moi, j'irai pas voter cet après-midi. Désolée, Nyra."
+    ryn "Moi non plus."
+    nyra "Très bien. Je ne déposerai pas un bulletin toute seule au nom de tout le monde. Mais ne venez pas me dire demain que personne ne vous avait prévenus."
 
     "Je profite du moment pour regarder autour de moi."
 
@@ -1186,6 +1189,38 @@ label _18_0_1_1_OBSERVATION_ARRIVEE:
     $ hideGroup()
     $ kd_polish_reset()
     $ cam_reset(t=0.0)
+
+    play sound sfx_beep
+    show screen kami_broadcast_ui
+    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins."
+    $ bc_show("lysa", "blase")
+    lysa "Elle va vraiment continuer comme si de rien n'était ?"
+    $ bc_hide()
+    hide screen kami_broadcast_ui
+    scene bg_observation at adaptive_fullscreen with dissolve
+    $ showGroup([("noam", "neutre", .25), ("lysa", "blase", .75)])
+    "Je laisse ma tablette sur mes genoux sans l'ouvrir. Lysa ne touche pas à la sienne non plus."
+    "Un peu plus tard, la sonnerie retentit de nouveau."
+    $ hideGroup()
+    show screen kami_broadcast_ui
+    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami "Le scrutin est clos. Aucun suffrage exprimé. L'amendement n'est donc pas adopté."
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami "Puisque vous maintenez votre mouvement de protestation, aucun autre scrutin n'est programmé avant le jour vingt-et-un. Si vous ne reprenez pas vos fonctions d'ici là, la navette viendra vous chercher à la place du ravitaillement."
+    $ bc_show("noam", "inquiet")
+    noam "Donc... on part vraiment dans trois jours ?"
+    $ bc_hide()
+    kami "À vous de voir, Noam. La condition n'a pas changé."
+    hide screen kami_broadcast_ui
+    scene bg_observation at adaptive_fullscreen with dissolve
+    $ showGroup([("noam", "inquiet", .25), ("lysa", "blase", .75)])
+    lysa "Bon. Au moins, maintenant, elle sait qu'on bluffait pas."
+    "Je regarde la Terre derrière la vitre. Je suis moins certain qu'elle que ce soit une bonne nouvelle."
+    $ hideGroup()
+    $ kd_polish_reset()
+    $ cam_reset(t=0.0)
+    # Durée additionnelle : environ 1 min.
     call START_FREE_TIME("_18_0_1_1_SOIR_CHAMBRE", start_corridor="cafeteria") from _call_START_FREE_TIME_J18
 
 
