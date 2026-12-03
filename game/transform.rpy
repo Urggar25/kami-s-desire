@@ -662,13 +662,14 @@ init python:
         viewport_h = bh + 2 * margin
 
         portrait = character_image(store.broadcast_char, store.broadcast_expr)
+        dx, dy, dz = kd_bc_offset()
 
         d = Viewport(
             child=Transform(
                 portrait,
-                xpos=store.broadcast_px + margin,   # offset pour centrer dans le grand viewport
-                ypos=store.broadcast_py + margin,
-                zoom=store.broadcast_pz
+                xpos=store.broadcast_px + margin + dx,   # offset pour centrer dans le grand viewport
+                ypos=store.broadcast_py + margin + dy,
+                zoom=store.broadcast_pz + dz
             ),
             xmaximum=viewport_w,
             ymaximum=viewport_h,
@@ -679,11 +680,12 @@ init python:
         # On ne garde que la zone centrale → cadre exact 460x600
         d = Crop((margin, margin, bw, bh), d)
 
-        return d, 0
+        return d, 0.04
 
 # --- Python helpers ---
 init python:
-    def bc_show(char_name, expr="neutre", px=None, py=None, pz=None):
+    def bc_show(char_name, expr="neutre", px=None, py=None, pz=None, reaction=None):
+        store.kd_bc_motion = None
         store.broadcast_on = True
         store.broadcast_char = char_name
         store.broadcast_expr = expr
@@ -694,17 +696,23 @@ init python:
         store.broadcast_px = -130
         store.broadcast_py = -10
         store.broadcast_pz = 1.18
+        if reaction is None:
+            reaction = {"colere":"anger", "colere2":"anger", "peur":"recoil", "panique":"shock", "surpris":"surprise", "choque":"shock", "gene":"hesitate"}.get(expr)
+        if reaction:
+            kd_bc_react(reaction)
 
         renpy.restart_interaction()
 
     def bc_hide():
         # On garde l'écran Kami, on enlève juste le portrait.
         store.broadcast_char = None
+        store.kd_bc_motion = None
         renpy.restart_interaction()
 
     def bc_off():
         store.broadcast_on = False
         store.broadcast_char = None
+        store.kd_bc_motion = None
         renpy.restart_interaction()
 
     def kd_auto_broadcast_begin(tag):

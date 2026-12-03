@@ -26,7 +26,11 @@ init -2 python:
     # Étalonnage automatique des décors selon la période narrative.
     # La matrice est recalculée par les DynamicDisplayable : un changement de
     # current_period met donc aussi à jour un décor déjà affiché.
-    def automatic_scene_lighting_matrix(period=None):
+    def automatic_scene_lighting_matrix(period=None, st=0.0):
+        if period is None:
+            override = kd_light_matrix(st)
+            if override is not None:
+                return override
         value = period if period is not None else getattr(store, "current_period", "Matin")
         key = str(value or "").strip().lower()
         key = key.replace("è", "e").replace("é", "e").replace("ê", "e")
@@ -40,18 +44,18 @@ init -2 python:
         # Matin, fin de matinée et valeur de repli : lumière douce et chaude.
         return TintMatrix("#fff8ed") * SaturationMatrix(1.02) * BrightnessMatrix(0.025)
 
-    def automatic_scene_lighting(displayable):
-        return Transform(displayable, matrixcolor=automatic_scene_lighting_matrix())
+    def automatic_scene_lighting(displayable, st=0.0):
+        return Transform(displayable, matrixcolor=automatic_scene_lighting_matrix(st=st))
 
     def automatic_scene_lighting_dynamic(st, at, displayable):
-        return automatic_scene_lighting(displayable), 0.20
+        return automatic_scene_lighting(displayable, st), 0.12
 
     def automatic_scene_image_dynamic(st, at, path):
         image = _room_image_cache.get(path)
         if image is None:
             image = Image(path)
             _room_image_cache[path] = image
-        return automatic_scene_lighting(image), 0.20
+        return automatic_scene_lighting(image, st), 0.12
 
     def chambre_iris_scene_dynamic(st, at):
         scene_path = "images/background/scene/bg_chambre_iris.png"
@@ -60,7 +64,7 @@ init -2 python:
             overlays = ("images/background/interact/chambre_iris/deco_lit_anya.png",)
 
         scene = room_scene_composited_frame(scene_path, overlays)
-        return automatic_scene_lighting(scene), 0.20
+        return automatic_scene_lighting(scene, st), 0.12
 
     def infirmerie2_scene_dynamic(st, at):
         scene_path = "images/background/scene/infirmerie2.png"
@@ -69,7 +73,7 @@ init -2 python:
             overlays = ("images/background/interact/infirmerie/infirmerie2/deco_lit_anya.png",)
 
         scene = room_scene_composited_frame(scene_path, overlays)
-        return automatic_scene_lighting(scene), 0.20
+        return automatic_scene_lighting(scene, st), 0.12
 
     def room_scene_find_asset(stem):
         for ext in ROOM_SCENE_EXTENSIONS:
@@ -243,7 +247,7 @@ init -2 python:
             return automatic_scene_lighting(Solid("#000")), 1.0
         overlays = room_scene_visual_overlay_paths(room_name)
         if len(frames) == 1:
-            return automatic_scene_lighting(room_scene_composited_frame(frames[0], overlays)), 0.20
+            return automatic_scene_lighting(room_scene_composited_frame(frames[0], overlays), st), 0.12
 
         step = ROOM_SCENE_ANIM_HOLD + ROOM_SCENE_ANIM_FADE
         frame_index = int(st / step) % len(frames)
@@ -251,7 +255,7 @@ init -2 python:
 
         if phase < ROOM_SCENE_ANIM_HOLD:
             current = room_scene_composited_frame(frames[frame_index], overlays)
-            return automatic_scene_lighting(current), min(0.20, max(0.05, ROOM_SCENE_ANIM_HOLD - phase))
+            return automatic_scene_lighting(current, st), min(0.20, max(0.05, ROOM_SCENE_ANIM_HOLD - phase))
 
         next_index = (frame_index + 1) % len(frames)
         alpha = min(1.0, max(0.0, (phase - ROOM_SCENE_ANIM_HOLD) / ROOM_SCENE_ANIM_FADE))
@@ -259,7 +263,7 @@ init -2 python:
         following = room_scene_composited_frame(frames[next_index], overlays)
         size = room_scene_native_size(frames[frame_index])
         crossfade = room_scene_crossfade_displayable(current, following, alpha, size)
-        return automatic_scene_lighting(crossfade), 0.03
+        return automatic_scene_lighting(crossfade, st), 0.03
 
     def room_scene_displayable(room_name):
         return DynamicDisplayable(room_scene_dynamic, room_name)

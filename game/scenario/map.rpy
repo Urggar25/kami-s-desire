@@ -771,17 +771,22 @@ label PLAY_DOOR_OPEN(next_background=None, heat_cafeteria_corridor=False):
     else:
         scene black
 
-    play sound "audio/sfx_door.mp3"
+    $ _kd_door_a, _kd_door_b, _kd_door_c, _kd_door_volume = kd_door_timing()
+    if _kd_door_volume > 0:
+        play sound "audio/sfx_door.mp3" volume _kd_door_volume
 
     show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte1.png") as door_open_fg at adaptive_fullscreen
     with None
-    $ renpy.pause(0.18, hard=True)
+    if _kd_door_a > 0:
+        $ renpy.pause(_kd_door_a, hard=True)
 
     show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte2.png") as door_open_fg at adaptive_fullscreen
-    $ renpy.pause(0.18, hard=True)
+    if _kd_door_b > 0:
+        $ renpy.pause(_kd_door_b, hard=True)
 
     show expression automatic_scene_lighting("images/background/interact/animation/door_open/porte3.png") as door_open_fg at adaptive_fullscreen
-    $ renpy.pause(0.42, hard=True)
+    if _kd_door_c > 0:
+        $ renpy.pause(_kd_door_c, hard=True)
 
     hide door_open_fg with Dissolve(0.14)
     return

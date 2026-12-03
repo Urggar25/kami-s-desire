@@ -836,6 +836,7 @@ init python:
             if event == "begin" and interact:
                 kd_auto_broadcast_begin(tag)
                 kd_play_queued_character_motion(tag)
+                kd_listener_on_line(tag)
             elif event == "end" and interact:
                 kd_auto_broadcast_end(tag)
 

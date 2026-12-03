@@ -178,6 +178,7 @@ init python:
                 kd_direct_refresh_focus()
 
         def end(self,restore=True):
+            store.kd_silent_reaction = None
             if not store.kd_direction_active:
                 return
             same_scene = cinema_scene_signature()==store.kd_direction_signature

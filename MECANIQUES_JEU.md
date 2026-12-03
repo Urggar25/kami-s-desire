@@ -354,3 +354,17 @@ Le score `kd_tomas_trial_successes` module les prises de parole ; il ne verrouil
 | Recherche de Nyra (J28) | Exploration des couloirs natifs et de trois salles, suivi de la progression, messagerie et découverte à la porte ; sans points d’action ni nouveau choix majeur. | `game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy` | `show screen kd_tomas_search_hint` |
 
 Le J29 de la branche Sael réexamine obligatoirement la déposition et la fiche originale de remise du matériel. La découverte d’une contradiction ne prouve pas à elle seule l’identité de l’assassin ; les documents et la rectification sont conservés pour le retour. Les deux autres fins conservent leur bifurcation unique lors de la libération de Nyra et leur destination respectivement vaisseau pirate / Keyper. Aucun asset graphique ni audio ajouté.
+
+
+## Polissage cinématographique J4–J6
+
+| Nom | Description | Fichier source | Exemple |
+|---|---|---|---|
+| Cadrage de CG | Zoom ancré sur une illustration existante. | `game/motion_design/kd_scene_polish.rpy` | `scene bg_cg036 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.08,2.8)` |
+| Lumière contextuelle | Nuit, fête, panne pulsée, secours; limitée à la journée et période, sans teinter le HUD. | `game/motion_design/kd_scene_polish.rpy`, `game/scene_backgrounds.rpy` | `$ kd_set_light("emergency")` puis `$ kd_set_light()` |
+| Portrait interlocuteur animé | Réaction ponctuelle du portrait bc_show selon expression. | `game/transform.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ bc_show("iris", "colere", reaction="anger")` |
+| Porte contextuelle | Adapte son et durée à l'ambiance et aux états sensoriels. | `game/scenario/map.rpy` | `call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre")` |
+| États sensoriels | Flou décroissant, dérive d'ivresse, douleur sur décor ou CG. | `game/motion_design/kd_scene_polish.rpy` | `scene couloir_cafeteria at adaptive_fullscreen, kd_sensory_drift()` |
+| Glitch portrait Kami | Déplacements/variations d'opacité du calque transparent de Kami uniquement, niveaux 0 à 4. | `game/kami_diffusion.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ kd_set_kami_glitch(3)` puis `$ kd_set_kami_glitch(0)` |
+| Réaction silencieuse | Mouvement discret chez un auditeur visible à la prochaine réplique indiquée. | `game/motion_design/kd_scene_polish.rpy`, `game/script.rpy` | `$ kd_listen("ryn", "sael", "suspicion")` |
+| Réinitialisation | Efface les états locaux de polissage. | `game/motion_design/kd_scene_polish.rpy` | `$ kd_polish_reset()` |

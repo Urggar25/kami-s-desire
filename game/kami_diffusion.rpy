@@ -107,18 +107,18 @@ init -3 python:
         return Transform(_kami_diffusion_fullscreen(path),
                          matrixcolor=TintMatrix("#6ce8fa"))
 
-    def _kami_diffusion_composite(fond, main, gene=None, anim=None):
-        key = ("crt_frame_tinted_v3", fond, main, gene, anim,
+    def _kami_diffusion_composite(fond, main, gene=None, anim=None, pose=(0, 0, 1.0)):
+        key = ("crt_frame_tinted_v4", fond, main, gene, anim, pose,
                config.screen_width, config.screen_height)
         cached = _kami_diffusion_cache.get(key)
         if cached is not None:
             return cached
         children = [_kami_diffusion_fullscreen(fond)]
+        dx, dy, opacity = pose
         for path in (main, gene, anim):
             if path:
-                children.append(_kami_diffusion_ghost(path))
-                # Traitement colorimétrique cyan sur Kami, sans contaminer le cadre.
-                children.append(_kami_diffusion_tinted(path))
+                children.append(Transform(_kami_diffusion_ghost(path), xoffset=dx, yoffset=dy, alpha=opacity))
+                children.append(Transform(_kami_diffusion_tinted(path), xoffset=dx, yoffset=dy, alpha=opacity))
         # Le traitement de l'écran passe PAR-DESSUS les personnages.
         children.append(_kami_screen_fx())
         result = Fixed(*children,
@@ -182,7 +182,7 @@ init -3 python:
                 ))
         # Le balayage est séparé des compositions en cache : animation
         # continue même pendant une pause, sans refaire les 100 scanlines.
-        surface = Fixed(_kami_diffusion_composite(fond, main, gene, anim),
+        surface = Fixed(_kami_diffusion_composite(fond, main, gene, anim, kd_kami_glitch_pose(st)),
                         _kami_diffusion_scan_sweep(st),
                         xysize=(config.screen_width, config.screen_height))
         return surface, 0.06
