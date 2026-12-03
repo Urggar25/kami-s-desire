@@ -111,6 +111,9 @@ init python:
         return base_name in persistent.gallery_unlocked_bases
 
     def gallery_displayable(path):
+        # La galerie affiche la même archive recadrée que le scénario du J15.
+        if path.replace("\\", "/").endswith("/bg_cg041.png"):
+            return "bg_cg041"
         lowered = path.lower()
         if lowered.endswith((".mp4", ".webm", ".avi")):
             return Movie(
@@ -127,6 +130,8 @@ init python:
         for sprite in sprites:
             lowered = sprite.lower()
             if lowered.endswith((".png", ".jpg", ".jpeg", ".webp")):
+                if sprite.replace("\\", "/").endswith("/bg_cg041.png"):
+                    return "bg_cg041"
                 return sprite
         return sprites[0] if sprites else None
 
