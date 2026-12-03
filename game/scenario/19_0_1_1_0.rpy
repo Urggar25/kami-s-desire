@@ -851,7 +851,7 @@ label _19_0_1_1_CADAVRE:
     scene bg_salle_goumi_cachee at adaptive_fullscreen with creep_diss
     stop music fadeout .45
 
-    "Mes pieds touchent le sol de la salle de maintenance."
+    "Mes pieds touchent le sol de la salle des Goumi."
 
     "Je garde la lampe braquée devant moi."
 
