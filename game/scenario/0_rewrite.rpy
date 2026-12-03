@@ -534,7 +534,7 @@ label d0_memory_noam:
     $ d0_noam_memory_expression = "reflexion"
     show screen d0_noam_memory_character
     $ renpy.pause(0.8, hard=True)
-    noam reflexion "Je m'appelle Noam. J'ai vingt an. Je vis dans le district Harmonie, avec ma mère et ma petite sœur... Juliette."
+    noam reflexion "Je m'appelle Noam. J'ai dix-neuf ans. Je vis dans le district Harmonie, avec ma mère et ma petite sœur... Juliette."
     $ d0_noam_memory_expression = "sourire"
     noam sourire "Juliette... Je me souviens de sa voix. Elle passe son temps à me rappeler des choses que j'aurais dû faire tout seul."
     hide screen d0_noam_memory_character
