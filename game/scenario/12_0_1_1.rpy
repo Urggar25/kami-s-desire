@@ -585,7 +585,7 @@ label _12_0_1_1_ATTENTE_VOTE:
     elen inquiet "Même quand on parle... Hier, j'étais dans ma chambre et je me suis surprise à chuchoter. J'étais toute seule, en plus."
     $ unlock_dossier_arg("p4_intimite")
     $ kd_direct.shot("medium", "iris", hold=0)
-    iris reflechit "Ce que j'aimerais bien savoir, c'est si Kami détecte quand on utilise un brouilleur. Elle perd les images, d'accord, mais est-ce qu'elle sait exactement à quel moment ça arrive ?"
+    iris reflechit "Ce que j'aimerais bien savoir, c'est si Kami détecte quand on utilise un brouilleur. Elle ne reçoit plus les images en direct, d'accord, mais est-ce qu'elle sait exactement à quel moment ça arrive ?"
     mara agace "Iris, qu'est-ce que ça change pour ma salle de bain ?"
     iris desaccord "Bah, si elle peut repérer l'appareil, c'est pas la même chose que de disparaître complètement de son réseau."
     elias reflechit "Pour les images, on sait déjà qu'il y a un délai. On l'a vu avec Kael."
