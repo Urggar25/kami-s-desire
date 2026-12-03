@@ -27,7 +27,7 @@ init -2 python:
     # La matrice est recalculée par les DynamicDisplayable : un changement de
     # current_period met donc aussi à jour un décor déjà affiché.
     def automatic_scene_lighting_matrix(period=None, st=0.0):
-        if period is None:
+        if period is None and "kd_light_matrix" in globals():
             override = kd_light_matrix(st)
             if override is not None:
                 return override

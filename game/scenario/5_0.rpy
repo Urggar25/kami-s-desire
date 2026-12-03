@@ -1356,11 +1356,11 @@ label _5_0_NUIT_ECOUTER:
         "Les pas s'éloignent dans le couloir. Un peu plus loin, deux voix de femmes me parviennent, étouffées par la porte."
         nyra "Au fait, Iris, tu connaissais déjà Julian avant d'arriver ici ?"
         iris "Qui, Julian ?"
-            play sound sfx_door volume 0.25
+        play sound sfx_door volume 0.25
         "Une porte coulisse quelque part. Je perds la réponse d'Iris."
         nyra "Il parle beaucoup de Nexus. Je me demandais si vous aviez fréquenté les mêmes personnes."
         iris "Non, enfin... pas vraiment. Il était surtout..."
-            play sound "audio/sfx_creak.mp3" volume 0.35
+        play sound "audio/sfx_creak.mp3" volume 0.35
         "Un chariot passe en grinçant. La fin de sa phrase disparaît sous le bruit des roues."
         nyra "Je vois. Il ne t'en a jamais parlé, alors."
         iris "Pourquoi ?"

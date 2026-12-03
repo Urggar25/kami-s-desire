@@ -49,7 +49,7 @@ init python:
             mode, getattr(store, "current_day", None), getattr(store, "current_period", None))
 
     def kd_light_mode():
-        value = store.kd_light_override
+        value = getattr(store, "kd_light_override", None)
         if value and value[1:] == (getattr(store, "current_day", None), getattr(store, "current_period", None)):
             return value[0]
         return None
@@ -73,7 +73,7 @@ init python:
             mode, getattr(store, "current_day", None), getattr(store, "current_period", None))
 
     def kd_sensory_mode():
-        v = store.kd_sensory_override
+        v = getattr(store, "kd_sensory_override", None)
         if v and v[1:] == (getattr(store, "current_day", None), getattr(store, "current_period", None)):
             return v[0]
         return None
@@ -94,9 +94,9 @@ init python:
         store.kd_kami_glitch_day = getattr(store, "current_day", None)
 
     def kd_kami_glitch_pose(st):
-        if renpy.is_skipping() or store.kd_kami_glitch_day != getattr(store, "current_day", None):
+        if renpy.is_skipping() or getattr(store, "kd_kami_glitch_day", None) != getattr(store, "current_day", None):
             return (0, 0, 1.0)
-        level = store.kd_kami_glitch_level
+        level = getattr(store, "kd_kami_glitch_level", 0)
         if level <= 0:
             return (0, 0, 1.0)
         period = (0, 4.0, 2.7, 1.8, 1.25)[level]
@@ -119,8 +119,8 @@ init python:
     def kd_bc_offset():
         import time
         import math
-        age = time.time() - store.kd_bc_motion_started
-        if renpy.is_skipping() or not (0 <= age < .48) or not store.kd_bc_motion:
+        age = time.time() - getattr(store, "kd_bc_motion_started", 0.0)
+        if renpy.is_skipping() or not (0 <= age < .48) or not getattr(store, "kd_bc_motion", None):
             return (0, 0, 0.0)
         decay = max(0.0, 1.0-age/.48)
         reaction = store.kd_bc_motion
@@ -134,7 +134,7 @@ init python:
         store.kd_silent_reaction = (speaker, listener, reaction, cinema_scene_signature())
 
     def kd_listener_on_line(tag):
-        cue = store.kd_silent_reaction
+        cue = getattr(store, "kd_silent_reaction", None)
         if cue is None:
             return
         store.kd_silent_reaction = None
