@@ -1091,7 +1091,7 @@ label _18_0_1_1_ELIAS_GRILLE:
     elias "Une ventilation, ça fait du bruit. Il y a de l'air qui circule, des vibrations dans les parois, parfois des changements de pression. C'est normal."
     noam "C'était plus un frottement. Comme si quelque chose se déplaçait."
     $ kd_direct.shot("medium", "elias", hold=0)
-    elias reflexion "Il doit y avoir des robots qui passent par ces conduits. Tu te souviens de celui qui a démonté tous les brouilleurs ? Il a bien fallu qu'il accède aux chambres d'une manière ou d'une autre."
+    elias reflexion "Il pourrait y avoir de petits robots d'entretien dans ces conduits. Pas forcément ceux qu'on voit dans les chambres : celui qui a démonté les brouilleurs est ressorti par la porte. Mais les petits pourraient passer ici."
     noam inquiet "Tu crois que c'est ce que j'ai entendu ?"
     elias "C'est possible. Mais si tu entends encore quelque chose, viens me chercher au lieu de démonter la grille. Je regarderai avec toi."
     noam "D'accord."
