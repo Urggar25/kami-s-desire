@@ -1055,7 +1055,7 @@ label _7_0_1_FIN_JOURNEE:
     "Je sors la boîte dans laquelle je l'avais transporté jusqu'au Conclave. Elle est vide."
     play music "music/bgm_low_tension.mp3" fadein 1.8
     think "Putain. Non."
-    "Je revois Juliette me faire répéter que je serais là pour son anniversaire. Elle avait insisté pour que je fasse attention au dessin pendant le voyage."
+    "Je revois Juliette me faire répéter que je serais là pour son anniversaire. Elle avait insisté pour que je fasse attention au dessin pendant le voyage. C'est bizarre, au réveil dans le caisson, je n'arrivais même pas à me souvenir de mon départ. Pourquoi est-ce que je me rappelle de ça maintenant ?"
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Je regarde sous le lit. Rien."
     noam inquiet "Qui est entré ici ?"
