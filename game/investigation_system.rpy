@@ -118,7 +118,7 @@ init python:
         },
         "cicatrice_juliette": {
             "category": "anomalies", "title": "DÉTAIL IMPOSSIBLE — CICATRICE",
-            "desc": "La copie montre la cicatrice de Juliette, détail absent du dessin original.",
+            "desc": "La copie du dessin que Juliette avait fait d'elle-même au verso de la feuille montre sa cicatrice, détail qu'elle avait choisi de ne pas représenter.",
             "day": "J13", "origin": "COMPARAISON DU DESSIN", "status": "INEXPLIQUÉ",
         },
         "video_kael": {
@@ -136,8 +136,8 @@ init python:
         "video_noam": {
             "manual_only": True,
             "category": "evenements", "title": "INTRUSION DANS LA CHAMBRE",
-            "desc": "À 02:14, une personne ayant l'apparence de Kael entre chez Noam et prend le dessin.",
-            "day": "J7–8", "origin": "ARCHIVES CAMÉRA", "status": "CONTRADICTION",
+            "desc": "À 14:52 le jour 7, alors que Noam est au canon avec Tomas, une personne ayant l'apparence de Kael entre chez Noam et prend le dessin.",
+            "day": "J7", "origin": "ARCHIVES CAMÉRA", "status": "CONTRADICTION",
         },
         "hyp_trou_memoire": {
             "manual_only": True,
@@ -744,7 +744,7 @@ screen investigation_video(sequence="kael_photo", background="bg_chambre", alarm
     default found = list(investigation_video_findings.get(sequence, []))
 
     $ total_frames = 24
-    $ timestamp = ("21:17:%02d" if sequence == "kael_photo" else "02:14:%02d") % frame_index
+    $ timestamp = ("21:17:%02d" if sequence == "kael_photo" else "14:52:%02d") % frame_index
     $ required = ["photo", "lips"] if sequence == "kael_photo" else ["entry", "drawing", "look"]
     $ complete = all(x in found for x in required)
 
