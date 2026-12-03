@@ -521,7 +521,8 @@ image bg_navette = "images/background/scene/bg_navette.png"
 
 # CG de révélation des jours 8 à 21, indexées automatiquement par la galerie.
 image bg_cg040 = "images/background/cg/bg_cg040.png"
-image bg_cg041 = "images/background/cg/bg_cg041.png"
+# Archive J15 : le recadrage exclut le lit et le personnage endormi de l'ancien visuel nocturne.
+image bg_cg041 = im.Scale(im.Crop("images/background/cg/bg_cg041.png", (430, 0, 840, 472)), 1672, 941)
 image bg_cg042 = "images/background/cg/bg_cg042.png"
 image bg_cg043 = "images/background/cg/bg_cg043.png"
 image bg_cg044 = "images/background/cg/bg_cg044.png"
