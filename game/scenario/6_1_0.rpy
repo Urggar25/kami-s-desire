@@ -24,6 +24,7 @@ transform j610_impact_flash:
 
 
 label _6_1_0_REVEIL_CHAMBRE:
+    $ kd_polish_reset()
 
     $ day_id = 6
     $ current_day = 6
@@ -375,10 +376,10 @@ label _6_1_0_RYN_SAEL:
 
     $ kd_direct.end()
     call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg036 at adaptive_fullscreen with dissolve
+    scene bg_cg036 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.08,2.8) with dissolve
     $ unlock_gallery_image("bg_cg036")
 
-    $ kd_queue_character_motion("ryn", "emphasis")
+    # Animation du cadrage de CG plutôt que mouvement de sprite absent.
     ryn colere "Cette proposition, c'est moi qui l'ai déposée."
 
     pause 0.5
@@ -388,9 +389,10 @@ label _6_1_0_RYN_SAEL:
     ryn determine "C'est moi qui ai demandé qu'on puisse traverser les frontières. Pas Tomas. Pas Noam. Moi."
     ryn colere "J'ai passé des années à regarder les gens crever à quelques mètres d'une limite qu'ils pouvaient même pas voir."
     ryn colere2 "J'ai creusé des tranchées pour les empêcher d'avancer. J'ai ramené ceux qui avaient encore assez de jambes pour revenir."
-    $ kd_queue_character_motion("ryn", "anger")
+    show bg_cg036 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.08,1.15,1.0)
     ryn colere "Et maintenant qu'on a enfin une chance d'ouvrir cette saloperie de frontière, c'est toi qui vas tout bloquer."
 
+    show bg_cg036 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.05,1.10,1.8)
     sael fatigue "Oui."
 
     ryn surpris "C'est tout ?"
@@ -427,6 +429,7 @@ label _6_1_0_RYN_SAEL:
 
     sael determine "Dis mon nom. Dis-leur aussi le tien quand les premiers corps seront abandonnés dans les districts qui n'en veulent pas."
 
+    show bg_cg036 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.10,1.16,.5)
     ryn colere2 "Ferme-la."
 
     scene bg_dortoir at adaptive_fullscreen with dissolve
@@ -436,6 +439,8 @@ label _6_1_0_RYN_SAEL:
         ("sael", "mefiant"),
         ("noam", "inquiet", 0.40),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.two_shot("noam", "ryn", duration=.25)
 
     noam determine "Ça suffit."
 
@@ -467,28 +472,33 @@ label _6_1_0_RYN_SAEL:
 
     noam determine "Laisse-la partir."
 
+    $ kd_direct.shot("medium", "ryn", hold=0)
     think "Ryn pose une main sur mon épaule et me pousse. Je recule d'un pas, puis reviens immédiatement devant lui."
 
+    $ kd_listen("noam", "ryn", "anger")
     noam colere "Tu ne la toucheras pas."
 
     ryn colere2 "J'ai dit : écarte-toi !"
 
     think "Son poing part avant que j'aie le temps de bouger."
 
+    $ kd_direct.end()
     stop music fadeout 0.25
     play sound "audio/sfx_heartbeat.mp3" fadein 0.2
-    show expression Solid("#B3132ACC") as j610_hit_flash zorder 300 at j610_impact_flash
-    with hpunch
-
     play sound sfx_thud
+    call impact_fx("hard", direction="right", blood=None) from _call_kd_j610_polish_impact
+
+    play sound "audio/sfx_tinnitus.wav" volume 0.4
 
     think "Le coup me frappe en plein visage. Ma tête part sur le côté et ma mâchoire explose de douleur."
     think "Je heurte le mur avec l'épaule. Un goût métallique envahit ma bouche."
 
-    hide j610_hit_flash
+    $ kd_set_sensory("pain")
     stop sound fadeout 0.8
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
 
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.fixed_close("noam", duration=.25)
     noam peur "Putain..."
 
     sael peur "Noam !"
@@ -497,6 +507,8 @@ label _6_1_0_RYN_SAEL:
 
     pause 0.5
 
+    $ kd_direct.unlock()
+    $ kd_direct.shot("reaction", "ryn", duration=.35, hold=0)
     think "Ryn fixe son poing comme s'il ne le reconnaissait plus."
 
     ryn inquiet "Je voulais... que tu bouges."
@@ -513,6 +525,7 @@ label _6_1_0_RYN_SAEL:
 
     sael desaccord "Non. Tu voulais que je t'écoute. Je t'ai écouté. Maintenant, tu vas t'écarter."
 
+    $ kd_direct.two_shot("sael", "noam", duration=.3)
     think "Ryn baisse les bras et recule. Sael s'approche de moi."
 
     sael inquiet "Laisse-moi voir."
@@ -529,6 +542,7 @@ label _6_1_0_RYN_SAEL:
 
     think "Des pas résonnent dans le couloir. Iris, Elias et Lysa arrivent depuis la salle de repos."
 
+    $ kd_direct.end()
     $ showGroup([
         ("ryn", "triste"),
         ("sael", "inquiet"),
@@ -537,6 +551,8 @@ label _6_1_0_RYN_SAEL:
         ("elias", "inquiet"),
         ("lysa", "inquiet"),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     iris colere "Qu'est-ce qui s'est passé ?"
 
@@ -545,7 +561,7 @@ label _6_1_0_RYN_SAEL:
     elias colere "Ryn. Dis-moi que c'est pas toi."
 
     ryn fatigue "Foutez-moi la paix !"
-    hide ryn with moveinleft
+    $ kd_direct.leave("ryn", fast=True)
     pause 0.3
 
     iris colere "Mais t'es complètement malade ?!"
@@ -562,6 +578,7 @@ label _6_1_0_RYN_SAEL:
 
     lysa blase "Évidemment. Sinon cette journée risquerait de devenir raisonnable."
 
+    $ kd_direct.end()
     $ hideGroup()
 
     stop music fadeout 1.0
@@ -593,6 +610,8 @@ label _6_1_0_DEBAT:
         ("ryn", "triste"),
         ("sael", "determine"),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     think "À peine entrés, tous les regards se posent sur ma lèvre fendue et sur la marque qui commence à apparaître sur ma joue."
 
@@ -607,10 +626,14 @@ label _6_1_0_DEBAT:
 
     nyra degout "Une bagarre ? Attends. Qui d'autre a frappé ? Parce que pour l'instant, je n'en vois qu'un."
 
+    $ kd_direct.shot("reaction", "ryn", hold=0)
     ryn triste "J'ai déconné."
 
+    $ kd_direct.end()
     call cutin("mara", expr="colere_noire") from _call_kd_cutin_6_mara
     mara colere_noire "Tu as frappé Noam avant un vote décisif et ton résumé, c'est que tu as déconné ?"
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     $ kd_queue_character_motion("elias", "emphasis")
     elias colere "Il a menacé Sael aussi."
@@ -631,6 +654,7 @@ label _6_1_0_DEBAT:
 
     lysa opposition "On devrait surtout arrêter cette séance avant que quelqu'un décide de terminer le travail."
 
+    $ kd_direct.fixed_close("noam", duration=.30)
     noam determine "Ça suffit. Je vais bien."
 
     iris desaccord "Non, tu ne vas pas bien."
@@ -639,13 +663,18 @@ label _6_1_0_DEBAT:
 
     pause 0.5
 
+    $ kd_direct.unlock()
+    $ kd_direct.shot("reaction", "sael", hold=0)
     think "Ryn garde les yeux baissés. Sael regarde la salle, puis le siège vide devant elle."
 
     sael determine "Je vote contre. J'assume mes choix."
 
     "Sael nous regarde tous droit dans les yeux."
 
+    $ kd_direct.end()
     call j601_sael_vote_animation from _call_j601_sael_vote_animation2
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     pause 0.6
 
@@ -655,6 +684,7 @@ label _6_1_0_DEBAT:
 
     sael neutre "Le débat est terminé. Une voix contre suffit. Il n'y a plus rien à obtenir ici."
 
+    $ kd_direct.two_shot("ryn", "sael", duration=.35)
     ryn inquiet "Tu fais ça à cause de moi ?"
 
     sael triste "Ma décision était prise avant aujourd'hui."
@@ -671,7 +701,8 @@ label _6_1_0_DEBAT:
 
     sael neutre "Je n'ai plus rien à dire."
 
-    hide sael with moveoutright
+    $ kd_direct.leave("sael")
+    $ kd_direct.end()
     $ hideGroup()
 
     think "La porte se referme derrière elle. Le vote est déjà perdu."
@@ -787,7 +818,7 @@ label _6_1_0_DEBAT:
 
 label _6_1_0_FIN:
 
-    scene bg_dortoir at adaptive_fullscreen with fade
+    scene bg_dortoir at adaptive_fullscreen, kd_sensory_pain with fade
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
 
     think "Je retourne vers ma chambre. Ma lèvre me brûle et ma mâchoire lance à chacun de mes pas."
@@ -797,10 +828,12 @@ label _6_1_0_FIN:
 
     pause 0.6
 
+    $ kd_set_sensory()
     think "Demain matin, une nouvelle livraison doit atteindre le Conclave."
     think "De la nourriture, des médicaments, du matériel. Rien qui soit censé respirer."
 
     stop music fadeout 1.0
+    $ kd_polish_reset()
     scene black with fade
 
     pause 1.4

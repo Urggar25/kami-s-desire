@@ -401,8 +401,9 @@ screen j50_wire_minigame(failure_has_consequences=False):
 
 
 label _5_0_REVEIL_CHAMBRE:
+    $ kd_polish_reset()
 
-    scene bg_cg012 at adaptive_fullscreen with dissolve
+    scene bg_cg012 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.035,1.0,1.5) with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 2.0
     $ current_day = 5
     $ noam_has_juliette_drawing = True
@@ -424,12 +425,15 @@ label _5_0_REVEIL_CHAMBRE:
     "Je récupère ma tablette sur le bureau. Rien de neuf, à part le rappel du prochain scrutin."
     noam neutre "Déjà..."
     play sound sfx_knock
+    $ shake(3, .15)
     noam surpris "Oui ?"
     elen "Noam ? T'es réveillé ?"
     noam neutre "Techniquement."
     elen "Tu peux ouvrir ? Juste deux secondes."
     "J'ouvre la porte, encore à moitié endormi."
     $ showGroup([("elen", "sourire", 0.70), ("noam", "neutre", 0.28)])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("elen", "noam")
     elen sourire "Salut ! J'ai un service à te demander."
     noam inquiet "Il est huit heures."
     elen sourire "Oui ! C'est pour ça que je viens maintenant."
@@ -462,6 +466,7 @@ label _5_0_REVEIL_CHAMBRE:
 
     play sound sfx_announce
     pause 0.4
+    $ kd_direct.end()
     scene bg_diffusion_taquin at adaptive_fullscreen
     show screen kami_broadcast_ui
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_broadcast_wait_open_j50
@@ -553,6 +558,8 @@ label _5_0_CHERCHE_SAEL:
     $ j50_sael_visit_awkward = False
     call _5_0_SAEL_PNC from _call_5_0_SAEL_PNC
     $ showGroup([("noam", "neutre", 0.25), ("sael", "neutre", 0.75)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "sael")
     sael "Bon. Tu veux t'asseoir ?"
     noam "Sur quoi ?"
     "Elle désigne un tabouret."
@@ -637,6 +644,7 @@ label _5_0_CHERCHE_SAEL:
     sael "Ce sont mes vis."
     noam "Je vais essayer de formuler ça diplomatiquement."
     "Elle ouvre la porte avec un léger sourire."
+    $ kd_direct.end()
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_233
     scene bg_dortoir at adaptive_fullscreen with dissolve
     think "J'étais venu pour parler du vote. Je repars avec une dispute sur des vis à transmettre à Kael."
@@ -698,6 +706,8 @@ label _5_0_0_JULIAN:
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_236
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "sourire", 0.65), ("noam", "reflexion", 0.30)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("julian", "noam")
     "Sa chambre est impeccablement rangée, sauf une tablette au milieu du bureau. La rediffusion du vote tourne en silence."
     noam surpris "Tu regardes encore ça ?"
     julian neutre "Je regarde ce que je pourrais faire différemment."
@@ -720,12 +730,15 @@ label _5_0_0_JULIAN:
     julian "Je déteste ne pas savoir quel moment on va montrer."
     "Il éteint le brouilleur et se place face à la caméra."
     play sound sfx_beep
+    $ kd_direct.fixed_close("julian", duration=.25)
     show screen j50_julian_surveillance_overlay
     julian triste "À tous ceux qui nous regardent : le résultat d'hier nous déçoit profondément..."
     "Il marque une pause. Trois secondes. Quatre."
     julian "Non. Trop long."
     play sound sfx_beep
     hide screen j50_julian_surveillance_overlay
+    $ kd_direct.unlock()
+    $ kd_direct.two_shot("julian", "noam")
     $ kd_queue_character_motion("noam", "hesitate")
     noam surpris "Tu répètes un discours ?"
     julian neutre "Je travaille. Ne fais pas cette tête."
@@ -745,6 +758,7 @@ label _5_0_0_JULIAN:
     noam "J'ai dit normalement, pas simplement."
     "Il me tend le brouilleur avec un sourire beaucoup trop satisfait."
     julian "Allez. Dix secondes."
+    $ kd_direct.shot("wide", hold=0)
     menu:
         "Jouer le jeu et improviser.":
             $ j50_julian_fissure += 1
@@ -776,6 +790,7 @@ label _5_0_0_JULIAN:
     noam "Et tu avais convaincu qui ?"
     julian "Aucune idée. J'avais passé la moitié du temps à regarder la porte."
     noam "Pourquoi ?"
+    $ kd_direct.fixed_close("julian", duration=.45)
     julian neutre "J'attendais quelqu'un."
     noam "Qui ?"
     julian "Peu importe."
@@ -783,6 +798,9 @@ label _5_0_0_JULIAN:
     julian decu "J'avais vraiment cru que ça passerait."
     noam neutre "Je sais."
     julian "Non. Tu crois que tu sais. J'ai passé des jours à dire aux gens que ça pouvait marcher."
+    $ kd_direct.unlock()
+    $ kd_direct.two_shot("noam", "julian")
+    $ kd_listen("noam", "julian", "hesitate")
     noam "Et Tomas ?"
     julian neutre "Quoi, Tomas ?"
     noam "Tu l'as coincé dans la salle de repos."
@@ -803,6 +821,7 @@ label _5_0_0_JULIAN:
     julian "C'est ce que je fais."
     "Il coupe la vidéo. Cette fois, il ne la remet pas."
 
+    $ kd_direct.shot("wide", hold=0)
     menu:
         "Lui dire qu'on peut avoir besoin de lui sans l'admirer.":
             $ j50_julian_relation += 1
@@ -834,6 +853,7 @@ label _5_0_0_JULIAN:
     noam "Après quelques minutes."
     julian "À moi, elle a dit qu'elle n'avait pas besoin d'un vendeur de porte à porte."
     noam sourire "Elle a peut-être raison."
+    $ kd_direct.fixed_close("julian", duration=.4)
     julian "Tu pourrais faire semblant d'être de mon côté cinq minutes."
     noam "J'étais de ton côté quand je suis venu frapper."
     "Il n'a rien à répondre à ça."
@@ -848,6 +868,7 @@ label _5_0_0_JULIAN:
     noam "Je ne promets rien concernant le discours du siècle."
     julian "Noam."
     noam sourire "Bonne journée."
+    $ kd_direct.end()
     jump _5_0_FIN_JOURNEE
 
 
@@ -864,6 +885,8 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     scene bg_observation at adaptive_fullscreen with dissolve
     play music "music/bgm_cold_metadata.mp3" fadein 1.4
     $ showGroup([("elias", "neutre", 0.75), ("noam", "neutre", 0.25)])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("elias", "noam")
     "Elias est penché sur une console. Devant lui, un gobelet de café et trois petits morceaux de papier."
     elias sourire "Noam ! Attends, ne bouge pas."
     noam surpris "Quoi ?"
@@ -919,10 +942,12 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     elias sourire "Non, non. Juste du café qui reste chaud deux minutes."
     "Elias veut attraper une fiche derrière la console. Son coude heurte le gobelet."
     "Pendant une fraction de seconde, il reste debout sur le bord."
+    $ kd_direct.fixed_close("elias", duration=.16)
     elias gene "Oh."
     elias peur "Non... non, non, non ! PAS LUI !"
     noam surpris "Elias ?!"
-    scene bg_cg027 at adaptive_fullscreen with dissolve
+    $ kd_direct.end()
+    scene bg_cg027 at adaptive_fullscreen, kd_cg_frame(.5,.55,1.0,1.12,2.4) with dissolve
     $ unlock_gallery_image("bg_cg027")
     play sound sfx_drop
     elias peur "NON ! NON, RATTRAPE-LE !"
@@ -937,7 +962,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     elias "Alors fais quelque chose !"
     noam panique "J'essaie !"
     "Je me jette en avant, sans savoir si je dois attraper le gobelet ou protéger la trappe."
-    scene bg_observation at adaptive_fullscreen with dissolve
+    scene bg_observation at adaptive_fullscreen
     $ showGroup([("elias", "peur", 0.74), ("noam", "surpris", 0.25)])
     call screen trace_qte(path_type="arc", time_limit=2.4, wait_time=0.15, tolerance=70, max_errors=3, anchor_x=960, anchor_y=620, start_radius=120)
     $ j50_coffee_trace_score = tq_progress
@@ -962,14 +987,15 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     elias "NON !"
     noam "D'accord !"
     "Un grésillement sec. Une diode s'éteint."
+    play sound "audio/sfx_gresillement.mp3" volume 0.75
     elias inquiet "Recule."
     noam "C'est grave ?"
     elias "Je... recule, s'il te plaît."
     stop music fadeout 0.3
     play music "music/bgm_horror_pulse.mp3" fadein 0.6
-    show screen j50_emergency_lighting
+    $ kd_set_light("emergency")
     play sound sfx_beep
-    with hpunch
+    $ shake(8, .26)
     "CLAC."
     "La porte se verrouille derrière nous."
     "Sur l'écran : « PANNE DU CONTRÔLE D'ACCÈS — SALLE ISOLÉE »."
@@ -1007,6 +1033,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
 
     if j50_wire_completed:
         $ j50_observation_circuit_status = "secours_partiel"
+        $ kd_set_light("backup")
         play sound sfx_beep
         "Les voyants passent au vert."
         elias rire "OUI ! Bien joué !"
@@ -1041,6 +1068,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
         call _5_0_MESSAGE_KAEL from _call_j50_message_kael_success
     else:
         $ j50_observation_circuit_status = "panne_totale"
+        $ kd_set_light("emergency")
         play sound sfx_beep
         with hpunch
         "Le dernier voyant s'éteint."
@@ -1051,7 +1079,10 @@ label _5_0_1_OBSERVATION_ARRIVEE:
         elias "Oui. Et dis-lui que la ventilation tient. C'est important."
         call _5_0_MESSAGE_KAEL from _call_j50_message_kael_failure
 
-    scene bg_cg028 at adaptive_fullscreen with dissolve
+    if j50_observation_circuit_status == "secours_partiel":
+        scene bg_cg028 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.0,1.075,4.0) with dissolve
+    else:
+        scene bg_cg028 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.0,1.075,4.0), kd_emergency_cg with dissolve
     $ unlock_gallery_image("bg_cg028")
     "Nous restons loin du panneau. La ventilation ronronne au-dessus de nos têtes."
     noam inquiet "Je crois qu'on va attendre un moment."
@@ -1097,7 +1128,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     elias sourire "OUI !"
     nyra "On vous entend. Reculez tous les deux, on ouvre."
     "Un cliquetis, puis le verrou cède."
-    hide screen j50_emergency_lighting
+    $ kd_set_light()
     stop music fadeout 0.5
     play music "music/bgm_low_tension.mp3" fadein 1.1
     scene bg_observation at adaptive_fullscreen with dissolve
@@ -1192,8 +1223,11 @@ label _5_0_FIN_JOURNEE:
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Je pose la tablette et retire mes chaussures."
     "J'éteins la lumière."
-    scene bg_cg012 at adaptive_fullscreen with dissolve
+    $ current_period = "Nuit"
+    $ kd_set_light("night")
+    scene bg_cg012 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.5,.5,1.0,1.035,3.0) with dissolve
     $ blink()
+    play sound "audio/sfx_creak.mp3" volume 0.35
     "Un verrou grince dans le dortoir."
     "Puis des pas s'arrêtent devant ma porte."
     think "Il y a forcément quelqu'un qui a une bonne raison de passer ici. Forcément."
@@ -1215,6 +1249,7 @@ label _5_0_NUIT_RETOUR:
         think "Je ne suis pas sûr qu'on apprécierait de savoir que j'écoutais derrière ma porte."
     else:
         think "Il y a des soirs où je préfère ne pas poser de questions."
+    $ kd_polish_reset()
     $ current_day = 6
     pause 1.0
     if doplleganger == 0:
@@ -1281,6 +1316,7 @@ label _5_0_NUIT_OUVRIR:
     $ j50_night_memory = "vu"
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_242
     scene bg_dortoir at adaptive_fullscreen with dissolve
+    $ kd_set_light("night")
     "J'entrouvre la porte. Quelqu'un s'éloigne déjà."
     if doplleganger == 0:
         noam "Julian ?"
@@ -1301,12 +1337,13 @@ label _5_0_NUIT_OUVRIR:
         "Il serre sa tablette contre lui."
         elias "Bonne nuit, Noam."
         noam "Bonne nuit."
-    scene bg_cg012 at adaptive_fullscreen with dissolve
+    scene bg_cg012 at adaptive_fullscreen, kd_night_cg with dissolve
     jump _5_0_NUIT_RETOUR
 
 
 label _5_0_NUIT_ECOUTER:
     $ j50_night_memory = "entendu"
+    play sound "audio/sfx_door.mp3" volume 0.20
     "Je retiens mon souffle. Une voix me parvient."
     if doplleganger == 0:
         julian hesitation "Tomas, je voulais..."
@@ -1319,9 +1356,11 @@ label _5_0_NUIT_ECOUTER:
         "Les pas s'éloignent dans le couloir. Un peu plus loin, deux voix de femmes me parviennent, étouffées par la porte."
         nyra "Au fait, Iris, tu connaissais déjà Julian avant d'arriver ici ?"
         iris "Qui, Julian ?"
+            play sound sfx_door volume 0.25
         "Une porte coulisse quelque part. Je perds la réponse d'Iris."
         nyra "Il parle beaucoup de Nexus. Je me demandais si vous aviez fréquenté les mêmes personnes."
         iris "Non, enfin... pas vraiment. Il était surtout..."
+            play sound "audio/sfx_creak.mp3" volume 0.35
         "Un chariot passe en grinçant. La fin de sa phrase disparaît sous le bruit des roues."
         nyra "Je vois. Il ne t'en a jamais parlé, alors."
         iris "Pourquoi ?"
@@ -1332,6 +1371,7 @@ label _5_0_NUIT_ECOUTER:
 
 label _5_0_NUIT_RESTER:
     $ j50_night_memory = "rien"
+    $ blink()
     "Je retourne mon oreiller. La fatigue gagne."
     "Les pas s'éloignent et je m'endors sans savoir qui était dans le couloir."
     jump _5_0_NUIT_RETOUR

@@ -1,4 +1,5 @@
 label _4_1_REVEIL_CHAMBRE:
+    $ kd_polish_reset()
     call show_chapter_title("Début du chapitre 2", "Chapitre 2 — Les lignes qui nous séparent") from _call_show_chapter_title_24
 
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -77,6 +78,8 @@ label _4_1_CAFETERIA_ECRANS:
         ("sael", "mefiant", 0.876),
         ("elias", "neutre", 0.960),
     ])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     think "La plupart des représentants sont déjà installés devant les écrans. Je prends une ration et m'assieds avec eux."
     "Une voix synthétique accompagne les images qui défilent : premiers marchés ouverts à Nexus, hausse des exportations à Orbite, files persistantes à Limen."
@@ -85,10 +88,13 @@ label _4_1_CAFETERIA_ECRANS:
 
     kael calme "À Orbite, les exportations augmentent plus vite que prévu. Les outils et les filtres partent en premier."
 
+    $ kd_direct.shot("medium", "ryn", duration=.30, hold=0)
+    $ kd_listen("ryn", "sael", "suspicion")
     $ kd_queue_character_motion("ryn", "anger")
     ryn colere "Évidemment que ça fonctionne chez vous ! À Limen, ils commencent à se battre pour un sac de nourriture."
     ryn colere "Regardez la file devant l'ancien centre ! Ils attendent encore des rations qui n'arriveront plus !"
 
+    $ kd_direct.shot("reverse", "julian", hold=0)
     julian detendu "Le système vient à peine de changer. Il faut laisser aux gens le temps de créer de nouveaux échanges."
     julian sourire "On ne peut pas demander un changement mondial et lui reprocher de ne pas être terminé avant le petit-déjeuner."
 
@@ -101,6 +107,8 @@ label _4_1_CAFETERIA_ECRANS:
     elen joie "C'est normal que ce soit un peu le bazar au début ! Les gens vont pouvoir vendre ce qu'ils fabriquent et choisir ce qu'ils veulent acheter."
     elen content "Avec un peu de chance, on pourra même retrouver du vrai chocolat ! Pas les barres qui ont juste la bonne couleur."
 
+    $ kd_direct.shot("medium", "iris", hold=0)
+    $ kd_listen("iris", "elen", "hesitate")
     iris desaccord "Choisir avec quel argent ? Ceux qui n'ont rien regarderont les autres acheter depuis le bout de la file."
     iris colere "On savait que supprimer les rations ferait ça. On a quand même voté pour."
 
@@ -110,10 +118,14 @@ label _4_1_CAFETERIA_ECRANS:
     noam reflexion "On a remplacé les bons du jour au lendemain. Les gens n'ont même pas eu le temps de comprendre avec quoi ils allaient payer."
     noam inquiet "Ça ne veut pas dire qu'on a forcément eu tort. Mais on aurait dû mieux prévoir la transition."
 
+    $ kd_direct.fixed_close("sael", duration=.35)
     sael mefiant "À Limen, les gens ont toujours échangé entre eux. Ils continueront."
     sael triste "Ceux qui n'ont plus rien dépendront seulement de voisins qui n'ont presque rien non plus."
 
+    $ kd_direct.end()
     call play_stat_dialogue("d4_1") from _call_stat_dialogue_d4_1
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("lysa", "noam", duration=.30)
 
     think "Sur l'écran, un homme quitte la file de Limen avec les mains vides. Ma ration est encore intacte devant moi."
 
@@ -126,6 +138,7 @@ label _4_1_CAFETERIA_ECRANS:
 
     think "Personne ne célèbre plus vraiment le résultat d'hier. Nous continuons seulement de regarder ce qu'il produit."
 
+    $ kd_direct.end()
     jump _4_1_TEMPS_LIBRE_1
 
 # Durée : 1m20
@@ -347,13 +360,16 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
         ("elias", kd_current_expr("elias", "neutre"), 0.960),
     ])
 
-    play sound sfx_door volume 8.0
+    play sound sfx_door volume 0.85
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     "Sael se lève d’un coup. Elle tourne les talons et quitte la salle en claquant la porte."
     with hpunch
 
     mara surpris "Sael, attends !"
     mara colere "Putain, vous pouviez pas discuter deux minutes sans lui sauter à la gorge ?"
 
+    $ kd_direct.end()
     $ showGroup([
         ("lysa", kd_current_expr("lysa", "blase"), 0.040),
         ("kael", kd_current_expr("kael", "calme"), 0.124),
@@ -367,12 +383,14 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
         ("elias", kd_current_expr("elias", "neutre"), 0.960),
     ])
 
-    play sound sfx_door volume 8.0
+    play sound sfx_door volume 0.85
     "Mara se lève et la suit en courant hors de la pièce."
     with hpunch
 
     julian determine "Laissez-la partir. Elle ne changera pas d'avis dans cet état."
     julian inquiet "Mais on ne peut pas non plus laisser sa peur condamner le texte avant même le débat."
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "julian", hold=0)
 
     noam reflexion "Je ne crois pas que ce soit seulement de la peur. Elle pense réellement protéger son peuple."
 
@@ -380,6 +398,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     ryn colere "Sael est trop bornée. Elle va tout faire foirer !"
 
     kael inquiet "Elle a ses raisons. Les ignorer ne la fera pas revenir."
+    $ kd_direct.shot("reaction", "ryn", hold=0)
 
     nyra raison "Très bien. On sait ce qui bloque. Tomas, si tu as des idées pour les contrôles, garde-les : il nous faudra des propositions précises avant le vote."
 
@@ -390,6 +409,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
 
     "Iris se lève à son tour et quitte la pièce."
 
+    $ kd_direct.end()
     $ showGroup([
         ("lysa", kd_current_expr("lysa", "blase"), 0.040),
         ("kael", kd_current_expr("kael", "calme"), 0.124),
@@ -511,7 +531,7 @@ label _4_1_APRES_CLASH_PRE_FETE:
 
     $ hideGroup()
     call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg018 at adaptive_fullscreen with dissolve
+    scene bg_cg018 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.065,3.0) with dissolve
     $ unlock_gallery_image("bg_cg018")
 
     noam hesitation "Elen organise une petite fête dans la salle de repos. Elle pense que ça nous évitera de finir la journée en nous détestant tous."
@@ -583,6 +603,7 @@ label _4_1_APRES_CLASH_PRE_FETE:
 
 label _4_1_FETE_IMPROVISEE:
     $ current_period = "Soir"
+    $ kd_set_light("party")
 
     scene bg_repos_fete at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 2.5
@@ -737,7 +758,7 @@ label _4_1_JEU_BOUTEILLE:
     mara taquin "Parfait ! Et pas de négociation diplomatique pendant le baiser."
 
     $ hideGroup()
-    scene bg_cg019 at adaptive_fullscreen with dissolve
+    scene bg_cg019 at adaptive_fullscreen, kd_cg_frame(.5,.42,1.0,1.085,3.0) with dissolve
     $ unlock_gallery_image("bg_cg019")
 
     "Lysa hausse légèrement un sourcil avant de se rapprocher."
@@ -793,7 +814,7 @@ label _4_1_JEU_BOUTEILLE:
     sael sourire "Alors approche. Il n'y a rien à craindre."
 
     $ hideGroup()
-    scene bg_cg020 at adaptive_fullscreen with dissolve
+    scene bg_cg020 at adaptive_fullscreen, kd_cg_frame(.5,.42,1.0,1.075,3.0) with dissolve
     $ unlock_gallery_image("bg_cg020")
 
     "Sael pose une main sur la nuque de Tomas et l'embrasse doucement. Quand elle recule, il est écarlate."
@@ -845,7 +866,7 @@ label _4_1_JEU_BOUTEILLE:
     kael gene "Oui. Avant que je change d'avis."
 
     $ hideGroup()
-    scene bg_cg021 at adaptive_fullscreen with dissolve
+    scene bg_cg021 at adaptive_fullscreen, kd_cg_frame(.5,.42,1.0,1.075,3.0) with dissolve
     $ unlock_gallery_image("bg_cg021")
 
     "Ils se rapprochent lentement. Elias pose une main sur la nuque de Kael et aucun des deux ne recule immédiatement après le baiser."
@@ -883,8 +904,10 @@ label _4_1_JEU_BOUTEILLE:
 label _4_1_FIN_SOIREE:
 
     $ repos_party_active = False
+    $ kd_set_light()
+    $ kd_set_sensory("drunk")
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_227
-    scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    scene couloir_cafeteria at adaptive_fullscreen, kd_sensory_drift() with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 2.0
 
     $ showGroup([("noam", "fatigue", 0.50)])
@@ -892,6 +915,7 @@ label _4_1_FIN_SOIREE:
     think "La fête se termine bien plus tard que prévu. Je quitte les autres et regagne lentement ma chambre."
     think "J'ai suffisamment bu pour que le couloir semble bouger légèrement sous mes pieds."
 
+    $ kd_set_sensory()
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_228
     scene bg_chambre at adaptive_fullscreen with dissolve
 
@@ -909,13 +933,14 @@ label _4_1_FIN_SOIREE:
     $ blink()
 
     $ hideGroup()
-    scene bg_cg012 at adaptive_fullscreen with dissolve
+    scene bg_cg012 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.0,1.045,3.0) with dissolve
     think "Sael a déjà annoncé qu'elle votera contre. Si elle ne change pas d'avis, la libre circulation n'a aucune chance d'être adoptée."
     think "J'essaierai de lui parler demain. Pour le moment, je n'arrive même plus à garder les yeux ouverts."
 
     $ current_day = 5
     pause 1.5
 
+    $ kd_polish_reset()
     call end_day("5", sleeping=True) from _call_end_day_5_1
     jump _5_1_REVEIL_CHAMBRE
 

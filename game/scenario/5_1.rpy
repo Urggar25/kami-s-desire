@@ -6,12 +6,14 @@
 # --------------------------------------------------------------------------------------------
 
 label _5_1_REVEIL_CHAMBRE:
+    $ kd_polish_reset()
 
-    scene bg_cg012 at adaptive_fullscreen with dissolve
+    scene bg_cg012 at adaptive_fullscreen, kd_sensory_focus(7.0, 2.3), kd_cg_frame(.5,.5,1.04,1.0,2.3) with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 2.0
     $ current_day = 5
     $ noam_has_juliette_drawing = True
     $ current_period = "Matin"
+    $ kd_set_sensory("fatigue")
     $ cafeteria_food_level = "medium"
 
     pause 1.0
@@ -25,7 +27,7 @@ label _5_1_REVEIL_CHAMBRE:
     think "J'ai la bouche sèche, la nuque bloquée et beaucoup trop de lumière dans les yeux."
     think "Franchement, je l'ai bien mérité."
 
-    $ kd_queue_character_motion("noam", "exhausted")
+    # La CG est fixe : le flou subjectif remplace le mouvement de sprite.
     noam fatigue "Plus jamais je ne bois autant..."
     think "Je dis ça maintenant, mais je suis presque sûr d'avoir déjà fait cette promesse."
 
@@ -46,7 +48,7 @@ label _5_1_REVEIL_CHAMBRE:
 
     think "Sael votera contre. Vu son état hier, je ne vois pas ce qui pourrait la faire changer d'avis."
 
-    scene bg_chambre at adaptive_fullscreen with dissolve
+    scene bg_chambre at adaptive_fullscreen, kd_sensory_pain with dissolve
 
     $ showGroup([("noam", "fatigue", 0.50)])
 
@@ -170,7 +172,7 @@ label _5_1_KAEL_NYRA:
     think "Kael est assis contre le mur, les yeux fixés sur sa tablette. Nyra reste debout près de lui."
 
     call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg023 at adaptive_fullscreen with dissolve  # CG spéciale de la scène au comptoir
+    scene bg_cg023 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.065,5.0) with dissolve
     $ unlock_gallery_image("bg_cg023")
 
     kael triste "Je viens seulement de voir l'alerte dans le relevé de Kami."
@@ -300,6 +302,7 @@ label _5_1_KAEL_NYRA:
 
     nyra raison "Je ne te reproche rien. J'ai passé un bon moment moi aussi, et je ne vais pas m'en excuser."
 
+    show bg_cg023 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.065,1.0,1.1)
     "Kael se relève lentement."
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
@@ -369,9 +372,13 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
         ("julian", "detendu"),
         ("sael", "neutre"),
     ])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     think "Dans la cafétéria, tout le monde semble regretter la soirée d'hier. Certains ont à peine touché à leur plateau."
 
+    $ kd_direct.two_shot("elen", "kael")
+    $ kd_listen("elen", "kael", "hesitate")
     elen fatigue "Kael..."
 
     kael triste "Oui. J'ai vu."
@@ -425,6 +432,7 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
 
     think "Tomas baisse les yeux. Personne ne cherche à défendre le résultat du vote."
 
+    $ kd_direct.shot("reaction", "noam", hold=0)
     think "Je m'installe avec une ration devant moi. Rien que l'odeur me coupe presque l'appétit."
 
     lysa blase "Tu as vraiment une sale tête."
@@ -451,12 +459,13 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
 
     think "Je préférerais vraiment éviter de repenser à ce qui s'est passé hier soir..."
 
+    $ kd_direct.end()
     show bg_cg019 at memory_fade(1.5, 2.0, 1.5)
 
     pause 6.0
     hide bg_cg019
 
-    play sound sfx_door volume 5.0
+    play sound sfx_door volume 0.75
 
     think "Une porte s'ouvre derrière nous au moment où mon visage commence à chauffer. Ça me donne au moins une excuse pour me retourner."
 
@@ -489,6 +498,7 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
 
     think "Au bout de la table, Sael reste silencieuse. Elle ne regarde même pas Julian lorsqu'il prononce son nom."
 
+    $ kd_set_sensory()
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.shot("field", "julian", duration=.20, hold=0)
     julian detendu "Sael."
@@ -524,13 +534,12 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
     julian detendu "Très bien."
     julian detendu "Nous reprendrons cette conversation plus tard."
 
-    hide julian
-    with moveoutright
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.leave("julian")
 
     sael mefiant "Tu pourras parler si tu le souhaites. Ça ne veut pas dire que je te répondrai."
 
-    hide sael
-    with dissolve
+    $ kd_direct.leave("sael")
 
     lysa neutre "Même notre premier réveil dans le Conclave était plus agréable que ce petit-déjeuner."
 
@@ -555,6 +564,7 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
 
     think "Je récupère mon plateau et manque presque de rentrer dans une chaise en m'éloignant. Elles éclatent de rire derrière moi."
 
+    $ kd_direct.end()
     jump _5_1_TEMPS_LIBRE
 
 # Durée : 2m15
@@ -624,6 +634,8 @@ label _5_1_INFIRMERIE_KAEL:
         ("elias", "inquiet"),
         ("noam", "inquiet"),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
 
     think "L'odeur de désinfectant me donne presque immédiatement la nausée."
 
@@ -639,6 +651,7 @@ label _5_1_INFIRMERIE_KAEL:
 
     kael triste "Je n'ai rien trouvé de mieux."
 
+    $ kd_direct.two_shot("mara", "kael", duration=.3)
     mara stress "Le mur, par contre, tu l'as trouvé sans difficulté."
 
     noam inquiet "Un mur ?"
@@ -656,6 +669,7 @@ label _5_1_INFIRMERIE_KAEL:
 
     noam inquiet "Quelle demande ?"
 
+    $ kd_direct.fixed_close("kael", duration=.4)
     kael triste "Contacter Léa."
 
     kael triste "Je ne demandais même pas une vraie conversation. Seulement trente secondes pour savoir si elle allait bien."
@@ -669,6 +683,9 @@ label _5_1_INFIRMERIE_KAEL:
 
     think "Kami a trouvé une règle assez froide pour transformer son inquiétude en simple distraction."
 
+    $ kd_direct.unlock()
+    $ kd_direct.shot("reaction", "nyra", duration=.35, hold=0)
+    $ kd_listen("elias", "nyra", "suspicion")
     elias inquiet "Il est sorti de la salle de communication et là…"
 
     kael triste "Et j'ai frappé un mur."
@@ -679,8 +696,9 @@ label _5_1_INFIRMERIE_KAEL:
 
     "Mara revient avec du désinfectant et retire la compresse."
 
-    with moveinleft
+    $ kd_direct.two_shot("mara", "kael", duration=.22)
 
+    $ kd_queue_character_motion("kael", "recoil")
     kael surpris "Aïe."
 
     mara taquin "J'ai pas touché."
@@ -692,6 +710,7 @@ label _5_1_INFIRMERIE_KAEL:
 
     think "Mara commence à nettoyer la plaie. Kael regarde ailleurs et sa main continue de trembler."
 
+    $ kd_direct.fixed_close("kael", duration=.35)
     noam inquiet "Tu penses qu'elle est en danger ?"
 
     kael triste "Je ne sais pas. Aucune information exploitable."
@@ -711,8 +730,11 @@ label _5_1_INFIRMERIE_KAEL:
 
     kael triste "Je sais."
 
+    $ kd_direct.unlock()
+    $ kd_direct.shot("reaction", "elias", duration=.35, hold=0)
     think "Elias se tait brusquement et fixe le plafond. Toute cette histoire semble le mettre particulièrement mal à l'aise."
 
+    $ kd_direct.shot("wide", hold=0)
     mara neutre "Bon."
     mara neutre "Ta main va survivre. Je ne sens pas de fracture et tu n'auras pas besoin de points."
     mara taquin "Par contre, tu vas avoir un bleu énorme."
@@ -866,6 +888,7 @@ label _5_1_INFIRMERIE_KAEL:
     mara agace "Dehors."
     mara agace "Avant qu'on invente un cinquième problème."
 
+    $ kd_direct.end()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_infirmerie", "couloir_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_252
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 1.5
@@ -940,7 +963,7 @@ label _5_1_CHOIX_CHAMBRE:
 
     think "Je laisse mes affaires sur le bureau et file sous la douche."
 
-    scene bg_cg011 at adaptive_fullscreen with dissolve
+    scene bg_cg011 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.0,1.045,4.0) with dissolve
 
     pause 1.0
 
@@ -956,12 +979,14 @@ label _5_1_CHOIX_CHAMBRE:
 
     think "Et puis je le vois."
 
+    play sound sfx_paper volume 0.6
     "Un papier plié en deux a été glissé sous la porte."
 
     think "Je le ramasse."
 
     think "Une seule phrase a été imprimée dessus. Il n'y a ni nom ni signature."
 
+    $ cam_move(fx=.5, fy=.55, z=1.12, t=.45)
     "« Sont retirés des bulletins exprimés les abstentions et les absences au vote. »"
 
     think "Je la relis plusieurs fois pour être certain d'en comprendre le sens."
@@ -991,6 +1016,7 @@ label _5_1_CHOIX_CHAMBRE:
     think "Je repose le papier et m'assieds au bord du lit. Est-ce que je suis réellement en train d'envisager ça ?"
 
 
+    $ cam_reset(t=.25)
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Aller à la pharmacie.":{"label":"_5_1_PHARMACIE","pack":"origine"},"Aller se coucher.":{"label":"_5_1_FIN_JOURNEE","pack":"origine"}}):
         "Que devrais-je faire ?"
 
@@ -1004,6 +1030,8 @@ label _5_1_CHOIX_CHAMBRE:
 # Total : 2h 19m 15s
 
 label _5_1_PHARMACIE:
+    $ current_period = "Nuit"
+    $ kd_set_light("night")
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_infirmerie", "couloir_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_255
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
@@ -1049,7 +1077,7 @@ label _5_1_PHARMACIE:
 
     think "Demain matin, quelques heures avant le vote, cette personne serait incapable de quitter sa chambre."
 
-    scene bg_cg024 at adaptive_fullscreen with dissolve
+    scene bg_cg024 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.5,.5,1.0,1.08,3.5) with dissolve
     $ unlock_gallery_image("bg_cg024")
 
     think "Je commence à échanger le contenu des deux boîtes."
@@ -1096,6 +1124,7 @@ label _5_1_PHARMACIE:
 
     think "Pour une fois, je dors."
 
+    $ kd_polish_reset()
     call end_day("6", sleeping=True) from _call_end_day_8
     jump _6_1_1_REVEIL_CHAMBRE
 
@@ -1143,6 +1172,7 @@ label _5_1_FIN_JOURNEE:
     think "Je ferme les yeux."
     $ blink()
 
+    $ kd_polish_reset()
     call end_day("6", sleeping=True) from _call_end_day_9
 
     #jump patreon_ending

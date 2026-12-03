@@ -72,6 +72,7 @@ screen day4_cafeteria_tv_pnc():
             text "Ryn et Julian peuvent être interrogés." size 19 color "#DCE8F7"
 
 label _4_0_REVEIL_CHAMBRE:
+    $ kd_polish_reset()
 
     $ current_day = 4
     $ j4_frontieres_result = "non_joue"
@@ -87,7 +88,7 @@ label _4_0_REVEIL_CHAMBRE:
     play sound sfx_drop
     "Un objet métallique tombe dans le couloir, suivi d'un juron qu'on essaie beaucoup trop tard de rendre discret."
     noam "Cinq minutes de sommeil supplémentaire, c'est trop demandé ...?"
-    scene bg_cg012 at adaptive_fullscreen, j40_cg_rest with Dissolve(0.35)
+    scene bg_cg012 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.045,1.0,.9) with Dissolve(0.35)
     "Je reste étendu un moment, les yeux ouverts. J'ai encore rêvé de l'urne. Sauf que, cette fois, c'était moi qui devais compter les bulletins et ils n'arrêtaient pas de se multiplier."
     think "Quelle idée, aussi, de laisser mon cerveau organiser des élections pendant mon sommeil."
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -247,7 +248,7 @@ label _4_0_CAFETERIA_ECRANS:
     scene cafeteria2 at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.8
     pause 0.8
-    scene bg_cg022 at adaptive_fullscreen, j40_cg_push with Dissolve(0.25)
+    scene bg_cg022 at adaptive_fullscreen, kd_cg_frame(.50,.40,1.0,1.065,1.8) with Dissolve(0.25)
     $ unlock_gallery_image("bg_cg022")
     $ kd_queue_character_motion("elen", "anger")
     elen colere "GOUMI ! Regarde-moi bien. Hier, tu avais de la cannelle."
@@ -478,7 +479,7 @@ label _4_0_CAFETERIA_TELEVISION_OBLIGATOIRE:
         jump _4_0_CAFETERIA_TELEVISION_OBLIGATOIRE
 
     call kd_news_open(_("LIMEN 24"), _("APRÈS LE VOTE DU CONCLAVE"), _("ÉDITION SPÉCIALE"), "field") from _call_kd_news_open_j40_mandatory
-    scene bg_cg034 at adaptive_fullscreen, j40_cg_push
+    scene bg_cg034 at adaptive_fullscreen, kd_cg_frame(.50,.45,1.0,1.07,5.0)
     $ unlock_gallery_image("bg_cg034")
     show screen kd_news_broadcast(_("LIMEN 24"), _("LIMEN — CENTRE DE DISTRIBUTION"), _("La distribution gratuite se poursuit"), (_("Le premier amendement du Conclave a été rejeté."), _("La distribution gratuite des denrées reste en vigueur."), _("Les habitants attendent les prochaines décisions du Conclave.")))
     with Dissolve(0.25)
@@ -1217,6 +1218,7 @@ label _4_0_SOIREE_SANS_VOTE:
     think "Ça commence bien."
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_4_0_lounge
     scene bg_repos at adaptive_fullscreen with dissolve
+    $ kd_set_light("party")
     $ showGroup([
         ("lysa", "blase", 0.040),
         ("ryn", "neutre", 0.207),
@@ -1338,6 +1340,7 @@ label _4_0_SOIREE_SANS_VOTE:
     lysa determine "NON."
     kael calme "Je m'en doutais."
     $ kd_direct.end()
+    $ kd_set_light()
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
     "Goumi nous autorise le comptoir. Lysa émiette le pain sec dans un saladier, puis verse un peu de lait pour l'assouplir. Elle ajoute une pincée de sucre : ce soir, il n'y a ni confiture ni œufs disponibles."
@@ -1438,6 +1441,7 @@ label _4_0_SOIREE_SANS_VOTE:
     jump _4_0_FIN_SOIREE
 
 label _4_0_FIN_SOIREE:
+    $ kd_set_light()
 
     $ current_scene_active = "_4_0_ROUTE_CHAMBRE_SOIR"
     $ corridor_current = "cafeteria"
@@ -1561,7 +1565,7 @@ label _4_0_RETOUR_CHAMBRE:
     "Le dessin de Juliette m'attend sur le bureau, à côté de ma tablette. Je remarque que j'avais oublié un détail : elle m'a aussi dessiné une cape."
     think "Elle m'avait assuré que c'était parce que j'étais nul pour courir et qu'une cape, au moins, ça donnerait l'impression."
     "Je souris malgré moi."
-    scene bg_cg012 at adaptive_fullscreen, j40_cg_push with Dissolve(0.4)
+    scene bg_cg012 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.0,1.045,3.0) with Dissolve(0.4)
     $ blink()
     "Dans la chambre voisine, quelqu'un éclate de rire. Une autre voix lui demande de parler moins fort."
     "Ma tablette s'allume. Le dossier du deuxième vote a été actualisé."
@@ -1573,6 +1577,7 @@ label _4_0_RETOUR_CHAMBRE:
     "Je cherche encore quelques secondes une position confortable, puis je ferme les yeux."
     $ current_day = 5
     pause 1.5
+    $ kd_polish_reset()
     call end_day("5", sleeping=True) from _call_end_day_5
     jump _5_0_REVEIL_CHAMBRE
 

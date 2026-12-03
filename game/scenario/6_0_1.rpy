@@ -21,39 +21,11 @@ transform j601_sael_vote_strip:
     yalign 0.5
     xysize (720, 1080)
 
-# Brouillage indépendant du portrait de diffusion : ne modifie aucun asset Kami.
-transform j601_kami_scanline:
-    alpha 0.0
-    pause 0.35
-    alpha 0.70
-    xoffset -18
-    linear 0.07 xoffset 24
-    alpha 0.0
-    xoffset 0
-    pause 1.1
-    repeat
-
-transform j601_kami_ghost:
-    alpha 0.0
-    pause 0.65
-    alpha 0.55
-    xoffset 24
-    linear 0.06 xoffset -12
-    alpha 0.0
-    xoffset 0
-    pause 2.0
-    repeat
-
 screen j601_kami_glitch():
-    zorder 199
-    # Stries CRT discontinues : aucun bouton, aucun blocage de l'interface.
-    add Solid("#85faff99", xysize=(1920, 5)) xpos 0 ypos 198 at j601_kami_scanline
-    add Solid("#ff5b9299", xysize=(1920, 8)) xpos 0 ypos 455 at j601_kami_ghost
-    add Solid("#dffcff77", xysize=(1920, 3)) xpos 0 ypos 708 at j601_kami_scanline
-    add Solid("#07131dcc", xysize=(1920, 12)) xpos 0 ypos 559 at j601_kami_ghost
-
+    pass
 
 label _6_0_1_REVEIL_CHAMBRE:
+    $ kd_polish_reset()
 
     $ elias_cafe_harness_enabled = True
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -86,7 +58,7 @@ label _6_0_1_REVEIL_CHAMBRE:
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(1)
     play music "music/bgm_system_override.mp3" fadein 0.8
     kami "Debout, bande de pri... pri... privilégiés ! Dans quelques heures, vous déciderez si..."
     play sound "audio/sfx_glitch.mp3"
@@ -103,7 +75,7 @@ label _6_0_1_REVEIL_CHAMBRE:
     play sound "audio/sfx_glitch.mp3"
     kami "Ah ! Bon ! Vous connaissez la suite, mes petits... mes petits..."
     "Sa voix grésille, puis la diffusion s'arrête au milieu d'un rire."
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -301,7 +273,7 @@ label _6_0_1_TV_FRONTIERES:
     $ j601_border_news_seen = True
     $ unlock_gallery_image("bg_cg035")
     call kd_news_open(_("LIMEN 24"), _("LIBRE CIRCULATION"), _("ÉDITION SPÉCIALE"), "field") from _call_kd_news_open_j601
-    scene bg_cg035 at adaptive_fullscreen
+    scene bg_cg035 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.065,6.0)
     show screen kd_news_broadcast(_("LIMEN 24"), _("POSTE-FRONTIÈRE DE LIMEN"), _("Des familles dans l’attente du vote"), (_("Le Conclave se prononce cet après-midi."), _("Les restrictions de circulation restent en vigueur."), _("Aucune ouverture des frontières n’est annoncée.")))
     with Dissolve(0.25)
     window auto
@@ -367,7 +339,7 @@ label _6_0_1_TRANSITION_CONCLAVE:
     elen "Attends. La mienne vient de changer."
     "L'écran mural s'allume sans sonnerie. Le portrait de Kami apparaît, avec une bande d'image décalée sur son visage."
     show screen kami_broadcast_ui
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(1)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 0.8
     kami "Eh bien, quelle jolie réunion ! Vous avez l'heure, vous avez vos jambes, alors utilisez-les !"
@@ -380,7 +352,6 @@ label _6_0_1_TRANSITION_CONCLAVE:
     $ bc_hide()
     kami "Bien sûr ! Bien... sûr."
     play sound "audio/sfx_glitch.mp3"
-    with hpunch
     kami "Venez main... maintenant."
     $ bc_show("elen", "neutre")
     elen "Et pourquoi ça a changé ?"
@@ -388,7 +359,7 @@ label _6_0_1_TRANSITION_CONCLAVE:
     kami "Parce que j'en ai... j'en ai décidé ainsi, évidemment ! Tu veux aussi un justificatif si... signé ?"
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     kami "Vous êtes attendus au Conclave. Merci. Mer... ci."
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
@@ -411,6 +382,9 @@ label _6_0_1_CONCLAVE_START:
 
     "Le débat commence avant même que tout le monde ait atteint sa chaise. Ryn tient sa tablette à bout de bras devant Sael ; Mara essaie de l'écarter du passage."
     $ showGroup([("ryn", "colere"), ("sael", "mefiant"), ("mara", "agace"), ("julian", "inquiet"), ("lysa", "blase"), ("tomas", "inquiet"), ("noam", "neutre"), ("elen", "inquiet"), ("iris", "reflechit")])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "ryn", hold=0)
+    $ kd_listen("ryn", "sael", "suspicion")
     $ kd_queue_character_motion("ryn", "anger")
     ryn colere "Lis ça ! Ils continuent de s'entasser en espérant pouvoir passer la frontière !"
     sael mefiant "..."
@@ -423,6 +397,7 @@ label _6_0_1_CONCLAVE_START:
     tomas inquiet "Attention, le coin est fissuré..."
     ryn "J'en ai rien à foutre du coin !"
     elen inquiet "Ryn ! Arrête, s'il te plaît !"
+    $ kd_direct.shot("reaction", "iris", hold=0)
     iris reflechit "Quelqu'un a remarqué que l'écran central affiche deux horaires différents ?"
     mara "Pas maintenant, Iris !"
     iris "Si. Maintenant. On nous demande de voter avec ce truc !"
@@ -445,6 +420,7 @@ label _6_0_1_CONCLAVE_START:
         julian neutre "Bon. Je vais faire court."
         lysa blase "On aimerait voir ça."
     elen inquiet "S'il vous plaît. On peut commencer avant de se chamailler ?"
+    $ kd_direct.end()
     $ showGroup([("ryn", "neutre", 0.10), ("sael", "neutre", 0.40), ("elen", "inquiet", 0.70), ("nyra", "neutre", 1.00)])
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.shot("field", "ryn", duration=.20, hold=0)
@@ -509,7 +485,7 @@ label _6_0_1_CONCLAVE_START:
     sael "Alors oui, en tant que cheffe de village, je fais tout pour les inciter à rester."
 
     show screen kami_broadcast_ui
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(2)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 0.9
     kami "Vous avez l'air particulièrement... particulièrement en forme ! J'avais prévu un discours d'ouverture, mais je vais... je vais..."
@@ -518,19 +494,20 @@ label _6_0_1_CONCLAVE_START:
     $ bc_hide()
     kami "Non, Julian. Non, Julian."
     play sound "audio/sfx_glitch.mp3"
-    with hpunch
     "Sa voix se répète avec un décalage. Personne ne rit."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Le texte soumis au vote porte sur la libre circulation des personnes entre les districts. Les conditions de son adoption restent inchangées : l'unanimité."
     kami "Vous pouvez poursuivre vos échanges. Je... je lancerai le scrutin quand..."
     play sound "audio/sfx_glitch.mp3"
     "L'image se fige, puis disparaît."
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_low_tension.mp3" fadein 1.0
     $ showGroup([("mara", "mefiant"), ("ryn", "colere"), ("sael", "neutre"), ("iris", "inquiet"), ("nyra", "reflechit"), ("kael", "reflechit"), ("elen", "inquiet"), ("lysa", "blase"), ("noam", "surpris")])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.two_shot("iris", "kael")
     iris inquiet "Elle a recommencé. C'est exactement ce qu'elle a fait ce matin."
     kael "Je vais vérifier le flux."
     iris "Pas seulement le flux ! Elle a répété Julian mot pour mot, avec le même délai !"
@@ -554,6 +531,7 @@ label _6_0_1_CONCLAVE_START:
     iris "Pas les heures de réponse."
     kael "Les heures, non. Mais on ne peut pas ouvrir son noyau."
     iris colere "Je ne veux pas ouvrir son noyau ! Je veux savoir si elle comprend ce qu'on lui dit !"
+    $ kd_direct.shot("wide", hold=0)
     "Elias éloigne son gobelet du bord de la table."
     elias "Pourquoi tu dis ça comme si elle risquait de ne plus nous comprendre ?"
     iris "Parce que c'est peut-être ce qui est en train d'arriver !"
@@ -564,6 +542,7 @@ label _6_0_1_CONCLAVE_START:
     tomas "Je sais pas ! Tu sais, toi ?"
     "Mara n'a pas de réponse. Pour une fois, personne ne plaisante."
     ryn desaccord "Vous pensez vraiment qu'elle va tomber en panne pendant le vote ?"
+    $ kd_direct.fixed_close("iris", duration=.28)
     iris "Je pense qu'elle EST déjà en panne !"
     nyra reflechit "Attendez. Kael, les commandes locales peuvent fonctionner sans Kami, c'est bien ça ?"
     iris "Oui. Ou on peut avoir quelque chose qui répond à sa place."
@@ -581,8 +560,9 @@ label _6_0_1_CONCLAVE_START:
     lysa neutre "C'était ta tablette."
     elias "J'AI VU !"
     "L'écran principal s'allume sans signal d'annonce. Le visage de Kami apparaît."
+    $ kd_direct.end()
     show screen kami_broadcast_ui
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(3)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 0.7
     kami "Quelle ambiance ! Vous m'avez manqué pendant ces... ces trente secondes."
@@ -705,7 +685,7 @@ label _6_0_1_CONCLAVE_START:
     $ bc_show("iris", "colere")
     iris colere "Kami, réponds-moi !"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with hpunch
+    scene bg_diffusion_professeur at adaptive_fullscreen
     kami "Ouverture anticipée du scrutin. Veuillez valider vos bulletins."
     play sound "audio/sfx_kami_alert.wav"
     $ bc_show("elen", "peur")
@@ -720,10 +700,9 @@ label _6_0_1_CONCLAVE_START:
     iris "C'est pas elle. Je sais pas ce que c'est, mais c'est pas elle qui veut voter !"
     $ bc_hide()
     play sound "audio/sfx_glitch.mp3"
-    with hpunch
     "Le visage de Kami se découpe en bandes. Sa voix continue pendant un instant, mais les mots sont impossibles à distinguer."
     "Puis l'écran devient noir."
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -745,7 +724,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     kael reflechit "Ne touchez à rien. Je vais regarder les commandes locales."
     "L'écran principal se rallume."
     show screen kami_broadcast_ui
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(3)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     play music "music/bgm_system_override.mp3" fadein 0.5
     kami "Merci de votre patience ! Un simple ajustement de connexion. Ça arrive même aux meilleurs."
@@ -787,7 +766,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     "Le sourire de Kami se contracte. Le bord de son visage reste immobile alors que sa bouche continue de bouger."
     kami "Je n'ai pas besoin de vérification. Je suis opérationnelle."
     $ bc_show("iris", "colere")
-    $ kd_queue_character_motion("iris", "anger")
+    $ kd_bc_react("anger")
     iris colere "Non ! Tu viens de bloquer sur une phrase ! Ça n'arrive pas à une IA comme toi !"
     $ bc_hide()
     $ bc_show("noam", "inquiet")
@@ -820,7 +799,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     $ bc_show("lysa", "blase")
     lysa blase "Personne ne l'a trouvée excellente."
     $ bc_hide()
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -835,7 +814,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     iris peur "Il y a quelqu'un d'autre. Dans son canal."
     "Elle le dit presque tout bas. Personne ne lui répond tout de suite."
     show screen kami_broadcast_ui
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(4)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Quelqu'un d'autre ? Dans MON système ?"
     kami "Elias, mon chou. Tu as encore léché les câbles."
@@ -849,7 +828,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     kami "Je dis toujours ce que je dis, Iris. C'est même un peu ma spécialité."
     $ bc_show("iris", "neutre")
     iris "..."
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -882,11 +861,11 @@ label _6_0_1_SIGNAL_INSTABLE:
     noam neutre "Merci, Mara. Ça aide énormément."
     "Elle hausse les épaules. Je pose ma tablette à plat sur la table."
     show screen kami_broadcast_ui
-    show screen j601_kami_glitch
+    $ kd_set_kami_glitch(4)
     scene bg_diffusion_fier at adaptive_fullscreen with dissolve
     kami "Oh ! Noam veut jouer au technicien ? C'est adorable."
     kami "Vas-y. Coupe-moi, pour voir."
-    hide screen j601_kami_glitch
+    $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
     $ hideGroup()
@@ -902,6 +881,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     jump _6_0_1_APRES_COUPURE
 
 label _6_0_1_APRES_COUPURE:
+    $ kd_set_kami_glitch(0)
 
     stop music fadeout 0.3
     scene bg_conclave at adaptive_fullscreen with Dissolve(1.2)
@@ -964,6 +944,7 @@ label _6_0_1_APRES_COUPURE:
     elen "D'accord. Donc tu sais pas."
     "Un déclic retentit au-dessus de nous."
     "L'écran principal s'allume. Pas de grésillement. Pas de bandes décalées."
+    $ kd_set_kami_glitch(0)
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
@@ -1051,6 +1032,11 @@ label _6_0_1_APRES_COUPURE:
     "Julian ne se retourne pas."
     julian "Faites ce que vous voulez. Moi, j'en ai assez."
     "La porte s'ouvre. Il sort. Personne ne le retient."
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.leave("julian", fast=True)
+    $ kd_direct.shot("wide", hold=0)
+    $ kd_direct.end()
+    play sound sfx_door volume 0.55
     $ j601_julian_left_vote = True
     "Il reste onze représentants dans la salle. La chaise vide de Julian attire davantage mon regard que l'écran."
     elias peur "On a le droit de voter s'il est parti ?"
@@ -1200,6 +1186,8 @@ label _6_0_1_VOTE:
         ("elen", "triste"),
         ("noam", "triste"),
     ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     "Ryn ne bouge pas. Les autres commencent à ranger leurs tablettes."
     elen triste "Ils vont tous voir ça, là-bas."
     "Personne ne répond."
@@ -1207,6 +1195,7 @@ label _6_0_1_VOTE:
     mara neutre "C'est pas idiot."
     elen "Je sais même pas ce que je pourrais lui dire."
     sael triste "Moi non plus."
+    $ kd_direct.fixed_close("ryn", duration=.38)
     ryn triste "Vous n'avez pas à leur dire."
     elen "Ryn ?"
     ryn "C'est à moi de le faire."
@@ -1219,9 +1208,12 @@ label _6_0_1_VOTE:
     noam "Tu voulais qu'ils puissent rentrer chez eux."
     ryn "Et ils sont toujours là-bas."
     "Il passe une main sur ses yeux avant de se lever."
+    $ kd_direct.unlock()
+    $ kd_direct.two_shot("ryn", "sael")
     sael neutre "Je peux venir avec toi, si tu veux."
     ryn colere "Non."
     "Sael hoche la tête. Il attend peut-être une réplique. Elle n'en donne pas."
+    $ kd_direct.leave("ryn")
     "Ryn quitte la salle."
     elen triste "Je voulais juste..."
     mara "Je sais."
@@ -1234,13 +1226,18 @@ label _6_0_1_VOTE:
     $ kd_queue_character_motion("tomas", "embarrassed")
     tomas gene "Je demandais juste pour le nombre."
     nyra "D'accord, excuse-moi. Je voulais être claire là-dessus."
+    stop music fadeout 0.8
+    $ kd_direct.fixed_close("iris", duration=.4)
     "Iris ne regarde pas le résultat. Elle fixe l'écran noir au-dessus de la table."
     iris inquiet "Kami ?"
     "Rien."
+    pause .35
     iris "Kami, la séance est terminée. Tu peux me répondre ?"
     elias inquiet "Elle est encore coupée, Iris."
     iris colere "Je sais !"
     "Elle range sa tablette sans ajouter un mot."
+    $ kd_direct.unlock()
+    $ kd_direct.shot("wide", hold=0)
     nyra reflechit "Il faut conserver les relevés locaux avant de rentrer. Kael, dis-moi si tu as besoin d'aide."
     if j601_fracture_trace_saved:
         kael calme "Noam, transfère-moi la trace quand tu pourras. Je veux comparer les horaires."
@@ -1257,6 +1254,7 @@ label _6_0_1_VOTE:
     kael "Je te le dirai."
     "Mara l'observe quelques secondes, puis acquiesce."
     "Les chaises raclent le sol. La table se vide sans que personne ait vraiment déclaré la réunion terminée."
+    $ kd_direct.end()
     jump _6_0_1_FIN_JOURNEE
 
 
@@ -1399,5 +1397,6 @@ label _6_0_1_DORTOIR:
     $ kami_grant_chapter_2_reward()
     call show_chapter_title("Fin du chapitre 2", "Chapitre 2 — Les lignes qui nous séparent") from _call_show_chapter_title_3
     pause 1.0
+    $ kd_polish_reset()
     call end_day("7", sleeping=True) from _call_end_day_10
     jump _7_0_1_REVEIL_CHAMBRE
