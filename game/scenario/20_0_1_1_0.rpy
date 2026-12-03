@@ -280,6 +280,8 @@ label _20_0_1_1_0_REVEIL:
 
     noam desespoir "Elle était là..."
 
+    "Iris se tourne vers Kael pour lui parler. Je profite de ce moment pour reprendre le couteau sur la table et le glisser dans ma poche. Après ce que j'ai vu cette nuit, je n'arrive pas à me résoudre à repartir sans lui."
+
     $ kd_direct.end()
     $ cam_reset(t=0.0)
     $ hideGroup()
@@ -403,7 +405,7 @@ label _20_0_1_1_SALLE_GOUMI:
 
     iris inquiet "Alors arrête de nous parler comme si on était contre toi."
 
-    "Je fais un pas vers elle, plus par frustration que par intention réelle, et mon pied heurte quelque chose au sol."
+    "Je fais un pas vers elle, plus par frustration que par intention réelle. Le manche du couteau accroche le bord de ma poche ; il m'échappe avant que je puisse le retenir."
 
     $ kd_direct.end()
     $ cam_reset(t=0.0)
