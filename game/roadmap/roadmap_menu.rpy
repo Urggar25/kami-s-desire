@@ -1020,7 +1020,7 @@ init -2 python:
             ],
             "required_variables": {},
             "teleportable": False,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "day_tomas_nyra_27",
@@ -1048,7 +1048,7 @@ init -2 python:
                 "j29a_nyra_detained": True
             },
             "teleportable": True,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "day_tomas_nyra_28",
@@ -1076,7 +1076,7 @@ init -2 python:
                 "j29a_nyra_detained": True
             },
             "teleportable": True,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "day_tomas_nyra_29",
@@ -1105,7 +1105,7 @@ init -2 python:
                 "kd_tomas_release": False
             },
             "teleportable": True,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "critical_choice_tomas_release",
@@ -1133,7 +1133,7 @@ init -2 python:
                 "j29a_nyra_detained": True
             },
             "teleportable": False,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "day_tomas_nyra_30",
@@ -1161,7 +1161,7 @@ init -2 python:
                 "j29a_nyra_detained": True
             },
             "teleportable": False,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "ending_tomas_princesse",
@@ -1190,7 +1190,7 @@ init -2 python:
                 "kd_tomas_release": True
             },
             "teleportable": True,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "ending_tomas_keyper",
@@ -1219,7 +1219,7 @@ init -2 python:
                 "kd_tomas_release": False
             },
             "teleportable": True,
-            "hidden_until_discovered": True
+            "hidden_until_discovered": False
         },
         {
             "id": "ending_tomas_bouc",
@@ -1760,6 +1760,22 @@ init -2 python:
             "teleportable": True,
         },
         {
+            "id": "ending_la_peau_des_autres",
+            "title": "FIN — La peau des autres",
+            "short": "FIN 01",
+            "label": "kd_dlc_la_peau_des_autres",
+            "category": "ending",
+            "kind": "ending",
+            "x": 11470,
+            "y": 230,
+            "summary": "La confrontation du jour 20 se poursuit après la découverte derrière la grille.",
+            "choice": "Continuer après la fin gratuite Derrière la grille.",
+            "consequence": "Une nouvelle issue de la confrontation est révélée.",
+            "requires": ["ending_doppelganger_revelation"],
+            "required_variables": {"day_id": 20, "current_day": 20, "j20_knife_choice": "keep"},
+            "teleportable": True,
+        },
+        {
             "id": "ending_echoes_ashes",
             "title": "FIN — Écho des cendres",
             "short": "FIN",
@@ -1982,6 +1998,8 @@ init -2 python:
         # même avec un nœud déjà découvert via une ancienne sauvegarde.
         if not kd_dlc_unlocked("doppelganger_routes"):
             label = node.get("label", "") or ""
+            if label == "kd_dlc_la_peau_des_autres":
+                return False
             if label.startswith(("_21_0_1_1", "_22_0_1_1", "_23_0_1_1",
                                  "_24_0_1_1", "_25_0_1_1", "_26_0_1_1",
                                  "_27_0_1_1", "_28_0_1_1", "_29_0_1_1",
