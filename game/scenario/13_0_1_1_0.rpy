@@ -534,7 +534,7 @@ label _13_0_1_1_CHAMBRE_PAPIER:
 
     $ investigation_add("copie_dessin")
 
-    "Le dessin de Juliette est devant moi. Je reconnais sa pose et la façon dont j'avais fait ses cheveux, mais ce n'est pas la feuille qu'on m'a prise. Le dessin a été reproduit directement dans mon cahier."
+    "Je reconnais le dessin au dos de la feuille de Juliette, celui où elle s'était dessinée avec sa peluche. Sauf que la feuille qu'on m'a prise n'est pas là : quelqu'un l'a reproduit directement dans mon cahier."
 
     noam peur "Attends... quoi ?"
 
@@ -547,12 +547,12 @@ label _13_0_1_1_CHAMBRE_PAPIER:
     $ investigation_add("cicatrice_juliette")
 
     "Je regarde de nouveau son visage. Sous ses cheveux, il y a sa cicatrice."
-    "Je me souviens très bien d'avoir dessiné sa mèche par-dessus. Je n'avais pas envie qu'elle apparaisse sur le dessin."
+    "Elle avait laissé sa cicatrice de côté quand elle s'était dessinée. Je lui avais demandé pourquoi, et elle m'avait répondu qu'elle préférait se dessiner comme avant de se faire mal."
 
     noam peur "Mais... comment ?"
 
     "Je cherche sur la page une annotation, une signature, n'importe quoi qui pourrait m'aider à comprendre qui a fait ça. Il n'y a rien."
-    "Je n'ai jamais parlé de cette cicatrice à qui que ce soit au Conclave. Même si quelqu'un avait gardé mon dessin original, il n'aurait pas pu la voir."
+    "Je n'ai jamais parlé de cette cicatrice à qui que ce soit au Conclave. Même si quelqu'un avait récupéré la feuille originale, la cicatrice n'y figurait pas."
 
     pause .35
     pause .45
