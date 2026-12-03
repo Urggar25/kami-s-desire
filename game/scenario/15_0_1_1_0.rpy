@@ -478,8 +478,8 @@ label _15_0_1_1_0_SOUVENIR_ARCHIVE:
     noam fatigue "C'est pas toi tout seul. Il y a eu un vote."
     kael triste "Il a retenu que moi. Bref, assieds-toi, tu vas me faire mal au cou."
     "Je tire la chaise d'à côté. Le pied accroche un câble et Kael le dégage d'un geste."
-    kael reflechit "Pour ton dessin, tu l'avais encore au soir du septième jour ?"
-    noam reflexion "Oui. Pourquoi ?"
+    kael reflechit "Pour ton dessin, tu l'avais encore le matin du septième jour ?"
+    noam reflexion "Ouais. Le soir, il avait disparu. Pourquoi ?"
     kael calme "Bah, t'as probablement subi la même chose que moi. Autant regarder les deux chambres pendant qu'on a accès aux fichiers."
     noam hesitation "Tu peux ouvrir les deux ?"
     kael reflechit "On verra. Pour la tienne, il me faudra ton accès. Je veux d'abord retrouver ma photo."
@@ -603,11 +603,11 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     "Je ferme son archive et entre mon propre code d’accès."
 
-    think "Nuit du 7 au 8. C’est là que le dessin a disparu."
+    think "Jour sept. Je l'avais encore le matin, mais plus quand je suis rentré le soir."
 
-    "Je remonte l’enregistrement jusqu’à un peu après deux heures du matin. Ma chambre apparaît à l’écran, sombre, avec mon corps endormi sur le lit."
+    "Je parcours les images de l'après-midi, pendant que j'étais avec Tomas au canon. Le flux de surveillance apparaît à l'écran avec sa teinte bleutée habituelle."
 
-    "À 2h14, la porte s’ouvre."
+    "À 14 h 52, la porte s’ouvre."
 
     tuto "La seconde archive utilise les mêmes commandes. Cette fois, ne suppose rien : vérifie chaque geste."
     call investigation_video_run("noam_room", "bg_cg041", True) from _call_investigation_video_noam
@@ -623,7 +623,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
     noam surpris "... Kael ?"
 
     "Je me penche vers l’écran. Il ne regarde presque pas autour de lui ; il va directement vers le bureau, repère le dessin de Juliette accroché au mur et le retire d’un coup sec."
-    "Avant de partir, il tourne brièvement la tête vers mon lit, puis replie le dessin et ressort."
+    "Avant de partir, il jette un coup d'œil en direction de mon lit, puis replie le dessin et ressort."
 
     "Je reste immobile devant l’écran, incapable de savoir si je suis surtout surpris, blessé ou simplement épuisé par une nouvelle chose impossible à comprendre."
 
@@ -680,7 +680,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     "Son visage se ferme légèrement."
 
-    noam colere "Nuit du 7 au 8. Deux heures quatorze. Tu entres, tu prends le dessin de Juliette et tu repars."
+    noam colere "Jour sept, à quatorze heures cinquante-deux. J'étais au canon avec Tomas. Tu entres dans ma chambre, tu prends le dessin de Juliette et tu repars."
 
     kael inquietude "Quoi ?"
 
