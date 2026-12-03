@@ -146,6 +146,10 @@ init python:
         kd_direct.react(cue[1], cue[2])
 
     def kd_polish_reset():
+        if renpy.get_screen("j50_emergency_lighting") is not None:
+            renpy.hide_screen("j50_emergency_lighting")
+        if renpy.get_screen("j601_kami_glitch") is not None:
+            renpy.hide_screen("j601_kami_glitch")
         kd_set_light()
         kd_set_sensory()
         kd_set_kami_glitch()

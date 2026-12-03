@@ -156,7 +156,14 @@ init python:
 
         def leave(self,tag,fast=False):
             if not store.kd_direction_active or tag not in kd_direct_visible():
-                hideP(tag)
+                if renpy.is_skipping():
+                    renpy.hide(tag, layer="master")
+                    store.char_pos.pop(tag, None)
+                    store.char_state.pop(tag, None)
+                else:
+                    hideP(tag)
+                store.group_members = [a for a in store.group_members if a != tag]
+                store.kd_direction_actors = tuple(a for a in store.kd_direction_actors if a != tag)
                 return
             st = store.char_state[tag]
             x,y = st.get("x",.5),st.get("y",1.0)

@@ -625,6 +625,9 @@ label _4_1_FETE_IMPROVISEE:
 
     "Elen a suspendu quelques tissus devant les veilleuses et installé une enceinte au milieu de la salle."
 
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.two_shot("elen", "iris", duration=.28)
+    $ kd_listen("elen", "iris", "sigh")
     elen content "J'ai compté les verres trois fois et les rations deux fois ! Après, j'ai commencé à goûter, donc les chiffres sont peut-être moins fiables."
 
     iris taquin "Une organisation irréprochable. Kami peut préparer sa démission."
@@ -633,15 +636,18 @@ label _4_1_FETE_IMPROVISEE:
 
     iris blase "Ce n'était pas un compliment... Laisse tomber."
 
+    $ kd_direct.shot("medium", "julian", hold=0)
     julian sourire "Puisque tout le monde est servi, je propose de boire à notre premier amendement adopté."
     julian determine "Nous avons osé changer les choses. Nous devons maintenant avoir le courage d'en assumer les conséquences."
 
+    $ kd_direct.shot("reaction", "ryn", duration=.35, hold=0)
     elias reflechit "On peut boire à l'espoir, ouais. Mais avec ce qu'on a vu ce matin, j'ai du mal à appeler ça une victoire."
 
     lysa blase "Dans ce cas, buvons au fait d'avoir survécu à notre première décision. C'est moins ambitieux."
 
     mara taquin "Déprimant, prudent et alcoolisé. Ça me convient parfaitement."
 
+    $ kd_direct.end()
     think "Les verres commencent à se lever lorsque l'écran s'allume. Kami refuse évidemment de rater le toast."
 
     play sound sfx_announce
@@ -674,22 +680,27 @@ label _4_1_FETE_IMPROVISEE:
         ("elias", "neutre", 0.960),
     ])
 
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     elen joie "Bon ! Si même notre geôlière trinque avec nous, on a officiellement le droit de monter le son !"
 
     ryn fatigue "C'est probablement la règle la plus sensée de la journée."
 
     think "Les verres se remplissent une nouvelle fois. Au bout de quelques minutes, Ryn accepte même de danser avec Elen."
 
+    $ kd_direct.shot("medium", "mara", hold=0)
     mara ivre "Bon, ça suffit les mines d'enterrement. J'ai une bouteille vide et une idée particulièrement mauvaise. Qui joue ?"
 
     "La bouteille tourne sur la table basse."
 
+    $ kd_direct.shot("reaction", "tomas", hold=0)
     tomas hesitation "Euh... C'est quoi exactement, le jeu de la bouteille ? Je n'ai jamais joué."
 
     mara taquin "Oh, Tomas… Cette innocence va me tuer."
     mara taquin "On la fait tourner. Elle désigne deux personnes et elles s'embrassent si elles en ont envie."
     mara neutre "Et si quelqu'un refuse, on passe au tour suivant. Je suis joueuse, pas gardienne de prison."
 
+    $ kd_direct.two_shot("iris", "mara")
     iris desaccord "C'est ridicule et probablement conçu pour créer des problèmes. Je vais me coucher."
 
     "Mara lui barre le passage d'un pas, sans la toucher."
@@ -700,6 +711,7 @@ label _4_1_FETE_IMPROVISEE:
     $ kd_queue_character_motion("iris", "embarrassed")
     iris gene "Bon. Je reste. Et je joue… seulement si Noam joue aussi."
 
+    $ kd_direct.shot("reaction", "lysa", hold=0)
     lysa reflechit "Pourquoi Noam ?"
 
     iris gene "Pour rien ! Enfin— parce que c'est moins stupide si tout le monde participe. C'est tout."
@@ -708,6 +720,7 @@ label _4_1_FETE_IMPROVISEE:
 
     iris colere "Un mot de plus et je révise mon oui."
 
+    $ kd_direct.end()
     menu:
         "Accepter de jouer":
             $ jeu_bouteille_accepte = True
@@ -742,21 +755,27 @@ label _4_1_JEU_BOUTEILLE:
         ("sael", "mefiant", 0.876),
         ("elias", "neutre", 0.960),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     mara ivre "Premier tour ! Choisis bien, petite bouteille, j'ai une réputation à tenir."
 
     "La bouteille tourne au milieu de la table, ralentit, puis s'arrête devant moi."
 
+    $ kd_direct.shot("reaction", "noam", duration=.18, hold=0)
     noam surpris "Moi ? Évidemment..."
 
     "Mara la relance. Cette fois, le goulot désigne Lysa."
 
+    $ kd_direct.shot("reaction", "lysa", duration=.24, hold=0)
     lysa blase "Évidemment. Le hasard a un sens de l'humour particulièrement médiocre."
     lysa reflechit "Tu es d'accord, Noam ?"
 
+    $ kd_direct.two_shot("lysa", "noam", duration=.35)
     noam hesitation "Oui. Enfin... oui, je suis d'accord."
 
     mara taquin "Parfait ! Et pas de négociation diplomatique pendant le baiser."
 
+    $ kd_direct.end()
     $ hideGroup()
     scene bg_cg019 at adaptive_fullscreen, kd_cg_frame(.5,.42,1.0,1.085,3.0) with dissolve
     $ unlock_gallery_image("bg_cg019")
@@ -785,6 +804,8 @@ label _4_1_JEU_BOUTEILLE:
         ("sael", "mefiant", 0.876),
         ("elias", "neutre", 0.960),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("reaction", "lysa", hold=0)
     julian joie "Un premier tour particulièrement convaincant. Je valide totalement le concept."
 
     elen joie "Lysa ! Tu as rougi ! C'était beaucoup trop mignon !"
@@ -799,20 +820,24 @@ label _4_1_JEU_BOUTEILLE:
 
     "La bouteille tourne… s’arrête sur Tomas."
 
+    $ kd_direct.shot("reaction", "tomas", duration=.2, hold=0)
     tomas surpris "Oh non... Pourquoi moi ?"
 
     "La bouteille pointe Sael."
 
+    $ kd_direct.shot("reaction", "sael", duration=.3, hold=0)
     sael surpris "..."
 
     mara taquin "Sael et Tomas. Même moi, je n'aurais pas osé prévoir ça."
 
     sael neutre "Tomas ?"
 
+    $ kd_direct.two_shot("sael", "tomas", duration=.35)
     tomas gene "Je... Oui. Enfin, seulement si toi aussi."
 
     sael sourire "Alors approche. Il n'y a rien à craindre."
 
+    $ kd_direct.end()
     $ hideGroup()
     scene bg_cg020 at adaptive_fullscreen, kd_cg_frame(.5,.42,1.0,1.075,3.0) with dissolve
     $ unlock_gallery_image("bg_cg020")
@@ -835,6 +860,8 @@ label _4_1_JEU_BOUTEILLE:
         ("sael", "mefiant", 0.876),
         ("elias", "jaloux", 0.960),
     ])
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("reaction", "tomas", hold=0)
     elen joie "Sael ! C'était tellement doux ! Tomas, tu respires encore ?"
 
     julian taquin "La question mérite effectivement une réponse officielle. Tomas ?"
@@ -845,10 +872,12 @@ label _4_1_JEU_BOUTEILLE:
 
     "La bouteille tourne… s’arrête sur Kael."
 
+    $ kd_direct.shot("reaction", "kael", duration=.2, hold=0)
     kael surpris "Moi ?"
 
     "La bouteille repart et pointe Elias."
 
+    $ kd_direct.shot("reaction", "elias", duration=.2, hold=0)
     elias surpris "Euh... Moi ?"
 
     mara taquin "Kael et Elias. Cette bouteille a décidément beaucoup de goût."
@@ -856,6 +885,8 @@ label _4_1_JEU_BOUTEILLE:
     kael gene "Je..."
     kael gene "Je ne sais pas."
 
+    $ kd_direct.two_shot("kael", "elias", duration=.4)
+    $ kd_listen("elias", "kael", "hesitate")
     elias inquiet "Tu n'es pas obligé, Kael. Vraiment."
     elias neutre "Moi, ça me va. Mais si tu n'en as pas envie, on passe au tour suivant."
 
@@ -865,6 +896,7 @@ label _4_1_JEU_BOUTEILLE:
 
     kael gene "Oui. Avant que je change d'avis."
 
+    $ kd_direct.end()
     $ hideGroup()
     scene bg_cg021 at adaptive_fullscreen, kd_cg_frame(.5,.42,1.0,1.075,3.0) with dissolve
     $ unlock_gallery_image("bg_cg021")
@@ -892,10 +924,13 @@ label _4_1_JEU_BOUTEILLE:
         ("elias", "neutre", 0.960),
     ])
 
+    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.shot("reaction", "kael", hold=0)
     mara ivre "Je retire tout ce que j'ai dit : cette bouteille est une artiste. On remet ça demain ?"
 
     kael gene "Non. Définitivement non."
 
+    $ kd_direct.end()
     jump _4_1_FIN_SOIREE
 
 # Durée : 1m40

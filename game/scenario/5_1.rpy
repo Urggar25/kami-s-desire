@@ -317,8 +317,9 @@ label _5_1_KAEL_NYRA:
 
     think "Il passe devant moi sans rien dire. À son regard, je comprends qu'il sait que j'ai tout entendu."
 
-    hide kael
-    with moveoutright
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.leave("kael")
+    $ kd_direct.two_shot("nyra", "noam", duration=.35)
 
     nyra raison "Noam, depuis combien de temps tu es là ?"
 
@@ -335,8 +336,8 @@ label _5_1_KAEL_NYRA:
 
     nyra raison "J'aurais pu lui dire que tout allait bien. Il m'aurait demandé de sortir."
 
-    hide nyra
-    with moveoutright
+    $ kd_direct.leave("nyra")
+    $ kd_direct.end()
 
     think "Nyra suit Kael à quelques mètres. Elle garde un œil sur lui sans le lui faire remarquer."
 
@@ -979,7 +980,7 @@ label _5_1_CHOIX_CHAMBRE:
 
     think "Et puis je le vois."
 
-    play sound sfx_paper volume 0.6
+    play sound "audio/sfx_paper.mp3" volume 0.6
     "Un papier plié en deux a été glissé sous la porte."
 
     think "Je le ramasse."

@@ -366,5 +366,5 @@ Le J29 de la branche Sael réexamine obligatoirement la déposition et la fiche 
 | Porte contextuelle | Adapte son et durée à l'ambiance et aux états sensoriels. | `game/scenario/map.rpy` | `call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre")` |
 | États sensoriels | Flou décroissant, dérive d'ivresse, douleur sur décor ou CG. | `game/motion_design/kd_scene_polish.rpy` | `scene couloir_cafeteria at adaptive_fullscreen, kd_sensory_drift()` |
 | Glitch portrait Kami | Déplacements/variations d'opacité du calque transparent de Kami uniquement, niveaux 0 à 4. | `game/kami_diffusion.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ kd_set_kami_glitch(3)` puis `$ kd_set_kami_glitch(0)` |
-| Réaction silencieuse | Mouvement discret chez un auditeur visible à la prochaine réplique indiquée. | `game/motion_design/kd_scene_polish.rpy`, `game/script.rpy` | `$ kd_listen("ryn", "sael", "suspicion")` |
+| Réaction silencieuse | Mouvement discret chez un auditeur visible à la prochaine réplique indiquée; la sortie dirigée nettoie aussi le groupe en mode désactivé ou accéléré. | `game/motion_design/kd_scene_polish.rpy`, `game/script.rpy` | `$ kd_listen("ryn", "sael", "suspicion")` |
 | Réinitialisation | Efface les états locaux de polissage. | `game/motion_design/kd_scene_polish.rpy` | `$ kd_polish_reset()` |

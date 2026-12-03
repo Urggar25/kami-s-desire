@@ -869,6 +869,8 @@ label _6_0_1_SIGNAL_INSTABLE:
     hide screen kami_broadcast_ui
     $ bc_off()
     $ hideGroup()
+    stop music fadeout 0.3
+    play sound "audio/sfx_glitch.mp3" volume 0.75
     window hide
 
     call fausse_kami_run from _call_fausse_kami_run_j601
@@ -884,9 +886,15 @@ label _6_0_1_APRES_COUPURE:
     $ kd_set_kami_glitch(0)
 
     stop music fadeout 0.3
-    scene bg_conclave at adaptive_fullscreen with Dissolve(1.2)
+    if j601_hack_success:
+        scene bg_conclave at adaptive_fullscreen with Dissolve(.45)
+    else:
+        scene bg_conclave at adaptive_fullscreen with cut_black
+        play sound "audio/sfx_static.mp3" volume 0.3
     window show
-    $ showGroup([("iris", "peur"), ("elias", "peur"), ("tomas", "inquiet"), ("elen", "peur"), ("kael", "fatigue"), ("noam", "fatigue"), ("nyra", "inquiet"), ("lysa", "neutre")])
+    $ showGroup([("iris", "peur"), ("elias", "peur"), ("tomas", "inquiet"), ("elen", "peur"), ("kael", "fatigue"), ("noam", "fatigue"), ("nyra", "inquiet"), ("lysa", "neutre"), ("mara", "inquiet"), ("ryn", "inquiet"), ("sael", "mefiant"), ("julian", "inquiet")])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     "Personne ne dit rien. J'entends seulement les ventilateurs et quelqu'un qui respire trop vite derrière moi."
     "Ma tablette est toujours ouverte sur le filtre du canal. J'ai beau regarder les chiffres, je ne sais même plus à quoi ils correspondent."
     noam fatigue "C'est... terminé ?"
@@ -920,6 +928,7 @@ label _6_0_1_APRES_COUPURE:
         noam triste "Désolé. J'ai essayé..."
         kael "Je sais. Moi aussi."
         $ j601_iris_confiance = -1
+    $ kd_direct.fixed_close("iris", duration=.4)
     iris peur "Elle a dit qu'il y avait quelqu'un..."
     "Iris fixe l'écran éteint. Sa voix est si basse que je l'entends à peine."
     iris "Elle a dit qu'on lui prenait sa voix."
@@ -942,6 +951,7 @@ label _6_0_1_APRES_COUPURE:
     elen "Pour rentrer sur Terre ?"
     "Kael hésite."
     elen "D'accord. Donc tu sais pas."
+    $ kd_direct.end()
     "Un déclic retentit au-dessus de nous."
     "L'écran principal s'allume. Pas de grésillement. Pas de bandes décalées."
     $ kd_set_kami_glitch(0)
@@ -1185,6 +1195,8 @@ label _6_0_1_VOTE:
         ("lysa", "fatigue"),
         ("elen", "triste"),
         ("noam", "triste"),
+        ("kael", "reflechit"),
+        ("nyra", "raison"),
     ])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.shot("wide", hold=0)
@@ -1265,6 +1277,8 @@ label _6_0_1_FIN_JOURNEE:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music "music/bgm_world_decline.mp3" fadein 1.5
     $ showGroup([("lysa", "fatigue"), ("mara", "doute"), ("elen", "inquiet"), ("iris", "fatigue"), ("tomas", "inquiet")])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     elen inquiet "On ne va quand même pas tous aller se coucher à cette heure-ci."
     lysa "J'y pensais."
     elen "Lysa !"
@@ -1280,6 +1294,7 @@ label _6_0_1_FIN_JOURNEE:
     iris "Je dois regarder les messages de Kami."
     lysa blase "Elle est débranchée, Iris."
     iris colere "Je sais."
+    $ kd_direct.leave("iris")
     "Elle s'éloigne. Elen la regarde partir."
     elen triste "Je voulais pas l'embêter."
     mara neutre "Elle a juste besoin d'être seule."
@@ -1290,6 +1305,7 @@ label _6_0_1_FIN_JOURNEE:
     tomas gene "Je les connais."
     mara "Alors je viendrai vérifier que tu ne les inventes pas."
     "Elen se tourne vers moi."
+    $ kd_direct.end()
     menu:
         "Accepter une petite partie de cartes.":
             jump _6_0_1_SOIREE_CARTES
@@ -1306,6 +1322,8 @@ label _6_0_1_SOIREE_CARTES:
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 1.5
     $ showGroup([("elen", "sourire", 0.18), ("tomas", "sourire", 0.39), ("lysa", "blase", 0.61), ("mara", "taquin", 0.81)])
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     "Les cartes ont finalement été retrouvées dans une boîte près de la cafétéria. Il en manque trois."
     tomas inquiet "Sans les trois cartes, on ne peut pas jouer à ce jeu-là."
     elen "Alors on en choisit un autre."
@@ -1316,6 +1334,8 @@ label _6_0_1_SOIREE_CARTES:
     lysa blase "Je me suis déplacée pour ça ?"
     elen sourire "Je trouve ça bien, moi."
     mara "Évidemment. C'est difficile de perdre avec des règles aussi ambitieuses."
+    $ kd_direct.two_shot("tomas", "elen", duration=.3)
+    play sound "audio/sfx_paper.mp3" volume .45
     "Tomas distribue. Il donne deux cartes à Lysa, aucune à Elen."
     elen colere "TOMAS."
     tomas inquiet "Attends, j'ai décalé le paquet."
@@ -1328,8 +1348,11 @@ label _6_0_1_SOIREE_CARTES:
     mara "Je crois que c'est ce qui rend la situation humiliante."
     tomas sourire "Attendez, cette fois, c'est moi !"
     "Il montre fièrement sa carte. Mara en pose une plus haute."
+    $ kd_direct.shot("reaction", "tomas", duration=.25, hold=0)
     tomas fatigue "Ah."
     mara sourire "C'était une très belle tentative."
+    $ kd_direct.react("elen", "laugh")
+    $ kd_direct.shot("wide", hold=0)
     "Elen éclate de rire. Tomas finit par sourire lui aussi."
     "Pendant un moment, nous ne parlons ni du vote ni de Kami."
     elen sourire "Encore une ?"
@@ -1339,6 +1362,7 @@ label _6_0_1_SOIREE_CARTES:
     elen "Parce qu'il en manquait trois !"
     mara "C'est une interprétation admirable des règles."
     "Elen range les cartes dans la boîte. Elle compte celles qui restent, puis recommence pour être sûre."
+    $ kd_direct.end()
     jump _6_0_1_DORTOIR
 
 

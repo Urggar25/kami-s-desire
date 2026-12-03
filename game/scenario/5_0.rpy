@@ -190,7 +190,7 @@ screen j50_julian_surveillance_overlay(room_name="CHAMBRE 04"):
             spacing 18
             text "REC" size 34 color "#ff3b3b" font "fonts/Rajdhani-SemiBold.ttf"
             text "[room_name]" size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-            text "13:42:08" size 30 color "#9ed8ff" font "fonts/Rajdhani-SemiBold.ttf"
+            text "●" size 30 color "#9ed8ff" font "fonts/Rajdhani-SemiBold.ttf"
     frame:
         xpos 1450
         ypos 34
@@ -1128,6 +1128,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     elias sourire "OUI !"
     nyra "On vous entend. Reculez tous les deux, on ouvre."
     "Un cliquetis, puis le verrou cède."
+    hide screen j50_emergency_lighting
     $ kd_set_light()
     stop music fadeout 0.5
     play music "music/bgm_low_tension.mp3" fadein 1.1
@@ -1265,6 +1266,8 @@ label _5_0_SAEL_PNC:
     if _j50_sael_choice == "sortir":
         return
     $ showGroup([("sael", "neutre", 0.73), ("noam", "reflechit", 0.25)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("sael", "noam", duration=.3)
     if _j50_sael_choice == "lit":
         $ j50_sael_mark_seen("lit")
         think "Le matelas repose sur le sol, soigneusement plié au pied. Les planches ont été empilées contre le mur."
@@ -1279,6 +1282,8 @@ label _5_0_SAEL_PNC:
     elif _j50_sael_choice == "crane":
         $ j50_sael_mark_seen("crane")
         think "Un petit crâne d'animal est décoré de ficelles. Je m'approche, sans le toucher."
+        $ kd_direct.shot("reaction", "noam", duration=.25, hold=0)
+        $ kd_listen("noam", "sael", "suspicion")
         noam inquiet "C'est un vrai ?"
         sael "Oui."
         noam "Et tu l'as..."
@@ -1295,6 +1300,7 @@ label _5_0_SAEL_PNC:
     elif _j50_sael_choice == "affaires":
         $ j50_sael_mark_seen("affaires")
         think "Des sacs de toile débordent de petites réparations, d'outils et de bouts de tissu."
+        $ kd_direct.two_shot("sael", "noam", duration=.3)
         noam "Tu as emporté toute ta boîte à outils ?"
         sael "Presque."
         noam "Moi, j'ai surtout emporté des vêtements."
@@ -1304,11 +1310,14 @@ label _5_0_SAEL_PNC:
         noam "Tu as raison."
         sael "Et ne me demande pas mes vis pour Kael."
         noam sourire "Je n'avais encore rien dit."
+    $ kd_direct.shot("wide", hold=0)
     if j50_sael_pnc_score >= 3:
         sael neutre "Tu as fait le tour."
         noam "Tu m'as laissé regarder."
         sael "Oui. Ça me change des gens qui ouvrent les tiroirs sans demander."
+        $ kd_direct.end()
         return
+    $ kd_direct.end()
     jump _5_0_SAEL_PNC
 
 
@@ -1319,6 +1328,7 @@ label _5_0_NUIT_OUVRIR:
     $ kd_set_light("night")
     "J'entrouvre la porte. Quelqu'un s'éloigne déjà."
     if doplleganger == 0:
+        $ showGroup([("julian", "neutre", .72)])
         noam "Julian ?"
         "La silhouette se fige une seconde."
         julian "Rentre te coucher, Noam."
@@ -1326,8 +1336,10 @@ label _5_0_NUIT_OUVRIR:
         julian "Je marche."
         noam "À cette heure-là ?"
         julian "Apparemment."
+        $ hideP("julian")
         "Il disparaît au coin du couloir, sans me laisser le temps d'ajouter quoi que ce soit."
     else:
+        $ showGroup([("elias", "inquiet", .72)])
         noam "Elias ?"
         elias "Oui !"
         noam "Tu peux me dire pourquoi tu es debout ?"
@@ -1337,6 +1349,7 @@ label _5_0_NUIT_OUVRIR:
         "Il serre sa tablette contre lui."
         elias "Bonne nuit, Noam."
         noam "Bonne nuit."
+        $ hideP("elias")
     scene bg_cg012 at adaptive_fullscreen, kd_night_cg with dissolve
     jump _5_0_NUIT_RETOUR
 

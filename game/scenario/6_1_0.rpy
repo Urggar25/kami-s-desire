@@ -237,6 +237,8 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
     think "Après mon temps libre, je rejoins plusieurs représentants dans la salle de repos."
     think "La télévision est éteinte. Elias et Sael terminent une partie de fléchettes pendant qu'Elen commente chaque lancer comme une compétition officielle."
 
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.two_shot("elen", "sael")
     elen joie "Et maintenant, Sael va tenter le centre ! Une pression immense ! Une foule en délire !"
 
     sael neutre "Il n'y a pas de foule."
@@ -261,10 +263,13 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
 
     pause 0.4
 
+    $ kd_direct.shot("medium", "sael", hold=0)
+    play sound sfx_thud volume 0.3
     think "Sael lance. La fléchette se plante loin du centre, mais dans une zone encore correcte."
 
     elias content "Tu joues vraiment comme ça ? Toujours le choix le moins risqué ?"
 
+    $ kd_direct.fixed_close("sael", duration=.38)
     sael neutre "Toujours le choix qui permet de rentrer vivant."
 
     pause 0.6
@@ -272,6 +277,8 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
     think "Personne ne répond. La phrase pourrait ouvrir la discussion que nous évitons depuis ce matin."
     think "Elias récupère les fléchettes sans insister."
 
+    $ kd_direct.unlock()
+    $ kd_direct.shot("wide", hold=0)
     iris fatigue "On s'est tous fait à l'idée, non ?"
 
     noam hesitation "À quelle idée ?"
@@ -318,10 +325,11 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
     sael sourire "Non. Merci."
 
     think "Sael quitte la salle de repos."
-    hide sael with moveoutleft
+    $ kd_direct.leave("sael")
 
     pause 0.6
 
+    $ kd_direct.shot("medium", "julian", hold=0)
     julian triste "Vous pensez que Ryn va la laisser tranquille ?"
 
     mara mefiant "Non."
@@ -336,6 +344,7 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
 
     noam determine "C'est ce que je compte faire."
 
+    $ kd_direct.end()
     $ hideGroup()
 
     stop music fadeout 1.0
@@ -484,10 +493,11 @@ label _6_1_0_RYN_SAEL:
 
     $ kd_direct.end()
     stop music fadeout 0.25
-    play sound "audio/sfx_heartbeat.mp3" fadein 0.2
+    play kd_fx "audio/sfx_heartbeat.mp3" fadein 0.2 volume 0.55
     play sound sfx_thud
     call impact_fx("hard", direction="right", blood=None) from _call_kd_j610_polish_impact
 
+    stop kd_fx fadeout 0.4
     play sound "audio/sfx_tinnitus.wav" volume 0.4
 
     think "Le coup me frappe en plein visage. Ma tête part sur le côté et ma mâchoire explose de douleur."
