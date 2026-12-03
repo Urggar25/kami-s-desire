@@ -49,7 +49,7 @@ label KD_EXTRA_J16_NYRA:
     scene bg_stockage at adaptive_fullscreen
     $ showGroup([("nyra", "reflexion", 0.35), ("noam", "fatigue", 0.65)])
     "Nyra est penchée sur le terminal. Elle me fait signe de venir regarder."
-    nyra raison "Regarde la colonne de droite. J'ai repris les registres de la livraison d'hier : on est censés avoir de quoi tenir toute la semaine. Sauf que les quantités baissent beaucoup plus vite que prévu."
+    nyra raison "Regarde la colonne de droite. J'ai repris les registres de la livraison d'avant-hier : on est censés avoir de quoi tenir toute la semaine. Sauf que les quantités baissent beaucoup plus vite que prévu."
     noam fatigue "On est douze. C'est pas évident de prévoir exactement ce qu'on mange."
     nyra "Justement, Kami a noté nos habitudes alimentaires. Elle sait même combien de portions on prend d'habitude. Et les quantités livrées en tiennent compte."
     noam "Ah bon ?"
