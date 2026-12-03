@@ -251,6 +251,145 @@ style version_trailer_button_text is button_text:
     kerning 2.0
 
 
+# ============================================================
+# Main menu — direction cinématique, animations non bloquantes.
+# ============================================================
+
+transform kd_mm_reveal(delay=0.0, dx=0, dy=12):
+    alpha 0.0
+    xoffset dx
+    yoffset dy
+    pause delay
+    easeout 0.48 alpha 1.0 xoffset 0 yoffset 0
+
+transform kd_mm_background:
+    xalign 0.5
+    yalign 0.5
+    zoom 1.10
+    xoffset -24
+    yoffset 14
+    ease 21.0 xoffset 24 yoffset -16 zoom 1.15
+    ease 21.0 xoffset -24 yoffset 14 zoom 1.10
+    repeat
+
+transform kd_mm_stars(dx, dy, duration, opacity):
+    xalign 0.5
+    yalign 0.5
+    zoom 1.10
+    alpha opacity
+    xoffset -dx
+    yoffset -dy
+    linear duration xoffset dx yoffset dy
+    linear duration xoffset -dx yoffset -dy
+    repeat
+
+transform kd_mm_atmosphere:
+    alpha 0.62
+    xoffset -30
+    ease 9.0 alpha 0.94 xoffset 30
+    ease 9.0 alpha 0.62 xoffset -30
+    repeat
+
+transform kd_mm_title_light:
+    alpha 0.25
+    ease 3.2 alpha 0.64
+    ease 3.2 alpha 0.25
+    repeat
+
+transform kd_mm_ring(period, reverse=False):
+    xanchor 0.5
+    yanchor 0.5
+    rotate_pad True
+    rotate 0
+    alpha 0.66
+    linear period rotate (-360 if reverse else 360)
+    repeat
+
+transform kd_mm_eye:
+    xanchor 0.5
+    yanchor 0.5
+    zoom 0.98
+    alpha 0.67
+    ease 4.0 zoom 1.035 alpha 0.96
+    ease 4.0 zoom 0.98 alpha 0.67
+    repeat
+
+transform kd_mm_beacon:
+    alpha 0.38
+    ease 1.4 alpha 1.0
+    ease 1.4 alpha 0.38
+    repeat
+
+transform kd_mm_panel_scan:
+    alpha 0.0
+    yoffset 0
+    linear 0.6 alpha 0.55
+    linear 5.2 yoffset 716
+    linear 0.6 alpha 0.0
+    pause 4.0
+    repeat
+
+transform kd_mm_button_motion:
+    xoffset 0
+    on idle:
+        easeout 0.14 xoffset 0
+    on hover:
+        easeout 0.18 xoffset 8
+    on insensitive:
+        xoffset 0
+
+style kd_mm_button is button:
+    background Frame("gui/main_menu_kami/nav_idle.svg", 18, 18)
+    hover_background Frame("gui/main_menu_kami/nav_hover.svg", 18, 18)
+    insensitive_background Frame("gui/main_menu_kami/nav_idle.svg", 18, 18)
+    xsize 464
+    ysize 59
+    xalign 0.5
+    padding (38, 6, 18, 6)
+
+style kd_mm_button_text is button_text:
+    font "fonts/Barlow-Regular.ttf"
+    size 29
+    color "#B9D2E2"
+    hover_color "#F0FAFF"
+    insensitive_color "#526576"
+    xalign 0.0
+    yalign 0.5
+
+style kd_mm_primary is kd_mm_button:
+    background Frame("gui/main_menu_kami/nav_primary.svg", 18, 18)
+
+style kd_mm_primary_text is kd_mm_button_text:
+    font "fonts/Barlow-Medium.ttf"
+    color "#E7F7FF"
+
+style kd_mm_title:
+    font "fonts/Rajdhani-SemiBold.ttf"
+    size 100
+    color "#E8F4FC"
+    outlines [(1, "#071422", 0, 0)]
+    kerning 9.0
+
+style kd_mm_subtitle:
+    font "fonts/Barlow-Light.ttf"
+    size 21
+    color "#98C9DE"
+    kerning 6.0
+
+style kd_mm_meta is kami_meta_text:
+    color "#7099AE"
+    size 17
+
+screen kd_mm_nav_item(caption, act, index, primary=False):
+    fixed:
+        xysize (480, 59)
+        at kd_mm_reveal(0.13 + index * 0.055, -12, 0)
+        textbutton caption:
+            style ("kd_mm_primary" if primary else "kd_mm_button")
+            text_font ("fonts/SourceHanSansLite.ttf" if preferences.language == "chinese" else "fonts/Barlow-Medium.ttf" if primary else "fonts/Barlow-Regular.ttf")
+            action act
+            at kd_mm_button_motion
+
 screen main_menu():
     tag menu
     zorder 200
@@ -259,127 +398,119 @@ screen main_menu():
     on "show" action Play("music", "audio/music/main_menu.mp3", fadein=1.5)
     on "hide" action Stop("music", fadeout=1.2)
 
-    # --- Couches de fond -----------------------------------------------------
-    add Solid("#04080f")
-    add "gui/main_menu_kami/bg_orbit.png" at kami_drift
+    # Fond : trois plans distincts, sans mouvement brusque ni timer Python.
+    add Solid("#03070D")
+    add Transform("gui/main_menu_kami/bg_orbit.png", fit="cover", xysize=(1920, 1080)) at kd_mm_background
+    add Solid("#02081065")
+    add "gui/kd_boot/stars_far.svg" at kd_mm_stars(18, 10, 32.0, 0.65)
+    add "gui/kd_boot/stars_near.svg" at kd_mm_stars(54, 25, 23.0, 0.85)
+    add "gui/main_menu_kami/menu_atmosphere.svg" at kd_mm_atmosphere
+    add "gui/main_menu_kami/vignette.png" alpha 0.64
 
-    # Œil de Kami (présence omnisciente, très tamisé)
-    add "gui/main_menu_kami/kami_eye.png":
-        xalign 0.5
-        yalign 0.5
-        at kami_pulse
+    # L'habillage reste en retrait et ne capte aucune interaction.
+    add "gui/main_menu_kami/menu_hud.svg" alpha 0.80
+    add "gui/main_menu_kami/title_light.svg" xpos 380 ypos 37 at kd_mm_title_light
+    add Solid("#76D9F0") xpos 80 ypos 53 xysize (6, 6) at kd_mm_beacon
 
-    # Glyphe Kami décoratif (rotation lente, présence subtile)
-    add "gui/main_menu_kami/glyph_kami.png":
-        at kami_glyph_spin
-        xpos 1700
-        ypos 880
-        xanchor 0.5
-        yanchor 0.5
-
-    # Scanline subtile qui descend
-    add "gui/main_menu_kami/scanlines.png" at kami_overlay_dim
-    add "gui/main_menu_kami/scanlines.png" at kami_scan
-
-    # Vignette
-    add "gui/main_menu_kami/vignette.png" at kami_vignette_dim
-
-    # --- HUD coins -----------------------------------------------------------
-    add "gui/main_menu_kami/corner.png" xpos 30 ypos 30
-    add Transform("gui/main_menu_kami/corner.png", xzoom=-1) xpos 1770 ypos 30
-    add Transform("gui/main_menu_kami/corner.png", yzoom=-1) xpos 30 ypos 950
-    add Transform("gui/main_menu_kami/corner.png", xzoom=-1, yzoom=-1) xpos 1770 ypos 950
-
-    # Bandeau supérieur — identifiants Conclave
     text "KAMI.CORE // CONCLAVE ORBITAL — LINK STABLE":
-        style "kami_meta_text"
-        xpos 80
-        ypos 50
+        style "kd_mm_meta"
+        xpos 99 ypos 43
+        at kd_mm_reveal(0.05, 0, 0)
     text "[config.version]":
-        style "kami_meta_text"
-        xpos 1730
-        ypos 50
+        style "kd_mm_meta"
+        xpos 1832 ypos 43
         xanchor 1.0
 
-    # --- Titre ---------------------------------------------------------------
+    # Le titre n'oscille pas : seul son éclairage respire.
     vbox:
         xalign 0.5
-        ypos 80
-        spacing 6
-        at kami_menu_in
+        ypos 76
+        spacing 2
+        at kd_mm_reveal(0.04, 0, 9)
+        text "KAMI'S DESIRES" style "kd_mm_title" xalign 0.5
+        text "— LE CONCLAVE T'ÉCOUTE —" style "kd_mm_subtitle" xalign 0.5
 
-        text "KAMI'S DESIRES" style "kami_title_text" xalign 0.5
-        text "— LE CONCLAVE T'ÉCOUTE —" style "kami_subtitle_text" xalign 0.5
+    # Présence de Kami : l'oeil et deux orbites tournent séparément.
+    fixed:
+        xpos 1330 ypos 245
+        xysize (520, 520)
+        at kd_mm_reveal(0.25, 14, 0)
+        add "gui/main_menu_kami/radar_outer.svg" xpos 260 ypos 260 at kd_mm_ring(46.0)
+        add "gui/main_menu_kami/radar_inner.svg" xpos 260 ypos 260 at kd_mm_ring(31.0, True)
+        add Transform("gui/main_menu_kami/kami_eye.png", fit="contain", xysize=(310, 310)) xpos 260 ypos 260 at kd_mm_eye
+        add Solid("#8FEAFF") xpos 257 ypos 22 xysize (6, 6) at kd_mm_beacon
 
-    # --- Panneau central des actions principales ------------------------------
-    frame:
-        xalign 0.5
-        ypos 252
-        xsize 520
-        ysize 772
-        background Frame("gui/main_menu_kami/panel.png", 32, 32)
-        padding (30, 50, 30, 50)
-        at kami_menu_in
+    text "K A M I . C O R E":
+        font "fonts/Barlow-Light.ttf"
+        size 23
+        color "#A6CCD9"
+        xpos 1590 ypos 768 xanchor 0.5
+        at kd_mm_reveal(0.48, 0, 8)
+
+    # Les reflets restent derrière les boutons : la navigation est stable.
+    fixed:
+        xpos 688 ypos 242
+        xysize (544, 768)
+        add "gui/main_menu_kami/menu_shell.svg" at kd_mm_reveal(0.10, 0, 5)
+        add "gui/main_menu_kami/panel_scan.svg" xpos 17 ypos 18 at kd_mm_panel_scan
 
         vbox:
-            spacing 9
-            xalign 0.5
-            yalign 0.5
+            xpos 32 ypos 38
+            spacing 11
 
             if main_menu:
-                textbutton _("Nouvelle partie") style "kami_button" action Start()
+                use kd_mm_nav_item(_("Nouvelle partie"), Start(), 0, True)
             else:
-                textbutton _("Reprendre") style "kami_button" action Return()
+                use kd_mm_nav_item(_("Reprendre"), Return(), 0, True)
 
-            textbutton _("Charger")     style "kami_button" action ShowMenu("load")
-            textbutton _("Roadmap")     style "kami_button" action ShowMenu("roadmap_menu")
-            textbutton _("Contenu bonus") style "kami_button" action ShowMenu("bonus_content_menu")
-            textbutton _("DLC")           style "kami_button" action ShowMenu("kd_dlc_menu")
-            textbutton _("Boutique")    style "kami_button" action ShowMenu("kami_shop_menu")
-            textbutton _("Évènement")   style "kami_button" action ShowMenu("kami_event_menu")
-            textbutton _("Options")     style "kami_button" action ShowMenu("preferences")
+            use kd_mm_nav_item(_("Charger"), ShowMenu("load"), 1)
+            use kd_mm_nav_item(_("Roadmap"), ShowMenu("roadmap_menu"), 2)
+            use kd_mm_nav_item(_("Contenu bonus"), ShowMenu("bonus_content_menu"), 3)
+            use kd_mm_nav_item(_("DLC"), ShowMenu("kd_dlc_menu"), 4)
+            use kd_mm_nav_item(_("Boutique"), ShowMenu("kami_shop_menu"), 5)
+            use kd_mm_nav_item(_("Évènement"), ShowMenu("kami_event_menu"), 6)
+            use kd_mm_nav_item(_("Options"), ShowMenu("preferences"), 7)
 
-            add "gui/main_menu_kami/divider.png" xalign 0.5 ypos 4
+        add Solid("#537A8E66") xpos 42 ypos 617 xysize (460, 1)
+        hbox:
+            xalign 0.5
+            ypos 646
+            spacing 18
+            at kd_mm_reveal(0.63, 0, 6)
+            textbutton _("PATREON") style "kami_small_button":
+                action Function(renpy.open_url, "https://www.patreon.com/c/Kamidesires")
+            textbutton _("CRÉDITS") style "kami_small_button" action ShowMenu("about")
+            textbutton _("QUITTER") style "kami_small_button" action Quit(confirm=True)
 
-            hbox:
-                xalign 0.5
-                spacing 18
-
-                textbutton _("PATREON") style "kami_small_button":
-                    action Function(renpy.open_url, "https://www.patreon.com/c/Kamidesires")
-                textbutton _("CRÉDITS") style "kami_small_button" action ShowMenu("about")
-                textbutton _("QUITTER") style "kami_small_button" action Quit(confirm=True)
+        add Solid("#88D8E9") xpos 28 ypos 737 xysize (34, 2) at kd_mm_beacon
+        add Solid("#88D8E9") xpos 482 ypos 737 xysize (34, 2) at kd_mm_beacon
 
     use kd_evolution_menu_panel
 
-    # --- Bas de l'écran : signature institutionnelle --------------------------
     text "© CONCLAVE.ORBITAL — COMMANDEMENTS ENREGISTRÉS":
-        style "kami_meta_text"
+        style "kd_mm_meta"
         xalign 0.5
         ypos 1040
 
-    # Accès direct au trailer promotionnel (~60 s), conçu pour capture TikTok/Reels.
-    # Start() lance une cinématique autonome et préserve les sauvegardes.
+    # Les deux actions promotionnelles et leurs labels restent inchangés.
+    textbutton "STORY PACK 01 · L'ORIGINE  ▶":
+        style "version_trailer_button"
+        xpos 1870 ypos 932
+        xanchor 1.0 yanchor 1.0
+        xsize 340
+        at kd_mm_reveal(0.60, 12, 0)
+        action Start("origine_story_pack_teaser")
+
     textbutton "TRAILER  ▶":
         style "version_trailer_button"
-        xpos 1870
-        ypos 1000
-        xanchor 1.0
-        yanchor 1.0
+        xpos 1870 ypos 1000
+        xanchor 1.0 yanchor 1.0
+        at kd_mm_reveal(0.68, 12, 0)
         action [
             SetField(persistent, "trl_skip_splash", True),
             Start("tiktok_promo_trailer"),
         ]
 
-    # Story Pack 01 — cinematic preview (30s, in-game).
-    textbutton "STORY PACK 01 · L'ORIGINE  ▶":
-        style "version_trailer_button"
-        xpos 1870 ypos 932
-        xanchor 1.0 yanchor 1.0
-        xsize 310
-        action Start("origine_story_pack_teaser")
-
-    # Raccourci clavier rapide
     key "K_ESCAPE" action NullAction()
 
 

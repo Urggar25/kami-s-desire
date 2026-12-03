@@ -204,15 +204,19 @@ screen kd_evolution_information(first_launch=False):
 
 screen kd_evolution_menu_panel():
     frame:
-        xpos 65 ypos 390 xsize 490
-        background Solid("#0A1928EA")
-        padding (23, 24)
+        xpos 65 ypos 354 xsize 490
+        background Frame("gui/main_menu_kami/evolution_shell.svg", 24, 24)
+        at kd_mm_reveal(0.38, -18, 0)
+        padding (28, 27)
         vbox:
             spacing 12
             text kd_evo("edition") font "fonts/Rajdhani-SemiBold.ttf" size 30 color "#A3DFF0"
-            add Solid("#376779") xsize 444 ysize 2
+            add Solid("#376779") xsize 434 ysize 1
             text kd_evo("content") size 25 color "#B9CDDA"
-            text kd_evo("evolving") size 21 color "#83D7AD"
+            hbox:
+                spacing 10
+                add Solid("#83D7AD") xysize (6, 6) yalign 0.5 at kd_mm_beacon
+                text kd_evo("evolving") size 21 color "#83D7AD"
             if persistent.kd_evolution_new_nodes:
                 text kd_evo("news") size 23 color "#9EE4F6"
                 text kd_evo("news_body") size 22 color "#B9CDDA"
