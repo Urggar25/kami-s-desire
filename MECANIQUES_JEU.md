@@ -264,7 +264,7 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 | Focus manuel de personnage | Force focus, atténuation du groupe et caméra sur un personnage hors callback de dialogue. | `game/script.rpy` | `$ cinematic_focus("lysa", t=0.30)` |
 | Période de la journée | Pilote HUD et éclairage automatique avec une valeur Matin/Après-midi/Soir/Nuit. | `game/day1_ui.rpy`, `game/scene_backgrounds.rpy` | `$ current_period = "Nuit"` |
 | Verrouillage NSFW | Mémorise le choix de contenu adulte et permet de forcer le verrouillage. | `game/script.rpy` | `$ lock_nsfw_content()` |
-| Compatibilité anciennes sauvegardes | Conserve des labels, migrations et synchronisations de données persistantes lors des évolutions. | `game/script.rpy`, `game/codex.rpy`, `game/scenario/free_time.rpy` | `$ migrate_known_character_names_from_save()` |
+| Compatibilité anciennes sauvegardes | Conserve des labels, migrations et synchronisations de données persistantes lors des évolutions ; le label de secours J6 Mystère bloque une ancienne entrée non jouable. | `game/script.rpy`, `game/codex.rpy`, `game/scenario/free_time.rpy` | `$ migrate_known_character_names_from_save()` |
 | Localisation des textes système | Traduit les libellés dynamiques via le helper commun utilisé par les interfaces. | `game/gui.rpy` | `$ titre_localise = kd_tr("Temps libre")` |
 
 ## Procédure de maintenance obligatoire
@@ -382,7 +382,7 @@ Le directeur de dialogue est désactivé avant les cut-ins, les interfaces de mi
 
 | Nom | Description | Fichier source | Exemple |
 |---|---|---|---|
-| Découverte du dessin J13 | Les quatre différences gardent leurs zones, leur ordre libre et leurs réactions ; bruitage de papier discret sur les trois premières catégories et impact horrifique inchangé pour la cicatrice. | `game/minijeu/sept_differences_j13.rpy` | `play sound "audio/sfx_paper.mp3" volume 0.28` |
+| Découverte du dessin J13 | Les quatre différences du verso du dessin gardent leurs zones, leur ordre libre et leurs réactions ; bruitage de papier discret sur les trois premières catégories et impact horrifique inchangé pour la cicatrice. | `game/minijeu/sept_differences_j13.rpy` | `play sound "audio/sfx_paper.mp3" volume 0.28` |
 
 Le polissage J13–J15 réemploie le directeur de dialogue, les cadrages de CG, les états nocturnes et sensoriels, ainsi que les portraits de diffusion. La réminiscence J14 conserve le noir et l'acouphène, sans matérialiser le souvenir dans la pièce. Le montage mnésique J15 et les scènes de réminiscence archivées restent inchangés. Aucun nouvel écran, menu, asset ou changement de règles.
 
@@ -430,3 +430,11 @@ La sélection FR/EN/ZH/PT est disponible dès le premier écran. Le registre est
 | Introduction commerciale | Trois cartons animés en 7 secondes : studio, fiction, titre et narration évolutive ; saut au clic, à Entrée ou Échap. Les repères indiquent les cartons et non un pourcentage de chargement. | `game/kd_commercial_boot.rpy` | `call screen kd_commercial_boot` depuis `label splashscreen`. |
 
 Le splash ne modifie ni les sauvegardes ni la validation persistante de l'édition évolutive. Cette dernière reste requise après le splash normal. Le chemin de capture trailer est conservé. Les textes de l'introduction et le rappel dans À propos sont localisés en FR/EN/ZH/PT. Le préchargement natif réutilise le blob du visuel Infinara existant. Aucun nouveau graphisme n'est requis.
+
+
+## Correctifs de continuité narrative I.1.2
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Archive recadrée du J15 | L'image `bg_cg041` exclut le lit de l'ancien visuel nocturne ; scénario, minijeu et galerie réutilisent le même cadrage. L'original graphique reste dans le dépôt. | `game/scene_backgrounds.rpy`, `game/investigation_system.rpy`, `game/menu.rpy` | `call investigation_video_run("noam_room", "bg_cg041", True)` |
+| Secours J6 Mystère | Intercepte une ancienne entrée vers le chapitre non publié, affiche une explication et revient au menu sans déverrouiller la route. | `game/scenario/5_0.rpy`, `game/critical_choice.rpy`, `game/story_map.rpy` | `jump _6_0_0_REVEIL_CHAMBRE` (compatibilité seulement) |
