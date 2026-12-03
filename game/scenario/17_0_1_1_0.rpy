@@ -549,6 +549,10 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
 
     kami "Votre participation au Conclave et le dépôt initial des amendements étaient obligatoires. En revanche, aucun règlement ne vous oblige à assister aux scrutins, à débattre ou à émettre un suffrage. Un bulletin absent compte comme une abstention."
+    $ bc_show("tomas", "inquiet")
+    tomas "Mais au sixième jour, tu nous avais dit que le vote était obligatoire."
+    $ bc_hide()
+    kami "Ah, le sixième jour. Vous êtes bien placés pour savoir que les annonces de ce jour-là n'étaient pas toutes conformes à mon règlement."
 
     $ bc_show("ryn", "desaccord")
     ryn desaccord "C'est tout ?"
