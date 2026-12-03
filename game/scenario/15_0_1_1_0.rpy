@@ -27,48 +27,59 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
     $ current_period = "Matin"
     $ current_day = 15
     $ noam_has_juliette_drawing = False
+    $ kd_polish_reset()
+    $ kd_set_sensory("fatigue")
 
-    scene bg_cg012 at adaptive_fullscreen with fade
+    scene bg_cg012 at adaptive_fullscreen, kd_night_cg, kd_sensory_focus(3.0,1.2) with fade
     play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
 
     "Quand je me réveille, il fait encore sombre dans ma chambre. Je cherche ma tablette sous la couverture et manque de la faire tomber du lit."
+    scene bg_chambre at adaptive_fullscreen with dissolve
     "8h03. Je tends le bras vers l'interrupteur et allume la lumière. Le cache qu'Elias m'a donné hier tient toujours devant la caméra."
 
     "J'ai dû m'endormir habillé. Le col de mon tee-shirt me gêne et j'ai une trace rouge sur le bras à force d'avoir dormi dessus."
     "Je me lève pour boire un peu d'eau. Il reste encore presque six heures avant le vote."
 
+    $ kd_set_sensory()
     play sound "audio/sfx_announce.mp3"
     show screen kami_broadcast_ui
-    pause 1.0
+    pause .4
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
 
     kami "Bonjour, mes chers représentants ! J’espère que vous avez tous passé une nuit suffisamment reposante pour prendre une décision capable de bouleverser quelques millions de vies."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Le vote du jour aura lieu à 14h précises et concernera l’ouverture totale des archives d’[codex_dialogue_link('archive', 'ARCHIVE')] aux citoyens des districts."
     kami "Oui, oui, je sais ce que vous pensez : enfin un peu de transparence dans ce monde merveilleux !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
 
     kami "Petit rappel pour ceux qui auraient miraculeusement oublié le Commandement V : toute information diffusée doit actuellement être validée par [codex_dialogue_link('archive', 'ARCHIVE')]."
     $ unlock_dossier_arg("p5_validation")
     kami "Si l’amendement passe, une immense partie des archives historiques, judiciaires et administratives deviendra accessible au public. Si vous échouez, le verrouillage actuel restera en place."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
 
     kami "Évidemment, certaines personnes découvriront peut-être des choses qu’elles auraient préféré ne jamais savoir. Des mensonges, des décisions honteuses, quelques petits secrets de famille..."
     kami "Mais après tout, vous vouliez donner davantage de liberté aux gens, non ? Ce serait dommage de commencer à avoir peur de la vérité maintenant."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
 
     kami "Au fait, certains de nos représentants ont décidé de redécorer mes caméras. Noam ? Tu m'entends ?"
+    $ bc_show("noam", "agace")
     noam agace "Malheureusement."
+    $ bc_hide()
+    pause .2
     kami "Ah, tu es réveillé ! Je distingue à peine le coin de ton lit avec ce machin devant l'objectif. Quelle délicate attention de la part de Kael et Elias."
+    $ bc_show("noam", "fatigue")
     noam fatigue "T'as pas besoin de voir mon lit."
+    $ bc_hide()
     kami "Non, mais j'entends encore très bien ce que tu dis. On se verra à quatorze heures ?"
+    $ bc_show("noam", "agace")
     noam agace "On verra."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    $ bc_hide()
+    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
     kami "Je prends ça pour un peut-être ! Bonne matinée à tous les autres, aussi."
 
     hide screen kami_broadcast_ui
@@ -77,6 +88,7 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
     "L'annonce se termine. Je regarde la caméra. J'ai un peu envie de lui dire autre chose, mais je ne tiens pas à ce que tout le Conclave en profite."
     "Ma tablette vibre sur le lit."
 
+    play sound "audio/sfx_beep.mp3" volume .20
     call messenger_play("kael", "kael", [
         ("kael", "T'as entendu Kami ?"),
         ("noam", "Difficile de faire autrement."),
@@ -103,19 +115,21 @@ label _15_0_1_1_0_RATIONS:
 
     "Vers dix heures, je suis de nouveau assis sur mon lit. J'ai passé une bonne partie de la matinée à relire mes notes sans réussir à me concentrer."
 
+    stop music fadeout .25
     play sound "audio/sfx_knock.mp3" volume 0.9
 
+    scene chambre2 at adaptive_fullscreen, kd_cg_frame(.43,.48,1.0,1.065,2.0) with dissolve
     "Trois coups légers frappent soudain à la porte et me font relever la tête."
 
     noam inquiet "Oui ? Qui est là ?"
 
-    pause 1.2
+    pause .8
 
     "Personne ne répond."
 
     noam inquiet "Je sais qu’il y a quelqu’un."
 
-    pause 1.0
+    pause .7
     play sound "audio/sfx_knock.mp3" volume 0.7
 
     "Deux nouveaux coups, plus faibles cette fois, puis le silence revient."
@@ -125,7 +139,9 @@ label _15_0_1_1_0_RATIONS:
     "J’attends encore quelques secondes, suffisamment longtemps pour comprendre que la personne derrière la porte n’a aucune intention de me parler."
     "Je me lève finalement et ouvre d’un coup."
 
+    # La porte est ouverte : on voit le couloir, pas le bureau.
     play sound sfx_door volume 0.8
+    scene couloir_dortoir at adaptive_fullscreen, kd_cg_frame(.5,.48,1.0,1.035,1.4) with dissolve
 
     "Il n’y a personne dans le couloir. À la place, un gros sac en toile repose contre le mur, rempli de conserves, de barres protéinées, de bouteilles d’eau et de rations emballées."
     "Il y en a beaucoup trop pour un seul repas. Probablement de quoi tenir plusieurs jours sans remettre les pieds à la cafétéria."
@@ -135,18 +151,24 @@ label _15_0_1_1_0_RATIONS:
     "Je jette un regard des deux côtés du couloir, mais celui ou celle qui a déposé le sac a déjà disparu."
     "Sur le dessus, une petite feuille pliée en deux dépasse entre deux paquets."
 
+    play sound "audio/sfx_paper.mp3" volume .30
     "Je la prends."
 
+    pause .2
     "\"Pour que tu puisses rester tranquille.\""
 
     "Je relis la phrase une seconde fois, puis une troisième, comme si une signature allait finir par apparaître entre les mots."
 
+    scene chambre3 at adaptive_fullscreen with dissolve
+    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.7 volume 0.55
     "Je vérifie le verso. Rien. Je prends le sac et commence à sortir les provisions sur le bureau."
     "Il y a même une petite boîte de biscuits. Je ne sais pas qui a choisi ça, mais je ne vais pas aller frapper à onze portes pour lui demander."
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
     "J'en ouvre un paquet, puis je retourne près de la porte. Le couloir est toujours vide."
     noam fatigue "Merci, hein..."
 
     pause 0.7
+    scene bg_chambre at adaptive_fullscreen with dissolve
     stop music fadeout 2.0
     scene black with fade
     call show_custom_title("Quelques heures plus tard — 13h25")
@@ -172,7 +194,7 @@ label _15_0_1_1_0_COULOIR:
     $ current_scene_active = None
     $ corridor_current = "cafeteria"
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 2.0
+    play music "audio/music/bgm_tense_meeting.mp3" fadein 1.4 volume 0.85
 
     "J'entends Mara avant de tourner au bout du couloir. Elle parle assez fort pour que j'entende aussi Ryn lui répondre."
     mara agace "Mais il est où, Kael ? Il devait être là, non ?"
@@ -181,63 +203,89 @@ label _15_0_1_1_0_COULOIR:
     iris inquiet "Noam ?"
 
     $ showGroup([
-        ("mara", "agace", 0.08),
-        ("iris", "inquiet", 0.23),
-        ("lysa", "blase", 0.38),
-        ("tomas", "raison", 0.53),
-        ("ryn", "colere", 0.68),
-        ("sael", "mefiant", 0.84),
+        ("noam", "fatigue"),
+        ("mara", "agace"),
+        ("iris", "inquiet"),
+        ("lysa", "blase"),
+        ("tomas", "raison"),
+        ("ryn", "colere"),
+        ("sael", "mefiant"),
     ])
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.two_shot("mara", "noam", duration=.32)
 
     mara agace "T'écoutes aux portes, maintenant ? Tu peux venir nous parler, tu sais. Ça t'éviterait de passer tes journées à nous regarder de loin."
     noam agace "Je viens littéralement d'arriver. Tu veux que je vous prévienne chaque fois que je passe dans un couloir ?"
     mara colere "Je veux que tu viennes manger avec nous de temps en temps et que t'arrêtes de te barrer dès qu'on ouvre la bouche !"
+    $ kd_direct.two_shot("ryn", "noam", duration=.32)
     noam colere "Et pour entendre quoi ? Ryn qui demande à tout le monde si je suis malade ?"
     ryn colere "Hé, tu me lâches avec ça."
     noam colere "Non, justement ! T'avais qu'à venir me parler au lieu de poser tes questions derrière mon dos."
     iris inquiet "Attendez, on n'est pas obligés de recommencer là..."
+    $ kd_direct.two_shot("sael", "noam", duration=.32)
     sael mefiant "Noam, si tu avais répondu hier, on aurait peut-être pu discuter."
     noam colere "DISCUTER ?!"
     with hpunch
     noam colere "Ton pote m'a plaqué contre un mur pendant que tu m'envoyais du sel dans la gueule ! Et c'est moi qui sais pas discuter ?!"
     ryn colere "Tu veux qu'on parle de mon ventre, peut-être ?"
+    $ kd_direct.shot("reaction", "mara", hold=0)
     mara surpris "Attends, quoi ? Elle t'a vraiment jeté du sel dessus ?"
+    $ kd_direct.two_shot("iris", "sael", duration=.32)
+    $ kd_listen("iris", "sael", "hesitate")
     iris colere "Sael, je t'avais demandé de le laisser tranquille !"
     sael determine "Ce n'est pas ce que tu crois."
     noam colere "Ah bah vas-y, explique-lui ! Je suis curieux d'entendre ta version."
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas inquiet "Est-ce qu'on pourrait éviter de faire ça ici ? Il y a une caméra juste au-dessus de nous."
     mara agace "On s'en fout, Tomas, ça fait quinze jours qu'on passe à la télé !"
+    $ kd_direct.shot("close", "lysa", hold=0)
     lysa blase "Mara, tu voulais qu'il vienne te parler. Il est là. Laisse-le au moins finir."
     mara colere "Mais je veux pas qu'il vienne nous hurler dessus !"
     noam agace "Alors me saute pas à la gorge dès que tu me vois."
 
     pause 0.5
 
+    $ kd_direct.profile("debate")
+    $ kd_direct.two_shot("iris", "noam", duration=.32)
     iris inquiet "Tu vas où, au fait ? Tu viens au Conclave ?"
     noam reflexion "J'allais vers l'Observation. Kael m'attend."
+    $ kd_direct.two_shot("ryn", "noam", duration=.32)
     ryn colere "Bien sûr ! Il manquait plus que lui. Vous comptez encore nous planter tous les deux ?"
     noam colere "J'ai pas dit que je venais pas ! Et arrête de me parler comme si t'étais mon père."
+    $ kd_direct.shot("medium", "tomas", hold=0)
     tomas raison "On va avoir besoin de savoir si vous comptez voter, quand même. Si vous avez quelque chose à faire, vous pouvez peut-être le faire après."
     noam agace "J'ai essayé d'avoir des réponses après le dernier vote. Ça m'a bien réussi."
+    $ kd_direct.two_shot("mara", "noam", duration=.32)
     mara colere "Tu nous as traités de traîtres, Noam. Arrête de faire comme si c'était nous qui avions commencé."
     noam colere "Et alors ?! Ça vous donne le droit de décider ce que je peux faire de mes journées ?"
 
+    $ kd_direct.shot("wide", hold=0)
     "Nyra arrive du côté du dortoir, sa tablette ouverte."
-    $ showGroup([("mara", "agace", 0.12), ("iris", "inquiet", 0.30), ("nyra", "raison", 0.52), ("ryn", "colere", 0.72), ("tomas", "raison", 0.89)])
+    $ showGroup([("noam","agace"), ("mara","agace"), ("iris","inquiet"), ("lysa","blase"), ("sael","mefiant"), ("nyra","raison"), ("ryn","colere"), ("tomas","raison")])
+    $ kd_direct.begin("debate", auto=False)
+    $ kd_direct.shot("medium", "nyra", hold=0)
     nyra raison "Ryn, arrête de crier. On vous entend de l'autre couloir."
     ryn agace "Demande-lui s'il compte voter, tiens."
+    $ kd_direct.two_shot("nyra", "noam", duration=.32)
     nyra raison "Noam, tu connais le texte. Si tu veux t'abstenir, c'est ton droit. Mais viens le dire toi-même, au lieu de laisser les autres parler pour toi."
     noam agace "Je vous dois pas un compte rendu de ce que je fais avec Kael."
     nyra raison "Je ne t'en demande pas un. Je te demande de prendre une décision avant qu'on entre dans la salle."
+    $ kd_direct.shot("medium", "iris", hold=0)
     iris inquiet "Vous pourriez lui laisser cinq minutes, non ?"
     mara agace "Il a eu trois jours."
 
+(pad="    ")=>py("kd_direct.end()",pad)
+    play sound "audio/sfx_beep.mp3" volume .3
+    stop music fadeout .6
     "Ma tablette vibre dans ma poche."
     call messenger_play("kael", "kael", [
         ("kael", "Je suis déjà dans la salle d'observation. C'est quoi le bordel ? Il y a un problème ?"),
     ], objective_text="Lire le message de Kael") from _call_messenger_j15_kael_couloir
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.shot("close", "noam", hold=0)
     "Je range ma tablette et relève la tête. Je pourrais suivre les autres et aller voter. Kael n'aurait qu'à m'attendre, ou à se débrouiller sans moi."
 
+(pad="    ")=>py("kd_direct.end()",pad)
     jump _15_0_1_1_0_CHOIX_VOTE
 
 
@@ -258,15 +306,28 @@ label _15_0_1_1_0_PARTICIPER_VOTE:
 
 label _15_0_1_1_0_ROUTE_KAEL:
 
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("close", "noam", hold=0)
     noam determine "Je vais retrouver Kael. Faites votre vote sans moi."
+    $ kd_direct.shot("reaction", "mara", hold=0)
     mara colere "Putain, Noam..."
     noam colere "Et arrête de me regarder comme ça. Je sais très bien ce que je fais."
+    $ kd_direct.two_shot("iris", "noam", duration=.32)
     iris inquiet "Noam, attends..."
     noam fatigue "Pas maintenant, Iris."
+    $ kd_direct.shot("medium", "nyra", hold=0)
     nyra raison "Très bien. Tomas, on y va."
+    $ kd_direct.leave("nyra", fast=True)
+(pad="    ")=>py("kd_direct.end()",pad)
     "Elle repart sans attendre que Ryn ait fini de protester. Iris reste une seconde de plus, puis suit les autres."
+    $ showGroup([("noam","fatigue",.32),("iris","inquiet",.68)])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("noam", "iris", duration=.32)
+    $ kd_direct.leave("iris", fast=True)
+(pad="    ")=>py("kd_direct.end()",pad)
     $ hideGroup()
     $ current_scene_active = "_15_0_1_1_0_ROUTE_OBSERVATION"
+    $ kd_polish_reset()
     call CORRIDOR_NAVIGATION("cafeteria") from _call_nav_j15_observation
     $ current_scene_active = None
     jump _15_0_1_1_0_RENCONTRE_KAEL
@@ -365,6 +426,8 @@ label _15_0_1_1_0_RENCONTRE_KAEL:
     # Le dernier souvenir de Noam est le franchissement du seuil.
     $ current_period = "Après-midi"
     $ renpy.block_rollback()
+    $ kd_direct.end()
+    $ kd_polish_reset()
     window hide
     stop music fadeout 0.0
     stop sound fadeout 0.0

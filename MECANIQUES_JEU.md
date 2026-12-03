@@ -377,3 +377,11 @@ Le J29 de la branche Sael réexamine obligatoirement la déposition et la fiche 
 | P&C nocturne J12 | Le même écran et les mêmes zones retournent une cible à une boucle unique ; les trois indices minimum restent obligatoires pour sortir. Les cadrages utilisent les décors existants, sans déformer les masques de clic. | `game/scenario/12_0_1_1.rpy` | `jump _12_0_1_1_PNC_BOUCLE` |
 
 Le directeur de dialogue est désactivé avant les cut-ins, les interfaces de mini-jeu et la caméra manuelle du malaise. Le débat PARADOX conserve ses trois phases, ses résultats et son calcul de vote ; la direction visuelle des branches ne donne aucun avantage à une position. Aucun nouvel asset graphique ou sonore, aucune nouvelle interface.
+
+## Intégration du polissage J13–J15 (route Éidons)
+
+| Nom | Description | Fichier source | Exemple |
+|---|---|---|---|
+| Découverte du dessin J13 | Les quatre différences gardent leurs zones, leur ordre libre et leurs réactions ; bruitage de papier discret sur les trois premières catégories et impact horrifique inchangé pour la cicatrice. | `game/minijeu/sept_differences_j13.rpy` | `play sound "audio/sfx_paper.mp3" volume 0.28` |
+
+Le polissage J13–J15 réemploie le directeur de dialogue, les cadrages de CG, les états nocturnes et sensoriels, ainsi que les portraits de diffusion. La réminiscence J14 conserve le noir et l'acouphène, sans matérialiser le souvenir dans la pièce. Le montage mnésique J15 et les scènes de réminiscence archivées restent inchangés. Aucun nouvel écran, menu, asset ou changement de règles.

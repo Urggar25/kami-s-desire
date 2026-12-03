@@ -213,7 +213,7 @@ label j13_sept_differences_run:
 
 
 label _j13_sd_reaction_yeux_juliette:
-    play sound "audio/sfx_qte_hit.wav" volume 0.65
+    play sound "audio/sfx_paper.mp3" volume 0.28
     call screen j13_sept_differences_screen(
         interactive=False,
         reaction_text="Ses yeux... Ils sont ouverts sur la copie. Je les avais dessinés fermés."
@@ -222,7 +222,7 @@ label _j13_sd_reaction_yeux_juliette:
 
 
 label _j13_sd_reaction_yeux_peluche:
-    play sound "audio/sfx_qte_hit.wav" volume 0.65
+    play sound "audio/sfx_paper.mp3" volume 0.28
     call screen j13_sept_differences_screen(
         interactive=False,
         reaction_text="La peluche aussi me regarde. Ce n'était pas comme ça."
@@ -231,7 +231,7 @@ label _j13_sd_reaction_yeux_peluche:
 
 
 label _j13_sd_reaction_coeur:
-    play sound "audio/sfx_qte_hit.wav" volume 0.65
+    play sound "audio/sfx_paper.mp3" volume 0.28
     call screen j13_sept_differences_screen(
         interactive=False,
         reaction_text="Le cœur saigne. Je n'avais jamais dessiné ça."
