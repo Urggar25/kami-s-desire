@@ -9,6 +9,10 @@ default kd_tomas_release = False
 default kd_tomas_ending = ""
 default kd_tomas_trial_done = False
 default kd_tomas_knocks = 0
+default kd_tomas_trial_successes = 0
+default kd_tomas_trial_phase = 0
+default kd_tomas_trial_reconstruction = False
+default kd_tomas_hidden_successes = 0
 
 init 11 python:
     refutation_register(
@@ -23,7 +27,146 @@ init 11 python:
         fragments=[("scelle", _("Compte rendu scellé : le repère blanc")), ("badge", _("Journal d'accès : badge de Nyra")), ("plante", _("Registre des livraisons")), ("verrou", _("Verrou de la chambre")), ("flacon", _("Flacon de somnifères"))],
         solution={(0, 0): "scelle"}, lives=3, line_time=7.0,
     )
+    refutation_register(
+        "kd_tomas_p1", title=_("01/07 — LA CAUSE DU DÉCÈS"), bg="bg_conclave",
+        statements=[
+            ("julian", "reflexion", _("Le flacon était presque vide. [[Tomas a forcément pris les comprimés]].")),
+            ("iris", "raison", _("Les premières constatations [[ne suffisent pas à établir un suicide]].")),
+            ("elen", "triste", _("Ces comprimés étaient [[dans ma chambre]].")),
+            ("mara", "reflexion", _("Il avait reçu [[des menaces après le vote]].")),
+            ("sael", "raison", _("Le dispositif retrouvé constitue [[une autre piste sérieuse]].")),
+        ],
+        fragments=[("examen", _("Constatations d'Iris")), ("flacon", _("Photo du flacon")), ("verrou", _("Verrou intérieur")), ("stock", _("Registre de l'infirmerie")), ("signal", _("Signal non identifié"))],
+        solution={(0, 0): "examen"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_p2", title=_("02/07 — LA CHAMBRE CLOSE"), bg="bg_conclave",
+        statements=[
+            ("julian", "raison", _("Le verrou était engagé. [[Le meurtrier devait entrer dans la chambre]].")),
+            ("elias", "reflexion", _("Le verrou était [[engagé depuis l'intérieur]].")),
+            ("kael", "raison", _("La plaque bloque [[le passage d'une personne]].")),
+            ("lysa", "neutre", _("On a trouvé [[un dispositif inhabituel dans le réseau]].")),
+            ("nyra", "raison", _("Le verrou ne permet pas [[d'identifier un suspect]].")),
+        ],
+        fragments=[("conduit", _("Dispositif du conduit")), ("verrou", _("Constatation du verrou")), ("annexe", _("Annexe technique de Kael")), ("examen", _("Constatations d'Iris")), ("badge", _("Journal d'accès"))],
+        solution={(0, 0): "conduit"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_p3", title=_("03/07 — LA VÉRITABLE CIBLE"), bg="bg_conclave",
+        statements=[
+            ("mara", "raison", _("C'était la chambre d'Elen. [[L'installation visait forcément Elen]].")),
+            ("elen", "inquiet", _("On a échangé nos chambres [[avant que je m'endorme]].")),
+            ("kael", "reflexion", _("L'accès technique a été enregistré [[après ce changement]].")),
+            ("sael", "raison", _("J'étais au courant [[de leur arrangement]].")),
+            ("nyra", "neutre", _("Les coups à la porte de Tomas [[ont eu lieu avant l'échange]].")),
+        ],
+        fragments=[("chronologie", _("Chronologie des accès")), ("echange", _("Témoignage d'Elen")), ("flacon", _("Flacon d'Elen")), ("signal", _("Relevé du signal")), ("stock", _("Registre médical"))],
+        solution={(0, 0): "chronologie"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_p4", title=_("04/07 — LES ALIBIS"), bg="bg_conclave",
+        statements=[
+            ("julian", "agace", _("J'étais avec Mara et Ryn. [[Ils peuvent confirmer toute ma soirée]].")),
+            ("mara", "raison", _("Il est parti [[avant qu'on retourne dormir]].")),
+            ("ryn", "agace", _("Je n'ai pas suivi Julian [[après son départ]].")),
+            ("elen", "inquiet", _("J'ai entendu des coups [[devant la chambre de Tomas]].")),
+            ("iris", "raison", _("Les coups ne nous disent pas [[qui a posé le dispositif]].")),
+        ],
+        fragments=[("temoins", _("Dépositions de Mara et Ryn")), ("chronologie", _("Chronologie des accès")), ("badge", _("Badge de Nyra")), ("conduit", _("Dispositif du conduit")), ("examen", _("Rapport d'Iris"))],
+        solution={(0, 0): "temoins"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_p5", title=_("05/07 — L'ORIGINE DES PREUVES"), bg="bg_conclave",
+        statements=[
+            ("ryn", "colere", _("Cette plante vient de chez nous. [[Elle ne peut pas venir du stock d'ici]].")),
+            ("iris", "raison", _("Sael a réceptionné [[un lot d'échantillons]].")),
+            ("elias", "reflexion", _("Le récipient porte [[une référence de matériel]].")),
+            ("sael", "fatigue", _("Ce matériel est accessible [[à d'autres représentants]].")),
+            ("nyra", "raison", _("Il faut distinguer [[l'origine et l'utilisateur]].")),
+        ],
+        fragments=[("stock", _("Registre du stock")), ("reference", _("Référence du récipient")), ("flacon", _("Photo du flacon")), ("chronologie", _("Chronologie")), ("temoins", _("Dépositions du soir"))],
+        solution={(0, 0): "stock"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_p6", title=_("06/07 — LE MOBILE ET LA DÉFENSE"), bg="bg_conclave",
+        statements=[
+            ("sael", "raison", _("Tomas m'a refusé un examen. [[On n'a discuté que de sa santé]].")),
+            ("ryn", "inquiet", _("J'ai entendu [[une dispute au sujet du vote]].")),
+            ("elen", "triste", _("Tomas ne voulait plus [[qu'on lui fasse changer d'avis]].")),
+            ("nyra", "raison", _("Sael connaissait [[le changement de chambre]].")),
+            ("iris", "raison", _("Un désaccord [[ne suffit pas à prouver un meurtre]].")),
+        ],
+        fragments=[("dispute", _("Témoignage de Ryn")), ("echange", _("Témoignage d'Elen")), ("reference", _("Référence du récipient")), ("examen", _("Rapport d'Iris")), ("badge", _("Journal d'accès"))],
+        solution={(0, 0): "dispute"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_p7", title=_("07/07 — LA DÉLIBÉRATION"), bg="bg_conclave",
+        statements=[
+            ("ryn", "colere", _("C'est le badge de Nyra. [[Ça suffit à disculper Sael]].")),
+            ("kael", "raison", _("On n'a pas identifié [[le porteur du badge]].")),
+            ("nyra", "raison", _("Le [[repère blanc]] ne change rien à la provenance du récipient.")),
+            ("iris", "fatigue", _("Le registre n'établit pas [[qui a utilisé le matériel]].")),
+            ("julian", "raison", _("On doit décider [[qui garder sous surveillance]].")),
+        ],
+        fragments=[("stock", _("Registre du stock")), ("badge", _("Journal d'accès")), ("annexe", _("Annexe technique de Kael")), ("dispute", _("Témoignage de Ryn")), ("echange", _("Témoignage d'Elen"))],
+        solution={(0, 0): "badge", (2, 0): "annexe"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_s1", title=_("CONTRE-ENQUÊTE — LA DÉPOSITION"), bg="bg_conclave",
+        statements=[
+            ("nyra", "raison", _("Je n'ai jamais vu ce montage. [[Kael nous a montré ce détail]].")),
+            ("kael", "reflexion", _("J'ai transmis [[deux documents distincts]].")),
+            ("iris", "raison", _("L'annexe m'a été adressée [[en privé]].")),
+            ("lysa", "inquiet", _("J'étais présente [[pendant la découverte]].")),
+            ("sael", "fatigue", _("Je n'ai pas vu [[la face inférieure du récipient]].")),
+        ],
+        fragments=[("annexe", _("Annexe technique de Kael")), ("public", _("Rapport diffusé au groupe")), ("badge", _("Journal d'accès")), ("stock", _("Registre du stock")), ("signal", _("Signal non identifié"))],
+        solution={(0, 0): "public"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_s2", title=_("CONTRE-ENQUÊTE — L'AUTORISATION"), bg="bg_conclave",
+        statements=[
+            ("nyra", "raison", _("J'avais oublié mon badge. [[Quelqu'un n'avait besoin que de ce badge]].")),
+            ("elias", "reflexion", _("Le journal détaillé distingue [[deux validations]].")),
+            ("kael", "raison", _("La seconde utilise [[une session personnelle]].")),
+            ("ryn", "agace", _("On aurait dû [[lire le journal jusqu'au bout]].")),
+            ("nyra", "neutre", _("Un accès ne prouve pas [[ce que j'aurais fait ensuite]].")),
+        ],
+        fragments=[("session", _("Journal détaillé de validation")), ("badge", _("Journal d'accès initial")), ("stock", _("Registre du stock")), ("public", _("Rapport public")), ("signal", _("Signal non identifié"))],
+        solution={(0, 0): "session"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_s3", title=_("CONTRE-ENQUÊTE — LE RÉCIPIENT"), bg="bg_conclave",
+        statements=[
+            ("nyra", "raison", _("Ce récipient [[n'a jamais été en ma possession]].")),
+            ("sael", "fatigue", _("J'avais signé [[pour un retrait de matériel]].")),
+            ("elias", "reflexion", _("L'archive conserve [[le destinataire de la demande]].")),
+            ("iris", "raison", _("Les deux fiches partagent [[la même référence]].")),
+            ("lysa", "inquiet", _("Ce n'est pas un document [[établi après le décès]].")),
+        ],
+        fragments=[("cession", _("Fiche originale de remise")), ("reference", _("Référence du récipient")), ("session", _("Journal détaillé")), ("annexe", _("Annexe de Kael")), ("dispute", _("Témoignage de Ryn"))],
+        solution={(0, 0): "cession"}, lives=3, line_time=7.5,
+    )
+    refutation_register(
+        "kd_tomas_s4", title=_("CONTRE-ENQUÊTE — TOMAS"), bg="bg_conclave",
+        statements=[
+            ("nyra", "neutre", _("Je n'avais aucune raison de lui parler. [[Je ne savais rien de ce qu'il avait trouvé]].")),
+            ("noam", "reflexion", _("Tomas m'avait montré [[un appareil près du pupitre]].")),
+            ("kael", "raison", _("Sa tablette contient [[un brouillon destiné à moi]].")),
+            ("iris", "inquiet", _("Le message n'a [[jamais été envoyé]].")),
+            ("lysa", "raison", _("Le journal local établit [[qu'une réponse lui a été envoyée]].")),
+        ],
+        fragments=[("message", _("Échange archivé de Tomas")), ("signal", _("Signal non identifié")), ("cession", _("Fiche de remise")), ("session", _("Journal détaillé")), ("annexe", _("Annexe de Kael"))],
+        solution={(0, 0): "message"}, lives=3, line_time=7.5,
+    )
     INVESTIGATION_ENTRIES.update({
+        "j26_trial_public": {"category": "preuves", "title": "RAPPORT PUBLIC DE MAINTENANCE", "desc": "La face inférieure du récipient et son marquage sont absents de la version communiquée au groupe.", "day": "J26", "origin": "MAINTENANCE", "status": "CONFIRMÉ", "manual_only": True},
+        "j26_trial_chronologie": {"category": "preuves", "title": "CHRONOLOGIE DU SOIR", "desc": "Elen confirme le changement de chambre avant la nuit. Le journal situe l'accès technique à 02 h 17, après cet échange. La date de pose exacte du dispositif reste inconnue.", "day": "J26", "origin": "TÉMOIGNAGES ET JOURNAL", "status": "CONFIRMÉ", "manual_only": True},
+        "j26_trial_temoins": {"category": "preuves", "title": "ALIBI PARTIEL DE JULIAN", "desc": "Mara et Ryn ont passé une partie de la soirée avec Julian, puis l'ont vu partir seul.", "day": "J26", "origin": "TÉMOIGNAGES", "status": "CONFIRMÉ", "manual_only": True},
+        "j26_trial_reference": {"category": "preuves", "title": "RÉFÉRENCE DU RÉCIPIENT", "desc": "Une référence lisible sur une face latérale correspond au matériel sorti du stock par Sael. Le registre visible ne donne pas le destinataire ; la signature atteste une validation, non une utilisation.", "day": "J26", "origin": "MAINTENANCE", "status": "CONFIRMÉ", "manual_only": True},
+        "j26_trial_dispute": {"category": "preuves", "title": "DISPUTE AVANT LE DÉCÈS", "desc": "Ryn a entendu Sael demander à Tomas de revenir sur son refus de voter. Elle lui reprochait les conséquences des manifestations. Sael reconnaît avoir tu cette conversation.", "day": "J26", "origin": "TÉMOIGNAGE DE RYN", "status": "CONFIRMÉ", "manual_only": True},
+        "j26_trial_cession": {"category": "preuves", "title": "FICHE ORIGINALE DE REMISE", "desc": "Le registre complet distingue la personne qui a validé le retrait et celle qui a reçu le récipient. Sael a signé la sortie ; Nyra a accusé réception.", "day": "J26", "origin": "ARCHIVE LOCALE", "status": "CONFIRMÉ", "manual_only": True},
+        "j26_trial_message": {"category": "preuves", "title": "ÉCHANGE ARCHIVÉ DE TOMAS", "desc": "Tomas a écrit à Nyra au sujet de l'appareil trouvé. Elle lui a demandé de ne pas contacter Kael avant de lui en parler. Tomas avait préparé un brouillon destiné à Kael.", "day": "J26", "origin": "TABLETTE DE TOMAS", "status": "CONFIRMÉ", "manual_only": True},
         "j26_trial_plaque": {"category": "preuves", "title": "PLAQUE DANS LE CONDUIT", "desc": "Un dispositif étranger à l'installation a été trouvé dans le conduit desservant la chambre d'Elen.", "day": "J26", "origin": "MAINTENANCE", "status": "PHOTOGRAPHIE", "manual_only": True, "photo_source": "bg_conduit_reseau"},
         "j26_trial_residus": {"category": "preuves", "title": "RÉCIPIENT ET RÉSIDUS", "desc": "Le récipient découvert derrière la plaque contient des résidus végétaux. Iris a demandé l'isolement du secteur.", "day": "J26", "origin": "MAINTENANCE", "status": "PHOTOGRAPHIE", "manual_only": True, "photo_source": "bg_conduit_reseau"},
         "j26_trial_scelle": {"category": "preuves", "title": "COMPTE RENDU PRIVÉ DE KAEL", "desc": "Un trait blanc forme un triangle sous le récipient. Cette observation ne figure pas dans le rapport public : seuls Kael, Lysa, Noam et Iris ont eu accès au détail.", "day": "J26", "origin": "MAINTENANCE", "status": "CONFIRMÉ", "manual_only": True},
@@ -35,8 +178,8 @@ init 11 python:
         "j29_trial_tenue": {"category": "anomalies", "title": "TENUE SPATIALE MANQUANTE", "desc": "Kael constate qu'une tenue manque à l'inventaire. Aucun élément ne permet d'établir la destination ou l'identité de son utilisateur.", "day": "J29", "origin": "SAS", "status": "CONFIRMÉ", "manual_only": True},
     })
 
-# La ligne est cliquable, sans signal graphique de « choix majeur ».
-# Continuer est toujours disponible ; pas de délai ni de sanction au lecteur lent.
+# Écran historique conservé uniquement pour les sauvegardes de la version précédente.
+# Le nouveau procès utilise exclusivement le moteur Réfutation en phase 7.
 screen kd_tomas_trial_transcript():
     modal True
     frame:
@@ -101,6 +244,11 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     $ kd_tomas_release = False
     $ kd_tomas_ending = ""
     $ kd_tomas_trial_done = False
+    $ kd_tomas_trial_successes = 0
+    $ kd_tomas_trial_phase = 0
+    $ kd_tomas_trial_reconstruction = False
+    $ kd_tomas_hidden_successes = 0
+    $ j29a_contradiction = False
     $ j29a_nyra_detained = False
     $ current_period = "Après-midi"
     scene bg_maintenance at adaptive_fullscreen with dissolve
@@ -122,6 +270,7 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     lysa inquiet "Tu gardes ça pour nous ?"
     kael raison "Pour Iris. Je vais lui transmettre le compte rendu complet en privé. Inutile de diffuser chaque détail avant d'avoir identifié ce truc."
     $ investigation_add("j26_trial_scelle")
+    $ investigation_add("j26_trial_public", notify=False)
     "Je conserve moi aussi une copie de la note privée. Kael me demande de ne pas la joindre aux photos destinées à tout le monde."
     $ investigation_add("j26_trial_plaque", notify=False)
     $ investigation_add("j26_trial_residus", notify=False)
@@ -142,7 +291,8 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     elias raison "Et il y a un accès technique enregistré à deux heures dix-sept. Les identifiants sont locaux. C'est celui de Nyra."
     noam surpris "Nyra ?"
     kael neutre "Un badge, pas un visage. Elle affirme l'avoir laissé près du pupitre dans l'observation et l'avoir récupéré ce matin. N'importe qui ayant pu le prendre aurait pu l'utiliser."
-    elias reflexion "On a aussi demandé le registre de la réserve. Sael a sorti un récipient pour un examen, mais rien ne dit que c'est le même."
+    elias reflexion "On a retrouvé une référence sur le côté du récipient. Elle correspond à une sortie validée par Sael. La fiche de la réserve n'indique pas pour qui elle l'a sorti."
+    $ investigation_add("j26_trial_reference")
     noam fatigue "On a vraiment pas de chance."
     kael raison "On va présenter les deux relevés. Sans en faire plus qu'ils ne disent."
     $ j29a_badge_nyra = True
@@ -160,144 +310,550 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     $ j29a_signal = True
     $ j27a_appareil_absent = True
     $ hideGroup()
+    scene bg_repos at adaptive_fullscreen with dissolve
+    $ showGroup([("elen", "fatigue", 0.33), ("noam", "inquiet", 0.69)])
+    noam raison "Elen, je voudrais juste vérifier l'heure à laquelle vous avez échangé vos chambres."
+    elen fatigue "C'était avant de dormir. Tomas m'a envoyé un message pour me dire qu'il avait fermé ma porte."
+    noam inquiet "Tu l'as encore ?"
+    "Elle me montre la conversation. Le message précède de plusieurs heures l'accès technique enregistré par Kael."
+    $ investigation_add("j26_trial_chronologie")
+    elen triste "Tu peux arrêter de me demander de te montrer ses messages, après ça ?"
+    noam fatigue "Oui. Pardon."
+    $ hideGroup()
     $ current_period = "Soir"
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_tense_meeting.mp3" fadein 0.7
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_3
     $ showGroup([("julian", "fatigue", 0.07), ("elen", "triste", 0.155), ("iris", "fatigue", 0.24), ("noam", "inquiet", 0.325), ("ryn", "agace", 0.41), ("sael", "neutre", 0.495), ("nyra", "neutre", 0.58), ("kael", "calme", 0.665), ("lysa", "neutre", 0.75), ("elias", "fatigue", 0.835), ("mara", "fatigue", 0.92)])
-    julian raison "Personne ne quitte la salle tant qu'on n'a pas pris une décision. On ne peut pas laisser quelqu'un recommencer."
-    elen triste "Vous êtes vraiment sûrs qu'il ne s'est pas suicidé ?"
-    iris raison "Je suis suffisamment inquiète pour qu'on traite ça comme un meurtre."
-    sael fatigue "Ne confondez pas une hypothèse et une certitude."
-    nyra raison "On va reprendre les faits. Laissez Iris terminer."
-    julian reflexion "La porte était fermée de l'intérieur. Comment quelqu'un aurait pu entrer ?"
-    call refutation_run("j29_porte") from _call_kdtomas_4
+    julian raison "On va rester ici jusqu'à ce qu'on ait pris une décision. Je veux pas qu'on retrouve quelqu'un d'autre demain matin."
+    ryn colere "Et qui t'a nommé chef, toi ?"
+    mara agace "Ryn, on peut commencer sans se foutre sur la gueule ?"
+    elen triste "Est-ce qu'on peut juste savoir ce qui est arrivé à Tomas ?"
+    "Julian baisse les yeux vers la chaise vide. Il avait préparé quelque chose sur sa tablette, mais il finit par la retourner."
+    iris raison "Je vais vous dire ce qu'on sait. Pas ce qu'on imagine. Si quelqu'un voit une erreur, qu'il m'arrête."
+    nyra raison "D'accord. On avance point par point."
+    jump _26_0_1_1_0_1_PHASE1
+
+# Durée cible : 2 à 3 minutes, selon le nombre de rotations du débat.
+label _26_0_1_1_0_1_PHASE1:
+    $ kd_tomas_trial_phase = 1
+    iris raison "Au départ, je n'avais pas de cause de décès certaine. Ce matin, Sael non plus."
+    sael raison "Il n'y avait pas de blessure évidente. J'ai trouvé le flacon en cherchant des médicaments."
+    julian inquiet "Des somnifères. Un flacon vide. Après la soirée qu'il avait passée, vous y avez forcément pensé."
+    elen colere "Arrête ! Tu crois que je lui ai donné ma chambre pour qu'il se tue ?"
+    julian fatigue "J'ai pas dit ça, Elen."
+    lysa raison "Alors évite de lui faire dire ce qu'il aurait fait. Il peut plus te répondre."
+    $ close_up("elen")
+    elen triste "Il voulait juste dormir. Je lui ai dit qu'il serait tranquille chez moi."
+    iris raison "Il faut comparer ce que le flacon suggère avec les constatations réelles."
+    call kd_tomas_round("kd_tomas_p1") from _call_kdtomas_v2_1
     if _return[0] == "success":
-        call play_noam_interupt from _call_kdtomas_5
-        noam raison "Il n'y avait pas besoin d'entrer dans la chambre."
+        noam raison "Le rapport ne permet pas de dire qu'il a pris ces médicaments. On peut pas partir de cette conclusion."
+        elen inquiet "Alors... il a peut-être rien fait ?"
     else:
-        kael raison "Le dispositif se trouvait dans le réseau d'aération. C'est ce qui explique le verrou."
-    elen inquiet "Alors le flacon ?"
-    call refutation_run("j29_flacon") from _call_kdtomas_6
+        iris fatigue "Non, Julian. On ne peut même pas affirmer qu'il a pris un comprimé."
+        noam fatigue "Ouais, j'ai confondu deux choses."
+    mara reflexion "Et le truc trouvé en maintenance ?"
+    kael raison "On l'a isolé. Ce n'est pas une pièce prévue dans le réseau."
+    iris raison "L'examen est compatible avec une intoxication. Le matériel découvert rend l'intervention d'une autre personne très probable."
+    sael fatigue "Ce n'est plus seulement l'histoire du flacon."
+    call reactions([("elen", "inquiet"), ("ryn", "agace"), ("julian", "surpris")]) from _call_kdtomas_v2_2
+    elen inquiet "Donc quelqu'un lui a fait ça pendant qu'il dormait ?"
+    iris fatigue "C'est l'hypothèse qu'il faut examiner maintenant."
+    noam inquiet "Merde..."
+    ryn raison "Bien. On cherche qui a pu s'approcher de lui."
+    jump _26_0_1_1_0_1_PHASE2
+
+# Durée cible : 2 à 3 minutes.
+label _26_0_1_1_0_1_PHASE2:
+    $ kd_tomas_trial_phase = 2
+    julian reflexion "J'ai un problème. Elias a galéré à ouvrir cette foutue porte. Si quelqu'un est entré, comment il a fermé derrière lui ?"
+    elias raison "Le mécanisme était engagé depuis l'intérieur. Je confirme."
+    mara reflexion "On a peut-être une tablette qui peut ouvrir toutes les chambres."
+    kael raison "Ça ne résout pas la question du verrou. Et rien n'indique qu'une personne soit entrée par la porte."
+    ryn agace "Alors comment il est mort ?"
+    lysa fatigue "Vous avez vu les photos qu'on vous a envoyées ?"
+    noam raison "Il faut distinguer la chambre de l'endroit où on a trouvé le dispositif."
+    call kd_tomas_round("kd_tomas_p2") from _call_kdtomas_v2_3
     if _return[0] == "success":
-        call play_noam_interupt from _call_kdtomas_7
-        noam raison "On n'a jamais établi qu'il avait pris des comprimés."
+        noam raison "Le dispositif était dans le réseau, pas dans la chambre. Le verrou n'empêchait pas ce qui est arrivé à Tomas."
+        kael neutre "C'est exactement le problème."
     else:
-        iris fatigue "Le flacon ne permet pas de conclure à un suicide."
-    ryn colere "Et vous allez encore nous tomber dessus à cause de cette plante ?"
-    call refutation_run("j29_plante") from _call_kdtomas_8
+        kael raison "La porte et le réseau sont deux accès distincts. Il faut repartir de la photo."
+        lysa fatigue "On s'embrouille pour rien depuis dix minutes."
+    "Elias affiche la photographie sur sa tablette, puis celle de la chambre. Il attend que les autres aient terminé de regarder."
+    elias raison "La plaque qu'on voyait depuis le lit n'est pas le dispositif qu'on a retrouvé plus loin. C'est deux choses différentes."
+    julian raison "Donc on peut exclure l'idée que quelqu'un ait forcé la porte avant nous."
+    kael reflexion "En l'état, on n'a aucun élément qui l'indique."
+    sael inquiet "Attendez. Si quelqu'un a préparé ça pour cette chambre, il savait où Tomas dormait ?"
+    $ punch_in()
+    elen inquiet "Ou alors il voulait me tuer, moi."
+    "Personne ne lui répond immédiatement. Je vois Lysa lui prendre le poignet."
+    nyra raison "C'est justement ce qu'il faut vérifier. On ne va pas te dire que quelqu'un te visait sans preuve."
+    jump _26_0_1_1_0_1_PHASE3
+
+# Durée cible : 3 minutes. La chronologie ne suppose pas une heure de décès exacte.
+label _26_0_1_1_0_1_PHASE3:
+    $ kd_tomas_trial_phase = 3
+    mara reflexion "Si j'avais voulu faire du mal à Elen, j'aurais cherché sa chambre. Je vois pas pourquoi ce serait plus compliqué que ça."
+    elen triste "J'aurais dû rester dans ma chambre."
+    ryn colere "Tu vas pas commencer à dire ça !"
+    elen colere "Mais c'est moi qui lui ai dit de venir !"
+    iris raison "Elen, regarde-moi. Tu lui as proposé un endroit pour dormir. Tu n'as pas posé ce dispositif."
+    sael fatigue "Tu n'as pas à t'excuser."
+    nyra raison "Il y a un relevé de Kael et un échange de messages. On pourrait au moins remettre les événements dans l'ordre."
+    call kd_tomas_round("kd_tomas_p3") from _call_kdtomas_v2_4
     if _return[0] == "success":
-        call play_noam_interupt from _call_kdtomas_9
-        noam raison "Les livraisons circulent entre districts. Ça ne suffit pas."
+        noam raison "Le seul accès enregistré cette nuit est postérieur au changement de chambre. On ne peut pas affirmer que le dispositif visait Elen."
+        kael raison "Oui. Ça ne fixe pas à lui seul l'heure de pose, mais ça donne une piste."
     else:
-        sael raison "Cette plante n'est pas propre à Limen. Vérifiez les livraisons."
-    mara reflexion "D'accord. Mais il y a bien quelqu'un qui a reçu le lot."
-    nyra raison "Sael. Tu l'as signé toi-même."
-    sael neutre "Oui. Je suis responsable du stock médical. Qu'est-ce que tu veux que je te dise ?"
-    elen inquiet "Je t'avais dit qu'on avait échangé nos chambres. Je t'avais demandé si Tomas pouvait dormir avec mes médicaments."
-    sael raison "Tu m'avais demandé si c'était sans danger de lui laisser la chambre. Je t'ai dit que oui."
-    julian colere "Et tu étais où cette nuit ?"
-    sael fatigue "À l'infirmerie une partie du temps. Après, dans ma chambre."
-    ryn agace "Ça suffit, vous êtes en train de lui mettre tout sur le dos !"
-    kael raison "Le badge de Nyra a été enregistré à l'accès technique."
-    nyra reflexion "Je l'ai dit à Kael. J'ai laissé mon badge dans la salle d'observation avant de rentrer. Je l'ai récupéré le matin."
-    sael colere "Et tu le dis seulement maintenant ?"
-    nyra raison "Non, je l'ai dit cet après-midi. Si quelqu'un l'a pris, je ne peux pas vous dire qui."
-    "Kael confirme que le relevé ne suffit pas à identifier le porteur."
-    mara reflexion "Et le registre de l'infirmerie, on l'oublie ?"
-    sael colere "J'ai réceptionné ce qu'on m'a envoyé, Mara !"
-    elias raison "Le récipient manque au stock. On ne peut pas retrouver sa trace après la sortie."
-    sael fatigue "Je l'avais mis de côté pour un examen, avec d'autres affaires. Je n'ai pas passé la journée à les surveiller."
-    ryn colere "Donc c'est elle qui signe les papiers et c'est elle que vous accusez ? Vous entendez ce que vous dites ?"
-    julian agace "Ryn, tu l'as vue pendant toute la nuit ?"
-    ryn reflexion "Non, évidemment que non !"
-    julian raison "Alors laisse-la répondre."
+        kael raison "Regardez les dates sur les messages et sur le relevé. L'accès enregistré est postérieur à l'échange."
+        noam fatigue "Donc on n'a pas de raison suffisante pour retenir Elen comme seule cible."
+    $ close_up("noam")
+    noam reflexion "Attendez, je vais noter ce qu'on sait vraiment, dans l'ordre."
+    menu:
+        "Quel événement doit venir en premier dans notre reconstitution ?"
+        "Tomas et Elen échangent leurs chambres.":
+            $ kd_tomas_trial_reconstruction = True
+            $ kd_tomas_trial_successes += 1
+            noam raison "Le message d'Elen le confirme. C'est notre premier repère."
+        "Kael retrouve le journal d'accès.":
+            elias raison "Ça, c'est aujourd'hui. On cherche les événements de la veille."
+            noam fatigue "Oui, pardon. D'abord le changement de chambre."
+        "La découverte de Tomas.":
+            lysa reflexion "Ça vient à la fin, Noam."
+            noam fatigue "Ouais. Je reprends. D'abord le changement de chambre."
+    menu:
+        "Qu'est-ce que le relevé nous permet réellement d'ajouter ?"
+        "Une ouverture de l'accès technique après l'échange.":
+            $ kd_tomas_trial_successes += 1
+            noam raison "Le journal indique une ouverture, pas le meurtre lui-même."
+        "L'heure exacte à laquelle Tomas a été tué.":
+            iris raison "Non. On n'a pas cette précision."
+            noam fatigue "L'heure de l'ouverture, alors. Pas celle de la mort."
+        "L'identité certaine du meurtrier.":
+            kael raison "On connaît une autorisation utilisée, pas une personne."
+            noam raison "C'est vrai. Une ouverture de l'accès technique."
+    "J'inscris la découverte du corps en dernier. Entre les trois événements, je laisse les informations qui nous manquent."
+    nyra raison "C'est mieux. On ne va pas remplir les trous avec des suppositions."
+    elen reflexion "Je l'avais dit à Sael. Pour la chambre."
+    sael neutre "Tu m'avais demandé si tu pouvais lui laisser tes médicaments. Je m'en souviens."
+    mara reflexion "À qui d'autre ?"
+    elen fatigue "Je sais plus. On était dans le couloir, y avait des gens qui passaient."
+    nyra raison "Alors on ne prétend pas que Sael était la seule. Mais on sait qu'elle était au courant."
+    ryn agace "Et ça veut dire quoi, ça ?"
+    nyra neutre "Exactement ce que j'ai dit."
+    jump _26_0_1_1_0_1_PHASE4
+
+# Durée cible : 3 à 4 minutes.
+label _26_0_1_1_0_1_PHASE4:
+    $ kd_tomas_trial_phase = 4
+    if j26_alt_julian:
+        noam raison "Julian, quand on a parlé cet après-midi, tu m'as dit que t'avais traîné un peu avant de rentrer. Tu peux être plus précis maintenant ?"
+        julian fatigue "J'ai pas vraiment envie de recommencer."
+    julian raison "Bon, qui a été vu dans les dortoirs ?"
+    lysa blase "Tu veux commencer par toi ?"
+    julian agace "Quoi, moi ?"
+    mara raison "On était ensemble avec Ryn. Ensuite, tu t'es barré. Tu nous as pas dit où tu allais."
+    ryn reflexion "Je suis rentré après. J'ai pas suivi Julian."
+    $ investigation_add("j26_trial_temoins")
+    julian fatigue "J'étais en colère. Ça ne fait pas de moi un meurtrier."
+    elen inquiet "Il y a quelqu'un qui a frappé à la porte de Tomas très fort avant qu'on échange."
+    julian reflexion "..."
+    noam inquiet "Julian ?"
+    julian agace "Je vous ai dit que j'étais avec les autres !"
+    call kd_tomas_round("kd_tomas_p4") from _call_kdtomas_v2_5
+    if _return[0] == "success":
+        noam raison "Pas toute la soirée. Mara et Ryn t'ont vu partir. Tu faisais quoi après ?"
+    else:
+        mara agace "On vient de te dire qu'on t'avait pas suivi. Arrête de répondre à notre place."
+        noam reflexion "Julian, tu es allé où ?"
+    call cutin("julian") from _call_kdtomas_v2_6
+    julian colere "D'accord, c'était moi !"
+    elen surpris "Quoi ?"
+    julian fatigue "Les coups à sa porte. Je voulais qu'il m'explique son vote. Il a pas ouvert."
+    ryn colere "T'es vraiment un connard."
+    julian colere "Tu veux que je te rappelle ce que tu lui as dit hier ?"
+    mara agace "Tous les deux, fermez-la."
+    "Elen se lève à moitié. Julian tend la main vers elle et se ravise."
+    elen colere "Il avait peur de rentrer chez lui à cause de toi !"
+    julian triste "Je sais. J'aurais dû le laisser tranquille."
+    iris raison "Julian, as-tu vu Tomas ensuite ?"
+    julian fatigue "Non. Je vous jure que non. Je suis rentré."
+    noam raison "Quand Elen a entendu les coups, Tomas n'avait pas encore changé de chambre."
+    kael raison "Et aucune trace ne relie Julian à l'accès technique pour l'instant."
+    nyra raison "Il a menti sur ses déplacements. C'est grave. Mais ce mensonge explique les coups, pas le dispositif."
+    lysa reflexion "Et ton badge à toi, Nyra ? On en parle quand ?"
+    call reactions([("nyra", "neutre"), ("sael", "reflexion"), ("elias", "inquiet")]) from _call_kdtomas_v2_7
+    kael raison "Le journal porte son autorisation. C'est tout ce que je peux confirmer à partir du relevé initial."
+    nyra raison "J'ai laissé mon badge près du pupitre dans la salle d'observation avant de rentrer. Je l'ai récupéré le matin."
+    noam inquiet "Et tu ne l'as pas remarqué en rentrant ?"
+    nyra neutre "La chambre était accessible avec ma tablette. Je ne l'ai pas cherché."
+    elias raison "Le lecteur ne vérifie pas le visage du porteur. Si quelqu'un avait trouvé le badge, il aurait pu s'en servir."
+    ryn agace "Donc on oublie Nyra et on continue à regarder Sael ?"
+    nyra raison "Non. Si vous avez autre chose contre moi, présentez-le. Mais ne transformez pas ce relevé en vidéo."
+    "Kael fait défiler le journal qu'il a extrait cet après-midi. Il n'a pas de donnée supplémentaire à nous présenter à cet instant."
+    jump _26_0_1_1_0_1_PHASE5
+
+# Durée cible : 3 minutes.
+label _26_0_1_1_0_1_PHASE5:
+    $ kd_tomas_trial_phase = 5
+    iris raison "Les résidus sont compatibles avec un échantillon de Bulbuma. Il existe plusieurs origines possibles."
+    ryn colere "Et voilà. On en revient toujours à Limen."
+    sael raison "Ryn, laisse-la finir."
+    mara reflexion "On n'a pas apporté toutes nos affaires personnelles, si ? Il faudrait déjà savoir comment ce produit est arrivé ici."
+    ryn agace "On a pas trimballé ça dans nos valises !"
+    kael raison "Le registre de livraison peut nous aider."
+    call kd_tomas_round("kd_tomas_p5") from _call_kdtomas_v2_8
+    if _return[0] == "success":
+        noam raison "Le registre mentionne des échantillons déjà présents dans le stock du Conclave. L'origine géographique ne nous donne aucun nom."
+        ryn neutre "Merci. Enfin."
+    else:
+        iris fatigue "Non, Ryn. Il y en avait au Conclave. Ce n'est pas une preuve contre ton district."
+        ryn agace "J'avais bien compris que vous alliez nous regarder de travers."
+    elias reflexion "Il y a autre chose. La référence sur le côté du récipient correspond à une sortie de la réserve."
+    julian raison "Qui l'a sorti ?"
+    elias raison "La fiche qu'on a consultée porte la signature de Sael."
+    "Sael se redresse immédiatement."
+    sael colere "J'ai validé un retrait. Je fais ça tout le temps !"
+    iris reflexion "Je peux confirmer que c'est elle qui s'occupe souvent des stocks."
+    mara raison "Mais le récipient qu'on retrouve dans la maintenance, c'est précisément celui-là ?"
+    kael raison "La référence correspond."
+    call reactions([("elen", "inquiet"), ("ryn", "surpris"), ("sael", "colere")]) from _call_kdtomas_v2_9
+    ryn colere "Vous êtes en train de dire quoi ? Qu'elle a signé un papier pour tuer quelqu'un ?"
+    nyra raison "Personne n'a dit ça. Sael, à qui était destiné le matériel ?"
+    sael fatigue "Je ne sais plus. J'ai fait plusieurs retraits. J'ai validé des demandes, laissé des affaires de côté..."
+    elias reflexion "L'aperçu du registre ne donne que le nom de la personne qui a validé."
+    noam inquiet "Donc tu l'as peut-être donné à quelqu'un ?"
+    sael raison "Oui ! Bien sûr !"
+    julian agace "Et ce quelqu'un, tu peux nous donner son nom ?"
+    sael fatigue "Pas sans le document complet, non."
+    nyra neutre "D'accord. Mais on ne peut pas écarter la signature sous prétexte qu'une remise est possible."
+    "Je regarde les deux fiches côte à côte. Le même numéro apparaît sur chacune. Ce n'est plus simplement une question d'origine botanique."
+    jump _26_0_1_1_0_1_PHASE6
+
+# Durée cible : 4 minutes. La mauvaise piste a un mobile plausible mais non exclusif.
+label _26_0_1_1_0_1_PHASE6:
+    $ kd_tomas_trial_phase = 6
+    if j26_alt_elen:
+        noam reflexion "Elen, cet après-midi tu m'as dit que des gens passaient dans le couloir. On ne peut pas exclure qu'ils vous aient entendus."
+        elen fatigue "Oui. Je suis sûre qu'on n'était pas seuls."
+    elen inquiet "Mais pourquoi Sael aurait fait ça ?"
+    "Sael se tourne vers elle. Pendant une seconde, elle a l'air de ne pas savoir si elle doit la remercier."
+    sael fatigue "Je n'avais aucune raison de lui faire du mal."
+    nyra raison "Tu lui avais parlé hier soir ?"
+    sael neutre "Oui. Je lui ai proposé de venir à l'infirmerie. Il n'allait pas bien."
+    ryn inquiet "Sael..."
+    sael reflexion "Quoi ?"
+    ryn fatigue "Laisse tomber."
+    julian raison "Non, attends. Qu'est-ce qu'il y a ?"
+    ryn colere "Ça te regarde pas."
+    iris agace "Ryn, on ne peut pas choisir les informations qu'on garde en fonction de la personne qu'elles concernent."
+    "Ryn regarde Sael. Elle détourne le regard la première."
+    ryn fatigue "Je l'ai entendue lui parler du vote. Elle lui a dit qu'il fallait qu'il revienne sur sa décision. Après l'annonce des morts, elle était furieuse."
+    $ investigation_add("j26_trial_dispute")
+    sael colere "Je lui ai demandé de réfléchir aux conséquences, pas de se laisser faire !"
+    nyra raison "Tu viens de dire que vous aviez parlé de sa santé."
+    call kd_tomas_round("kd_tomas_p6") from _call_kdtomas_v2_10
+    if _return[0] == "success":
+        noam raison "Ryn a entendu une discussion politique. Sael, pourquoi tu nous l'as pas dit ?"
+    else:
+        ryn fatigue "C'était pas juste une histoire d'infirmerie. Arrête de faire comme si j'avais pas entendu."
+        noam inquiet "Sael, explique-nous."
     $ close_up("sael")
-    sael fatigue "Je voulais savoir si Tomas allait bien. Hier, il était mal, j'ai essayé de le faire venir à l'infirmerie. Il a refusé."
-    elen inquiet "Il m'avait dit que tu lui avais proposé de l'aider."
-    sael raison "C'est tout ce que je voulais faire !"
-    nyra raison "Elen, personne ne te reproche d'avoir essayé de l'aider. On doit simplement comprendre qui connaissait le changement de chambre."
-    noam reflexion "Et le matériel qu'on a retrouvé ? On a quelque chose pour le relier au registre ?"
-    kael raison "Pas de référence de stock exploitable sur la photo que je vous ai envoyée."
-    nyra raison "Sael connaissait le produit. Elle savait aussi que Tomas avait changé de chambre."
-    nyra neutre "Le repère blanc sur le récipient n'a rien à voir avec les livraisons. Je pense qu'on a suffisamment d'éléments."
-    # Le mot de trop : aucun compte rendu public ne mentionne le repère blanc.
-    call screen kd_tomas_trial_transcript
-    if _return == "secret":
+    sael colere "Parce que je lui ai dit des choses que je regrette ! Ça vous suffit ?"
+    elen triste "Qu'est-ce que tu lui as dit ?"
+    sael fatigue "Que des gens étaient morts. Qu'il pouvait pas continuer comme si de rien n'était. Je lui ai dit que c'était aussi sa responsabilité."
+    "Sael baisse la tête. Elen a les yeux pleins de larmes."
+    sael triste "Je voulais qu'il revienne au vote. C'est tout. Je l'ai pas tué."
+    call reactions([("elen", "triste"), ("ryn", "inquiet"), ("julian", "fatigue")]) from _call_kdtomas_v2_11
+    julian fatigue "On lui a tous reproché quelque chose."
+    mara raison "Oui, sauf qu'on n'a pas tous notre signature sur le registre."
+    ryn colere "Mara !"
+    nyra raison "Sael connaissait la chambre. Elle connaissait le produit. Elle avait accès au matériel. Et il manque une partie de son alibi."
+    sael colere "Mais vous avez la même absence d'alibi pour la moitié des gens ici !"
+    iris raison "C'est vrai. Et on n'a pas la preuve que c'est elle qui s'est servie du récipient."
+    elias reflexion "Il faudrait récupérer le détail de la sortie. La console n'affichait qu'un résumé."
+    julian agace "Et pendant qu'on attend, on laisse tout le monde se balader ?"
+    noam raison "Non. Mais on doit comprendre ce que nos preuves veulent dire."
+    if kd_tomas_trial_successes >= 6:
+        lysa raison "Écoutez-le deux secondes. Il a passé la journée à vérifier ce qu'on raconte."
+        "Julian acquiesce à contrecœur. Plusieurs personnes se tournent vers moi."
+    elif kd_tomas_trial_successes >= 3:
+        lysa fatigue "On peut au moins finir de comparer les relevés."
+        julian raison "D'accord. Après, il faut décider."
+    else:
+        mara agace "On a déjà perdu assez de temps à revenir sur les mêmes trucs."
+        iris raison "Ce n'est pas une raison pour sauter la dernière vérification."
+    jump _26_0_1_1_0_1_PHASE7
+
+# Durée cible : 2 à 4 minutes. Deux associations valides dans le même débat.
+# La route secrète n'est pas un bouton, une minuterie ou une condition de score.
+label _26_0_1_1_0_1_PHASE7:
+    $ kd_tomas_trial_phase = 7
+    julian raison "On récapitule et on décide ce qu'on fait jusqu'au départ. Rien de définitif."
+    ryn colere "Je refuse que vous enfermiez Sael alors que c'est le badge de Nyra qui apparaît."
+    kael raison "On sait seulement quelle autorisation a été utilisée. On ne peut pas identifier son porteur avec ce relevé."
+    nyra raison "Le repère blanc ne change rien à la provenance du récipient. La question, c'est qui avait le matériel et quand."
+    iris fatigue "Et même sur le matériel, le registre n'identifie pas l'utilisateur."
+    "Je relis une dernière fois les pièces du dossier."
+    call kd_tomas_round("kd_tomas_p7") from _call_kdtomas_v2_12
+    if _return[0] == "success" and _return[1] == "annexe":
         jump _26_0_1_1_0_1_SECRET_CONFRONTATION
+    if _return[0] == "success":
+        noam raison "Le badge ne disculpe pas Sael à lui seul. On ne sait pas qui l'avait."
+        ryn colere "Alors tu vas vraiment laisser faire ça ?"
+    else:
+        iris raison "Le badge ne permet ni de condamner Nyra ni de disculper Sael."
+        "Ryn secoue la tête. Je ne trouve pas de nouvel argument."
+    nyra raison "On a une décision de sûreté à prendre, pas un jugement définitif."
+    $ wide_shot()
+    "Je remets les pièces du dossier côte à côte. Je voudrais être sûr de ne pas confondre ce qu'on sait avec ce qu'on en déduit."
+    menu:
+        "Quel élément relie concrètement Sael au matériel retrouvé ?"
+        "La référence du récipient et la sortie enregistrée sous sa signature.":
+            $ kd_tomas_trial_successes += 1
+            noam raison "C'est la référence qui correspond au registre. Pas seulement l'origine du produit."
+        "La provenance géographique de la plante.":
+            iris raison "Non. Les échantillons étaient déjà ici, on l'a établi."
+            noam fatigue "Oui. C'est la référence du récipient qu'il faut retenir."
+        "Le flacon retrouvé près du corps.":
+            lysa reflexion "Le flacon n'a rien à voir avec le matériel trouvé en maintenance."
+            noam fatigue "Tu as raison. Il faut relire le registre."
+    menu:
+        "Qu'est-ce que cette signature permet réellement d'établir ?"
+        "Sael a validé le retrait ; on ignore encore qui a utilisé le matériel.":
+            $ kd_tomas_trial_successes += 1
+            noam raison "On a une sortie de stock, pas un constat de meurtre."
+            iris raison "C'est exactement ce que je veux voir dans le compte rendu."
+        "Sael est la seule personne qui ait pu utiliser le matériel.":
+            kael raison "Le registre ne permet pas de dire ça. Quelqu'un d'autre a pu le recevoir."
+            noam fatigue "D'accord. Je vais corriger."
+        "La signature disculpe automatiquement tous les autres représentants.":
+            lysa agace "Non, Noam. On n'en est pas là."
+            noam fatigue "Oui. Pardon."
+    "Je laisse une case vide à côté de la ligne qui devrait identifier le porteur du badge. Je ne trouve pas d'autre élément à y ajouter."
     jump _26_0_1_1_0_1_VERDICT_SAEL
 
+# CONTRE-ENQUÊTE — 4 réfutations additionnelles. Aucun indice sur les Éidons.
 label _26_0_1_1_0_1_SECRET_CONFRONTATION:
-    call play_noam_interupt from _call_kdtomas_10
-    noam reflexion "Attends, Nyra. Répète ce que tu viens de dire."
-    nyra reflexion "À quel sujet ?"
-    $ close_up("noam")
-    noam raison "Le {k}repère blanc{/k}. Comment tu sais qu'il est blanc ?"
-    kael surpris "Je ne l'ai pas mis dans le rapport public."
-    nyra neutre "Tu as dû en parler pendant que tu nous expliquais le dispositif."
-    iris raison "Non. J'ai le rapport complet. Il ne m'a pas demandé de le partager."
-    call reactions([("kael", "surpris"), ("lysa", "inquiet"), ("elen", "surpris")]) from _call_kdtomas_11
-    call refutation_run("kd_tomas_secret_badge") from _call_kdtomas_12
-    if _return[0] != "success":
-        "Je m'embrouille en essayant d'expliquer la contradiction. Nyra reprend la parole."
-        nyra raison "Noam, on ne va pas refaire le débat sur un détail dont tu n'es même pas sûr."
-        jump _26_0_1_1_0_1_VERDICT_SAEL
-    call play_noam_interupt from _call_kdtomas_13
-    noam raison "Tu as reconnu un détail que seuls Kael, Lysa, Iris et moi connaissions. Et ton badge est passé dans le secteur cette nuit."
-    nyra raison "Ça ne prouve toujours pas que j'ai tué Tomas."
-    noam colere "Alors explique-nous comment tu savais ce qu'il y avait sous le récipient !"
-    lysa inquiet "Tu n'étais pas avec nous dans les conduits. Je m'en souviendrais."
-    elias raison "Attendez. Je peux vérifier les sessions locales depuis la console."
-    "Elias ouvre le journal. Le lecteur confirme une seconde validation liée à la session personnelle de Nyra, après l'ouverture de l'accès."
-    elias surpris "C'est sa session. Elle a été validée séparément."
+    $ kd_tomas_hidden_successes = 0
+    call cutin("noam") from _call_kdtomas_v2_13
+    noam reflexion "Attends, Nyra. Comment tu sais que le repère était blanc ?"
+    nyra reflexion "Quoi ?"
+    noam raison "Kael l'a vu sous le récipient. C'est pas dans la photo qu'on vous a montrée."
+    kael surpris "C'est vrai. J'ai gardé ce détail dans l'annexe."
+    nyra neutre "Tu as dû le mentionner quand tu présentais les photos."
+    iris raison "Non. Il me l'a envoyé à part."
+    "Nyra regarde le document que Kael vient d'afficher. Elle ne paraît pas particulièrement inquiète."
+    nyra raison "Très bien. Je peux me tromper sur le moment où j'ai entendu quelque chose. Ça ne signifie pas que j'ai tué Tomas."
+    call kd_tomas_secret_round("kd_tomas_s1") from _call_kdtomas_v2_14
+    if _return[0] == "success":
+        noam raison "Le rapport transmis au groupe n'en parle pas. Les seuls qui ont vu la face inférieure, c'est nous."
+    else:
+        lysa inquiet "J'étais là. Il n'a envoyé que la photo du dessus. Le détail est resté entre nous."
+    sael reflexion "Moi, j'ai reçu le rapport public. Je n'avais jamais entendu parler de cette marque."
+    call reactions([("sael", "inquiet"), ("elen", "surpris"), ("julian", "reflexion")]) from _call_kdtomas_v2_15
+    nyra raison "Je comprends votre question. Mais vous n'avez pas établi comment j'ai eu cette information."
+    noam raison "Alors reprenons le reste. Ton badge a ouvert un accès à deux heures dix-sept."
+    nyra neutre "Ce n'est toujours pas moi que le lecteur identifie."
+    elias reflexion "Attends. Le relevé qu'on a sorti tout à l'heure est un résumé."
+    kael raison "Tu peux récupérer l'historique détaillé d'ici ?"
+    elias raison "Je vais essayer."
+    "Il se penche sur la console. Nyra attend. Je vois Sael regarder par-dessus l'épaule d'Elias."
+    elias surpris "Il y a une validation séparée sur la session personnelle de Nyra, juste après l'ouverture."
     $ investigation_add("j26_trial_session")
-    kael raison "Nyra, il faudrait vraiment que tu nous expliques."
-    "Nyra regarde le relevé. Elle ne répond pas."
-    sael colere "Tu étais là, alors ? Et tu nous regardais me faire accuser depuis tout à l'heure ?"
-    nyra raison "Sael, je ne t'ai jamais accusée de façon définitive."
-    ryn colere "Ah, parce que tu crois qu'on allait faire quoi ?"
-    noam raison "Tomas avait trouvé un appareil hier. Est-ce que c'était le tien ?"
+    nyra raison "Vous ne savez pas qui a pu accéder à cette session."
+    kael raison "Le second relevé est indépendant du badge. Il faut expliquer les deux."
+    call kd_tomas_secret_round("kd_tomas_s2") from _call_kdtomas_v2_16
+    if _return[0] == "success":
+        noam raison "Tu nous as dit qu'il suffisait que quelqu'un prenne ton badge. Le journal montre que ce n'est pas la seule autorisation."
+    else:
+        elias raison "Le prêt du badge n'explique pas l'autre validation. C'est bien ce que je vous montre."
+    nyra raison "Je ne conteste pas le document. Je conteste votre interprétation."
+    julian agace "Alors quelle est la tienne ?"
+    nyra neutre "Même si j'étais passée par cet accès, ça ne prouve pas que j'ai touché le récipient."
+    $ close_up("sael")
+    sael raison "Elias, tu viens de retrouver un historique complet. Tu peux faire pareil pour le registre de matériel ?"
+    elias raison "Oui. Donne-moi la référence."
+    "Sael lui montre la fiche. Il ouvre la demande originale et fait défiler la page."
+    elias reflexion "Il y a bien deux champs. La personne qui valide... et la personne qui reçoit."
+    "Il s'arrête sur le second nom. Je me penche au-dessus de la table."
+    elias surpris "Nyra."
+    $ investigation_add("j26_trial_cession")
+    ryn colere "Putain..."
+    call kd_tomas_secret_round("kd_tomas_s3") from _call_kdtomas_v2_17
+    if _return[0] == "success":
+        noam raison "Sael a validé la sortie. Toi, tu as confirmé la réception du même récipient."
+    else:
+        sael raison "C'est ta demande, Nyra. Ma signature est sur la première ligne, la tienne sur la seconde."
+    nyra raison "J'ai emprunté du matériel pour la salle d'observation. C'était autorisé."
+    mara agace "Et tu comptais nous le dire quand ? Après qu'on l'ait enfermée ?"
+    nyra neutre "Je n'avais pas mémorisé une référence de stock."
+    ryn colere "T'as une réponse pour tout !"
+    iris raison "Ryn, laisse-la parler. On veut comprendre pourquoi elle l'avait."
+    nyra raison "Je peux l'avoir reçu sans l'avoir utilisé. Quelqu'un d'autre a pu le récupérer."
+    noam inquiet "Il aurait pris ton badge, accédé à ta session et récupéré le récipient que tu avais emprunté ?"
+    nyra raison "Je dis que chacun de ces éléments a ses limites."
+    lysa agace "Et le détail que tu connaissais sans l'avoir vu, il fait partie des limites aussi ?"
+    call reactions([("julian", "agace"), ("iris", "inquiet"), ("elen", "triste")]) from _call_kdtomas_v2_18
+    "Nyra pose sa tablette sur la table. Pour la première fois, elle prend le temps de réfléchir avant de répondre."
+    jump _26_0_1_1_0_1_SECRET_MOBILE
+
+# Durée cible : 3 à 4 minutes.
+label _26_0_1_1_0_1_SECRET_MOBILE:
+    noam raison "Tomas avait trouvé quelque chose hier. Un appareil près du pupitre. Il voulait le montrer à Kael."
+    kael reflexion "Il ne m'en a jamais parlé."
+    nyra raison "J'ai vu Tomas travailler comme vous tous. Je ne sais pas de quel appareil tu parles."
+    noam reflexion "Il avait sa tablette avec lui. On peut vérifier s'il avait noté quelque chose ?"
+    iris raison "Elle est dans les affaires qu'on a conservées. Kael, tu peux consulter les documents locaux sans modifier les originaux ?"
+    kael neutre "Oui."
+    "Iris récupère la tablette de Tomas. Kael ouvre les brouillons locaux en présence des autres."
+    kael reflexion "Il avait préparé un message pour moi. Il voulait faire vérifier un appareil et un signal."
+    elias raison "Il a aussi une conversation avec Nyra à propos de ça."
+    "Le dernier message de Nyra lui demande de ne pas transmettre ses observations avant qu'ils aient pu en parler."
+    $ investigation_add("j26_trial_message")
+    nyra raison "Il me posait beaucoup de questions. Je lui avais proposé de vérifier avant d'alerter tout le monde."
+    noam inquiet "Tu viens de nous dire que tu savais pas de quel appareil je parlais."
+    call kd_tomas_secret_round("kd_tomas_s4") from _call_kdtomas_v2_19
+    if _return[0] == "success":
+        noam raison "Il t'en a parlé. Tu lui as répondu. Et tu savais qu'il voulait demander de l'aide à Kael."
+    else:
+        kael raison "Le message est clair, Nyra. Vous avez parlé de l'appareil. Il n'y a pas d'ambiguïté là-dessus."
+    elen inquiet "Pourquoi ?"
+    nyra neutre "Elen..."
+    call cutin("elen") from _call_kdtomas_v2_20
+    elen colere "Non ! Pourquoi tu lui as demandé de pas en parler ?!"
+    "Nyra inspire. Elle regarde brièvement Kael, puis Noam."
+    nyra raison "L'appareil était à moi."
+    julian surpris "Quoi ?"
+    noam raison "Pourquoi tu voulais le récupérer ?"
+    nyra neutre "Ça ne vous concerne pas."
+    ryn colere "Tomas est mort et ça nous concerne pas ?!"
+    iris agace "Réponds, Nyra."
+    "Elle se tait. Je vois Elen s'accrocher au bord de la table."
+    $ wide_shot()
+    "Je reprends le dossier depuis le début. Cette fois, la fiche complète du stock est posée à côté du rapport de Kael."
+    menu:
+        "Quel élément détruit la principale preuve matérielle contre Sael ?"
+        "La fiche de remise du récipient à Nyra.":
+            $ kd_tomas_hidden_successes += 1
+            noam raison "Sael avait validé la sortie. C'est toi qui as confirmé la réception du matériel."
+        "La provenance du Bulbuma.":
+            sael raison "Ce n'est pas ça qui m'innocente. C'est le destinataire de la demande."
+            noam raison "Oui. La fiche de remise."
+        "Le flacon d'Elen.":
+            iris raison "On parle du matériel, Noam. Regarde les deux signatures."
+            noam raison "La fiche de remise. D'accord."
+    menu:
+        "Quel élément explique pourquoi Tomas représentait une menace pour Nyra ?"
+        "Son message et le brouillon destiné à Kael.":
+            $ kd_tomas_hidden_successes += 1
+            noam raison "Il avait trouvé ton appareil et il voulait le faire examiner. Tu le savais."
+        "Les manifestations après le vote.":
+            julian fatigue "Ça, ça nous concernait tous. On cherche pourquoi Nyra, précisément."
+            noam raison "C'est le message sur l'appareil."
+        "La seule ouverture de l'accès technique.":
+            kael raison "Ça ne nous dit rien sur ses raisons. Relis le message de Tomas."
+            noam raison "Il voulait faire examiner l'appareil."
+    noam raison "On a le matériel que tu as reçu, les deux validations, le détail que personne ne t'a communiqué et le message de Tomas."
+    noam inquiet "Il avait trouvé quelque chose que tu voulais garder secret."
+    nyra raison "Oui."
+    elen triste "Et alors ? Tu pouvais lui demander de se taire !"
+    nyra fatigue "Je sais."
     $ close_up("nyra")
-    nyra fatigue "Je n'ai rien à ajouter."
-    call cutin("elen") from _call_kdtomas_14
-    elen colere "Tu m'as aidée à chercher qui l'avait tué ! Dis quelque chose !"
-    nyra fatigue "Elen..."
-    elen colere "Non ! Réponds-lui !"
-    call reactions([("elen", "colere"), ("ryn", "agace"), ("iris", "inquiet")]) from _call_kdtomas_15
-    "Nyra détourne les yeux. Personne ne reprend sa défense."
+    nyra neutre "C'est moi qui l'ai tué."
+    pause 0.7
+    call reactions([("elen", "surpris"), ("sael", "colere"), ("ryn", "colere"), ("iris", "inquiet")]) from _call_kdtomas_v2_21
+    elen colere "Tu m'as aidée à chercher qui l'avait tué ! Tu étais là quand j'arrivais plus à parler !"
+    "Elen se lève brutalement. Lysa la retient avant qu'elle arrive à hauteur de Nyra."
+    lysa inquiet "Elen, attends !"
+    elen colere "Lâche-moi !"
+    sael colere "Et tu allais me laisser prendre sa place ?"
+    nyra fatigue "Oui."
+    ryn colere "Je vais te..."
+    iris colere "RYN, ASSIEDS-TOI !"
+    "Kael se place entre eux. Julian se lève à son tour."
+    julian raison "On arrête. Personne ne la touche. On a les documents et son aveu."
+    noam inquiet "Pourquoi, Nyra ? Qu'est-ce qu'il y avait dans cet appareil ?"
+    nyra raison "Je ne vous donnerai pas cette information."
+    noam colere "Tu viens de nous dire que t'as tué Tomas !"
+    nyra fatigue "Et je ne changerai pas ma réponse."
+    "Elen pleure derrière Lysa. Je n'arrive plus à la regarder."
     $ kd_tomas_secret = True
-    call _26_0_1_1_0_1_VERDICT_NYRA_DISCOVERED from _call_kdtomas_16
+    call _26_0_1_1_0_1_VERDICT_NYRA_DISCOVERED from _call_kdtomas_v2_22
     $ kd_tomas_verdict = "nyra"
     $ j29a_nyra_detained = True
     $ j29a_accuse = "nyra"
     $ j29a_contradiction = True
-    julian raison "On la garde sous surveillance. Pas de violence. On remettra les preuves aux autorités."
-    sael fatigue "Je vais vérifier qu'elle ait de quoi manger et dormir."
-    nyra neutre "Très bien. Je ne vais pas vous faire perdre davantage de temps."
+    julian raison "On conserve les preuves. Nyra restera sous surveillance jusqu'au retour."
+    sael fatigue "On ne va pas lui refuser de manger ni la laisser seule avec Ryn."
+    nyra neutre "Très bien."
+    if kd_tomas_hidden_successes >= 5:
+        lysa raison "Noam... Heureusement que tu l'as arrêtée."
+    else:
+        lysa fatigue "On a failli enfermer Sael. Putain, on a vraiment failli le faire."
     jump _26_0_1_1_0_1_TRIAL_CLOSE
 
+# Durée cible : 2 minutes. Le verdict est une détention provisoire, pas une peine.
 label _26_0_1_1_0_1_VERDICT_SAEL:
-    julian raison "Sael, tu connaissais le produit, le changement de chambre, et tu as eu accès au matériel. On ne peut pas faire comme si de rien n'était."
-    sael colere "Vous êtes sérieux ? J'ai soigné Tomas hier !"
+    julian raison "Sael, tu connaissais le produit et le changement de chambre. Le matériel est sorti sous ta signature. Et tu nous as caché votre dispute."
+    sael colere "Parce que j'avais honte de ce que je lui avais dit ! C'est pas pareil !"
     ryn colere "Noam, dis-leur quelque chose !"
-    noam inquiet "Je... Je ne sais pas comment expliquer les relevés."
-    call cutin("ryn") from _call_kdtomas_17
-    ryn colere "Tu plaisantes ? C'est toi qui as fait le dossier !"
-    iris raison "On peut la surveiller, mais on n'a pas de preuve qui permette de la déclarer coupable."
+    if j26_alt_ryn:
+        ryn agace "T'es venu me voir cet après-midi. Je t'ai répondu à tout !"
+    if kd_tomas_trial_successes >= 8:
+        noam inquiet "J'ai vérifié les documents. Le badge reste une piste, mais le reste concorde beaucoup trop pour qu'on ignore Sael."
+        ryn colere "Donc toi aussi ?"
+    elif kd_tomas_trial_successes >= 3:
+        noam fatigue "Je suis pas sûr à cent pour cent. Mais pour l'instant je trouve pas d'autre explication qui rassemble autant de faits."
+        ryn colere "T'as besoin d'une explication ou de la bonne personne ?!"
+    else:
+        noam fatigue "Je sais plus quoi penser. Je trouve rien pour expliquer les relevés autrement."
+        ryn colere "Alors arrête de parler comme si vous aviez résolu le meurtre !"
+    iris raison "Il faut le dire clairement : on n'a pas de preuve définitive contre elle."
     mara agace "Et si on laisse passer quelqu'un qui a tué Tomas, on fait quoi ?"
     sael colere "Je suis encore dans cette salle, Mara !"
-    "Sael se lève. Ryn fait de même. Kael se place entre eux et Julian."
-    call reactions([("sael", "colere"), ("ryn", "colere"), ("elen", "inquiet")]) from _call_kdtomas_18
-    nyra raison "On ne va pas la condamner définitivement. On peut la surveiller jusqu'au retour."
-    elen triste "Je veux juste que ça s'arrête."
-    sael fatigue "D'accord. Faites ce que vous voulez. Mais quand vous vous rendrez compte de votre erreur, ne venez pas me dire que vous n'aviez pas le choix."
+    call reactions([("sael", "colere"), ("ryn", "colere"), ("elen", "inquiet")]) from _call_kdtomas_v2_23
+    nyra raison "On ne prononce pas une peine. On décide de la garder sous surveillance jusqu'au retour. Les autorités auront les dossiers."
+    kael fatigue "Je peux sécuriser sa chambre. Quelqu'un doit rester dans le couloir."
+    elias inquiet "Et si elle est innocente ?"
+    julian raison "On la libérera dès qu'on aura de quoi remettre la décision en cause."
+    ryn colere "Vous allez pas la toucher !"
+    sael fatigue "Ryn. Arrête."
+    "Il se tourne vers elle, bouche ouverte."
+    sael raison "Si tu te bats avec eux, ils vont aussi t'enfermer. J'ai pas envie que ça arrive."
+    elen triste "Je veux juste que ça s'arrête..."
+    sael fatigue "D'accord. Je vais y aller. Mais quand vous vous rendrez compte de votre erreur, ne venez pas me dire que vous n'aviez pas le choix."
+    "Je baisse les yeux. Nyra demande à Kael d'accompagner Sael. Iris insiste pour qu'elle puisse lui parler à tout moment."
     $ kd_tomas_verdict = "sael"
+    $ kd_tomas_secret = False
+    $ j29a_contradiction = False
     $ j29a_accuse = "sael"
     $ j29a_nyra_detained = False
     jump _26_0_1_1_0_1_TRIAL_CLOSE
 
+# Une erreur de gameplay n'annule pas une information déjà établie.
+# Les aides des autres représentants modulent la responsabilité de Noam.
+label kd_tomas_round(refutation_id):
+    call refutation_run(refutation_id) from _call_kdtomas_v2_24
+    $ _kd_tomas_result = _return
+    if _kd_tomas_result[0] == "success":
+        $ kd_tomas_trial_successes += 1
+        call play_noam_interupt from _call_kdtomas_v2_25
+    return _kd_tomas_result
+
+label kd_tomas_secret_round(refutation_id):
+    call refutation_run(refutation_id) from _call_kdtomas_v2_26
+    $ _kd_tomas_result = _return
+    if _kd_tomas_result[0] == "success":
+        $ kd_tomas_hidden_successes += 1
+        call play_noam_interupt from _call_kdtomas_v2_27
+    return _kd_tomas_result
+
 label _26_0_1_1_0_1_TRIAL_CLOSE:
     $ kd_tomas_trial_done = True
+    $ kd_tomas_trial_phase = 7
     $ j26_alt_boycott = True
     # Le verdict est une décision de sûreté du groupe, pas une exécution de Kami.
     $ hideGroup()
