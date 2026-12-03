@@ -256,7 +256,7 @@ label _13_0_1_1_0_OBSERVATION:
 
     "On finit par abandonner. Lysa me raconte qu'elle a essayé de déplacer un fauteuil de la salle de repos la veille parce que quelqu'un l'avait placé pile sous une bouche d'aération. On discute de l'aménagement de la station, de ce qu'on changerait si on pouvait et des endroits où on a le moins envie de passer du temps."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     window hide
     scene bg_observation at adaptive_fullscreen with Fade(0.5, 0.4, 0.5)
@@ -281,7 +281,7 @@ label _13_0_1_1_0_OBSERVATION:
     lysa "De rien. À tout à l'heure."
 
     $ kd_direct.leave("lysa", fast=True)
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     $ current_period = "Après-midi"
     jump _13_0_1_1_CAFETERIA
@@ -333,7 +333,7 @@ label _13_0_1_1_CAFETERIA_ARRIVEE:
     $ kd_direct.shot("medium", "noam", hold=0)
     noam inquiet "Kami ? Tu peux nous dire ce qu'il reste exactement ? Même un paquet de biscuits ou quelque chose qu'on aurait oublié ?"
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     play sound sfx_announce
     show screen kami_broadcast_ui
@@ -417,7 +417,7 @@ label _13_0_1_1_CAFETERIA_ARRIVEE:
 
     mara agace "Très bien. Qu'il vienne pas me demander de faire un effort la prochaine fois."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     call play_stat_dialogue("j13") from _call_play_stat_dialogue_12
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.shot("wide", hold=0)
@@ -451,7 +451,7 @@ label _13_0_1_1_CAFETERIA_ARRIVEE:
     noam "Oui. J'ai des trucs à ranger."
     elen "D'accord. À plus tard, alors."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     jump _13_0_1_1_DISCUSSION_ECOUTEE
 

@@ -91,7 +91,7 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
     $ unlock_dossier_arg("p5_donnees_privees")
     noam inquiet "Ah... Non. Enfin, c'est pas à ça que je pensais."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     call play_stat_dialogue("j14") from _call_play_stat_dialogue_13
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.two_shot("nyra", "noam", duration=.32)
@@ -189,7 +189,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
     $ kd_direct.shot("medium", "elen", hold=0)
 
     elen joie "Noam !! REGARDE !!"
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     call kd_vn_reaction("elen", "joie", "#ff9c55")
     $ kd_direct.begin("comedy", auto=False)
     $ kd_direct.two_shot("elen", "julian", duration=.32)
@@ -213,7 +213,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
     "Puis plusieurs regards se posent sur moi, et l'ambiance retombe juste assez pour que je le remarque."
     "Je vais jusqu'au comptoir."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     scene cafeteria2 at adaptive_fullscreen with dissolve
     goumi "Bonjour Noam."
@@ -398,7 +398,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
 
     "Au moins, elle ne fait pas semblant."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_74
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
@@ -465,7 +465,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 
     "Je jette un coup d'œil derrière elle avant d'entrer à contrecœur."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre_sael") from _call_MAYBE_PLAY_SCRIPTED_DOOR_77
     scene bg_chambre_sael at adaptive_fullscreen with dissolve
@@ -504,7 +504,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 
     "Je me retourne aussitôt et attrape la poignée."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     play sound sfx_door volume 0.8
 
     "La porte s'ouvre avant que je puisse la toucher."
@@ -587,7 +587,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     ryn colere "Arrête !"
     noam colere "LÂCHE-MOI !"
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     "Sael me jette le sel directement sur le visage et le haut du torse."
 
@@ -624,7 +624,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     "Ryn souffle entre ses dents."
 
     ryn agace "Réponds juste et on avance."
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     call cutin("noam") from _call_kd_cutin_14_noam
     noam colere "Vous me plaquez contre un mur pour un exorcisme et c'est moi qui vous fais perdre du temps ?!"
     $ kd_direct.begin("confrontation", auto=False)
@@ -703,7 +703,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 
     # Réminiscence subjective : aucune réaction physique de la pièce.
     # Le contact imposé rappelle le premier accès mnésique (J10).
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ kd_polish_reset()
     stop music fadeout 0.15
     $ hideGroup()
@@ -812,7 +812,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     ryn colere "Putain... arrête-le !"
     noam panique "RESTEZ LOIN DE MOI !"
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     $ kd_set_sensory("pain")
     play sound sfx_door volume 1.0
@@ -991,7 +991,7 @@ label _14_0_1_1_0_MESSAGES_KAEL:
 
     $ kd_direct.leave("elias", fast=True)
     $ kd_direct.leave("kael", fast=True)
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     "Ils repartent vers la chambre suivante avec leur boîte."
 

@@ -158,7 +158,7 @@ screen kd_evolution_information(first_launch=False):
                         xsize 92
                         action Language(lang)
                         selected preferences.language == lang
-            add Solid("#528FA7") xfill True ysize 2
+            add Solid("#528FA7") xsize 1268 ysize 2
             text kd_evo("title") font "fonts/Rajdhani-SemiBold.ttf" size 48 color "#B4E8F7"
             text kd_evo("intro") size 27 color "#E1EDF5" xmaximum 1250
             fixed:
@@ -178,7 +178,7 @@ screen kd_evolution_information(first_launch=False):
                         spacing 3
                         text kd_evo(title) font "fonts/Rajdhani-SemiBold.ttf" size 29 color "#A7E4F4"
                         text kd_evo(detail) size 25 color "#B7CBD9" xmaximum 1200
-            add Solid("#31536A") xfill True ysize 1
+            add Solid("#31536A") xsize 1268 ysize 1
             if first_launch:
                 button:
                     action ToggleScreenVariable("accepted")
@@ -210,7 +210,7 @@ screen kd_evolution_menu_panel():
         vbox:
             spacing 12
             text kd_evo("edition") font "fonts/Rajdhani-SemiBold.ttf" size 30 color "#A3DFF0"
-            add Solid("#376779") xfill True ysize 2
+            add Solid("#376779") xsize 444 ysize 2
             text kd_evo("content") size 25 color "#B9CDDA"
             text kd_evo("evolving") size 21 color "#83D7AD"
             if persistent.kd_evolution_new_nodes:

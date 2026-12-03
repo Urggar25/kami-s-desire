@@ -274,7 +274,7 @@ label _15_0_1_1_0_COULOIR:
     iris inquiet "Vous pourriez lui laisser cinq minutes, non ?"
     mara agace "Il a eu trois jours."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     play sound "audio/sfx_beep.mp3" volume .3
     stop music fadeout .6
     "Ma tablette vibre dans ma poche."
@@ -285,7 +285,7 @@ label _15_0_1_1_0_COULOIR:
     $ kd_direct.shot("close", "noam", hold=0)
     "Je range ma tablette et relève la tête. Je pourrais suivre les autres et aller voter. Kael n'aurait qu'à m'attendre, ou à se débrouiller sans moi."
 
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     jump _15_0_1_1_0_CHOIX_VOTE
 
 
@@ -318,13 +318,13 @@ label _15_0_1_1_0_ROUTE_KAEL:
     $ kd_direct.shot("medium", "nyra", hold=0)
     nyra raison "Très bien. Tomas, on y va."
     $ kd_direct.leave("nyra", fast=True)
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     "Elle repart sans attendre que Ryn ait fini de protester. Iris reste une seconde de plus, puis suit les autres."
     $ showGroup([("noam","fatigue",.32),("iris","inquiet",.68)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("noam", "iris", duration=.32)
     $ kd_direct.leave("iris", fast=True)
-(pad="    ")=>py("kd_direct.end()",pad)
+    $ kd_direct.end()
     $ hideGroup()
     $ current_scene_active = "_15_0_1_1_0_ROUTE_OBSERVATION"
     $ kd_polish_reset()
