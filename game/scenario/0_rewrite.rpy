@@ -715,7 +715,7 @@ label d0_memory_conclave:
     scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
     kami "Mais c'est de VOTRE FAUTE, tout ça ! Je vous rappelle que j'ai été entraînée sur VOS données !"
     scene bg_diffusion_professeur at adaptive_fullscreen,memory_idle with dissolve
-    kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Une proposition ne pourra être adoptée que si elle est votée à l'unanimité."
+    kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Une proposition ne pourra être adoptée que si tous les suffrages exprimés sont favorables."
     scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
     kami "Je ne vous rends pas vraiment le pouvoir. Je vous offre seulement l'occasion de travailler avec moi."
     kami "Chaque district fournira deux représentants. Vous ne les élirez pas : le hasard est bien plus juste, et surtout plus amusant."
@@ -724,7 +724,7 @@ label d0_memory_conclave:
     kami "Les représentants absents seront éliminés, ainsi que les responsables de leur district. Les règles restent les règles."
     scene bg_diffusion_taquin at adaptive_fullscreen,memory_idle with dissolve
     kami "Le Conclave sera diffusé en direct partout. Chacun pourra regarder, juger et suivre les décisions de ses représentants."
-    kami "La participation est obligatoire. Les districts assureront le transport et toute tentative d'évitement sera sanctionnée."
+    kami "Rejoindre le Conclave et y rester est obligatoire. Les districts assureront le transport et toute tentative d'évitement sera sanctionnée."
     scene bg_diffusion_zen at adaptive_fullscreen,memory_idle with dissolve
     kami "J'espère que cette petite expérience sera amusante et enrichissante !"
     scene black with dissolve
