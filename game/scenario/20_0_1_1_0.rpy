@@ -1328,6 +1328,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
     $ flashlight_off()
     $ danger_off()
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    $ roadmap_complete("ending_doppelganger_revelation")
     call screen kd_ending_reached("Derrière la grille", "FIN GRATUITE // JOUR 20", button_text=("CONTINUER" if kd_dlc_unlocked("doppelganger_routes") else None))
     $ _ending_screen_closed = _return
 

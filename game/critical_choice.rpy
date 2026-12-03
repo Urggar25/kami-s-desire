@@ -315,15 +315,15 @@ screen critical_choice(items, noam_expr="reflexion", cc_targets=None, cc_prompt=
                     add CC_DIR + "/lock.svg" xpos 22 ypos 19 xsize 35 ysize 40
                     text cc_public_status(_status, _pack) xpos 72 ypos 16:
                         font "fonts/Rajdhani-SemiBold.ttf"
-                        size 32 color "#B8C0CC"
+                        size 28 color "#B8C0CC" xmaximum 445
                     text (kd_evo("paid") if _status == "dlc" else kd_evo("no_date")) xpos 72 ypos 53:
                         font "fonts/Rajdhani-SemiBold.ttf"
-                        size 21 color "#A5B0BB"
+                        size 18 color "#A5B0BB" xmaximum 445
                 else:
                     add Solid("#66DBF0") xpos 25 ypos 27 xsize 21 ysize 21
                     text cc_public_status(_status, _pack) xpos 70 ypos 16:
                         font "fonts/Rajdhani-SemiBold.ttf"
-                        size 31 color "#F3FCFF"
+                        size 28 color "#F3FCFF" xmaximum 445
                     text (kd_evo("content") if _pack == "origine" else kd_evo("installed")) xpos 70 ypos 53:
                         font "fonts/Rajdhani-SemiBold.ttf"
                         size 22 color "#8BE3F3"

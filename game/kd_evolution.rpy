@@ -31,7 +31,7 @@ init python:
         "menu": ("RETOURNER AU MENU PRINCIPAL", "RETURN TO MAIN MENU", "返回主菜单", "VOLTAR AO MENU PRINCIPAL"),
         "j03_trade": ("J03 — Commerce : amendement adopté", "D03 — Trade: amendment adopted", "第03天 — 贸易：修正案通过", "D03 — Comércio: emenda aprovada"),
         "j09_gatherings": ("J09 — Regroupements : amendement adopté", "D09 — Gatherings: amendment adopted", "第09天 — 集会：修正案通过", "D09 — Agrupamentos: emenda aprovada"),
-        "j12_debate": ("J12 — Débat : autre issue", "D12 — Debate: alternative outcome", "第12天 — 辩论：另一结果", "D12 — Debate: outro resultado"),
+        "j12_debate": ("J12 — Débat : issue Liberté", "D12 — Debate: Freedom outcome", "第12天 — 辩论：自由结果", "D12 — Debate: resultado Liberdade"),
         "upcoming": ("CHRONOLOGIE À VENIR", "UPCOMING TIMELINE", "未来时间线", "CRONOLOGIA FUTURA"),
         "dlc": ("EXTENSION REQUISE", "EXPANSION REQUIRED", "需要扩展", "EXPANSÃO NECESSÁRIA"),
         "available": ("DISPONIBLE", "AVAILABLE", "可用", "DISPONÍVEL"),
@@ -47,6 +47,10 @@ init python:
         "retry_title": ("UNE AUTRE ISSUE EXISTE", "ANOTHER OUTCOME EXISTS", "存在另一种结果", "EXISTE OUTRO RESULTADO"),
         "retry_body": ("Cette issue mène à une branche de l’extension « L’Origine ». Dans l’édition gratuite, recommencez la séquence pour atteindre la conclusion disponible.", "This outcome leads to a branch of the expansion “L’Origine”. In the free edition, retry the sequence to reach the available conclusion.", "该结果通向扩展《L’Origine》的分支。免费版中，请重试此片段以到达当前可用的结局。", "Este resultado leva a um ramo da expansão « L’Origine ». Na edição gratuita, tente a sequência novamente para chegar à conclusão disponível."),
         "retry": ("RECOMMENCER LA SÉQUENCE", "RETRY SEQUENCE", "重试片段", "TENTAR A SEQUÊNCIA NOVAMENTE"),
+        "divergences_count": ("Divergences enregistrées", "Recorded divergences", "已记录分歧", "Divergências registradas"),
+        "recorded_short": ("Résultat enregistré dans le registre.", "Outcome saved in the register.", "结果已保存至记录。", "Resultado salvo no registro."),
+        "register_note": ("Ce registre conserve vos résultats, pas un point de reprise. Les nouvelles chronologies seront accessibles lorsque leur publication et leur reprise auront été préparées.", "This register saves your outcomes, not a resume point. New timelines will be accessible once their release and replay have been prepared.", "此记录保存你的结果，而非存档点。新时间线将在发布和重玩入口准备完成后开放。", "Este registro salva seus resultados, não um ponto de retomada. Novas cronologias ficarão acessíveis quando sua publicação e retomada estiverem preparadas."),
+        "about_intro": ("Visual novel de tension, de votes et de survie sociale dans le Conclave orbital.", "A visual novel of tension, voting and social survival in the orbital Conclave.", "一部关于轨道议会中的紧张局势、投票与社会生存的视觉小说。", "Visual novel de tensão, votações e sobrevivência social no Conclave orbital."),
         "unknown": ("INCONNUE", "UNKNOWN", "未知", "DESCONHECIDA"),
         "about_body": ("Édition évolutive. Découvrez une première histoire gratuite et de nouvelles chronologies au fil des mises à jour.", "Evolving edition. Discover a first free story and new timelines through updates.", "持续更新版。体验首个免费故事，并通过更新探索新的时间线。", "Edição evolutiva. Descubra uma primeira história gratuita e novas cronologias com as atualizações."),
     }
@@ -140,7 +144,20 @@ screen kd_evolution_information(first_launch=False):
         padding (56, 32)
         vbox:
             spacing 14
-            text "KAMI.CORE // INITIALISATION" size 20 color "#76A5B9"
+            hbox:
+                xfill True
+                spacing 12
+                text "KAMI.CORE // INITIALISATION" size 20 color "#76A5B9" yalign 0.5
+                null width 420
+                for code, lang in [("FR", None), ("EN", "english"), ("中文", "chinese"), ("PT", "portuguese")]:
+                    textbutton code:
+                        style "kd_evolution_button"
+                        padding (10, 5)
+                        text_font "fonts/SourceHanSansLite.ttf"
+                        text_size 20
+                        xsize 92
+                        action Language(lang)
+                        selected preferences.language == lang
             add Solid("#528FA7") xfill True ysize 2
             text kd_evo("title") font "fonts/Rajdhani-SemiBold.ttf" size 48 color "#B4E8F7"
             text kd_evo("intro") size 27 color "#E1EDF5" xmaximum 1250
@@ -201,6 +218,7 @@ screen kd_evolution_menu_panel():
                 text kd_evo("news_body") size 22 color "#B9CDDA"
                 textbutton kd_evo("view") style "kd_evolution_button" text_size 23 action [Function(kd_evolution_clear_news), ShowMenu("roadmap_menu")]
             textbutton kd_evo("about") style "kd_evolution_button" text_size 23 action Show("kd_evolution_information")
+            text (kd_evo("divergences_count") + " : %d" % len(persistent.kd_evolution_divergences or [])) size 21 color "#B9CDDA"
             textbutton kd_evo("register") style "kd_evolution_button" text_size 23 action Show("kd_evolution_register")
 
 screen kd_evolution_register():
@@ -214,11 +232,23 @@ screen kd_evolution_register():
         vbox:
             spacing 18
             text kd_evo("register") size 40 color "#91DDF3"
-            if persistent.kd_evolution_divergences:
-                for key in persistent.kd_evolution_divergences:
-                    if key in KD_EVOLUTION_DIVERGENCES:
-                        text kd_evo(key) size 27 color "#D6F2FF"
-            else:
-                text kd_evo("empty") size 26 color "#B7CBD9"
+            text kd_evo("register_note") size 24 color "#B7CBD9" xmaximum 950
+            viewport:
+                xsize 950 ysize 260
+                mousewheel True
+                draggable True
+                scrollbars "vertical"
+                vbox:
+                    spacing 12
+                    if persistent.kd_evolution_divergences:
+                        for key in persistent.kd_evolution_divergences:
+                            if key in KD_EVOLUTION_DIVERGENCES:
+                                frame:
+                                    xsize 900
+                                    padding (16, 10)
+                                    background Solid("#15384A")
+                                    text kd_evo(key) size 27 color "#D6F2FF"
+                    else:
+                        text kd_evo("empty") size 26 color "#B7CBD9"
             textbutton kd_evo("close") style "kd_evolution_button" action Hide("kd_evolution_register") xalign 0.5
     key "game_menu" action Hide("kd_evolution_register")

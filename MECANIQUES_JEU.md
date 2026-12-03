@@ -418,3 +418,5 @@ Le polissage conserve les choix, les fins, les déverrouillages et les animation
 | Statistiques du catalogue | Compte les nœuds jouables recensés et découverts ; exclut les ébauches et les DLC absents. | `game/kd_evolution.rpy` | `$ evolution_stats = kd_evolution_stats()` |
 
 Maintenance : retirer les IDs de `KD_EVOLUTION_PENDING_NODES` uniquement après validation de la route concernée ; ajouter les nouvelles divergences dans `KD_EVOLUTION_DIVERGENCES`. Les notifications reposent sur les nouveaux IDs du catalogue, pas sur une date promise. Les découvertes ne restaurent pas automatiquement un état narratif futur : la reprise via roadmap doit être configurée et testée séparément. Textes FR/EN/ZH/PT intégrés au dictionnaire KD_EVOLUTION_TEXT.
+
+La sélection FR/EN/ZH/PT est disponible dès le premier écran. Le registre est consultable depuis le menu principal, et la présentation depuis À propos. Les résultats conservés sont également affichés dans les détails des nœuds correspondants lorsqu’ils existent.

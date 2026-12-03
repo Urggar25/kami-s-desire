@@ -991,8 +991,10 @@ screen about():
             label "[config.name!t]"
             text _("Version [config.version!t]\n")
 
-            if gui.about:
-                text "[gui.about!t]\n"
+            text kd_evo("about_intro")
+            text kd_evo("about_body")
+            textbutton kd_evo("about") style "kd_evolution_button" action Show("kd_evolution_information")
+            null height 20
 
             text _("Conçu avec {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 

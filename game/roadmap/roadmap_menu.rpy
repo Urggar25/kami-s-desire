@@ -2062,6 +2062,8 @@ init -2 python:
         return roadmap_is_discovered(node)
 
     def roadmap_visual_kind(node):
+        if not store.roadmap_dev_mode and kd_evolution_pending(node):
+            return "locked"
         status = roadmap_status(node)
         if status in ("locked", "unknown"):
             return status
@@ -2090,7 +2092,7 @@ init -2 python:
 
     def roadmap_icon(node):
         kind = node.get("kind", "day")
-        if roadmap_status(node) in ("locked", "unknown"):
+        if roadmap_status(node) in ("locked", "unknown") or (not store.roadmap_dev_mode and kd_evolution_pending(node)):
             return "gui/roadmap/icons/roadmap_icon_locked.png"
         return {
             "day": "gui/roadmap/icons/roadmap_icon_day.png",
@@ -2662,6 +2664,10 @@ screen roadmap_node_details(node):
                     text roadmap_status_label(node) style "roadmap_status_text"
                     if kd_evolution_pending(node) and not roadmap_dev_mode:
                         text kd_evo("unreleased") style "roadmap_body_text"
+                    $ evo_key = {"route_trade_accepted": "j03_trade", "day_4_trade": "j03_trade", "day_9_kami_return": "j09_gatherings", "day_12_0_1_1": "j12_debate"}.get(node["id"])
+                    if evo_key and evo_key in (persistent.kd_evolution_divergences or []):
+                        text kd_evo(evo_key) style "roadmap_body_text"
+                        text kd_evo("recorded_short") style "roadmap_status_text"
                     add Solid("#3a9fca66") xsize 444 ysize 1
 
                     text roadmap_display_summary(node) style "roadmap_body_text"
