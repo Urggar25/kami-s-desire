@@ -2367,7 +2367,7 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     $ kd_queue_character_motion("iris", "anger")
     iris colere "Tu réalises à quel point c'est malsain ?"
     $ bc_hide()
-    kami "J'ai eu trente jours à préparer mes réponses à cette question. Tu veux la version courte ?"
+    kami "Je me doutais que quelqu'un finirait par me poser cette question. Tu veux la version courte ?"
     $ bc_show("mara", "taquin", px=-80, py=-45, pz=0.85)
     mara taquin "On peut essayer la version silence ?"
     $ bc_hide()
@@ -2375,7 +2375,7 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Les détails administratifs sont sur vos tablettes. Ne comptez pas sur moi pour faire aussi le secrétariat."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Maintenant, vos amendements. Un texte par personne, dans l'urne, avant dix-huit heures. C'est obligatoire !"
+    kami "Maintenant, vos amendements. Un texte par personne, dans l'urne, avant dix-huit heures. Ce dépôt est obligatoire. Pour les scrutins suivants, en revanche, vous pouvez vous abstenir !"
     kami "Demain, à neuf heures, je tirerai un texte au sort. Les modalités de vote sont dans votre règlement."
     $ bc_show("ryn", "reflechit", px=-80, py=-45, pz=0.85)
     ryn reflechit "Et si le texte tiré est complètement débile, on peut le réécrire ?"
