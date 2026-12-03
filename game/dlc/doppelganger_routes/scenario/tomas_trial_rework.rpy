@@ -9,6 +9,14 @@ default kd_tomas_release = False
 default kd_tomas_ending = ""
 default kd_tomas_trial_done = False
 default kd_tomas_knocks = 0
+default kd_tomas_crisis_checked = []
+default kd_tomas_search_seen = []
+default kd_tomas_search_room = ""
+default kd_tomas_pressure = 1
+default kd_tomas_b_reopened = False
+default kd_tomas_all_evacuated = False
+default kd_tomas_j28_message_sent = False
+default kd_tomas_transport = ""
 default kd_tomas_trial_successes = 0
 default kd_tomas_trial_phase = 0
 default kd_tomas_trial_reconstruction = False
@@ -42,7 +50,7 @@ init 11 python:
     refutation_register(
         "kd_tomas_p2", title=_("02/07 — LA CHAMBRE CLOSE"), bg="bg_conclave",
         statements=[
-            ("julian", "raison", _("Le verrou était engagé. [[Le meurtrier devait entrer dans la chambre]].")),
+            ("julian", "determine", _("Le verrou était engagé. [[Le meurtrier devait entrer dans la chambre]].")),
             ("elias", "reflexion", _("Le verrou était [[engagé depuis l'intérieur]].")),
             ("kael", "raison", _("La plaque bloque [[le passage d'une personne]].")),
             ("lysa", "neutre", _("On a trouvé [[un dispositif inhabituel dans le réseau]].")),
@@ -106,7 +114,7 @@ init 11 python:
             ("kael", "raison", _("On n'a pas identifié [[le porteur du badge]].")),
             ("nyra", "raison", _("Le [[repère blanc]] ne change rien à la provenance du récipient.")),
             ("iris", "fatigue", _("Le registre n'établit pas [[qui a utilisé le matériel]].")),
-            ("julian", "raison", _("On doit décider [[qui garder sous surveillance]].")),
+            ("julian", "determine", _("On doit décider [[qui garder sous surveillance]].")),
         ],
         fragments=[("stock", _("Registre du stock")), ("badge", _("Journal d'accès")), ("annexe", _("Annexe technique de Kael")), ("dispute", _("Témoignage de Ryn")), ("echange", _("Témoignage d'Elen"))],
         solution={(0, 0): "badge", (2, 0): "annexe"}, lives=3, line_time=7.5,
@@ -160,6 +168,8 @@ init 11 python:
         solution={(0, 0): "message"}, lives=3, line_time=7.5,
     )
     INVESTIGATION_ENTRIES.update({
+        "j29_trial_relecture": {"category": "preuves", "title": "LA CONTRADICTION OUBLIÉE", "desc": "La personne qui se présentait comme Nyra a évoqué le repère blanc du récipient avant que ce détail soit communiqué au groupe. Cela remet en cause sa déposition et le verdict contre Sael.", "day": "J29", "origin": "PROCÈS DE TOMAS", "status": "CONFIRMÉ", "manual_only": True},
+        "j29_trial_cession": {"category": "preuves", "title": "FICHE DE REMISE RÉEXAMINÉE", "desc": "La demande originale distingue la validation de la sortie par Sael et la réception du récipient par la personne identifiée comme Nyra. Le registre ne prouve pas à lui seul l\'identité du meurtrier.", "day": "J29", "origin": "ARCHIVE LOCALE", "status": "CONFIRMÉ", "manual_only": True},
         "j26_trial_public": {"category": "preuves", "title": "RAPPORT PUBLIC DE MAINTENANCE", "desc": "La face inférieure du récipient et son marquage sont absents de la version communiquée au groupe.", "day": "J26", "origin": "MAINTENANCE", "status": "CONFIRMÉ", "manual_only": True},
         "j26_trial_chronologie": {"category": "preuves", "title": "CHRONOLOGIE DU SOIR", "desc": "Elen confirme le changement de chambre avant la nuit. Le journal situe l'accès technique à 02 h 17, après cet échange. La date de pose exacte du dispositif reste inconnue.", "day": "J26", "origin": "TÉMOIGNAGES ET JOURNAL", "status": "CONFIRMÉ", "manual_only": True},
         "j26_trial_temoins": {"category": "preuves", "title": "ALIBI PARTIEL DE JULIAN", "desc": "Mara et Ryn ont passé une partie de la soirée avec Julian, puis l'ont vu partir seul.", "day": "J26", "origin": "TÉMOIGNAGES", "status": "CONFIRMÉ", "manual_only": True},
@@ -203,40 +213,87 @@ screen kd_tomas_trial_transcript():
             null height 8
             textbutton _("Continuer la délibération") xalign 1.0 action Return("normal")
 
-screen kd_tomas_emergency_map():
+# Aucun nouvel asset : tous les panneaux sont dessinés avec les composants Ren'Py.
+# Écran appelé uniquement par call screen ; les contrôles ne sont pas chronométrés.
+screen kd_tomas_emergency_map(checked=()):
     modal True
+    zorder 220
+    $ checked_count = len(checked)
     frame:
         xalign 0.5
-        yalign 0.48
-        xmaximum 1100
-        padding (36, 32)
-        background Solid("#111a27f5")
+        yalign 0.47
+        xsize 1180
+        padding (38, 28)
+        background Solid("#101a28f5")
         vbox:
             spacing 18
-            text _("CONCLAVE — ALERTE MAXIMALE") color "#ff6d76" size 38
-            text _("La pression chute dans plusieurs secteurs. Les portes de sécurité sont verrouillées.") size 27
-            text _("OBSERVATION • Liaison interrompue") color "#ff8990" size 25
-            text _("MAINTENANCE • Secteur isolé") color "#ff8990" size 25
-            text _("INFIRMERIE • Évacuation en cours") color "#e8cb93" size 25
-            text _("DORTOIRS • Dernier signal valide") color "#a8cee9" size 25
-            textbutton _("Rejoindre les dortoirs") action Return("dorms")
-            textbutton _("Vérifier l'infirmerie") action Return("medical")
+            hbox:
+                spacing 24
+                text _("CONCLAVE / ÉTAT DE CRISE") color "#ff9298" size 34
+                text _("GROUPES VÉRIFIÉS : [checked_count] / 3") color "#b7d8ed" size 24 yalign 0.5
+            add Solid("#40566a") xsize 1104 ysize 2
+            text _("OBSERVATION : liaison coupée     •     MAINTENANCE : secteur isolé") color "#ff969e" size 24
+            text _("Les représentants sont dispersés. Retrouver les groupes avant de rejoindre les dortoirs.") color "#e8edf5" size 27
+            for key, title, detail in [("medical", _("INFIRMERIE"), _("Iris et Elen — aide demandée")), ("common", _("SALLE DE REPOS"), _("Ryn et Sael — dernier contact")), ("cafeteria", _("CAFÉTÉRIA"), _("Lysa, Mara et Elias — liaison intermittente"))]:
+                button:
+                    xfill True
+                    padding (20, 14)
+                    background Solid("#1e3041" if key not in checked else "#18342e")
+                    hover_background Solid("#314c64")
+                    sensitive key not in checked
+                    action Return(key)
+                    vbox:
+                        spacing 4
+                        text title color ("#a5e0c3" if key in checked else "#d2e7f7") size 27
+                        text (_("Groupe localisé — évacuation engagée") if key in checked else detail) color "#bed0dd" size 23
+            textbutton _("Rejoindre les dortoirs"):
+                xalign 1.0
+                sensitive len(checked) == 3
+                action Return("dorms")
+            text _("Les secteurs isolés ne peuvent pas être explorés.") color "#a6bbc9" size 21
 
+# Pulsation lente et sans alternance de flashs blancs ; aucun alpha sur les sprites.
 transform kd_tomas_alarm_pulse:
+    alpha 0.055
+    ease 1.1 alpha 0.18
+    ease 1.1 alpha 0.055
+    repeat
+
+transform kd_tomas_alarm_critical_pulse:
     alpha 0.08
-    linear 0.65 alpha 0.24
-    linear 0.65 alpha 0.08
+    ease 0.85 alpha 0.27
+    ease 0.85 alpha 0.08
     repeat
 
 screen kd_tomas_alarm_overlay():
     zorder 15
-    add Solid("#c62e38") at kd_tomas_alarm_pulse
-    text _("ALERTE • PRESSION INSTABLE"):
+    if kd_tomas_pressure >= 3:
+        add Solid("#a31c2d") at kd_tomas_alarm_critical_pulse
+    else:
+        add Solid("#a31c2d") at kd_tomas_alarm_pulse
+    frame:
         xalign 0.5
         ypos 24
-        size 25
-        color "#ffc7c7"
-        outlines [(2, "#240810", 0, 0)]
+        padding (16, 8)
+        background Solid("#260e19dd")
+        if kd_tomas_pressure >= 3:
+            text _("ALERTE MAXIMALE • ÉVACUATION") size 24 color "#ffc7c7"
+        else:
+            text _("ALERTE • PRESSION INSTABLE") size 24 color "#ffc7c7"
+
+screen kd_tomas_search_hint():
+    zorder 210
+    $ search_count = len(kd_tomas_search_seen)
+    frame:
+        xpos 24
+        ypos 110
+        padding (18, 12)
+        background Solid("#101c29de")
+        vbox:
+            spacing 4
+            text _("Retrouver Nyra") color "#b9d9ee" size 24
+            text _("Observation, archives, infirmerie") size 20 color "#edf4fa"
+            text _("[search_count] / 3 lieux vérifiés") size 19 color "#a8becd"
 
 label _26_0_1_1_0_1_TRIAL_NEW:
     $ kd_tomas_verdict = "sael"
@@ -325,7 +382,7 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     play music "music/bgm_tense_meeting.mp3" fadein 0.7
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_3
     $ showGroup([("julian", "fatigue", 0.07), ("elen", "triste", 0.155), ("iris", "fatigue", 0.24), ("noam", "inquiet", 0.325), ("ryn", "agace", 0.41), ("sael", "neutre", 0.495), ("nyra", "neutre", 0.58), ("kael", "calme", 0.665), ("lysa", "neutre", 0.75), ("elias", "fatigue", 0.835), ("mara", "fatigue", 0.92)])
-    julian raison "On va rester ici jusqu'à ce qu'on ait pris une décision. Je veux pas qu'on retrouve quelqu'un d'autre demain matin."
+    julian determine "On va rester ici jusqu'à ce qu'on ait pris une décision. Je veux pas qu'on retrouve quelqu'un d'autre demain matin."
     ryn colere "Et qui t'a nommé chef, toi ?"
     mara agace "Ryn, on peut commencer sans se foutre sur la gueule ?"
     elen triste "Est-ce qu'on peut juste savoir ce qui est arrivé à Tomas ?"
@@ -383,7 +440,7 @@ label _26_0_1_1_0_1_PHASE2:
         lysa fatigue "On s'embrouille pour rien depuis dix minutes."
     "Elias affiche la photographie sur sa tablette, puis celle de la chambre. Il attend que les autres aient terminé de regarder."
     elias raison "La plaque qu'on voyait depuis le lit n'est pas le dispositif qu'on a retrouvé plus loin. C'est deux choses différentes."
-    julian raison "Donc on peut exclure l'idée que quelqu'un ait forcé la porte avant nous."
+    julian determine "Donc on peut exclure l'idée que quelqu'un ait forcé la porte avant nous."
     kael reflexion "En l'état, on n'a aucun élément qui l'indique."
     sael inquiet "Attendez. Si quelqu'un a préparé ça pour cette chambre, il savait où Tomas dormait ?"
     $ punch_in()
@@ -451,7 +508,7 @@ label _26_0_1_1_0_1_PHASE4:
     if j26_alt_julian:
         noam raison "Julian, quand on a parlé cet après-midi, tu m'as dit que t'avais traîné un peu avant de rentrer. Tu peux être plus précis maintenant ?"
         julian fatigue "J'ai pas vraiment envie de recommencer."
-    julian raison "Bon, qui a été vu dans les dortoirs ?"
+    julian determine "Bon, qui a été vu dans les dortoirs ?"
     lysa blase "Tu veux commencer par toi ?"
     julian agace "Quoi, moi ?"
     mara raison "On était ensemble avec Ryn. Ensuite, tu t'es barré. Tu nous as pas dit où tu allais."
@@ -512,7 +569,7 @@ label _26_0_1_1_0_1_PHASE5:
         iris fatigue "Non, Ryn. Il y en avait au Conclave. Ce n'est pas une preuve contre ton district."
         ryn agace "J'avais bien compris que vous alliez nous regarder de travers."
     elias reflexion "Il y a autre chose. La référence sur le côté du récipient correspond à une sortie de la réserve."
-    julian raison "Qui l'a sorti ?"
+    julian determine "Qui l'a sorti ?"
     elias raison "La fiche qu'on a consultée porte la signature de Sael."
     "Sael se redresse immédiatement."
     sael colere "J'ai validé un retrait. Je fais ça tout le temps !"
@@ -546,7 +603,7 @@ label _26_0_1_1_0_1_PHASE6:
     ryn inquiet "Sael..."
     sael reflexion "Quoi ?"
     ryn fatigue "Laisse tomber."
-    julian raison "Non, attends. Qu'est-ce qu'il y a ?"
+    julian determine "Non, attends. Qu'est-ce qu'il y a ?"
     ryn colere "Ça te regarde pas."
     iris agace "Ryn, on ne peut pas choisir les informations qu'on garde en fonction de la personne qu'elles concernent."
     "Ryn regarde Sael. Elle détourne le regard la première."
@@ -581,7 +638,7 @@ label _26_0_1_1_0_1_PHASE6:
         "Julian acquiesce à contrecœur. Plusieurs personnes se tournent vers moi."
     elif kd_tomas_trial_successes >= 3:
         lysa fatigue "On peut au moins finir de comparer les relevés."
-        julian raison "D'accord. Après, il faut décider."
+        julian determine "D'accord. Après, il faut décider."
     else:
         mara agace "On a déjà perdu assez de temps à revenir sur les mêmes trucs."
         iris raison "Ce n'est pas une raison pour sauter la dernière vérification."
@@ -591,7 +648,7 @@ label _26_0_1_1_0_1_PHASE6:
 # La route secrète n'est pas un bouton, une minuterie ou une condition de score.
 label _26_0_1_1_0_1_PHASE7:
     $ kd_tomas_trial_phase = 7
-    julian raison "On récapitule et on décide ce qu'on fait jusqu'au départ. Rien de définitif."
+    julian determine "On récapitule et on décide ce qu'on fait jusqu'au départ. Rien de définitif."
     ryn colere "Je refuse que vous enfermiez Sael alors que c'est le badge de Nyra qui apparaît."
     kael raison "On sait seulement quelle autorisation a été utilisée. On ne peut pas identifier son porteur avec ce relevé."
     nyra raison "Le repère blanc ne change rien à la provenance du récipient. La question, c'est qui avait le matériel et quand."
@@ -630,7 +687,7 @@ label _26_0_1_1_0_1_PHASE7:
             kael raison "Le registre ne permet pas de dire ça. Quelqu'un d'autre a pu le recevoir."
             noam fatigue "D'accord. Je vais corriger."
         "La signature disculpe automatiquement tous les autres représentants.":
-            lysa agace "Non, Noam. On n'en est pas là."
+            lysa blase "Non, Noam. On n'en est pas là."
             noam fatigue "Oui. Pardon."
     "Je laisse une case vide à côté de la ligne qui devrait identifier le porteur du badge. Je ne trouve pas d'autre élément à y ajouter."
     jump _26_0_1_1_0_1_VERDICT_SAEL
@@ -695,7 +752,7 @@ label _26_0_1_1_0_1_SECRET_CONFRONTATION:
     nyra raison "Je peux l'avoir reçu sans l'avoir utilisé. Quelqu'un d'autre a pu le récupérer."
     noam inquiet "Il aurait pris ton badge, accédé à ta session et récupéré le récipient que tu avais emprunté ?"
     nyra raison "Je dis que chacun de ces éléments a ses limites."
-    lysa agace "Et le détail que tu connaissais sans l'avoir vu, il fait partie des limites aussi ?"
+    lysa blase "Et le détail que tu connaissais sans l'avoir vu, il fait partie des limites aussi ?"
     call reactions([("julian", "agace"), ("iris", "inquiet"), ("elen", "triste")]) from _call_kdtomas_v2_18
     "Nyra pose sa tablette sur la table. Pour la première fois, elle prend le temps de réfléchir avant de répondre."
     jump _26_0_1_1_0_1_SECRET_MOBILE
@@ -774,7 +831,7 @@ label _26_0_1_1_0_1_SECRET_MOBILE:
     ryn colere "Je vais te..."
     iris colere "RYN, ASSIEDS-TOI !"
     "Kael se place entre eux. Julian se lève à son tour."
-    julian raison "On arrête. Personne ne la touche. On a les documents et son aveu."
+    julian determine "On arrête. Personne ne la touche. On a les documents et son aveu."
     noam inquiet "Pourquoi, Nyra ? Qu'est-ce qu'il y avait dans cet appareil ?"
     nyra raison "Je ne vous donnerai pas cette information."
     noam colere "Tu viens de nous dire que t'as tué Tomas !"
@@ -786,7 +843,7 @@ label _26_0_1_1_0_1_SECRET_MOBILE:
     $ j29a_nyra_detained = True
     $ j29a_accuse = "nyra"
     $ j29a_contradiction = True
-    julian raison "On conserve les preuves. Nyra restera sous surveillance jusqu'au retour."
+    julian determine "On conserve les preuves. Nyra restera sous surveillance jusqu'au retour."
     sael fatigue "On ne va pas lui refuser de manger ni la laisser seule avec Ryn."
     nyra neutre "Très bien."
     if kd_tomas_hidden_successes >= 5:
@@ -797,7 +854,7 @@ label _26_0_1_1_0_1_SECRET_MOBILE:
 
 # Durée cible : 2 minutes. Le verdict est une détention provisoire, pas une peine.
 label _26_0_1_1_0_1_VERDICT_SAEL:
-    julian raison "Sael, tu connaissais le produit et le changement de chambre. Le matériel est sorti sous ta signature. Et tu nous as caché votre dispute."
+    julian determine "Sael, tu connaissais le produit et le changement de chambre. Le matériel est sorti sous ta signature. Et tu nous as caché votre dispute."
     sael colere "Parce que j'avais honte de ce que je lui avais dit ! C'est pas pareil !"
     ryn colere "Noam, dis-leur quelque chose !"
     if j26_alt_ryn:
@@ -818,7 +875,7 @@ label _26_0_1_1_0_1_VERDICT_SAEL:
     nyra raison "On ne prononce pas une peine. On décide de la garder sous surveillance jusqu'au retour. Les autorités auront les dossiers."
     kael fatigue "Je peux sécuriser sa chambre. Quelqu'un doit rester dans le couloir."
     elias inquiet "Et si elle est innocente ?"
-    julian raison "On la libérera dès qu'on aura de quoi remettre la décision en cause."
+    julian determine "On la libérera dès qu'on aura de quoi remettre la décision en cause."
     ryn colere "Vous allez pas la toucher !"
     sael fatigue "Ryn. Arrête."
     "Il se tourne vers elle, bouche ouverte."
@@ -854,7 +911,18 @@ label kd_tomas_secret_round(refutation_id):
 label _26_0_1_1_0_1_TRIAL_CLOSE:
     $ kd_tomas_trial_done = True
     $ kd_tomas_trial_phase = 7
+    $ kd_tomas_b_reopened = False
+    $ kd_tomas_all_evacuated = False
+    $ kd_tomas_transport = ""
+    $ kd_tomas_j28_message_sent = False
     $ j26_alt_boycott = True
+    # La chambre de Nyra reste inaccessible : son corps original est encore dedans.
+    # Dans les deux branches, Kael cède SA chambre ; Elias l'héberge.
+    kael raison "On va utiliser ma chambre pour la surveillance. Je prendrai le matelas d'Elias. Je ne veux pas qu'on déplace des affaires ni qu'on fouille une chambre sans témoin."
+    elias surpris "Mon matelas ?"
+    kael reflexion "Enfin, le sol à côté de ton lit. Je me débrouillerai."
+    elias fatigue "Tu pouvais me demander avant."
+    iris raison "Je vérifierai la personne détenue demain. Pas de visite sans que quelqu'un soit devant la porte."
     # Le verdict est une décision de sûreté du groupe, pas une exécution de Kami.
     $ hideGroup()
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
@@ -874,6 +942,7 @@ label _26_0_1_1_0_1_TRIAL_CLOSE:
     call end_day("27", sleeping=True) from _call_kdtomas_19
     jump _27_0_1_1_0_1_REVEIL
 
+# J27 : deux manières de vivre le verdict. La personne détenue occupe la chambre de Kael.
 label _27_0_1_1_0_1_TOMAS_NEW:
     $ current_day = 27
     $ day_id = 27
@@ -882,256 +951,504 @@ label _27_0_1_1_0_1_TOMAS_NEW:
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 0.8
     $ blink()
-    "L'annonce du vote arrive. Je n'ai même pas ouvert le dossier."
+    "Je me réveille avant l'annonce. J'ai laissé ma tablette allumée sur le lit et le dossier de Tomas est encore ouvert. Je le ferme, puis je vais me laver."
+    "À mon retour, le rappel du vote s'affiche. Je me demande si quelqu'un a vraiment envie de participer aujourd'hui."
     scene bg_diffusion_triste at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    kami "Aucun participant ? Très bien, je déclare le vote annulé. Ne venez pas vous plaindre des conséquences."
+    kami "Bonjour à tous ! Le vote devait commencer ce matin. J'ai bien reçu votre petite déclaration de boycott, Julian. Je vous laisse encore changer d'avis."
+    pause 0.5
+    kami "Non ? Eh bien, vote annulé. Ne venez pas vous plaindre des conséquences."
     hide screen kami_broadcast_ui
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ showGroup([("elias", "fatigue", 0.34), ("noam", "neutre", 0.70)])
+    elias fatigue "Tu vas manger ? Prends-moi un truc, s'il te plaît. Je vais chercher mes affaires, j'ai oublié ma tablette."
+    noam reflexion "Tu dormais avec Kael ?"
+    elias agace "Il a dormi sur le sol. Enfin, jusqu'à quatre heures du matin, quand il s'est mis à chercher une prise."
+    elias fatigue "Je lui ai proposé le lit, il a refusé. Ensuite il s'est plaint d'avoir mal au dos. Il pouvait me réveiller pour qu'on échange, mais non, monsieur préfère souffrir."
+    noam neutre "Il avait peut-être peur que tu ronfles."
+    elias surpris "Je ronfle ?"
+    noam sourire "Je sais pas, Elias. J'étais pas dans la chambre."
+    elias inquiet "Ah. D'accord. Bon, si tu trouves du pain..."
+    $ hideGroup()
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     if kd_tomas_verdict == "nyra":
         $ showGroup([("julian", "fatigue", 0.17), ("sael", "neutre", 0.39), ("elen", "triste", 0.62), ("noam", "neutre", 0.84)])
-        julian raison "Kael surveille le couloir. On a récupéré son badge."
-        sael raison "Je lui apporte à manger. Je ne veux pas que quelqu'un aille lui régler son compte."
-        elen fatigue "Je ne veux plus la voir."
-        noam inquiet "Tu veux qu'on t'accompagne aux archives pour tes affaires ?"
-        elen triste "Plus tard."
+        julian determine "Kael surveille le couloir. On a récupéré son badge. Il faudra qu'on fasse des tours si on veut tenir jusqu'au départ."
+        sael raison "Je lui apporte à manger. Je ne veux pas qu'on la laisse sans rien sous prétexte qu'elle a reconnu le meurtre."
+        elen colere "Tu peux éviter de parler d'elle pendant que je mange ?"
+        sael fatigue "Pardon. Je vais prendre mon plateau et partir."
+        elen triste "Non, reste. C'est pas contre toi."
+        julian fatigue "On peut parler d'autre chose. Il y a encore des cartons à préparer."
+        noam neutre "Je vais chercher le pain d'Elias avant qu'il m'envoie quinze messages."
+        "Je m'aperçois que j'ai pris deux verres de trop. J'en repose un. Elen prend l'autre sans rien dire."
+        sael raison "Noam, tu peux m'aider à porter le repas ? Je dois aussi prendre un drap propre."
+        noam raison "Ouais, je viens."
+        $ hideGroup()
+        scene couloir_dortoir at adaptive_fullscreen with dissolve
+        $ showGroup([("sael", "fatigue", 0.30), ("kael", "reflexion", 0.50), ("noam", "neutre", 0.76)])
+        kael reflexion "Vous avez pris un verre en verre ?"
+        sael desaccord "Kael, sérieusement. On va pas lui donner à boire dans ses mains."
+        kael fatigue "J'essaie de faire en sorte que personne ne se blesse. C'est déjà assez compliqué."
+        sael raison "Je reste pendant qu'elle mange, si ça te rassure."
+        noam reflexion "Elle est bien dans ta chambre ?"
+        kael neutre "Oui. Sa chambre à elle est restée fermée. J'ai pas envie que quelqu'un y aille pour lui voler ses affaires ou faire une connerie."
+        "Sael entre avec le plateau. J'attends dans le couloir avec Kael. Il me demande si Elias a récupéré son pain."
+        noam surpris "Merde, je l'ai laissé sur la table."
+        kael fatigue "Je vais lui écrire. Il a besoin de manger avant son tour."
         $ hideGroup()
         $ current_period = "Après-midi"
+        scene bg_repos at adaptive_fullscreen with dissolve
+        play music "music/bgm_calm_not_peace.mp3" fadein 0.6
+        $ showGroup([("lysa", "neutre", 0.24), ("iris", "fatigue", 0.50), ("noam", "inquiet", 0.76)])
+        iris raison "Si vous voulez vous relayer, faites des tours de deux heures. Kael est incapable de se reposer si on lui dit qu'il manque quelqu'un."
+        lysa blase "Et Julian va arriver avec un tableau de vingt colonnes. Je le connais."
+        noam neutre "On pourrait juste mettre les noms sur une feuille."
+        iris agace "Oui. Merci. Une feuille, et chacun dit s'il peut."
+        lysa reflexion "Je prends le soir. Par contre, si elle me demande de lui apporter un café, elle va devoir attendre."
+        iris neutre "Elle peut avoir un café."
+        lysa blase "J'ai dit qu'elle allait attendre. Pas que je comptais l'empoisonner."
+        pause 0.4
+        lysa fatigue "Putain. Désolée."
+        "Iris arrête de tracer les cases sur la feuille. Elle finit par reprendre son stylo."
+        iris fatigue "Laisse. On va pas passer les trois prochains jours à surveiller chaque mot qu'on dit."
+        $ hideGroup()
         scene couloir_dortoir at adaptive_fullscreen with dissolve
         $ showGroup([("kael", "reflexion", 0.33), ("noam", "neutre", 0.70)])
-        kael raison "Tu peux lui parler. Je reste devant la porte."
+        kael raison "Tu peux lui parler. Je reste devant la porte. Si ça part en dispute, tu ressors."
         $ hideGroup()
         scene chambre1 at adaptive_fullscreen with dissolve
         $ showGroup([("nyra", "fatigue", 0.35), ("noam", "inquiet", 0.70)])
-        nyra neutre "Tu viens vérifier si je suis encore là ?"
-        noam raison "Je voudrais savoir pourquoi Tomas devait mourir."
-        nyra fatigue "Je ne te donnerai pas de réponse."
-        noam colere "Même maintenant ?"
-        nyra raison "Noam, si tu es venu pour ça, tu perds ton temps."
-        pause 0.4
+        nyra neutre "Tu peux t'asseoir, si tu veux. Je ne vais pas te sauter dessus."
+        noam raison "Je vais rester debout. J'ai une question, et j'aimerais que tu arrêtes de me répondre que ça me concerne pas."
+        nyra reflexion "Alors demande."
+        noam colere "Tomas aurait montré ton appareil à Kael. D'accord. Mais il n'avait rien fait de mal. Tu pouvais lui demander de te le rendre, de ne pas en parler. Il t'aurait probablement écoutée."
+        nyra raison "J'ai pris une décision. Je ne vais pas essayer de te convaincre qu'elle était juste."
+        noam agace "Mais tu ne m'expliques même pas pourquoi !"
+        nyra fatigue "Parce que je ne veux pas que les informations sortent d'ici. Tu vas les transmettre à quelqu'un, tu vas poser d'autres questions, et je ne pourrai plus rien y faire."
+        "Je me rapproche du bureau. Elle ne bouge pas."
+        noam inquiet "Tu comptais vraiment laisser Sael se faire enfermer ?"
+        nyra neutre "Oui."
+        noam colere "Putain, Nyra..."
+        $ close_up("nyra")
+        nyra raison "Tu m'as demandé une réponse. Je te la donne."
+        pause 0.6
+        nyra reflexion "Dis-moi plutôt quelque chose. Si tu apprenais qu'il y avait des gens qui ne pouvaient pas quitter l'endroit où ils travaillent, tu ferais quoi ?"
+        noam surpris "Hein ? De quoi tu parles, là ?"
+        nyra raison "Imagine que tu en aies la preuve, et que les personnes chargées de vérifier les faits refusent de le faire. Tu continuerais à leur demander de t'aider ?"
+        noam reflexion "Je sais pas, ça dépend de ce qui se passe. On peut pas juste partir sur une histoire comme ça, Nyra. Qui sont ces gens ?"
+        nyra neutre "Laisse tomber. Je voulais savoir comment tu réagirais."
+        noam agace "T'as vraiment choisi le pire moment pour me faire un questionnaire."
+        nyra fatigue "C'est possible."
         nyra reflexion "Kami a confirmé le départ pour le trentième jour ?"
-        noam neutre "Oui. Pourquoi ?"
-        nyra neutre "D'accord. Merci."
-        "Elle regarde la porte. Je comprends que la conversation est terminée."
-        $ hideGroup()
-        scene bg_repos at adaptive_fullscreen with dissolve
-        play music "music/bgm_calm_not_peace.mp3" fadein 0.6
-        $ showGroup([("iris", "fatigue", 0.24), ("lysa", "neutre", 0.50), ("noam", "inquiet", 0.76)])
-        iris reflexion "Elle a dit quelque chose ?"
-        noam fatigue "Elle m'a demandé quand on rentrait."
-        lysa blase "Évidemment. Elle doit se demander ce qui va lui tomber dessus une fois là-bas."
-        iris raison "On devrait décider de ce qu'on fait de son badge avant le départ. On ne va pas la livrer à n'importe qui."
-        noam reflexion "Tu veux qu'on la remette à Kami ?"
-        iris agace "J'ai dit exactement l'inverse."
-        lysa inquiet "T'imagines la tête d'Elen si on lui dit qu'on veut protéger Nyra ?"
-        noam fatigue "Elle a pas besoin d'entendre ça aujourd'hui."
+        noam neutre "Oui. À moins qu'elle change d'avis."
+        nyra raison "Très bien. Merci."
+        "Kael frappe à la porte. J'ai envie de continuer à lui parler, mais je n'arrive plus à supporter ses réponses."
         $ hideGroup()
         $ current_period = "Soir"
         scene bg_cafeteria at adaptive_fullscreen with dissolve
         $ showGroup([("elen", "triste", 0.24), ("julian", "fatigue", 0.49), ("noam", "neutre", 0.76)])
-        elen inquiet "Il y a encore des affaires de Tomas dans ma chambre."
-        noam raison "Je peux venir les chercher avec toi."
-        elen triste "Non... Pas tout de suite."
-        julian fatigue "On peut demander à Iris de préparer un sac. Tu n'as pas à faire ça seule."
-        elen neutre "Merci. Je vais réfléchir."
-        "Elle reprend son verre. Julian me fait signe de ne pas insister."
+        elen inquiet "Il reste des affaires de Tomas chez moi. J'arrive pas à décider de ce que je dois prendre."
+        julian fatigue "On prend tout. Il sera plus simple de faire le tri quand on sera sur Terre."
+        elen fatigue "Même ses vêtements sales ? Il avait laissé un sac avec... enfin, je sais pas si sa famille veut récupérer ça."
+        noam raison "On peut prendre un sac de plus et séparer les affaires."
+        elen triste "Il avait oublié sa tasse ici, aussi."
+        "Elle nous montre une tasse sur la table. Julian la prend, puis la repose presque aussitôt."
+        julian fatigue "Je vais la laver."
+        elen inquiet "Non, attends."
+        pause 0.5
+        elen triste "Laisse-la pour l'instant."
+        "Julian hoche la tête et s'assoit. On termine le repas sans beaucoup parler."
     else:
         $ showGroup([("ryn", "agace", 0.17), ("julian", "fatigue", 0.39), ("nyra", "neutre", 0.62), ("noam", "inquiet", 0.84)])
         ryn colere "Je vais lui apporter son repas. Si l'un de vous essaie de m'en empêcher, ça va mal se passer."
-        julian raison "Personne ne t'en empêche."
-        nyra raison "Ryn, assure-toi qu'elle puisse parler à Iris quand elle en a besoin."
+        julian determine "Personne ne t'en empêche. On veut juste que quelqu'un reste à proximité."
+        ryn agace "Elle est pas dangereuse. Vous avez décidé ça hier entre vous, maintenant vous vous prenez pour des gardiens."
+        nyra raison "Ryn, tu peux rester avec elle pendant le repas. Assure-toi qu'elle puisse parler à Iris quand elle en a besoin."
         ryn agace "J'ai pas besoin que tu me dises quoi faire."
+        noam inquiet "On peut au moins lui apporter un vrai petit-déjeuner ?"
+        ryn raison "C'est déjà ce que je suis en train de faire."
+        "Il prend trois morceaux de pain, un bol et une bouteille. Julian ouvre la bouche, puis se remet à manger."
+        nyra neutre "Il va falloir lui laisser un peu de temps."
+        julian fatigue "À lui ou à Sael ?"
+        nyra raison "Aux deux."
         $ hideGroup()
         $ current_period = "Après-midi"
         scene couloir_dortoir at adaptive_fullscreen with dissolve
         $ showGroup([("ryn", "agace", 0.34), ("noam", "inquiet", 0.71)])
         ryn colere "Elle veut pas te voir. Tu peux rentrer."
-        noam fatigue "Je voulais juste lui parler."
-        ryn raison "Tu pouvais lui parler hier, avant de la laisser enfermer."
+        noam fatigue "Je voulais lui demander si elle avait besoin de ses affaires. Kael lui a prêté sa chambre, mais..."
+        ryn agace "Je lui ai apporté ses affaires. J'ai pas attendu que tu viennes."
+        noam inquiet "Ryn, j'essaie juste de faire quelque chose d'utile."
+        ryn colere "Bah, t'as qu'à faire la vaisselle. Elle t'a rien demandé."
+        "J'ai envie de lui répondre, mais Sael lui demande depuis l'intérieur de ne pas crier."
+        sael "Ryn, s'il te plaît. J'aimerais dormir."
+        ryn fatigue "Ouais, pardon."
+        "Il baisse la voix. Je repars sans avoir pu lui parler."
         $ hideGroup()
         scene bg_repos at adaptive_fullscreen with dissolve
         $ showGroup([("iris", "fatigue", 0.25), ("lysa", "neutre", 0.50), ("noam", "inquiet", 0.76)])
         iris raison "Sael a mangé ?"
-        noam fatigue "Ryn me laisse pas approcher."
-        lysa blase "Tu m'étonnes."
-        iris agace "On doit quand même s'assurer qu'elle va bien. Je lui ai laissé des affaires. Si vous avez besoin de lui parler, attendez que je sois là."
-        noam reflexion "Tu penses qu'on s'est trompés ?"
-        iris fatigue "Je pense qu'on ne sait pas assez de choses pour en être sûr. Et qu'il faut éviter que quelqu'un fasse une connerie."
-        lysa neutre "Ça, on aurait pu y penser hier."
-        noam fatigue "Ouais."
+        noam fatigue "Ryn me laisse pas approcher. Je crois qu'elle a mangé."
+        lysa blase "Tu m'étonnes. À sa place, j'aurais pas envie de te voir non plus."
+        noam agace "Merci, Lysa."
+        iris agace "Arrêtez tous les deux. J'ai passé la matinée à négocier avec Ryn pour qu'il se repose. Je veux pas qu'on recommence."
+        lysa reflexion "Il a dormi devant la porte ?"
+        iris fatigue "Il a refusé de rentrer dans sa chambre. Je lui ai apporté une couverture. Il a fini par aller prendre une douche quand Sael le lui a ordonné."
+        noam inquiet "Tu penses qu'on s'est trompés ?"
+        iris raison "Je pense qu'on sait pas tout. Et je peux pas t'en dire davantage parce que j'ai rien découvert depuis hier."
+        lysa neutre "Tu vas continuer à chercher ?"
+        iris fatigue "J'ai conservé les prélèvements et les documents. Après, je suis pas capable de faire apparaître un laboratoire complet dans l'infirmerie."
+        "Elle referme la trousse qu'elle avait posée sur le canapé."
+        iris raison "Noam, viens m'aider à trier les affaires. Il y a du linge partout."
+        noam neutre "D'accord."
+        $ hideGroup()
+        scene infirmerie2 at adaptive_fullscreen with dissolve
+        $ showGroup([("iris", "neutre", 0.35), ("noam", "neutre", 0.70)])
+        iris raison "Les draps pliés à gauche, le linge à laver à droite. Pas l'inverse."
+        noam reflexion "Je sais plier un drap, Iris."
+        "Le mien a à peu près la forme d'un triangle. Iris le prend sans commentaire et me montre comment elle fait."
+        noam fatigue "OK, celui-là était plus compliqué."
+        iris sourire "C'est le même que les autres."
+        noam agace "Tu peux au moins faire semblant que j'ai une excuse."
+        "Elle me laisse le refaire. Au bout d'un moment, on se retrouve à débattre de la façon dont les housses doivent être rangées. On ne parle plus du procès."
         $ hideGroup()
         $ current_period = "Soir"
         scene bg_observation at adaptive_fullscreen with dissolve
         play music "music/bgm_calm_not_peace.mp3" fadein 0.6
         $ showGroup([("nyra", "neutre", 0.35), ("noam", "fatigue", 0.68)])
-        nyra reflexion "Tu fais quoi en rentrant ?"
-        noam neutre "Je vais chercher Juliette. Et toi ?"
-        nyra sourire "J'ai quelques personnes à retrouver."
-        noam reflexion "Ça fait longtemps que tu les as pas vues ?"
-        nyra neutre "Assez, oui."
-        noam fatigue "J'espère qu'on pourra enfin avoir une vie normale."
-        nyra raison "Je te le souhaite."
-        "Elle termine son verre, me demande si je veux le reste, puis part ranger sa tablette. Je reste encore un peu devant la Terre."
+        nyra reflexion "Tu veux boire quelque chose ? J'ai pris deux bouteilles, j'en ai ouvert qu'une."
+        noam neutre "Ouais. Merci."
+        "Elle pousse la bouteille vers moi. Son écran affiche un calendrier."
+        noam reflexion "Tu comptes les jours ?"
+        nyra neutre "Je dois organiser ce que je ferai en rentrant. Je déteste arriver quelque part sans savoir où je vais dormir."
+        noam sourire "Moi, je vais probablement dormir chez quelqu'un qui a oublié que je rentrais."
+        nyra reflexion "Juliette ?"
+        noam neutre "Je vais d'abord essayer de la retrouver. J'ai plein de trucs à lui raconter, même si je sais pas trop par lequel commencer."
+        nyra raison "Commence par lui demander comment elle va. Tu auras tout le temps de lui raconter tes histoires."
+        noam sourire "Tu dis ça parce que tu m'as déjà entendu raconter ma vie ?"
+        nyra neutre "Oui. Tu as commencé une anecdote l'autre jour et tu as oublié le prénom de la personne dont tu parlais."
+        noam agace "Ah, c'était pas une bonne journée."
+        "Elle regarde la Terre. Je lui demande si elle a déjà voyagé longtemps loin de chez elle."
+        nyra reflexion "Ça m'est arrivé. Le plus pénible, c'est les gens qui ne supportent pas le silence. Dans un espace fermé, on finit par connaître toutes leurs anecdotes."
+        noam taquin "Donc t'es en train de dire que je t'emmerde."
+        nyra sourire "Pas aujourd'hui."
+        "On reste un moment dans la salle d'observation. Elle me propose de lui laisser ma bouteille quand j'aurai fini, puis commence à ranger ses affaires."
+        nyra neutre "Tu devrais aller dormir. Je vais finir deux ou trois choses."
+        noam neutre "On se retrouve demain ?"
+        nyra raison "Si tu passes par la cafétéria, oui."
+        noam sourire "Bonne nuit."
+        nyra neutre "Bonne nuit, Noam."
     $ hideGroup()
     $ current_period = "Nuit"
     scene bg_chambre at adaptive_fullscreen with dissolve
+    "Je mets ma tablette à charger et vérifie que le rappel du départ est toujours affiché. Trois jours. Je n'ai même pas commencé à faire mon sac."
     stop music fadeout 0.8
     $ roadmap_complete("day_tomas_nyra_27" if kd_tomas_verdict == "nyra" else "day_27_0_1_1_0_1")
     call end_day("28", sleeping=True) from _call_kdtomas_20
     jump _28_0_1_1_0_1_REVEIL
 
+# J28 : les deux trajectoires se séparent définitivement.
 label _28_0_1_1_0_1_TOMAS_NEW:
     $ current_day = 28
     $ day_id = 28
     $ current_period = "Matin"
     $ roadmap_set_current("day_tomas_nyra_28" if kd_tomas_verdict == "nyra" else "day_28_0_1_1_0_1")
+    hide screen kd_tomas_alarm_overlay
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 0.6
     if kd_tomas_verdict == "nyra":
         $ showGroup([("kael", "reflexion", 0.22), ("elias", "fatigue", 0.47), ("noam", "neutre", 0.76)])
-        kael raison "J'ai des relevés incomplets depuis cette nuit."
-        elias reflexion "Les consoles se contredisent. C'est la première fois que je vois ça."
-        noam inquiet "C'est encore un problème de brouilleurs ?"
-        kael neutre "Pas ceux de nos chambres. Ça vient de l'extérieur."
+        kael raison "Elias, tu m'envoies les derniers relevés quand t'as fini ?"
+        elias fatigue "Je viens de le faire. Deux fois."
+        kael reflexion "J'ai rien reçu."
+        elias agace "Regarde tes messages. Pas le dossier que t'as ouvert hier, les messages."
+        "Kael regarde sa tablette. Il finit par la retourner vers Elias."
+        kael raison "Non, regarde. Ça charge, et puis ça disparaît."
+        noam reflexion "La connexion déconne ?"
+        elias inquiet "Pas uniquement. Les consoles se contredisent depuis cette nuit. Un relevé me dit qu'il n'y a rien et l'autre est plein de données que je comprends pas."
+        kael raison "Les brouilleurs de nos chambres n'ont rien à voir avec ça. Je vais voir si on peut encore accéder aux données extérieures."
+        noam neutre "Tu veux que je vienne ?"
+        kael reflexion "Finis de manger. J'irai te chercher si j'ai besoin de toi."
+        $ hideGroup()
+        scene bg_repos at adaptive_fullscreen with dissolve
+        $ showGroup([("mara", "neutre", 0.22), ("lysa", "blase", 0.48), ("noam", "neutre", 0.76)])
+        mara raison "Tu vas emmener ça sur Terre ?"
+        lysa neutre "C'est mon verre."
+        mara agace "C'est un verre du Conclave."
+        lysa blase "Je l'utilise depuis le premier jour. Ça fait presque un mois que je le lave. Je considère qu'on a une relation assez sérieuse."
+        noam sourire "Il faudra déclarer ça à la douane."
+        mara fatigue "Faites ce que vous voulez. Je vais pas faire l'inventaire de vos sacs."
+        "Lysa repose le verre, puis le reprend quand Mara lui tourne le dos."
+        lysa raison "Plus sérieusement, vous avez commencé à faire vos affaires ? J'ai l'impression qu'on va nous annoncer le départ pendant qu'on aura encore du linge dans les machines."
+        noam neutre "Je vais m'y mettre ce soir."
+        mara reflexion "Si tu trouves une serviette noire, c'est la mienne. Elle a disparu il y a une semaine."
+        lysa blase "J'en ai une noire."
+        mara agace "Montre-moi."
+        "Je les laisse comparer leurs serviettes quand ma tablette vibre dans ma poche. Kael me demande de le rejoindre."
         $ hideGroup()
         $ current_period = "Après-midi"
         scene bg_observation at adaptive_fullscreen with dissolve
-        $ showGroup([("kael", "inquiet", 0.32), ("noam", "inquiet", 0.70)])
-        "Sur l'écran, des zones entières du relevé disparaissent puis reviennent."
-        kael raison "Je n'arrive même plus à confirmer si un signal est réel."
+        $ showGroup([("kael", "inquiet", 0.22), ("elias", "reflexion", 0.48), ("noam", "inquiet", 0.76)])
+        play sound "audio/sfx_static.mp3"
+        "L'écran affiche des zones où les valeurs changent sans arrêt. Elias recommence une mesure, puis la compare à la précédente."
+        elias raison "C'est la troisième fois que ça me donne ça. On a un problème de réception, mais je sais pas d'où ça vient."
+        kael fatigue "J'ai essayé de demander à Kami un accès au relevé complet. Elle refuse."
+        noam inquiet "C'est grave ?"
+        kael raison "Je ne sais pas. Ça peut être un incident extérieur qui n'a rien à voir avec nous. Ce que je voudrais, c'est pouvoir vérifier."
+        elias reflexion "Attends, là... On a récupéré une mesure."
+        play sound "audio/sfx_glitch.mp3"
+        "La console se fige de nouveau. Elias appuie sur la touche une seconde fois."
+        elias agace "Oh, mais merde !"
         $ hideGroup()
         scene bg_diffusion_colere at adaptive_fullscreen with dissolve
         show screen kami_broadcast_ui
-        kami "La salle d'observation est temporairement fermée. Il est inutile de chercher à y accéder."
+        kami "Kael, Elias, vous êtes priés de quitter la salle d'observation. Son accès est temporairement suspendu."
+        $ bc_show("kael", "mefiant")
+        kael raison "Il suffit de nous dire si ça concerne notre sécurité."
+        $ bc_hide()
+        kami "Je ne vais pas vous demander votre permission pour intervenir sur mes équipements."
+        $ bc_show("noam", "reflexion")
+        noam inquiet "On pourra partir au jour trente ?"
+        $ bc_hide()
+        kami "L'horaire de départ n'a pas changé. Rentrez dans vos quartiers."
         hide screen kami_broadcast_ui
+        scene couloir_dortoir at adaptive_fullscreen with dissolve
+        $ showGroup([("kael", "fatigue", 0.35), ("noam", "inquiet", 0.70)])
+        kael raison "Bon. Je vais prendre la relève devant la chambre. Tu viens ?"
+        noam raison "Ouais."
+        $ hideGroup()
         scene chambre1 at adaptive_fullscreen with dissolve
-        "Kael me laisse parler à Nyra dans la chambre surveillée."
+        "Kael me laisse parler à Nyra dans la chambre qu'il lui a cédée. Elle est assise près du lit, avec un livre qu'Iris lui a apporté."
         $ showGroup([("nyra", "neutre", 0.35), ("noam", "inquiet", 0.70)])
-        noam reflexion "T'as entendu l'annonce ?"
-        nyra neutre "Oui."
-        "Elle semble moins tendue qu'hier. Je n'arrive pas à comprendre pourquoi."
-        noam inquiet "Tu connais ces perturbations ?"
-        nyra raison "Kael t'a dit ce qu'il en pensait ?"
-        noam reflexion "Il n'arrive pas à les identifier."
-        nyra neutre "Alors ne te précipite pas vers la salle d'observation. Attends que ça se calme."
-        noam fatigue "Tu sais quelque chose."
-        nyra raison "Je sais que vous êtes tous épuisés, et que tu essaies de trouver un sens à tout ce qui arrive. Ça ne veut pas dire que tout est lié."
-        "Kael frappe à la porte pour me demander de sortir."
+        nyra reflexion "Qu'est-ce qui se passe ? J'ai entendu l'annonce dans le couloir."
+        noam fatigue "Ils ferment l'observation. Les relevés déconnent, Kael peut plus faire grand-chose."
+        "Elle pose son livre sur ses genoux."
+        nyra raison "D'accord. Tu as eu des difficultés à envoyer des messages aujourd'hui ?"
+        noam reflexion "Oui. Pourquoi ?"
+        nyra neutre "Je voulais savoir si c'était général. Si les consoles font n'importe quoi, évite de te mettre en danger pour aller les vérifier."
+        noam inquiet "T'as pas l'air très inquiète."
+        nyra raison "J'attendrai de savoir ce qui se passe avant de paniquer. Toi aussi, tu devrais faire ça."
+        noam agace "Facile à dire."
+        "Kael frappe. Nyra lui demande si elle peut avoir un autre livre quand il repassera. Je lui laisse le mien, sans savoir pourquoi."
         $ hideGroup()
         $ current_period = "Soir"
         scene bg_conclave at adaptive_fullscreen with dissolve
         play music "music/bgm_tense_meeting.mp3" fadein 0.6
+        call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_endpolish_1
         $ showGroup([("julian", "agace", 0.12), ("kael", "inquiet", 0.31), ("mara", "neutre", 0.50), ("lysa", "inquiet", 0.69), ("noam", "neutre", 0.88)])
-        julian raison "On nous a interdit d'entrer dans l'observation. Kael, ça peut compromettre le départ ?"
-        kael reflexion "Je n'ai pas accès aux relevés complets. Je veux pas vous raconter n'importe quoi."
-        mara agace "Elle va bien finir par nous dire ce qu'il se passe, non ?"
-        lysa blase "Tu veux aller lui demander gentiment ?"
-        noam raison "On peut au moins garder les tablettes chargées. Si une annonce arrive pendant la nuit, on se prévient."
-        kael neutre "Bonne idée. Je vais encore vérifier les consoles auxquelles j'ai accès."
+        julian determine "On nous a interdit d'entrer dans l'observation. Kael, tu peux nous expliquer ce que t'as vu ?"
+        kael reflexion "Je peux t'expliquer que j'ai pas les données complètes. Je vais pas inventer une réponse."
+        mara agace "Elle se fout de nous. On est censés partir après-demain et elle nous dit même pas si la navette fonctionne."
+        lysa reflexion "On a des infos sur la navette au moins ?"
+        kael raison "Elle est toujours annoncée. C'est tout ce que je sais."
+        julian inquiet "On peut demander un départ anticipé ?"
+        mara colere "Et laisser Tomas ici ?"
+        noam raison "On ne laisse personne. Mais si quelque chose se passe cette nuit, on se prévient. J'aimerais bien qu'on arrête de laisser nos tablettes dans les salles communes."
+        lysa blase "Tu devrais commencer par la tienne. Tu l'as laissée à l'infirmerie hier."
+        noam fatigue "Oui, je sais."
+        kael neutre "On se tient au courant. Je vais voir si Elias a besoin d'aide."
         "Julian le retient par le bras."
-        julian inquiet "Ne te fais pas enfermer là-bas."
-        kael fatigue "Je vais faire attention."
+        julian inquiet "T'as promis qu'on n'irait pas dans les secteurs fermés. Fais pas le malin."
+        kael fatigue "J'ai compris."
         $ hideGroup()
     else:
         $ showGroup([("lysa", "neutre", 0.25), ("elen", "fatigue", 0.50), ("noam", "neutre", 0.76)])
         noam reflexion "Nyra est pas venue ?"
         lysa fatigue "Pas vue. Elle dort peut-être."
-        elen triste "Je vais finir mes affaires. Je n'ai plus envie de rester ici."
+        elen fatigue "J'ai commencé à faire mon sac. Vous voulez les biscuits que j'ai encore dans mon tiroir ? J'en prendrai pas autant pour la navette."
+        lysa sourire "Les bons biscuits ou ceux qui ont goût de carton ?"
+        elen neutre "Les deux."
+        lysa blase "Donne-moi les bons, alors."
+        noam sourire "Moi, je veux bien les autres."
+        "Elen note les biscuits sur un coin de sa tablette. Elle nous demande si quelqu'un a du ruban adhésif, puis finit par repartir chercher ses affaires."
         $ hideGroup()
         $ current_period = "Après-midi"
-        scene bg_observation at adaptive_fullscreen with dissolve
-        $ showGroup([("kael", "reflexion", 0.35), ("noam", "neutre", 0.69)])
-        noam reflexion "T'as croisé Nyra ?"
-        kael neutre "Non, pas aujourd'hui. Tu lui as envoyé un message ?"
-        noam raison "Je vais essayer."
-        "Je lui écris pour lui demander si elle veut dîner avec nous. L'écran reste sans réponse."
-        $ hideGroup()
-        scene bg_archive at adaptive_fullscreen with dissolve
-        $ showGroup([("julian", "reflexion", 0.35), ("noam", "inquiet", 0.70)])
-        julian reflexion "Nyra ? Non. Je suis ici depuis midi."
-        noam fatigue "J'ai regardé dans la salle d'observation. Elle est nulle part."
-        julian raison "Elle a peut-être juste besoin d'être seule. Ça t'est pas arrivé depuis qu'on est ici ?"
-        noam neutre "Si. Enfin, elle m'avait dit qu'on se reverrait ce soir."
-        julian fatigue "Envoie-lui un message."
-        noam agace "C'est fait."
-        julian reflexion "Bon, je te préviens si je la vois."
-        $ hideGroup()
-        scene bg_repos at adaptive_fullscreen with dissolve
-        $ showGroup([("iris", "fatigue", 0.35), ("noam", "inquiet", 0.70)])
-        noam reflexion "Elle est pas passée à l'infirmerie ?"
-        iris neutre "Pas devant moi. Tu veux que j'aille voir avec toi ?"
-        noam fatigue "Je vais attendre le dîner. Si elle vient pas, je passerai à sa chambre."
-        iris reflexion "D'accord. Mais tu me préviens si quelque chose ne va pas."
-        $ hideGroup()
+        scene bg_chambre at adaptive_fullscreen with dissolve
+        "Je me rappelle que Nyra devait me retrouver à la cafétéria. Je lui envoie un message."
+        if not kd_tomas_j28_message_sent:
+            $ kd_tomas_j28_message_sent = True
+            call messenger_play("tomas_nyra_j28", "nyra", [("noam", "Salut, t'es où ? On mange ensemble ce soir si tu veux.")]) from _call_kdtomas_endpolish_2
+        "Je continue à ranger. Une demi-heure plus tard, elle n'a toujours pas répondu."
+        "Je vais passer voir les autres. Elle est probablement quelque part dans la station."
+        $ kd_tomas_search_seen = []
+        $ free_time_active = False
+        $ conclave_lock = False
+        $ dortoir_lock = False
+        $ exploration_libre_active = True
+        $ exploration_libre_allowed_rooms = ["observation", "archive", "infirmerie"]
+        $ current_scene_active = None
+        $ corridor_current = "dortoir"
+        show screen kd_tomas_search_hint
+        while len(kd_tomas_search_seen) < 3:
+            call CORRIDOR_NAVIGATION(corridor_current) from _call_kdtomas_endpolish_3
+            $ kd_tomas_search_room = _return
+            if kd_tomas_search_room not in ("observation", "archive", "infirmerie"):
+                "Je devrais plutôt regarder dans les endroits où Nyra passe le plus de temps."
+            elif kd_tomas_search_room in kd_tomas_search_seen:
+                "Je suis déjà passé ici. Personne ne l'a vue aujourd'hui."
+            else:
+                $ kd_tomas_search_seen = kd_tomas_search_seen + [kd_tomas_search_room]
+                if kd_tomas_search_room == "observation":
+                    call kd_tomas_search_observation from _call_kdtomas_endpolish_4
+                elif kd_tomas_search_room == "archive":
+                    call kd_tomas_search_archive from _call_kdtomas_endpolish_5
+                else:
+                    call kd_tomas_search_medical from _call_kdtomas_endpolish_6
+            if len(kd_tomas_search_seen) < 3:
+                $ exploration_libre_allowed_rooms = [room for room in ("observation", "archive", "infirmerie") if room not in kd_tomas_search_seen]
+                call EXIT_ROOM_TO_CORRIDOR from _call_kdtomas_endpolish_7
+        hide screen kd_tomas_search_hint
+        $ exploration_libre_active = False
+        $ exploration_libre_allowed_rooms = None
+        $ current_scene_active = None
         scene bg_cafeteria at adaptive_fullscreen with dissolve
         $ current_period = "Soir"
         $ showGroup([("lysa", "inquiet", 0.35), ("noam", "inquiet", 0.69)])
-        lysa reflexion "Toujours rien ?"
-        noam fatigue "Non. Je vais voir sa chambre."
-        lysa inquiet "Je viens avec toi."
+        lysa reflexion "T'as réussi à la trouver ?"
+        noam fatigue "Non. J'ai demandé partout. Elle répond pas à mes messages non plus."
+        lysa inquiet "Tu l'as appelée ?"
+        noam raison "Oui. Elle doit être dans sa chambre. Mais je commence à trouver ça bizarre."
+        lysa neutre "Bon, je prends ma tablette. On va voir."
         $ hideGroup()
         scene couloir_dortoir at adaptive_fullscreen with dissolve
-        stop music fadeout 1.0
+        stop music fadeout 0.8
         $ kd_tomas_knocks = 0
         while kd_tomas_knocks < 3:
             play sound "audio/sfx_knock.mp3"
             $ kd_tomas_knocks += 1
             if kd_tomas_knocks == 1:
                 noam neutre "Nyra ? C'est Noam. Tu viens manger ?"
+            elif kd_tomas_knocks == 2:
+                noam inquiet "On t'a pas vue aujourd'hui. Réponds juste si t'es là."
             else:
-                noam inquiet "Nyra, réponds-moi, s'il te plaît."
+                noam inquiet "Nyra ? S'il te plaît."
             pause 0.8
-            "Aucune réponse."
+            "Je tends l'oreille. Il n'y a aucun bruit derrière la porte."
             if kd_tomas_knocks < 3:
                 menu:
                     "Frapper à nouveau":
                         pass
                     "Aller chercher Kael":
                         $ kd_tomas_knocks = 3
+        $ showGroup([("lysa", "inquiet", 0.33), ("noam", "inquiet", 0.70)])
+        lysa raison "Va chercher Kael. Je reste là."
+        noam reflexion "Tu crois qu'on devrait appeler Iris aussi ?"
+        lysa inquiet "On sait même pas si elle est dedans. Va chercher Kael, déjà."
+        $ hideGroup()
+        scene bg_maintenance at adaptive_fullscreen with dissolve
+        $ showGroup([("kael", "reflexion", 0.35), ("noam", "inquiet", 0.70)])
+        kael reflexion "La porte de Nyra ? Elle t'a pas répondu ?"
+        noam inquiet "Non. Elle a pas répondu à ses messages, elle est pas venue manger, et j'ai pas trouvé quelqu'un qui l'a vue aujourd'hui."
+        kael raison "D'accord. Attends que je prenne de quoi vérifier le boîtier. Je vais pas refaire les dégâts de la chambre d'Elen si on peut l'éviter."
+        "Il ramasse son matériel. Je l'aide à porter une partie de ses affaires."
+        $ hideGroup()
+        scene couloir_dortoir at adaptive_fullscreen with dissolve
         $ showGroup([("lysa", "inquiet", 0.20), ("kael", "reflexion", 0.48), ("noam", "inquiet", 0.76)])
-        kael reflexion "Vous êtes sûrs qu'elle est dedans ?"
-        noam inquiet "Non. Mais elle répond pas depuis ce matin."
-        lysa raison "On devrait vérifier."
-        "Kael appelle Nyra une dernière fois avant d'examiner le boîtier."
+        kael raison "Nyra ? C'est Kael. Si tu m'entends, réponds-nous. On va ouvrir si tu réponds pas."
         pause 0.8
         play sound "audio/sfx_knock.mp3"
+        "Je regarde Lysa. Elle a reculé jusqu'au mur."
+        noam inquiet "Elle aurait quand même répondu, non ?"
+        kael fatigue "Je sais pas, Noam. Laisse-moi vérifier."
+        play sound "audio/sfx_metal_clank.mp3"
+        pause 0.5
         play sound "audio/sfx_metal_open.mp3"
-        "Il finit par débloquer la porte. Une odeur inhabituelle nous oblige à reculer."
+        "Le verrou cède. Kael entrouvre la porte, puis se couvre le nez."
+        kael inquiet "Attendez. Il y a une odeur bizarre."
         $ hideGroup()
         scene chambre1 at adaptive_fullscreen with creep_diss
-        "Le lit est défait. Une armoire est entrouverte. Quelque chose dépasse du compartiment inférieur."
-        "Kael s'approche, puis s'immobilise."
-        kael "Noam... Reste là."
-        "Je le contourne malgré lui. Je reconnais les vêtements. Puis le visage."
-        call impact_fx("critical") from _call_kdtomas_21
+        play sound "audio/sfx_breath.mp3"
+        "La pièce est sombre. La lumière du couloir suffit pour que je distingue le lit, mais pas ce qu'il y a au fond."
+        $ flashlight_on()
+        scene chambre2 at adaptive_fullscreen with dissolve
+        "Une porte d'armoire est mal refermée. Kael s'avance pour vérifier. Il s'arrête avant de la toucher."
+        kael "Noam, attends. Recule un peu."
+        noam "Quoi ? Elle est là ?"
+        "Je me penche sur le côté. Je reconnais sa veste, puis son visage. Pendant un instant, je suis persuadé qu'elle va bouger."
+        $ flashlight_off()
+        play sound "audio/sfx_audio_drop.wav"
         with hpunch
-        scene black with dissolve
-        pause 0.6
+        pause 0.5
         noam "Nyra ?"
-        "Kael me fait sortir. Lysa appelle Iris."
+        "Kael me retient par les épaules. J'essaie de passer."
+        noam "Lâche-moi, elle est là !"
+        kael "Noam, sors ! Lysa, appelle Iris !"
+        "Je recule jusqu'à la porte. J'ai les jambes qui tremblent et je manque de tomber contre le mur."
         scene couloir_dortoir at adaptive_fullscreen with dissolve
-        play music "music/bgm_cold_metadata.mp3" fadein 1.0
+        play sound "audio/sfx_heartbeat.mp3"
+        $ showGroup([("lysa", "inquiet", 0.22), ("kael", "fatigue", 0.49), ("noam", "inquiet", 0.77)])
+        lysa inquiet "Noam ? Regarde-moi. Assieds-toi si tu peux."
+        noam peur "Elle était dans l'armoire. Pourquoi elle est dans l'armoire ?"
+        kael inquiet "Je vais fermer la porte. Ne rentrez plus."
+        "Lysa s'assoit par terre à côté de moi. Elle me passe sa bouteille."
+        noam inquiet "Hier, on était ensemble. Elle allait bien. On était dans la salle d'observation."
+        lysa fatigue "Je sais. Attends Iris."
+        $ hideGroup()
+        pause 0.7
         $ showGroup([("iris", "inquiet", 0.22), ("kael", "fatigue", 0.49), ("noam", "inquiet", 0.77)])
         iris raison "Vous n'avez rien touché ?"
-        kael fatigue "Non."
-        noam inquiet "Hier soir, on était ensemble dans l'observation."
-        "Iris reste longtemps à l'intérieur. Quand elle revient, elle me demande de répéter."
-        iris inquiet "Tu es certain que c'était hier ?"
-        noam colere "Oui ! On a parlé du retour sur Terre !"
-        iris fatigue "Noam, écoute-moi. Son corps présente des changements qui ne correspondent pas à un décès récent."
-        noam surpris "Quoi ?"
-        iris inquiet "Elle est morte depuis plusieurs jours."
-        $ investigation_add("j28_trial_nyra_corps", notify=False)
-        call reactions([("noam", "surpris"), ("kael", "surpris")]) from _call_kdtomas_22
+        kael fatigue "Non. J'ai ouvert la porte. Elle est dans le rangement, au fond."
+        iris inquiet "D'accord. Restez là. Je vais regarder."
         $ hideGroup()
-        stop music fadeout 0.2
+        "Iris reste plusieurs minutes à l'intérieur. Je fixe la poignée. J'ai envie qu'elle ressorte pour nous dire qu'on s'est trompés."
+        $ showGroup([("iris", "fatigue", 0.35), ("noam", "inquiet", 0.70)])
+        iris raison "Noam, tu m'as dit que tu l'avais vue hier ?"
+        noam colere "Oui. On a parlé du retour sur Terre, elle m'a donné une bouteille. Pourquoi ?"
+        iris inquiet "Tu es certain de la date ? C'était hier soir, pas il y a trois ou quatre jours ?"
+        noam peur "Mais oui ! Pourquoi tu me demandes ça ?"
+        "Iris me regarde longtemps avant de répondre."
+        $ close_up("iris")
+        iris fatigue "Elle est morte depuis plusieurs jours."
+        $ investigation_add("j28_trial_nyra_corps", notify=False)
+        stop sound fadeout 0.3
+        $ hideGroup()
         scene black with fade
-        pause 1.2
+        pause 1.0
     $ current_period = "Nuit"
     $ roadmap_complete("day_tomas_nyra_28" if kd_tomas_verdict == "nyra" else "day_28_0_1_1_0_1")
     call end_day("29", sleeping=True) from _call_kdtomas_23
     jump _29_0_1_1_0_1_REVEIL
 
+label kd_tomas_search_observation:
+    scene bg_observation at adaptive_fullscreen with dissolve
+    $ showGroup([("kael", "reflexion", 0.35), ("noam", "neutre", 0.69)])
+    noam reflexion "T'as vu Nyra aujourd'hui ?"
+    kael neutre "Non. Je pensais qu'elle était avec toi ou aux archives."
+    noam fatigue "Je lui ai écrit. Elle répond pas."
+    kael raison "Elle m'avait demandé où était rangé le manuel de l'équipement du sas il y a quelques jours. Je lui ai dit de regarder dans le catalogue. Elle était peut-être en train de préparer ses affaires."
+    noam reflexion "Pourquoi le sas ?"
+    kael neutre "Elle posait des questions sur les équipements qu'on emportera dans la navette. J'en sais pas plus."
+    "Je regarde son pupitre. Il est vide."
+    $ hideGroup()
+    return
+
+label kd_tomas_search_archive:
+    scene bg_archive at adaptive_fullscreen with dissolve
+    $ showGroup([("julian", "reflexion", 0.35), ("noam", "inquiet", 0.70)])
+    julian reflexion "Nyra ? Non. Je suis ici depuis midi."
+    noam fatigue "Elle n'a pas répondu à mes messages."
+    julian determine "Elle a peut-être juste besoin d'être seule. Ça t'est pas arrivé depuis qu'on est ici ?"
+    noam neutre "Si. Enfin, elle m'avait dit qu'on se reverrait."
+    julian fatigue "Bon, je te préviens si je la vois. Tu me rends le dossier bleu si tu passes devant la cafétéria ? Je l'ai laissé sur une table."
+    noam reflexion "Quel dossier bleu ?"
+    julian agace "Le mien. Y a mon nom dessus. Si tu le trouves, prends-le."
+    "Il retourne à ses documents. Je vérifie mes messages avant de sortir."
+    $ hideGroup()
+    return
+
+label kd_tomas_search_medical:
+    scene infirmerie2 at adaptive_fullscreen with dissolve
+    $ showGroup([("iris", "fatigue", 0.35), ("noam", "inquiet", 0.70)])
+    noam reflexion "Nyra est pas passée par ici ?"
+    iris neutre "Pas devant moi. Tu veux que j'aille voir avec toi ?"
+    noam fatigue "Non, je vais finir de chercher. Elle va peut-être venir manger."
+    iris raison "Si tu n'as aucune nouvelle ce soir, tu viens me voir. Après ce qui s'est passé avec Tomas, je préfère qu'on vérifie."
+    noam raison "D'accord."
+    "Iris me demande de ne pas toucher à une boîte posée sur le bureau. J'étais justement en train de la pousser pour m'appuyer."
+    $ hideGroup()
+    return
+
+# J29 B : le cadavre remet en cause le procès ; la relecture établit la manipulation.
 label _29_0_1_1_0_1_TOMAS_NEW:
     $ current_day = 29
     $ day_id = 29
@@ -1139,173 +1456,391 @@ label _29_0_1_1_0_1_TOMAS_NEW:
     $ roadmap_set_current("day_tomas_nyra_29" if kd_tomas_verdict == "nyra" else "day_29_0_1_1_0_1")
     if kd_tomas_verdict == "nyra":
         jump _29_0_1_1_0_1_TOMAS_ASSAULT
+    scene bg_chambre at adaptive_fullscreen with dissolve
+    "J'ai dormi par périodes de quelques minutes. Je n'arrête pas de revoir la salle d'observation et la chambre de Nyra. Les deux souvenirs sont très nets."
+    "Iris m'a demandé de venir au Conclave dès que je serai prêt. Je m'habille sans prendre de petit-déjeuner."
     scene bg_conclave at adaptive_fullscreen with dissolve
     play music "music/bgm_tense_meeting.mp3" fadein 0.7
-    $ showGroup([("julian", "fatigue", 0.08), ("ryn", "colere", 0.19), ("elen", "triste", 0.30), ("iris", "inquiet", 0.41), ("noam", "fatigue", 0.52), ("kael", "reflexion", 0.63), ("lysa", "inquiet", 0.74), ("elias", "fatigue", 0.85), ("mara", "fatigue", 0.94)])
-    iris raison "Je ne peux pas donner une heure exacte. Mais le corps était déjà mort avant notre réunion."
-    julian surpris "C'est impossible. Elle était à côté de moi !"
-    elen inquiet "Elle m'a aidée à chercher Tomas..."
-    ryn colere "Et Sael ? Vous avez oublié Sael ?"
-    noam fatigue "On va la libérer."
-    julian reflexion "On n'a toujours pas compris ce qui s'est passé."
-    noam colere "Justement ! On ne peut plus prétendre que le procès était fiable !"
-    ryn colere "Fallait y penser avant de l'enfermer !"
-    "Je ne trouve rien à lui répondre."
-    mara fatigue "On est tous restés assis quand on l'a fait enfermer. Arrêtez de lui mettre ça sur le dos à lui tout seul."
-    julian inquiet "Et pour Tomas ? On va dire quoi à sa famille ?"
-    elen triste "On va dire qu'on sait pas. On sait rien."
-    iris raison "Il faut arrêter de faire comme si on pouvait rendre un verdict sans comprendre ce qui s'est passé."
-    noam fatigue "Kael, on peut ouvrir sa chambre ?"
-    kael neutre "Oui. Je viens avec vous."
+    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_endpolish_8
+    $ showGroup([("julian", "fatigue", 0.08), ("ryn", "agace", 0.19), ("elen", "triste", 0.30), ("iris", "inquiet", 0.41), ("noam", "fatigue", 0.52), ("kael", "reflexion", 0.63), ("lysa", "inquiet", 0.74), ("elias", "fatigue", 0.85), ("mara", "fatigue", 0.94)])
+    iris raison "J'ai revérifié ce matin. Je ne peux pas vous donner une heure exacte. Mais d'après l'état du corps, Nyra était déjà morte avant notre réunion du jour vingt-six."
+    julian surpris "Non, attends. Avant la réunion ?"
+    elen peur "Elle était à côté de moi. Elle m'a parlé quand on a découvert Tomas."
+    elias inquiet "Je l'ai vue hier, moi... enfin, avant-hier. Elle m'a rendu un câble."
+    ryn colere "On va peut-être arrêter de faire comme si Sael était pas toujours enfermée ?"
+    julian reflexion "Je sais. On en parle."
+    ryn colere "Non, on n'en parle pas ! Vous êtes tous en train de discuter pendant qu'elle attend dans cette chambre depuis trois jours !"
+    mara agace "Ryn, on vient d'apprendre que Nyra est morte. Tu peux nous laisser deux minutes ?"
+    ryn colere "Elle aussi elle avait droit à deux minutes avant que vous l'enfermiez !"
+    noam raison "Il faut revoir le verdict. Maintenant."
+    iris raison "Je suis d'accord. On n'a plus de raison de considérer les dépositions comme fiables. Ça ne signifie pas que le décès de Nyra prouve quoi que ce soit sur Sael."
+    kael reflexion "J'ai encore le compte rendu du procès. Je vais afficher la partie sur le matériel."
+    "Je fais défiler le document. Je m'arrête sur une phrase de Nyra et je la relis plusieurs fois."
+    stop music fadeout 0.4
+    $ close_up("noam")
+    "Le repère blanc ne change rien à la provenance du récipient."
+    "Je rouvre l'annexe que Kael m'avait envoyée avant la réunion."
+    noam inquiet "Kael. T'avais envoyé le rapport complet à tout le monde, finalement ?"
+    kael raison "Non. Pourquoi ?"
+    noam raison "Le repère blanc. Regarde ce que Nyra a dit."
+    lysa surpris "Attends, fais voir."
+    "Je tourne la tablette vers elle. Elle fait défiler la page jusqu'à la photo publique."
+    lysa inquiet "Ah, putain... On l'avait pas mis dedans."
+    elias reflexion "C'est quoi, ce repère ?"
+    kael raison "Un trait sous le récipient. Il n'y avait que nous et Iris qui le connaissions."
+    call reactions([("elen", "surpris"), ("ryn", "colere"), ("julian", "inquiet")]) from _call_kdtomas_endpolish_9
+    noam fatigue "Elle le savait déjà quand elle nous a parlé. J'ai vu la phrase et j'ai rien dit."
+    julian inquiet "Donc elle avait vu le récipient avant qu'on le découvre ?"
+    iris raison "C'est ce que ça suggère. Kael, est-ce qu'on peut revoir le registre de matériel complet ?"
+    "Elias cherche la demande originale. Il fait défiler les champs du document, puis se penche au-dessus de la console."
+    elias surpris "Il y a un deuxième nom. Celui de la personne qui a reçu le récipient."
+    ryn colere "Et ?"
+    elias inquiet "Nyra."
+    play music "music/bgm_cold_metadata.mp3" fadein 0.6
+    $ investigation_add("j29_trial_relecture")
+    $ investigation_add("j29_trial_cession", notify=False)
+    $ investigation_add("j26_trial_scelle", notify=False)
+    $ investigation_add("j28_trial_nyra_corps", notify=False)
+    $ kd_tomas_b_reopened = True
+    elen peur "Non... Elle me disait qu'on allait trouver qui avait fait ça."
+    noam fatigue "Je lui ai laissé reprendre toutes mes notes."
+    ryn colere "Vous avez entendu ? Maintenant, vous ouvrez cette putain de porte."
+    julian fatigue "Oui. On va l'ouvrir."
+    "Il se lève. Ryn ne lui laisse pas le temps de finir de ranger sa tablette."
     $ hideGroup()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    $ showGroup([("ryn", "agace", 0.20), ("sael", "fatigue", 0.48), ("noam", "inquiet", 0.76)])
-    "Ryn serre Sael dans ses bras. Elle reste d'abord immobile, puis lui demande de la lâcher."
-    noam fatigue "Sael... Je suis désolé."
-    sael neutre "Je sais que tu l'es. Mais j'ai besoin d'être seule."
-    ryn agace "T'as entendu."
+    $ showGroup([("ryn", "agace", 0.12), ("kael", "fatigue", 0.31), ("sael", "fatigue", 0.51), ("julian", "inquiet", 0.70), ("noam", "inquiet", 0.88)])
+    "Kael déverrouille sa chambre. Ryn passe devant nous et serre Sael dans ses bras. Elle lui demande de ne pas l'étouffer."
+    sael fatigue "Qu'est-ce qui se passe ?"
+    ryn inquiet "Ils ont retrouvé un autre document. Ils se sont trompés. Tu peux sortir."
+    sael reflexion "Un autre document ?"
+    noam fatigue "Le registre complet. C'est Nyra qui a réceptionné le matériel. Et... On a retrouvé Nyra dans sa chambre hier soir."
+    sael inquiet "Quoi ?"
+    julian fatigue "Elle est morte. Iris dit que ça remonte à plusieurs jours."
+    "Sael reste immobile. Ryn lui prend sa tablette et le sac qu'elle tenait."
+    sael raison "Attendez. Vous êtes en train de me dire que la personne qui m'a fait accuser était déjà morte ?"
+    noam inquiet "On comprend pas ce qui s'est passé. Mais on sait qu'on a eu tort de t'enfermer."
+    sael fatigue "Je vous avais demandé de consulter ce document."
+    julian fatigue "Je sais."
+    sael colere "Je vous l'avais demandé !"
+    "Julian baisse la tête. Kael nous fait signe de nous écarter pour qu'elle puisse sortir."
+    noam fatigue "Sael, je suis vraiment désolé."
+    sael raison "Je veux aller dans ma chambre et prendre une douche. Laissez-moi tranquille pour l'instant."
+    ryn agace "Vous avez entendu."
     $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_sas at adaptive_fullscreen with dissolve
     $ showGroup([("kael", "inquiet", 0.31), ("noam", "inquiet", 0.70)])
-    kael raison "Il manque une tenue spatiale. Je n'ai pas retrouvé de trace exploitable du départ."
+    kael raison "J'ai vérifié l'inventaire. Il manque une tenue spatiale."
     $ investigation_add("j29_trial_tenue")
-    noam inquiet "Donc quelqu'un est sorti ?"
-    kael fatigue "C'est possible. Je ne peux pas te dire qui ni comment cette personne aurait quitté la station."
-    "Je lui demande de montrer l'inventaire à Iris. Personne ne prononce le nom de Nyra."
+    noam inquiet "Depuis quand ?"
+    kael reflexion "Le dernier contrôle complet remonte à quelques jours. Elias n'a pas de relevé fiable pour dater une sortie. Je ne peux pas te dire qui l'a prise."
+    noam raison "Mais si quelqu'un sort avec ça, il va où ? Il peut pas rentrer sur Terre comme ça."
+    kael fatigue "Je sais. Et je ne vais pas te dire qu'une combinaison explique ce qu'on a vu dans la chambre."
+    "Je regarde les portes. Kael me demande de ne pas les toucher."
+    noam inquiet "Tu crois qu'elle est encore dehors ?"
+    kael inquiet "Noam, j'aimerais avoir une réponse à te donner. Je n'en ai pas."
     $ hideGroup()
     scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    kami "Vos accusations concernent des événements que je ne suis pas en mesure de confirmer. Le départ est maintenu."
+    kami "J'ai reçu votre demande de renseignements. Je ne suis pas en mesure de confirmer les événements dont vous me parlez."
+    $ bc_show("noam", "colere")
+    noam colere "On a trouvé son corps ! Tu veux qu'on te l'apporte ?"
+    $ bc_hide()
+    kami "Ce n'est pas nécessaire. Le départ est maintenu."
+    $ bc_show("kael", "inquiet")
+    kael raison "Et la tenue manquante ? Est-ce qu'il y a eu une sortie ?"
+    $ bc_hide()
+    kami "Je n'ai pas de réponse à vous communiquer."
     hide screen kami_broadcast_ui
     scene bg_repos at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "inquiet", 0.32), ("noam", "fatigue", 0.68)])
-    lysa inquiet "On lui a parlé. On lui a fait confiance. Si on avait pas ouvert cette porte..."
-    noam fatigue "On ne l'aurait jamais su."
-    lysa neutre "Ouais."
-    "Je la regarde. Pendant une seconde, je me demande pourquoi elle détourne les yeux. J'ai honte de cette pensée."
+    lysa inquiet "Tu crois qu'on aurait vu la différence si on avait passé plus de temps avec elle ?"
+    noam fatigue "J'en sais rien. Elle me parlait comme d'habitude. On a même discuté de Juliette."
+    lysa raison "Elle connaissait Juliette ?"
+    noam reflexion "Je lui en avais déjà parlé. C'est ça qui me fout la trouille."
+    "Lysa pose sa tablette entre nous."
+    lysa fatigue "J'ai essayé de me rappeler toutes les discussions qu'on a eues. Elle m'a rendu des affaires, elle a répondu à des trucs dont on avait parlé avant. J'arrive pas à trouver un moment où j'aurais dû me dire qu'il y avait un problème."
+    noam inquiet "Et si on avait pas ouvert la porte ?"
+    lysa neutre "On l'aurait jamais su."
+    pause 0.7
+    "Je regarde Lysa. Je me demande si elle a toujours tenu sa tablette de cette façon. Je me sens complètement con."
+    lysa inquiet "Qu'est-ce qu'il y a ?"
+    noam fatigue "Rien. J'ai pas dormi."
+    lysa raison "Viens manger un truc. T'as pas pris de petit-déjeuner."
     $ hideGroup()
     $ current_period = "Soir"
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("elen", "triste", 0.23), ("sael", "fatigue", 0.49), ("noam", "inquiet", 0.75)])
-    "Sael s'apprête à partir quand Elen lui demande d'attendre."
+    "Sael a pris un plateau. Elen hésite à s'asseoir, puis lui demande si la place est libre."
+    sael neutre "Oui."
     elen fatigue "Je sais que ça change rien. Mais je suis désolée."
     sael fatigue "Je sais, Elen."
-    elen inquiet "Je voulais tellement savoir qui avait tué Tomas..."
-    sael raison "Moi aussi. C'est pour ça que ça m'a fait aussi mal."
-    noam fatigue "Je vais transmettre les documents. Au moins, ils auront les originaux."
-    sael neutre "Fais-le. Mais ne dis pas que tu as trouvé le coupable. On ne sait toujours pas."
-    "Elle prend son plateau et s'éloigne. Elen a les yeux rouges. Je ne lui demande pas si elle va bien."
+    elen triste "Je voulais tellement savoir qui avait tué Tomas. Je pensais que si on trouvait la personne, j'arriverais à arrêter d'y penser."
+    sael raison "Moi aussi, je voulais le savoir."
+    "Elen commence à pleurer. Sael lui tend une serviette sans rien ajouter."
+    noam fatigue "Je vais transmettre les documents. Les originaux et la rectification du verdict."
+    sael raison "Fais-le. Mais ne dis pas que tu as établi toute la vérité. On ne sait toujours pas qui était dans cette salle avec nous."
+    elen inquiet "Tu veux que je t'aide à préparer les affaires de Tomas ?"
+    sael fatigue "Oui. Après le repas."
+    "Elles se remettent à manger. Je ne leur demande rien."
     $ hideGroup()
     jump _29_0_1_1_0_1_TOMAS_END_DAY
 
+# J29 A : crise jouable en trois visites, sans timer ni nouvelle bifurcation de fin.
 label _29_0_1_1_0_1_TOMAS_ASSAULT:
+    hide screen kd_tomas_search_hint
+    $ kd_tomas_crisis_checked = []
+    $ kd_tomas_pressure = 1
+    $ kd_tomas_all_evacuated = False
+    $ kd_tomas_release = False
+    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    play music "music/bgm_calm_not_peace.mp3" fadein 0.5
+    $ showGroup([("kael", "fatigue", 0.22), ("elias", "neutre", 0.49), ("noam", "neutre", 0.77)])
+    elias raison "J'ai récupéré l'accès à une partie de l'observation ce matin. Kami a laissé les consoles en lecture seule."
+    kael reflexion "Enfin. Je vais aller voir ça."
+    noam fatigue "T'as mangé au moins ?"
+    kael neutre "Je prends ça avec moi."
+    elias agace "Non, tu vas encore laisser ton café sur la console. Bois-le ici."
+    "Kael lève sa tasse. Un bruit sourd traverse le plafond et le verre d'Elias tombe sur la table."
+    play sound "audio/sfx_thud.mp3"
+    with hpunch
+    kael surpris "Qu'est-ce que c'était ?"
+    pause 0.6
+    play sound "audio/sfx_kami_alert.wav"
+    $ hideGroup()
+    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    show screen kami_broadcast_ui
+    kami "Un incident extérieur est en cours. Les déplacements dans les zones proches des hublots sont provisoirement déconseillés."
+    hide screen kami_broadcast_ui
+    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ showGroup([("kael", "inquiet", 0.22), ("elias", "surpris", 0.49), ("noam", "inquiet", 0.77)])
+    kael raison "Elias, viens avec moi. Noam, reste ici."
+    noam inquiet "Attends, je viens aussi."
+    elias inquiet "On devrait peut-être écouter Kami pour une fois..."
+    kael raison "Je veux savoir ce qui se passe. On regardera les consoles, pas les hublots."
+    $ hideGroup()
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.5
+    play music "music/bgm_tense_meeting.mp3" fadein 0.4
     $ showGroup([("kael", "inquiet", 0.24), ("elias", "surpris", 0.49), ("noam", "inquiet", 0.77)])
-    kael inquiet "Regardez l'écran. Les contacts apparaissent partout."
+    "Les moniteurs affichent plusieurs contacts extérieurs. Certains disparaissent au moment où Kael essaie de les sélectionner."
     elias surpris "C'est des vaisseaux ?"
-    "Une lumière traverse le hublot. L'image du relevé devient blanche."
+    kael raison "Il y en a plusieurs. Je ne peux pas identifier leurs trajectoires, les relevés sont incomplets."
+    noam inquiet "Mais ils viennent vers nous ?"
+    "Une lumière traverse le hublot. Je ferme les yeux par réflexe."
+    play sound "audio/sfx_laser_canon.mp3"
     with hpunch
     $ hideGroup()
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    kami "Intrusion extérieure. Éloignez-vous des hublots. Mes installations orbitales prennent en charge l'interception."
+    kami "Intrusion extérieure. Éloignez-vous immédiatement des hublots. Mes installations orbitales prennent en charge l'interception."
+    $ bc_show("kael", "inquiet")
+    kael raison "Kami, il y a des appareils dans notre secteur. Ils essaient de nous joindre ?"
+    $ bc_hide()
+    kami "Vous n'avez pas à intervenir. Quittez la salle."
     hide screen kami_broadcast_ui
     scene bg_observation at adaptive_fullscreen with dissolve
     show screen kd_tomas_alarm_overlay
-    play sound "audio/sfx_metal_creak.mp3"
-    "Les alarmes couvrent la voix de Kael. Sur le moniteur, la flotte se confond avec des nuages d'interférences. Les tirs de Kami n'arrêtent pas sa progression."
-    call impact_fx("critical") from _call_kdtomas_24
+    play sound "audio/sfx_static.mp3"
+    $ showGroup([("kael", "inquiet", 0.24), ("elias", "surpris", 0.49), ("noam", "inquiet", 0.77)])
+    "Sur l'écran, les appareils se confondent avec d'immenses zones d'interférence. Kami tire depuis d'autres installations orbitales. Les contacts continuent d'approcher."
+    elias peur "Ils arrivent toujours !"
+    kael colere "Noam, Elias, on sort !"
+    call impact_fx("hard", direction="left") from _call_kdtomas_endpolish_10
     with vpunch
-    $ showGroup([("kael", "inquiet", 0.35), ("noam", "inquiet", 0.70)])
-    kael colere "Noam ! Sors de là !"
+    "La secousse me fait perdre l'équilibre. Kael me retient par le bras."
     $ hideGroup()
     scene couloir_maintenance at adaptive_fullscreen with dissolve
-    "Une porte coupe automatiquement le couloir. De l'autre côté, une alarme de pression se déclenche."
-    "La tablette signale une perte de contact avec plusieurs salles. Je cherche où aller."
-    call screen kd_tomas_emergency_map
-    if _return == "medical":
-        scene infirmerie2 at adaptive_fullscreen with dissolve
-        $ showGroup([("iris", "inquiet", 0.22), ("elen", "triste", 0.48), ("noam", "inquiet", 0.76)])
-        iris colere "Je peux pas rester ici ! Elen, prends ce sac, on rejoint les autres !"
-        elen inquiet "Qu'est-ce qu'ils veulent ?!"
-        noam raison "J'en sais rien. Il faut quitter cette section."
-        $ hideGroup()
-    scene couloir_maintenance at adaptive_fullscreen with dissolve
+    play sound "audio/sfx_metal_creak.mp3"
+    "Les portes de sécurité se ferment les unes après les autres. La tablette affiche un avertissement de pression dans une section voisine."
+    $ showGroup([("kael", "inquiet", 0.35), ("noam", "inquiet", 0.70)])
+    kael raison "Ne retourne pas dans l'observation. Je vais vérifier où sont les autres."
+    noam inquiet "Je viens avec toi."
+    kael colere "Non, il faut qu'on se répartisse pour les retrouver. Je vais appeler Julian. Essaie de joindre Iris, Lysa et Sael. On se retrouve quand on aura tout le monde."
+    noam raison "OK. Tu me préviens si les portes se ferment."
+    "Kael repart. Je ne sais pas où Elias est passé ; sa tablette indique qu'il a rejoint la cafétéria."
+    $ hideGroup()
+    $ current_period = "Après-midi"
+    $ kd_tomas_pressure = 2
+    "J'ouvre le dernier état des salles que ma tablette a réussi à recevoir. Certaines informations sont déjà périmées."
+    while len(kd_tomas_crisis_checked) < 3:
+        call screen kd_tomas_emergency_map(kd_tomas_crisis_checked)
+        if _return == "medical" and "medical" not in kd_tomas_crisis_checked:
+            call kd_tomas_crisis_medical from _call_kdtomas_endpolish_11
+            $ kd_tomas_crisis_checked = kd_tomas_crisis_checked + ["medical"]
+        elif _return == "common" and "common" not in kd_tomas_crisis_checked:
+            call kd_tomas_crisis_common from _call_kdtomas_endpolish_12
+            $ kd_tomas_crisis_checked = kd_tomas_crisis_checked + ["common"]
+        elif _return == "cafeteria" and "cafeteria" not in kd_tomas_crisis_checked:
+            call kd_tomas_crisis_cafeteria from _call_kdtomas_endpolish_13
+            $ kd_tomas_crisis_checked = kd_tomas_crisis_checked + ["cafeteria"]
+    call screen kd_tomas_emergency_map(kd_tomas_crisis_checked)
+    $ kd_tomas_pressure = 3
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    play sound "audio/sfx_metal_creak.mp3"
+    "Des voix inconnues résonnent à l'autre bout du couloir. Deux personnes armées demandent aux représentants de se diriger vers le secteur encore accessible. Je n'arrive pas à voir leurs visages."
+    "???" "Ne restez pas ici. On va vous faire sortir."
+    "Quelqu'un crie plus loin. Je recule quand une des silhouettes se tourne vers moi."
+    $ showGroup([("julian", "colere", 0.20), ("elen", "peur", 0.47), ("noam", "inquiet", 0.76)])
+    julian colere "Noam ! Viens !"
+    elen peur "Ils veulent nous emmener. Iris a essayé de leur demander où, mais ils répondent pas."
+    noam inquiet "Et Kael ?"
+    julian determine "Il est avec Elias. Je sais pas combien de temps on pourra rester là. Les portes ont commencé à se fermer dans les dortoirs."
+    "Un coup résonne derrière la porte de la chambre de Kael."
+    nyra "Noam ? Ouvre-moi !"
+    elen surpris "Non..."
+    "Elle recule. Julian regarde la porte, puis le couloir."
+    nyra "Je sais ce qui se passe. Si tu m'ouvres, je peux faire en sorte qu'on sorte tous d'ici."
+    noam inquiet "Comment ça, tu sais ce qui se passe ?"
+    nyra "On n'a pas le temps. Ouvre la porte."
+    julian agace "Qu'est-ce qu'on fait ?"
+    elen colere "On la laisse là !"
+    noam inquiet "Elen, si la station lâche, elle va mourir."
+    elen colere "Elle a tué Tomas ! C'est elle qui l'a dit ! Vous étiez là !"
+    call reactions([("elen", "colere"), ("julian", "inquiet"), ("noam", "inquiet")]) from _call_kdtomas_endpolish_14
+    nyra "Elen, je t'entends. Je ne vais pas te demander de me pardonner. Mais il faut qu'on parte."
+    elen colere "Tais-toi !"
+    "Julian prend Elen par le bras. Elle le repousse."
+    julian determine "Noam, Kael nous a laissé l'autorisation de secours pour la chambre. Je dois rejoindre Iris. Je peux pas rester ici."
+    elen peur "Noam, s'il te plaît..."
+    "Une nouvelle alarme retentit. La tablette perd le dernier état des salles."
+    play sound "audio/sfx_kami_alert.wav"
+    with vpunch
+    jump _29_0_1_1_0_1_TOMAS_RELEASE_CHOICE
+
+label kd_tomas_crisis_medical:
+    scene infirmerie2 at adaptive_fullscreen with dissolve
     play sound "audio/sfx_metal_clank.mp3"
-    "Je retrouve Elias et Mara devant une porte qui refuse de s'ouvrir."
-    $ showGroup([("elias", "inquiet", 0.25), ("mara", "agace", 0.49), ("noam", "inquiet", 0.76)])
-    mara colere "Elias, laisse tomber !"
-    elias inquiet "Mais le couloir est fermé de l'autre côté aussi !"
-    noam colere "Venez avec moi ! La tablette dit qu'on peut encore accéder aux dortoirs."
-    mara raison "Et ceux qui sont restés dans les salles fermées ?"
-    elias fatigue "Kael est en train de faire le tour. Je lui ai envoyé les derniers emplacements."
-    "Une seconde secousse traverse le sol. Elias lâche son outil. Mara le tire vers elle."
-    call impact_fx("critical") from _call_kdtomas_25
+    $ showGroup([("iris", "inquiet", 0.22), ("elen", "peur", 0.48), ("noam", "inquiet", 0.76)])
+    iris colere "Noam, prends ce sac. Non, pas celui-là, celui qui est ouvert."
+    noam inquiet "Qu'est-ce qu'il y a dedans ?"
+    iris raison "De quoi m'occuper des blessés. Je ne vais pas prendre toute l'infirmerie. Elen, tu peux marcher ?"
+    elen inquiet "Oui, mais... Tomas. On ne va pas le laisser ici ?"
+    "Iris s'arrête. Elle regarde la porte de la pièce où ses affaires ont été rassemblées."
+    iris fatigue "Je vais demander à Kael si on peut le déplacer sans mettre quelqu'un en danger. Je te promets pas qu'on pourra."
+    elen peur "Il était censé rentrer avec nous."
+    noam inquiet "Elen, viens. On va retrouver les autres."
+    call impact_fx("light", direction="right") from _call_kdtomas_endpolish_15
+    iris colere "Éloignez-vous du meuble ! Noam, aide-la."
+    "Elen laisse son sac tomber et je le ramasse. Iris nous fait sortir."
     $ hideGroup()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    "Des voix inconnues résonnent à l'autre bout du couloir. Je vois deux silhouettes en tenue de protection, armes à la main. Elles font signe aux représentants de se diriger vers un secteur encore accessible."
-    "Je recule. Julian me pousse contre le mur pour éviter la foule."
-    "???" "Par ici ! On évacue ! Ne restez pas dans le couloir !"
-    "Quelqu'un essaie de leur demander ce qu'ils veulent. La personne armée lui fait signe d'avancer sans répondre."
-    $ showGroup([("julian", "colere", 0.31), ("noam", "inquiet", 0.70)])
-    julian colere "Bouge ! On peut pas rester ici !"
-    noam inquiet "Et Nyra ? Elle est encore enfermée !"
-    julian raison "Kael est allé chercher les autres. Je sais pas où il est !"
-    "La porte de la chambre surveillée reste verrouillée. J'entends Nyra frapper de l'intérieur."
+    $ showGroup([("iris", "inquiet", 0.35), ("noam", "inquiet", 0.70)])
+    iris raison "Je prends Elen avec moi. Retrouve les autres et ne retourne pas dans les secteurs fermés."
+    noam raison "D'accord. Je vous rejoins."
     $ hideGroup()
-    nyra "Noam ?! Ouvre-moi !"
-    noam "Qu'est-ce que tu sais ?!"
-    nyra "Je peux nous sortir d'ici. Mais pas si je reste enfermée !"
-    jump _29_0_1_1_0_1_TOMAS_RELEASE_CHOICE
+    return
+
+label kd_tomas_crisis_common:
+    scene bg_repos at adaptive_fullscreen with dissolve
+    $ showGroup([("ryn", "colere", 0.21), ("sael", "inquiet", 0.48), ("noam", "inquiet", 0.76)])
+    ryn colere "Putain, Noam, tu sais ce qui se passe ?"
+    noam inquiet "Il y a des vaisseaux dehors. Kami essaie de les arrêter. Elle nous a dit de quitter les salles proches des hublots."
+    sael raison "Ryn, j'ai besoin que tu te calmes. Donne-moi la tablette."
+    ryn agace "Elle capte plus rien !"
+    sael raison "Je vois bien. Donne-la-moi quand même."
+    "Sael lit l'alerte enregistrée avant la coupure. Ryn se relève quand une vibration fait trembler le sol."
+    play sound "audio/sfx_metal_creak.mp3"
+    with hpunch
+    ryn inquiet "Sael, on bouge."
+    sael raison "Oui. Noam, tu as vu Iris ?"
+    if "medical" in kd_tomas_crisis_checked:
+        noam raison "Elle est avec Elen, elles sont sorties de l'infirmerie."
+    else:
+        noam inquiet "Pas encore. Je vais essayer de la retrouver."
+    sael raison "Je vais rejoindre les dortoirs avec Ryn. Je lui ai dit de ne pas courir tout seul, mais il faut le lui répéter."
+    ryn colere "Je suis là, putain !"
+    "Ils partent ensemble. Sael me fait signe de ne pas rester dans la salle."
+    $ hideGroup()
+    return
+
+label kd_tomas_crisis_cafeteria:
+    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ showGroup([("elias", "inquiet", 0.13), ("mara", "agace", 0.36), ("lysa", "inquiet", 0.60), ("noam", "inquiet", 0.84)])
+    "Une partie des plateaux est tombée au sol. Elias est accroupi derrière le comptoir avec Mara."
+    noam inquiet "Elias ! Je te cherchais !"
+    elias peur "Je voulais sortir par l'autre côté. La porte s'est fermée."
+    mara colere "Et depuis, il essaie de récupérer ses outils. Elias, laisse-les là."
+    elias inquiet "J'en ai peut-être besoin pour les portes !"
+    lysa raison "Si on se fait écraser ici, tes outils vont pas servir à grand-chose."
+    noam raison "Kael cherche les autres. Vous pouvez rejoindre les dortoirs ?"
+    mara raison "Oui. Viens, Elias."
+    "Un fracas nous fait tous nous baisser. Lysa me prend le poignet."
+    play sound "audio/sfx_metal_clank.mp3"
+    call impact_fx("hard", direction="right") from _call_kdtomas_endpolish_16
+    lysa inquiet "Noam, t'es blessé ?"
+    noam fatigue "Non. Je crois pas."
+    mara colere "On se casse. Maintenant."
+    "Elias abandonne sa caisse. Mara le tire vers la sortie, puis attend Lysa."
+    lysa raison "On se rejoint là-bas. Et arrête de courir sans regarder où tu vas."
+    $ hideGroup()
+    return
 
 label _29_0_1_1_0_1_TOMAS_RELEASE_CHOICE:
     menu (screen="critical_choice", noam_expr="hesitation"):
-        "D'accord. Je te libère, mais tu aides les autres.":
+        "Elen, désolé. Je ne peux pas la laisser mourir ici.":
             $ kd_tomas_release = True
             $ roadmap_unlock("critical_choice_tomas_release")
             $ roadmap_complete("critical_choice_tomas_release")
-            "Je prends le temps d'appeler Kael. Il me confirme que la chambre peut être ouverte avec l'autorisation de secours. La porte se déverrouille."
-            $ showGroup([("nyra", "neutre", 0.34), ("noam", "inquiet", 0.70)])
-            nyra raison "Merci. Reste avec moi. On va récupérer tout le monde."
-        "Non. Tu nous as déjà menti. Je ne peux pas te faire confiance.":
+            elen colere "Noam !"
+            noam inquiet "Je vais pas la laisser enfermée alors que tout est en train de lâcher."
+            "Je fais valider l'ouverture de secours. Elen détourne le visage quand Nyra sort."
+            $ showGroup([("nyra", "neutre", 0.18), ("elen", "peur", 0.48), ("noam", "inquiet", 0.78)])
+            nyra raison "Merci. On va récupérer tout le monde."
+            elen colere "Ne me parle pas !"
+            nyra neutre "D'accord."
+            "Nyra ne cherche pas à la toucher. Elle nous demande seulement de rester ensemble."
+        "Non, Nyra. On trouvera un autre moyen de sortir.":
             $ kd_tomas_release = False
             $ roadmap_unlock("critical_choice_tomas_release")
             $ roadmap_complete("critical_choice_tomas_release")
-            nyra colere "Noam ! Tu ne comprends pas ce qui se passe !"
-            noam inquiet "Je vais chercher les autres. Kael reviendra pour toi."
-            "Je m'éloigne. Derrière moi, Nyra continue de frapper."
+            noam inquiet "Je vais trouver Kael. On va organiser l'évacuation, mais je ne te libérerai pas sur ta seule parole."
+            nyra colere "Noam, attends ! Tu ne comprends pas ce qui se passe !"
+            elen peur "Viens, s'il te plaît."
+            "Je m'éloigne avec Elen. Derrière nous, Nyra frappe encore à la porte."
     $ hideGroup()
+    $ current_period = "Soir"
     scene bg_sas at adaptive_fullscreen with dissolve
-    "Les assaillants ont rassemblé les représentants. L'un d'eux répète que la station n'est plus sûre et que nous devons embarquer."
+    "Les assaillants ont rassemblé les représentants. Ils répètent que le Conclave risque de devenir inhabitable et que nous devons embarquer."
     $ showGroup([("iris", "inquiet", 0.10), ("elen", "peur", 0.30), ("julian", "agace", 0.50), ("kael", "inquiet", 0.70), ("noam", "inquiet", 0.90)])
     iris colere "Vous nous emmenez où ?!"
-    "???" "À bord. Si vous restez là, vous risquez de mourir. On vous expliquera après."
-    kael inquiet "Noam, j'ai vu l'état des relevés. On ne peut pas attendre ici."
-    julian colere "Et les autres ? Il manque encore des gens !"
-    "???" "Ils embarquent de l'autre côté. On vérifie les listes."
+    "???" "À bord. On vous expliquera après."
+    kael inquiet "Noam, j'ai vu l'état des relevés. Je ne crois pas qu'on puisse attendre notre navette."
+    julian colere "Il manque des gens ! Elias ? Mara ?"
+    "???" "Ils sont déjà pris en charge. On a votre liste."
+    julian determine "Je veux vérifier moi-même."
+    "???" "Vous pourrez vérifier dès que vous serez en sécurité."
     if kd_tomas_release:
-        "Nyra se trouve avec ceux qui organisent l'évacuation. Je l'entends leur demander de ne laisser personne derrière."
+        "Nyra se trouve avec ceux qui organisent l'évacuation. Je l'entends demander qu'on vérifie la liste une nouvelle fois. Personne ne lui demande qui elle est."
     else:
-        "Deux personnes arrivent avec Nyra. Elle me regarde un instant, puis se détourne."
-    elen peur "Noam, viens !"
-    "Je reconnais Iris et Elen au milieu du groupe. Julian essaie de compter tout le monde."
+        "Deux personnes arrivent avec Nyra. Elles lui parlent à voix basse. Elle me regarde un instant avant de se détourner."
+    iris fatigue "Elen, reste près de moi."
+    elen peur "Et Tomas ?"
+    "Iris lui tient la main. Je ne l'entends pas répondre à cause de l'alarme."
+    "???" "Il faut embarquer. Les autres sont déjà à bord."
+    play sound "audio/sfx_kami_alert.wav"
+    with vpunch
+    elen peur "Noam !"
+    "Je tends la main vers elle. Une secousse nous projette au sol. Je sens un choc contre ma tête."
     $ hideGroup()
-    elen "Noam !"
-    "Je tends la main vers elle. Une nouvelle secousse nous projette au sol."
-    call impact_fx("critical") from _call_kdtomas_26
-    "Je sens un choc, puis je n'entends plus rien."
+    call impact_fx("hard", direction="left") from _call_kdtomas_endpolish_17
     hide screen kd_tomas_alarm_overlay
-    stop music fadeout 0.2
+    stop music fadeout 0.3
+    stop sound fadeout 0.2
     scene black with fade
     pause 1.0
+    # Tous les représentants encore vivants sont récupérés ; le transfert est hors champ.
+    $ kd_tomas_all_evacuated = True
+    $ kd_tomas_transport = "pirate" if kd_tomas_release else "keyper"
     jump _29_0_1_1_0_1_TOMAS_END_DAY
 
 label _29_0_1_1_0_1_TOMAS_END_DAY:
+    hide screen kd_tomas_alarm_overlay
+    hide screen kd_tomas_search_hint
     $ current_period = "Nuit"
     $ roadmap_complete("day_tomas_nyra_29" if kd_tomas_verdict == "nyra" else "day_29_0_1_1_0_1")
-    call end_day("30", sleeping=(kd_tomas_verdict != "nyra")) from _call_kdtomas_27
+    # Le réveil du J30 A suit une perte de connaissance, pas une nuit de sommeil.
+    call end_day("30", sleeping=True) from _call_kdtomas_27
     jump _30_0_1_1_0_1_REVEIL
 
 label _30_0_1_1_0_1_TOMAS_NEW:
@@ -1314,6 +1849,7 @@ label _30_0_1_1_0_1_TOMAS_NEW:
     $ current_period = "Matin"
     $ roadmap_set_current("day_tomas_nyra_30" if kd_tomas_verdict == "nyra" else "day_30_0_1_1_0_1")
     hide screen kd_tomas_alarm_overlay
+    hide screen kd_tomas_search_hint
     if kd_tomas_verdict == "nyra":
         if kd_tomas_release:
             jump _30_0_1_1_0_1_PRINCESSE_NEW
@@ -1321,43 +1857,60 @@ label _30_0_1_1_0_1_TOMAS_NEW:
     jump _30_0_1_1_0_1_BOUC_NEW
 
 label _30_0_1_1_0_1_BOUC_NEW:
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_tomas_verdict = "sael"
+    $ kd_tomas_b_reopened = True
+    $ kd_tomas_transport = ""
+    scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    "Je vérifie mes affaires une dernière fois. Le dossier de Tomas est prêt à être transmis. J'y ai ajouté une rectification du verdict et les documents originaux."
+    "J'hésite avant de fermer la tablette. La note sur Nyra est toujours ouverte. Je la range dans mon sac."
+    scene bg_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("sael", "fatigue", 0.22), ("ryn", "neutre", 0.45), ("noam", "inquiet", 0.75)])
-    "Sael a accepté de prendre son petit-déjeuner avec nous. Je ne trouve pas le courage de lui demander comment elle va."
     sael raison "Iris a demandé que les deux corps soient rapatriés. Elle a besoin d'aide pour les documents."
-    noam neutre "Je peux m'en occuper."
-    sael fatigue "Merci."
-    "Ryn ne me regarde pas."
+    noam neutre "Je peux m'en occuper. J'ai déjà préparé la rectification."
+    sael reflexion "Je voudrais une copie avant qu'on parte. Je n'ai pas envie d'arriver sur Terre et de découvrir que quelqu'un a conservé l'ancien compte rendu sans la suite."
+    noam raison "Oui. Je te l'envoie."
+    "Je lui transmets le dossier. Elle le vérifie pendant que Ryn finit de manger."
+    ryn fatigue "T'as pas besoin de le lire maintenant, Sael. On va être en retard."
+    sael raison "Ça va prendre deux minutes."
+    "Ryn se lève pour récupérer son sac. Je l'aide à rapprocher la chaise, mais il la prend sans me regarder."
     $ hideGroup()
     scene bg_observation at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "neutre", 0.35), ("noam", "fatigue", 0.70)])
-    lysa fatigue "Tu veux dire au revoir à la station ?"
-    noam neutre "Non. Je cherchais juste un endroit calme."
-    lysa inquiet "T'as pensé à ce qui se passerait si on avait jamais ouvert cette porte ?"
-    noam fatigue "J'arrête pas d'y penser."
-    lysa raison "On aurait ramené Nyra avec nous. Et on aurait laissé Sael se faire accuser."
-    noam inquiet "Ouais."
-    lysa neutre "Bon. On devrait y aller."
+    lysa fatigue "Je me doutais que tu viendrais ici."
+    noam neutre "Je voulais vérifier un truc."
+    lysa reflexion "Quoi ?"
+    noam inquiet "Hier... enfin, avant-hier, elle était assise là. Je crois que c'était de ce côté."
+    "Je désigne la place où Nyra s'était installée. Lysa regarde la chaise."
+    lysa fatigue "Tu vas pas trouver quelqu'un en regardant son fauteuil, Noam."
+    noam fatigue "Je sais. J'arrive pas à m'en empêcher."
+    lysa raison "On doit partir. Si tu veux, on s'assoit ensemble dans la navette."
+    noam neutre "Ouais. Je veux bien."
+    "Elle me prend mon sac avant que j'aie le temps de protester. On quitte la salle."
     $ hideGroup()
     scene bg_sas at adaptive_fullscreen with dissolve
-    $ showGroup([("julian", "fatigue", 0.18), ("elen", "triste", 0.40), ("lysa", "inquiet", 0.62), ("noam", "fatigue", 0.84)])
-    julian raison "Il manque personne ?"
-    "Il vérifie la liste. Je regarde les visages. Je m'arrête sur Elen, puis Lysa."
+    $ showGroup([("julian", "fatigue", 0.12), ("elen", "triste", 0.31), ("lysa", "inquiet", 0.50), ("iris", "fatigue", 0.69), ("noam", "fatigue", 0.88)])
+    julian determine "On vérifie les noms avant de monter. Ryn et Sael sont déjà là. Kael et Elias vont arriver."
+    elen inquiet "Les affaires de Tomas sont dans la caisse ?"
+    iris raison "Oui. Ses documents aussi. J'ai demandé qu'on nous donne un reçu au départ."
+    "Elen serre la tasse de Tomas contre elle. Julian fait semblant de ne pas la voir."
+    julian fatigue "Tout le monde est là. On peut y aller."
+    "Je regarde les visages. Je m'arrête sur Elen, puis Lysa. Je me rends compte que je cherche quelque chose qui ne devrait pas être visible."
     lysa inquiet "Quoi ?"
     noam fatigue "Rien. Désolé."
     $ hideGroup()
     scene bg_navette at adaptive_fullscreen with dissolve
-    "Iris vient s'asseoir à côté de moi. Elle range sa tablette et me tend une bouteille."
+    "Lysa est installée de l'autre côté du couloir. Iris vient s'asseoir près de moi et me tend une bouteille."
     $ showGroup([("iris", "fatigue", 0.35), ("noam", "inquiet", 0.70)])
     iris neutre "T'as pas dormi, hein ?"
-    noam fatigue "Non."
-    iris raison "Essaie. Je te réveillerai quand on arrivera."
-    "Elle me sourit. Je la regarde un peu trop longtemps."
+    noam fatigue "Non. Je dormirai quand on sera arrivés."
+    iris raison "Tu peux essayer maintenant. Je te réveillerai quand on arrivera."
+    "Elle me sourit. Je la regarde quelques secondes."
     noam inquiet "Iris ?"
     iris reflexion "Quoi ?"
+    "J'ai envie de lui demander quelque chose qu'elle seule pourrait savoir. Je ne trouve même pas quelle question poser."
     noam fatigue "Non... Rien."
-    "Je serre ma bouteille. Je ne ferme pas les yeux."
+    "Je prends la bouteille. Le bruit de la navette couvre les conversations. Je garde les yeux ouverts."
     $ hideGroup()
     $ kd_tomas_ending = "bouc"
     $ roadmap_complete("ending_tomas_bouc")
@@ -1365,27 +1918,67 @@ label _30_0_1_1_0_1_BOUC_NEW:
     return
 
 label _30_0_1_1_0_1_PRINCESSE_NEW:
+    $ kd_tomas_verdict = "nyra"
+    $ kd_tomas_release = True
     scene black
     play music "music/bgm_cold_metadata.mp3" fadein 0.8
-    "Je reprends connaissance en entendant des voix inconnues."
+    "Je reprends connaissance en entendant des voix inconnues. J'ai la tête qui tourne et quelqu'un m'empêche de me relever."
     scene bg_navette at adaptive_fullscreen with dissolve
-    "Ce n'est pas notre navette. Des hommes et des femmes en tenue armée sont regroupés autour de moi."
-    "???" "Il est réveillé. Princesse ?"
-    noam "Où sont les autres ?!"
+    $ blink()
+    "Ce n'est pas notre navette. Des hommes et des femmes armés se tiennent un peu plus loin. Une femme en uniforme me demande de rester assis."
+    "???" "Vous avez pris un coup à la tête. Attendez qu'on vienne vous voir."
+    noam "Où sont mes amis ?!"
+    "???" "À bord. Ne vous levez pas, vous allez tomber."
+    "Je reconnais la voix d'Iris à quelques mètres de moi."
+    $ showGroup([("iris", "fatigue", 0.22), ("kael", "inquiet", 0.48), ("noam", "inquiet", 0.76)])
+    iris raison "Noam ! Assieds-toi. Tu m'entends correctement ?"
+    noam surpris "Iris ?! Elen est où ?"
+    kael raison "Elle est dans la pièce à côté avec Julian. Les autres sont là aussi. J'ai vérifié."
+    iris agace "Tu vas arrêter de te lever alors que je te parle ? J'ai passé des heures à essayer de retrouver tout le monde !"
+    "Elle vérifie mes yeux. Je lui attrape le bras."
+    noam inquiet "Mais on est où ? C'est qui, ces gens ?"
+    kael reflexion "Je sais pas. Ils nous ont fait monter à bord après la dernière secousse. Ils nous ont donné de quoi soigner les blessés."
+    "Un membre d'équipage passe devant nous avec des médicaments. Iris lui demande de les poser près d'elle."
+    "???" "Princesse ! Il est réveillé."
+    $ hideGroup()
+    pause 0.5
     $ showGroup([("nyra", "neutre", 0.35), ("noam", "inquiet", 0.70)])
-    nyra raison "Laissez-nous."
-    "Ils s'écartent immédiatement."
+    nyra raison "Laissez-nous un instant."
+    "Les conversations s'arrêtent. Deux personnes quittent la pièce sans discuter."
     noam surpris "Nyra... C'est toi qui commandes ces gens ?"
     nyra neutre "Oui."
-    noam colere "Elen ? Iris ?! Où sont-ils ?"
-    nyra raison "Tous les représentants ont été évacués. Ils sont à bord, pris en charge."
-    noam inquiet "Le Conclave ?"
-    nyra fatigue "On n'aurait pas pu vous laisser là-bas."
-    noam reflexion "Et maintenant ?"
-    nyra neutre "Vos amis sont évidemment libres de retourner sur Terre. Toi aussi, si c'est ce que tu veux."
-    "Une voix l'appelle de nouveau depuis le couloir. Elle se tourne vers la porte."
+    noam inquiet "C'était toi qu'ils venaient chercher ?"
+    nyra raison "J'étais censée les rejoindre hier. Quand je ne suis pas arrivée, ils ont décidé d'intervenir."
+    noam colere "Ils ont failli détruire le Conclave ! On a failli crever !"
+    nyra fatigue "Je sais. Ils n'avaient pas prévu que la situation dégénère à ce point."
+    noam inquiet "Et Kami ?"
+    nyra raison "Le Conclave n'est plus en état de vous accueillir. Je n'ai pas de nouvelles fiables des installations de Kami."
+    "La porte s'ouvre. Elen entre avec Julian. Elle s'arrête quand elle voit Nyra."
+    $ showGroup([("nyra", "neutre", 0.10), ("elen", "triste", 0.34), ("julian", "fatigue", 0.58), ("noam", "inquiet", 0.83)])
+    elen colere "Tu savais qu'ils venaient pour toi ?"
+    nyra raison "Oui."
+    elen colere "Tout ça à cause de toi. Tomas, le procès, la station... Et maintenant on est sur ton vaisseau !"
+    julian inquiet "Elen..."
+    elen colere "Non, Julian. Je veux savoir ce qu'elle va faire de nous."
+    nyra raison "Vous êtes libres de rentrer sur Terre. Tous les représentants vivants ont été évacués. On a déjà demandé qu'un transport soit préparé pour vous."
+    elen triste "Et Tomas ?"
+    pause 0.5
+    nyra fatigue "Je vais faire vérifier ce qui a pu être récupéré. Je ne te promettrai pas quelque chose que je ne peux pas tenir."
+    "Elen secoue la tête. Julian reste à côté d'elle."
+    elen determine "Je veux plus te voir."
+    nyra neutre "D'accord."
+    "Elle fait signe à un membre d'équipage de les raccompagner. Elen ne me regarde pas en sortant."
+    $ showGroup([("nyra", "neutre", 0.35), ("noam", "inquiet", 0.70)])
+    noam fatigue "Donc on peut partir ? Même après tout ce qui s'est passé ?"
+    nyra raison "Oui. Je t'ai demandé de m'ouvrir et tu l'as fait. Je ne vais pas vous retenir."
+    noam inquiet "Et toi ?"
+    nyra neutre "J'ai des choses à faire."
     "???" "Princesse, on attend vos ordres."
+    nyra raison "J'arrive."
+    "Elle quitte la pièce. J'entends Iris appeler mon nom derrière moi."
     $ hideGroup()
+    $ kd_tomas_all_evacuated = True
+    $ kd_tomas_transport = "pirate"
     $ kd_tomas_ending = "princesse"
     $ j30a_pirate_reveal = True
     $ j30a_nyra_escaped = True
@@ -1394,30 +1987,47 @@ label _30_0_1_1_0_1_PRINCESSE_NEW:
     return
 
 label _30_0_1_1_0_1_KEYPER_NEW:
+    $ kd_tomas_verdict = "nyra"
+    $ kd_tomas_release = False
+    # Canon auteur : Nyra a choisi de transférer TOUS les rescapés sur Keyper-II.
+    # Elle veut les confronter aux conditions de vie des Éidons et les contraindre
+    # à participer à leur libération. Le joueur ne reçoit pas cette explication.
     scene black
-    "Quelqu'un m'appelle. J'ai l'impression d'avoir dormi pendant des heures."
+    play sound "audio/sfx_normal_breath.mp3"
+    "Quelqu'un me touche l'épaule. J'essaie de me retourner, mais je n'arrive pas à retrouver la position du lit."
     "???" "Noam ? Tu m'entends ?"
     pause 0.7
-    # Décor provisoire : cadrage du laboratoire du DLC jusqu'à l'ajout du décor Keyper.
+    # Le décor de production existant est réemployé sans nouvelle illustration.
     scene bg_laboratoire at adaptive_fullscreen with dissolve
+    $ blink()
     play music "music/bgm_cold_metadata.mp3" fadein 0.7
-    "Le plafond n'a rien à voir avec celui du Conclave. Je distingue une lumière inhabituelle, puis des installations que je ne reconnais pas. Je n'arrive même pas à savoir si je suis encore dans l'espace."
-    "Un homme me tend la main. Je reconnais sa voix avant son visage."
+    "Le plafond n'a rien à voir avec celui du Conclave. Il y a des équipements que je ne reconnais pas et une lumière inhabituelle derrière les installations."
+    "???" "Ne te relève pas trop vite. Attends."
+    "Je reconnais la voix. Je ne comprends pas d'où elle vient."
     $ showGroup([("dg_noam", "inquiet", 0.35), ("noam", "inquiet", 0.70)])
     dg_noam inquiet "Doucement. Tu risques de tomber."
     noam surpris "Putain !"
-    "Je recule. Il a mon visage. Mes vêtements. Même sa voix est la mienne."
-    noam colere "T'es qui, toi ?! Où sont les autres ?!"
-    dg_noam raison "Ils sont en sécurité. Je vais t'expliquer."
-    noam inquiet "Où est-ce qu'on est ?!"
+    with hpunch
+    "Je recule contre le bord du lit. Il a mon visage. Je lève une main devant moi, sans savoir ce que je compte faire."
+    noam peur "T'es qui, toi ?! Qu'est-ce que tu me veux ?"
+    dg_noam raison "Je vais t'expliquer. Les autres sont là aussi, ils sont en sécurité pour l'instant."
+    noam colere "Non, attends... Où est-ce qu'on est ?!"
+    $ close_up("dg_noam")
     dg_noam neutre "Sur Keyper."
     $ hideGroup()
+    $ kd_tomas_all_evacuated = True
+    $ kd_tomas_transport = "keyper"
     $ kd_tomas_ending = "keyper"
     $ roadmap_complete("ending_tomas_keyper")
     call _30_0_1_1_0_1_TOMAS_FINISH("Keyper", "ENDING ALT A2 // JOUR 30") from _call_kdtomas_30
     return
 
 label _30_0_1_1_0_1_TOMAS_FINISH(title, code):
+    hide screen kd_tomas_alarm_overlay
+    hide screen kd_tomas_search_hint
+    $ flashlight_off()
+    $ exploration_libre_active = False
+    $ exploration_libre_allowed_rooms = None
     $ roadmap_complete("day_tomas_nyra_30" if kd_tomas_verdict == "nyra" else "day_30_0_1_1_0_1")
     stop music fadeout 0.7
     scene black with fade
