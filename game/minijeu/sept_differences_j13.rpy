@@ -216,7 +216,7 @@ label _j13_sd_reaction_yeux_juliette:
     play sound "audio/sfx_paper.mp3" volume 0.28
     call screen j13_sept_differences_screen(
         interactive=False,
-        reaction_text="Ses yeux... Ils sont ouverts sur la copie. Je les avais dessinés fermés."
+        reaction_text="Ses yeux... Ils sont ouverts sur la copie. Elle les avait dessinés fermés."
     )
     return
 
@@ -234,7 +234,7 @@ label _j13_sd_reaction_coeur:
     play sound "audio/sfx_paper.mp3" volume 0.28
     call screen j13_sept_differences_screen(
         interactive=False,
-        reaction_text="Le cœur saigne. Je n'avais jamais dessiné ça."
+        reaction_text="Le cœur saigne. Elle n'avait jamais dessiné ça."
     )
     return
 
@@ -243,6 +243,6 @@ label _j13_sd_reaction_cicatrice:
     play sound "audio/sfx_exclamation_horror.mp3" volume 0.75
     call screen j13_sept_differences_screen(
         interactive=False,
-        reaction_text="Une cicatrice... Elle n'était pas sur mon dessin. Personne ne peut savoir que Juliette en a une. Sa mèche la cachait toujours — pourtant, elle est là, sur la copie."
+        reaction_text="Une cicatrice... Juliette ne l'avait pas dessinée. Je n'en ai parlé à personne ici. Alors comment celui qui a fait cette copie a pu la mettre exactement au bon endroit ?"
     )
     return
