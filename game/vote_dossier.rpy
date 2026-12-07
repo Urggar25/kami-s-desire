@@ -364,7 +364,7 @@ screen vote_dossier(standalone=False, from_hud=False):
             size 14 color "#5cd3ff" kerning 2.2
             xpos 18 ypos 18
 
-        text "VOTES // {:02d}".format(len(dossier_visible_chapters())):
+        text kd_tr("VOTES // {:02d}").format(len(dossier_visible_chapters())):
             font "fonts/Rajdhani-SemiBold.ttf"
             size 14 color "#769aab"
             xpos 736 ypos 18
@@ -408,11 +408,11 @@ screen vote_dossier(standalone=False, from_hud=False):
                                 add Solid("#315a71") xpos 19 ypos 0 xsize 2 ysize 91
                                 add Solid("#5cd3ff" if sel_chapter == cid else "#567b8d") xpos 12 ypos 18 xysize (16, 16)
                                 add Solid("#0b1d2a") xpos 16 ypos 22 xysize (8, 8)
-                                text "JOUR {:02d}  /  VOTE {:02d}".format(cid * 3, cid):
+                                text kd_tr("JOUR {:02d}  /  VOTE {:02d}").format(cid * 3, cid):
                                     xpos 42 ypos 10 size 14
                                     color ("#82e5ff" if sel_chapter == cid else "#8daebd")
                                     font "fonts/Rajdhani-SemiBold.ttf"
-                                text chapter_prop.get("title", "").replace("\\n", " "):
+                                text kd_tr(chapter_prop.get("title", "")).replace("\\n", " "):
                                     xpos 42 ypos 34 xmaximum 189
                                     size 14 color "#e3f0f8"
                                     font "fonts/Rajdhani-SemiBold.ttf"
@@ -429,7 +429,7 @@ screen vote_dossier(standalone=False, from_hud=False):
         frame:
             xpos 305 ypos 69 xsize 619 ysize 174 padding (0, 0)
             background Fixed(Solid("#091924f4"), Solid("#5cd3ff77", ysize=2))
-            text "PROPOSITION // VOTE {:02d}".format(sel_chapter):
+            text kd_tr("PROPOSITION // VOTE {:02d}").format(sel_chapter):
                 xpos 14 ypos 10 size 13 color "#5cd3ff"
                 font "fonts/Rajdhani-SemiBold.ttf" kerning 1.5
             text prop.get("title", ""):
@@ -458,10 +458,10 @@ screen vote_dossier(standalone=False, from_hud=False):
         frame:
             xpos 305 ypos 252 xsize 619 ysize 288 padding (0, 0)
             background Fixed(Solid("#081824f2"), Solid("#24495d", xsize=2))
-            text "ARGUMENTS // {:02d} SUR {:02d} DÉCOUVERTS".format(unlocked_count, total_count):
+            text kd_tr("ARGUMENTS // {:02d} SUR {:02d} DÉCOUVERTS").format(unlocked_count, total_count):
                 xpos 14 ypos 11 size 16 color "#5cd3ff"
                 font "fonts/Rajdhani-SemiBold.ttf" kerning 1
-            text "SUCCÈS : {} / {}".format(chapter_progress["successes_done"], chapter_progress["successes_total"]):
+            text kd_tr("SUCCÈS : {} / {}").format(chapter_progress["successes_done"], chapter_progress["successes_total"]):
                 xpos 443 ypos 15 size 12 color "#8fa8b8"
                 font "fonts/Rajdhani-SemiBold.ttf"
             add Solid("#24495d") xpos 14 ypos 40 xsize 587 ysize 1
@@ -494,7 +494,7 @@ screen vote_dossier(standalone=False, from_hud=False):
                                     size 12 color ("#b7cad8" if unlocked else "#637b8b")
                                     font "fonts/Barlow-Light.ttf" xmaximum 530
                                 if unlocked and arg.get("source"):
-                                    text "SOURCE : {}".format(arg["source"]):
+                                    text kd_tr("SOURCE : {}").format(kd_tr(arg["source"])):
                                         size 11 color meta["color"]
                                         font "fonts/Rajdhani-SemiBold.ttf"
 
@@ -548,10 +548,10 @@ screen dossier_chapter_row(chapter, sel_chapter):
             else:
                 add Solid("#0F1A26") xpos 0 ypos 117 xsize 430 ysize 1
 
-            text ("JOUR %02d  //  VOTE %02d" % (vote_day, chapter_id)):
+            text (kd_tr("JOUR %02d  //  VOTE %02d") % (vote_day, chapter_id)):
                 xpos 62 ypos 17 size 17 color ("#5CD3FF" if selected else "#6E8CA6")
                 font "fonts/Rajdhani-SemiBold.ttf" kerning 2
-            text prop.get("title", "").replace("\\n", " "):
+            text kd_tr(prop.get("title", "")).replace("\\n", " "):
                 xpos 62 ypos 49 xsize 320 size 17 color ("#DCEBFF" if selected else "#8FB4CC")
                 font "fonts/Rajdhani-SemiBold.ttf" line_leading 2
             add Solid("#5CD3FF" if selected else "#3A566A") xpos 398 ypos 54 xysize (9, 9)
@@ -584,7 +584,7 @@ screen dossier_prop_row(pid, sel_prop):
                 xpos 22 ypos 34 size 26 color ("#5CD3FF" if avail else "#3C4E5E")
                 font "fonts/Rajdhani-SemiBold.ttf"
 
-            text (prop.get("title", "").replace("\n", " ") if avail else prop.get("title", "").replace("\n", " ")):
+            text (kd_tr(prop.get("title", "")).replace("\n", " ") if avail else kd_tr(prop.get("title", "")).replace("\n", " ")):
                 xpos 78 ypos 20 xsize 296 size 16
                 color ("#DCEBFF" if avail else "#54697B")
                 font "fonts/Rajdhani-SemiBold.ttf" line_leading 2
