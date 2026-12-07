@@ -552,7 +552,7 @@ translate english strings:
 
     # game/minijeu/fausse_kami.rpy:1536
     old "AFFIRMATION"
-    new ""
+    new "CLAIM"
 
     # game/minijeu/fausse_kami.rpy:1551
     old "SIGNATURE VOCALE"

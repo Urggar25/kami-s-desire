@@ -92,7 +92,7 @@ translate english strings:
 
     # game/minijeu/paradox_j12.rpy:105
     old "Je n'ai aucune preuve."
-    new ""
+    new "I don't have any proof."
 
     # game/minijeu/paradox_j12.rpy:105
     old "Qui était dans le couloir ?"

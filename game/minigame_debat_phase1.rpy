@@ -1032,8 +1032,8 @@ screen tuto_debat_phase1(as_overlay=False):
                 xsize 660
                 ysize 150
                 background Solid("#1024348A")
-            text "Autoriser" pos (260, 110) size 24 color "#FFFFFF" bold True
-            text "vente" pos (470, 95) size 24 color "#FFFFFF" bold True
+            text ("Allow" if preferences.language == "english" else "Autoriser") pos (260, 110) size 24 color "#FFFFFF" bold True
+            text ("sale" if preferences.language == "english" else "vente") pos (470, 95) size 24 color "#FFFFFF" bold True
 
             # Slots
             for fa_si in range(3):
@@ -1049,7 +1049,7 @@ screen tuto_debat_phase1(as_overlay=False):
                 xsize 150
                 ysize 48
                 background Solid("#1B2D43F0")
-                text "le" align (0.5, 0.5) size 24 color "#FFFFFF" bold True
+                text ("the" if preferences.language == "english" else "le") align (0.5, 0.5) size 24 color "#FFFFFF" bold True
 
             text "OK" at fa_demo_check_pop:
                 xpos 335

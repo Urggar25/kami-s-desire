@@ -4,7 +4,7 @@ translate english strings:
 
     # game/kami_shop_events.rpy:255
     old "RETOUR"
-    new ""
+    new "BACK"
 
     # game/kami_shop_events.rpy:278
     old "ÉCLATS DE DÉSIR"
@@ -56,5 +56,5 @@ translate english strings:
 
     # game/kami_shop_events.rpy:478
     old "VALIDER"
-    new ""
+    new "CONFIRM"
 
