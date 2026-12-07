@@ -94,7 +94,7 @@ label _9_1_0_0_REVEIL:
         ("iris", "fatigue", 0.72),
     ])
 
-    "Elle a les cheveux moins soigneusement arrangés que d'habitude et surtout cette expression de quelqu'un qui a passé une bonne partie de la nuit à négocier avec son propre sommeil."
+    "Elle a les cheveux en bataille. Elle a dû dormir encore moins que moi."
 
     noam surpris "T'as une sale tête."
 
@@ -229,7 +229,7 @@ label _9_1_0_0_CAFETERIA:
 
     pause 0.5
 
-    "Pendant une fraction de seconde, son expression se fige. Rien de spectaculaire, seulement un silence un peu trop net après une conversation qui jusque-là n'en avait aucun."
+    "Ryn s'arrête enfin. Il ne me répond pas tout de suite."
 
     ryn reflexion "..."
 
@@ -245,7 +245,7 @@ label _9_1_0_0_CAFETERIA:
 
     "Ryn soupire et jette un regard vers l'entrée de la cafétéria."
 
-    ryn fatigue "Noam, je n'ai pas particulièrement envie de commencer ma matinée en justifiant l'heure à laquelle je parle aux autres représentants."
+    ryn fatigue "J'ai pas envie de te rendre des comptes, Noam. Je lui parle à l'heure que je veux."
 
     noam desaccord "Je te demande juste—"
 
@@ -269,7 +269,7 @@ label _9_1_0_0_CAFETERIA:
 
     $ hideGroup()
 
-    "Je le regarde quitter la cafétéria. La scène entière n'a probablement duré qu'une minute, mais elle suffit largement à rendre mes soupçons plus encombrants qu'ils ne l'étaient au réveil."
+    "Il sort de la cafétéria. Je suis encore planté là, sans réponse."
 
     think "Il sait que je l'ai vu. Et il ne veut clairement pas me dire pourquoi il était là."
 
@@ -285,7 +285,7 @@ label _9_1_0_0_CAFETERIA:
         ("noam", "reflexion", 0.80),
     ])
 
-    "Tomas tient un plateau sur lequel il a empilé suffisamment de nourriture pour provoquer exactement le genre de remarque que Julian vient de faire."
+    "Sur son plateau, Tomas a du pain, deux bols et un fruit. Il essaie de faire tenir le fruit entre les bols."
 
     tomas inquiet "J'ai faim."
 
@@ -307,7 +307,7 @@ label _9_1_0_0_CAFETERIA:
 
     julian taquin "Je suis un homme curieux."
 
-    "Julian récupère son verre et s'éloigne vers une autre table, visiblement satisfait de sa contribution essentielle à la conversation."
+    "Julian récupère son verre et va s'asseoir à une autre table."
 
     $ showGroup([
         ("tomas", "inquiet", 0.35),
@@ -362,7 +362,7 @@ label _9_1_0_0_CAFETERIA:
 
     tomas inquiet "{i}D'accord.{/i}"
 
-    "Il hoche la tête avec cette manière très Tomas d'accepter une réponse qui ne le rassure absolument pas."
+    "Il hoche la tête et ramène le plateau contre lui."
 
     noam reflexion "{i}Au fait, t'as vu Nyra ce matin ?{/i}"
 
@@ -953,7 +953,7 @@ label _9_1_0_0_ANYA:
 
     nyra raison "Anya, on a besoin que tu nous racontes la visite de Ryn hier soir. Noam l'a vu sortir d'ici."
 
-    "Anya cligne des yeux, puis acquiesce avec une simplicité qui suffit déjà à me faire comprendre que mes soupçons étaient fondés."
+    "Anya hoche la tête. Alors il l'a vraiment vue."
 
     anya "Oui."
 
@@ -1051,7 +1051,7 @@ label _9_1_0_0_ANYA:
 
     anya "À peu près."
 
-    anya "J'ai insisté parce que, vous allez rire, découvrir un inconnu dans la chambre où on me cache depuis moins d'une journée m'a pas spécialement mise en confiance."
+    anya "Un inconnu entre dans la chambre où je suis censée me cacher. J'allais pas le croire sur parole."
 
     noam desaccord "Étrange."
 
@@ -1494,7 +1494,7 @@ label _9_1_0_0_SOIR:
 
     pause 1.0
 
-    "Je ferme les yeux et force mon esprit à abandonner la question pour ce soir."
+    "Je ferme les yeux. J'en saurai pas plus ce soir."
 
     think "Demain."
 

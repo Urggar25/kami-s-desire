@@ -157,7 +157,7 @@ label _12_0_1_1_placard:
     noam colere "Putain..."
     "Un sweat dépasse de l'étagère. À côté, la poussière porte une trace de paume."
     "Je compare avec ma main. Même taille, peut-être. Impossible de me rappeler quand j'ai touché cette étagère."
-    think "Encore un truc assez bizarre pour m'empêcher de dormir, pas assez pour prouver quoi que ce soit."
+    think "Je sais même pas si c'est ma trace. Ça va encore m'empêcher de dormir."
     jump _12_0_1_1_PNC_BOUCLE
 
 
@@ -177,7 +177,7 @@ label _12_0_1_1_bureau:
 label _12_0_1_1_salle_de_bain:
     $ pnc_flags["salle_de_bain"] = True
     scene bg_chambre at adaptive_fullscreen, kd_cg_frame(0.25,0.48,1.0,1.06,1.6) with dissolve
-    "La salle de bain est vide. Dans le miroir, j'ai les yeux rouges et la tête de quelqu'un qui ment quand il dit que ça va."
+    "La salle de bain est vide. J'ai les yeux rouges. Je me penche vers le miroir pour mieux regarder."
     noam taquin "Très rassurant."
     "Je me passe de l'eau sur le visage. En ressortant, je vérifie quand même derrière la porte."
     jump _12_0_1_1_PNC_BOUCLE
@@ -203,7 +203,7 @@ label _12_0_1_1_tablette:
     "L'historique de la tablette ne montre aucune activité pendant la nuit."
     noam fatigue "Ça aurait été trop simple."
     "J'ouvre la conversation avec Elias, puis je referme avant d'écrire."
-    think "Je vais pas le réveiller pour lui demander si ma chambre a respiré."
+    think "Je vais pas le réveiller pour lui dire que j'ai entendu du bruit. Il va me demander d'où ça venait. J'en sais rien."
     jump _12_0_1_1_PNC_BOUCLE
 
 

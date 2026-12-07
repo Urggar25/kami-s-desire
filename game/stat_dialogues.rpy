@@ -548,7 +548,7 @@ label sd_d8_cible:
 
 # JOUR 9 — toujours disponible. Gain : +1 XP Logique.
 label sd_d9_temps:
-    ryn "Obéir en apparence. Ça me plaît moins que ça ne devrait."
+    ryn "Faire semblant d'être d'accord ? Ça me plaît pas, mais vas-y."
     $ _stat_xp_results = award_stats_xp({"sang_froid": 1})
     return
 

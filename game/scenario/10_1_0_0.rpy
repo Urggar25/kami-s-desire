@@ -100,7 +100,7 @@ label _10_1_0_0_CAFETERIA:
 
     noam sourire "Je n'ai rien dit."
 
-    "Elle me lance un regard qui signifie très clairement qu'elle sait exactement ce que je n'ai rien dit."
+    "Elle continue de me fixer. Je baisse les yeux vers mon assiette."
 
     tomas reflexion "Anya va mieux ?"
 
@@ -365,7 +365,7 @@ label _10_1_0_0_NYRA:
 
     noam reflexion "Pourquoi ?"
 
-    nyra taquin "Parce qu'ils auront plus de mal à rejeter une solution qu'ils auront contribué à construire."
+    nyra taquin "Parce que s'ils trouvent eux-mêmes quelque chose qui leur convient, ils auront moins de raisons de voter contre."
 
     "Elle tourne déjà les talons."
 
@@ -924,9 +924,9 @@ label _10_1_0_0_ARCHIVES:
 
     "Je regarde l'écran autrement."
 
-    "Chaque décision que je prenais pour une simple validation administrative ressemble soudain à autre chose."
+    "Je pensais qu'il faisait juste le tri dans les dossiers."
 
-    think "Il ne choisit pas des caisses. Il essaie de choisir qui a une chance de passer."
+    think "Il espère qu'il y a des gens là-dedans. Des gens comme Anya."
 
     noam "{i}C'est pour ça que tu posais toutes ces questions à Anya.{/i}"
 

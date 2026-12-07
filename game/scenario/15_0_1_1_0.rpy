@@ -157,7 +157,7 @@ label _15_0_1_1_0_RATIONS:
     pause .2
     "\"Pour que tu puisses rester tranquille.\""
 
-    "Je relis la phrase une seconde fois, puis une troisième, comme si une signature allait finir par apparaître entre les mots."
+    "Je relis la phrase. Il n'y a pas de nom."
 
     scene chambre3 at adaptive_fullscreen with dissolve
     play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.7 volume 0.55
@@ -625,7 +625,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
     "Je me penche vers l’écran. Il ne regarde presque pas autour de lui ; il va directement vers le bureau, repère le dessin de Juliette accroché au mur et le retire d’un coup sec."
     "Avant de partir, il jette un coup d'œil en direction de mon lit, puis replie le dessin et ressort."
 
-    "Je reste immobile devant l’écran, incapable de savoir si je suis surtout surpris, blessé ou simplement épuisé par une nouvelle chose impossible à comprendre."
+    "Je reste devant l'écran. Je voudrais rembobiner, mais je n'arrive même pas à bouger la main."
 
     noam hesitation "Non... attends."
 
@@ -674,7 +674,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     kael surpris "Noam ?"
 
-    "Je le rejoins rapidement. Je m’arrête juste devant lui, les poings serrés, en essayant encore de ne pas laisser la colère décider à ma place."
+    "Je le rejoins et m'arrête devant lui. J'ai les poings serrés. Si j'ouvre la bouche tout de suite, je vais lui hurler dessus."
 
     noam colere "Je viens de regarder les archives de ma chambre."
 
@@ -714,7 +714,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
     noam colere "Évidemment."
     kael inquietude "Noam, écoute-moi."
     noam colere "Je t’ai écouté pendant une heure !"
-    noam colere "Je t’ai défendu dans ma tête, j’ai cherché avec toi comment quelqu’un pouvait avoir trafiqué ta vidéo, et maintenant je découvre que tu es aussi celui qui est entré dans ma chambre !"
+    noam colere "Je t'ai aidé à vérifier ta vidéo ! Et là, je te vois entrer chez moi et prendre le dessin. Tu veux que je pense quoi ?"
 
     kael fatigue "Je ne savais pas."
     noam colere "Comment je suis censé savoir si c’est vrai ?"
