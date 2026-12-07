@@ -736,61 +736,61 @@ translate english sd_d8_cible_f05aeae1:
 translate english sd_d9_temps_c9b989e4:
 
     # ryn "Faire semblant d'être d'accord ? Ça me plaît pas, mais vas-y."
-    ryn ""
+    ryn "Pretend we agree? I don't like it, but go on."
 
 # game/stat_dialogues.rpy:557
 translate english sd_d9_prevenir_e3a270ef:
 
     # "Ryn tend déjà la main vers la console."
-    ""
+    "Ryn is already reaching for the console."
 
 # game/stat_dialogues.rpy:558
 translate english sd_d9_prevenir_85d968a4:
 
     # ryn "Enfin une phrase utile."
-    ryn ""
+    ryn "Finally, something useful."
 
 # game/stat_dialogues.rpy:565
 translate english sd_d9_provoquer_5884fef5:
 
     # ryn "Tu vas discuter avec elle pendant que je touche à la console ?"
-    ryn ""
+    ryn "You're going to talk to her while I work the console?"
 
 # game/stat_dialogues.rpy:566
 translate english sd_d9_provoquer_317a9c98:
 
     # noam "Si elle est occupée à me répondre, elle regardera peut-être moins ce que tu fais."
-    noam ""
+    noam "If she's busy answering me, she might not pay as much attention to you."
 
 # game/stat_dialogues.rpy:567
 translate english sd_d9_provoquer_ef7040de:
 
     # ryn "Peut-être ? Super rassurant, ton plan."
-    ryn ""
+    ryn "Might not? That's a really reassuring plan."
 
 # game/stat_dialogues.rpy:568
 translate english sd_d9_provoquer_0a605a85:
 
     # noam "Tu préfères qu'on reste plantés là ?"
-    noam ""
+    noam "You'd rather just stand here?"
 
 # game/stat_dialogues.rpy:569
 translate english sd_d9_provoquer_279dc36c:
 
     # ryn "Non. Mais si elle se tourne vers moi, tu changes de sujet tout de suite."
-    ryn ""
+    ryn "No. But if she looks over at me, change the subject right away."
 
 # game/stat_dialogues.rpy:570
 translate english sd_d9_provoquer_ffdd2b80:
 
     # noam "D'accord. Et toi, tu prends pas de risques inutiles."
-    noam ""
+    noam "Okay. And don't take any chances you don't have to."
 
 # game/stat_dialogues.rpy:571
 translate english sd_d9_provoquer_5a0c9cee:
 
     # ryn "Je te promets rien, mais j'ai compris."
-    ryn ""
+    ryn "No promises. But I heard you."
 
 # game/stat_dialogues.rpy:576
 translate english sd_d1_souffler_a6b50c1e:
@@ -874,5 +874,5 @@ translate english sd_d8_garder_calme_48c60d35:
 translate english sd_d9_tenir_position_9b229454:
 
     # ryn "Là, au moins, on parle concret. Je vais vérifier le couloir."
-    ryn ""
+    ryn "Finally, something we can actually do. I'll check the hall."
 
