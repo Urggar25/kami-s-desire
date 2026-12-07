@@ -122,7 +122,7 @@ label INF_PNC_TABLE:
     "Des instruments rangés dans des tiroirs."
     "Des machines qui attendent."
     "Écran de monitoring noir."
-    "Comme un œil fermé."
+
 
     "Ça ne ressemble pas à une infirmerie de bureau."
     "Ça ressemble à un bloc."

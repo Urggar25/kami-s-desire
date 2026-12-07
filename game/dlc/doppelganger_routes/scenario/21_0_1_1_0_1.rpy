@@ -584,7 +584,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     noam peur "..."
 
-    "Mon cerveau refuse l'image avant que je comprenne pourquoi."
+
 
     "Quelqu'un sort du conduit et retombe lourdement dans ma chambre."
 
@@ -1210,7 +1210,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     iris panne "..."
 
-    "Elle me regarde, puis lui, puis revient vers moi comme si ses yeux refusaient de garder les deux images en même temps."
+    "Elle me regarde, puis lui, puis revient vers moi."
 
     iris peur "Non... Non, c'est quoi ce bordel ?!"
 

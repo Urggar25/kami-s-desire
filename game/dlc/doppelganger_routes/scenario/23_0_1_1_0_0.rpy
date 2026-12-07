@@ -457,7 +457,7 @@ label _23_0_1_1_0_0_IRM:
 
             noam inquiet "J'ai entendu quelqu'un respirer."
 
-            "Un silence passe derrière la vitre."
+            "Derrière la vitre, personne ne répond."
 
             iris inquiet "Tu veux qu'on te sorte ?"
 
@@ -990,7 +990,7 @@ label _23_0_1_1_0_0_SOIREE:
 
     "Je ramène ma chaise contre la table."
 
-    think "C'est peut-être le seul résultat clair de la journée : tout fonctionne normalement, sauf ma façon de réagir à ce qui m'entoure."
+    think "D'après les examens, j'ai rien. Et pourtant, j'arrive même plus à laisser Mara me toucher."
 
     noam fatigue "Je vais dormir."
 

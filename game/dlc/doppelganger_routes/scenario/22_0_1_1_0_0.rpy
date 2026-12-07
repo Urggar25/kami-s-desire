@@ -202,7 +202,7 @@ label _22_0_1_1_0_0_MIDI:
 
     elen joie "Oui."
 
-    julian sourire "Nous découvrons une vérité terrible : ce sac était fermé grâce à une technologie que nous ne maîtrisons pas."
+    julian sourire "Attends, comment t'as réussi à le fermer la première fois ?"
 
     elen colere "Arrête de parler et appuie."
 

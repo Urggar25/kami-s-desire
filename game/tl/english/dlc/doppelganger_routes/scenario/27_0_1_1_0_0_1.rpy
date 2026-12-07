@@ -805,7 +805,7 @@ translate english 1d2a8903:
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_0_1.rpy:228
-translate english f1cc7592:
+translate english 7e6cb047:
 
     # think "On peut effacer toute une vie derrière une ligne de registre."
     think ""

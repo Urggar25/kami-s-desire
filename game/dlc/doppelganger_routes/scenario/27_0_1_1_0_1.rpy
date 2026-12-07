@@ -715,8 +715,8 @@ label _27_0_1_1_0_1_NUIT:
     "J'avais espéré comprendre pourquoi Tomas était mort. À la place, j'ai découvert qu'il cherchait encore des réponses, lui aussi."
     "Je repense à Elen qui n'a presque pas mangé, à Julian devant sa tasse froide, à la chaise que personne n'ose occuper."
     noam fatigue "On aurait dû t'écouter..."
-    "Une photographie retient mon attention : le verrou et la grille d'aération. Le mot « fermée » me revient sans cesse, comme si une porte verrouillée expliquait automatiquement tout ce qu'il y avait derrière."
-    think "Il faut que je retourne dans la chambre où on l'a trouvé. Pas pour prouver ce que j'imagine. Pour regarder ce qu'on a raté."
+    "Je reviens à la photo du verrou et de la grille. On a trouvé la porte fermée. Ça dit rien sur la grille."
+    think "Faut que je retourne voir la chambre. On a peut-être raté quelque chose."
     "Je règle un rappel pour le lendemain. Cette fois, ce n'est pas pour un vote."
     stop music fadeout 1.0
     call end_day("28", sleeping=True) from _call_j27a_end_day_28

@@ -445,7 +445,7 @@ translate english ce5a2c72:
     dg_noam surpris ""
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:161
-translate english 9ccdd61d:
+translate english cd234117:
 
     # dg_noam fatigue "Je vais pas te cacher que j'espérais ça. Mais si tu changes d'avis pour Juliette, je te laisserai rentrer. Je veux pas te voler ta promesse."
     dg_noam fatigue ""
