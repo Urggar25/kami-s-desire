@@ -268,107 +268,107 @@ translate english sd_j17_conditions_d4aacc53:
 translate english sd_j18_passer_86c176c7:
 
     # mara rire "Te coince pas. J'ai pas envie de te tirer par les pieds."
-    mara rire ""
+    mara rire "Don't get stuck. I'm not pulling you out by your feet."
 
 # game/stat_dialogues_11_20.rpy:219
 translate english sd_j18_attaches_3fa7257e:
 
     # mara reflexion "Pas con. J'ai pas envie de finir le cul par terre."
-    mara reflexion ""
+    mara reflexion "Good call. I'd rather not land on my ass."
 
 # game/stat_dialogues_11_20.rpy:224
 translate english sd_j18_doucement_b18827dc:
 
     # mara "Ouais. On reste à portée de voix."
-    mara ""
+    mara "Yeah. Stay close enough to hear each other."
 
 # game/stat_dialogues_11_20.rpy:229
 translate english sd_j19_sur_a0edaaab:
 
     # kael inquietude "Ouais. On sait pas encore."
-    kael inquietude ""
+    kael inquietude "Yeah. We don't know yet."
 
 # game/stat_dialogues_11_20.rpy:234
 translate english sd_j19_comprendre_73c293e8:
 
     # kael triste "C'est exactement ça."
-    kael triste ""
+    kael triste "That's exactly it."
 
 # game/stat_dialogues_11_20.rpy:239
 translate english sd_j19_acces_ddf19f18:
 
     # nyra raison "Je m'occupe de la liste avec Elias. Si tu te souviens d'un autre accès, viens me le dire."
-    nyra raison ""
+    nyra raison "I'll put together a list with Elias. Tell me if you remember another way in."
 
 # game/stat_dialogues_11_20.rpy:245
 translate english sd_j19_angles_5d33dbdb:
 
     # kael reflechit "Les deux. Mais les angles sont pas les mêmes."
-    kael reflechit ""
+    kael reflechit "Both. But they don't cover the same angles."
 
 # game/stat_dialogues_11_20.rpy:246
 translate english sd_j19_angles_710f6edb:
 
     # noam "On pourrait donc sortir d'une grille sans passer devant celle de la porte ?"
-    noam ""
+    noam "So someone could come out of a vent without passing the door camera?"
 
 # game/stat_dialogues_11_20.rpy:247
 translate english sd_j19_angles_3f6a7820:
 
     # kael "Peut-être. Faudrait les plans."
-    kael ""
+    kael "Maybe. We'd need the plans."
 
 # game/stat_dialogues_11_20.rpy:248
 translate english sd_j19_angles_857e06d1:
 
     # noam "Alors vérifions avant de dire que tout le monde peut entrer partout."
-    noam ""
+    noam "Then let's check before we tell people everyone's got access to everything."
 
 # game/stat_dialogues_11_20.rpy:252
 translate english sd_j20_ecouter_f3382d16:
 
     # kael doute "Ouais... attends une seconde."
-    kael doute ""
+    kael doute "Yeah... give me a second."
 
 # game/stat_dialogues_11_20.rpy:257
 translate english sd_j20_direct_e946a704:
 
     # kael doute "Je sais. C'est compliqué."
-    kael doute ""
+    kael doute "I know. It's complicated."
 
 # game/stat_dialogues_11_20.rpy:262
 translate english sd_j20_grille_26344553:
 
     # kael doute "Pas seulement. J'essaie encore de comprendre."
-    kael doute ""
+    kael doute "Not just that. I'm still trying to figure it out."
 
 # game/stat_dialogues_11_20.rpy:268
 translate english sd_j20_seul_c66b03c7:
 
     # kael doute "Je voulais savoir si tu comptais retourner dans les conduits."
-    kael doute ""
+    kael doute "I wanted to know if you're going back into the ducts."
 
 # game/stat_dialogues_11_20.rpy:269
 translate english sd_j20_seul_53f1adef:
 
     # noam "Pas tout seul, en tout cas."
-    noam ""
+    noam "Not on my own, anyway."
 
 # game/stat_dialogues_11_20.rpy:270
 translate english sd_j20_seul_750441ec:
 
     # kael "Tant mieux. J'ai pas envie de revivre ce qui s'est passé."
-    kael ""
+    kael "Good. I don't want to go through that again."
 
 # game/stat_dialogues_11_20.rpy:271
 translate english sd_j20_seul_97c51db4:
 
     # noam "Tu sais autre chose ?"
-    noam ""
+    noam "Do you know something else?"
 
 # game/stat_dialogues_11_20.rpy:272
 translate english sd_j20_seul_b0dc5b50:
 
     # kael "Pas assez pour t'en parler comme si j'étais sûr."
-    kael ""
+    kael "Not enough to tell you like it's a sure thing."
 
