@@ -22,7 +22,7 @@ screen d0_fog():
     zorder 180
     add Solid("#BCDDE99A") at d0_fog_rise
     add Solid("#F0F8FF45") at d0_fog_rise
-    text "SÉDATION EN COURS" xalign 0.5 yalign 0.14 color "#E4F7FF" size 24 at d0_pulse
+    text _("SÉDATION EN COURS") xalign 0.5 yalign 0.14 color "#E4F7FF" size 24 at d0_pulse
 
 # Mise en scene du reveil : camera subjective, effets legers et interaction courte.
 # Aucun asset graphique supplementaire n'est necessaire.
@@ -114,7 +114,7 @@ screen d0_force_hatch():
         xalign 0.5
         yalign 0.80
         spacing 16
-        text ("IMPACT — PATIENTEZ" if d0_push_impact_pending else "MAINTENEZ LE CLIC"):
+        text (_("IMPACT — PATIENTEZ") if d0_push_impact_pending else _("MAINTENEZ LE CLIC")):
             xalign 0.5 size 25 bold True color "#F0F7FF" outlines [(2, "#101D30", 0, 2)]
         fixed:
             xalign 0.5
@@ -122,8 +122,8 @@ screen d0_force_hatch():
             ysize 4
             add Solid("#C7D8EB66") xsize 270 ysize 2 ypos 1
             add Solid("#ECF9FF") xsize int(270 * d0_push_progress) ysize 4
-        text "POUSSER LE COUVERCLE" xalign 0.5 size 15 color "#D0DBE8" outlines [(1, "#101D30", 0, 1)]
-    textbutton "PASSER" xalign 0.96 yalign 0.94 text_size 15 text_color "#D2E0EB" text_hover_color "#FFFFFF" action Return("skip")
+        text _("POUSSER LE COUVERCLE") xalign 0.5 size 15 color "#D0DBE8" outlines [(1, "#101D30", 0, 1)]
+    textbutton _("PASSER") xalign 0.96 yalign 0.94 text_size 15 text_color "#D2E0EB" text_hover_color "#FFFFFF" action Return("skip")
 
 # Le sprite reste un ecran independant sous les dialogues et la lumiere.
 # Ecran sur la couche du decor : l'UI et la lumiere restent au-dessus.
@@ -153,7 +153,7 @@ label _0_CANON:
     $ d0_push_progress = 0.0
     $ d0_push_held = False
     scene black
-    call show_chapter_title("Début du chapitre 1", "Chapitre 1 — Le poids d’une voix") from _call_show_chapter_title_16
+    call show_chapter_title(_("Début du chapitre 1"), _("Chapitre 1 — Le poids d’une voix")) from _call_show_chapter_title_16
     
     pause 2.0
     stop music fadeout 0.3

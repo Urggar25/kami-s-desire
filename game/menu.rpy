@@ -417,7 +417,7 @@ screen main_menu():
     add "gui/main_menu_kami/title_light.svg" xpos 380 ypos 37 at kd_mm_title_light
     add Solid("#76D9F0") xpos 80 ypos 53 xysize (6, 6) at kd_mm_beacon
 
-    text "KAMI.CORE // CONCLAVE ORBITAL — LINK STABLE":
+    text _("KAMI.CORE // CONCLAVE ORBITAL — LINK STABLE"):
         style "kd_mm_meta"
         xpos 99 ypos 43
         at kd_mm_reveal(0.05, 0, 0)
@@ -433,7 +433,7 @@ screen main_menu():
         spacing 2
         at kd_mm_reveal(0.04, 0, 9)
         text "KAMI'S DESIRES" style "kd_mm_title" xalign 0.5
-        text "— LE CONCLAVE T'ÉCOUTE —" style "kd_mm_subtitle" xalign 0.5
+        text _("— LE CONCLAVE T'ÉCOUTE —") style "kd_mm_subtitle" xalign 0.5
 
     # Présence de Kami : l'oeil et deux orbites tournent séparément.
     fixed:
@@ -492,13 +492,13 @@ screen main_menu():
 
     use kd_evolution_menu_panel
 
-    text "© CONCLAVE.ORBITAL — COMMANDEMENTS ENREGISTRÉS":
+    text _("© CONCLAVE.ORBITAL — COMMANDEMENTS ENREGISTRÉS"):
         style "kd_mm_meta"
         xalign 0.5
         ypos 1040
 
     # Les deux actions promotionnelles et leurs labels restent inchangés.
-    textbutton "STORY PACK 01 · L'ORIGINE  ▶":
+    textbutton _("STORY PACK 01 · L'ORIGINE  ▶"):
         style "version_trailer_button"
         xpos 1870 ypos 932
         xanchor 1.0 yanchor 1.0
@@ -569,13 +569,13 @@ screen gallery_menu_legacy():
                 yfill True
                 action SetScreenVariable("selected_variant_index", (selected_variant_index + 1) % len(variants))
 
-        textbutton "Retour":
+        textbutton _("Retour"):
             xalign 0.02
             yalign 0.03
             action SetScreenVariable("selected_base", None)
 
         if current_variant and len(variants) > 1:
-            text "Cliquez sur l'image pour passer au sprite suivant" xalign 0.5 yalign 0.96 size 24 color "#FFF"
+            text _("Cliquez sur l'image pour passer au sprite suivant") xalign 0.5 yalign 0.96 size 24 color "#FFF"
 
     else:
         add "images/background/bg_menu.png" at cover_screen
@@ -605,7 +605,7 @@ screen gallery_menu_legacy():
                             hover_background Solid("#d8b44f")
                         action [SetScreenVariable("gallery_section", "cg"), SetScreenVariable("gallery_page", 0)]
 
-                    textbutton "Sport":
+                    textbutton _("Sport"):
                         background Solid("#2f2f2f")
                         hover_background Solid("#4a4a4a")
                         if gallery_section == "sport":
@@ -647,14 +647,14 @@ screen gallery_menu_legacy():
                     xalign 0.5
                     spacing 16
 
-                    textbutton "← Précédent":
+                    textbutton _("← Précédent"):
                         sensitive gallery_page > 0
                         action SetScreenVariable("gallery_page", max(0, gallery_page - 1))
 
-                    textbutton "Retour":
+                    textbutton _("Retour"):
                         action Return()
 
-                    textbutton "Suivant →":
+                    textbutton _("Suivant →"):
                         sensitive gallery_page < (total_pages - 1)
                         action SetScreenVariable("gallery_page", min(total_pages - 1, gallery_page + 1))
 
