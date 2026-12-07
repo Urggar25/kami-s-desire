@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
@@ -156,7 +156,7 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1064
     old "VOTE EN COURS"
-    new ""
+    new "VOTING OPEN"
 
     # game/version_2_1_trailer_kit.rpy:1065
     old "UNANIMITÉ REQUISE"
@@ -164,23 +164,23 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1088
     old "VOTE POUR"
-    new ""
+    new "VOTE YES"
 
     # game/version_2_1_trailer_kit.rpy:1089
     old "Changer les règles"
-    new ""
+    new "Change the rules"
 
     # game/version_2_1_trailer_kit.rpy:1101
     old "Laisser le système trancher"
-    new ""
+    new "Let the system decide"
 
     # game/version_2_1_trailer_kit.rpy:1112
     old "VOTE CONTRE"
-    new ""
+    new "VOTE NO"
 
     # game/version_2_1_trailer_kit.rpy:1113
     old "Maintenir le cadre"
-    new ""
+    new "Keep the current rules"
 
     # game/version_2_1_trailer_kit.rpy:1115
     old "11 VOIX  ·  1 SUFFIT À TOUT BLOQUER"
@@ -208,7 +208,7 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1223
     old "OBJECTIF"
-    new ""
+    new "OBJECTIVE"
 
     # game/version_2_1_trailer_kit.rpy:1224
     old "Restez lucide.\nComprenez ce qu'elle dit vraiment."

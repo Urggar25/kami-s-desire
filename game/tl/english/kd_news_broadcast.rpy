@@ -1,20 +1,20 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
     # game/kd_news_broadcast.rpy:130
     old "DIRECT"
-    new ""
+    new "LIVE"
 
     # game/kd_news_broadcast.rpy:132
     old "REDIFF."
-    new ""
+    new "REPLAY"
 
     # game/kd_news_broadcast.rpy:142
     old "ACTUALITÉS"
-    new ""
+    new "NEWS"
 
     # game/kd_news_broadcast.rpy:153
     old "À LA UNE"
-    new ""
+    new "TOP STORIES"
 

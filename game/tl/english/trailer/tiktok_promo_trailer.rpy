@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
@@ -16,7 +16,7 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:123
     old "ABSTENTION"
-    new ""
+    new "ABSTAIN"
 
     # game/trailer/tiktok_promo_trailer.rpy:130
     old "CONTRE"
