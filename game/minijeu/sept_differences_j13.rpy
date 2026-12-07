@@ -151,7 +151,7 @@ screen j13_sept_differences_screen(interactive=True, reaction_text=None, reactio
                     size 21
                     color "#F0C98A"
                     font "fonts/Rajdhani-SemiBold.ttf"
-                text "[reaction_text]":
+                text "[reaction_text!t]":
                     xalign 0.5
                     text_align 0.5
                     size 25

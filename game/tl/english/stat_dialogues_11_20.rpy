@@ -88,19 +88,19 @@ translate english sd_j12_nuance_2f149b10:
 translate english sd_j13_ecouter_225bb368:
 
     # elen triste "Merci. J'avais l'impression d'être la seule à y penser."
-    elen triste ""
+    elen triste "Thanks. I thought I was the only one worried about it."
 
 # game/stat_dialogues_11_20.rpy:117
 translate english sd_j13_verifier_d5d80a1b:
 
     # iris inquiet "Oui. On sait même pas ce qu'elle garde."
-    iris inquiet ""
+    iris inquiet "Yeah. We don't even know what she keeps."
 
 # game/stat_dialogues_11_20.rpy:122
 translate english sd_j13_calmer_45ec2dd1:
 
     # elen triste "Ouais... je vais essayer."
-    elen triste ""
+    elen triste "Yeah... I'll try."
 
 # game/stat_dialogues_11_20.rpy:127
 translate english sd_j14_donnees_435cda2b:
