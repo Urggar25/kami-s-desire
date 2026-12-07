@@ -154,49 +154,49 @@ translate english sd_j14_precision_2e4b9ae3:
 translate english sd_j15_horaires_d207275b:
 
     # kael reflechit "Oui. Je vais ouvrir les deux fichiers."
-    kael reflechit ""
+    kael reflechit "Yes. I'll open both files."
 
 # game/stat_dialogues_11_20.rpy:156
 translate english sd_j15_soutien_a25ade74:
 
     # kael triste "Merci. Mais je préfère continuer."
-    kael triste ""
+    kael triste "Thanks. I'd rather keep going."
 
 # game/stat_dialogues_11_20.rpy:161
 translate english sd_j15_regarder_ff131938:
 
     # kael calme "Ça m'aidera. J'ai peur de rater un détail."
-    kael calme ""
+    kael calme "That would help. I'm afraid I'll miss something."
 
 # game/stat_dialogues_11_20.rpy:167
 translate english sd_j15_journal_68ec47a3:
 
     # kael reflechit "Attends... oui, il y en a un."
-    kael reflechit ""
+    kael reflechit "Hang on... yes, there is."
 
 # game/stat_dialogues_11_20.rpy:168
 translate english sd_j15_journal_924cf486:
 
     # noam "Ça prouve qu'on a touché aux images ?"
-    noam ""
+    noam "Does it prove anyone changed the footage?"
 
 # game/stat_dialogues_11_20.rpy:169
 translate english sd_j15_journal_9f98fc9a:
 
     # kael "Non. Juste que le fichier a été ouvert."
-    kael ""
+    kael "No. Just that someone opened the file."
 
 # game/stat_dialogues_11_20.rpy:170
 translate english sd_j15_journal_4a86fe02:
 
     # noam "C'est déjà une piste. Mais on accuse personne avec ça."
-    noam ""
+    noam "That's something to check. Not enough to accuse anyone."
 
 # game/stat_dialogues_11_20.rpy:171
 translate english sd_j15_journal_522e212b:
 
     # kael calme "Ouais."
-    kael calme ""
+    kael calme "Yeah."
 
 # game/stat_dialogues_11_20.rpy:175
 translate english sd_j16_aller_badc4809:
