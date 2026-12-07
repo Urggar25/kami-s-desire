@@ -303,7 +303,7 @@ screen tablet_succes():
         text "KAMI.CORE // SUCCÈS":
             xpos 18 ypos 18 size 14 color "#5cd3ff"
             font "fonts/Barlow-Light.ttf" kerning 2.2
-        text "{:02d} / {:02d} DÉBLOQUÉS".format(overall_count, len(all_ids)):
+        text kd_tr("{:02d} / {:02d} DÉBLOQUÉS").format(overall_count, len(all_ids)):
             xpos 642 ypos 20 size 13 color "#769aab"
             font "fonts/Rajdhani-SemiBold.ttf"
 
@@ -338,7 +338,7 @@ screen tablet_succes():
                     action [SetScreenVariable("selected_chapter", chapter), SetScreenVariable("page", 0), SetScreenVariable("view", "details")]
                     fixed:
                         xysize (290, 116)
-                        text "CHAPITRE {:02d}".format(chapter):
+                        text kd_tr("CHAPITRE {:02d}").format(chapter):
                             xpos 13 ypos 10 size 16 color "#5cd3ff"
                             font "fonts/Rajdhani-SemiBold.ttf" kerning 1
                         text SUCCES_CHAPTER_TITLES[chapter]:
@@ -360,10 +360,10 @@ screen tablet_succes():
                 font "fonts/Rajdhani-SemiBold.ttf"
 
         else:
-            text "CHAPITRE {:02d} // {}".format(selected_chapter, SUCCES_CHAPTER_TITLES[selected_chapter]):
+            text kd_tr("CHAPITRE {:02d} // {}").format(selected_chapter, kd_tr(SUCCES_CHAPTER_TITLES[selected_chapter])):
                 xpos 24 ypos 70 xmaximum 740 size 22 color "#eaf4ff"
                 font "fonts/Rajdhani-SemiBold.ttf" kerning 1.0
-            text "{:d} / {:d} DÉBLOQUÉS".format(chapter_done, chapter_total):
+            text kd_tr("{:d} / {:d} DÉBLOQUÉS").format(chapter_done, chapter_total):
                 xpos 24 ypos 106 size 16 color "#9edfff"
                 font "fonts/Rajdhani-SemiBold.ttf"
             add Solid("#244154") xpos 200 ypos 112 xsize 710 ysize 7
