@@ -159,7 +159,7 @@ label _30_0_1_1_0_0_1_1_KEYPER:
     $ showGroup([("noam", "fatigue", 0.27), ("dg_noam", "inquiet", 0.73)])
     noam raison "Je vais sur Keyper. Tu peux rentrer sur Terre à ma place."
     dg_noam surpris "T'es sérieux ?"
-    dg_noam fatigue "Je vais pas te cacher que j'espérais ça. Mais si tu changes d'avis pour Juliette, je te laisserai rentrer. Je veux pas te voler ta promesse."
+    dg_noam fatigue "J'espérais que tu dirais ça. Mais si tu changes d'avis pour Juliette, je te laisserai rentrer. Je veux pas que tu rates ça à cause de moi."
     noam fatigue "Ouais. Je sais pas du tout comment je vais m'en sortir là-bas, mais je peux pas laisser tous ces gens sans même essayer."
     dg_noam inquiet "Et Juliette ?"
     noam raison "C'est justement ce dont je voulais te parler. Tu te souviens de sa promesse pour son anniversaire ?"

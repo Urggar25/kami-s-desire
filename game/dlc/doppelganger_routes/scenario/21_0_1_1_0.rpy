@@ -43,7 +43,7 @@ label _21_0_1_1_0_REVEIL:
     "Je ne sais pas combien de temps j'ai dormi. Dix minutes, peut-être. Une heure."
 
     if j20_iris_qte_success:
-        "Chaque fois que je rouvre les yeux, les sangles sont toujours là. J'ai accepté qu'on m'attache. Mon corps, lui, n'a pas reçu l'information."
+        "Chaque fois que je rouvre les yeux, les sangles sont toujours là. J'ai dit oui quand on m'a demandé de me laisser attacher. Là, j'ai surtout envie qu'on me détache."
     else:
         "Chaque fois que je rouvre les yeux, je suis toujours attaché au même lit, sous la même lumière blanche."
 
@@ -230,7 +230,7 @@ label _21_0_1_1_0_REVEIL:
 
     noam peur "..."
 
-    "Je comprends ce que je vois. C'est justement pour ça que mon cerveau refuse de suivre."
+    "Je le reconnais tout de suite. Non, c'est pas possible."
 
     "Même taille. Même veste. Même visage fatigué que dans le miroir de ma chambre."
 

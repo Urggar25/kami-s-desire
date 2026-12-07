@@ -49,7 +49,7 @@ label _21_0_1_1_0_0_REVEIL:
     $ kd_direct.shot("medium", "elen", hold=0)
     elen colere "Vous êtes vraiment incapables d'être positifs cinq minutes."
     tomas hesitation "Moi, je suis positif."
-    lysa blase "T'as recompilé mentalement ta valise trois fois depuis que je suis sortie de ma chambre."
+    lysa blase "Ça fait trois fois que tu repasses ta valise en revue."
     tomas surpris "Comment tu—"
     lysa blase "Parce que tu comptes à voix haute."
     $ kd_direct.shot("reaction", "tomas", hold=0)
@@ -59,7 +59,7 @@ label _21_0_1_1_0_0_REVEIL:
     noam fatigue "Normalement."
     tomas reflexion "Voilà. Lui aussi."
     $ kd_direct.shot("medium", "lysa", hold=0)
-    lysa blase "Magnifique. Trois adultes et pas une certitude."
+
     "Elle a son sac sur une épaule, à peine rempli. Le mien paraît énorme à côté."
     noam surpris "C'est tout ce que t'as ?"
     lysa blase "J'ai pas emménagé ici."
@@ -469,7 +469,7 @@ label _21_0_1_1_0_0_LIVRAISON:
     lysa "Après avoir été regardée par quatre personnes."
     elen "Ça compte quand même."
 
-    "Julian pousse une caisse destinée à la cafétéria près de la porte pendant qu'Elen ramène la suivante, toujours occupée à défendre son bilan."
+    "Julian pousse une caisse pour la cafétéria près de la porte. Elen en ramène une autre. Elle est encore en train de discuter."
 
     $ kd_direct.two_shot("lysa", "noam", duration=.35)
     "Avec Lysa, je termine les dernières caisses. Elias, lui, est assis un peu plus loin avec le terminal de stock posé sur un genou."
@@ -816,7 +816,7 @@ label _21_0_1_1_0_0_RECUPERATION:
     mara "Je vous aide moralement."
 
     ryn colere "Mara, pousse la porte."
-    mara blase "Voilà. On exploite toujours les compétences rares."
+
 
     "Elle pousse la porte du stockage avec le pied et nous laisse passer."
 

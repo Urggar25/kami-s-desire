@@ -226,7 +226,7 @@ label _27_0_1_1_0_0_1_DOCUMENTS:
             $ j27_secret_archive_read.append("transferts")
             "Je déroule des listes d'expéditions entre le Conclave et Keyper-IIB. Chaque entrée possède une date et un numéro de dossier, mais aucun nom."
             "Je n'arrive pas à savoir si les passagers étaient volontaires. Rien ne l'indique. Rien ne dit non plus qu'ils ont été forcés."
-            think "On peut effacer toute une vie derrière une ligne de registre."
+            think "S'il est arrivé quelque chose à l'un d'eux, comment on le saurait ?"
             jump _27_0_1_1_0_0_1_DOCUMENTS
         "Examiner la classification des doubles." if "statut" not in j27_secret_archive_read:
             $ j27_secret_archive_read.append("statut")

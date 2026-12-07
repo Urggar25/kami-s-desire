@@ -35,7 +35,7 @@ label _24_0_1_1_0_0_REVEIL:
 
     "Je referme le document avant d'avoir la mauvaise idée de le relire une quatrième fois."
 
-    "Aujourd'hui, j'aurai au moins autre chose à faire que de décider si j'ai vu Mara morte ou si mon cerveau me joue la pire blague de l'histoire."
+    "Ça me fera penser à autre chose qu'à Mara, au moins."
 
     "Le vote annoncé il y a deux jours doit avoir lieu cet après-midi."
 
@@ -194,7 +194,7 @@ label _24_0_1_1_0_0_PETIT_DEJEUNER:
     ryn desaccord "Bah parle alors ! Ça fait depuis ce matin que tu regardes ce texte comme s'il t'avait insulté."
     tomas stress "Parce que je suis POUR ! Mais..."
     "Il s'arrête. La salle entière attend la suite."
-    julian sourire "Mesdames et messieurs, nous assistons à la naissance d'un « mais » historique."
+    julian sourire "On y est. C'est quoi, le problème ?"
     tomas colere "Julian, ferme-la !"
     elen inquiet "Tomas, t'as dormi combien de temps ?"
     tomas fatigue "Je sais pas. Pas assez."
@@ -922,7 +922,7 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     pause 0.5
 
-    "Elen laisse échapper un petit cri de victoire tandis que Julian applaudit deux fois comme si nous venions de conclure un sommet diplomatique."
+    "Elen pousse un petit cri. Julian applaudit."
 
     julian sourire "Mesdames et messieurs, notre médiateur vient encore de sauver la civilisation."
 
@@ -1246,7 +1246,7 @@ label _24_0_1_1_0_0_RESULTAT:
 
     mara sourire "Putain, ça fait du bien quand ça se passe normalement."
 
-    lysa blase "Ne prononce jamais cette phrase dans une histoire tragique."
+    lysa blase "Dis pas ça trop vite."
 
     elen inquiet "Lysa !"
 
@@ -1467,7 +1467,7 @@ label _24_0_1_1_0_0_APRES_VOTE:
             $ showGroup([("lysa", "blase", 0.35), ("noam", "sourire", 0.65)])
             "Lysa s'est installée près du distributeur, assez loin pour échapper aux cris de Julian."
             noam sourire "Tu ne joues pas ?"
-            lysa blase "Je préfère regarder le naufrage à une distance raisonnable."
+            lysa blase "Non. De là, je les entends à peine."
             noam taquin "On dirait quand même que tu t'amuses."
             lysa taquin "Ne répète pas ça. J'ai une réputation."
             "Elle pousse vers moi un gobelet qu'elle n'a pas touché."

@@ -65,7 +65,7 @@ label MAINT_PNC_ROBOT:
     "Ou une machine qui ressemble à un robot."
     "Kael m'avait dit qu'il était spécialisé dans l'exploration spatiale."
     "Inerte."
-    "Comme un animal endormi."
+
 
     "Des câbles partent de son dos."
     "Ils disparaissent dans le mur."

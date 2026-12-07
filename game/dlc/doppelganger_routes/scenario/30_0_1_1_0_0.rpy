@@ -310,7 +310,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
     $ unlock_gallery_image("bg_cg068")
     scene bg_cg068 at adaptive_fullscreen with creep_diss
 
-    "Je distingue mon visage. Pas une ressemblance approximative, pas un reflet dans le verre : mes yeux, ma bouche, cette expression que je connais pour l'avoir vue chaque matin dans le miroir."
+    "C'est mon visage. Je le vois tous les matins dans le miroir."
     "Il s'arrête devant le hublot et nous regarde."
     "Puis il sourit."
 

@@ -95,7 +95,7 @@ label LIV_PNC_PORTE:
     "Comme si quelque chose, de l’autre côté, appuyait déjà."
 
     think "C’est pas une porte qu’on ouvre."
-    think "C’est une porte qu’on autorise."
+    think "Il faut que quelqu'un nous laisse passer."
 
     jump LIVRAISON_TP
 
