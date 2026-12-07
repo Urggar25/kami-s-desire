@@ -202,67 +202,67 @@ translate english sd_j15_journal_522e212b:
 translate english sd_j16_aller_badc4809:
 
     # nyra reflexion "D'accord. Va le voir, mais s'il te demande de partir, laisse-le tranquille."
-    nyra reflexion ""
+    nyra reflexion "Okay. Go see him, but if he asks you to leave, leave him alone."
 
 # game/stat_dialogues_11_20.rpy:180
 translate english sd_j16_espace_c39af1be:
 
     # iris inquiet "Oui. Ça risque de le braquer sinon."
-    iris inquiet ""
+    iris inquiet "Yeah. Otherwise he'll just shut us out."
 
 # game/stat_dialogues_11_20.rpy:185
 translate english sd_j16_discret_52217a8d:
 
     # nyra raison "Je vais m'en charger. Je te dirai ce que j'ai pu vérifier."
-    nyra raison ""
+    nyra raison "I'll handle that. I'll let you know what I find out."
 
 # game/stat_dialogues_11_20.rpy:190
 translate english sd_j17_plan_3e048330:
 
     # nyra raison "C'est ce que je propose. On se retrouve demain, et si ça n'a pas avancé, on devra discuter des autres options."
-    nyra raison ""
+    nyra raison "That's what I'm suggesting. We'll meet tomorrow, and if nothing's changed, we'll talk about our options."
 
 # game/stat_dialogues_11_20.rpy:195
 translate english sd_j17_autres_5934d662:
 
     # elen inquiet "Je peux m'en occuper."
-    elen inquiet ""
+    elen inquiet "I can do that."
 
 # game/stat_dialogues_11_20.rpy:200
 translate english sd_j17_calme_efd83d0e:
 
     # nyra neutre "Oui. Et si quelqu'un commence à douter, je préfère qu'il nous le dise plutôt qu'il se sente obligé de faire comme les autres."
-    nyra neutre ""
+    nyra neutre "Yes. And if anyone's having doubts, I'd rather they tell us than feel like they have to go along."
 
 # game/stat_dialogues_11_20.rpy:206
 translate english sd_j17_conditions_1c3527b6:
 
     # nyra reflexion "Tu veux qu'on ait tous entendu la même réponse de sa bouche, c'est ça ?"
-    nyra reflexion ""
+    nyra reflexion "You want everybody to hear her give the same answer, right?"
 
 # game/stat_dialogues_11_20.rpy:207
 translate english sd_j17_conditions_52b10220:
 
     # noam "Oui. Au moins, tout le monde aura entendu la même chose."
-    noam ""
+    noam "Yeah. At least we'd all hear the same thing."
 
 # game/stat_dialogues_11_20.rpy:208
 translate english sd_j17_conditions_c540aaee:
 
     # ryn "Et si elle nous envoie balader ?"
-    ryn ""
+    ryn "What if she tells us to get lost?"
 
 # game/stat_dialogues_11_20.rpy:209
 translate english sd_j17_conditions_8eff7170:
 
     # noam "On aura au moins essayé."
-    noam ""
+    noam "Then at least we tried."
 
 # game/stat_dialogues_11_20.rpy:210
 translate english sd_j17_conditions_d4aacc53:
 
     # nyra raison "D'accord. Mais laissons-la répondre avant de lui tomber dessus."
-    nyra raison ""
+    nyra raison "All right. But let's let her answer before we pile on."
 
 # game/stat_dialogues_11_20.rpy:214
 translate english sd_j18_passer_86c176c7:

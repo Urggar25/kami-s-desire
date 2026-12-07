@@ -656,65 +656,65 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:312
     old "KAEL — LE TROU DE MÉMOIRE"
-    new ""
+    new "KAEL — THE MISSING HOURS"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Tu sais ce qu'on a vu et tu refuses de me le dire !"
-    new ""
+    new "You know what we saw and you won't tell me!"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "J'ai essayé de retrouver les enregistrements. Ils ne sont plus accessibles."
-    new ""
+    new "I tried to get the recordings back. I can't open them anymore."
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Je me souviens juste d'avoir ouvert la porte !"
-    new ""
+    new "All I remember is opening the door!"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Attends, il y a peut-être quelque chose qu'on peut vérifier."
-    new ""
+    new "Wait. There might be something we can check."
 
     # game/minijeu/refutation_scenes.rpy:312
     old "[[Rien ne permet d'expliquer ma perte de mémoire]] !"
-    new ""
+    new "[[Nothing explains why I can't remember]]!"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Messages de Kael"
-    new ""
+    new "Kael's messages"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Enregistrements disparus"
-    new ""
+    new "Missing recordings"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "J'étais dans le couloir !"
-    new ""
+    new "I was in the hall!"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Il me cache quelque chose."
-    new ""
+    new "He's hiding something from me."
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Pourquoi j'ai oublié ?"
-    new ""
+    new "Why did I forget?"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Il faut qu'il me réponde."
-    new ""
+    new "He has to tell me."
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Écoute Kael. Brise les pensées parasites en cliquant dessus."
-    new ""
+    new "Listen to Kael. Click on the intrusive thoughts to break them."
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Vote adopté"
-    new ""
+    new "Proposal passed"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "Rien ne permet"
-    new ""
+    new "Nothing explains"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "d'expliquer ma perte de mémoire"
-    new ""
+    new "why I can't remember"
 
