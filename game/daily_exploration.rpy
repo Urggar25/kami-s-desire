@@ -345,10 +345,10 @@ init python:
             if not social_mode and speaker_id not in (None, "think"):
                 continue
             if speaker_id is None:
-                renpy.say(None, line)
+                renpy.say(None, kd_tr(line))
             else:
                 speaker = getattr(store, speaker_id, None)
-                renpy.say(speaker, line)
+                renpy.say(speaker, kd_tr(line))
 
 
 transform daily_discovery_pulse:
@@ -393,7 +393,7 @@ label DAILY_EXPLORATION_INLINE(room_name):
 
     $ daily_exploration_mark_seen(room_name)
     play sound "audio/sfx_beep.mp3"
-    $ renpy.notify("EXPLORATION — " + _daily_entry["title"])
+    $ renpy.notify(kd_tr("EXPLORATION — {}").format(kd_tr(_daily_entry["title"])))
     $ daily_exploration_play_lines(_daily_entry)
     return
 
