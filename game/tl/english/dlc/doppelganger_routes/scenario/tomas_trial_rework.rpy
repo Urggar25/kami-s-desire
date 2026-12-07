@@ -6332,7 +6332,7 @@ translate english strings:
 
     # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:237
     old "CAFÉTÉRIA"
-    new ""
+    new "CAFETERIA"
 
     # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:237
     old "Lysa, Mara et Elias — liaison intermittente"
