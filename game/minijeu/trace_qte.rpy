@@ -409,11 +409,11 @@ screen trace_qte(path_type="vertical_up", time_limit=6.0, wait_time=1.2, toleran
 
     $ phase = tq_phase
     if phase == "wait":
-        $ label_text = "ATTENDRE"
+        $ label_text = _("ATTENDRE")
     elif phase == "hold":
-        $ label_text = "MAINTENIR"
+        $ label_text = _("MAINTENIR")
     elif phase == "trace":
-        $ label_text = "GLISSER"
+        $ label_text = _("GLISSER")
     else:
         $ label_text = ""
 
@@ -446,7 +446,7 @@ screen trace_qte_sequence_beat(background, zoom_level, success, step_index, step
         ypos 54
         padding (24, 12)
         background Solid("#07121DEB")
-        text ("TRACÉ %d / %d — RÉUSSI" % (step_index, step_count) if success else "TRACÉ %d / %d — RATÉ" % (step_index, step_count)):
+        text (renpy.translate_string("TRACÉ %d / %d — RÉUSSI") % (step_index, step_count) if success else renpy.translate_string("TRACÉ %d / %d — RATÉ") % (step_index, step_count)):
             size 22
             color ("#8DFFB0" if success else "#FF8DA4")
             font "fonts/Rajdhani-SemiBold.ttf"
@@ -537,7 +537,7 @@ screen tuto_trace_qte(as_overlay=False):
                 add Solid("#FFFFFF55") size (34, 34) align (0.5, 0.5)
                 add Solid("#FFFFFFEE") size (12, 12) align (0.5, 0.5)
 
-            text "MAINTENIR PUIS GLISSER" at tq_demo_step_label:
+            text _("MAINTENIR PUIS GLISSER") at tq_demo_step_label:
                 xpos 380
                 ypos 480
                 xanchor 0.5
