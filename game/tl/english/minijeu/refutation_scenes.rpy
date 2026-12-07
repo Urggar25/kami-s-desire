@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
@@ -120,39 +120,39 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:46
     old "ANYA — DÉFIER KAMI"
-    new ""
+    new "ANYA — CHALLENGE KAMI"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Une clandestine ? Très bien. [[Je vais l'éliminer]], le règlement est clair !"
-    new ""
+    new "A stowaway? Very well. [[I'll eliminate her]]. The rules are clear!"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Montre-nous [[la règle qui interdit sa présence]]."
-    new ""
+    new "Show us [[the rule that says she can't be here]]."
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Ce n'est pas une représentante. [[Elle n'a rien à faire ici]] !"
-    new ""
+    new "She's not a representative. [[She has no business being here]]!"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Un tir dans ce sas [[pourrait percer la coque]]."
-    new ""
+    new "Firing in here [[could endanger the whole station]]."
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Vous croyez vraiment pouvoir [[m'empêcher de décider]] ?"
-    new ""
+    new "You really think you can [[stop me from deciding]]?"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Aucune interdiction explicite"
-    new ""
+    new "No explicit rule against her presence"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Risque pour la coque"
-    new ""
+    new "Risk to the station"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "Seuls les représentants votent"
-    new ""
+    new "Only representatives can vote"
 
     # game/minijeu/refutation_scenes.rpy:60
     old "KAEL — UNE SECONDE DISPARITION"

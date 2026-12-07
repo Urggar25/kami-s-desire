@@ -364,121 +364,121 @@ translate english sd_d5_1_alerte_0e7cf4ea:
 translate english sd_d6_0_1_procedure_3be2a264:
 
     # mara "Une ligne commune. Bien. Je peux tenir là-dessus."
-    mara ""
+    mara "We all ask for the same thing. Good. I can stick to that."
 
 # game/stat_dialogues.rpy:402
 translate english sd_d6_0_1_ensemble_895ec9e1:
 
     # "Mara hoche la tête."
-    ""
+    "Mara nods."
 
 # game/stat_dialogues.rpy:403
 translate english sd_d6_0_1_ensemble_e2906165:
 
     # mara "Ça, je peux le promettre."
-    mara ""
+    mara "That I can promise."
 
 # game/stat_dialogues.rpy:410
 translate english sd_d6_0_1_refus_8e5fbe9a:
 
     # mara "Tu vas vraiment dire non devant tout le monde ?"
-    mara ""
+    mara "You're really going to tell her no in front of everyone?"
 
 # game/stat_dialogues.rpy:411
 translate english sd_d6_0_1_refus_cc0788f3:
 
     # noam "Si Kami veut qu'on vote sans comprendre le texte, oui."
-    noam ""
+    noam "If Kami wants us to vote without understanding the proposal, yes."
 
 # game/stat_dialogues.rpy:412
 translate english sd_d6_0_1_refus_b1e0d6dd:
 
     # mara "Et si elle décide de s'en prendre à toi ?"
-    mara ""
+    mara "And if she comes after you?"
 
 # game/stat_dialogues.rpy:413
 translate english sd_d6_0_1_refus_2824599b:
 
     # noam "On sera pas plus en sécurité en acceptant n'importe quoi."
-    noam ""
+    noam "We're not any safer if we just go along with whatever she says."
 
 # game/stat_dialogues.rpy:414
 translate english sd_d6_0_1_refus_c0c94652:
 
     # mara "Peut-être, mais j'aimerais autant que tu sortes de là entier."
-    mara ""
+    mara "Maybe, but I'd rather you came out of there in one piece."
 
 # game/stat_dialogues.rpy:415
 translate english sd_d6_0_1_refus_0ddc406a:
 
     # noam "Alors reste à côté. Si je m'emballe, tu m'arrêtes."
-    noam ""
+    noam "Then stay beside me. Stop me if I get carried away."
 
 # game/stat_dialogues.rpy:416
 translate english sd_d6_0_1_refus_346e1762:
 
     # mara "Pas de souci. Ça, je sais faire."
-    mara ""
+    mara "No problem. That I can do."
 
 # game/stat_dialogues.rpy:421
 translate english sd_d6_1_0_trace_65cf450a:
 
     # lysa "Penser à long terme dans cet endroit... il fallait oser."
-    lysa ""
+    lysa "Thinking long-term in this place... that's brave."
 
 # game/stat_dialogues.rpy:427
 translate english sd_d6_1_0_sael_c03e174d:
 
     # "Lysa me scrute, puis acquiesce."
-    ""
+    "Lysa studies me, then nods."
 
 # game/stat_dialogues.rpy:428
 translate english sd_d6_1_0_sael_c6f31034:
 
     # lysa "Alors parle-lui comme à une personne."
-    lysa ""
+    lysa "Then talk to her like she's a person."
 
 # game/stat_dialogues.rpy:434
 translate english sd_d6_1_0_hesitation_6fd4d3a4:
 
     # "Lysa observe discrètement Sael."
-    ""
+    "Lysa steals a look at Sael."
 
 # game/stat_dialogues.rpy:435
 translate english sd_d6_1_0_hesitation_c2bdeaae:
 
     # lysa "Moi, je pensais qu'elle nous méprisait, c'est tout."
-    lysa ""
+    lysa "I just thought she looked down on us."
 
 # game/stat_dialogues.rpy:436
 translate english sd_d6_1_0_hesitation_eda4ea43:
 
     # noam "Elle regarde toujours les autres avant de répondre. Ça ressemble pas à quelqu'un de si sûr de son coup."
-    noam ""
+    noam "She always looks at the others before she answers. Doesn't seem like someone who's that sure of herself."
 
 # game/stat_dialogues.rpy:437
 translate english sd_d6_1_0_hesitation_1eaadfc7:
 
     # lysa "Ou alors elle cherche juste la meilleure façon de nous envoyer balader."
-    lysa ""
+    lysa "Or she's just deciding how best to tell us to fuck off."
 
 # game/stat_dialogues.rpy:438
 translate english sd_d6_1_0_hesitation_2e3de6e0:
 
     # noam "Possible. Mais je préfère lui poser la question."
-    noam ""
+    noam "Maybe. I'd rather ask her."
 
 # game/stat_dialogues.rpy:439
 translate english sd_d6_1_0_hesitation_51c98e04:
 
     # lysa "Bonne chance. Évite quand même de lui dire que tu l'observes depuis une heure."
-    lysa ""
+    lysa "Good luck. Maybe leave out the part where you've been watching her for an hour."
 
 # game/stat_dialogues.rpy:440
 translate english sd_d6_1_0_hesitation_74fdf861:
 
     # noam "Oui, je vais trouver autre chose."
-    noam ""
+    noam "Yeah. I'll lead with something else."
 
 # game/stat_dialogues.rpy:446
 translate english sd_d7_0_1_verifier_6afefaec:
@@ -514,163 +514,163 @@ translate english sd_d7_0_1_motif_433ecc8f:
 translate english sd_d7_1_0_soins_97d76ea9:
 
     # iris "D'accord. Une priorité à la fois."
-    iris ""
+    iris "Fine. One thing at a time."
 
 # game/stat_dialogues.rpy:472
 translate english sd_d7_1_0_cacher_d4319549:
 
     # "Iris saisit déjà une couverture."
-    ""
+    "Iris is already grabbing a blanket."
 
 # game/stat_dialogues.rpy:473
 translate english sd_d7_1_0_cacher_4b0aa925:
 
     # iris "C'est la réponse que j'espérais."
-    iris ""
+    iris "That's what I was hoping you'd say."
 
 # game/stat_dialogues.rpy:479
 translate english sd_d7_1_0_symptomes_b43c5507:
 
     # "Iris s'agenouille aussitôt près de la jeune femme."
-    ""
+    "Iris immediately kneels beside the young woman."
 
 # game/stat_dialogues.rpy:480
 translate english sd_d7_1_0_symptomes_1ce3585e:
 
     # iris "Qu'est-ce que t'as remarqué ?"
-    iris ""
+    iris "What did you notice?"
 
 # game/stat_dialogues.rpy:481
 translate english sd_d7_1_0_symptomes_d065e843:
 
     # noam "Elle respire très vite, puis presque plus du tout pendant une seconde. Ça recommence."
-    noam ""
+    noam "She breathes really fast, then barely at all for a second. She keeps doing it."
 
 # game/stat_dialogues.rpy:482
 translate english sd_d7_1_0_symptomes_d3fb0053:
 
     # iris "Merde. Elias, viens voir ça."
-    iris ""
+    iris "Shit. Elias, come look at this."
 
 # game/stat_dialogues.rpy:483
 translate english sd_d7_1_0_symptomes_51a5156d:
 
     # noam "Je fais quoi ?"
-    noam ""
+    noam "What do I do?"
 
 # game/stat_dialogues.rpy:484
 translate english sd_d7_1_0_symptomes_82910998:
 
     # iris "Tu tiens la couverture, tu évites de la secouer et tu fais ce que je te dis. On discutera du reste après."
-    iris ""
+    iris "Hold the blanket, don't jostle her, and do what I tell you. We can talk about the rest later."
 
 # game/stat_dialogues.rpy:485
 translate english sd_d7_1_0_symptomes_c3401df4:
 
     # noam "Compris. Je bouge pas."
-    noam ""
+    noam "Got it. I won't move."
 
 # game/stat_dialogues.rpy:490
 translate english sd_d7_1_0_peur_b3802278:
 
     # "Iris détourne le regard."
-    ""
+    "Iris looks away."
 
 # game/stat_dialogues.rpy:491
 translate english sd_d7_1_0_peur_8d47003b:
 
     # iris "C'est pas le moment de parler de ça."
-    iris ""
+    iris "Now's not the time."
 
 # game/stat_dialogues.rpy:492
 translate english sd_d7_1_0_peur_33c5972f:
 
     # noam "Je te demande pas de m'expliquer. Je voulais juste être sûr que t'allais bien."
-    noam ""
+    noam "I'm not asking you to explain. I just wanted to make sure you were okay."
 
 # game/stat_dialogues.rpy:493
 translate english sd_d7_1_0_peur_99e99ee6:
 
     # iris "Ben non, ça va pas. Maintenant, tu veux bien m'aider ?"
-    iris ""
+    iris "No, I'm not okay. Now will you help me?"
 
 # game/stat_dialogues.rpy:494
 translate english sd_d7_1_0_peur_27947698:
 
     # noam "Bien sûr. Qu'est-ce qu'il te faut ?"
-    noam ""
+    noam "Of course. What do you need?"
 
 # game/stat_dialogues.rpy:495
 translate english sd_d7_1_0_peur_8a8e1a46:
 
     # iris "Une couverture. Et cinq minutes de tranquillité quand on aura fini."
-    iris ""
+    iris "A blanket. And five minutes of quiet when we're done."
 
 # game/stat_dialogues.rpy:496
 translate english sd_d7_1_0_peur_113c38b6:
 
     # noam "Ça marche. Je t'en trouverai une."
-    noam ""
+    noam "Okay. I'll get you one."
 
 # game/stat_dialogues.rpy:501
 translate english sd_d7_1_0_1_medical_5d30f763:
 
     # nyra "D'accord. On commence par son état et ce dont elle a besoin. Si Kami change de sujet, on revient là-dessus."
-    nyra ""
+    nyra "All right. We start with how she is and what she needs. If Kami changes the subject, we bring it back to that."
 
 # game/stat_dialogues.rpy:507
 translate english sd_d7_1_0_1_responsable_46900dca:
 
     # "Nyra refuse d'abord, puis comprend."
-    ""
+    "Nyra starts to object, then sees what I'm getting at."
 
 # game/stat_dialogues.rpy:508
 translate english sd_d7_1_0_1_responsable_5e489544:
 
     # nyra "Tu peux parler en premier si tu y tiens, mais on reste tous avec toi. Je ne veux pas que tu portes ça tout seul."
-    nyra ""
+    nyra "You can speak first if you insist, but we're all staying with you. You're not doing this on your own."
 
 # game/stat_dialogues.rpy:515
 translate english sd_d7_1_0_1_unite_dca215dd:
 
     # nyra "Oui. Si Kami cherche un responsable, on répond tous la même chose. Pas question d'en désigner un pour se protéger."
-    nyra ""
+    nyra "Yes. If Kami wants someone to blame, we all say the same thing. Nobody points fingers to save themselves."
 
 # game/stat_dialogues.rpy:516
 translate english sd_d7_1_0_1_unite_bdde521b:
 
     # noam "On explique ce qu'on a trouvé et ce qu'on demande. Pas besoin de se rejeter la faute."
-    noam ""
+    noam "Tell her what we found and what we need. No point blaming each other."
 
 # game/stat_dialogues.rpy:517
 translate english sd_d7_1_0_1_unite_be2a9672:
 
     # nyra "Et si elle s'en prend directement à toi, tu fais quoi ?"
-    nyra ""
+    nyra "And if she goes after you, what do you do?"
 
 # game/stat_dialogues.rpy:518
 translate english sd_d7_1_0_1_unite_eb771350:
 
     # noam "On revient aux faits : il y a une femme blessée, elle a besoin de soins."
-    noam ""
+    noam "We stick to the facts. There's a woman in trouble. She needs help."
 
 # game/stat_dialogues.rpy:519
 translate english sd_d7_1_0_1_unite_3a640bc2:
 
     # nyra "Très bien. Tiens-toi à ça, même si elle t'insulte."
-    nyra ""
+    nyra "Good. Stick to that even if she insults you."
 
 # game/stat_dialogues.rpy:520
 translate english sd_d7_1_0_1_unite_3109594f:
 
     # noam "Je vais faire de mon mieux."
-    noam ""
+    noam "I'll do my best."
 
 # game/stat_dialogues.rpy:521
 translate english sd_d7_1_0_1_unite_e1dcbeb2:
 
     # nyra "On va répéter une fois. Je préfère que tu sois prêt avant qu'elle nous réponde."
-    nyra ""
+    nyra "Let's go through it once. I'd rather you were ready before she answers."
 
 # game/stat_dialogues.rpy:526
 translate english sd_d8_promesse_495d0ee0:
@@ -838,13 +838,13 @@ translate english sd_d5_1_soutenir_32ff1ee2:
 translate english sd_d6_0_1_reperer_268110ee:
 
     # mara "Charmant. Même la salle du vote me donne envie de chercher une sortie de secours, maintenant."
-    mara ""
+    mara "Lovely. Now even the voting chamber makes me want to check where the emergency exits are."
 
 # game/stat_dialogues.rpy:624
 translate english sd_d6_1_0_oser_52062d5d:
 
     # lysa "Ça va être pénible à regarder... mais au moins, on saura ce qu'elle répond."
-    lysa ""
+    lysa "It's going to be painful to watch... but at least we'll hear what she says."
 
 # game/stat_dialogues.rpy:630
 translate english sd_d7_0_1_se_risquer_b00e356c:
@@ -856,13 +856,13 @@ translate english sd_d7_0_1_se_risquer_b00e356c:
 translate english sd_d7_1_0_porter_fc2a3c87:
 
     # iris "Tu la soulèves doucement, compris ? Si tu la secoues, je te fais regretter de m'avoir proposé ton aide."
-    iris ""
+    iris "Lift her gently, got it? If you shake her, you'll wish you hadn't offered."
 
 # game/stat_dialogues.rpy:642
 translate english sd_d7_1_0_1_tenir_calme_271f679d:
 
     # nyra "D'accord. Si elle commence à chercher la dispute, laisse-moi reprendre. Et fais pareil si je m'énerve."
-    nyra ""
+    nyra "All right. If she tries to start a fight, let me take over. Do the same for me if I lose my temper."
 
 # game/stat_dialogues.rpy:648
 translate english sd_d8_garder_calme_48c60d35:
