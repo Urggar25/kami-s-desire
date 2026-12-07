@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 # game/investigation_pa.rpy:380
 translate english investigation_take_manual_photo_87a560b1:
@@ -22,5 +22,5 @@ translate english strings:
 
     # game/investigation_pa.rpy:362
     old "PHOTO ENREGISTRÉE"
-    new ""
+    new "PHOTO SAVED"
 
