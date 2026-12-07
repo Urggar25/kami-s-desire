@@ -360,95 +360,95 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:156
     old "MARA — UN SOUVENIR IMPOSSIBLE"
-    new ""
+    new "MARA — AN IMPOSSIBLE MEMORY"
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Tu mélanges peut-être [[deux conversations différentes]]."
-    new ""
+    new "Maybe you're getting [[two different conversations]] mixed up."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Je me souviens de la salle des Goumi et du passage derrière ma chambre."
-    new ""
+    new "I remember the Goumi room and the passage behind my room."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Je te dis que [[je n'étais pas avec toi dans les conduits]] !"
-    new ""
+    new "I'm telling you, [[I wasn't in the ducts with you]]!"
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Même si cette salle existe, [[ça ne prouve pas que j'y étais]]."
-    new ""
+    new "Even if the room's real, [[that doesn't prove I was there]]."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Il faut que je lui rappelle quelque chose que nous avons vécu ensemble."
-    new ""
+    new "I need to remind her of something that happened to both of us."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Souvenir : exploration avec Mara"
-    new ""
+    new "Memory: Exploring with Mara"
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Salle cachée des Goumi"
-    new ""
+    new "Hidden Goumi room"
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Réseau des conduits"
-    new ""
+    new "Duct network"
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Je ne peux pas établir ce qu'elle se rappelle."
-    new ""
+    new "I can't prove what she remembers."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "L'existence de la salle ne prouve pas que Mara était avec moi."
-    new ""
+    new "The room being real doesn't prove Mara was with me."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Le réseau existe, mais cet indice ne dit rien sur la présence de Mara."
-    new ""
+    new "The ducts are real, but that doesn't tell me if Mara was there."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Elle a raison : la salle n'est pas une preuve de sa présence. Je dois lui rappeler notre exploration."
-    new ""
+    new "She's right. The room doesn't prove she was there. I need to remind her what we did in the ducts."
 
     # game/minijeu/refutation_scenes.rpy:156
     old "Je dois m'appuyer sur un souvenir précis de ce qu'on a vécu ensemble."
-    new ""
+    new "I need to bring up something specific that happened to both of us."
 
     # game/minijeu/refutation_scenes.rpy:181
     old "NOAM — SOUS PRESSION"
-    new ""
+    new "NOAM — UNDER PRESSURE"
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Tu dis avoir vu Mara morte, mais [[personne n'a retrouvé son corps]]."
-    new ""
+    new "You say you saw Mara dead, but [[nobody found a body]]."
 
     # game/minijeu/refutation_scenes.rpy:181
     old "On ne t'accuse pas. On dit seulement [[qu'on n'a pas de preuve]]."
-    new ""
+    new "We're not accusing you. We're saying [[we don't have proof]]."
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Et tu veux qu'on accepte [[toute ton histoire sur parole]] ?"
-    new ""
+    new "And you want us to [[take your word for all of it]]?"
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Je peux au moins vous dire [[où je l'ai vue]]."
-    new ""
+    new "I can at least tell you [[where I saw her]]."
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Une chose à la fois. [[Qui avait accès à cet endroit]] ?"
-    new ""
+    new "One thing at a time. [[Who had access to that room]]?"
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Le lieu de la découverte"
-    new ""
+    new "Where I found her"
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Le réseau d'aération"
-    new ""
+    new "The ventilation ducts"
 
     # game/minijeu/refutation_scenes.rpy:181
     old "Mon souvenir"
-    new ""
+    new "My memory"
 
     # game/minijeu/refutation_scenes.rpy:194
     old "TOMAS — UN TEXTE IMPARFAIT"
