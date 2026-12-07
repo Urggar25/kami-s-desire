@@ -45,7 +45,7 @@ screen tablet_home():
         # Ainsi, aucun trou visuel n'apparaît entre deux étapes.
         if closing:
             if stage == 4:
-                add "images/ui/tablette/tablette_4.png" fit "contain" xysize (1920, 1080) at tablet_phase_fade_out(0.2)
+                add kd_tablet_home_art() fit "contain" xysize (1920, 1080) at tablet_phase_fade_out(0.2)
             elif stage == 3:
                 add "images/ui/tablette/tablette_3.png" fit "contain" xysize (1920, 1080)
                 add "images/ui/tablette/tablette_2.png" fit "contain" xysize (1920, 1080) at tablet_phase_fade(0.3)
@@ -63,7 +63,7 @@ screen tablet_home():
             add "images/ui/tablette/tablette_2.png" fit "contain" xysize (1920, 1080)
             add "images/ui/tablette/tablette_3.png" fit "contain" xysize (1920, 1080) at tablet_phase_fade(0.3)
         else:
-            add "images/ui/tablette/tablette_4.png" fit "contain" xysize (1920, 1080) at tablet_phase_fade(0.2)
+            add kd_tablet_home_art() fit "contain" xysize (1920, 1080) at tablet_phase_fade(0.2)
 
         # Même repère 1920x1080 et même fondu que tablette_4.
         # Les PNG sont des skins de boutons (pas de rectangle Solid).

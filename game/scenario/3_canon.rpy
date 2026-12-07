@@ -260,7 +260,7 @@ screen day3_phone_vote_notice():
         xsize 560
         ysize 940
         add "gui/day3/phone_frame.png" xalign 0.5 yalign 0.5
-        add "gui/day3/phone_screen_vote.png" xpos 65 ypos 82
+        add kd_day3_phone_vote_art() xpos 65 ypos 82
         vbox:
             xpos 96
             ypos 168
