@@ -6316,7 +6316,7 @@ translate english strings:
 
     # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:237
     old "INFIRMERIE"
-    new ""
+    new "INFIRMARY"
 
     # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:237
     old "Iris et Elen — aide demandée"
