@@ -3100,10 +3100,10 @@ label _1_CHOICE_FATAL_END:
     $ roadmap_unlock("day_1", set_current=False)
     $ renpy.block_rollback()
     call screen kd_ending_reached(
-        "L'air vient à manquer",
-        "JOUR 01 // PORTE INTERDITE",
-        ending_label="FIN PRÉMATURÉE",
-        button_text="OUVRIR LA ROADMAP"
+        _("L'air vient à manquer"),
+        _("JOUR 01 // PORTE INTERDITE"),
+        ending_label=_("FIN PRÉMATURÉE"),
+        button_text=_("OUVRIR LA ROADMAP")
     )
     jump _1_CHOICE_FATAL_ROADMAP
 

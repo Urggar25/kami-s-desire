@@ -470,7 +470,7 @@ screen amend_reflection_bubble(message):
             spacing 9
             xfill True
 
-            text "NOAM  /  RÉFLEXION":
+            text _("NOAM  /  RÉFLEXION"):
                 font "fonts/Rajdhani-SemiBold.ttf"
                 size 20
                 color "#5CD3FF"
@@ -483,7 +483,7 @@ screen amend_reflection_bubble(message):
                 xmaximum 1300
                 line_spacing 4
 
-            text "CLIQUER POUR CONTINUER":
+            text _("CLIQUER POUR CONTINUER"):
                 font "fonts/Rajdhani-SemiBold.ttf"
                 size 15
                 color "#A6C4D0"
@@ -506,12 +506,12 @@ screen amend_board():
     add "amend_sheet_img" xpos SHEET_X ypos SHEET_Y zoom SHEET_ZOOM
 
     # En-tête d'amendement : le document doit sembler réel et utilisable.
-    text "CONCLAVE  /  PROPOSITION D'AMENDEMENT":
+    text _("CONCLAVE  /  PROPOSITION D'AMENDEMENT"):
         xpos 246 ypos 149
         font "fonts/Rajdhani-SemiBold.ttf"
         size 24 color "#483C35" kerning 2
     add Solid("#806E57") xpos 246 ypos 185 xsize 635 ysize 2
-    text "ARTICLE UNIQUE — ASSISTANCE À PERSONNE EN DANGER":
+    text _("ARTICLE UNIQUE — ASSISTANCE À PERSONNE EN DANGER"):
         xpos 246 ypos 198
         font "fonts/Rajdhani-SemiBold.ttf"
         size 18 color "#766354"
@@ -526,15 +526,15 @@ screen amend_board():
     add Solid("#274353") xpos 1068 ypos 231 xsize 755 ysize 1
     add Solid("#5CD3FF") xpos 1032 ypos TRAY_PANEL_TOP xsize 5 ysize _tray_height
     add Solid("#5CD3FF55") xpos 1037 ypos 127 xsize 830 ysize 2
-    text "FRAGMENTS À PLACER":
+    text _("FRAGMENTS À PLACER"):
         xpos 1070 ypos 154
         font "fonts/Rajdhani-SemiBold.ttf"
         size 30 color "#E7F8FF" kerning 2
-    text "Déplace les fragments sur la feuille pour tester ta formulation.":
+    text _("Déplace les fragments sur la feuille pour tester ta formulation."):
         xpos 1070 ypos 195
         font "fonts/Rajdhani-SemiBold.ttf"
         size 19 color "#AAC8D5"
-    text "VERSION [amend_st.step + 1] / [len(AMEND_STEPS)]":
+    text _("VERSION [amend_st.step + 1] / [len(AMEND_STEPS)]"):
         xpos 1070 ypos (_tray_bottom - 39)
         font "fonts/Rajdhani-SemiBold.ttf"
         size 19 color "#5CD3FF"
@@ -543,7 +543,7 @@ screen amend_board():
 
     # Le document garde une trace lisible de la réécriture, sans masquer les mots.
     if amend_st.wear > 0:
-        text "REPRISE N° [amend_st.wear] — FORMULATION À REVOIR":
+        text _("REPRISE N° [amend_st.wear] — FORMULATION À REVOIR"):
             xpos 246 ypos 615
             font "fonts/Rajdhani-SemiBold.ttf"
             size 18
@@ -608,7 +608,7 @@ screen amend_board():
                 ysize int(s["h"])
                 add Solid("#A8937040") at amend_slot_breathe
                 add Solid("#8a7450") ysize 3 yalign 1.0
-                text "À COMPLÉTER":
+                text _("À COMPLÉTER"):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 15 color "#8C795F"
                     xalign 0.5 yalign 0.5
