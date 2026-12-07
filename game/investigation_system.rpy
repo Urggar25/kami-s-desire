@@ -715,11 +715,11 @@ screen investigation_dossier(from_tablet=False, persistent_access=False):
                 add Solid(detail_col) xpos 565 ypos 230 xsize 390 ysize 34
                 text investigation_category_label(detail["category"]) xpos 578 ypos 236 size 15 color "#07121A" bold True kerning 2 font "fonts/Rajdhani-SemiBold.ttf"
                 text detail["desc"] xpos 565 ypos 292 xmaximum 405 size 22 color "#28303A" line_spacing 5 font "fonts/Barlow-Light.ttf"
-                text "ORIGINE  ·  [detail['origin']]" xpos 565 ypos 422 xmaximum 410 size 14 color "#665A50" kerning 1 font "fonts/Rajdhani-SemiBold.ttf"
-                text "STATUT  ·  [detail['status']]" xpos 565 ypos 454 xmaximum 410 size 14 color detail_col bold True kerning 1 font "fonts/Rajdhani-SemiBold.ttf"
+                text "ORIGINE  ·  [detail['origin']!t]" xpos 565 ypos 422 xmaximum 410 size 14 color "#665A50" kerning 1 font "fonts/Rajdhani-SemiBold.ttf"
+                text "STATUT  ·  [detail['status']!t]" xpos 565 ypos 454 xmaximum 410 size 14 color detail_col bold True kerning 1 font "fonts/Rajdhani-SemiBold.ttf"
                 $ related = [link for link in investigation_links if selected in link]
                 if related:
-                    $ names = [INVESTIGATION_ENTRIES[x]["title"] for link in related for x in link if x != selected]
+                    $ names = [kd_tr(name) for name in [INVESTIGATION_ENTRIES[x]["title"] for link in related for x in link if x != selected]]
                     text "CONNEXIONS  ·  [', '.join(names)]" xpos 565 ypos 495 xmaximum 410 size 13 color "#665A50" font "fonts/Rajdhani-SemiBold.ttf"
                 textbutton "×":
                     xpos 995 ypos 38 xsize 48 ysize 48 text_size 34 text_color "#17202B"

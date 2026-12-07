@@ -676,61 +676,61 @@ translate english sd_d7_1_0_1_unite_e1dcbeb2:
 translate english sd_d8_promesse_495d0ee0:
 
     # "Kael ferme les yeux."
-    ""
+    "Kael closes his eyes."
 
 # game/stat_dialogues.rpy:527
 translate english sd_d8_promesse_85f57e74:
 
     # kael "C'est mieux qu'un mensonge."
-    kael ""
+    kael "Better than a lie."
 
 # game/stat_dialogues.rpy:533
 translate english sd_d8_indices_636f0057:
 
     # kael "Une enquête. Oui. Quelque chose de concret."
-    kael ""
+    kael "An investigation. Yeah. Something we can actually do."
 
 # game/stat_dialogues.rpy:539
 translate english sd_d8_cible_3bc52019:
 
     # kael "Tu crois que quelqu'un prend ces objets juste pour nous faire du mal ?"
-    kael ""
+    kael "You think someone's taking this stuff just to hurt us?"
 
 # game/stat_dialogues.rpy:540
 translate english sd_d8_cible_760e7249:
 
     # noam "Je sais pas. Mais la photo et le dessin ont un point commun : ils comptent pour nous. Ils valent pas grand-chose autrement."
-    noam ""
+    noam "I don't know. But the picture and the drawing mean something to us. They're not worth much to anyone else."
 
 # game/stat_dialogues.rpy:541
 translate english sd_d8_cible_d04e8048:
 
     # kael "Ça voudrait dire que la personne savait quoi chercher."
-    kael ""
+    kael "That would mean they knew what to look for."
 
 # game/stat_dialogues.rpy:542
 translate english sd_d8_cible_2aee9ef0:
 
     # noam "Ou qu'elle a pris le temps de regarder ce qu'on gardait."
-    noam ""
+    noam "Or they took the time to look at what we kept."
 
 # game/stat_dialogues.rpy:543
 translate english sd_d8_cible_5c2869d7:
 
     # kael "C'est encore pire..."
-    kael ""
+    kael "That's even worse..."
 
 # game/stat_dialogues.rpy:544
 translate english sd_d8_cible_3c019fe0:
 
     # noam "On va vérifier les accès avant d'accuser qui que ce soit."
-    noam ""
+    noam "We'll check the locks before we blame anyone."
 
 # game/stat_dialogues.rpy:545
 translate english sd_d8_cible_f05aeae1:
 
     # kael "D'accord. Je peux t'aider pour ça."
-    kael ""
+    kael "Okay. I can help with that."
 
 # game/stat_dialogues.rpy:551
 translate english sd_d9_temps_c9b989e4:
@@ -868,7 +868,7 @@ translate english sd_d7_1_0_1_tenir_calme_271f679d:
 translate english sd_d8_garder_calme_48c60d35:
 
     # kael "D'accord. Je vais essayer. J'ai juste besoin qu'on ne laisse pas tomber."
-    kael ""
+    kael "Okay. I'll try. I just need us not to give up."
 
 # game/stat_dialogues.rpy:654
 translate english sd_d9_tenir_position_9b229454:

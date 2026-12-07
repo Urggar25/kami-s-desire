@@ -156,59 +156,59 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:60
     old "KAEL — UNE SECONDE DISPARITION"
-    new ""
+    new "KAEL — SOMETHING ELSE IS MISSING"
 
     # game/minijeu/refutation_scenes.rpy:60
     old "T'as peut-être [[rangé ta photo ailleurs sans t'en rendre compte]], Kael."
-    new ""
+    new "Maybe you [[put the photo somewhere else without noticing]], Kael."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Je suis sûr que [[la photo était sous mon oreiller hier soir]] !"
-    new ""
+    new "I know [[the photo was under my pillow last night]]!"
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Pour l'instant, c'est peut-être juste [[une affaire égarée]]."
-    new ""
+    new "For all we know, it's just [[something that got misplaced]]."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "J'ai l'impression qu'[[il se passe quelque chose d'étrange ici]], et ça commence à me faire peur."
-    new ""
+    new "I get the feeling [[something strange is going on here]], and it's starting to scare me."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Il faudrait [[savoir qui est passé devant sa chambre]] avant d'accuser quelqu'un."
-    new ""
+    new "We need to [[find out who went past his room]] before we start blaming people."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Dessin de Juliette disparu"
-    new ""
+    new "Juliette's missing drawing"
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Porte verrouillée"
-    new ""
+    new "Locked door"
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Aucun de ces indices ne permet de savoir ce que Kael a fait de sa photo."
-    new ""
+    new "None of these clues tell me what Kael did with his photo."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Je n'étais pas dans sa chambre hier soir. Je ne peux pas confirmer où il avait rangé sa photo."
-    new ""
+    new "I wasn't in his room last night. I can't say where he put the photo."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Le verrou ne montre pas qu'un autre objet a disparu. Il faut une autre preuve."
-    new ""
+    new "The lock doesn't prove something else went missing. I need another piece of evidence."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "On ne sait pas comment Kael a perdu sa photo. Cherche plutôt à appuyer son constat."
-    new ""
+    new "We don't know how Kael lost his photo. Look for something that backs up what he noticed."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Mes indices ne disent pas qui est passé devant la chambre de Kael."
-    new ""
+    new "My notes don't tell me who went past Kael's room."
 
     # game/minijeu/refutation_scenes.rpy:60
     old "Cette preuve ne permet pas de trancher ce passage. Écoute encore Kael."
-    new ""
+    new "This evidence doesn't settle it. Listen to Kael again."
 
     # game/minijeu/refutation_scenes.rpy:86
     old "REGROUPEMENTS — LE TEXTE"
