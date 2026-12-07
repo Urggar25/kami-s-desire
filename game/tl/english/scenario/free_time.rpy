@@ -4,179 +4,179 @@
 translate english FREE_TIME_CHARACTER_INTERACT_f60cb106:
 
     # "Aucun nouveau temps libre n'est disponible avec ce personnage pour le moment."
-    ""
+    "There aren't any new free-time scenes with this character right now."
 
 translate english strings:
 
     # game/scenario/free_time.rpy:44
     old "Un café en retard"
-    new ""
+    new "Coffee, a Little Late"
 
     # game/scenario/free_time.rpy:44
     old "Lysa"
-    new ""
+    new "Lysa"
 
     # game/scenario/free_time.rpy:44
     old "Les lumières d'Harmonie"
-    new ""
+    new "The Lights of Harmonie"
 
     # game/scenario/free_time.rpy:44
     old "Après le tir"
-    new ""
+    new "After the Shot"
 
     # game/scenario/free_time.rpy:44
     old "Une partie sérieuse"
-    new ""
+    new "A Serious Game"
 
     # game/scenario/free_time.rpy:44
     old "Julian"
-    new ""
+    new "Julian"
 
     # game/scenario/free_time.rpy:44
     old "Sous les projecteurs"
-    new ""
+    new "In the Spotlight"
 
     # game/scenario/free_time.rpy:44
     old "Le rôle parfait"
-    new ""
+    new "The Perfect Role"
 
     # game/scenario/free_time.rpy:44
     old "Service improvisé"
-    new ""
+    new "Makeshift Service"
 
     # game/scenario/free_time.rpy:44
     old "Elen"
-    new ""
+    new "Elen"
 
     # game/scenario/free_time.rpy:44
     old "Vue sur le monde"
-    new ""
+    new "A View of the World"
 
     # game/scenario/free_time.rpy:44
     old "Garde de nuit"
-    new ""
+    new "Night Shift"
 
     # game/scenario/free_time.rpy:44
     old "À armes égales"
-    new ""
+    new "Even Odds"
 
     # game/scenario/free_time.rpy:44
     old "Iris"
-    new ""
+    new "Iris"
 
     # game/scenario/free_time.rpy:44
     old "Une question de méthode"
-    new ""
+    new "A Question of Technique"
 
     # game/scenario/free_time.rpy:44
     old "Derrière l'ironie"
-    new ""
+    new "Behind the Sarcasm"
 
     # game/scenario/free_time.rpy:44
     old "Archives croisées"
-    new ""
+    new "Cross-Referencing"
 
     # game/scenario/free_time.rpy:44
     old "Tomas"
-    new ""
+    new "Tomas"
 
     # game/scenario/free_time.rpy:44
     old "Ce que disent les dossiers"
-    new ""
+    new "What the Records Say"
 
     # game/scenario/free_time.rpy:44
     old "La part manquante"
-    new ""
+    new "The Missing Piece"
 
     # game/scenario/free_time.rpy:44
     old "Face au Conclave"
-    new ""
+    new "Facing the Conclave"
 
     # game/scenario/free_time.rpy:44
     old "Nyra"
-    new ""
+    new "Nyra"
 
     # game/scenario/free_time.rpy:44
     old "Une stratégie fragile"
-    new ""
+    new "A Fragile Strategy"
 
     # game/scenario/free_time.rpy:44
     old "Choisir sa bataille"
-    new ""
+    new "Picking Your Battles"
 
     # game/scenario/free_time.rpy:44
     old "Diagnostic"
-    new ""
+    new "Diagnosis"
 
     # game/scenario/free_time.rpy:44
     old "Kael"
-    new ""
+    new "Kael"
 
     # game/scenario/free_time.rpy:44
     old "Pièces détachées"
-    new ""
+    new "Spare Parts"
 
     # game/scenario/free_time.rpy:44
     old "Réparer l'irréparable"
-    new ""
+    new "Fixing the Unfixable"
 
     # game/scenario/free_time.rpy:44
     old "Tenir le rythme"
-    new ""
+    new "Keeping Pace"
 
     # game/scenario/free_time.rpy:44
     old "Sous pression"
-    new ""
+    new "Under Pressure"
 
     # game/scenario/free_time.rpy:44
     old "Le poids du silence"
-    new ""
+    new "The Weight of Silence"
 
     # game/scenario/free_time.rpy:44
     old "Pause tactique"
-    new ""
+    new "Tactical Break"
 
     # game/scenario/free_time.rpy:44
     old "Mara"
-    new ""
+    new "Mara"
 
     # game/scenario/free_time.rpy:44
     old "Sans détour"
-    new ""
+    new "Straight Talk"
 
     # game/scenario/free_time.rpy:44
     old "Ligne de fracture"
-    new ""
+    new "Fault Line"
 
     # game/scenario/free_time.rpy:44
     old "Premier round"
-    new ""
+    new "First Round"
 
     # game/scenario/free_time.rpy:44
     old "Ryn"
-    new ""
+    new "Ryn"
 
     # game/scenario/free_time.rpy:44
     old "Trouver son équilibre"
-    new ""
+    new "Finding Your Balance"
 
     # game/scenario/free_time.rpy:44
     old "Ne pas reculer"
-    new ""
+    new "Holding Your Ground"
 
     # game/scenario/free_time.rpy:44
     old "Entre deux portes"
-    new ""
+    new "Between Two Doors"
 
     # game/scenario/free_time.rpy:44
     old "Protocole humain"
-    new ""
+    new "Human Protocol"
 
     # game/scenario/free_time.rpy:44
     old "Le sas reste ouvert"
-    new ""
+    new "The Airlock Stays Open"
 
     # game/scenario/free_time.rpy:420
     old "Passer du temps avec [_free_time_character_name] ?"
-    new ""
+    new "Spend time with [_free_time_character_name]?"
 
