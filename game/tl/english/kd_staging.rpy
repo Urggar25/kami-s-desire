@@ -1,15 +1,8 @@
-# Traductions des chaînes ajoutées par kd_staging.rpy et screens.rpy.
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
-    # game/screens.rpy
-    old "Caméra libre (souris)"
-    new "Free camera (mouse)"
-
-    # game/kd_staging.rpy
+    # game/kd_staging.rpy:461
     old "SÉANCE DU CONCLAVE"
-    new "CONCLAVE SESSION"
+    new ""
 
-    # game/scenario (ouvertures de séance)
-    old "JOUR [current_day]"
-    new "DAY [current_day]"

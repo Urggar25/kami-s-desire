@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:27
 translate english 6a960dde:
@@ -91,9 +91,9 @@ translate english ef52baed:
     elias fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:45
-translate english d6ce9a27:
+translate english a7bf3c45:
 
-    # nyra raison "Tu as les composants. Il reste l'objet personnel et les derniers réglages."
+    # nyra raison "D'accord, Elias. Termine tes vérifications. Je m'occupe de retrouver l'objet personnel."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:46
@@ -133,9 +133,9 @@ translate english 3d6b279b:
     noam inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:52
-translate english 3299799b:
+translate english bc7e8e64:
 
-    # nyra raison "À quoi bon fabriquer une copie si l'original reste là pour la croiser ?"
+    # nyra raison "Noam, il faudra quand même résoudre le problème de l'original. On ne pourra pas les laisser se retrouver face à face."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:53
@@ -163,9 +163,9 @@ translate english d7f17dc5:
     elias fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:57
-translate english 5ac8ec3f:
+translate english 7011f018:
 
-    # nyra reflexion "Il fallait bien décider d'un moment."
+    # nyra reflexion "On en a discuté pendant que tu dormais. J'aurais dû venir te chercher."
     nyra reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:58
@@ -229,9 +229,9 @@ translate english 04f69ab7:
     noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:68
-translate english aae43a63:
+translate english 166233f4:
 
-    # nyra raison "Et comment tu expliques la disparition d'un représentant à Kami ?"
+    # nyra raison "Et si Kami le retrouve ici après notre départ ? On n'a aucun moyen de savoir ce qu'elle fera à ce moment-là."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:69
@@ -505,7 +505,7 @@ translate english 1da3823e:
     noam colere ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:150
-translate english 53f58bfe_1:
+translate english 53f58bfe:
 
     # sael raison "Oui."
     sael raison ""
@@ -708,6 +708,12 @@ translate english a23e6666:
     # think "Je lui ai écrit avant de partir du labo. Rien. Il dort sûrement, la tablette posée quelque part hors de portée."
     think ""
 
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:194
+translate english efe3f39f:
+
+    # noam inquiet "Sael..."
+    noam inquiet ""
+
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:195
 translate english 6ec17aa2:
 
@@ -733,7 +739,7 @@ translate english 4e9af915:
     mara fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:199
-translate english 1f60afeb:
+translate english 1f60afeb_1:
 
     # noam fatigue "Ouais. Je sais."
     noam fatigue ""
@@ -840,6 +846,12 @@ translate english 7bbbd9db:
     # noam raison "Arrête, merde ! C'est Julian, pas un appareil que vous pouvez débrancher !"
     noam raison ""
 
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:220
+translate english 4653fd41:
+
+    # sael fatigue "Je sais."
+    sael fatigue ""
+
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:221
 translate english 8616d0fd:
 
@@ -930,2779 +942,2827 @@ translate english 7b04b0bf:
     # noam peur "LÂCHE-MOI !"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:237
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:238
 translate english d90a9057:
 
     # mara colere "Arrête de bouger !"
     mara colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:238
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:239
 translate english 5ec5921f:
 
     # julian peur "Qu'est-ce que vous faites ?! Noam !"
     julian peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:239
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:240
 translate english f9a3b371:
 
     # "J'entends sa voix, puis des bruits étouffés. Sael me tourne le dos."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:240
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:241
 translate english ff2434fa:
 
     # "Je cherche à me dégager. Mara serre les dents. Je finis par la repousser."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:247
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:248
 translate english 7a42985d:
 
     # "Sael est penchée sur Julian. La seringue est dans sa main. Elle ne me regarde pas."
     ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:249
+translate english 10359d28:
+
+    # noam peur "Non, non, non..."
+    noam peur ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:250
 translate english 9582f5db:
 
     # "Julian ne bouge presque plus. Ses yeux restent ouverts."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:250
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:251
 translate english 5dff7e17:
 
     # noam colere "Sael ! Fais quelque chose !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:251
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:252
 translate english 40688d6f:
 
     # sael peur "Noam, recule."
     sael peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:252
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:253
 translate english 0a581acf:
 
     # noam colere "Mais aide-le !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:253
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:254
 translate english dcbe98cb:
 
     # sael triste "Je peux pas."
     sael triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:254
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:255
 translate english 90fe0b92:
 
     # noam peur "Quoi ? Comment ça, tu peux pas ?!"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:255
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:256
 translate english 3a82a767:
 
     # "Je me penche vers Julian. Il essaie de bouger une main. Puis plus rien."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:256
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:257
 translate english 0a198da2:
 
     # noam peur "Julian ? Hé, Julian ! Regarde-moi !"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:257
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:258
 translate english 2c7e14bd:
 
     # "Sael m'écarte doucement. Elle vérifie son état, longtemps."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:259
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:260
 translate english c939329d:
 
     # think "Je sais pas si ce que j'ai fait a suffi. Il bouge plus, mais je peux pas me trahir maintenant."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:260
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:261
 translate english 279eb5e2:
 
     # mara inquiet "Sael ?"
     mara inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:261
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:262
 translate english 55a5a360:
 
     # sael triste "C'est terminé."
     sael triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:262
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:263
 translate english 48ee60ea:
 
     # mara peur "T'es sûre ?"
     mara peur ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:264
+translate english c8c53f36:
+
+    # sael fatigue "Oui."
+    sael fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:265
 translate english ca186c66:
 
     # "Je fixe Julian. Il a toujours le même visage que tout à l'heure, quand il m'a demandé pourquoi j'étais là."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:265
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:266
 translate english f770b2c5:
 
     # noam colere "Vous l'avez tué."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:266
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:267
 translate english c0f2bc7f_1:
 
     # mara fatigue "Noam..."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:267
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:268
 translate english 46ee9101:
 
     # noam colere "Vous l'avez tué devant moi !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:268
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:269
 translate english 09ae341e:
 
     # mara colere "Arrête de crier !"
     mara colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:269
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:270
 translate english 22b858ee:
 
     # noam colere "Tu veux que je fasse quoi, Mara ? Que je te dise bravo ?!"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:270
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:271
 translate english 2f94781c:
 
     # "Mara ouvre la bouche, puis détourne les yeux."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:271
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:272
 translate english 75f23323:
 
     # sael triste "Il faut qu'on ramène Julian au laboratoire. Avec les autres."
     sael triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:272
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:273
 translate english d9e4189a:
 
     # noam agace "Avec les autres ?! Vous allez vraiment parler de lui comme d'un truc qu'on range ?"
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:273
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:274
 translate english 68b5f959:
 
     # mara fatigue "Noam, pas maintenant. Aide-nous à dégager le passage."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:274
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:275
 translate english 6ef8ea18:
 
     # noam colere "Vous voulez que je le transporte après ce que vous venez de faire ?!"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:275
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:276
 translate english d338c0cf:
 
     # sael raison "Alors passe devant et surveille le conduit. Mara et moi, on s'en charge."
     sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:276
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:277
 translate english 0185054b:
 
     # "Elles enveloppent le corps de Julian dans sa couverture avant de le soulever ensemble. Je dégage le passage sans me retourner."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:277
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:278
 translate english 5abc9b67:
 
     # noam fatigue "Il m'a reconnu. Il m'a demandé ce que je faisais là."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:278
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:279
 translate english 8da3beeb:
 
     # mara triste "Je sais."
     mara triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:279
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:280
 translate english 8a26bacd:
 
     # noam colere "Non, tu sais pas."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:280
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:281
 translate english a5f34dfd:
 
     # mara fatigue "Si, Noam. J'étais là."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:281
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:282
 translate english 30d82eb8:
 
     # "Je voudrais encore dire quelque chose. J'arrive pas."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:285
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:286
 translate english 820aa3dd:
 
     # "Sur le chemin du retour, personne ne parle. Mara et Sael progressent lentement avec le corps de Julian pendant que je dégage les passages."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:286
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:287
 translate english 9ca50152:
 
     # "Je garde les yeux devant moi. Je repense à la voix de Julian quand il s'est réveillé."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:293
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:294
 translate english 0f80a6db:
 
     # "On revient au laboratoire avec Julian. Mara et Sael conduisent son corps derrière une cloison, auprès des autres corps. Elias s'est assoupi sur sa chaise. Kael et Nyra attendent près de la machine."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:295
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:296
 translate english 557be2f3:
 
     # kael inquietude "C'est fait ?"
     kael inquietude ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:296
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:297
 translate english c8c53f36_1:
 
     # sael fatigue "Oui."
     sael fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:297
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:298
 translate english 71e109d6:
 
     # noam colere "Tu peux être un peu plus précis, Kael ? Tu veux savoir s'il est mort ? Oui, il est mort !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:298
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:299
 translate english 1c66426f:
 
     # kael inquietude "Noam..."
     kael inquietude ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:299
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:300
 translate english 9c3fcd37:
 
     # noam colere "Il s'est réveillé. Il m'a parlé. Et elles l'ont tué pendant que j'étais juste à côté."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:300
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:301
 translate english 32d45cbe:
 
     # mara colere "Arrête de dire ça comme si on l'avait fait pour s'amuser !"
     mara colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:301
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:302
 translate english 4a3ddd32:
 
     # noam colere "J'ai pas dit que vous vous amusiez ! Ça change quoi ?!"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:302
-translate english fd602c1c:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:303
+translate english 2eb65b24:
 
-    # nyra raison "On peut discuter de ça demain. Maintenant il faut..."
+    # nyra raison "Noam, assieds-toi un peu. Je veux bien t'écouter, mais je ne sais pas quoi te dire pour l'instant."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:303
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:304
 translate english 68a46efc:
 
     # noam colere "Non, Nyra ! On va pas discuter de ça demain !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:304
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:305
 translate english f0eb0b9e:
 
     # "Elias se réveille d'un coup."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:305
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:306
 translate english 0f21b0b9:
 
     # elias fatigue "Putain... qu'est-ce qui se passe ?"
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:306
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:307
 translate english 76f0fc0d:
 
     # mara fatigue "C'est bon, Elias. Julian..."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:307
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:308
 translate english bbf172cc:
 
     # elias inquiet "Ah. Merde."
     elias inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:308
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:309
 translate english 8b4c6bc7:
 
     # noam agace "C'est tout ce que t'as à dire ?"
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:309
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:310
 translate english 1765ea95:
 
     # elias fatigue "Tu veux que je dise quoi ?!"
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:310
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:311
 translate english 25e4d166:
 
     # noam colere "J'en sais rien ! Quelque chose !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:311
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:312
 translate english d63f318b:
 
     # "Sael pose sa trousse sur la table. Elle garde les mains dessus."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:312
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:313
 translate english e09a0882:
 
     # sael triste "Laissez-le. Il a raison d'être en colère."
     sael triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:313
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:314
 translate english 20647ac0:
 
     # mara agace "Et toi, tu vas t'y mettre aussi ?"
     mara agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:314
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:315
 translate english eff8e31f:
 
     # sael fatigue "J'ai dit qu'il avait raison d'être en colère. J'ai pas dit qu'on pouvait revenir en arrière."
     sael fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:315
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:316
 translate english 9e94ed4d:
 
     # kael calme "On arrête. On est tous crevés. Elias, tu pourras lancer le programme au matin ?"
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:316
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:317
 translate english f8348b12:
 
     # elias fatigue "Ouais. Si Nyra m'a rapporté ce qu'il faut."
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:317
-translate english 91c5066a:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:318
+translate english 07f04954:
 
-    # nyra neutre "Je m'en occupe."
+    # nyra neutre "Je l'aurai avant le matin."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:318
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:319
 translate english e5368ac2:
 
     # noam inquiet "Son corps, vous allez en faire quoi ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:319
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:320
 translate english af4336a6:
 
     # "Personne ne répond immédiatement."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:320
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:321
 translate english 3aa9979e:
 
     # sael raison "Mara et moi, on l'a mis derrière la cloison, avec les autres. Il est déjà là."
     sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:321
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:322
 translate english dcda3b0b:
 
     # noam colere "D'accord. Donc on le cache et après on fabrique un autre Julian, c'est ça ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:322
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:323
 translate english 3765b5ce:
 
     # kael calme "C'est ce qu'on avait prévu."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:323
-translate english 1f60afeb_1:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:324
+translate english 1f60afeb_2:
 
     # noam fatigue "Ouais. Je sais."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:324
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:325
 translate english 8d1aa254:
 
     # "Je vais m'asseoir sur la banquette. Je crois que je pourrais dormir, mais chaque fois que je ferme les yeux, je revois Julian me regarder."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:335
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:336
 translate english 1450ef50:
 
     # "Quand je relève la tête, il fait jour. Je me suis assoupi assis, sans même enlever mes chaussures."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:336
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:337
 translate english 882867bb:
 
     # "Mara parle avec Elias devant la machine. Sael n'est plus là."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:338
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:339
 translate english d627021c:
 
     # elias fatigue "Non, cette pièce-là va à gauche. Si tu la branches de l'autre côté, ça va juste me faire recommencer."
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:339
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:340
 translate english 758ff948:
 
     # mara agace "Bah tu me l'as donnée sans rien me dire !"
     mara agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:340
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:341
 translate english 541abbdf:
 
     # elias fatigue "Parce que je pensais que tu savais lire les marques."
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:341
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:342
 translate english 7e8c2264:
 
     # mara neutre "Et moi je pensais que tu savais dire gauche et droite."
     mara neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:342
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:343
 translate english c44fc9ff:
 
     # "Elias me voit et pose son outil."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:343
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:344
 translate english 37739a85:
 
     # elias neutre "Hé. T'as dormi un peu ?"
     elias neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:344
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:345
 translate english 07673c8f:
 
     # noam fatigue "Je sais pas."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:345
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:346
 translate english 91aec2e1:
 
     # mara fatigue "Sael est partie se reposer un peu. Elle reviendra pour la création."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:346
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:347
 translate english 39edeefe:
 
     # noam inquiet "Elle est partie comme ça ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:347
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:348
 translate english a2eef099:
 
     # mara reflexion "Tu voulais qu'elle reste assise devant la machine à attendre ?"
     mara reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:348
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:349
 translate english bcbe6b90:
 
     # noam agace "Des choses à vérifier ?"
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:349
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:350
 translate english 4b1a0c18:
 
     # mara fatigue "Noam, j'ai pas envie de repartir là-dessus maintenant."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:350
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:351
 translate english 97db41c1:
 
     # noam raison "Et moi j'ai pas envie qu'on fasse comme si rien s'était passé."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:351
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:352
 translate english d8af7692:
 
     # elias fatigue "Personne fait comme si rien s'était passé."
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:352
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:353
 translate english 7945c354:
 
     # noam colere "Vous êtes en train de vous engueuler parce que Mara a mal branché un câble !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:353
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:354
 translate english 485579dc:
 
     # mara colere "Parce que si on le monte mal, tout ce qu'on a fait aura servi à rien !"
     mara colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:354
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:355
 translate english 6528408b:
 
     # noam peur "Tu parles de Julian ?"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:355
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:356
 translate english d4f668bc:
 
     # mara fatigue "Ouais, je parle de Julian !"
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:356
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:357
 translate english 665e8335:
 
     # "Elle se passe une main sur les yeux."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:357
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:358
 translate english 21aad550:
 
     # mara triste "J'ai pas dormi. J'arrête pas de repenser à sa tête. Mais là, Elias a besoin que je l'aide et j'essaie juste de faire un truc utile."
     mara triste ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:359
+translate english 78c6b46a:
+
+    # noam fatigue "..."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:360
 translate english 6b5296bf:
 
     # elias neutre "On va y arriver. Enfin... normalement."
     elias neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:360
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:361
 translate english c143a9fd:
 
     # noam reflexion "Et Nyra ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:361
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:362
 translate english 1dc0e837:
 
     # elias raison "Nyra est passée par les conduits. Les grilles des chambres des garçons sont toujours accessibles."
     elias raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:362
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:363
 translate english d6f59a12:
 
     # noam inquiet "Donc elle est retournée dans la chambre de Julian ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:363
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:364
 translate english 7de14d0f:
 
     # mara neutre "Oui. Elle a pas besoin de passer par la porte."
     mara neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:364
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:365
 translate english ef5f688a:
 
     # noam colere "Même mort, vous pouvez pas lui foutre la paix."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:365
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:366
 translate english b0e2133f:
 
     # elias fatigue "Noam, je te comprends, mais..."
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:366
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:367
 translate english 42567598:
 
     # noam colere "Non, arrête. J'ai pas envie d'entendre un 'mais'."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:367
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:368
 translate english 4dcfcd81:
 
     # "Elias acquiesce. Pour une fois, il ne trouve rien à répondre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:369
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:370
 translate english 1115add2:
 
     # "Je prends ma tablette. Aucun nouveau message d'Iris. Elle doit être avec mon double."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:370
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:371
 translate english 460972c4:
 
     # "Je pense à Julian, qui plaisantait avec eux hier soir, puis je range l'écran."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:372
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:373
 translate english 6bd2f980:
 
     # think "Je sais pas s'il est vivant. J'ai même pas pu vérifier."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:378
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:379
 translate english 30570291:
 
     # "Vers midi, Nyra revient avec un petit objet enveloppé dans du tissu."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:380
-translate english 10bd2dd8:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:381
+translate english 11ec7d72:
 
-    # nyra raison "J'ai trouvé."
+    # nyra raison "Elias, j'ai retrouvé son objet."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:381
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:382
 translate english 2f935329:
 
     # elias joie "Ah, enfin ! C'est bien à lui ?"
     elias joie ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:382
-translate english 203dbb01:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:383
+translate english 13b90527:
 
-    # nyra neutre "Oui. Il le gardait dans sa chambre."
+    # nyra neutre "Oui. Je l'avais déjà vu le porter, et je l'ai retrouvé dans sa chambre."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:383
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:384
 translate english a1f123f8:
 
     # noam inquiet "C'est quoi ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:384
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:385
 translate english 04e3bebf:
 
     # "Elle ouvre le tissu. À l'intérieur, il y a un accessoire personnel de Julian, celui qu'il avait souvent avec lui."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:385
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:386
 translate english 8791b011:
 
     # noam reflexion "Et tu l'as pris où, exactement ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:386
-translate english f655360b:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:387
+translate english c84c2873:
 
-    # nyra raison "Dans ses affaires. Pourquoi ?"
+    # nyra raison "Dans ses affaires, près du lit."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:387
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:388
 translate english 2a7cb37c:
 
     # noam agace "Parce qu'hier encore il aurait pu te demander de pas y toucher."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:388
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:389
 translate english 40a91bfa:
 
     # tomas fatigue "Noam..."
     tomas fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:389
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:390
 translate english e4577318:
 
     # noam raison "Non, je sais, je sais. Vous allez me dire que c'est trop tard."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:390
-translate english b32034dd:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:391
+translate english 45e05247:
 
-    # nyra neutre "Je voulais juste qu'on puisse terminer."
+    # nyra neutre "Je sais que ça te met mal à l'aise. Je n'ai rien à te répondre qui rendra ça plus acceptable."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:391
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:392
 translate english 42e24972:
 
     # kael raison "Pose-le près du lecteur, Nyra. Je vais m'occuper de la procédure, comme les autres fois."
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:392
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:393
 translate english 97bf9d95:
 
     # elias neutre "Moi, je finis de brancher le matériel."
     elias neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:393
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:394
 translate english 331a61f0:
 
     # tomas raison "Je peux vérifier la correspondance des données avant le démarrage."
     tomas raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:394
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:395
 translate english 9ab12dc8:
 
     # kael neutre "Vérifie, mais c'est moi qui lancerai l'opération. J'ai déjà fait ça plusieurs fois."
     kael neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:395
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:396
 translate english 9b5e9262:
 
     # "Tomas s'installe. Il me lance un regard, mais ne me pose pas de questions."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:396
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:397
 translate english 60124a16:
 
     # noam reflexion "Vous êtes sûrs qu'il va se souvenir de tout ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:397
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:398
 translate english d085b0c8:
 
     # kael raison "Je connais le processus. On crée d'abord le corps, puis l'objet réveille la personnalité et les souvenirs enregistrés."
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:398
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:399
 translate english aa343a64:
 
     # noam inquiet "Et les derniers jours ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:399
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:400
 translate english ac394d2b:
 
     # kael calme "On les ajoutera ensuite, dans la machine. Je m'occupe de tout."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:400
-translate english c2664240:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:401
+translate english 05f0bd79:
 
-    # nyra raison "On va le vérifier ensemble."
+    # nyra raison "Tomas, regarde les données avant le démarrage. Kael, si tu as besoin de lui pour les vérifier, demande-lui."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:401
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:402
 translate english 2377f60b:
 
     # noam raison "Et quand il va demander où il est ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:402
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:403
 translate english a06756c9:
 
     # tomas fatigue "On lui expliquera."
     tomas fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:403
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:404
 translate english bf07c992:
 
     # noam colere "Comme vous avez expliqué à Julian qu'il allait mourir ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:404
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:405
 translate english bc201fe5:
 
     # "Tomas baisse les yeux vers son écran."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:405
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:406
 translate english 1afb0042:
 
     # tomas raison "Non. Pas comme ça."
     tomas raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:406
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:407
 translate english 4b3e25da:
 
     # kael fatigue "Écoutez... j'ai encore du travail. Vous pouvez vous engueuler dehors ?"
     kael fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:407
-translate english 63f9d6aa:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:408
+translate english aab35096:
 
-    # nyra neutre "On ne s'engueule pas."
+    # nyra neutre "D'accord. Excuse-moi, Kael."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:408
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:409
 translate english cd6d53d4:
 
     # elias agace "Bah ça y ressemble vachement."
     elias agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:409
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:410
 translate english da501c75:
 
     # "Je recule et les laisse travailler."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:411
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:412
 translate english 27debc1e:
 
     # "Pendant un moment, je reste près de la grille. Les autres passent avec des outils, des câbles, des documents. Personne ne me demande d'aider."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:418
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:419
 translate english 43cf3d16:
 
     # "Kael nous appelle en début d'après-midi. La première phase est terminée."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:422
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:423
 translate english 836af428:
 
     # kael raison "Bon. Le corps est prêt. Personne ne touche aux commandes tant que j'ai pas fini."
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:423
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:424
 translate english 7004594e:
 
     # mara surpris "Il est là ?"
     mara surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:424
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:425
 translate english 919f4452:
 
     # kael calme "Oui. Mais il va être un peu perdu tant qu'on n'aura pas activé sa personnalité."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:425
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:426
 translate english f29bfbbb:
 
     # noam inquiet "Et si ça marche pas ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:426
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:427
 translate english 635e92ee:
 
     # kael raison "Ça va marcher, Noam. C'est moi qui ai géré les autres créations, tu te souviens ?"
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:427
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:428
 translate english bad76ede:
 
     # "Le panneau s'ouvre. Julian est debout au milieu de la chambre de fabrication. Ses yeux sont ouverts, mais il ne regarde personne en particulier."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:429
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:430
 translate english a5462869:
 
     # noam peur "Putain... c'est vraiment lui."
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:430
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:431
 translate english 70900389:
 
     # kael raison "Julian, tu m'entends ?"
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:431
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:432
 translate english 9689acf3:
 
     # julian neutre "..."
     julian neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:432
-translate english 125a00bf:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:433
+translate english 0d1ebe30:
 
-    # nyra raison "Tu peux nous regarder ?"
+    # nyra raison "Julian ? Regarde de ce côté, tu nous entends ?"
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:433
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:434
 translate english 0a86b7c7:
 
     # julian surpris "...?"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:434
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:435
 translate english 341e6b86:
 
     # "Il tourne doucement la tête, puis fixe Nyra sans comprendre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:435
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:436
 translate english 03b055be:
 
     # julian inquiet "...?!"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:436
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:437
 translate english 34e0490d:
 
     # noam inquiet "Il a peur, là ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:437
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:438
 translate english 78f39b25:
 
     # julian peur "...!"
     julian peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:438
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:439
 translate english d08a4088:
 
     # kael calme "C'est normal. Il ne reconnaît encore rien."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:439
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:440
 translate english 80c70f3a:
 
     # "Julian essaie de tendre la main vers nous."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:440
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:441
 translate english 9d80cf1d:
 
     # julian reflexion "...?"
     julian reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:441
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:442
 translate english f959a4bd:
 
     # kael raison "Nyra, donne-lui son objet."
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:442
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:443
 translate english fcb31216:
 
     # "Nyra approche l'objet pris dans la chambre de Julian. Celui-ci l'examine, puis finit par l'attraper."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:443
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:444
 translate english 9689acf3_1:
 
     # julian neutre "..."
     julian neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:444
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:445
 translate english eb4bf086:
 
     # "Ses doigts se resserrent sur l'objet. Son regard change d'un coup."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:445
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:446
 translate english 5603fab2:
 
     # julian surpris "...!"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:446
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:447
 translate english 85934353:
 
     # "Il relève la tête et se redresse."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:447
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:448
 translate english ad7aef22:
 
     # julian surpris "Mais... qu'est-ce que vous fichez tous là ?!"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:448
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:449
 translate english 87016331:
 
     # mara surpris "Ah ! Il parle !"
     mara surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:449
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:450
 translate english b788102a:
 
     # julian taquin "Et personne ne dit bonjour ? Bon, très bien. Charmant accueil."
     julian taquin ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:450
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:451
 translate english 2fe6c76b:
 
     # noam inquiet "Julian, attends..."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:451
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:452
 translate english 9df63362:
 
     # julian surpris "Noam ? Nyra ? Bon, vous pouvez m'expliquer où on est ?"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:452
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:453
 translate english 01d9c716:
 
     # "Il examine les murs et le plafond. Son sourire disparaît."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:453
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:454
 translate english cd823464:
 
     # julian inquiet "Mais... je connais pas cette salle."
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:454
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:455
 translate english 65d78b72:
 
     # julian reflexion "Attendez, c'est une émission ? Il y a des caméras quelque part ?"
     julian reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:455
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:456
 translate english 3c59b4c7:
 
     # "Il se replace les cheveux et prend une pose devant le plafond."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:456
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:457
 translate english ee398c07:
 
     # julian sourire "Mes chers téléspectateurs, je vous prie d'excuser cette petite interruption..."
     julian sourire ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:457
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:458
 translate english 4fcea533:
 
     # "Il cherche un objectif sur les murs, puis derrière nous."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:458
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:459
 translate english bffcabce:
 
     # julian inquiet "Euh... Où est la caméra ?"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:459
-translate english c41d1dc2:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:460
+translate english 266dcd4b:
 
-    # nyra raison "Il n'y en a pas, Julian."
+    # nyra raison "Non, Julian. Assieds-toi une minute, on a besoin de te parler."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:460
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:461
 translate english 3d36c1ae:
 
     # julian surpris "Comment ça, pas de caméra ? On est dans le Conclave, non ?!"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:461
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:462
 translate english ad3602f2:
 
     # noam inquiet "Julian, tu te souviens de quoi ? C'est quand, ton dernier souvenir ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:462
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:463
 translate english 70e36624:
 
     # julian reflexion "Bah ce matin ! Le petit-déjeuner, cette histoire avec Elias... Pourquoi ?"
     julian reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:463
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:464
 translate english c435b445:
 
     # noam raison "Quel jour, Julian ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:464
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:465
 translate english a941e7c6:
 
     # julian taquin "Le cinquième, Noam. Faut suivre un peu !"
     julian taquin ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:465
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:466
 translate english 7eadbf2b:
 
     # mara inquiet "Le jour cinq ?"
     mara inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:466
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:467
 translate english 2f0df258:
 
     # julian agace "Oui, le jour cinq. Vous allez tous me poser la question ?"
     julian agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:467
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:468
 translate english 6fa37905:
 
     # kael calme "C'est normal. Les souvenirs déclenchés par l'objet s'arrêtent au matin du jour cinq."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:468
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:469
 translate english b24feb92:
 
     # julian peur "Attendez. Qu'est-ce que ça veut dire ?"
     julian peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:469
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:470
 translate english 1522a9a6:
 
     # noam fatigue "On est au jour vingt-neuf."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:470
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:471
 translate english b81c57eb:
 
     # julian surpris "QUOI ?!"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:471
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:472
 translate english 37b5db75:
 
     # julian colere "Mais non ! Vous vous foutez de moi ?!"
     julian colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:472
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:473
 translate english 700367ba:
 
     # kael raison "On a une seconde phase. Il faut compléter tes souvenirs, c'est tout."
     kael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:473
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:474
 translate english e1696f71:
 
     # julian inquiet "C'est tout ?! Il me manque trois semaines et tu dis 'c'est tout' ?!"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:474
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:475
 translate english 5b1aa9aa:
 
     # "Sael se rapproche de lui. Elle évite de croiser mon regard."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:476
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:477
 translate english d4814f7a:
 
     # sael raison "Julian, viens t'allonger dans la machine. On va te rendre les souvenirs des derniers jours."
     sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:477
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:478
 translate english ff770ffa:
 
     # julian inquiet "Mais vous me demandez de retourner dans ce machin ?!"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:478
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:479
 translate english 9c5eae99:
 
     # sael raison "Oui. Je sais que c'est flippant, mais ça ne prendra pas longtemps."
     sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:479
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:480
 translate english 11e20aac:
 
     # julian agace "Vous pourriez au moins m'expliquer ce qui se passe !"
     julian agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:480
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:481
 translate english 424fb57e:
 
     # noam fatigue "Je sais, Julian. Je sais."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:481
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:482
 translate english d0bc8f8a:
 
     # julian inquiet "Noam, toi aussi tu sais ce qu'ils font ?"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:482
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:483
 translate english f6ebb920:
 
     # noam hesitation "Pas tout. Mais là, écoute Sael, d'accord ?"
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:483
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:484
 translate english 7eb13952:
 
     # "Julian regarde chacun de nous, puis se laisse guider vers la machine."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:485
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:486
 translate english 5536e54b:
 
     # sael raison "Allonge-toi là. Voilà."
     sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:486
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:487
 translate english 4dc081a3:
 
     # julian inquiet "Je vous préviens, après ça, j'exige une explication. Une vraie."
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:487
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:488
 translate english 85070ee6:
 
     # kael calme "On lance la restitution. Elias, surveille les indicateurs."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:488
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:489
 translate english 05ee7e4e:
 
     # "Kael referme la chambre et démarre la procédure. Nous attendons plusieurs minutes en regardant l'écran."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:489
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:490
 translate english b0076402:
 
     # kael neutre "C'est terminé. On peut ouvrir."
     kael neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:490
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:491
 translate english f0e70568:
 
     # "Julian se redresse. Sael l'aide à s'asseoir."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:492
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:493
 translate english 0b499a4f:
 
     # julian fatigue "Oh... putain, j'ai mal à la tête."
     julian fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:494
+translate english eaf4989e_1:
+
+    # noam inquiet "Ça va ?"
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:495
 translate english a1a6cfbd:
 
     # julian reflexion "Attends... Le vote... Iris, Elen... Et hier, à la cafétéria..."
     julian reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:495
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:496
 translate english a0b04b7c:
 
     # julian surpris "Ah oui ! Le baby-foot ! Je me souviens !"
     julian surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:496
-translate english 88d86dfa_3:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:497
+translate english 88d86dfa_4:
 
     # noam fatigue "Ouais."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:497
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:498
 translate english edb30609:
 
     # julian inquiet "Mais je comprends toujours pas ce que je fais ici. Hier soir je suis allé me coucher."
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:498
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:499
 translate english e824a777:
 
     # sael fatigue "On va t'expliquer. Mais il faut que tu nous écoutes jusqu'au bout."
     sael fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:499
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:500
 translate english dd965f9b:
 
     # julian inquiet "Vous m'inquiétez vraiment, là."
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:500
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:501
 translate english 4dc2cbe9:
 
     # "Nyra lui demande de s'asseoir et commence à lui expliquer qu'il est un double."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:502
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:503
 translate english bb9657dd:
 
     # "Je reste à l'écart pendant qu'elle parle. Julian proteste, rit nerveusement, pose des questions, puis finit par arrêter de sourire."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:504
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:505
 translate english f2a6eaf6:
 
     # julian inquiet "Attends. Tu veux dire que je suis pas... l'autre ?"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:505
-translate english 9ada0e7b:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:506
+translate english c859de25:
 
-    # nyra raison "Non. Tu as ses souvenirs, mais tu viens d'être créé ici."
+    # nyra raison "Oui. Je comprends que tu aies l'impression qu'on te raconte n'importe quoi, mais tu viens d'être créé ici et tu as les souvenirs de Julian."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:506
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:507
 translate english e242fce4:
 
     # julian reflexion "Et lui, il est où ?"
     julian reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:507
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:508
 translate english ebecedc2:
 
     # "Nyra ne répond pas immédiatement."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:508
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:509
 translate english f1046625:
 
     # julian inquiet "Hé. Je vous demande où il est."
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:509
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:510
 translate english c9e0e05b_2:
 
     # noam peur "..."
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:510
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:511
 translate english 2d56b1fc:
 
     # julian colere "Noam ? Tu le sais, toi ?"
     julian colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:511
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:512
 translate english 66ec672e:
 
     # noam fatigue "Julian..."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:512
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:513
 translate english f45f2e38:
 
     # julian peur "Quoi ? Qu'est-ce qu'il y a ?"
     julian peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:513
-translate english e668c7a7:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:514
+translate english d224625b:
 
-    # nyra neutre "L'original n'est plus là."
+    # nyra neutre "Il ne pourra pas venir te voir, Julian."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:514
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:515
 translate english db2456b6:
 
     # julian inquiet "Comment ça, plus là ?"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:515
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:516
 translate english ef358f95:
 
     # noam raison "Il est mort."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:517
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:518
 translate english 60e04af2:
 
     # think "Enfin, c'est ce qu'ils croient. J'ai touché à la seringue, mais je ne sais pas si ça a marché. Surtout, ne rien laisser paraître."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:518
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:519
 translate english 22446d0a:
 
     # "Julian ne bouge plus."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:519
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:520
 translate english 726ef66e:
 
     # julian peur "Quoi ?"
     julian peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:520
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:521
 translate english 1b1c5934:
 
     # noam fatigue "Il est mort cette nuit."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:521
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:522
 translate english eb35d8a8:
 
     # julian inquiet "Mais... je me souviens d'être rentré dans ma chambre hier. C'est pas possible !"
     julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:522
-translate english 04ce50d1:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:523
+translate english b1606b59:
 
-    # nyra raison "Ce sont ses souvenirs."
+    # nyra raison "Je suis désolée. Je ne sais pas comment te l'expliquer autrement."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:523
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:524
 translate english 58f4b7b1:
 
     # julian colere "Arrête de me dire ça comme si j'allais tout comprendre !"
     julian colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:524
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:525
 translate english f6886a25:
 
     # "Nyra reste silencieuse. Julian regarde l'objet qu'il a toujours dans la main."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:525
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:526
 translate english b4fd0910:
 
     # julian peur "Je me souviens même de l'avoir posé avant de dormir ! C'était moi !"
     julian peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:526
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:527
 translate english 73ffb442:
 
     # noam inquiet "Je sais."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:527
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:528
 translate english 245f578a:
 
     # julian peur "Mais si je me souviens de ça, et que lui est mort... ça veut dire qu'il savait même pas..."
     julian peur ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:529
+translate english 78eb9349_5:
+
+    # noam fatigue "Non."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:530
 translate english 9689acf3_2:
 
     # julian neutre "..."
     julian neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:530
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:531
 translate english 6ddf8f56:
 
     # julian triste "D'accord."
     julian triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:531
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:532
 translate english 7e588506:
 
     # "Il se met à fixer le sol."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:532
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:533
 translate english 899775ca:
 
     # noam reflexion "Tu veux qu'on te laisse un peu tranquille ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:533
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:534
 translate english d5ccc68e:
 
     # julian fatigue "Ouais. S'il te plaît."
     julian fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:534
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:535
 translate english 6d148997:
 
     # "Je recule. Je suis pas capable de rester devant lui plus longtemps."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:536
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:537
 translate english eae24874:
 
     # think "Lui, il ignore que j'ai essayé de sauver son original. J'ignore même si j'ai réussi."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:544
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:545
 translate english 1a7a10d3:
 
     # "Dans un coin du laboratoire, Tomas me rejoint. Il a suivi toute la scène sans intervenir."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:546
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:547
 translate english b78da6b6:
 
     # tomas raison "Noam, tu peux venir deux minutes ?"
     tomas raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:547
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:548
 translate english 6cfae80c:
 
     # noam fatigue "Pour quoi faire ?"
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:548
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:549
 translate english cc1e43a6:
 
     # tomas neutre "J'ai juste envie de te parler."
     tomas neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:549
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:550
 translate english db91908a:
 
     # noam agace "Si c'est pour me dire que c'était nécessaire, garde ça pour toi."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:550
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:551
 translate english f8d72891:
 
     # tomas fatigue "Non. C'est pas ce que j'allais dire."
     tomas fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:551
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:552
 translate english 3c3a01b0:
 
     # noam raison "Alors quoi ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:552
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:553
 translate english e160b19d:
 
     # tomas reflexion "L'autre Julian... j'ai appris ce qui s'est passé. Je voulais savoir si ça allait."
     tomas reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:553
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:554
 translate english 00c98efa:
 
     # noam colere "Tu crois que ça va ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:554
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:555
 translate english 3efc9015:
 
     # tomas triste "Non. Question con, désolé."
     tomas triste ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:556
+translate english 78c6b46a_1:
+
+    # noam fatigue "..."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:557
 translate english 07064fa1:
 
     # tomas raison "Je sais que tu voulais pas faire ça. Je l'ai dit hier aux autres."
     tomas raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:557
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:558
 translate english f6d2fec1:
 
     # noam agace "Et ça a servi à quoi ?"
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:558
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:559
 translate english afca3f7f:
 
     # tomas fatigue "À rien, visiblement."
     tomas fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:559
-translate english 3951dc51_3:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:560
+translate english 3951dc51_2:
 
     # "Il baisse les yeux."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:560
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:561
 translate english 3a627c5d:
 
     # tomas reflexion "Au début, je savais même pas que Keyper existait. J'avais juste la trouille de rester coincé ici, sur le Conclave, pendant que les autres rentraient chez eux. C'est seulement ces derniers jours qu'on a découvert les transferts."
     tomas reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:561
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:562
 translate english 2a3eb0cc:
 
     # noam raison "Et maintenant ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:562
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:563
 translate english 40c4e03d:
 
     # tomas fatigue "Maintenant, j'ai peur de m'être raconté n'importe quoi pour arriver à dormir."
     tomas fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:563
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:564
 translate english 4baa1164:
 
     # noam inquiet "Mais t'as quand même laissé faire."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:564
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:565
 translate english 75bb4096:
 
     # tomas triste "Ouais."
     tomas triste ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:565
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:566
 translate english b9494902:
 
     # noam reflexion "Tu comptes faire quoi avec le nouveau Julian ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:566
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:567
 translate english a4ed3e17:
 
     # tomas raison "Je vais lui parler. Lui dire ce qu'on sait sur Keyper. Après... faudra lui laisser un peu de temps."
     tomas raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:567
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:568
 translate english 684a4320:
 
     # noam colere "Du temps ? Il reste quoi, une journée ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:568
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:569
 translate english 87164780:
 
     # tomas fatigue "Je sais, Noam."
     tomas fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:569
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:570
 translate english f8ba48da:
 
     # "Je le regarde repartir vers le terminal."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:570
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:571
 translate english 3e016aa3:
 
     # "Je ne suis pas sûr de lui en vouloir moins. Mais au moins il ne me demande pas d'être content."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:578
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:579
 translate english 355ede64:
 
     # "Je quitte le laboratoire et repasse par les conduits jusqu'aux dortoirs. Je vérifie deux fois que le couloir est vide."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:581
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:582
 translate english dd1d77ca:
 
     # "Je me faufile dans ma chambre et referme la porte derrière moi."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:583
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:584
 translate english 87c8b31c:
 
     # iris neutre "Noam ?"
     iris neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:584
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:585
 translate english 6506e13d:
 
     # "Je sursaute. Iris est debout près du lit. Je ne l'avais même pas vue."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:586
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:587
 translate english 6efb53e1:
 
     # noam peur "Iris ?!"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:587
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:588
 translate english a38490ed:
 
     # iris inquiet "Ça va ? Tu m'as fait peur !"
     iris inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:588
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:589
 translate english db7ead41:
 
     # noam hesitation "Oui, oui... Je pensais pas que tu serais ici."
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:589
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:590
 translate english 5e2d8a76:
 
     # iris reflexion "Je t'ai écrit. T'as pas répondu. Alors je suis venue voir."
     iris reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:590
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:591
 translate english c022edc5:
 
     # noam hesitation "J'avais... enfin, j'ai dû régler un truc."
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:591
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:592
 translate english e596f5ba:
 
     # iris neutre "T'as une sale tête."
     iris neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:592
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:593
 translate english 6365bb2c:
 
     # noam peur "Ouais. J'ai presque pas dormi."
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:593
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:594
 translate english a06f012b:
 
     # iris neutre "Viens. Regarde-moi."
     iris neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:594
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:595
 translate english 63c1c23a:
 
     # "Elle s'approche et me touche le bras."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:595
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:596
 translate english a04e55cb:
 
     # noam inquiet "Iris, attends..."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:596
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:597
 translate english 37f8f9d8:
 
     # "Sous mes yeux, la main posée sur mon bras change de forme. Je recule."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:599
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:600
 translate english d13e47dc:
 
     # "Iris se transforme, ses traits et sa silhouette bougent, jusqu'à laisser apparaître mon propre visage."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:600
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:601
 translate english 7999cdc6:
 
     # noam peur "PUTAIN !"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:601
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:602
 translate english 274177a9:
 
     # "Je recule jusqu'au lit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:602
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:603
 translate english 078b9352:
 
     # noam colere "C'est quoi ce truc ?!"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:603
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:604
 translate english 2f3375c9:
 
     # zero_j29 neutre "Je sais que ça fait peur. Désolé, j'aurais dû me montrer autrement."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:604
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:605
 translate english 5f85b690:
 
     # noam peur "T'es qui ?! Pourquoi t'as pris la tête d'Iris ?"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:605
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:606
 translate english 80777c7b:
 
     # zero_j29 neutre "Pour être sûr que tu t'arrêtes. J'avais peur que tu partes en courant."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:606
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:607
 translate english e02f7358:
 
     # noam colere "Bah c'est réussi !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:607
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:608
 translate english b3211b19:
 
     # zero_j29 neutre "Je m'appelle Zero."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:608
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:609
 translate english 1f9892f0:
 
     # noam inquiet "Zero ? Le Zero de Kael ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:609
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:610
 translate english ac2b061f:
 
     # zero_j29 neutre "Oui."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:610
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:611
 translate english 7d0c1c65:
 
     # noam peur "Et t'es venu me faire quoi ?"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:611
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:612
 translate english ec2d6999:
 
     # zero_j29 neutre "Rien. Je veux juste parler."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:612
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:613
 translate english d023ad7e:
 
     # noam colere "Ouais, ben c'est ce qu'ils disaient aussi pour Julian !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:613
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:614
 translate english 21dadfe2:
 
     # "Zero ne répond pas tout de suite."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:614
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:615
 translate english 5db050d2:
 
     # zero_j29 neutre "Je sais pour Julian."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:615
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:616
 translate english 5f1702e7:
 
     # noam colere "Ah, tu sais ? Super ! Alors tu sais qu'ils l'ont tué dans son lit cette nuit !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:616
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:617
 translate english ac2b061f_1:
 
     # zero_j29 neutre "Oui."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:617
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:618
 translate english 4ecab13a:
 
     # noam agace "Et tu vas me dire que c'était nécessaire, c'est ça ?"
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:618
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:619
 translate english 4b6ca649:
 
     # zero_j29 neutre "Non. Je vais pas te demander de trouver ça normal."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:619
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:620
 translate english c8faef0b:
 
     # noam colere "Mais c'était ton plan !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:620
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:621
 translate english b809b5c4:
 
     # zero_j29 neutre "Oui, c'était mon plan. Je savais qu'il y aurait des morts. Je l'ai accepté parce que je pensais que c'était le seul moyen de sortir les autres de Keyper."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:621
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:622
 translate english 7fc480f7:
 
     # zero_j29 fatigue "Ça ne rend pas la mort de Julian moins grave. Mais je ne vais pas te mentir en prétendant que je n'avais pas prévu ce risque."
     zero_j29 fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:622
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:623
 translate english c35d3f29:
 
     # noam colere "Julian est mort. Il s'en fout de ce que ça leur coûte !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:623
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:624
 translate english 2e013f8b:
 
     # zero_j29 neutre "Je sais. Et je porte cette décision. Si tu me détestes pour ça, je comprends."
     zero_j29 neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:625
+translate english a53c02c6:
+
+    # noam surpris "..."
+    noam surpris ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:626
 translate english 99e9eb4c:
 
     # zero_j29 neutre "Je suis pas venu pour que tu me pardonnes."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:626
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:627
 translate english 6f1fb475:
 
     # noam inquiet "Alors pourquoi tu viens me voir ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:627
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:628
 translate english 9e02dbb4:
 
     # zero_j29 neutre "Parce que je sais qui tu es."
     zero_j29 neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:629
+translate english 44cf7f81:
+
+    # noam peur "Quoi ?"
+    noam peur ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:630
 translate english b0be8827:
 
     # zero_j29 neutre "T'es pas le double de Noam. T'es Noam."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:630
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:631
 translate english ab308cce:
 
     # "Je sens mes jambes se raidir."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:631
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:632
 translate english 8c3ecdb7:
 
     # noam hesitation "Je vois pas de quoi tu parles."
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:632
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:633
 translate english b993a09f:
 
     # zero_j29 neutre "Je l'ai compris en touchant ton bras. Pour copier un humain, il me faut son ADN. Les Éidons, eux, n'ont pas d'ADN : ils ont une empreinte encodée différemment."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:633
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:634
 translate english e2f5c41a:
 
     # noam inquiet "Donc tu viens de te transformer en moi en me touchant le bras ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:634
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:635
 translate english 0499e85f:
 
     # zero_j29 neutre "Non. Les Éidons n'ont pas d'ADN humain. Leur empreinte est encodée autrement. Quand j'ai touché ton bras, j'ai tout de suite reconnu une empreinte humaine."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:635
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:636
 translate english 1afa3d8d:
 
     # noam peur "Et ça t'a suffi pour comprendre ?"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:636
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:637
 translate english f3c91b47:
 
     # zero_j29 neutre "Oui. Je sais maintenant que c'est toi, l'original."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:637
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:638
 translate english 6d47607e:
 
     # noam colere "Et t'as rien dit à Kael ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:638
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:639
 translate english 6c161591:
 
     # zero_j29 neutre "Non."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:639
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:640
 translate english 126bb0ea_1:
 
     # noam inquiet "Pourquoi ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:640
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:641
 translate english cc634a0c:
 
     # zero_j29 neutre "Parce que je voulais te parler avant que quelqu'un décide à ta place."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:641
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:642
 translate english a8f61625:
 
     # noam agace "Tu peux arrêter avec ça ? Je sais même pas si je peux te croire."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:642
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:643
 translate english 3c58f65f:
 
     # zero_j29 neutre "Je te demande pas de me croire sur parole."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:643
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:644
 translate english 1fa0338c:
 
     # noam raison "Déjà, commence par arrêter de porter ma tête."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:644
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:645
 translate english 422ce853:
 
     # zero_j29 neutre "D'accord."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:645
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:646
 translate english b5f3946b:
 
     # "Il ouvre la main. Entre ses doigts, quelques cheveux sombres."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:646
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:647
 translate english 727afa19:
 
     # noam inquiet "Qu'est-ce que c'est ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:647
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:648
 translate english d211c9a1:
 
     # zero_j29 neutre "Des cheveux de Nyra. Je les ai gardés après l'avoir touchée."
     zero_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:648
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:649
 translate english 1387688a:
 
     # "Il serre les cheveux dans sa main, et sous mes yeux son visage devient celui de Nyra."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:650
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:651
 translate english a9014c96:
 
     # zero_nyra_j29 neutre "Voilà. C'est un peu moins gênant de discuter comme ça, non ?"
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:651
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:652
 translate english b03cd0e1:
 
     # noam agace "Je te garantis que non."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:652
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:653
 translate english 17cfa9f3:
 
     # "Je reste à distance."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:653
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:654
 translate english 0447ec09:
 
     # noam inquiet "T'es quoi, au juste ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:654
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:655
 translate english b7da3b05:
 
     # zero_nyra_j29 neutre "Un Éidon. Mais je suis pas fait exactement comme les autres."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:655
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:656
 translate english 4e8aa62d:
 
     # noam reflexion "C'est pour ça que tu peux changer de tête ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:656
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:657
 translate english 47a8c81f:
 
     # zero_nyra_j29 neutre "Pour les humains, je dois entrer en contact avec leur ADN. Pour les Éidons, c'est une empreinte encodée différente."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:657
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:658
 translate english 51751e1b:
 
     # noam raison "Et Kael ? C'est vraiment toi qui l'as créé ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:658
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:659
 translate english 71672d6c:
 
     # zero_nyra_j29 neutre "Oui. C'était le premier qui a réussi à vivre sans que j'aie besoin de le maintenir ici."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:659
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:660
 translate english a9437a4e:
 
     # noam inquiet "Tu l'as envoyé tuer son original ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:660
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:661
 translate english 83199b63:
 
     # zero_nyra_j29 neutre "Je lui ai demandé de prendre une place parmi les représentants. Je savais ce que ça pouvait impliquer."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:661
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:662
 translate english 607f0cce:
 
     # noam colere "Tu savais très bien, alors."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:662
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:663
 translate english b992c3c7:
 
     # zero_nyra_j29 neutre "Oui."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:663
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:664
 translate english e74885e8:
 
     # noam raison "Bon. Dis-moi ce que tu veux, et après tu me laisses tranquille."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:664
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:665
 translate english cecbb65e:
 
     # zero_nyra_j29 neutre "D'accord. Mais il faut que je t'explique Keyper."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:665
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:666
 translate english 6095287e:
 
     # noam reflexion "Qu'est-ce qu'il y a là-bas ? Tomas a trouvé des registres."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:666
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:667
 translate english 0b27a490:
 
     # zero_nyra_j29 neutre "Il y a des milliers d'Éidons. Kami les utilise pour produire une partie des ressources dont la Terre a besoin."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:667
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:668
 translate english a90c2ce7:
 
     # noam surpris "Quelles ressources ?"
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:668
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:669
 translate english a707c51f:
 
     # zero_nyra_j29 neutre "Des matières premières, de l'énergie, des produits dont on a besoin tous les jours. Les installations changent, les gens qui y travaillent restent coincés là-bas."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:669
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:670
 translate english c687311a:
 
     # noam inquiet "Ils sont prisonniers ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:670
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:671
 translate english 9c933703:
 
     # zero_nyra_j29 neutre "Ils peuvent pas choisir leur travail. Ils peuvent pas choisir de partir. Et s'ils refusent, Kami les remplace."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:671
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:672
 translate english cb7b840b:
 
     # noam colere "Pourquoi ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:672
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:673
 translate english fdd1d6a0:
 
     # zero_nyra_j29 neutre "Parce qu'ils coûtent moins cher à produire que des machines complexes, et qu'elle les considère comme du matériel."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:673
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:674
 translate english 6f3b9787:
 
     # noam inquiet "Mais elle sait qu'ils comprennent ce qu'on leur dit ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:674
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:675
 translate english 1d28fef8:
 
     # zero_nyra_j29 neutre "Bien sûr qu'elle le sait."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:675
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:676
 translate english 508f21f9:
 
     # noam raison "Et sur Terre, personne sait ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:676
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:677
 translate english 9fda67f2:
 
     # zero_nyra_j29 neutre "Personne sur Terre ne sait que les Éidons existent. Sinon, on aurait déjà des réponses à donner."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:677
-translate english 960fbd5c_1:
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:678
+translate english 960fbd5c_2:
 
     # noam fatigue "Putain..."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:678
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:679
 translate english e6e33c71:
 
     # zero_nyra_j29 neutre "Kael, Mara, Elias, les autres... ils ont les mêmes peurs que toi. Ils veulent pas mourir. Ils veulent juste avoir une vie à eux."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:679
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:680
 translate english d92b046b:
 
     # noam colere "Ouais, sauf que pour ça, ils ont tué des gens !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:680
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:681
 translate english aeda69db:
 
     # zero_nyra_j29 neutre "Je sais. Je t'ai pas dit que c'était juste."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:681
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:682
 translate english 4aa848ea:
 
     # noam agace "On dirait un truc que tu répètes pour que j'arrête de t'engueuler."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:682
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:683
 translate english 29f97356:
 
     # zero_nyra_j29 neutre "Non. Je veux juste que tu saches pourquoi ils ont accepté."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:683
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:684
 translate english 52b1339b:
 
     # noam raison "Et ceux de Keyper, ils ont demandé tout ça ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:684
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:685
 translate english 20c5903f:
 
     # zero_nyra_j29 neutre "Non. Ils veulent rentrer chez eux, voir les gens qu'ils aiment, ou simplement arrêter de travailler. Ils ont peur, ils se disputent, ils font des erreurs. Certains regrettent ce qu'ils ont fait pour survivre."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:685
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:686
 translate english 21601c97:
 
     # noam fatigue "Comme Elias..."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:686
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:687
 translate english eb486f73:
 
     # zero_nyra_j29 neutre "Oui. Comme Elias."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:687
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:688
 translate english 3cf31e1e:
 
     # noam reflexion "Et tu veux les libérer ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:688
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:689
 translate english c278badb:
 
     # zero_nyra_j29 neutre "Oui. C'est pour ça que j'ai créé Kael, et que j'ai demandé aux autres de rejoindre les districts."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:689
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:690
 translate english ce4294e5:
 
     # noam raison "Pourquoi les districts ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:690
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:691
 translate english 45e1e0d0:
 
     # zero_nyra_j29 neutre "Parce que si on veut ouvrir Keyper et obliger Kami à lâcher ceux qu'elle exploite, il nous faudra des gens capables d'agir sur Terre. Pas juste une poignée de doubles qui crient dans une station."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:691
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:692
 translate english 0bd30985:
 
     # noam reflexion "Donc les remplacements, c'était pour avoir des gens placés partout ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:692
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:693
 translate english 87ee4554:
 
     # zero_nyra_j29 neutre "Oui. Je croyais que c'était le seul moyen d'avoir assez de monde. J'ai peut-être eu tort."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:693
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:694
 translate english d7615ee2:
 
     # noam colere "T'as 'peut-être' eu tort ? Julian est mort !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:694
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:695
 translate english 5a3d8923:
 
     # zero_nyra_j29 neutre "Je sais. Et je peux pas te le rendre."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:695
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:696
 translate english 736e2702:
 
     # "Je m'appuie contre le mur. J'ai envie de partir, mais je veux aussi comprendre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:696
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:697
 translate english 8c2904cd:
 
     # noam inquiet "Et moi, qu'est-ce que je viens faire là-dedans ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:697
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:698
 translate english 1548a5a3:
 
     # zero_nyra_j29 neutre "J'ai besoin de ton aide."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:698
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:699
 translate english 42383fa4:
 
     # noam surpris "De mon aide ?"
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:699
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:700
 translate english 7b64dc72:
 
     # zero_nyra_j29 neutre "Je voudrais que tu laisses ton double rejoindre la Terre."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:700
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:701
 translate english 37325a94:
 
     # noam colere "Pardon ?"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:701
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:702
 translate english c0ec75ba:
 
     # zero_nyra_j29 neutre "Et que tu viennes avec moi sur Keyper."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:702
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:703
 translate english c8f76a13:
 
     # noam colere "Mais t'es malade !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:703
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:704
 translate english c7c602e7:
 
     # zero_nyra_j29 neutre "Je sais que c'est énorme. Et je ne sais pas du tout si on pourra revenir."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:704
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:705
 translate english dd2cd022:
 
     # noam colere "Énorme ? Tu me demandes de laisser quelqu'un prendre ma vie et d'aller sur une planète où Kami fait travailler des gens de force !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:705
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:706
 translate english b992c3c7_1:
 
     # zero_nyra_j29 neutre "Oui."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:706
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:707
 translate english afaabeb4:
 
     # noam peur "Et tu crois que je vais faire ça pourquoi ? Parce que tu m'as raconté que t'avais de bonnes intentions ?"
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:707
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:708
 translate english 807d008d:
 
     # zero_nyra_j29 neutre "Non. Parce que tu as vu ce qui s'est passé ici et que tu sais maintenant ce que Kami fait là-bas."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:708
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:709
 translate english 8ab70856:
 
     # noam colere "Ça veut pas dire que je te dois quoi que ce soit !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:709
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:710
 translate english 0ce576d3:
 
     # zero_nyra_j29 neutre "Tu me dois rien, Noam."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:710
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:711
 translate english c399f088:
 
     # noam inquiet "Alors pourquoi moi ? T'as Kael, Tomas, tout ton groupe !"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:711
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:712
 translate english 0d271fdd:
 
     # zero_nyra_j29 neutre "Parce qu'eux, Kami peut toujours dire qu'ils sont du matériel. Toi, t'es un représentant humain. Si tu vois Keyper de tes propres yeux, personne pourra prétendre que seuls les Éidons ont inventé tout ça."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:712
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:713
 translate english 93828b78:
 
     # noam raison "Et comment je témoigne sur Terre si je reste là-bas ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:713
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:714
 translate english e22bde63:
 
     # zero_nyra_j29 neutre "Il faudrait rouvrir les communications, peut-être trouver un départ. Mais je sais pas si on pourra revenir et je peux encore moins te promettre que tu reverras ta famille. Sans aide humaine, on a encore moins de chances."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:714
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:715
 translate english 594b307a:
 
     # noam colere "Tu peux rien me promettre, en fait."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:715
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:716
 translate english e081d333:
 
     # zero_nyra_j29 neutre "Non."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:716
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:717
 translate english 47bf3264:
 
     # noam reflexion "Tu sais au moins si on peut revenir ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:717
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:718
 translate english 290d3a35:
 
     # zero_nyra_j29 neutre "Je sais même pas si on pourra revenir. Je sais pas si tu reverras ta famille. Et je veux pas te mentir là-dessus."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:718
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:719
 translate english 866076cc:
 
     # noam fatigue "Super..."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:719
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:720
 translate english 63ab356e:
 
     # zero_nyra_j29 neutre "Je te demande pas de sacrifier ta vie sur une promesse. C'est à toi de décider, et je t'obligerai à rien."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:720
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:721
 translate english 976579f0:
 
     # noam peur "J'ai une famille, moi."
     noam peur ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:721
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:722
 translate english c4491db2:
 
     # zero_nyra_j29 neutre "Je sais."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:722
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:723
 translate english 813ba2af:
 
     # noam colere "Non, tu sais pas ! J'ai une petite sœur ! Juliette ! Je lui ai promis que je serais là pour son anniversaire !"
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:723
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:724
 translate english d23a15bf:
 
     # "Zero ne répond pas. Je continue avant qu'il puisse dire quoi que ce soit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:724
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:725
 translate english c24b30ae:
 
     # noam fatigue "Je lui ai promis. Elle m'a fait répéter, même. Elle avait peur que je parte encore et que je trouve une excuse."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:725
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:726
 translate english 08b276f1:
 
     # zero_nyra_j29 neutre "Elle a quel âge ?"
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:726
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:727
 translate english 36150b6c:
 
     # noam inquiet "C'est pas..."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:727
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:728
 translate english 0323665a_1:
 
     # "Je baisse les yeux."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:728
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:729
 translate english 8bdd8675:
 
     # noam fatigue "Elle est encore jeune. Elle compte sur moi."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:729
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:730
 translate english a0fc2a2b:
 
     # zero_nyra_j29 neutre "D'accord."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:730
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:731
 translate english 797bc5cf:
 
     # noam agace "C'est tout ce que tu trouves à dire ?"
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:731
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:732
 translate english f69a6418:
 
     # zero_nyra_j29 neutre "Je vais pas te dire que c'est pas grave. Ça l'est."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:732
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:733
 translate english 6e244632:
 
     # noam colere "Si je pars avec toi, je la reverrai peut-être jamais."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:733
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:734
 translate english b992c3c7_2:
 
     # zero_nyra_j29 neutre "Oui."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:734
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:735
 translate english 297dabab:
 
     # noam inquiet "Et si je rentre, je laisse tous ces gens sur Keyper."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:735
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:736
 translate english 4ec50bf3:
 
     # zero_nyra_j29 neutre "Tu peux rentrer. C'est ton droit. Je te demande d'y réfléchir, pas de me répondre maintenant."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:736
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:737
 translate english 6b370a1f:
 
     # noam colere "Pourquoi tu m'obliges pas ? Tu sais très bien que t'en es capable."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:737
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:738
 translate english 314709f2:
 
     # zero_nyra_j29 neutre "Parce que j'en ai assez qu'on décide à notre place. Je vais pas commencer par décider à la tienne."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:738
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:739
 translate english 94293805:
 
     # noam raison "C'est facile à dire après Julian."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:739
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:740
 translate english eeb1bf15:
 
     # zero_nyra_j29 neutre "Oui. Je comprends que tu me le reproches."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:740
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:741
 translate english b27ec91c:
 
     # "Je le regarde encore. Il n'essaie pas de s'approcher."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:741
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:742
 translate english 8f1dcfc7:
 
     # noam reflexion "Et mon double, il sait que tu veux m'envoyer là-bas ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:742
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:743
 translate english 5641ac6d:
 
     # zero_nyra_j29 neutre "Non. Il n'est même pas au courant qu'on discute. Je suis venu sans lui en parler."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:743
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:744
 translate english 320a52c0:
 
     # noam inquiet "Tu lui as demandé de me contacter au jour 26 ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:744
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:745
 translate english b992c3c7_3:
 
     # zero_nyra_j29 neutre "Oui."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:745
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:746
 translate english 920ebe3c:
 
     # noam agace "Donc depuis le début, vous avez tout organisé."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:746
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:747
 translate english a682ba06:
 
     # zero_nyra_j29 neutre "J'avais besoin que tu voies les Éidons autrement que comme des gens qui te veulent du mal. Mais je pouvais pas prévoir ce que tu penserais d'eux."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:747
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:748
 translate english 6b952e47:
 
     # noam colere "Bah j'ai vu Julian mourir. Je te garantis que ça aide pas."
     noam colere ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:748
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:749
 translate english c4491db2_1:
 
     # zero_nyra_j29 neutre "Je sais."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:749
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:750
 translate english a30fbab9:
 
     # noam fatigue "Arrête de dire ça."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:750
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:751
 translate english a0fc2a2b_1:
 
     # zero_nyra_j29 neutre "D'accord."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:751
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:752
 translate english 0a5efac6:
 
     # "Un long moment passe. J'entends un bruit dans le couloir, mais personne n'arrive."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:752
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:753
 translate english cc4e7368:
 
     # noam reflexion "Je dois te répondre quand ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:753
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:754
 translate english 441ea1b8:
 
     # zero_nyra_j29 neutre "Avant le départ. Demain."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:754
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:755
 translate english 3cf86413:
 
     # noam inquiet "Et si je dis non ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:755
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:756
 translate english 300ad8f8:
 
     # zero_nyra_j29 neutre "Je te laisserai partir. Tu fais ton choix, pas le mien."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:756
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:757
 translate english 7ba9959c:
 
     # noam raison "Tu le promets ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:757
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:758
 translate english b992c3c7_4:
 
     # zero_nyra_j29 neutre "Oui."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:758
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:759
 translate english a2db21bf:
 
     # noam agace "Je sais même pas si je peux croire ça."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:759
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:760
 translate english 381da694:
 
     # zero_nyra_j29 neutre "Je comprends."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:760
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:761
 translate english a216b7b8:
 
     # "Zero recule vers la porte de ma chambre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:761
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:762
 translate english 5fa4188c:
 
     # zero_nyra_j29 neutre "Je vais te laisser. Tu as assez vécu de choses pour aujourd'hui."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:762
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:763
 translate english b7d504e6:
 
     # noam reflexion "Attends."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:763
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:764
 translate english 7eb39b82:
 
     # zero_nyra_j29 neutre "Oui ?"
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:764
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:765
 translate english 20cb9c5a:
 
     # noam inquiet "Les gens sur Keyper... ils savent que tu essaies de les aider ?"
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:765
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:766
 translate english b26a8ec6:
 
     # zero_nyra_j29 neutre "Quelques-uns. Pas tous."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:766
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:767
 translate english af51223c:
 
     # noam raison "Ils attendent depuis combien de temps ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:767
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:768
 translate english cd086c78:
 
     # zero_nyra_j29 neutre "Trop longtemps."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:768
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:769
 translate english 476a349b:
 
     # "Cette fois, je ne lui demande rien d'autre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:769
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:770
 translate english bc2ac55c:
 
     # "Il sort discrètement de ma chambre et referme la porte. Je reste seul au milieu de la pièce."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:777
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:778
 translate english 7c827b44:
 
     # "Une fois Zero parti, je m'assois sur mon lit. Ça fait plusieurs jours que je n'ai pas dormi ici."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:778
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:779
 translate english f716035e:
 
     # "Je sors ma tablette. Le dernier message d'Iris est toujours là."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:779
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:780
 translate english b67d8c32:
 
     # "Je commence à lui écrire que je vais bien, puis j'efface. Elle ne m'écrit que quand elle est loin de mon double : il n'a pas de tablette, et elle ne le sait même pas."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:780
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:781
 translate english dd04a633:
 
     # "Je retrouve le dessin de Juliette dans mes affaires. Elle me l'avait donné avant de partir."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:781
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:782
 translate english 32454221:
 
     # think "Je lui ai promis que je rentrerais pour son anniversaire."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:782
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:783
 translate english c77f411b:
 
     # "Je reste un moment à regarder le dessin. Je sais même pas comment lui expliquer ce qui se passe ici."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:783
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:784
 translate english e2a0dab9:
 
     # "Je repense à Julian. À celui qui s'est réveillé cette nuit. Et à celui qui s'est réveillé cet après-midi, avec exactement la même voix."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:785
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:786
 translate english eb51a48c:
 
     # think "Et si l'original était encore vivant ? Je dois trouver un moyen de le vérifier demain."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:786
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:787
 translate english 1ab00e86:
 
     # think "Et si je rentre... ça veut dire quoi pour ceux qui restent sur Keyper ?"
     think ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:787
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:788
 translate english a3247406:
 
     # "Je pose la tablette sur la table de nuit et je m'allonge, sans éteindre la lumière."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:788
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:789
 translate english e4512e48:
 
     # "Demain, il faudra que je réponde à Zero."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:789
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:790
 translate english b08f88ba:
 
     # "J'ai envie de revoir Juliette."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:790
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:791
 translate english 0885fed5:
 
     # "J'ai aussi envie de savoir si ce qu'il m'a raconté sur Keyper est vrai."
     ""
 
-# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:791
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:792
 translate english a7f1c835:
 
     # "Pour l'instant, je sais pas ce que je vais faire."
@@ -3712,6 +3772,10 @@ translate english strings:
 
     # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:109
     old "ESSAYER DE SAUVER JULIAN ?"
+    new ""
+
+    # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:109
+    old "Ne rien faire"
     new ""
 
     # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:109

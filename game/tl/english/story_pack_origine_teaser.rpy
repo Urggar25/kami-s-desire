@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
@@ -24,6 +24,10 @@ translate english strings:
 
     # game/story_pack_origine_teaser.rpy:52
     old "Vous êtes tellement amusants quand vous avez peur !"
+    new ""
+
+    # game/story_pack_origine_teaser.rpy:52
+    old "KAMI"
     new ""
 
     # game/story_pack_origine_teaser.rpy:52

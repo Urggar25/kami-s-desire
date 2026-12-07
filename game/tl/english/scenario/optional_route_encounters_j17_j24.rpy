@@ -1,203 +1,164 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:6
-translate english KD_ROUTE_J17_LYSA_6c24fd4d:
-
-    # "Lysa m'aperçoit au croisement. Elle cesse de faire défiler sa tablette."
-    "Lysa spots me at the junction and stops scrolling through her tablet."
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:10
-translate english KD_ROUTE_J17_LYSA_be6412f4:
+translate english KD_ROUTE_J17_LYSA_9058213f:
 
-    # lysa "T'as la tête de quelqu'un qui va annoncer une catastrophe."
-    lysa "You look like you're about to announce a disaster."
+    # noam "Lysa ! T'as deux minutes ?"
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:11
-translate english KD_ROUTE_J17_LYSA_fd22eb99:
+translate english KD_ROUTE_J17_LYSA_af8c665b:
 
-    # noam fatigue "Tu peux éviter les blagues, aujourd'hui ?"
-    noam fatigue "Can you lay off the jokes today?"
+    # lysa neutre "Si c'est pour que je te prête encore mon café, non."
+    lysa neutre ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:12
-translate english KD_ROUTE_J17_LYSA_658590cc:
+translate english KD_ROUTE_J17_LYSA_0e222004:
 
-    # lysa neutre "D'accord. Qu'est-ce qui se passe ?"
-    lysa neutre "Okay. What's going on?"
+    # noam inquiet "Non, j'ai besoin d'un service. Tu pourrais dire aux autres de venir à la cafétéria ? J'ai un truc important à leur expliquer."
+    noam inquiet ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:13
-translate english KD_ROUTE_J17_LYSA_3c484d6a:
+translate english KD_ROUTE_J17_LYSA_88fa509d:
 
-    # noam "Il faut que je parle aux autres de M16."
-    noam "I need to talk to the others about M16."
+    # lysa reflexion "À tout le monde ? Tu sais que la moitié d'entre eux fait encore la gueule quand on prononce ton nom ?"
+    lysa reflexion ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:14
-translate english KD_ROUTE_J17_LYSA_f954a939:
+translate english KD_ROUTE_J17_LYSA_0062d1d2:
 
-    # lysa reflexion "Tu sais quelque chose qu'on ignore ?"
-    lysa reflexion "Do you know something we don't?"
+    # noam fatigue "Je sais. C'est justement pour ça que je préfère que ce soit toi qui leur demandes."
+    noam fatigue ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:15
-translate english KD_ROUTE_J17_LYSA_31b5e74c:
+translate english KD_ROUTE_J17_LYSA_820c91dd:
 
-    # noam hesitation "Je sais surtout que ce qu'on croit savoir ne tient pas debout."
-    noam hesitation "Mostly that what we think we know doesn't add up."
+    # lysa "Bon. Je leur envoie un message, mais il va falloir que tu leur parles toi-même. Je vais pas leur promettre que tu as une bonne nouvelle."
+    lysa ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:16
-translate english KD_ROUTE_J17_LYSA_abe7d69e:
+translate english KD_ROUTE_J17_LYSA_24ad6c53:
 
-    # lysa "Alors dis-leur clairement. On commence tous à en avoir assez des demi-réponses."
-    lysa "Then tell them that plainly. We're all getting tired of half-answers."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:17
-translate english KD_ROUTE_J17_LYSA_e34e3993:
-
-    # noam neutre "Je vais essayer."
-    noam neutre "I'll try."
+    # noam "Non, surtout pas."
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:18
-translate english KD_ROUTE_J17_LYSA_2368918e:
+translate english KD_ROUTE_J17_LYSA_ca15d0f7:
 
-    # lysa blase "Essaie surtout de ne pas tout garder pour toi."
-    lysa blase "Just try not to keep everything to yourself."
+    # lysa inquiet "C'est si grave que ça ?"
+    lysa inquiet ""
 
-# game/scenario/optional_route_encounters_j17_j24.rpy:26
-translate english KD_ROUTE_J18_JULIAN_2f2c8394:
+# game/scenario/optional_route_encounters_j17_j24.rpy:19
+translate english KD_ROUTE_J17_LYSA_7ad10f17:
 
-    # "Julian est près de la sortie de la cafétéria. Il me regarde passer, puis m'interpelle."
-    "Julian is standing near the cafeteria exit. He watches me go past, then calls out."
+    # noam hesitation "Je préfère vous le dire à tous en même temps."
+    noam hesitation ""
 
-# game/scenario/optional_route_encounters_j17_j24.rpy:30
-translate english KD_ROUTE_J18_JULIAN_ba0f60ac:
+# game/scenario/optional_route_encounters_j17_j24.rpy:20
+translate english KD_ROUTE_J17_LYSA_6b3f8d60:
 
-    # julian "Tu cherches quelqu'un ?"
-    julian "Looking for someone?"
+    # lysa neutre "D'accord. Va à la cafétéria, je vais essayer de les faire venir."
+    lysa neutre ""
 
-# game/scenario/optional_route_encounters_j17_j24.rpy:31
-translate english KD_ROUTE_J18_JULIAN_17904be3:
+# game/scenario/optional_route_encounters_j17_j24.rpy:21
+translate english KD_ROUTE_J17_LYSA_0c521561:
 
-    # noam "Elias. Je dois lui demander quelque chose."
-    noam "Elias. I need to ask him something."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:32
-translate english KD_ROUTE_J18_JULIAN_4749e112:
-
-    # julian "Tu l'as déjà raté ce matin, non ?"
-    julian "You missed him earlier this morning too, didn't you?"
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:33
-translate english KD_ROUTE_J18_JULIAN_05d7683e:
-
-    # noam reflexion "Je veux surtout lui parler avant qu'il disparaisse encore dans un atelier."
-    noam reflexion "I just want to catch him before he disappears into a workshop again."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:34
-translate english KD_ROUTE_J18_JULIAN_bd299484:
-
-    # julian taquin "Vu le bruit qu'il fait, il devrait être facile à retrouver."
-    julian taquin "Judging by the noise he makes, he shouldn't be hard to find."
+    # noam "Merci."
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:35
-translate english KD_ROUTE_J18_JULIAN_82916996:
+translate english KD_ROUTE_J18_JULIAN_57046607:
 
-    # noam "C'est sérieux, Julian."
-    noam "This is serious, Julian."
+    # noam "Julian, t'as entendu Nyra tout à l'heure ?"
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:36
-translate english KD_ROUTE_J18_JULIAN_93644f95:
+translate english KD_ROUTE_J18_JULIAN_60d39b8e:
 
-    # julian neutre "J'avais compris. Tu n'as même pas souri."
-    julian neutre "I gathered that. You didn't even smile."
+    # julian "Oui. Et elle n'est pas la seule à commencer à douter. Tomas compte déjà le nombre de votes qu'on risque de perdre."
+    julian ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:37
-translate english KD_ROUTE_J18_JULIAN_1d4fba4a:
+translate english KD_ROUTE_J18_JULIAN_ab91c615:
 
-    # noam fatigue "Désolé."
-    noam fatigue "Sorry."
+    # noam "Tu crois qu'on devrait continuer malgré tout ?"
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:38
-translate english KD_ROUTE_J18_JULIAN_c407cd81:
+translate english KD_ROUTE_J18_JULIAN_c46fd8c3:
 
-    # julian sourire "Va le voir. Je garde mes meilleures plaisanteries pour quand tu reviendras."
-    julian sourire "Go talk to him. I'll save my best jokes for when you get back."
+    # julian "Évidemment. Il fallait s'attendre à ce que Kami nous mette la pression. Je suis simplement étonné que Nyra soit la première à céder."
+    julian ""
+
+# game/scenario/optional_route_encounters_j17_j24.rpy:39
+translate english KD_ROUTE_J18_JULIAN_d1d320d8:
+
+    # noam reflexion "Elle a pas complètement tort. Si elle annule vraiment le Conclave, on risque de passer à côté de choses importantes."
+    noam reflexion ""
+
+# game/scenario/optional_route_encounters_j17_j24.rpy:41
+translate english KD_ROUTE_J18_JULIAN_35d8b675:
+
+    # julian "Et si on reprend maintenant, on lui apprend exactement comment nous faire obéir la prochaine fois. Tu peux être certain que je ne vais pas lui donner cette satisfaction."
+    julian ""
+
+# game/scenario/optional_route_encounters_j17_j24.rpy:42
+translate english KD_ROUTE_J18_JULIAN_d6b63019:
+
+    # noam "T'as l'air plutôt sûr de toi."
+    noam ""
+
+# game/scenario/optional_route_encounters_j17_j24.rpy:43
+translate english KD_ROUTE_J18_JULIAN_ee8f123c:
+
+    # julian sourire "Quelqu'un doit bien l'être. Si les autres commencent à hésiter, je vais leur rappeler pourquoi on a pris cette décision. J'espère que tu feras de même."
+    julian sourire ""
+
+# game/scenario/optional_route_encounters_j17_j24.rpy:45
+translate english KD_ROUTE_J18_JULIAN_98d6db72:
+
+    # noam "Je dois surtout trouver Elias, là."
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:46
-translate english KD_ROUTE_J19_ELEN_ad9b7281:
+translate english KD_ROUTE_J18_JULIAN_9961743c:
 
-    # "Elen me rejoint près de la sortie, tandis que les voix des autres résonnent encore derrière elle."
-    "Elen catches up with me near the exit, while the others' voices still echo behind her."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:50
-translate english KD_ROUTE_J19_ELEN_d970f7a1:
-
-    # elen "Tu rentres déjà ? Il reste encore du monde."
-    elen "Leaving already? There are still people here."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:51
-translate english KD_ROUTE_J19_ELEN_3301f24d:
-
-    # noam "J'ai besoin de me poser un peu."
-    noam "I need some time to myself."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:52
-translate english KD_ROUTE_J19_ELEN_34480993:
-
-    # elen "Tu pourrais rester avec nous. Ça te changerait peut-être les idées."
-    elen "You could stay with us. It might help take your mind off things."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:53
-translate english KD_ROUTE_J19_ELEN_cf9c5cd0:
-
-    # noam reflexion "Je crois pas que ça suffirait."
-    noam reflexion "I don't think that'd be enough."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:54
-translate english KD_ROUTE_J19_ELEN_c1d485d3:
-
-    # elen inquiet "Tu sais, t'es pas obligé de régler tous tes problèmes tout seul."
-    elen inquiet "You know, you don't have to solve every problem on your own."
-
-# game/scenario/optional_route_encounters_j17_j24.rpy:55
-translate english KD_ROUTE_J19_ELEN_be1bbc08:
-
-    # noam "Je sais. Mais ce soir, j'aimerais juste être tranquille."
-    noam "I know. But tonight I'd really like some peace and quiet."
+    # julian "Très bien. Mais réfléchis à ce que je viens de te dire."
+    julian ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:56
-translate english KD_ROUTE_J19_ELEN_60185ce9:
+translate english KD_ROUTE_J19_ELEN_097f7a07:
 
-    # elen sourire "D'accord. Si tu changes d'avis, on sera encore là un moment."
-    elen sourire "Okay. If you change your mind, we'll be here a while longer."
+    # elen "Noam, t'as une minute ? J'ai l'impression que Mara t'en veut vraiment."
+    elen ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:57
-translate english KD_ROUTE_J19_ELEN_1180df3d:
+translate english KD_ROUTE_J19_ELEN_984c0e60:
 
-    # noam sourire "Merci, Elen."
-    noam sourire "Thanks, Elen."
+    # noam "Elle est persuadée qu'elle était pas avec moi hier. Je sais même plus comment lui expliquer."
+    noam ""
 
 # game/scenario/optional_route_encounters_j17_j24.rpy:58
-translate english KD_ROUTE_J19_ELEN_0be110bb:
+translate english KD_ROUTE_J19_ELEN_e6321c00:
 
-    # elen "Essaie au moins de dormir un peu."
-    elen "At least try to get some sleep."
+    # elen inquiet "Je sais pas ce qui s'est passé, mais ça sert à rien de vous disputer devant tout le monde. On pourrait peut-être lui reparler quand elle sera plus calme."
+    elen inquiet ""
 
-translate english strings:
+# game/scenario/optional_route_encounters_j17_j24.rpy:59
+translate english KD_ROUTE_J19_ELEN_cb64edec:
 
-    # game/scenario/optional_route_encounters_j17_j24.rpy:7
-    old "Parler à Lysa."
-    new "Talk to Lysa."
+    # noam "Je vais rentrer dans ma chambre pour l'instant."
+    noam ""
 
-    # game/scenario/optional_route_encounters_j17_j24.rpy:27
-    old "Répondre à Julian."
-    new "Answer Julian."
+# game/scenario/optional_route_encounters_j17_j24.rpy:60
+translate english KD_ROUTE_J19_ELEN_51f904a4:
 
-    # game/scenario/optional_route_encounters_j17_j24.rpy:27
-    old "Poursuivre vers la maintenance."
-    new "Continue toward maintenance."
+    # elen "D'accord. Si tu as besoin de parler à quelqu'un, tu peux m'envoyer un message. Même si c'est juste pour te changer les idées."
+    elen ""
 
-    # game/scenario/optional_route_encounters_j17_j24.rpy:47
-    old "Rester quelques instants avec Elen."
-    new "Stay with Elen a little longer."
+# game/scenario/optional_route_encounters_j17_j24.rpy:61
+translate english KD_ROUTE_J19_ELEN_06feffb6:
 
-    # game/scenario/optional_route_encounters_j17_j24.rpy:47
-    old "Retourner directement au dortoir."
-    new "Return straight to the dormitory."
+    # noam "Merci, Elen."
+    noam ""
+

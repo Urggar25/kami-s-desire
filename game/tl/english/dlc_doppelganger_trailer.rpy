@@ -1,13 +1,25 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
+
+    # game/dlc_doppelganger_trailer.rpy:10
+    old "PASSER  ▸▸"
+    new ""
 
     # game/dlc_doppelganger_trailer.rpy:33
     old "Dans quelques jours, on sera rentrés."
     new ""
 
+    # game/dlc_doppelganger_trailer.rpy:33
+    old "NOAM"
+    new ""
+
     # game/dlc_doppelganger_trailer.rpy:37
     old "T'as vraiment une tête affreuse. Et là, je suis gentille."
+    new ""
+
+    # game/dlc_doppelganger_trailer.rpy:37
+    old "MARA"
     new ""
 
     # game/dlc_doppelganger_trailer.rpy:45

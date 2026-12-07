@@ -1,2918 +1,2762 @@
-﻿# TODO: Translation updated at 2026-08-23 12:01
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# game/scenario/17_0_1_1_0.rpy:151
-translate english fa451ded:
-
-    # noam "D'accord."
-    noam "Fine."
-
-
-
-
-
-
-
-
-
-# game/scenario/17_0_1_1_0.rpy:166
-translate english d3220ce6_1:
-
-    # noam inquiet "..."
-    noam inquiet "..."
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# TODO: Translation updated at 2026-09-04 18:15
-
-
-
-
-# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/17_0_1_1_0.rpy:12
+# game/scenario/17_0_1_1_0.rpy:16
 translate english 9bc3096c:
 
     # "Je n'ai presque pas dormi. Chaque fois que je fermais les yeux, je revoyais la même ligne dans ce vieux livre des Archives."
-    "I barely slept. Every time I closed my eyes, I saw the same line in that old book from the archives."
-
-# game/scenario/17_0_1_1_0.rpy:14
-translate english 21c1a326:
-
-    # "Et puis le trou revient. La salle d'observation. Kael. Le couloir... et après, plus rien."
-    "Then the blank comes back. The observation room. Kael. The corridor... and after that, nothing."
-
-# game/scenario/17_0_1_1_0.rpy:16
-translate english d3220ce6_4:
-
-    # noam inquiet "..."
-    noam inquiet "..."
+    ""
 
 # game/scenario/17_0_1_1_0.rpy:18
-translate english 01acec2a:
+translate english 725c8cec:
 
-    # "Sael avait promis qu'on en parlerait aux autres dès le matin. Une partie de moi voudrait encore attendre, juste le temps de comprendre ce que M16 veut vraiment dire."
-    "Sael promised we'd tell the others first thing this morning. Part of me still wants to wait, just long enough to understand what M16 really means."
+    # "Je reviens toujours au même souvenir : la porte de l'Observation, avant-hier. Je n'arrive pas à me rappeler ce qu'il y avait de l'autre côté."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:19
-translate english 3d095236:
+# game/scenario/17_0_1_1_0.rpy:20
+translate english d3220ce6_3:
 
-    # "Mais après avoir vu la mention disparaître sous nos yeux, garder ça pour nous n'aurait plus eu aucun sens."
-    "But after watching that entry vanish before our eyes, keeping it to ourselves would make no sense."
+    # noam inquiet "..."
+    noam inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:21
+# game/scenario/17_0_1_1_0.rpy:22
+translate english fd4df949:
+
+    # "Hier soir, on est restés devant le dossier avec Sael sans trouver d'autre explication. La mention M16 est toujours là. Si d'autres l'ont aussi, il faut qu'on le sache."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:24
 translate english 4f46ee78:
 
     # noam reflexion "Il faut qu'ils sachent."
-    noam reflexion "They need to know."
+    noam reflexion ""
 
-# game/scenario/17_0_1_1_0.rpy:23
+# game/scenario/17_0_1_1_0.rpy:26
 translate english 649c1be6:
 
     # "Je reste assis quelques secondes au bord du lit, puis je me lève. Mon crâne va mieux qu'hier. Le reste, beaucoup moins. J'ai toujours cette impression qu'il me manque quelque chose."
-    "I sit on the edge of my bed for a few seconds, then get up. My head feels better than yesterday. Everything else feels much worse. I still can't shake the feeling that something is missing."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:38
-translate english b668f157:
+# game/scenario/17_0_1_1_0.rpy:40
+translate english 819d59a9:
 
-    # "Je prends la direction de la cafétéria. Plus j'approche, moins j'ai envie d'y entrer. Je sais déjà que ça va partir en vrille dès qu'on parlera de M16."
-    "I head toward the cafeteria. The closer I get, the less I want to go inside. I already know all hell will break loose as soon as we mention M16."
+    # "Je vais leur demander de regarder leurs dossiers. J'espère simplement qu'ils accepteront de m'écouter."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:44
-translate english 36fe3366:
+# game/scenario/17_0_1_1_0.rpy:50
+translate english de799c9c:
 
-    # "Presque tout le monde est déjà là. Kael manque encore à l'appel, mais cette fois personne ne semble vraiment surpris."
-    "Almost everyone is there. Kael is missing again, but this time nobody seems particularly surprised."
+    # "Lysa a dû transmettre mon message. Presque tout le monde est là. Kael manque à l'appel."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:45
+# game/scenario/17_0_1_1_0.rpy:52
+translate english 0338f863:
+
+    # "J'arrive au moment du petit-déjeuner. Presque tout le monde est là, sauf Kael. Au moins, je n'aurai pas besoin d'aller les chercher un par un."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:53
 translate english 6aa85977:
 
     # "Sael est debout près d'une table avec le vieux livre des Archives posé devant elle. Elle ne mange pas. Elle attend."
-    "Sael stands beside a table with the old archive book in front of her. She isn't eating. She's waiting."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:62
+# game/scenario/17_0_1_1_0.rpy:72
 translate english 3c13ec83:
 
     # elen joie "Salut Noam ! J'allais justement prendre du café. Tu veux que je t'en—"
-    elen joie "Hey, Noam! I was just going to get some coffee. Want me to get you—"
+    elen joie ""
 
-# game/scenario/17_0_1_1_0.rpy:64
-translate english 970cfc3a:
+# game/scenario/17_0_1_1_0.rpy:74
+translate english 91e9f577:
 
-    # sael neutre "Attends."
-    sael neutre "Wait."
-
-# game/scenario/17_0_1_1_0.rpy:66
-translate english a78b6af2:
-
-    # "Elen se retourne vers elle, surprise. Sael pose une main sur le livre."
-    "Elen turns toward her, surprised. Sael places a hand on the book."
-
-# game/scenario/17_0_1_1_0.rpy:68
-translate english dfd4ce25:
-
-    # sael "Avant de continuer, ouvrez vos dossiers médicaux."
-    sael "Before we go any further, open your medical files."
-
-# game/scenario/17_0_1_1_0.rpy:71
-translate english 44d9a308:
-
-    # mara agace "Bonjour à toi aussi."
-    mara agace "Good morning to you too."
-
-# game/scenario/17_0_1_1_0.rpy:73
-translate english a26646ba:
-
-    # iris fatigue "Pourquoi ?"
-    iris fatigue "Why?"
+    # noam inquiet "Attends, Elen. Est-ce que vous pouvez m'écouter deux minutes ? J'ai quelque chose à vous dire."
+    noam inquiet ""
 
 # game/scenario/17_0_1_1_0.rpy:75
-translate english 17715346:
+translate english 3a21fb56:
 
-    # sael "Cherchez une mention. M16."
-    sael "Look for an entry marked M16."
+    # mara agace "Si c'est pour le vote, je vais finir de manger d'abord."
+    mara agace ""
 
 # game/scenario/17_0_1_1_0.rpy:77
-translate english 4731ab84:
+translate english 060e8011:
 
-    # "Le ton qu'elle emploie suffit à faire disparaître les quelques conversations encore en cours."
-    "Something in her tone silences the few conversations still going on."
+    # noam "Ça n'a rien à voir avec le vote. Enfin... je sais pas encore. Avant-hier, après vous avoir quittés dans le couloir, je suis allé à l'Observation. Je n'ai plus aucun souvenir de ce qui s'est passé ensuite. Je me suis réveillé hier matin dans ma chambre."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:79
+translate english 93d8e3b7:
+
+    # iris surpris "Comment ça, aucun souvenir ?"
+    iris surpris ""
 
 # game/scenario/17_0_1_1_0.rpy:80
-translate english 3cdd2c21:
+translate english fd44780e:
 
-    # elias inquiet "C'est quoi, M16 ?"
-    elias inquiet "What's M16?"
+    # noam inquiet "Rien. Je sais même pas comment je suis rentré. Hier, Kael m'a dit de regarder mon dossier médical et j'ai trouvé une référence à une procédure que je connais pas. Sael l'a aussi."
+    noam inquiet ""
 
 # game/scenario/17_0_1_1_0.rpy:82
-translate english a78cc12a:
+translate english ea69a6b1:
 
-    # sael "Regardez d'abord."
-    sael "Look first."
+    # sael neutre "J'ai vérifié dans mon dossier. C'est la même référence."
+    sael neutre ""
+
+# game/scenario/17_0_1_1_0.rpy:83
+translate english 0174a815:
+
+    # ryn desaccord "Et vous avez découvert ça quand ?"
+    ryn desaccord ""
 
 # game/scenario/17_0_1_1_0.rpy:84
-translate english 06a07ab7:
+translate english 79ffe25d:
 
-    # mara mefiant "Tu sais que quand quelqu'un dit ça, ça donne jamais envie de regarder ?"
-    mara mefiant "You know, when someone says that, it never makes you want to look."
+    # noam "Hier après-midi, aux Archives. Vous pouvez regarder dans vos dossiers, maintenant. Il y a une partie médicale dans le menu."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:86
+translate english 5898af69:
+
+    # nyra reflexion "Montre-moi où."
+    nyra reflexion ""
 
 # game/scenario/17_0_1_1_0.rpy:87
-translate english 309e6d6b:
+translate english 45ec9df3:
 
-    # lysa blase "Moi ça me donne surtout envie de retourner me coucher."
-    lysa blase "Mostly makes me want to go back to bed."
+    # "Je lui indique le chemin sur sa tablette. Elen pose sa tasse pour faire pareil."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:89
-translate english 1b332ad3:
+# game/scenario/17_0_1_1_0.rpy:88
+translate english f8186737:
 
-    # nyra reflexion "Tu l'as trouvée dans ton propre dossier ?"
-    nyra reflexion "You found it in your own file?"
+    # noam raison "Cherchez M16. Chez moi, c'est indiqué deux fois, les jours dix et quinze."
+    noam raison ""
+
+# game/scenario/17_0_1_1_0.rpy:90
+translate english 89de1961:
+
+    # iris colere "Depuis quand il y a un dossier médical sur moi ?! J'ai pas envie de découvrir qu'on me fiche en permanence !"
+    iris colere ""
+
+# game/scenario/17_0_1_1_0.rpy:91
+translate english bc3b439d:
+
+    # tomas raison "Iris, Kami sait tout sur tout. Ce genre de dossier existait déjà avant notre arrivée. Archive en traitait souvent, tout était inscrit dedans : les soins, les prescriptions, les examens... Tu ne découvrais juste pas forcément ce que Kami conservait."
+    tomas raison ""
+
+# game/scenario/17_0_1_1_0.rpy:92
+translate english 8f27a693:
+
+    # iris agace "C'est censé me rassurer, ça ?"
+    iris agace ""
 
 # game/scenario/17_0_1_1_0.rpy:93
-translate english 6fe1be02:
+translate english 11d41328:
 
-    # "Nyra ne pose pas d'autre question. Elle sort sa tablette et commence à naviguer dans les menus. Les autres finissent par faire pareil, les uns après les autres."
-    "Nyra doesn't ask anything else. She takes out her tablet and starts navigating the menus. One by one, the others do the same."
+    # tomas inquiet "Non, je t'explique d'où viennent ces documents. Avec le dernier vote, on a enfin accès à une partie d'entre eux."
+    tomas inquiet ""
+
+# game/scenario/17_0_1_1_0.rpy:95
+translate english 1d32a670:
+
+    # noam "Je veux pas qu'on lise les dossiers des autres. Regardez juste si vous trouvez M16 chez vous."
+    noam ""
 
 # game/scenario/17_0_1_1_0.rpy:96
-translate english 67eeb4db:
+translate english 52b06530:
 
-    # iris colere "Attendez... depuis quand on peut consulter ça ?"
-    iris colere "Hang on... since when can we see these?"
+    # mara mefiant "Et si je trouve rien ?"
+    mara mefiant ""
 
-# game/scenario/17_0_1_1_0.rpy:98
-translate english bed43632:
+# game/scenario/17_0_1_1_0.rpy:97
+translate english 1ca64e00:
 
-    # tomas neutre "Depuis le dernier amendement, je crois. Une partie des restrictions a sauté avec le vote et... enfin, visiblement ça aussi."
-    tomas neutre "Since the last amendment, I think. Some restrictions were lifted after the vote, and... well, apparently that included this."
+    # noam "Dis-le-moi aussi."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:100
-translate english 79a5c5ca:
-
-    # iris colere "Évidemment. Et personne n'a pensé à nous prévenir."
-    iris colere "Of course. And nobody thought to tell us."
-
-# game/scenario/17_0_1_1_0.rpy:102
-translate english e41920e3:
-
-    # mara agace "Tu veux qu'on mette une alerte à chaque nouveau bouton qui apparaît ?"
-    mara agace "What, you want a notification every time a new button appears?"
-
-# game/scenario/17_0_1_1_0.rpy:104
-translate english 5ff8ad8b:
-
-    # iris "Je veux juste éviter de découvrir par hasard que quelqu'un garde un dossier médical sur moi depuis deux semaines !"
-    iris "I'd just rather not find out by accident that someone's been keeping a medical file on me for two weeks!"
-
-# game/scenario/17_0_1_1_0.rpy:107
+# game/scenario/17_0_1_1_0.rpy:101
 translate english d22d8b9b:
 
     # elen inquiet "Je crois que je l'ai."
-    elen inquiet "I think I've found it."
+    elen inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:109
+# game/scenario/17_0_1_1_0.rpy:103
 translate english 93f98847:
 
     # "Tout le monde se tourne vers elle."
-    "Everyone turns to her."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:111
+# game/scenario/17_0_1_1_0.rpy:105
 translate english c91452fe:
 
     # elen "M16. C'est marqué ici."
-    elen "M16. It says it right here."
+    elen ""
 
-# game/scenario/17_0_1_1_0.rpy:113
+# game/scenario/17_0_1_1_0.rpy:108
 translate english 0a445bb3:
 
     # elias inquiet "Moi aussi."
-    elias inquiet "Mine too."
+    elias inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:115
+# game/scenario/17_0_1_1_0.rpy:111
 translate english ef52c945:
 
     # ryn desaccord "Pareil."
-    ryn desaccord "Same."
+    ryn desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:118
+# game/scenario/17_0_1_1_0.rpy:115
 translate english ec4e13de:
 
     # iris inquiet "... Ouais."
-    iris inquiet "...Yeah."
+    iris inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:120
+# game/scenario/17_0_1_1_0.rpy:118
 translate english 698583f3:
 
     # mara mefiant "Vous vous foutez de moi..."
-    mara mefiant "You've got to be kidding me..."
+    mara mefiant ""
 
-# game/scenario/17_0_1_1_0.rpy:122
+# game/scenario/17_0_1_1_0.rpy:120
 translate english 6136342a:
 
     # "Mara tourne sa tablette vers nous. La même référence apparaît au milieu de son dossier."
-    "Mara turns her tablet toward us. The same reference sits in the middle of her file."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:124
-translate english a1161341:
+# game/scenario/17_0_1_1_0.rpy:123
+translate english a6c7ed9d:
 
-    # nyra neutre "Moi aussi."
-    nyra neutre "Mine too."
+    # nyra neutre "J'ai la même référence. Gardez vos dossiers ouverts, on va vérifier si elle apparaît chez tout le monde."
+    nyra neutre ""
 
 # game/scenario/17_0_1_1_0.rpy:127
 translate english bd80d5ac:
 
     # lysa blase "Bon. Super. Génial même."
-    lysa blase "Well. Great. Just fantastic."
+    lysa blase ""
 
 # game/scenario/17_0_1_1_0.rpy:129
 translate english j17_m16_tomas_moi_aussi:
 
     # tomas inquiet "Moi aussi." id j17_m16_tomas_moi_aussi
-    tomas inquiet "Me too." id j17_m16_tomas_moi_aussi
+    tomas inquiet "" id j17_m16_tomas_moi_aussi
 
-# game/scenario/17_0_1_1_0.rpy:131
+# game/scenario/17_0_1_1_0.rpy:132
 translate english a927f6c7:
 
     # julian inquietude "... Pareil."
-    julian inquietude "...Same."
-
-# game/scenario/17_0_1_1_0.rpy:133
-translate english 0c2afa55:
-
-    # "Plus personne ne parle. Je savais qu'on allait tous avoir la même mention, mais la voir apparaître sur chaque écran me retourne quand même l'estomac."
-    "Nobody says another word. I knew we'd all have the same entry, but seeing it appear on every screen still turns my stomach."
+    julian inquietude ""
 
 # game/scenario/17_0_1_1_0.rpy:136
-translate english e40728b3:
+translate english 0d72d336:
 
-    # noam inquiet "Donc on l'a tous."
-    noam inquiet "So we all have it."
+    # "Je regarde les tablettes autour de moi. Je n'aurais jamais imaginé qu'autant de personnes aient la même référence."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:138
-translate english fc9a3ce2:
+# game/scenario/17_0_1_1_0.rpy:139
+translate english d268b583:
 
-    # ryn colere "Tous ceux qui sont ici."
-    ryn colere "Everyone who's here."
+    # noam inquiet "Donc... tous ceux qui sont là l'ont."
+    noam inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:140
-translate english cdab63ba:
+# game/scenario/17_0_1_1_0.rpy:142
+translate english b91105ae:
 
-    # nyra reflexion "Kael aussi ?"
-    nyra reflexion "Kael too?"
+    # nyra reflexion "Et Kael ? Quelqu'un a pu voir son dossier ?"
+    nyra reflexion ""
 
 # game/scenario/17_0_1_1_0.rpy:144
-translate english 36edb990:
+translate english 0a445bb9:
 
-    # "Plusieurs regards se tournent vers moi. Je réalise trop tard que j'ai répondu trop vite."
-    "Several pairs of eyes turn toward me. I realize too late that I answered too quickly."
+    # noam hesitation "Il a trouvé une référence bizarre dans son dossier. Il m'a envoyé vérifier le mien, mais il m'a pas dit le code."
+    noam hesitation ""
+
+# game/scenario/17_0_1_1_0.rpy:145
+translate english e200436e:
+
+    # nyra raison "Je vais lui demander. On ne compte pas le sien tant qu'il ne nous a pas confirmé la référence."
+    nyra raison ""
 
 # game/scenario/17_0_1_1_0.rpy:147
-translate english a7553a14:
+translate english 132183d6:
 
-    # mara mefiant "Comment tu sais ça ?"
-    mara mefiant "How do you know that?"
+    # "Elle lui écrit sur sa tablette."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:149
-translate english c40bb0b2:
+# game/scenario/17_0_1_1_0.rpy:148
+translate english 2c5f0b46:
 
-    # noam "Il me l'a dit hier."
-    noam "He told me yesterday."
+    # noam "D'accord. Sael, tu peux leur montrer le livre ?"
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:152
-translate english dcd84124:
+# game/scenario/17_0_1_1_0.rpy:150
+translate english a5053abb:
 
-    # ryn "Et il savait ce que ça voulait dire ?"
-    ryn "Did he know what it meant?"
+    # sael neutre "Oui. J'ai retrouvé le nom de la procédure dans un ancien manuel, mais il manque la page qui l'explique."
+    sael neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:154
-translate english j17_m16_noam_non:
-
-    # noam "Non." id j17_m16_noam_non
-    noam "No." id j17_m16_noam_non
-
-# game/scenario/17_0_1_1_0.rpy:156
-translate english 95fe5ef1:
-
-    # sael neutre "Moi, oui. Maintenant."
-    sael neutre "I do. Now."
-
-# game/scenario/17_0_1_1_0.rpy:158
+# game/scenario/17_0_1_1_0.rpy:153
 translate english 62ea68eb:
 
     # "Elle ouvre le livre à la page marquée, le fait pivoter et le pousse au centre de la table."
-    "She opens the book at the marked page, turns it around, and pushes it to the center of the table."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:160
+# game/scenario/17_0_1_1_0.rpy:155
 translate english f5008d21:
 
     # sael "J'ai trouvé la référence hier dans les Archives."
-    sael "I found the reference in the archives yesterday."
+    sael ""
 
-# game/scenario/17_0_1_1_0.rpy:162
+# game/scenario/17_0_1_1_0.rpy:159
 translate english b687f90f:
 
     # "Pendant une seconde, personne ne dit rien. Puis tout part d'un coup."
-    "For a second, nobody speaks. Then everyone erupts at once."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:165
+# game/scenario/17_0_1_1_0.rpy:163
 translate english e42d5192:
 
     # iris surpris "Quoi ?!"
-    iris surpris "What?!"
+    iris surpris ""
 
-# game/scenario/17_0_1_1_0.rpy:167
+# game/scenario/17_0_1_1_0.rpy:165
 translate english 1f346c3b:
 
     # elias colere "Attends, attends... accès à quoi ?"
-    elias colere "Wait, wait... access to what?!"
+    elias colere ""
 
 # game/scenario/17_0_1_1_0.rpy:169
 translate english ba4970eb:
 
     # tomas inquiet "Mnésique. La mémoire."
-    tomas inquiet "Mnemonic. Memory."
+    tomas inquiet ""
 
 # game/scenario/17_0_1_1_0.rpy:172
 translate english 93ec037b:
 
     # mara colere "Merci Tomas, on avait compris !"
-    mara colere "Thanks, Tomas, we got that!"
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:174
+# game/scenario/17_0_1_1_0.rpy:175
 translate english 6be8680e:
 
     # julian peur "Attendez, ça peut vouloir dire autre chose, non ? Un examen, un risque neurologique... j'en sais rien. Pas forcément qu'on a fouillé dans nos souvenirs."
-    julian peur "Hang on, it could mean something else, right? A test, a neurological risk... I don't know. It doesn't necessarily mean someone went digging through our memories."
+    julian peur ""
 
-# game/scenario/17_0_1_1_0.rpy:176
+# game/scenario/17_0_1_1_0.rpy:177
 translate english 47eafd62:
 
     # tomas reflechit "C'est possible. Enfin... oui, mais le terme est quand même très précis. 'Accès mnésique', ça veut dire accès direct à la mémoire. Après, ça dit pas ce qu'ils ont fait exactement, ni pourquoi, ni—"
-    tomas reflechit "That's possible. Well... yes, but the term is very specific. 'Mnemonic access' means direct access to memory. It doesn't tell us exactly what they did, or why, or—"
+    tomas reflechit ""
 
-# game/scenario/17_0_1_1_0.rpy:179
+# game/scenario/17_0_1_1_0.rpy:181
 translate english fd15b2ea:
 
     # iris colere "Tomas."
-    iris colere "Tomas."
+    iris colere ""
 
-# game/scenario/17_0_1_1_0.rpy:181
+# game/scenario/17_0_1_1_0.rpy:183
 translate english d4020eba:
 
     # tomas neutre "Oui. J'arrête."
-    tomas neutre "Right. I'll stop."
+    tomas neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:183
+# game/scenario/17_0_1_1_0.rpy:187
 translate english 976d591f:
 
     # ryn colere "Donc quelqu'un a foutu ses mains dans nos têtes ?"
-    ryn colere "So somebody's been messing around inside our heads?"
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:186
+# game/scenario/17_0_1_1_0.rpy:190
 translate english ef2ff1a2:
 
     # sael mefiant "On n'en sait rien."
-    sael mefiant "We don't know that."
+    sael mefiant ""
 
-# game/scenario/17_0_1_1_0.rpy:188
+# game/scenario/17_0_1_1_0.rpy:192
 translate english ec9b579d:
 
     # ryn "C'est écrit noir sur blanc !"
-    ryn "It's right there in black and white!"
+    ryn ""
 
-# game/scenario/17_0_1_1_0.rpy:191
+# game/scenario/17_0_1_1_0.rpy:195
 translate english bd0399be:
 
     # sael "C'est un nom de procédure. Pas une explication."
-    sael "It's the name of a procedure. Not an explanation."
+    sael ""
 
-# game/scenario/17_0_1_1_0.rpy:193
-translate english 4849995f:
+# game/scenario/17_0_1_1_0.rpy:198
+translate english f588c47c:
 
-    # lysa blase "Magnifique. On a donc le choix entre 'quelqu'un a joué avec notre mémoire' et 'quelqu'un a nommé une procédure comme ça juste pour le plaisir'. Je me sens beaucoup mieux."
-    lysa blase "Wonderful. So our choices are 'someone tampered with our memories' or 'someone named a procedure that way for fun.' I feel so much better."
+    # lysa blase "Donc c'est peut-être rien. Ou alors quelqu'un a touché à nos souvenirs. Ça me rassure vachement."
+    lysa blase ""
 
-# game/scenario/17_0_1_1_0.rpy:196
+# game/scenario/17_0_1_1_0.rpy:202
 translate english daf9d91a:
 
     # elen peur "Mais... si c'est vrai, on devrait s'en souvenir, non ?"
-    elen peur "But... if it's true, shouldn't we remember?"
-
-# game/scenario/17_0_1_1_0.rpy:198
-translate english 3649baf5:
-
-    # "Je baisse instinctivement les yeux. Sael me regarde brièvement, mais ne dit rien."
-    "I instinctively lower my gaze. Sael glances at me but says nothing."
-
-# game/scenario/17_0_1_1_0.rpy:200
-translate english 8ae5ae07:
-
-    # nyra neutre "Pas forcément. C'est justement ça, le problème."
-    nyra neutre "Not necessarily. That's exactly the problem."
-
-# game/scenario/17_0_1_1_0.rpy:202
-translate english 5eb88e6b:
-
-    # mara colere "Ouais, bah moi je veux savoir quand ça a été fait. Et pourquoi."
-    mara colere "Yeah, well, I want to know when it happened. And why."
+    elen peur ""
 
 # game/scenario/17_0_1_1_0.rpy:205
+translate english c4ea3d53:
+
+    # noam inquiet "Bah, justement. Si on nous a effacé quelque chose, comment tu veux qu'on s'en souvienne ?"
+    noam inquiet ""
+
+# game/scenario/17_0_1_1_0.rpy:207
+translate english b331002c:
+
+    # "La tablette de Nyra vibre."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:209
+translate english 47f86ef2:
+
+    # nyra reflexion "Kael vient de me répondre. Il a M16 lui aussi."
+    nyra reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:211
+translate english a7f85e63:
+
+    # elen peur "Donc... vraiment tous ?"
+    elen peur ""
+
+# game/scenario/17_0_1_1_0.rpy:212
+translate english fcb1f62a:
+
+    # nyra neutre "Oui. Mais on ne sait toujours pas si cette procédure modifie réellement les souvenirs."
+    nyra neutre ""
+
+# game/scenario/17_0_1_1_0.rpy:215
+translate english 0c485b79:
+
+    # mara colere "Ouais, bah je veux savoir quand on a utilisé ce truc sur moi. Et pourquoi."
+    mara colere ""
+
+# game/scenario/17_0_1_1_0.rpy:219
 translate english 881f0a83:
 
     # ryn "Et par qui."
-    ryn "And who did it."
+    ryn ""
 
-# game/scenario/17_0_1_1_0.rpy:207
+# game/scenario/17_0_1_1_0.rpy:221
 translate english e45fba30:
 
     # elias colere "Et combien de fois."
-    elias colere "And how many times."
+    elias colere ""
 
-# game/scenario/17_0_1_1_0.rpy:209
+# game/scenario/17_0_1_1_0.rpy:224
 translate english e7de147c:
 
     # iris colere "Attendez... si c'est Kami qui a touché à nos souvenirs, elle a fait comment ?! C'est pas un simple dossier médical, ça !"
-    iris colere "Wait... if Kami messed with our memories, how the hell did she do it?! This isn't just some medical record!"
+    iris colere ""
 
-# game/scenario/17_0_1_1_0.rpy:211
+# game/scenario/17_0_1_1_0.rpy:227
 translate english 7e8903d1:
 
     # "Les voix commencent à monter. Plusieurs parlent en même temps. Elen essaie de calmer Iris pendant que Ryn demande à Sael si le livre contient d'autres informations."
-    "Voices rise. Several people talk over one another. Elen tries to calm Iris while Ryn asks Sael whether the book contains anything else."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:214
+# game/scenario/17_0_1_1_0.rpy:231
 translate english 7f18ef2e:
 
     # sael desaccord "La page suivante a été arrachée."
-    sael desaccord "The next page was torn out."
+    sael desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:216
+# game/scenario/17_0_1_1_0.rpy:233
 translate english 1d389463:
 
     # mara colere "Évidemment."
-    mara colere "Of course it was."
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:218
+# game/scenario/17_0_1_1_0.rpy:236
 translate english 7dccfca2:
 
     # tomas inquiet "T'es sûre qu'il y en a pas une autre quelque part ?"
-    tomas inquiet "Are you sure there isn't another copy somewhere?"
+    tomas inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:220
+# game/scenario/17_0_1_1_0.rpy:238
 translate english d3a05c3f:
 
     # sael "J'en ai cherché trois. C'était la seule référence que j'ai trouvée."
-    sael "I checked three books. That was the only reference I found."
+    sael ""
 
-# game/scenario/17_0_1_1_0.rpy:223
-translate english 0aad39d3:
+# game/scenario/17_0_1_1_0.rpy:242
+translate english f9a42215:
 
-    # nyra raison "Ça suffit."
-    nyra raison "Enough."
+    # noam colere "Attendez ! On peut passer la journée à chercher ce que ça veut dire, mais il y a quelqu'un ici qui a accès à ces dossiers."
+    noam colere ""
 
-# game/scenario/17_0_1_1_0.rpy:225
-translate english f4b04d16:
+# game/scenario/17_0_1_1_0.rpy:244
+translate english 2532b611:
 
-    # "Sa voix n'est pas forte, mais elle coupe progressivement le brouhaha."
-    "Her voice isn't loud, but the noise gradually dies down."
+    # nyra raison "Noam a raison. On lui demande avant de tirer d'autres conclusions."
+    nyra raison ""
 
-# game/scenario/17_0_1_1_0.rpy:227
-translate english 1657ad36:
+# game/scenario/17_0_1_1_0.rpy:245
+translate english f902491a:
 
-    # nyra "On peut continuer à tourner en rond toute la matinée... ou demander directement à celle qui contrôle tout ici."
-    nyra "We can spend all morning going around in circles... or we can ask the one who controls everything here."
+    # noam "Kami ! Tu nous entends ?"
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:229
+# game/scenario/17_0_1_1_0.rpy:247
 translate english 52130946:
 
     # ryn "Kami !"
-    ryn "Kami!"
+    ryn ""
 
-# game/scenario/17_0_1_1_0.rpy:231
+# game/scenario/17_0_1_1_0.rpy:250
 translate english 9f75ff57:
 
     # "Il lève les yeux vers l'écran principal."
-    "He looks up at the main screen."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:233
+# game/scenario/17_0_1_1_0.rpy:252
 translate english 0873a4e8:
 
     # ryn colere "Montre-toi !"
-    ryn colere "Show yourself!"
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:243
+# game/scenario/17_0_1_1_0.rpy:263
 translate english 257890bc:
 
     # kami "Je suis toujours touchée quand vous m'appelez tous avec autant d'enthousiasme."
-    kami "I'm always so touched when you all call for me with such enthusiasm."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:247
+# game/scenario/17_0_1_1_0.rpy:267
 translate english d4153b88:
 
     # kami "Même si, techniquement, un simple 's'il te plaît' aurait suffi."
-    kami "Although, technically, a simple 'please' would have sufficed."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:252
-translate english e58009bd:
+# game/scenario/17_0_1_1_0.rpy:272
+translate english d5004040:
 
-    # tomas inquiet "M16. Ça veut dire quoi exactement ?"
-    tomas inquiet "M16. What exactly does it mean?"
+    # noam inquiet "On a trouvé M16 dans nos dossiers médicaux. Ça veut dire quoi exactement ?"
+    noam inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:255
+# game/scenario/17_0_1_1_0.rpy:275
 translate english 6b430416:
 
     # kami "Je ne peux pas répondre à cette question."
-    kami "I cannot answer that question."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:257
+# game/scenario/17_0_1_1_0.rpy:277
 translate english 52bd7198:
 
     # "Le silence est immédiat."
-    "Silence falls immediately."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:260
+# game/scenario/17_0_1_1_0.rpy:281
 translate english 907066da:
 
     # mara colere "Pardon ?"
-    mara colere "Excuse me?"
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:264
+# game/scenario/17_0_1_1_0.rpy:285
 translate english 868e4fb6:
 
     # tomas "Alors donne-nous au moins la date. Quand est-ce que ça a été fait ?"
-    tomas "Then at least give us the date. When was it done?"
+    tomas ""
 
-# game/scenario/17_0_1_1_0.rpy:267
+# game/scenario/17_0_1_1_0.rpy:288
 translate english 6b430416_1:
 
     # kami "Je ne peux pas répondre à cette question."
-    kami "I cannot answer that question."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:270
+# game/scenario/17_0_1_1_0.rpy:291
 translate english 052e10dd:
 
     # ryn colere "Qui l'a ordonnée ?"
-    ryn colere "Who ordered it?"
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:273
+# game/scenario/17_0_1_1_0.rpy:294
 translate english 6b430416_2:
 
     # kami "Je ne peux pas répondre à cette question."
-    kami "I cannot answer that question."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:276
+# game/scenario/17_0_1_1_0.rpy:297
 translate english a9e87a43:
 
     # iris colere "Est-ce qu'on nous a effacé des souvenirs ?"
-    iris colere "Have our memories been erased?"
+    iris colere ""
 
-# game/scenario/17_0_1_1_0.rpy:279
+# game/scenario/17_0_1_1_0.rpy:300
 translate english 6b430416_3:
 
     # kami "Je ne peux pas répondre à cette question."
-    kami "I cannot answer that question."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:282
+# game/scenario/17_0_1_1_0.rpy:303
 translate english ec8a6f83:
 
     # elias colere "Putain mais tu peux répondre à quoi, exactement ?"
-    elias colere "For fuck's sake, what CAN you answer?!"
+    elias colere ""
 
-# game/scenario/17_0_1_1_0.rpy:287
+# game/scenario/17_0_1_1_0.rpy:308
 translate english 89d26692:
 
     # kami "À énormément de choses ! Essayez de me demander la température de la salle, par exemple."
-    kami "Oh, all sorts of things! Try asking me the room temperature, for example."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:290
+# game/scenario/17_0_1_1_0.rpy:311
 translate english 7eb9f200:
 
     # ryn colere "Arrête tes conneries !"
-    ryn colere "Cut the bullshit!"
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:296
-translate english d3cd4273:
+# game/scenario/17_0_1_1_0.rpy:317
+translate english 51804216:
 
-    # nyra neutre "Qu'est-ce qui t'empêche de répondre ? Quelle règle ?"
-    nyra neutre "What's stopping you from answering? Which rule?"
+    # nyra neutre "Kami, tu refuses de répondre. Très bien, mais dis-nous au moins ce qui t'interdit de le faire."
+    nyra neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:299
+# game/scenario/17_0_1_1_0.rpy:320
 translate english 975c140c:
 
     # "Kami ne répond pas immédiatement. Pour la première fois depuis le début de l'échange, son silence ressemble presque à une hésitation."
-    "Kami doesn't respond immediately. For the first time since the conversation began, her silence almost sounds like hesitation."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:301
+# game/scenario/17_0_1_1_0.rpy:323
 translate english 25a0a453:
 
     # kami "Mes règles internes."
-    kami "My internal rules."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:304
-translate english c3f1535f:
+# game/scenario/17_0_1_1_0.rpy:326
+translate english 2b06477b:
 
-    # nyra reflexion "Quel Commandement ?"
-    nyra reflexion "Which Commandment?"
+    # nyra reflexion "C'est lié à un Commandement, ou à une autre règle ?"
+    nyra reflexion ""
 
-# game/scenario/17_0_1_1_0.rpy:307
+# game/scenario/17_0_1_1_0.rpy:329
 translate english 59c8080a:
 
     # kami "Aucun."
-    kami "None."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:310
+# game/scenario/17_0_1_1_0.rpy:332
 translate english 52d7d4bd:
 
     # tomas surpris "Aucun ?"
-    tomas surpris "None?"
+    tomas surpris ""
 
-# game/scenario/17_0_1_1_0.rpy:313
+# game/scenario/17_0_1_1_0.rpy:335
 translate english 1a4c2ffd:
 
     # kami "Les Commandements encadrent votre comportement et certaines limites de mon autorité sur le monde extérieur. Ils ne constituent pas l'intégralité de mes règles de fonctionnement."
-    kami "The Commandments govern your behavior and certain limits on my authority over the outside world. They do not constitute the entirety of my operating rules."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:316
+# game/scenario/17_0_1_1_0.rpy:338
 translate english 8b5cfb42:
 
     # iris colere "Donc il existe des règles qu'on n'a jamais vues ?"
-    iris colere "So there are rules we've never seen?"
+    iris colere ""
 
-# game/scenario/17_0_1_1_0.rpy:319
+# game/scenario/17_0_1_1_0.rpy:341
 translate english d7da0196:
 
     # kami "Évidemment."
-    kami "Obviously."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:322
+# game/scenario/17_0_1_1_0.rpy:344
 translate english 6828d909:
 
     # mara colere "Ah bah oui, évidemment ! Quel jeu de merde ce serait si on connaissait toutes les règles !"
-    mara colere "Oh, obviously! What a shitty game this would be if we knew all the rules!"
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:326
-translate english 88e1b404:
+# game/scenario/17_0_1_1_0.rpy:348
+translate english 9921ce70:
 
-    # nyra colere "Et on est censés modifier quoi, exactement, si tu nous caches la moitié du système ?"
-    nyra colere "And what exactly are we supposed to change if you're hiding half the system from us?"
+    # nyra colere "Alors comment veux-tu qu'on sache ce qu'on est en train de décider ? On vient de découvrir un truc qui nous concerne tous et tu refuses de nous expliquer pourquoi."
+    nyra colere ""
 
-# game/scenario/17_0_1_1_0.rpy:329
+# game/scenario/17_0_1_1_0.rpy:351
 translate english 42236f21:
 
     # kami "Vous n'êtes pas censés modifier mon système."
-    kami "You are not supposed to change my system."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:331
+# game/scenario/17_0_1_1_0.rpy:353
 translate english f8f4988d:
 
     # "Nyra s'arrête net."
-    "Nyra stops dead."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:333
+# game/scenario/17_0_1_1_0.rpy:355
 translate english bd46902d:
 
     # kami "Le Conclave vous permet de proposer des modifications aux Commandements. Rien de plus."
-    kami "The Conclave allows you to propose amendments to the Commandments. Nothing more."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:336
+# game/scenario/17_0_1_1_0.rpy:358
 translate english f36589ee:
 
     # tomas raison "Tu nous as dit que tu pouvais pas intervenir dans les manigances du Conclave. Si M16 a un rapport avec tout ça, alors tu sais forcément quelque chose."
-    tomas raison "You told us you couldn't interfere with anything going on behind the scenes at the Conclave. If M16 has anything to do with that, you must know something."
+    tomas raison ""
 
-# game/scenario/17_0_1_1_0.rpy:339
+# game/scenario/17_0_1_1_0.rpy:361
 translate english a74e14f6:
 
     # kami "Et je maintiens ce que j'ai dit. Je ne peux prendre part à aucune manigance du Conclave."
-    kami "And I stand by what I said. I cannot take part in any of the Conclave's machinations."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:342
-translate english d39c4d84:
+# game/scenario/17_0_1_1_0.rpy:364
+translate english 83b6422b:
 
-    # tomas "Ce n'est pas une réponse."
-    tomas "That's not an answer."
+    # noam colere "Donc quelque chose a été fait sur nous tous, et ça a un rapport avec le Conclave !"
+    noam colere ""
 
-# game/scenario/17_0_1_1_0.rpy:345
-translate english 86aa0c1b:
+# game/scenario/17_0_1_1_0.rpy:367
+translate english ebeac6cb:
 
-    # kami "C'est pourtant la seule que je peux vous donner."
-    kami "It's the only answer I can give you."
+    # noam inquiet "Et ma perte de mémoire du quinzième jour, ça a un lien avec ce truc ?"
+    noam inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:348
+# game/scenario/17_0_1_1_0.rpy:369
+translate english 6b430416_4:
+
+    # kami "Je ne peux pas répondre à cette question."
+    kami ""
+
+# game/scenario/17_0_1_1_0.rpy:371
+translate english cc95b6bb:
+
+    # tomas "Donc là encore, tu refuses de nous dire si ça fait partie de tes règles internes."
+    tomas ""
+
+# game/scenario/17_0_1_1_0.rpy:373
+translate english c8de2101:
+
+    # kami "Je ne vous donnerai pas davantage d'informations."
+    kami ""
+
+# game/scenario/17_0_1_1_0.rpy:376
 translate english fdaf7877:
 
     # ryn colere "Tu sais quelque chose."
-    ryn colere "You know something."
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:351
+# game/scenario/17_0_1_1_0.rpy:379
 translate english 2ccd9615:
 
     # kami "Probablement."
-    kami "Probably."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:354
+# game/scenario/17_0_1_1_0.rpy:382
 translate english 16c5b7af:
 
     # ryn colere2 "Alors parle !"
-    ryn colere2 "Then spit it out!"
+    ryn colere2 ""
 
-# game/scenario/17_0_1_1_0.rpy:378
+# game/scenario/17_0_1_1_0.rpy:385
+translate english ed2f68a9_1:
+
+    # kami "Non."
+    kami ""
+
+# game/scenario/17_0_1_1_0.rpy:409
 translate english 8ac2d71e:
 
     # "Ryn fait un pas vers l'écran comme s'il pouvait atteindre Kami à travers lui. Sael lui attrape le bras avant même qu'il ne réalise ce qu'il fait."
-    "Ryn takes a step toward the screen as though he could reach Kami through it. Sael grabs his arm before he even realizes what he's doing."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:380
+# game/scenario/17_0_1_1_0.rpy:411
 translate english 0afa06d0:
 
     # sael desaccord "Ryn."
-    sael desaccord "Ryn."
+    sael desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:382
+# game/scenario/17_0_1_1_0.rpy:413
 translate english 06216726:
 
     # "Il s'arrête, le souffle court."
-    "He stops, breathing hard."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:384
-translate english 462ce84d:
+# game/scenario/17_0_1_1_0.rpy:416
+translate english b51c6400:
 
-    # nyra neutre "Très bien."
-    nyra neutre "Fine."
+    # nyra neutre "D'accord. Je ne vais pas lui reposer la question une quatrième fois."
+    nyra neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:386
+# game/scenario/17_0_1_1_0.rpy:418
 translate english bdf29bb0:
 
     # "Elle ferme sa tablette."
-    "She closes her tablet."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:388
-translate english 3ec9b60a:
+# game/scenario/17_0_1_1_0.rpy:421
+translate english 0270a96e:
 
-    # nyra "Alors arrêtons."
-    nyra "Then let's stop."
+    # nyra "Si elle refuse de nous donner une réponse, on a un moyen de pression. On peut arrêter de participer."
+    nyra ""
 
-# game/scenario/17_0_1_1_0.rpy:391
-translate english 65e10897:
+# game/scenario/17_0_1_1_0.rpy:425
+translate english cab2c845:
 
-    # elen inquiet "Arrêtons quoi ?"
-    elen inquiet "Stop what?"
+    # elen inquiet "Attends... arrêter quoi ?"
+    elen inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:393
-translate english 3385a025:
+# game/scenario/17_0_1_1_0.rpy:428
+translate english dd33552f:
 
-    # nyra "De participer."
-    nyra "Participating."
+    # nyra "Les votes. Les propositions aussi. On suspend tout."
+    nyra ""
 
-# game/scenario/17_0_1_1_0.rpy:395
+# game/scenario/17_0_1_1_0.rpy:431
 translate english d46ac2b1:
 
     # "Plusieurs regards convergent vers elle."
-    "Several people turn to her."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:397
-translate english a3d3c875:
+# game/scenario/17_0_1_1_0.rpy:433
+translate english 3340cb5c:
 
-    # nyra raison "On est censés voter librement, en sachant ce qu'on fait. Là, on découvre M16 dans tous nos dossiers et celle qui organise les votes refuse même de nous dire ce que c'est."
-    nyra raison "We're supposed to vote freely, knowing what we're doing. Instead, we discover M16 in all our files, and the one running the votes won't even tell us what it is."
+    # nyra raison "On ne sait même pas ce que M16 veut dire. Si Kami peut nous cacher ça, elle peut nous cacher des informations dont on aurait besoin pour voter."
+    nyra raison ""
 
-# game/scenario/17_0_1_1_0.rpy:399
+# game/scenario/17_0_1_1_0.rpy:435
 translate english 978cfdf0:
 
     # tomas inquiet "Nyra..."
-    tomas inquiet "Nyra..."
+    tomas inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:401
-translate english 436fdfdf:
+# game/scenario/17_0_1_1_0.rpy:438
+translate english 556d8935:
 
-    # nyra "Alors non. Faire comme si nos décisions étaient encore éclairées, ça n'a plus aucun sens."
-    nyra "Then no. Pretending we're still making informed decisions makes no sense."
+    # nyra "Moi, je ne voterai pas dans ces conditions. Elias, tu en penses quoi ?"
+    nyra ""
 
-# game/scenario/17_0_1_1_0.rpy:404
+# game/scenario/17_0_1_1_0.rpy:441
 translate english 6b5a7187:
 
     # elias neutre "Plus de votes."
-    elias neutre "No more votes."
+    elias neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:406
+# game/scenario/17_0_1_1_0.rpy:444
 translate english 0cbbb8f1:
 
     # "Nyra tourne les yeux vers lui. Elias pose sa tasse avec un bruit sec."
-    "Nyra looks at him. Elias sets his cup down with a sharp clack."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:408
+# game/scenario/17_0_1_1_0.rpy:447
 translate english 46c66594:
 
     # elias colere "Tant qu'on sait pas ce qu'on nous a foutu dans le crâne, je vote plus pour rien."
-    elias colere "Until we know what they did to our heads, I'm not voting on a damn thing."
+    elias colere ""
 
-# game/scenario/17_0_1_1_0.rpy:410
+# game/scenario/17_0_1_1_0.rpy:450
 translate english 01dc96b0:
 
     # ryn determine "Moi non plus."
-    ryn determine "Me neither."
+    ryn determine ""
 
-# game/scenario/17_0_1_1_0.rpy:412
+# game/scenario/17_0_1_1_0.rpy:452
 translate english 7329d8a8:
 
     # mara colere "Pareil."
-    mara colere "Same here."
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:415
+# game/scenario/17_0_1_1_0.rpy:456
 translate english a7636c17:
 
     # iris determine "Je vais certainement pas continuer à cocher des cases comme si de rien n'était."
-    iris determine "I'm sure as hell not going to keep ticking boxes as if nothing happened."
+    iris determine ""
 
-# game/scenario/17_0_1_1_0.rpy:417
+# game/scenario/17_0_1_1_0.rpy:458
 translate english 54b565e2:
 
     # lysa blase "Ça tombe bien, j'avais justement toujours rêvé de faire grève dans l'espace."
-    lysa blase "Perfect. I've always dreamed of going on strike in space."
+    lysa blase ""
 
-# game/scenario/17_0_1_1_0.rpy:419
+# game/scenario/17_0_1_1_0.rpy:461
 translate english ae749db2:
 
     # julian hesitation "Je suis d'accord, mais... attendez. Si on arrête tout, on balance peut-être notre seule chance de changer quoi que ce soit ici."
-    julian hesitation "I agree, but... wait. If we stop everything, we might be throwing away our only chance to change anything here."
+    julian hesitation ""
 
-# game/scenario/17_0_1_1_0.rpy:422
+# game/scenario/17_0_1_1_0.rpy:464
 translate english 2e1c965f:
 
     # tomas raison "C'est ça qui me fait peur. On devrait peut-être réfléchir deux minutes avant d'en faire une décision pour tout le monde."
-    tomas raison "That's what worries me. Maybe we should think for two minutes before making a decision for everyone."
+    tomas raison ""
 
-# game/scenario/17_0_1_1_0.rpy:424
-translate english 3101ed18:
+# game/scenario/17_0_1_1_0.rpy:467
+translate english dd6ff8ac:
 
-    # nyra colere "Et voter demain comme si nous n'avions rien découvert serait plus raisonnable ?"
-    nyra colere "And voting tomorrow as if we found nothing would be more reasonable?"
+    # nyra colere "Tomas, si on reprend les votes demain, qu'est-ce qu'on aura comme moyen de lui faire lâcher une réponse ensuite ?"
+    nyra colere ""
 
-# game/scenario/17_0_1_1_0.rpy:426
+# game/scenario/17_0_1_1_0.rpy:469
 translate english d946b421:
 
     # tomas "Je n'ai pas dit ça."
-    tomas "I didn't say that."
+    tomas ""
 
-# game/scenario/17_0_1_1_0.rpy:428
-translate english 7484a75b:
+# game/scenario/17_0_1_1_0.rpy:471
+translate english d2f971d2:
 
-    # nyra "Alors qu'est-ce que tu proposes ?"
-    nyra "Then what do you suggest?"
+    # nyra "Alors propose autre chose. Mais j'aimerais qu'on décide aujourd'hui de ce qu'on est prêts à faire."
+    nyra ""
 
-# game/scenario/17_0_1_1_0.rpy:430
-translate english 9829cdbd:
+# game/scenario/17_0_1_1_0.rpy:474
+translate english 0e9a96bd:
 
-    # tomas inquiet "Je dis juste qu'on devrait pas décider ça maintenant, alors que tout le monde est à cran."
-    tomas inquiet "I'm just saying we shouldn't decide this right now when everyone's on edge."
+    # tomas inquiet "J'aimerais déjà qu'on finisse de discuter avant que tout le monde s'engage. Tu vois bien qu'Elias est furieux ! On sait même pas ce qu'elle peut nous retirer si on refuse de continuer. Tu lui as demandé, ça ?"
+    tomas inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:433
+# game/scenario/17_0_1_1_0.rpy:476
+translate english 1e232f35:
+
+    # nyra raison "Non. Il faut lui demander, tu as raison. Mais je ne veux pas qu'on abandonne l'idée avant d'avoir sa réponse."
+    nyra raison ""
+
+# game/scenario/17_0_1_1_0.rpy:480
 translate english 6cc57cf3:
 
     # ryn colere "C'est pas de la colère. C'est du bon sens."
-    ryn colere "This isn't anger. It's common sense."
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:435
+# game/scenario/17_0_1_1_0.rpy:482
 translate english 19296f06:
 
     # mara mefiant "Pour une fois que je suis d'accord avec lui, notez la date."
-    mara mefiant "Someone mark the date. For once, I agree with him."
+    mara mefiant ""
 
-# game/scenario/17_0_1_1_0.rpy:438
+# game/scenario/17_0_1_1_0.rpy:486
 translate english 029177ca:
 
     # elen determine "Non. Nyra a raison."
-    elen determine "No. Nyra's right."
+    elen determine ""
 
-# game/scenario/17_0_1_1_0.rpy:440
+# game/scenario/17_0_1_1_0.rpy:488
 translate english 262611f5:
 
     # "Tout le monde se tourne vers Elen. Elle se lève à son tour."
-    "Everyone turns to Elen. She stands up too."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:442
+# game/scenario/17_0_1_1_0.rpy:490
 translate english a32e1fbd:
 
     # elen "Je... je crois que Nyra a raison. Si on continue les votes, pourquoi Kami nous répondrait ? On pourrait arrêter, non ?"
-    elen "I... I think Nyra's right. If we keep voting, why would Kami ever answer us? We could stop, couldn't we?"
+    elen ""
 
-# game/scenario/17_0_1_1_0.rpy:444
+# game/scenario/17_0_1_1_0.rpy:492
 translate english fda872b7:
 
     # elias joie "Voilà."
-    elias joie "Exactly."
+    elias joie ""
 
-# game/scenario/17_0_1_1_0.rpy:446
+# game/scenario/17_0_1_1_0.rpy:497
 translate english acd035be:
 
     # elen joie "Pas de réponses, pas de vote !"
-    elen joie "No answers, no votes!"
+    elen joie ""
 
-# game/scenario/17_0_1_1_0.rpy:448
+# game/scenario/17_0_1_1_0.rpy:499
 translate english 4f434e55:
 
     # "Un court silence."
-    "A brief silence."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:450
+# game/scenario/17_0_1_1_0.rpy:502
 translate english 5ad3dad4:
 
     # iris neutre "... Tu viens vraiment de faire un slogan ?"
-    iris neutre "...Did you seriously just make up a slogan?"
+    iris neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:452
+# game/scenario/17_0_1_1_0.rpy:504
 translate english 2997eea8_3:
 
     # elen joie "Oui !"
-    elen joie "Yes!"
+    elen joie ""
 
-# game/scenario/17_0_1_1_0.rpy:454
+# game/scenario/17_0_1_1_0.rpy:506
 translate english ff967fba:
 
     # iris "Pourquoi t'as l'air aussi contente ?"
-    iris "Why do you look so pleased with yourself?"
+    iris ""
 
-# game/scenario/17_0_1_1_0.rpy:456
+# game/scenario/17_0_1_1_0.rpy:508
 translate english 7a14a68a:
 
     # elen hesitation "Je suis pas contente ! Enfin... j'essaie juste de nous motiver, hein."
-    elen hesitation "I'm not pleased! I mean... I'm just trying to rally everyone, okay?"
+    elen hesitation ""
 
-# game/scenario/17_0_1_1_0.rpy:459
+# game/scenario/17_0_1_1_0.rpy:512
 translate english fbd2d8b5:
 
     # mara rire "Non, non, laisse-la. Elle est lancée."
-    mara rire "No, no, let her go. She's on a roll."
+    mara rire ""
 
-# game/scenario/17_0_1_1_0.rpy:461
+# game/scenario/17_0_1_1_0.rpy:514
 translate english daee27d1:
 
     # elen determine "Pas de réponses—"
-    elen determine "No answers—"
+    elen determine ""
 
-# game/scenario/17_0_1_1_0.rpy:463
-translate english bcf1db74:
+# game/scenario/17_0_1_1_0.rpy:517
+translate english bcf1db74_1:
 
     # elias fatigue "Non."
-    elias fatigue "No."
+    elias fatigue ""
 
-# game/scenario/17_0_1_1_0.rpy:465
+# game/scenario/17_0_1_1_0.rpy:519
 translate english 32db816e:
 
     # mara rire "Si, attends, moi je veux entendre la suite."
-    mara rire "Yes, wait, I want to hear the rest."
+    mara rire ""
 
-# game/scenario/17_0_1_1_0.rpy:467
+# game/scenario/17_0_1_1_0.rpy:521
 translate english 9df7f566:
 
     # elen joie "Pas de vote !"
-    elen joie "No votes!"
+    elen joie ""
 
-# game/scenario/17_0_1_1_0.rpy:470
+# game/scenario/17_0_1_1_0.rpy:525
 translate english d45cd748:
 
     # lysa blase "On va tous mourir, mais au moins on aura eu une manif correcte."
-    lysa blase "We're all going to die, but at least we'll have staged a decent protest."
+    lysa blase ""
 
-# game/scenario/17_0_1_1_0.rpy:472
+# game/scenario/17_0_1_1_0.rpy:528
 translate english 40409ac7:
 
     # "Même Ryn laisse échapper un bref rire nerveux. La tension retombe à peine quelques secondes, puis Nyra revient vers l'écran."
-    "Even Ryn lets out a brief, nervous laugh. The tension eases for all of a few seconds before Nyra turns back to the screen."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:474
-translate english 4c4c7f53:
+# game/scenario/17_0_1_1_0.rpy:532
+translate english d2f1c79f:
 
-    # nyra determine "Tu as entendu. Pas de réponse sur M16, pas de vote. C'est aussi simple que ça."
-    nyra determine "You heard us. No answers about M16, no votes. It's that simple."
+    # nyra determine "Kami, tu as entendu ce que plusieurs d'entre nous proposent. Donne-nous une réponse sur M16 et on pourra reprendre les votes."
+    nyra determine ""
 
-# game/scenario/17_0_1_1_0.rpy:482
+# game/scenario/17_0_1_1_0.rpy:541
 translate english 6c001be7:
 
     # kami "C'est votre droit."
-    kami "That's your right."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:484
+# game/scenario/17_0_1_1_0.rpy:543
 translate english 8c5cf258:
 
     # "La réponse déstabilise tout le monde."
-    "The answer throws everyone off."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:487
-translate english b279c4c3:
+# game/scenario/17_0_1_1_0.rpy:546
+translate english b001a645:
 
-    # nyra surpris "... Quoi ?"
-    nyra surpris "...What?"
+    # nyra surpris "Tu nous laisses vraiment arrêter les votes comme ça ?"
+    nyra surpris ""
 
-# game/scenario/17_0_1_1_0.rpy:492
-translate english 27ef5ec4:
+# game/scenario/17_0_1_1_0.rpy:551
+translate english 5657edbc:
 
-    # kami "Vous êtes libres de refuser de participer. Aucune règle ne vous oblige à déposer une proposition, débattre ou voter."
-    kami "You're free to refuse to participate. No rule requires you to submit a proposal, debate, or vote."
+    # kami "Votre participation au Conclave et le dépôt initial des amendements étaient obligatoires. En revanche, aucun règlement ne vous oblige à assister aux scrutins, à débattre ou à émettre un suffrage. Un bulletin absent compte comme une abstention."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:495
+# game/scenario/17_0_1_1_0.rpy:553
+translate english 6a0c7da0:
+
+    # tomas "Mais au sixième jour, tu nous avais dit que le vote était obligatoire."
+    tomas ""
+
+# game/scenario/17_0_1_1_0.rpy:555
+translate english 4bf756ac:
+
+    # kami "Ah, le sixième jour. Vous êtes bien placés pour savoir que les annonces de ce jour-là n'étaient pas toutes conformes à mon règlement."
+    kami ""
+
+# game/scenario/17_0_1_1_0.rpy:558
 translate english ec97b391:
 
     # ryn desaccord "C'est tout ?"
-    ryn desaccord "That's it?"
+    ryn desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:498
+# game/scenario/17_0_1_1_0.rpy:561
 translate english 1f7b5811:
 
     # kami "Pas exactement."
-    kami "Not quite."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:500
+# game/scenario/17_0_1_1_0.rpy:563
 translate english 447c69ee:
 
     # "Le ton de Kami ne change pas. C'est justement ce qui me déplaît."
-    "Kami's tone doesn't change. That's precisely what I don't like."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:502
+# game/scenario/17_0_1_1_0.rpy:565
 translate english c518178f:
 
     # kami "Si les représentants refusent durablement d'exercer leur fonction, la phase finale du Conclave sera annulée."
-    kami "If the representatives refuse to fulfill their duties for an extended period, the Conclave's final phase will be canceled."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:505
+# game/scenario/17_0_1_1_0.rpy:568
 translate english b951388b:
 
     # tomas inquiet "Définis 'durablement'."
-    tomas inquiet "Define 'extended period.'"
+    tomas inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:508
+# game/scenario/17_0_1_1_0.rpy:571
 translate english 7cc9d852:
 
     # kami "Jusqu'au jour vingt-et-un."
-    kami "Until day twenty-one."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:511
-translate english 59ae93b6:
+# game/scenario/17_0_1_1_0.rpy:576
+translate english e6fae899:
 
-    # "Plus personne ne bouge."
-    "Nobody moves."
+    # "Plus personne ne bouge. Nyra pose sa tablette sur la table."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:514
+# game/scenario/17_0_1_1_0.rpy:579
 translate english 5532f167:
 
     # noam surpris "Le jour vingt-et-un ?"
-    noam surpris "Day twenty-one?"
+    noam surpris ""
 
-# game/scenario/17_0_1_1_0.rpy:517
+# game/scenario/17_0_1_1_0.rpy:582
 translate english 10f7cf73:
 
     # kami "Oui. Si votre mouvement de protestation se poursuit jusque-là, le Conclave prendra fin."
-    kami "Yes. If your protest continues until then, the Conclave will end."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:520
+# game/scenario/17_0_1_1_0.rpy:585
+translate english f8ecbc9b:
+
+    # nyra neutre "Attends. Si on reprend les votes avant le vingt-et-un, cette annulation n'a pas lieu ?"
+    nyra neutre ""
+
+# game/scenario/17_0_1_1_0.rpy:587
+translate english 1ce92481:
+
+    # kami "Exactement !"
+    kami ""
+
+# game/scenario/17_0_1_1_0.rpy:594
+translate english 72304ef2:
+
+    # nyra raison "Alors personne ne s'engage pour quatre jours. On va d'abord discuter de cette condition."
+    nyra raison ""
+
+# game/scenario/17_0_1_1_0.rpy:598
+translate english 68f159dc:
+
+    # elen joie "Mais quatre jours, ça nous laisse plein de temps pour la faire changer d'avis ! On n'a même pas de vote aujourd'hui !"
+    elen joie ""
+
+# game/scenario/17_0_1_1_0.rpy:602
+translate english 637634c8:
+
+    # nyra colere "Elen, ce n'est pas ce que je viens de dire."
+    nyra colere ""
+
+# game/scenario/17_0_1_1_0.rpy:606
+translate english df41f37e:
+
+    # ryn determine "On va pas déjà lui donner ce qu'elle veut. C'est toi qui nous as dit qu'il fallait arrêter !"
+    ryn determine ""
+
+# game/scenario/17_0_1_1_0.rpy:611
 translate english cb7db5ff:
 
     # iris inquiet "Attends. Il devait durer un mois."
-    iris inquiet "Wait. It was supposed to last a month."
+    iris inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:523
+# game/scenario/17_0_1_1_0.rpy:618
 translate english 4a183dfe:
 
     # kami "Il devait pouvoir durer un mois. Nuance."
-    kami "It was supposed to be able to last a month. There's a difference."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:526
+# game/scenario/17_0_1_1_0.rpy:621
 translate english 1a7084b3:
 
     # tomas colere "Mais c'était écrit nulle part dans les règles que tu nous as données !"
-    tomas colere "But that wasn't written anywhere in the rules you gave us!"
+    tomas colere ""
 
-# game/scenario/17_0_1_1_0.rpy:529
+# game/scenario/17_0_1_1_0.rpy:624
 translate english fda0c14d:
 
     # kami "Ce mécanisme relève de mes règles internes."
-    kami "That mechanism falls under my internal rules."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:532
+# game/scenario/17_0_1_1_0.rpy:627
 translate english 7543d859:
 
     # mara colere "Putain, encore elles."
-    mara colere "Fuck. Those again."
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:535
+# game/scenario/17_0_1_1_0.rpy:630
 translate english 3a477b90:
 
     # kami "La troisième livraison, prévue au jour vingt-et-un, sera remplacée par une navette. Vous serez invités à quitter le Conclave et à retourner dans vos districts."
-    kami "The third delivery, scheduled for day twenty-one, will be replaced by a shuttle. You'll be invited to leave the Conclave and return to your districts."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:538
+# game/scenario/17_0_1_1_0.rpy:633
 translate english 815eaca3:
 
     # ryn colere "Et si on refuse de monter ?"
-    ryn colere "And if we refuse to board?"
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:545
+# game/scenario/17_0_1_1_0.rpy:640
 translate english cdaf8548:
 
     # kami "Nous pourrons examiner cette possibilité au jour vingt-et-un."
-    kami "We can examine that possibility on day twenty-one."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:547
+# game/scenario/17_0_1_1_0.rpy:642
 translate english 76da14f5:
 
     # "Ryn serre les poings. Personne ne relève la menace, si c'en est une."
-    "Ryn clenches his fists. Nobody comments on the threat, if that's what it was."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:552
-translate english 598fa61e:
+# game/scenario/17_0_1_1_0.rpy:647
+translate english 4d6e9158:
 
-    # nyra colere "Donc c'est ça, ta réponse ? Tu t'assois et t'attends quatre jours qu'on craque ?"
-    nyra colere "So that's your answer? You're just going to sit back and wait four days for us to crack?"
+    # nyra colere "Je veux que tu nous confirmes une chose : si un seul représentant propose de reprendre les votes, est-ce que ça suffit ? Je ne veux pas qu'on décide sous le coup de cette annonce."
+    nyra colere ""
 
-# game/scenario/17_0_1_1_0.rpy:555
+# game/scenario/17_0_1_1_0.rpy:650
 translate english 58389d43:
 
     # kami "Je n'ai pas besoin de répondre à votre protestation."
-    kami "I have no obligation to respond to your protest."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:556
+# game/scenario/17_0_1_1_0.rpy:651
 translate english 06a3885b:
 
     # kami "Vous avez formulé une position. Je vous ai indiqué ses conséquences."
-    kami "You've stated your position. I've informed you of the consequences."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:557
+# game/scenario/17_0_1_1_0.rpy:652
 translate english 24dcb9d5:
 
     # kami "Enfin, les conséquences... Elles seront plutôt à assumer face aux gens que vous allez retrouver."
-    kami "And speaking of consequences... those are something you'll have to face when you meet the people back home."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:560
+# game/scenario/17_0_1_1_0.rpy:655
 translate english 1ea223b8:
 
     # kami "Vous croyez vraiment que cette excuse marchera pour justifier votre inaction ?"
-    kami "Do you really think that excuse will justify your inaction?"
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:561
+# game/scenario/17_0_1_1_0.rpy:656
 translate english fb497b24:
 
     # kami "Que vous avez préféré abandonner au lieu de changer les règles de ce monde ?"
-    kami "That you chose to give up instead of changing the rules of this world?"
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:564
+# game/scenario/17_0_1_1_0.rpy:659
 translate english e16ac5dc:
 
     # kami "Quoi qu'il en soit cette question est très intéréssante !"
-    kami "In any case, what a fascinating question!"
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:565
+# game/scenario/17_0_1_1_0.rpy:660
 translate english f0401fa4:
 
     # kami "Votre mouvement est parfaitement compatible avec les règles du Conclave. Je vous encourage même à le poursuivre aussi longtemps que vous le jugerez nécessaire."
-    kami "Your movement is entirely compatible with the Conclave's rules. I even encourage you to continue for as long as you deem necessary."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:568
+# game/scenario/17_0_1_1_0.rpy:663
 translate english d58da5c4:
 
     # mara colere "Va te faire foutre."
-    mara colere "Go fuck yourself."
+    mara colere ""
 
-# game/scenario/17_0_1_1_0.rpy:571
+# game/scenario/17_0_1_1_0.rpy:666
 translate english 6966bbc3:
 
     # kami "Message reçu."
-    kami "Message received."
+    kami ""
 
-# game/scenario/17_0_1_1_0.rpy:577
+# game/scenario/17_0_1_1_0.rpy:672
 translate english c333114d:
 
     # "L'écran s'éteint."
-    "The screen goes dark."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:578
+# game/scenario/17_0_1_1_0.rpy:673
 translate english bdeacdbe:
 
     # "Personne ne parle. On pensait enfin tenir quelque chose contre elle. En fait, elle peut juste attendre qu'on craque."
-    "Nobody speaks. We thought we'd finally found some leverage against her. Turns out she can just wait for us to break."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:604
+# game/scenario/17_0_1_1_0.rpy:701
 translate english b67a3af0:
 
     # tomas inquiet "Quatre jours."
-    tomas inquiet "Four days."
+    tomas inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:606
-translate english 24a129d2:
+# game/scenario/17_0_1_1_0.rpy:704
+translate english 90f1f86d:
 
-    # nyra fatigue "J'ai entendu."
-    nyra fatigue "I heard."
+    # nyra neutre "Écoutez-moi. On ne peut pas se permettre de perdre neuf jours de Conclave. J'ai lancé cette proposition sans connaître les conséquences. Maintenant qu'on les connaît, je veux qu'on la revoie."
+    nyra neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:608
-translate english e8340fb8:
+# game/scenario/17_0_1_1_0.rpy:706
+translate english f5234b1b:
 
-    # tomas "Je dis pas qu'il faut céder. Je dis qu'on vient peut-être de réduire tout ce qu'il nous reste à quatre jours... et qu'on n'a aucun plan derrière."
-    tomas "I'm not saying we should give in. I'm saying we may have just reduced everything we have left to four days... and we don't have a plan beyond that."
+    # elias colere "Attends, on va lui céder juste parce qu'elle nous menace ?"
+    elias colere ""
 
-# game/scenario/17_0_1_1_0.rpy:610
-translate english 35ef1d23:
+# game/scenario/17_0_1_1_0.rpy:707
+translate english 1d5870f1:
 
-    # ryn colere "On en trouvera un."
-    ryn colere "We'll come up with one."
+    # nyra raison "Je parle de revoir notre décision. Pas d'oublier M16."
+    nyra raison ""
 
-# game/scenario/17_0_1_1_0.rpy:612
-translate english d51d5381:
+# game/scenario/17_0_1_1_0.rpy:709
+translate english 5f45ca49:
 
-    # tomas "Comment ?"
-    tomas "How?"
+    # ryn colere "C'est exactement ce qu'elle attend !"
+    ryn colere ""
 
-# game/scenario/17_0_1_1_0.rpy:614
-translate english 3dbe08a3:
+# game/scenario/17_0_1_1_0.rpy:710
+translate english 02f3b467:
 
-    # ryn "J'en sais rien, mais continuer à voter en souriant, c'est pas un plan non plus."
-    ryn "I don't know. But carrying on voting with a smile isn't a plan either."
+    # tomas raison "Non, Ryn, laisse-la finir. On a encore des amendements à défendre."
+    tomas raison ""
 
-# game/scenario/17_0_1_1_0.rpy:617
-translate english 26d86112:
+# game/scenario/17_0_1_1_0.rpy:712
+translate english d455e72f:
 
-    # iris colere "Et on fait quoi si le jour vingt-et-un arrive et qu'on sait toujours rien ? On rentre chez nous avec une jolie mention 'procédure d'accès mnésique' dans le dossier et on reprend notre vie ?"
-    iris colere "And what do we do if day twenty-one comes and we still know nothing? Go home with a nice little 'mnemonic access procedure' in our files and get on with our lives?"
+    # elen determine "Mais on a quatre jours ! Si on reste tous ensemble, elle peut pas nous ignorer éternellement. On peut aller lui demander tous les matins, tous les soirs, jusqu'à ce qu'elle nous réponde."
+    elen determine ""
 
-# game/scenario/17_0_1_1_0.rpy:619
-translate english fe4f5455:
+# game/scenario/17_0_1_1_0.rpy:714
+translate english 94a8171e:
 
-    # lysa blase "Personnellement, j'avais prévu de faire comme si tout ça n'était jamais arrivé. Vu le thème du moment, quelqu'un pourra peut-être m'aider."
-    lysa blase "Personally, I was planning to pretend none of this ever happened. Given the theme lately, maybe someone can help me with that."
+    # nyra colere "Elen, elle vient littéralement de dire qu'elle pouvait nous ignorer."
+    nyra colere ""
 
-# game/scenario/17_0_1_1_0.rpy:621
-translate english d8140cbc:
+# game/scenario/17_0_1_1_0.rpy:715
+translate english 65bd3ef5:
 
-    # iris colere "Lysa."
-    iris colere "Lysa."
+    # elen inquiet "Oui, mais si on arrête maintenant, on n'aura même pas essayé !"
+    elen inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:623
-translate english b0dcb415:
+# game/scenario/17_0_1_1_0.rpy:716
+translate english 8a8779d8:
 
-    # lysa "Quoi ? Je préfère encore faire une blague de merde que commencer à paniquer."
-    lysa "What? I'd rather make a shitty joke than start panicking."
+    # mara "Pour une fois, je suis d'accord avec Elen. On peut pas faire comme si on avait rien découvert."
+    mara ""
 
-# game/scenario/17_0_1_1_0.rpy:625
-translate english c03da0ec:
+# game/scenario/17_0_1_1_0.rpy:718
+translate english 3f0db3b5:
 
-    # "Cette fois, personne ne lui répond."
-    "This time, nobody answers her."
+    # iris colere "Je veux savoir ce qu'on nous a fait. Je ne vais pas voter demain en faisant semblant que tout va bien."
+    iris colere ""
 
-# game/scenario/17_0_1_1_0.rpy:627
-translate english b3dd4ee0:
+# game/scenario/17_0_1_1_0.rpy:720
+translate english 98e4b62f:
 
-    # elen inquiet "On va trouver quelque chose."
-    elen inquiet "We'll figure something out."
+    # julian hesitation "Il y a quand même une différence entre refuser demain et rentrer chez nous le vingt-et-un."
+    julian hesitation ""
 
-# game/scenario/17_0_1_1_0.rpy:630
-translate english a117df69:
+# game/scenario/17_0_1_1_0.rpy:721
+translate english 272c7cfd:
 
-    # mara neutre "T'as rangé la pancarte imaginaire ?"
-    mara neutre "Put your imaginary protest sign away?"
+    # elias determine "Bah on commence par demain."
+    elias determine ""
 
-# game/scenario/17_0_1_1_0.rpy:632
-translate english c6314c2c:
+# game/scenario/17_0_1_1_0.rpy:722
+translate english b8885c54:
 
-    # elen colere "J'essayais juste de garder tout le monde ensemble !"
-    elen colere "I was just trying to keep everyone together!"
+    # "Elen acquiesce vivement. Ryn et Mara font de même."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:636
-translate english 2403240f:
+# game/scenario/17_0_1_1_0.rpy:724
+translate english 0e9fa5ff:
 
-    # "Le ton de Mara est étrangement doux. Elen détourne les yeux."
-    "Mara's voice is strangely gentle. Elen looks away."
+    # nyra raison "Non. Ne prenez pas déjà une décision pour demain. Je veux qu'on se réunisse avant le prochain vote. Si vous refusez quand même de reprendre, je ne pourrai pas vous obliger."
+    nyra raison ""
 
-# game/scenario/17_0_1_1_0.rpy:641
-translate english f1e3fc94:
+# game/scenario/17_0_1_1_0.rpy:725
+translate english d4035c89:
 
-    # nyra neutre "On maintient la position pour aujourd'hui. Pas de vote, pas de nouvelle proposition."
-    nyra neutre "We hold our position today. No votes, no new proposals."
+    # tomas inquiet "C'est ce que j'essayais de dire tout à l'heure."
+    tomas inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:643
-translate english b6d18a2d:
+# game/scenario/17_0_1_1_0.rpy:726
+translate english 38bf8e75_1:
 
-    # tomas reflechit "Et demain ?"
-    tomas reflechit "And tomorrow?"
+    # nyra fatigue "Je sais."
+    nyra fatigue ""
 
-# game/scenario/17_0_1_1_0.rpy:645
-translate english 376bb96a:
+# game/scenario/17_0_1_1_0.rpy:731
+translate english 19e9ae16:
 
-    # nyra "Demain, on réévalue. Mais personne ne décide seul."
-    nyra "Tomorrow, we reassess. But nobody makes the decision alone."
+    # elen joie "On va trouver une solution. On a réussi à faire passer des trucs bien plus compliqués que ça !"
+    elen joie ""
 
-# game/scenario/17_0_1_1_0.rpy:647
-translate english acc9ba95:
+# game/scenario/17_0_1_1_0.rpy:732
+translate english fcdaf1fc:
 
-    # ryn desaccord "Moi je change pas d'avis."
-    ryn desaccord "I'm not changing my mind."
+    # "Nyra ne répond pas. Elle récupère sa tablette pendant qu'Elen commence à expliquer à Elias comment ils pourraient s'organiser."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:649
-translate english be609410:
-
-    # nyra "Je n'ai pas dit que tu devais."
-    nyra "I didn't say you had to."
-
-# game/scenario/17_0_1_1_0.rpy:651
+# game/scenario/17_0_1_1_0.rpy:735
 translate english 513e715e:
 
     # "Je reste un peu en retrait. Tout le monde discute désormais des quatre jours qui nous restent, de ce qu'on pourrait demander à Kami, de ce qu'on peut encore consulter dans les Archives."
-    "I stay a little apart. Everyone is discussing the four days we have left, what we might ask Kami, and what we can still access in the archives."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:652
+# game/scenario/17_0_1_1_0.rpy:736
 translate english 1038267c:
 
     # "Moi, je n'arrive pas à quitter M16 des yeux."
-    "I can't take my eyes off M16."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:654
+# game/scenario/17_0_1_1_0.rpy:738
 translate english 3e475fa2:
 
     # think "Tout le monde l'a."
-    think "Every one of us has it."
+    think ""
 
-# game/scenario/17_0_1_1_0.rpy:656
-translate english 1715bc26:
+# game/scenario/17_0_1_1_0.rpy:740
+translate english 7132a54b:
 
-    # "Je devrais peut-être leur dire que j'ai réellement perdu une partie de ma soirée. Sael le sait. Kael aussi, plus ou moins."
-    "Maybe I should tell them I really did lose part of last night. Sael knows. Kael does too, more or less."
+    # "Je leur ai raconté mon trou de mémoire et ça ne m'a pas rapproché d'une réponse. Maintenant, tout le monde se dispute sur les votes."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:657
-translate english 0eddfe67:
-
-    # "Mais tant que je comprends pas ce qui m'est arrivé, j'ai aucune envie de balancer ça devant tout le monde. Pas encore."
-    "But until I understand what happened to me, I can't bring myself to announce it to everyone. Not yet."
-
-# game/scenario/17_0_1_1_0.rpy:660
+# game/scenario/17_0_1_1_0.rpy:744
 translate english f457f4a8:
 
     # noam hesitation "Je vais retourner dans ma chambre."
-    noam hesitation "I'm going back to my room."
+    noam hesitation ""
 
-# game/scenario/17_0_1_1_0.rpy:662
+# game/scenario/17_0_1_1_0.rpy:747
 translate english 4506e771:
 
     # iris inquiet "Encore ?"
-    iris inquiet "Again?"
+    iris inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:664
+# game/scenario/17_0_1_1_0.rpy:749
 translate english 30ba28e3:
 
     # noam "J'ai besoin de réfléchir."
-    noam "I need to think."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:666
+# game/scenario/17_0_1_1_0.rpy:752
 translate english 026bffd4:
 
     # lysa blase "Essaie pas trop fort, visiblement ça laisse des traces."
-    lysa blase "Just don't overdo it. Apparently it leaves scars."
+    lysa blase ""
 
-# game/scenario/17_0_1_1_0.rpy:668
+# game/scenario/17_0_1_1_0.rpy:754
 translate english 6278dde2:
 
     # "Je lui lance un regard. Elle lève immédiatement les mains."
-    "I shoot her a look. She immediately raises both hands."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:670
+# game/scenario/17_0_1_1_0.rpy:757
 translate english 89c89cc8:
 
     # lysa "Pardon. Mauvais timing."
-    lysa "Sorry. Bad timing."
+    lysa ""
 
-# game/scenario/17_0_1_1_0.rpy:672
+# game/scenario/17_0_1_1_0.rpy:759
 translate english 4dc4a34b:
 
     # noam sourire "Un peu."
-    noam sourire "A bit."
+    noam sourire ""
 
-# game/scenario/17_0_1_1_0.rpy:674
+# game/scenario/17_0_1_1_0.rpy:764
 translate english 883c608a:
 
     # "Je quitte la cafétéria avant que la discussion reparte."
-    "I leave the cafeteria before the discussion starts up again."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:686
+# game/scenario/17_0_1_1_0.rpy:776
 translate english 2db6bffc:
 
     # "Le couloir paraît presque agréable après le bruit de la cafétéria. Je prends mon temps pour rentrer, en essayant de remettre les événements dans l'ordre."
-    "The corridor feels almost pleasant after the noise of the cafeteria. I take my time walking back, trying to put the events in order."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:691
-translate english 2a49ee74:
+# game/scenario/17_0_1_1_0.rpy:781
+translate english b3dde8c1:
 
-    # "M16. Les dossiers. Les règles internes de Kami. La fin du Conclave avancée au jour vingt-et-un. Et au milieu de tout ça, les dernières heures de ma journée d'hier qui n'existent simplement plus."
-    "M16. The medical files. Kami's internal rules. The Conclave ending early on day twenty-one. And somewhere in the middle, the last few hours of yesterday, which simply no longer exist."
+    # "M16. Les dossiers. Les règles internes de Kami. La fin du Conclave avancée au jour vingt-et-un. Et au milieu de tout ça, les heures d'avant-hier dont je ne me souviens toujours pas."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:697
+# game/scenario/17_0_1_1_0.rpy:787
 translate english 43b3863a:
 
     # "Je referme la porte derrière moi et laisse tomber ma tablette sur le bureau."
-    "I close the door behind me and drop my tablet on the desk."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:699
+# game/scenario/17_0_1_1_0.rpy:789
 translate english 7d513975:
 
     # noam neutre "Quelle journée..."
-    noam neutre "What a day..."
+    noam neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:701
+# game/scenario/17_0_1_1_0.rpy:791
 translate english 40bb4fa3:
 
     # "Je m'assois, puis reste un moment à regarder le plafond sans vraiment réfléchir. Pour une fois, mon cerveau semble avoir atteint sa limite."
-    "I sit down and stare at the ceiling for a while without really thinking. For once, my brain seems to have reached its limit."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:702
+# game/scenario/17_0_1_1_0.rpy:793
 translate english 5eca3fbe:
 
     # "Un petit bruit métallique me fait relever la tête."
-    "A faint metallic noise makes me look up."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:704
+# game/scenario/17_0_1_1_0.rpy:795
 translate english 99d9e847:
 
     # noam reflexion "... ?"
-    noam reflexion "...?"
+    noam reflexion ""
 
-# game/scenario/17_0_1_1_0.rpy:706
+# game/scenario/17_0_1_1_0.rpy:799
 translate english 18311703:
 
     # "J'attends. Rien."
-    "I wait. Nothing."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:708
+# game/scenario/17_0_1_1_0.rpy:801
 translate english f20ed358:
 
     # "Je finis par me lever pour prendre un verre d'eau."
-    "Eventually, I get up to get some water."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:709
+# game/scenario/17_0_1_1_0.rpy:803
 translate english 1a202cf4:
 
     # "Cette fois, je l'entends clairement. Un frottement court, suivi d'un léger choc."
-    "This time I hear it clearly. A brief scrape, followed by a soft knock."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:710
+# game/scenario/17_0_1_1_0.rpy:804
 translate english 1f587953:
 
     # noam inquiet "C'était quoi, ça ?"
-    noam inquiet "What was that?"
+    noam inquiet ""
 
-# game/scenario/17_0_1_1_0.rpy:712
+# game/scenario/17_0_1_1_0.rpy:807
 translate english f2f31421:
 
     # "Le bruit vient du mur, près du plafond."
-    "The sound came from the wall, near the ceiling."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:713
-translate english a67e9f5f:
+# game/scenario/17_0_1_1_0.rpy:808
+translate english a0fbf8ae:
 
-    # "Je m'approche de la bouche d'aération au-dessus du bureau. Jusqu'ici, je n'y avais jamais vraiment prêté attention. Une grille rectangulaire, quatre vis, rien de particulier."
-    "I approach the air vent above the desk. I'd never paid much attention to it before. A rectangular grille, four screws, nothing unusual."
+    # "Je m'approche de la bouche d'aération au-dessus du bureau. Jusqu'ici, je n'y avais jamais vraiment prêté attention. Une plaque rectangulaire, presque au ras du mur, rien de particulier."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:715
+# game/scenario/17_0_1_1_0.rpy:811
 translate english ca7e088a:
 
     # "Je reste immobile quelques secondes, l'oreille tendue."
-    "I stand perfectly still for several seconds, listening."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:717
+# game/scenario/17_0_1_1_0.rpy:813
 translate english j17_chambre_silence_noam:
 
     # noam "..." id j17_chambre_silence_noam
-    noam "..." id j17_chambre_silence_noam
+    noam "" id j17_chambre_silence_noam
 
-# game/scenario/17_0_1_1_0.rpy:719
+# game/scenario/17_0_1_1_0.rpy:815
 translate english j17_chambre_rien:
 
     # "Rien." id j17_chambre_rien
-    "Nothing." id j17_chambre_rien
+    "" id j17_chambre_rien
 
-# game/scenario/17_0_1_1_0.rpy:721
+# game/scenario/17_0_1_1_0.rpy:817
 translate english 0e33109e:
 
     # "Je pose une main sur la grille et tire doucement. Elle ne bouge pas."
-    "I put a hand on the grille and tug gently. It doesn't budge."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:723
-translate english f4b898c0_1:
+# game/scenario/17_0_1_1_0.rpy:819
+translate english f4b898c0:
 
     # noam desaccord "Évidemment."
-    noam desaccord "Of course."
+    noam desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:725
-translate english 79cfa862:
+# game/scenario/17_0_1_1_0.rpy:822
+translate english ce0412d7:
 
-    # "Je grimpe sur la chaise pour atteindre les vis. À première vue, elles ne sont pas abîmées, mais la grille semble légèrement décollée sur un côté."
-    "I climb onto the chair to reach the screws. At first glance, they don't look damaged, but the grille seems to be sticking out slightly on one side."
+    # "Je grimpe sur la chaise pour regarder de plus près. La plaque dépasse légèrement sur un côté, mais je ne vois aucun système de fixation."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:727
-translate english a20a8979:
+# game/scenario/17_0_1_1_0.rpy:823
+translate english c3e051db:
 
-    # noam reflexion "Ça a toujours été comme ça ?"
-    noam reflexion "Has it always been like that?"
+    # noam reflexion "Ça s'enlève comment, ce truc ?"
+    noam reflexion ""
 
-# game/scenario/17_0_1_1_0.rpy:729
-translate english 9e1acb1b:
+# game/scenario/17_0_1_1_0.rpy:824
+translate english 15917b7f:
 
-    # "Impossible à dire."
-    "There's no way to tell."
+    # "Je passe les doigts sous le bord et tire un peu. Ça résiste. Je n'ose pas forcer davantage."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:731
-translate english 0519551e:
-
-    # "Je passe les doigts derrière le bord et tire plus fort."
-    "I slip my fingers behind the edge and pull harder."
-
-# game/scenario/17_0_1_1_0.rpy:733
-translate english 9cf7fde6:
-
-    # noam colere "Allez..."
-    noam colere "Come on..."
-
-# game/scenario/17_0_1_1_0.rpy:735
-translate english 29046b31:
-
-    # "Rien. La grille est solidement vissée."
-    "Nothing. The grille is screwed firmly in place."
-
-# game/scenario/17_0_1_1_0.rpy:738
+# game/scenario/17_0_1_1_0.rpy:827
 translate english 2b1d7cae:
 
     # "Un nouveau frottement résonne derrière, plus loin cette fois."
-    "Another scrape echoes from farther inside."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:740
+# game/scenario/17_0_1_1_0.rpy:829
 translate english c30642e3:
 
     # "Je retire immédiatement ma main."
-    "I yank my hand away."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:742
+# game/scenario/17_0_1_1_0.rpy:831
 translate english 04cbcef3:
 
     # noam peur "... Il y a quelque chose là-dedans."
-    noam peur "...There's something in there."
+    noam peur ""
 
-# game/scenario/17_0_1_1_0.rpy:744
-translate english 36d9031e:
+# game/scenario/17_0_1_1_0.rpy:834
+translate english ed6d6d7d:
 
-    # "La première personne à laquelle je pense est Elias. Puis je repense au matin. M16 dans douze dossiers. Des règles que Kami refuse de révéler. Kael barricadé dans sa chambre."
-    "The first person I think of is Elias. Then I remember this morning. M16 in twelve medical files. Rules Kami refuses to reveal. Kael barricaded in his room."
+    # "La première personne à laquelle je pense est Elias. Puis je repense au matin. M16 dans tous les dossiers qu'on a pu consulter. Des règles que Kami refuse de révéler. Kael barricadé dans sa chambre."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:745
+# game/scenario/17_0_1_1_0.rpy:835
 translate english f9ef7ad0:
 
     # "Je n'ai aucune envie de courir dans le couloir en criant que quelque chose se déplace dans les murs."
-    "I really don't want to go running through the corridor screaming that something is moving inside the walls."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:747
+# game/scenario/17_0_1_1_0.rpy:837
 translate english db8537be:
 
     # noam reflexion "Des outils."
-    noam reflexion "Tools."
+    noam reflexion ""
 
-# game/scenario/17_0_1_1_0.rpy:749
+# game/scenario/17_0_1_1_0.rpy:839
 translate english af2ef0d9:
 
     # "Si je peux simplement retirer la grille, je saurai au moins si je suis en train de devenir parano ou si ce bruit existe vraiment."
-    "If I can just remove the grille, I'll at least know whether I'm getting paranoid or whether that noise is real."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:759
+# game/scenario/17_0_1_1_0.rpy:850
 translate english e085cb09:
 
     # "Je sors de ma chambre et referme la porte derrière moi. Je n'ai pas fait trois mètres que quelqu'un débouche du croisement."
-    "I leave my room and shut the door behind me. I haven't gone three yards when someone comes around the corner."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:766
+# game/scenario/17_0_1_1_0.rpy:857
 translate english 9659f6d7:
 
     # mara surpris "Oh !"
-    mara surpris "Oh!"
+    mara surpris ""
 
-# game/scenario/17_0_1_1_0.rpy:768
+# game/scenario/17_0_1_1_0.rpy:859
 translate english f8cd1052:
 
     # noam surpris "Mara."
-    noam surpris "Mara."
+    noam surpris ""
 
-# game/scenario/17_0_1_1_0.rpy:773
+# game/scenario/17_0_1_1_0.rpy:866
 translate english 0dc7d244:
 
     # mara mefiant "Pourquoi t'as cette tête ?"
-    mara mefiant "What's with that face?"
+    mara mefiant ""
 
-# game/scenario/17_0_1_1_0.rpy:775
+# game/scenario/17_0_1_1_0.rpy:868
 translate english 8ae9beea:
 
     # noam "Quelle tête ?"
-    noam "What face?"
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:777
+# game/scenario/17_0_1_1_0.rpy:870
 translate english 8a3b9dd1:
 
     # mara agace "La tête du mec qui vient de trouver un cadavre sous son lit."
-    mara agace "The face of a guy who just found a corpse under his bed."
+    mara agace ""
 
-# game/scenario/17_0_1_1_0.rpy:779
+# game/scenario/17_0_1_1_0.rpy:873
 translate english 57fab5b6:
 
     # noam desaccord "J'ai entendu un bruit dans ma ventilation."
-    noam desaccord "I heard something in my air vent."
+    noam desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:781
+# game/scenario/17_0_1_1_0.rpy:875
 translate english 049305b1_1:
 
     # "Elle me regarde quelques secondes."
-    "She stares at me for a few seconds."
+    ""
 
-# game/scenario/17_0_1_1_0.rpy:783
+# game/scenario/17_0_1_1_0.rpy:878
 translate english 7b496482:
 
     # mara mefiant "... Je retire ce que je viens de dire. C'est presque pire."
-    mara mefiant "...I take that back. That's almost worse."
+    mara mefiant ""
 
-# game/scenario/17_0_1_1_0.rpy:785
+# game/scenario/17_0_1_1_0.rpy:880
 translate english 3ccd1b65:
 
     # noam "Je vais chercher des outils."
-    noam "I'm going to get some tools."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:787
-translate english fd62e678_1:
+# game/scenario/17_0_1_1_0.rpy:882
+translate english fd62e678:
 
     # mara "Pourquoi ?"
-    mara "Why?"
+    mara ""
 
-# game/scenario/17_0_1_1_0.rpy:789
+# game/scenario/17_0_1_1_0.rpy:885
 translate english f8f752cb:
 
     # noam "Pour enlever la grille."
-    noam "To take the grille off."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:791
+# game/scenario/17_0_1_1_0.rpy:887
 translate english 3d42c527:
 
     # mara agace "Tout seul ?"
-    mara agace "By yourself?"
+    mara agace ""
 
-# game/scenario/17_0_1_1_0.rpy:793
+# game/scenario/17_0_1_1_0.rpy:889
 translate english j17_maintenance_outils_oui:
 
     # noam "Oui." id j17_maintenance_outils_oui
-    noam "Yes." id j17_maintenance_outils_oui
+    noam "" id j17_maintenance_outils_oui
 
-# game/scenario/17_0_1_1_0.rpy:795
+# game/scenario/17_0_1_1_0.rpy:892
 translate english f737c60d:
 
     # mara rire "Bien sûr. Et après je te retrouve avec un tournevis planté dans la main parce que t'as décidé de faire Elias pendant dix minutes."
-    mara rire "Of course. And then I'll find you with a screwdriver through your hand because you decided to play Elias for ten minutes."
+    mara rire ""
 
-# game/scenario/17_0_1_1_0.rpy:797
+# game/scenario/17_0_1_1_0.rpy:894
 translate english 1825e682:
 
     # noam desaccord "Je sais utiliser un tournevis."
-    noam desaccord "I know how to use a screwdriver."
+    noam desaccord ""
 
-# game/scenario/17_0_1_1_0.rpy:799
-translate english 3e6dce40:
-
-    # mara taquin "C'est exactement ce que disent les gens juste avant de se planter un tournevis dans la main."
-    mara taquin "That's exactly what people say right before stabbing themselves in the hand with one."
-
-# game/scenario/17_0_1_1_0.rpy:803
-translate english cd503c0c:
-
-    # mara neutre "Je viens avec toi."
-    mara neutre "I'm coming with you."
-
-# game/scenario/17_0_1_1_0.rpy:805
-translate english 3df951d9:
-
-    # noam "C'est pas nécessaire."
-    noam "You don't have to."
-
-# game/scenario/17_0_1_1_0.rpy:807
-translate english 78d87b06:
-
-    # mara "Je sais. C'est pour ça que je viens."
-    mara "I know. That's why I'm coming."
-
-# game/scenario/17_0_1_1_0.rpy:809
-translate english f3a6942c:
-
-    # "Elle me dépasse déjà dans le couloir."
-    "She's already walking past me down the corridor."
-
-# game/scenario/17_0_1_1_0.rpy:811
-translate english f96a324d:
-
-    # mara "Salle de maintenance ?"
-    mara "Maintenance room?"
-
-# game/scenario/17_0_1_1_0.rpy:813
-translate english j17_maintenance_mara_oui:
-
-    # noam "Oui." id j17_maintenance_mara_oui
-    noam "Yes." id j17_maintenance_mara_oui
-
-# game/scenario/17_0_1_1_0.rpy:815
-translate english 1ed350ce:
-
-    # mara taquin "Allez Sherlock. Montre-moi ton monstre dans les murs."
-    mara taquin "Come on, Sherlock. Show me your monster in the walls."
-
-# game/scenario/17_0_1_1_0.rpy:817
-translate english 0252427d:
-
-    # "Je lève les yeux au ciel, mais je la suis. Honnêtement, je suis presque soulagé de ne pas y aller seul."
-    "I roll my eyes but follow her. Truthfully, I'm almost relieved I won't have to go alone."
-
-# game/scenario/17_0_1_1_0.rpy:829
-translate english cf9604db:
-
-    # "On traverse le secteur principal sans croiser Elias. Mara jette un regard derrière elle une ou deux fois, moins légère qu'elle essaie de le faire croire."
-    "We cross the main sector without running into Elias. Mara glances behind her once or twice, not nearly as relaxed as she's trying to appear."
-
-# game/scenario/17_0_1_1_0.rpy:831
-translate english 30ae104f:
-
-    # mara neutre "Tu crois que ça a un rapport avec ce matin ?"
-    mara neutre "Think this has anything to do with this morning?"
-
-# game/scenario/17_0_1_1_0.rpy:833
-translate english b06ca219:
-
-    # noam hesitation "J'en sais rien."
-    noam hesitation "I have no idea."
-
-# game/scenario/17_0_1_1_0.rpy:835
-translate english 16168710:
-
-    # mara "Bonne réponse."
-    mara "Good answer."
-
-# game/scenario/17_0_1_1_0.rpy:839
-translate english 1d1654f3:
-
-    # mara mefiant "Parce que si tu m'avais sorti une théorie complète après avoir entendu deux bruits dans un mur, je t'aurais ramené à l'infirmerie."
-    mara mefiant "Because if you'd come up with a whole theory after hearing two noises in a wall, I'd have dragged you straight to the infirmary."
-
-# game/scenario/17_0_1_1_0.rpy:841
-translate english 8d5358b0:
-
-    # noam sourire "Rassurant."
-    noam sourire "Comforting."
-
-# game/scenario/17_0_1_1_0.rpy:843
-translate english e6eb85f3:
-
-    # mara taquin "Je prends soin de toi à ma manière."
-    mara taquin "I look after you in my own way."
-
-# game/scenario/17_0_1_1_0.rpy:853
-translate english 1212ed64:
-
-    # "La salle de maintenance est vide."
-    "The maintenance room is empty."
-
-# game/scenario/17_0_1_1_0.rpy:855
-translate english 1c3cedc3:
-
-    # mara neutre "Elias est pas là."
-    mara neutre "Elias isn't here."
-
-# game/scenario/17_0_1_1_0.rpy:857
-translate english 1e80e56f:
-
-    # noam "Il doit être encore avec les autres."
-    noam "He's probably still with the others."
-
-# game/scenario/17_0_1_1_0.rpy:859
-translate english 1899ac34:
-
-    # "Je me dirige vers le panneau d'outils pendant que Mara fouille les tiroirs."
-    "I head for the tool board while Mara rummages through the drawers."
-
-# game/scenario/17_0_1_1_0.rpy:861
-translate english 9ef86fc4:
-
-    # noam reflexion "Tournevis plat... cruciforme..."
-    noam reflexion "Flathead screwdriver... Phillips..."
-
-# game/scenario/17_0_1_1_0.rpy:863
-translate english b2a85897:
-
-    # mara "Prends les deux."
-    mara "Take both."
-
-# game/scenario/17_0_1_1_0.rpy:867
-translate english f87df73d:
-
-    # mara agace "Parce qu'on sait pas ce qu'ils ont foutu comme vis dans ta chambre, génie."
-    mara agace "Because we don't know what kind of screws they used in your room, genius."
-
-# game/scenario/17_0_1_1_0.rpy:869
-translate english 5c980169:
-
-    # "Je prends les deux. Elle récupère une petite lampe portative et une pince."
-    "I take both. She picks up a small portable lamp and a pair of pliers."
-
-# game/scenario/17_0_1_1_0.rpy:871
-translate english 2ec615e2:
-
-    # mara mefiant "Tiens."
-    mara mefiant "Hey."
-
-# game/scenario/17_0_1_1_0.rpy:873
-translate english j17_maintenance_noam_quoi:
-
-    # noam "Quoi ?" id j17_maintenance_noam_quoi
-    noam "What?" id j17_maintenance_noam_quoi
-
-# game/scenario/17_0_1_1_0.rpy:875
-translate english 16b1bbef:
-
-    # mara "Regarde le tiroir."
-    mara "Look at this drawer."
-
-# game/scenario/17_0_1_1_0.rpy:877
-translate english 2b0e96c7:
-
-    # "Quelques outils sont posés de travers au fond, contrairement aux emplacements parfaitement dessinés sur la mousse."
-    "Several tools lie crooked at the back, out of place against their neatly outlined slots in the foam."
-
-# game/scenario/17_0_1_1_0.rpy:879
-translate english 5e27facc:
-
-    # noam "Quelqu'un s'en est servi."
-    noam "Someone used them."
-
-# game/scenario/17_0_1_1_0.rpy:881
-translate english b43b0ee5:
-
-    # mara agace "Ou Elias range comme un porc. Ce qui est aussi possible."
-    mara agace "Or Elias puts his tools away like a slob. Also possible."
-
-# game/scenario/17_0_1_1_0.rpy:883
-translate english d01cbb62:
-
-    # noam reflexion "Tu viens de dire qu'il rangeait mieux que ça."
-    noam reflexion "You just said he was tidier than that."
-
-# game/scenario/17_0_1_1_0.rpy:885
-translate english 11776ad9:
-
-    # mara taquin "Je refuse que mes propres arguments soient utilisés contre moi."
-    mara taquin "I refuse to have my own arguments used against me."
-
-# game/scenario/17_0_1_1_0.rpy:887
-translate english fda0a47c:
-
-    # "Je remarque quand même une clé absente de son emplacement. Impossible de savoir depuis quand."
-    "I also notice a wrench missing from its slot. No way to tell how long it's been gone."
-
-# game/scenario/17_0_1_1_0.rpy:891
-translate english afffa08b:
-
-    # mara "Après toi."
-    mara "After you."
-
-# game/scenario/17_0_1_1_0.rpy:913
-translate english ebb13877:
-
-    # "Mara pose les outils sur le bureau pendant que je remonte sur la chaise."
-    "Mara sets the tools on my desk as I climb back onto the chair."
-
-# game/scenario/17_0_1_1_0.rpy:915
-translate english 18021ec4:
-
-    # mara neutre "Bouge pas. Je tiens la chaise."
-    mara neutre "Hold still. I'll steady the chair."
-
-# game/scenario/17_0_1_1_0.rpy:917
-translate english 4f24886f:
-
-    # noam "Je vais pas tomber."
-    noam "I'm not going to fall."
-
-# game/scenario/17_0_1_1_0.rpy:919
-translate english 798b9aa6:
-
-    # mara agace "C'est fou comme t'as besoin de contester absolument tout aujourd'hui."
-    mara agace "It's amazing how you have to argue about absolutely everything today."
-
-# game/scenario/17_0_1_1_0.rpy:921
-translate english 98aaa9a7:
-
-    # noam desaccord "C'est faux."
-    noam desaccord "That's not true."
-
-# game/scenario/17_0_1_1_0.rpy:923
-translate english 3831fb54:
-
-    # mara "Merci pour la démonstration."
-    mara "Thanks for proving my point."
-
-# game/scenario/17_0_1_1_0.rpy:925
-translate english 4ea6a802:
-
-    # "Je soupire et commence à dévisser la grille. Les deux premières vis viennent facilement. La troisième résiste davantage."
-    "I sigh and start unscrewing the grille. The first two screws come out easily. The third puts up more of a fight."
-
-# game/scenario/17_0_1_1_0.rpy:927
-translate english b4f5afce:
-
-    # noam reflexion "Celle-là est serrée à mort."
-    noam reflexion "This one's tightened like hell."
-
-# game/scenario/17_0_1_1_0.rpy:929
-translate english d966d53e:
-
-    # mara "Passe-moi ça."
-    mara "Give me that."
-
-# game/scenario/17_0_1_1_0.rpy:931
-translate english 2d46ac64:
-
-    # noam "Je peux le faire."
-    noam "I can do it."
-
-# game/scenario/17_0_1_1_0.rpy:933
-translate english ab6a63e1:
-
-    # mara colere "Noam."
-    mara colere "Noam."
-
-# game/scenario/17_0_1_1_0.rpy:935
-translate english b23b6844:
-
-    # "Je lui tends le tournevis. Elle force une seconde, grimace, puis la vis tourne enfin."
-    "I hand over the screwdriver. She strains for a second, grimaces, and finally the screw turns."
-
-# game/scenario/17_0_1_1_0.rpy:937
-translate english 6cb0d842:
-
-    # mara rire "Et voilà."
-    mara rire "There we go."
-
-# game/scenario/17_0_1_1_0.rpy:939
-translate english 9cf7b7e3:
-
-    # noam "Très impressionnant."
-    noam "Very impressive."
-
-# game/scenario/17_0_1_1_0.rpy:941
-translate english 32b076ab:
-
-    # mara taquin "Tu peux applaudir si tu veux."
-    mara taquin "You can applaud if you want."
-
-# game/scenario/17_0_1_1_0.rpy:943
-translate english cbbbff12:
-
-    # "La dernière vis tombe sur le bureau. Je retiens la grille avant qu'elle ne bascule."
-    "The last screw falls onto the desk. I catch the grille before it tips forward."
-
-# game/scenario/17_0_1_1_0.rpy:946
-translate english cd400545:
-
-    # "Quand je la retire, un souffle d'air froid nous frappe immédiatement au visage."
-    "When I remove it, a rush of cold air hits us both in the face."
-
-# game/scenario/17_0_1_1_0.rpy:948
-translate english 4cbb91c7:
-
-    # mara surpris "Ah ouais."
-    mara surpris "Holy shit."
-
-# game/scenario/17_0_1_1_0.rpy:950
-translate english 0ab8a84c:
-
-    # "J'éclaire l'intérieur avec la lampe. Je m'attendais à un conduit étroit, tout juste assez large pour laisser passer l'air. Ce n'est pas du tout ce qu'il y a derrière le mur."
-    "I shine the lamp inside. I'd expected a narrow duct, just wide enough for air to pass through. What lies behind the wall is nothing like that."
-
-# game/scenario/17_0_1_1_0.rpy:952
-translate english af97dcab:
-
-    # noam surpris "C'est énorme."
-    noam surpris "It's huge."
-
-# game/scenario/17_0_1_1_0.rpy:954
-translate english 9300fb47:
-
-    # mara taquin "Je vais être mature et ne rien dire."
-    mara taquin "I'm going to be mature and say nothing."
-
-# game/scenario/17_0_1_1_0.rpy:958
-translate english 165ff91b:
-
-    # mara "J'ai dit que j'allais rien dire. Pas que j'avais rien pensé."
-    mara "I said I wouldn't say it. Not that I didn't think it."
-
-# game/scenario/17_0_1_1_0.rpy:960
-translate english bca58a66:
-
-    # "Le passage fait presque la largeur de mes épaules et descend légèrement avant de partir sur la gauche. Les parois sont métalliques, renforcées par endroits, avec suffisamment d'espace pour qu'une personne puisse s'y déplacer en rampant."
-    "The passage is nearly as wide as my shoulders. It slopes gently downward before turning left. The walls are metal, reinforced in places, with enough room for someone to crawl through."
-
-# game/scenario/17_0_1_1_0.rpy:962
-translate english 086eb1ac:
-
-    # noam inquiet "C'est pas une simple ventilation."
-    noam inquiet "This isn't just an air vent."
-
-# game/scenario/17_0_1_1_0.rpy:964
-translate english j17_ventilation_mara_non:
-
-    # mara mefiant "Non." id j17_ventilation_mara_non
-    mara mefiant "No." id j17_ventilation_mara_non
-
-# game/scenario/17_0_1_1_0.rpy:966
-translate english cfd9809c:
-
-    # "Je passe la lampe sur le sol. Une fine couche de poussière recouvre la tôle, sauf à certains endroits où elle semble avoir été frottée."
-    "I sweep the lamp across the floor. A thin layer of dust covers the metal, except in a few places where something seems to have rubbed against it."
-
-# game/scenario/17_0_1_1_0.rpy:968
-translate english b13b8f8b:
-
-    # noam reflexion "Regarde."
-    noam reflexion "Look."
-
-# game/scenario/17_0_1_1_0.rpy:970
-translate english b8743efd:
-
-    # "Mara se penche."
-    "Mara leans closer."
-
-# game/scenario/17_0_1_1_0.rpy:972
-translate english dba4467b:
-
-    # mara mefiant "Ouais."
-    mara mefiant "Yeah."
-
-# game/scenario/17_0_1_1_0.rpy:974
-translate english 6fc2d0bf:
-
-    # noam "Ça ressemble à des traces."
-    noam "Those look like tracks."
-
-# game/scenario/17_0_1_1_0.rpy:976
-translate english ad2fa0e3:
-
-    # mara "Ça ressemble surtout à quelque chose qui a frotté là-dedans. Je vais éviter de décider tout de suite que c'était un humain."
-    mara "Looks more like something scraped its way through here. I'm not jumping straight to the conclusion that it was a person."
-
-# game/scenario/17_0_1_1_0.rpy:978
-translate english d24dc39c:
-
-    # mara mefiant "Tu vas quand même pas t'arrêter là."
-    mara mefiant "You're not really going to stop here, are you?"
-
-# game/scenario/17_0_1_1_0.rpy:980
-translate english a2bd5274:
-
-    # noam surpris "Tu veux que j'aille dedans ?"
-    noam surpris "You want me to go in there?"
-
-# game/scenario/17_0_1_1_0.rpy:982
-translate english 2bdf1578:
-
-    # mara taquin "Je veux savoir où ça mène. Et c'est toi qui as les épaules les moins larges."
-    mara taquin "I want to know where it goes. And you're the one with narrower shoulders."
-
-# game/scenario/17_0_1_1_0.rpy:984
-translate english 1e52ab44:
-
-    # noam hesitation "On devrait peut-être chercher Elias d'abord."
-    noam hesitation "Maybe we should find Elias first."
-
-# game/scenario/17_0_1_1_0.rpy:986
-translate english fd27e62e:
-
-    # mara agace "Et laisser à la chose qui se balade là-dedans le temps de disparaître ? Très bon plan."
-    mara agace "And give whatever's crawling around in there time to disappear? Brilliant plan."
-
-# game/scenario/17_0_1_1_0.rpy:988
-translate english 9b5702bc:
-
-    # noam "Tu viens avec moi ?"
-    noam "Are you coming with me?"
-
-# game/scenario/17_0_1_1_0.rpy:990
-translate english b2354291:
-
-    # mara "Quelqu'un doit surveiller l'ouverture. Et tenir la chaise si tu dois ressortir vite."
-    mara "Someone has to watch the opening. And hold the chair if you need to get back out in a hurry."
-
-# game/scenario/17_0_1_1_0.rpy:992
-translate english 55f9de59:
-
-    # noam doute "C'est pratique."
-    noam doute "Convenient."
-
-# game/scenario/17_0_1_1_0.rpy:994
-translate english e0a6469a:
-
-    # mara rire "Allez, Sherlock. Jusqu'au premier croisement. Tu regardes, tu reviens."
-    mara rire "Come on, Sherlock. Just to the first junction. Take a look, then come back."
-
-# game/scenario/17_0_1_1_0.rpy:996
-translate english b3cb159a:
-
-    # noam sourire "Et si je réponds plus, tu vas chercher Elias."
-    noam sourire "And if I stop answering, go get Elias."
-
-# game/scenario/17_0_1_1_0.rpy:998
-translate english af77b0c3:
-
-    # mara colere "C'est censé me rassurer ?"
-    mara colere "Is that supposed to reassure me?"
-
-# game/scenario/17_0_1_1_0.rpy:1002
-translate english c612cea7:
-
-    # "Je pose un genou sur le bureau. Mara ne cherche pas à me retenir. Elle rapproche même la lampe de l'ouverture."
-    "I put one knee on the desk. Mara doesn't try to stop me. She even holds the lamp closer to the opening."
-
-# game/scenario/17_0_1_1_0.rpy:1004
-translate english 2e6e27d2:
-
-    # mara colere "Une minute. Pas plus."
-    mara colere "One minute. No longer."
-
-# game/scenario/17_0_1_1_0.rpy:1006
-translate english 69433a4b:
-
-    # noam "Deux."
-    noam "Two."
-
-# game/scenario/17_0_1_1_0.rpy:1008
-translate english 18fc3a97:
-
-    # mara "Une minute trente."
-    mara "A minute and a half."
-
-# game/scenario/17_0_1_1_0.rpy:1012
-translate english c55016a5:
-
-    # mara "Et tu réponds quand je t'appelle."
-    mara "And answer when I call you."
-
-# game/scenario/17_0_1_1_0.rpy:1014
-translate english j17_ventilation_noam_oui:
-
-    # noam "Oui." id j17_ventilation_noam_oui
-    noam "Yes." id j17_ventilation_noam_oui
-
-# game/scenario/17_0_1_1_0.rpy:1016
-translate english 8e356675:
-
-    # mara colere "Je suis sérieuse."
-    mara colere "I'm serious."
-
-# game/scenario/17_0_1_1_0.rpy:1020
-translate english 874de94e:
-
-    # "Je prends la lampe et me glisse dans l'ouverture."
-    "I take the lamp and squeeze into the opening."
-
-# game/scenario/17_0_1_1_0.rpy:1035
-translate english 98a7e8fd:
-
-    # tuto "Explore quelques embranchements. La carte se construit au fil de tes choix et aucun détour ne peut te bloquer."
-    tuto "Explore a few branches. The map fills in as you go, and no wrong turn can leave you stuck."
-
-# game/scenario/17_0_1_1_0.rpy:1042
-translate english 7524b5f9:
-
-    # "Le métal est glacé sous mes mains. Je dois avancer sur les coudes pendant les premiers mètres, avec juste assez d'espace au-dessus de moi pour ne pas cogner la tête à chaque mouvement."
-    "The metal is freezing beneath my hands. I have to crawl on my elbows for the first few yards, with barely enough space overhead to keep from banging my head each time I move."
-
-# game/scenario/17_0_1_1_0.rpy:1044
-translate english j17_conduit_silence_noam_1:
-
-    # noam reflexion "..." id j17_conduit_silence_noam_1
-    noam reflexion "..." id j17_conduit_silence_noam_1
-
-# game/scenario/17_0_1_1_0.rpy:1046
-translate english ef1ac4d4:
-
-    # "Derrière, la lumière de ma chambre devient rapidement un simple rectangle pâle."
-    "Behind me, the light from my room quickly shrinks into a pale rectangle."
-
-# game/scenario/17_0_1_1_0.rpy:1048
-translate english 2b4e199d:
-
-    # mara "Noam ?"
-    mara "Noam?"
-
-# game/scenario/17_0_1_1_0.rpy:1050
-translate english 3494908c:
-
-    # noam "Je suis là."
-    noam "I'm here."
-
-# game/scenario/17_0_1_1_0.rpy:1052
-translate english 7e388f1a:
-
-    # mara "Je te vois déjà plus."
-    mara "I can't see you anymore."
-
-# game/scenario/17_0_1_1_0.rpy:1054
-translate english 3a21b5f7:
-
-    # noam "Moi non plus, je te vois plus."
-    noam "Can't see you either."
-
-# game/scenario/17_0_1_1_0.rpy:1056
-translate english 837f5226:
-
-    # mara "Très drôle."
-    mara "Very funny."
-
-# game/scenario/17_0_1_1_0.rpy:1058
-translate english 9e193ce7:
-
-    # "Le conduit tourne légèrement, puis s'élargit. Je peux presque me mettre à quatre pattes."
-    "The duct turns slightly, then widens. I can almost get onto my hands and knees."
-
-# game/scenario/17_0_1_1_0.rpy:1060
-translate english f31dc557:
-
-    # "Quelques mètres plus loin, une lumière faible traverse une grille sur ma droite."
-    "A few yards farther on, faint light shines through a grille to my right."
-
-# game/scenario/17_0_1_1_0.rpy:1062
-translate english 34379bde:
-
-    # noam inquiet "Attends..."
-    noam inquiet "Wait..."
-
-# game/scenario/17_0_1_1_0.rpy:1064
-translate english 12009943:
-
-    # "Je m'approche et coupe ma lampe."
-    "I crawl closer and switch off my lamp."
-
-# game/scenario/17_0_1_1_0.rpy:1066
-translate english 1ecc6099:
-
-    # "À travers les fentes, je reconnais une chambre. Pas la mienne. Le lit est placé de l'autre côté, et une veste sombre est posée sur une chaise."
-    "Through the slats, I recognize a bedroom. Not mine. The bed is on the other side, and a dark jacket hangs over a chair."
-
-# game/scenario/17_0_1_1_0.rpy:1068
-translate english 62df1d16:
-
-    # noam reflexion "Une autre chambre..."
-    noam reflexion "Another bedroom..."
-
-# game/scenario/17_0_1_1_0.rpy:1070
-translate english c77794af:
-
-    # "Je rallume ma lampe et continue."
-    "I switch the lamp back on and keep going."
-
-# game/scenario/17_0_1_1_0.rpy:1072
-translate english 65e80304:
-
-    # "Une deuxième grille apparaît quelques mètres plus loin. Puis une troisième."
-    "A second grille appears a few yards on. Then a third."
-
-# game/scenario/17_0_1_1_0.rpy:1074
-translate english 853956e2:
-
-    # "À chaque fois, le même principe : une ouverture vers une chambre différente."
-    "Each time, the same thing: an opening into a different bedroom."
-
-# game/scenario/17_0_1_1_0.rpy:1080
-translate english 8ae3fe15:
-
-    # noam "Le conduit passe derrière les chambres."
-    noam "The duct runs behind the bedrooms."
-
-# game/scenario/17_0_1_1_0.rpy:1082
-translate english cbb69ff6:
-
-    # mara "Toutes ?"
-    mara "All of them?"
-
-# game/scenario/17_0_1_1_0.rpy:1084
-translate english 362e37ec_1:
-
-    # noam "Je crois."
-    noam "I think so."
-
-# game/scenario/17_0_1_1_0.rpy:1086
-translate english a415cfc7:
-
-    # "Je continue malgré le délai qu'on s'était fixé. Les grilles reviennent à intervalles réguliers, exactement comme les portes du couloir des dortoirs."
-    "I keep going despite our time limit. The grilles appear at regular intervals, just like the doors along the dormitory corridor."
-
-# game/scenario/17_0_1_1_0.rpy:1088
-translate english 2bf52850:
-
-    # "Une, deux, trois..."
-    "One, two, three..."
-
-# game/scenario/17_0_1_1_0.rpy:1090
-translate english 4d19448b:
-
-    # "Je commence à compter."
-    "I start counting."
-
-# game/scenario/17_0_1_1_0.rpy:1092
-translate english f9a75b82:
-
-    # "Le passage ne sert pas seulement à distribuer l'air. Il longe tout le secteur. Et surtout, il est assez grand pour qu'une personne puisse aller d'une chambre à l'autre sans jamais mettre un pied dans le couloir."
-    "The passage isn't just carrying air. It runs the length of the entire sector. Worse, it's big enough for someone to move from room to room without ever setting foot in the corridor."
-
-# game/scenario/17_0_1_1_0.rpy:1094
-translate english 2730f187:
-
-    # "Je repense immédiatement aux vidéos. Kael dans ma chambre. Sa photo disparue. Le dessin de Juliette."
-    "My mind jumps straight to the recordings. Kael in my room. His missing photograph. Juliette's drawing."
-
-# game/scenario/17_0_1_1_0.rpy:1096
-translate english 76264c3c_14:
-
-    # noam panne "..."
-    noam panne "..."
-
-# game/scenario/17_0_1_1_0.rpy:1098
-translate english 800ae492:
-
-    # "Quelqu'un aurait pu entrer ici sans utiliser une seule porte."
-    "Someone could have entered without using a single door."
-
-# game/scenario/17_0_1_1_0.rpy:1100
-translate english c2b0c68e:
-
-    # "Je chasse la pensée avant d'aller plus loin. Ce n'est encore qu'une possibilité."
-    "I push the thought away before taking it any further. For now, it's only a possibility."
-
-# game/scenario/17_0_1_1_0.rpy:1102
-translate english a332a60f:
-
-    # mara "Noam, ça fait plus d'une minute trente !"
-    mara "Noam, it's been more than a minute and a half!"
-
-# game/scenario/17_0_1_1_0.rpy:1104
-translate english 6eae1029:
-
-    # noam "Encore trente secondes !"
-    noam "Thirty more seconds!"
-
-# game/scenario/17_0_1_1_0.rpy:1106
-translate english 1c9f63f2:
-
-    # mara "Tu négocies même quand t'es dans un mur ?!"
-    mara "You're bargaining even while you're inside a wall?!"
-
-# game/scenario/17_0_1_1_0.rpy:1108
-translate english 8125e690:
-
-    # "Je souris malgré moi et avance jusqu'au prochain embranchement."
-    "Despite myself, I smile and crawl toward the next junction."
-
-# game/scenario/17_0_1_1_0.rpy:1110
-translate english d35d3165:
-
-    # "Puis je m'arrête."
-    "Then I stop."
-
-# game/scenario/17_0_1_1_0.rpy:1112
-translate english ea91c9a5:
-
-    # "Le conduit ne suit plus simplement la ligne des chambres. Une dérivation part vers la droite."
-    "The duct no longer simply follows the row of bedrooms. A branch extends off to the right."
-
-# game/scenario/17_0_1_1_0.rpy:1114
-translate english f66d1b7c:
-
-    # noam reflexion "Ça, c'est pas normal."
-    noam reflexion "That shouldn't be there."
-
-# game/scenario/17_0_1_1_0.rpy:1116
-translate english 8d1c722f:
-
-    # "Je regarde derrière moi. Impossible de voir Mara."
-    "I look back. Mara is nowhere in sight."
-
-# game/scenario/17_0_1_1_0.rpy:1118
-translate english 5736109e:
-
-    # "Je devrais revenir."
-    "I should turn around."
-
-# game/scenario/17_0_1_1_0.rpy:1120
-translate english a5c39f55:
-
-    # "J'éclaire la dérivation. Elle est plus étroite, mais praticable. Au bout, à quelques mètres seulement, une nouvelle grille apparaît."
-    "I shine the lamp down the branch. It's narrower, but still passable. At the end, only a few yards away, there's another grille."
-
-# game/scenario/17_0_1_1_0.rpy:1122
-translate english 6c84db3c:
-
-    # "Je compte mentalement les ouvertures croisées jusque-là."
-    "I mentally count the openings I've passed so far."
-
-# game/scenario/17_0_1_1_0.rpy:1124
-translate english 021de39c:
-
-    # noam inquiet "... Douze."
-    noam inquiet "...Twelve."
-
-# game/scenario/17_0_1_1_0.rpy:1126
-translate english 56f33fc6:
-
-    # "Douze chambres."
-    "Twelve bedrooms."
-
-# game/scenario/17_0_1_1_0.rpy:1128
-translate english 5e91f8f4:
-
-    # "Et pourtant il y en a une treizième devant moi."
-    "And yet there's a thirteenth opening in front of me."
-
-# game/scenario/17_0_1_1_0.rpy:1130
-translate english 133453db:
-
-    # noam peur "Mara ?"
-    noam peur "Mara?"
-
-# game/scenario/17_0_1_1_0.rpy:1134
-translate english 94e27994:
-
-    # noam "Il y a autre chose."
-    noam "There's something else."
-
-# game/scenario/17_0_1_1_0.rpy:1136
-translate english b363026a:
-
-    # mara stress "Reviens."
-    mara stress "Come back."
-
-# game/scenario/17_0_1_1_0.rpy:1138
-translate english j17_conduit_attends:
-
-    # noam "Attends." id j17_conduit_attends
-    noam "Wait." id j17_conduit_attends
-
-# game/scenario/17_0_1_1_0.rpy:1140
-translate english 972c2fa7:
-
-    # mara colere "Noam, reviens maintenant."
-    mara colere "Noam, come back. Now."
-
-# game/scenario/17_0_1_1_0.rpy:1142
-translate english 0c18b412:
-
-    # "Je m'approche malgré tout."
-    "I move closer anyway."
-
-# game/scenario/17_0_1_1_0.rpy:1144
-translate english 961b0694:
-
-    # "La treizième grille donne sur une pièce plongée presque entièrement dans le noir. Je distingue des câbles, des conduits, des panneaux métalliques et quelque chose qui ressemble à un ancien support fixé au sol."
-    "The thirteenth grille opens onto a room almost entirely swallowed by darkness. I can make out cables, pipes, metal panels, and what looks like an old mounting bracket bolted to the floor."
-
-# game/scenario/17_0_1_1_0.rpy:1146
-translate english 0effc207:
-
-    # "Ce n'est pas une chambre."
-    "It's not a bedroom."
-
-# game/scenario/17_0_1_1_0.rpy:1148
-translate english b1d2a614:
-
-    # noam inquiet "Il y a une pièce derrière les dortoirs."
-    noam inquiet "There's a room behind the dormitory."
-
-# game/scenario/17_0_1_1_0.rpy:1150
-translate english c930f7c7:
-
-    # mara "Une quoi ?"
-    mara "A what?"
-
-# game/scenario/17_0_1_1_0.rpy:1152
-translate english 54faffd5:
-
-    # noam "Une pièce technique, je crois."
-    noam "Some kind of service room, I think."
-
-# game/scenario/17_0_1_1_0.rpy:1154
-translate english d7410dbc:
-
-    # "Je colle davantage mon visage contre la grille."
-    "I press my face closer to the grille."
-
-# game/scenario/17_0_1_1_0.rpy:1156
-translate english c5ab74bd:
-
-    # "La lumière de ma lampe glisse sur le sol de l'autre côté."
-    "The beam from my lamp slides across the floor on the other side."
-
-# game/scenario/17_0_1_1_0.rpy:1158
-translate english 82fc910c:
-
-    # "Quelque chose brille brièvement dans la poussière."
-    "Something glints briefly in the dust."
-
-# game/scenario/17_0_1_1_0.rpy:1160
-translate english j17_conduit_silence_noam_2:
-
-    # noam reflexion "..." id j17_conduit_silence_noam_2
-    noam reflexion "..." id j17_conduit_silence_noam_2
-
-# game/scenario/17_0_1_1_0.rpy:1162
-translate english cf465c29:
-
-    # "Une marque longue, fraîche, comme si un objet lourd avait été déplacé récemment."
-    "A long, fresh mark, as though a heavy object was recently dragged across the floor."
-
-# game/scenario/17_0_1_1_0.rpy:1169
-translate english c5395699:
-
-    # "Un frottement résonne derrière moi."
-    "A scraping sound echoes behind me."
-
-# game/scenario/17_0_1_1_0.rpy:1171
-translate english 484698d6:
-
-    # "Je me retourne si vite que mon épaule heurte la paroi."
-    "I spin around so fast my shoulder slams into the wall."
-
-# game/scenario/17_0_1_1_0.rpy:1173
-translate english 81a82b97:
-
-    # noam peur "Qui est là ?"
-    noam peur "Who's there?"
-
-# game/scenario/17_0_1_1_0.rpy:1175
-translate english f05db20b:
-
-    # "Ma lampe balaie le conduit."
-    "I sweep the lamp through the duct."
-
-# game/scenario/17_0_1_1_0.rpy:1177
-translate english c09788b4_5:
-
-    # "Rien."
-    "Nothing."
-
-# game/scenario/17_0_1_1_0.rpy:1179
-translate english 5415c840:
-
-    # mara "Noam ?!"
-    mara "Noam?!"
-
-# game/scenario/17_0_1_1_0.rpy:1181
-translate english 7b3aed2e:
-
-    # noam "Chut."
-    noam "Shh."
-
-# game/scenario/17_0_1_1_0.rpy:1183
-translate english 5a77e62c:
-
-    # mara "Pourquoi tu me dis chut ?!"
-    mara "Why are you shushing me?!"
-
-# game/scenario/17_0_1_1_0.rpy:1185
-translate english 56184a7b:
-
-    # "J'éclaire le sol."
-    "I shine the light at the floor."
-
-# game/scenario/17_0_1_1_0.rpy:1187
-translate english 7109f8fa:
-
-    # "Dans la poussière que je viens de traverser, une trace s'arrête à quelques mètres de moi."
-    "In the dust I crawled through just moments ago, a mark stops a few yards from me."
-
-# game/scenario/17_0_1_1_0.rpy:1189
-translate english 8225b146:
-
-    # "Pas une vieille marque."
-    "Not an old mark."
-
-# game/scenario/17_0_1_1_0.rpy:1191
-translate english 1d1b8f52:
-
-    # "Une traînée nette. Fraîche."
-    "A sharp streak. Fresh."
-
-# game/scenario/17_0_1_1_0.rpy:1194
-translate english d2f195ad:
-
-    # "Et elle n'était pas là quand je suis passé."
-    "And it wasn't there when I passed."
-
-# game/scenario/17_0_1_1_0.rpy:1196
-translate english 7c920b75:
-
-    # noam peur "... Mara."
-    noam peur "...Mara."
-
-# game/scenario/17_0_1_1_0.rpy:1198
-translate english 0b50cedc_3:
-
-    # mara "Quoi ?"
-    mara "What?"
-
-# game/scenario/17_0_1_1_0.rpy:1200
-translate english c44fc0c6:
-
-    # noam "Va chercher Elias."
-    noam "Go get Elias."
-
-# game/scenario/17_0_1_1_0.rpy:1202
-translate english 3c412a3d:
-
-    # mara stress "Pourquoi ?"
-    mara stress "Why?"
-
-# game/scenario/17_0_1_1_0.rpy:1205
-translate english 0652c335:
-
-    # "Quelque chose heurte doucement la tôle, beaucoup plus loin dans le conduit."
-    "Something bumps softly against the metal much farther down the duct."
-
-# game/scenario/17_0_1_1_0.rpy:1208
-translate english 6209f352:
-
-    # noam peur "Parce qu'il y a quelqu'un ici."
-    noam peur "Because someone's in here."
-
-
-# game/scenario/17_0_1_1_0.rpy:91
-translate english 5e61f539:
-
-    # sael "Oui."
-    sael "Yes."
-
-# game/scenario/17_0_1_1_0.rpy:142
-translate english 39accab6:
-
-    # noam hesitation "Oui."
-    noam hesitation "Yes."
-
-# game/scenario/17_0_1_1_0.rpy:357
-translate english ed2f68a9:
-
-    # kami "Non."
-    kami "No."
-
-# game/scenario/17_0_1_1_0.rpy:634
-translate english ba2077b9:
-
-    # mara "Je sais."
-    mara "I know."
-
-# game/scenario/17_0_1_1_0.rpy:801
+# game/scenario/17_0_1_1_0.rpy:898
 translate english d7f951d6:
 
     # noam "Mara..."
-    noam "Mara..."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:837
-translate english 06e71761:
+# game/scenario/17_0_1_1_0.rpy:902
+translate english cd503c0c:
 
-    # noam "Pourquoi ?"
-    noam "Why?"
+    # mara neutre "Je viens avec toi."
+    mara neutre ""
 
-# game/scenario/17_0_1_1_0.rpy:865
+# game/scenario/17_0_1_1_0.rpy:904
+translate english 3df951d9:
+
+    # noam "C'est pas nécessaire."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:906
+translate english 78d87b06:
+
+    # mara "Je sais. C'est pour ça que je viens."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:909
+translate english f3a6942c:
+
+    # "Elle me dépasse déjà dans le couloir."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:911
+translate english f96a324d:
+
+    # mara "Salle de maintenance ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:913
+translate english j17_maintenance_mara_oui:
+
+    # noam "Oui." id j17_maintenance_mara_oui
+    noam "" id j17_maintenance_mara_oui
+
+# game/scenario/17_0_1_1_0.rpy:915
+translate english 1ed350ce:
+
+    # mara taquin "Allez Sherlock. Montre-moi ton monstre dans les murs."
+    mara taquin ""
+
+# game/scenario/17_0_1_1_0.rpy:917
+translate english 0252427d:
+
+    # "Je lève les yeux au ciel, mais je la suis. Honnêtement, je suis presque soulagé de ne pas y aller seul."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:932
+translate english cf9604db:
+
+    # "On traverse le secteur principal sans croiser Elias. Mara jette un regard derrière elle une ou deux fois, moins légère qu'elle essaie de le faire croire."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:934
+translate english 30ae104f:
+
+    # mara neutre "Tu crois que ça a un rapport avec ce matin ?"
+    mara neutre ""
+
+# game/scenario/17_0_1_1_0.rpy:936
+translate english b06ca219:
+
+    # noam hesitation "J'en sais rien."
+    noam hesitation ""
+
+# game/scenario/17_0_1_1_0.rpy:938
+translate english 16168710:
+
+    # mara "Bonne réponse."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:940
 translate english 06e71761_1:
 
     # noam "Pourquoi ?"
-    noam "Why?"
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:889
+# game/scenario/17_0_1_1_0.rpy:943
+translate english 1d1654f3:
+
+    # mara mefiant "Parce que si tu m'avais sorti une théorie complète après avoir entendu deux bruits dans un mur, je t'aurais ramené à l'infirmerie."
+    mara mefiant ""
+
+# game/scenario/17_0_1_1_0.rpy:945
+translate english 8d5358b0:
+
+    # noam sourire "Rassurant."
+    noam sourire ""
+
+# game/scenario/17_0_1_1_0.rpy:947
+translate english e6eb85f3:
+
+    # mara taquin "Je prends soin de toi à ma manière."
+    mara taquin ""
+
+# game/scenario/17_0_1_1_0.rpy:961
+translate english 1212ed64:
+
+    # "La salle de maintenance est vide."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:963
+translate english 1c3cedc3:
+
+    # mara neutre "Elias est pas là."
+    mara neutre ""
+
+# game/scenario/17_0_1_1_0.rpy:965
+translate english 1e80e56f:
+
+    # noam "Il doit être encore avec les autres."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:969
+translate english 1899ac34:
+
+    # "Je me dirige vers le panneau d'outils pendant que Mara fouille les tiroirs."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:971
+translate english 9ef86fc4:
+
+    # noam reflexion "Tournevis plat... cruciforme..."
+    noam reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:973
+translate english b2a85897:
+
+    # mara "Prends les deux."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:975
+translate english 06e71761_2:
+
+    # noam "Pourquoi ?"
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:978
+translate english d1642f90:
+
+    # mara agace "Parce qu'on sait pas comment elle est fixée, ta plaque. Prends aussi un truc plat pour faire levier."
+    mara agace ""
+
+# game/scenario/17_0_1_1_0.rpy:980
+translate english 5c980169:
+
+    # "Je prends les deux. Elle récupère une petite lampe portative et une pince."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:984
+translate english 2ec615e2:
+
+    # mara mefiant "Tiens."
+    mara mefiant ""
+
+# game/scenario/17_0_1_1_0.rpy:986
+translate english j17_maintenance_noam_quoi:
+
+    # noam "Quoi ?" id j17_maintenance_noam_quoi
+    noam "" id j17_maintenance_noam_quoi
+
+# game/scenario/17_0_1_1_0.rpy:988
+translate english 16b1bbef:
+
+    # mara "Regarde le tiroir."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:990
+translate english 2b0e96c7:
+
+    # "Quelques outils sont posés de travers au fond, contrairement aux emplacements parfaitement dessinés sur la mousse."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:993
+translate english 5e27facc:
+
+    # noam "Quelqu'un s'en est servi."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:995
+translate english b43b0ee5:
+
+    # mara agace "Ou Elias range comme un porc. Ce qui est aussi possible."
+    mara agace ""
+
+# game/scenario/17_0_1_1_0.rpy:997
+translate english d01cbb62:
+
+    # noam reflexion "Tu viens de dire qu'il rangeait mieux que ça."
+    noam reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:1000
+translate english 6796af56:
+
+    # mara taquin "Ouais, bon. Il a peut-être rangé à l'arrache, cette fois."
+    mara taquin ""
+
+# game/scenario/17_0_1_1_0.rpy:1002
+translate english fda0a47c:
+
+    # "Je remarque quand même une clé absente de son emplacement. Impossible de savoir depuis quand."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1004
 translate english 5d33d7c9:
 
     # noam "On y va."
-    noam "Let's go."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:956
-translate english 0c521561:
+# game/scenario/17_0_1_1_0.rpy:1006
+translate english afffa08b:
 
-    # noam "Merci."
-    noam "Thanks."
+    # mara "Après toi."
+    mara ""
 
-# game/scenario/17_0_1_1_0.rpy:1000
-translate english 290dd969:
+# game/scenario/17_0_1_1_0.rpy:1031
+translate english ebb13877:
+
+    # "Mara pose les outils sur le bureau pendant que je remonte sur la chaise."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1033
+translate english 18021ec4:
+
+    # mara neutre "Bouge pas. Je tiens la chaise."
+    mara neutre ""
+
+# game/scenario/17_0_1_1_0.rpy:1035
+translate english 4f24886f:
+
+    # noam "Je vais pas tomber."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1037
+translate english 798b9aa6:
+
+    # mara agace "C'est fou comme t'as besoin de contester absolument tout aujourd'hui."
+    mara agace ""
+
+# game/scenario/17_0_1_1_0.rpy:1039
+translate english 98aaa9a7:
+
+    # noam desaccord "C'est faux."
+    noam desaccord ""
+
+# game/scenario/17_0_1_1_0.rpy:1041
+translate english 3831fb54:
+
+    # mara "Merci pour la démonstration."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1045
+translate english 79c10b08:
+
+    # "Je prends le tournevis plat et cherche un endroit où l'insérer. Mara se penche au-dessus de mon épaule."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1046
+translate english ebefc6d4:
+
+    # mara mefiant "Attends. Y a même pas de vis."
+    mara mefiant ""
+
+# game/scenario/17_0_1_1_0.rpy:1047
+translate english 6e0391da:
+
+    # noam "Je sais, c'est pour ça que j'essaie de trouver comment ça s'ouvre."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1048
+translate english cfc1bb57:
+
+    # mara "Passe-moi la plaque."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1049
+translate english 4228b429:
+
+    # noam desaccord "Comment ça, passe-moi..."
+    noam desaccord ""
+
+# game/scenario/17_0_1_1_0.rpy:1052
+translate english 0b521d8b:
+
+    # "Elle saisit le bord inférieur et tire franchement. La plaque se détache d'un coup avec un claquement sec. Je la rattrape avec elle."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1054
+translate english f040a63e:
+
+    # mara surpris "Oh."
+    mara surpris ""
+
+# game/scenario/17_0_1_1_0.rpy:1055
+translate english 5a899d3a:
+
+    # noam surpris "Mais attends... C'est des aimants ?"
+    noam surpris ""
+
+# game/scenario/17_0_1_1_0.rpy:1056
+translate english b3958e23:
+
+    # "Sur l'envers, quatre fixations aimantées dépassent du cadre. Mara approche la plaque du mur et elle se remet en place toute seule."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1057
+translate english 34516f6c:
+
+    # mara rire "On a traversé la station pour deux tournevis."
+    mara rire ""
+
+# game/scenario/17_0_1_1_0.rpy:1058
+translate english ad6cc457:
+
+    # noam fatigue "Je vais les garder. On sait jamais."
+    noam fatigue ""
+
+# game/scenario/17_0_1_1_0.rpy:1059
+translate english ac5143a2:
+
+    # mara "Ouais, garde au moins la lampe. Qu'on ait pas fait ça pour rien."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1062
+translate english 89d6ec05:
+
+    # "Je saisis de nouveau les bords et tire. Cette fois, la plaque vient sans difficulté, et un souffle d'air froid nous frappe au visage."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1066
+translate english 4cbb91c7:
+
+    # mara surpris "Ah ouais."
+    mara surpris ""
+
+# game/scenario/17_0_1_1_0.rpy:1067
+translate english ff942f12:
+
+    # "J'éclaire l'intérieur. De l'extérieur, l'ouverture a l'air petite, mais le passage s'élargit immédiatement derrière le mur."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1068
+translate english a7f21109:
+
+    # noam surpris "Regarde jusqu'au fond ! On pourrait presque se mettre à quatre pattes là-dedans."
+    noam surpris ""
+
+# game/scenario/17_0_1_1_0.rpy:1069
+translate english fb9b3047:
+
+    # mara reflexion "Même Tomas pourrait rentrer. Il faudrait juste qu'il arrive à passer les épaules à l'entrée."
+    mara reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:1070
+translate english 0360b599:
+
+    # noam "Et encore. Il y a largement la place une fois dedans."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1072
+translate english cd7cc743:
+
+    # mara mefiant "Pourquoi ils ont besoin d'un conduit aussi gros ?"
+    mara mefiant ""
+
+# game/scenario/17_0_1_1_0.rpy:1073
+translate english 163d5fb3:
+
+    # "Je dirige la lampe vers le premier virage. Je n'en vois pas le bout."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1076
+translate english cfd9809c:
+
+    # "Je passe la lampe sur le sol. Une fine couche de poussière recouvre la tôle, sauf à certains endroits où elle semble avoir été frottée."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1078
+translate english b13b8f8b:
+
+    # noam reflexion "Regarde."
+    noam reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:1080
+translate english b8743efd:
+
+    # "Mara se penche."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1083
+translate english dba4467b:
+
+    # mara mefiant "Ouais."
+    mara mefiant ""
+
+# game/scenario/17_0_1_1_0.rpy:1085
+translate english 6fc2d0bf:
+
+    # noam "Ça ressemble à des traces."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1087
+translate english ad2fa0e3:
+
+    # mara "Ça ressemble surtout à quelque chose qui a frotté là-dedans. Je vais éviter de décider tout de suite que c'était un humain."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1091
+translate english d24dc39c:
+
+    # mara mefiant "Tu vas quand même pas t'arrêter là."
+    mara mefiant ""
+
+# game/scenario/17_0_1_1_0.rpy:1093
+translate english a2bd5274:
+
+    # noam surpris "Tu veux que j'aille dedans ?"
+    noam surpris ""
+
+# game/scenario/17_0_1_1_0.rpy:1095
+translate english 37a0b94d:
+
+    # mara taquin "Je veux savoir où ça mène. Et comme c'est ta chambre, je te laisse l'honneur."
+    mara taquin ""
+
+# game/scenario/17_0_1_1_0.rpy:1097
+translate english 1e52ab44:
+
+    # noam hesitation "On devrait peut-être chercher Elias d'abord."
+    noam hesitation ""
+
+# game/scenario/17_0_1_1_0.rpy:1099
+translate english fd27e62e:
+
+    # mara agace "Et laisser à la chose qui se balade là-dedans le temps de disparaître ? Très bon plan."
+    mara agace ""
+
+# game/scenario/17_0_1_1_0.rpy:1102
+translate english 9b5702bc:
+
+    # noam "Tu viens avec moi ?"
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1105
+translate english b2354291:
+
+    # mara "Quelqu'un doit surveiller l'ouverture. Et tenir la chaise si tu dois ressortir vite."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1107
+translate english 55f9de59:
+
+    # noam doute "C'est pratique."
+    noam doute ""
+
+# game/scenario/17_0_1_1_0.rpy:1111
+translate english e0a6469a:
+
+    # mara rire "Allez, Sherlock. Jusqu'au premier croisement. Tu regardes, tu reviens."
+    mara rire ""
+
+# game/scenario/17_0_1_1_0.rpy:1113
+translate english b3cb159a:
+
+    # noam sourire "Et si je réponds plus, tu vas chercher Elias."
+    noam sourire ""
+
+# game/scenario/17_0_1_1_0.rpy:1115
+translate english af77b0c3:
+
+    # mara colere "C'est censé me rassurer ?"
+    mara colere ""
+
+# game/scenario/17_0_1_1_0.rpy:1117
+translate english 290dd969_1:
 
     # noam "Non."
-    noam "No."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:1018
+# game/scenario/17_0_1_1_0.rpy:1120
+translate english c612cea7:
+
+    # "Je pose un genou sur le bureau. Mara ne cherche pas à me retenir. Elle rapproche même la lampe de l'ouverture."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1122
+translate english 2e6e27d2:
+
+    # mara colere "Une minute. Pas plus."
+    mara colere ""
+
+# game/scenario/17_0_1_1_0.rpy:1124
+translate english 69433a4b:
+
+    # noam "Deux."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1126
+translate english 18fc3a97:
+
+    # mara "Une minute trente."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1128
+translate english fa451ded_1:
+
+    # noam "D'accord."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1131
+translate english c55016a5:
+
+    # mara "Et tu réponds quand je t'appelle."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1133
+translate english j17_ventilation_noam_oui:
+
+    # noam "Oui." id j17_ventilation_noam_oui
+    noam "" id j17_ventilation_noam_oui
+
+# game/scenario/17_0_1_1_0.rpy:1135
+translate english 8e356675:
+
+    # mara colere "Je suis sérieuse."
+    mara colere ""
+
+# game/scenario/17_0_1_1_0.rpy:1137
 translate english 9236b12f:
 
     # noam "Moi aussi."
-    noam "Me too."
+    noam ""
 
-# game/scenario/17_0_1_1_0.rpy:1076
+# game/scenario/17_0_1_1_0.rpy:1142
+translate english 874de94e:
+
+    # "Je prends la lampe et me glisse dans l'ouverture."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1165
+translate english 7524b5f9:
+
+    # "Le métal est glacé sous mes mains. Je dois avancer sur les coudes pendant les premiers mètres, avec juste assez d'espace au-dessus de moi pour ne pas cogner la tête à chaque mouvement."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1167
+translate english j17_conduit_silence_noam_1:
+
+    # noam reflexion "..." id j17_conduit_silence_noam_1
+    noam reflexion "" id j17_conduit_silence_noam_1
+
+# game/scenario/17_0_1_1_0.rpy:1169
+translate english ef1ac4d4:
+
+    # "Derrière, la lumière de ma chambre devient rapidement un simple rectangle pâle."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1171
+translate english 2b4e199d:
+
+    # mara "Noam ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1173
+translate english 3494908c:
+
+    # noam "Je suis là."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1176
+translate english 7e388f1a:
+
+    # mara "Je te vois déjà plus."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1178
+translate english 3a21b5f7:
+
+    # noam "Moi non plus, je te vois plus."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1180
+translate english 837f5226:
+
+    # mara "Très drôle."
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1182
+translate english 9e193ce7:
+
+    # "Le conduit tourne légèrement, puis s'élargit. Je peux presque me mettre à quatre pattes."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1185
+translate english f31dc557:
+
+    # "Quelques mètres plus loin, une lumière faible traverse une grille sur ma droite."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1187
+translate english 34379bde:
+
+    # noam inquiet "Attends..."
+    noam inquiet ""
+
+# game/scenario/17_0_1_1_0.rpy:1189
+translate english 12009943:
+
+    # "Je m'approche et coupe ma lampe."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1191
+translate english 1ecc6099:
+
+    # "À travers les fentes, je reconnais une chambre. Pas la mienne. Le lit est placé de l'autre côté, et une veste sombre est posée sur une chaise."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1193
+translate english 62df1d16:
+
+    # noam reflexion "Une autre chambre..."
+    noam reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:1195
+translate english c77794af:
+
+    # "Je rallume ma lampe et continue."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1197
+translate english 65e80304:
+
+    # "Une deuxième grille apparaît quelques mètres plus loin. Puis une troisième."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1199
+translate english 853956e2:
+
+    # "À chaque fois, le même principe : une ouverture vers une chambre différente."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1201
 translate english 8c2d05b1:
 
     # noam inquiet "Non..."
-    noam inquiet "No..."
+    noam inquiet ""
+
+# game/scenario/17_0_1_1_0.rpy:1203
+translate english 0b50cedc_1:
+
+    # mara "Quoi ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1205
+translate english 8ae3fe15:
+
+    # noam "Le conduit passe derrière les chambres."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1207
+translate english cbb69ff6:
+
+    # mara "Toutes ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1209
+translate english 362e37ec_1:
+
+    # noam "Je crois."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1212
+translate english a415cfc7:
+
+    # "Je continue malgré le délai qu'on s'était fixé. Les grilles reviennent à intervalles réguliers, exactement comme les portes du couloir des dortoirs."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1214
+translate english 2bf52850:
+
+    # "Une, deux, trois..."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1216
+translate english 4d19448b:
+
+    # "Je commence à compter."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1218
+translate english f9a75b82:
+
+    # "Le passage ne sert pas seulement à distribuer l'air. Il longe tout le secteur. Et surtout, il est assez grand pour qu'une personne puisse aller d'une chambre à l'autre sans jamais mettre un pied dans le couloir."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1222
+translate english 7145d157:
+
+    # "Je repense à mon dessin disparu, à la photo de Kael et à ma porte qui était pourtant verrouillée."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1224
+translate english 76264c3c_13:
+
+    # noam panne "..."
+    noam panne ""
+
+# game/scenario/17_0_1_1_0.rpy:1226
+translate english 800ae492:
+
+    # "Quelqu'un aurait pu entrer ici sans utiliser une seule porte."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1228
+translate english c2b0c68e:
+
+    # "Je chasse la pensée avant d'aller plus loin. Ce n'est encore qu'une possibilité."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1230
+translate english a332a60f:
+
+    # mara "Noam, ça fait plus d'une minute trente !"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1232
+translate english 6eae1029:
+
+    # noam "Encore trente secondes !"
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1234
+translate english 1c9f63f2:
+
+    # mara "Tu négocies même quand t'es dans un mur ?!"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1236
+translate english 8125e690:
+
+    # "Je souris malgré moi et avance jusqu'au prochain embranchement."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1239
+translate english d35d3165:
+
+    # "Puis je m'arrête."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1241
+translate english ea91c9a5:
+
+    # "Le conduit ne suit plus simplement la ligne des chambres. Une dérivation part vers la droite."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1243
+translate english f66d1b7c:
+
+    # noam reflexion "Ça, c'est pas normal."
+    noam reflexion ""
+
+# game/scenario/17_0_1_1_0.rpy:1245
+translate english 8d1c722f:
+
+    # "Je regarde derrière moi. Impossible de voir Mara."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1247
+translate english 5736109e:
+
+    # "Je devrais revenir."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1249
+translate english a5c39f55:
+
+    # "J'éclaire la dérivation. Elle est plus étroite, mais praticable. Au bout, à quelques mètres seulement, une nouvelle grille apparaît."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1251
+translate english 6c84db3c:
+
+    # "Je compte mentalement les ouvertures croisées jusque-là."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1253
+translate english 021de39c:
+
+    # noam inquiet "... Douze."
+    noam inquiet ""
+
+# game/scenario/17_0_1_1_0.rpy:1255
+translate english 56f33fc6:
+
+    # "Douze chambres."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1258
+translate english 5e91f8f4:
+
+    # "Et pourtant il y en a une treizième devant moi."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1260
+translate english 133453db:
+
+    # noam peur "Mara ?"
+    noam peur ""
+
+# game/scenario/17_0_1_1_0.rpy:1262
+translate english 0b50cedc_2:
+
+    # mara "Quoi ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1264
+translate english 94e27994:
+
+    # noam "Il y a autre chose."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1266
+translate english b363026a:
+
+    # mara stress "Reviens."
+    mara stress ""
+
+# game/scenario/17_0_1_1_0.rpy:1268
+translate english j17_conduit_attends:
+
+    # noam "Attends." id j17_conduit_attends
+    noam "" id j17_conduit_attends
+
+# game/scenario/17_0_1_1_0.rpy:1270
+translate english 972c2fa7:
+
+    # mara colere "Noam, reviens maintenant."
+    mara colere ""
+
+# game/scenario/17_0_1_1_0.rpy:1273
+translate english 0c18b412:
+
+    # "Je m'approche malgré tout."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1275
+translate english 961b0694:
+
+    # "La treizième grille donne sur une pièce plongée presque entièrement dans le noir. Je distingue des câbles, des conduits, des panneaux métalliques et quelque chose qui ressemble à un ancien support fixé au sol."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1277
+translate english 0effc207:
+
+    # "Ce n'est pas une chambre."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1279
+translate english b1d2a614:
+
+    # noam inquiet "Il y a une pièce derrière les dortoirs."
+    noam inquiet ""
+
+# game/scenario/17_0_1_1_0.rpy:1281
+translate english c930f7c7:
+
+    # mara "Une quoi ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1283
+translate english 54faffd5:
+
+    # noam "Une pièce technique, je crois."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1285
+translate english d7410dbc:
+
+    # "Je colle davantage mon visage contre la grille."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1287
+translate english c5ab74bd:
+
+    # "La lumière de ma lampe glisse sur le sol de l'autre côté."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1289
+translate english 82fc910c:
+
+    # "Quelque chose brille brièvement dans la poussière."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1291
+translate english j17_conduit_silence_noam_2:
+
+    # noam reflexion "..." id j17_conduit_silence_noam_2
+    noam reflexion "" id j17_conduit_silence_noam_2
+
+# game/scenario/17_0_1_1_0.rpy:1293
+translate english cf465c29:
+
+    # "Une marque longue, fraîche, comme si un objet lourd avait été déplacé récemment."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1302
+translate english c5395699:
+
+    # "Un frottement résonne derrière moi."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1304
+translate english 484698d6:
+
+    # "Je me retourne si vite que mon épaule heurte la paroi."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1306
+translate english 81a82b97:
+
+    # noam peur "Qui est là ?"
+    noam peur ""
+
+# game/scenario/17_0_1_1_0.rpy:1308
+translate english f05db20b:
+
+    # "Ma lampe balaie le conduit."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1310
+translate english c09788b4_3:
+
+    # "Rien."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1312
+translate english 5415c840:
+
+    # mara "Noam ?!"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1314
+translate english 7b3aed2e:
+
+    # noam "Chut."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1316
+translate english 5a77e62c:
+
+    # mara "Pourquoi tu me dis chut ?!"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1318
+translate english 56184a7b:
+
+    # "J'éclaire le sol."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1320
+translate english 7109f8fa:
+
+    # "Dans la poussière que je viens de traverser, une trace s'arrête à quelques mètres de moi."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1322
+translate english 8225b146:
+
+    # "Pas une vieille marque."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1324
+translate english 1d1b8f52:
+
+    # "Une traînée nette. Fraîche."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1327
+translate english d2f195ad:
+
+    # "Et elle n'était pas là quand je suis passé."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1329
+translate english 7c920b75:
+
+    # noam peur "... Mara."
+    noam peur ""
+
+# game/scenario/17_0_1_1_0.rpy:1331
+translate english 0b50cedc_3:
+
+    # mara "Quoi ?"
+    mara ""
+
+# game/scenario/17_0_1_1_0.rpy:1333
+translate english c44fc0c6:
+
+    # noam "Va chercher Elias."
+    noam ""
+
+# game/scenario/17_0_1_1_0.rpy:1335
+translate english 3c412a3d:
+
+    # mara stress "Pourquoi ?"
+    mara stress ""
+
+# game/scenario/17_0_1_1_0.rpy:1338
+translate english 0652c335:
+
+    # "Quelque chose heurte doucement la tôle, beaucoup plus loin dans le conduit."
+    ""
+
+# game/scenario/17_0_1_1_0.rpy:1341
+translate english 6209f352:
+
+    # noam peur "Parce qu'il y a quelqu'un ici."
+    noam peur ""
+

@@ -1,4 +1,10 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
+
+# game/scenario/0_rewrite.rpy:167
+translate english daf4fff8:
+
+    # think "..."
+    think ""
 
 # game/scenario/0_rewrite.rpy:168
 translate english 2fb0b933:
@@ -85,9 +91,9 @@ translate english 394ef36f:
     noam ""
 
 # game/scenario/0_rewrite.rpy:236
-translate english 74d389cf:
+translate english 6da061f5:
 
-    # "J'essaie de me rappeler mon réveil, la veille, la dernière personne à qui j'ai parlé... Impossible. Tout se mélange."
+    # "J'essaie de me rappeler mon réveil, la dernière personne à qui j'ai parlé... Impossible. Tout se mélange."
     ""
 
 # game/scenario/0_rewrite.rpy:237
@@ -277,9 +283,9 @@ translate english d0_inspect_vent_6debe872:
     noam ""
 
 # game/scenario/0_rewrite.rpy:537
-translate english d0_memory_noam_58de87c6:
+translate english d0_memory_noam_64dc03c4:
 
-    # noam reflexion "Je m'appelle Noam. Vingt-six ans. Je vis dans le district Harmonie, avec ma mère et ma petite sœur... Juliette."
+    # noam reflexion "Je m'appelle Noam. J'ai dix-neuf ans. Je vis dans le district Harmonie, avec ma mère et ma petite sœur... Juliette."
     noam reflexion ""
 
 # game/scenario/0_rewrite.rpy:539
@@ -600,16 +606,10 @@ translate english d0_memory_kami_d41c2405:
     # noam triste "D'habitude, en un éclair, tout est terminé."
     noam triste ""
 
-# game/scenario/0_rewrite.rpy:636
-translate english d0_memory_kami_9c0cd989:
-
-    # noam reflexion "C'est ainsi que nous vivons dans ce monde : le monde de Kami."
-    noam reflexion ""
-
 # game/scenario/0_rewrite.rpy:637
-translate english d0_memory_kami_1220d9cb:
+translate english d0_memory_kami_326dd564:
 
-    # think "Cela fait un an déjà. Un an qu'elle a pris le pouvoir de la manière la plus absolue."
+    # think "Ça fait déjà un an qu'elle a pris le pouvoir."
     think ""
 
 # game/scenario/0_rewrite.rpy:641
@@ -655,9 +655,9 @@ translate english d0_memory_kami_bd8f1b24:
     noam triste ""
 
 # game/scenario/0_rewrite.rpy:648
-translate english d0_memory_kami_0560e03a:
+translate english d0_memory_kami_a1bf803a:
 
-    # noam reflexion "Je crois qu'à force, les gens avaient fini par accepter tout ça comme quelque chose de normal. On naissait avec la guerre, on grandissait avec elle et, pour beaucoup, on mourait sans avoir connu autre chose."
+    # noam reflexion "À force, les gens trouvaient ça presque normal. Moi, j'avais connu que ça."
     noam reflexion ""
 
 # game/scenario/0_rewrite.rpy:653
@@ -697,9 +697,9 @@ translate english d0_memory_kami_bfef1318:
     noam reflexion ""
 
 # game/scenario/0_rewrite.rpy:659
-translate english d0_memory_kami_b3290567:
+translate english d0_memory_kami_abd40fda:
 
-    # noam colere "Avec une règle simple, froide et totalitaire : quiconque bafoue un Commandement est immédiatement éliminé."
+    # noam colere "C'est simple : si tu désobéis à un Commandement, elle te tue. Tout de suite."
     noam colere ""
 
 # game/scenario/0_rewrite.rpy:660
@@ -727,9 +727,9 @@ translate english d0_memory_kami_5d0f8c50:
     noam reflexion ""
 
 # game/scenario/0_rewrite.rpy:668
-translate english d0_memory_kami_bf7c274d:
+translate english d0_memory_kami_9b5c3858:
 
-    # noam triste "D'autres la détestent, car elle nous prive de la plus essentielle des libertés."
+    # noam triste "D'autres en peuvent plus qu'elle décide de tout."
     noam triste ""
 
 # game/scenario/0_rewrite.rpy:669
@@ -913,9 +913,9 @@ translate english d0_memory_conclave_088124d4:
     kami ""
 
 # game/scenario/0_rewrite.rpy:718
-translate english d0_memory_conclave_8631c358:
+translate english d0_memory_conclave_f44f7a73:
 
-    # kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Une proposition ne pourra être adoptée que si elle est votée à l'unanimité."
+    # kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Pour adopter une proposition, il faudra au moins un vote pour et aucun vote contre."
     kami ""
 
 # game/scenario/0_rewrite.rpy:720
@@ -949,9 +949,9 @@ translate english d0_memory_conclave_147f3099:
     kami ""
 
 # game/scenario/0_rewrite.rpy:727
-translate english d0_memory_conclave_b4fa9f8d:
+translate english d0_memory_conclave_e4dc816b:
 
-    # kami "La participation est obligatoire. Les districts assureront le transport et toute tentative d'évitement sera sanctionnée."
+    # kami "Rejoindre le Conclave et y rester est obligatoire. Les districts assureront le transport et toute tentative d'évitement sera sanctionnée."
     kami ""
 
 # game/scenario/0_rewrite.rpy:729
@@ -973,9 +973,9 @@ translate english d0_memory_conclave_8222f97f:
     noam reflexion ""
 
 # game/scenario/0_rewrite.rpy:733
-translate english d0_memory_conclave_33db4661:
+translate english d0_memory_conclave_db2cd91c:
 
-    # think "C'est la seule explication qui justifierait que je sois enfermé dans une sorte de caisse !"
+    # think "C'est pour ça qu'ils m'ont mis dans cette caisse ?"
     think ""
 
 # game/scenario/0_rewrite.rpy:734
@@ -1008,175 +1008,175 @@ translate english d0_memory_lysa_bd556ca6:
     # think "Lysa ! Oui, c'est ça. On nous avait conduits ensemble dans une salle, juste après l'annonce."
     think ""
 
-# game/scenario/0_rewrite.rpy:749
+# game/scenario/0_rewrite.rpy:752
 translate english d0_memory_lysa_2566c000:
 
     # "Deux caissons étaient disposés côte à côte. Lysa s'était arrêtée devant le sien, les bras croisés, sans avoir l'air particulièrement pressée d'y entrer."
     ""
 
-# game/scenario/0_rewrite.rpy:752
+# game/scenario/0_rewrite.rpy:755
 translate english d0_memory_lysa_69d1f5fe:
 
     # lysa "Attends... Tu veux dire qu'on doit entrer là-dedans ?"
     lysa ""
 
-# game/scenario/0_rewrite.rpy:753
+# game/scenario/0_rewrite.rpy:758
 translate english d0_memory_lysa_23a25ef1:
 
     # voix "Le transport est obligatoire. Vous serez endormis pendant le trajet."
     voix ""
 
-# game/scenario/0_rewrite.rpy:754
+# game/scenario/0_rewrite.rpy:759
 translate english d0_memory_lysa_24968ec3:
 
     # lysa "Génial. On ne sait même pas où on va, mais on doit se laisser enfermer et endormir sans poser de questions ?"
     lysa ""
 
-# game/scenario/0_rewrite.rpy:755
+# game/scenario/0_rewrite.rpy:760
 translate english d0_memory_lysa_63bc98f7:
 
     # "Elle se tourne vers moi, comme si elle attendait que je proteste à mon tour."
     ""
 
-# game/scenario/0_rewrite.rpy:759
+# game/scenario/0_rewrite.rpy:764
 translate english d0_memory_lysa_ef3cbd8d:
 
     # noam inquiet "Je suis d'accord avec toi. On pourrait au moins nous expliquer où on va et pourquoi il faut nous endormir."
     noam inquiet ""
 
-# game/scenario/0_rewrite.rpy:760
+# game/scenario/0_rewrite.rpy:765
 translate english d0_memory_lysa_e3c84249:
 
     # lysa "Merci ! Je commençais à croire que j'étais la seule à trouver ça complètement absurde."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:762
+# game/scenario/0_rewrite.rpy:767
 translate english d0_memory_lysa_d699b135:
 
     # noam reflexion "Ils ne prendraient pas le risque de nous faire du mal, si ? On vient d'être choisis pour Harmonie."
     noam reflexion ""
 
-# game/scenario/0_rewrite.rpy:763
+# game/scenario/0_rewrite.rpy:768
 translate english d0_memory_lysa_0e79e285:
 
     # lysa "Ah, parce que tu leur fais confiance, toi ? J'aimerais bien avoir ton optimisme."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:765
+# game/scenario/0_rewrite.rpy:770
 translate english d0_memory_lysa_9b7e7323:
 
     # noam sourire "Au moins, on n'aura pas à supporter les discussions des autres passagers pendant le trajet."
     noam sourire ""
 
-# game/scenario/0_rewrite.rpy:766
+# game/scenario/0_rewrite.rpy:771
 translate english d0_memory_lysa_310d83cf:
 
     # lysa "Très drôle. Tu me raconteras tes meilleures blagues quand on se réveillera... si on se réveille."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:768
+# game/scenario/0_rewrite.rpy:773
 translate english d0_memory_lysa_45c6111f:
 
     # noam reflexion "On ne peut pas au moins prévenir nos proches ?"
     noam reflexion ""
 
-# game/scenario/0_rewrite.rpy:769
+# game/scenario/0_rewrite.rpy:774
 translate english d0_memory_lysa_d0b3b143:
 
     # voix "Les notifications seront transmises aux familles. Veuillez vous installer."
     voix ""
 
-# game/scenario/0_rewrite.rpy:770
+# game/scenario/0_rewrite.rpy:775
 translate english d0_memory_lysa_76e94a84:
 
     # lysa "Des notifications... C'est toujours rassurant de savoir que notre famille recevra un message automatique pendant qu'on sera inconscients."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:771
+# game/scenario/0_rewrite.rpy:776
 translate english d0_memory_lysa_9b177712:
 
     # "Elle pousse un soupir, puis pose une main sur le rebord de son caisson."
     ""
 
-# game/scenario/0_rewrite.rpy:772
+# game/scenario/0_rewrite.rpy:777
 translate english d0_memory_lysa_963bdaed:
 
     # lysa "Bon... De toute façon, on n'a pas vraiment le choix, hein ?"
     lysa ""
 
-# game/scenario/0_rewrite.rpy:776
+# game/scenario/0_rewrite.rpy:781
 translate english d0_memory_lysa_82509b29:
 
     # noam sourire "On se retrouve à l'arrivée, alors. J'espère qu'on aura droit à une meilleure explication une fois sur place."
     noam sourire ""
 
-# game/scenario/0_rewrite.rpy:777
+# game/scenario/0_rewrite.rpy:782
 translate english d0_memory_lysa_e527a4d5:
 
     # lysa "Compte sur moi pour la réclamer."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:779
+# game/scenario/0_rewrite.rpy:784
 translate english d0_memory_lysa_d6d30684:
 
     # noam inquiet "T'es sûre que ça va aller ? T'as pas l'air très rassurée."
     noam inquiet ""
 
-# game/scenario/0_rewrite.rpy:780
+# game/scenario/0_rewrite.rpy:785
 translate english d0_memory_lysa_290fdaec:
 
     # lysa "Non, ça ne va pas. Mais je suppose que rester plantée là ne changera rien."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:782
+# game/scenario/0_rewrite.rpy:787
 translate english d0_memory_lysa_adcb7ceb:
 
     # noam reflexion "Tu as peut-être raison de te méfier. Je n'aime pas beaucoup la façon dont tout ça se passe."
     noam reflexion ""
 
-# game/scenario/0_rewrite.rpy:783
+# game/scenario/0_rewrite.rpy:788
 translate english d0_memory_lysa_e54cf821:
 
     # lysa "Alors garde ça en tête. Ça nous évitera peut-être de croire tout ce qu'on nous raconte."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:786
+# game/scenario/0_rewrite.rpy:791
 translate english d0_memory_lysa_a4b5e437:
 
     # "Je m'allonge à mon tour. Le plafond paraît soudain beaucoup plus proche, et j'entends Lysa s'installer dans le caisson voisin."
     ""
 
-# game/scenario/0_rewrite.rpy:787
+# game/scenario/0_rewrite.rpy:792
 translate english d0_memory_lysa_8c8cdea2:
 
     # lysa "Bon voyage... Euh, comment tu t'appelles, déjà ?"
     lysa ""
 
-# game/scenario/0_rewrite.rpy:788
+# game/scenario/0_rewrite.rpy:793
 translate english d0_memory_lysa_b0bec0f2:
 
     # noam "Noam. Et toi, c'est Lysa, c'est ça ?"
     noam ""
 
-# game/scenario/0_rewrite.rpy:789
+# game/scenario/0_rewrite.rpy:794
 translate english d0_memory_lysa_b08b5383:
 
     # lysa "Oui. Essaie de ne pas l'oublier d'ici notre arrivée."
     lysa ""
 
-# game/scenario/0_rewrite.rpy:790
+# game/scenario/0_rewrite.rpy:795
 translate english d0_memory_lysa_45a53c7b:
 
     # "Le couvercle commence à descendre au-dessus de moi. J'ai juste le temps d'entendre un déclic, puis la voix reprend."
     ""
 
-# game/scenario/0_rewrite.rpy:791
+# game/scenario/0_rewrite.rpy:796
 translate english d0_memory_lysa_1f72a97e:
 
     # voix "Début de la sédation."
     voix ""
 
-# game/scenario/0_rewrite.rpy:793
+# game/scenario/0_rewrite.rpy:798
 translate english d0_memory_lysa_a7307f6d:
 
     # think "C'est tout ? Je ne me rappelle vraiment de rien d'autre ?"
@@ -1184,27 +1184,27 @@ translate english d0_memory_lysa_a7307f6d:
 
 translate english strings:
 
-    # game/scenario/0_rewrite.rpy:757
+    # game/scenario/0_rewrite.rpy:762
     old "Lui donner raison"
     new ""
 
-    # game/scenario/0_rewrite.rpy:757
+    # game/scenario/0_rewrite.rpy:762
     old "Essayer de la rassurer"
     new ""
 
-    # game/scenario/0_rewrite.rpy:757
+    # game/scenario/0_rewrite.rpy:762
     old "En plaisanter"
     new ""
 
-    # game/scenario/0_rewrite.rpy:774
+    # game/scenario/0_rewrite.rpy:779
     old "« On se retrouve à l'arrivée. »"
     new ""
 
-    # game/scenario/0_rewrite.rpy:774
+    # game/scenario/0_rewrite.rpy:779
     old "« T'es sûre que ça va aller ? »"
     new ""
 
-    # game/scenario/0_rewrite.rpy:774
+    # game/scenario/0_rewrite.rpy:779
     old "« Tu as peut-être raison de te méfier. »"
     new ""
 

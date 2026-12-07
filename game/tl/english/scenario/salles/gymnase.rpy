@@ -1,896 +1,408 @@
-# TODO: Translation updated at 2026-08-06 18:52
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/salles/gymnase.rpy:59
+# game/scenario/salles/gymnase.rpy:60
 translate english gymnase1_douche_c89b7dfb:
 
     # "Les douches sont impeccables. Trop impeccables."
-    "The showers are spotless. Too spotless."
+    ""
 
-# game/scenario/salles/gymnase.rpy:60
+# game/scenario/salles/gymnase.rpy:61
 translate english gymnase1_douche_881a4b2e:
 
     # "Je lève les yeux et repère plusieurs caméras orientées vers les cabines."
-    "I look up and spot several cameras aimed at the stalls."
+    ""
 
-# game/scenario/salles/gymnase.rpy:61
+# game/scenario/salles/gymnase.rpy:62
 translate english gymnase1_douche_c283d3ab:
 
     # "Aucun angle mort. Et aucun brouilleur pour couper la surveillance."
-    "No blind spots. And no jammer to cut the surveillance feed."
+    ""
 
-# game/scenario/salles/gymnase.rpy:62
+# game/scenario/salles/gymnase.rpy:63
 translate english gymnase1_douche_acb742d3:
 
     # think "Qui irait se doucher là-dedans, à la vue de tous ?!"
-    think "Who would shower in there with everyone watching?!"
+    think ""
 
-# game/scenario/salles/gymnase.rpy:72
+# game/scenario/salles/gymnase.rpy:73
 translate english gymnase1_terrain_e8cd7c4e:
 
     # "Les lignes du terrain sont nettes, comme si personne ne les avait encore franchies."
-    "The court lines are pristine, like no one's ever crossed them."
+    ""
 
-# game/scenario/salles/gymnase.rpy:73
+# game/scenario/salles/gymnase.rpy:74
 translate english gymnase1_terrain_15e66783:
 
     # "Il y a assez de place pour courir, jouer ou simplement oublier les murs pendant quelques minutes."
-    "There's enough room to run, play, or just forget about the walls for a few minutes."
+    ""
 
-# game/scenario/salles/gymnase.rpy:74
+# game/scenario/salles/gymnase.rpy:75
 translate english gymnase1_terrain_ec0817e2:
 
     # think "Même la détente ressemble à une zone soigneusement délimitée."
-    think "Even relaxing comes with carefully marked boundaries."
+    think ""
 
-# game/scenario/salles/gymnase.rpy:93
+# game/scenario/salles/gymnase.rpy:94
 translate english GYM_BANC_INTERACT_28080bc1:
 
     # "Tu préfères garder ton énergie pour plus tard."
-    "You decide to save your energy for later."
+    ""
 
-# game/scenario/salles/gymnase.rpy:101
+# game/scenario/salles/gymnase.rpy:102
 translate english GYM_BANC_INTERACT_28080bc1_1:
 
     # "Tu préfères garder ton énergie pour plus tard."
-    "You decide to save your energy for later."
+    ""
 
-# game/scenario/salles/gymnase.rpy:106
+# game/scenario/salles/gymnase.rpy:107
 translate english GYM_SPORT_MINIGAME_68091b23:
 
     # "Tu t'installes sur le banc et tu commences l'entraînement."
-    "You sit down on the bench and start your workout."
+    ""
 
-# game/scenario/salles/gymnase.rpy:115
+# game/scenario/salles/gymnase.rpy:116
 translate english GYM_SPORT_MINIGAME_88630f3a:
 
     # "Tu termines ta séance, satisfait de tes progrès."
-    "You finish your session, satisfied with your progress."
+    ""
 
-# game/scenario/salles/gymnase.rpy:117
+# game/scenario/salles/gymnase.rpy:118
 translate english GYM_SPORT_MINIGAME_fb53e2ed:
 
     # "La série te casse le rythme, mais tu sauras mieux gérer la prochaine fois."
-    "The set throws off your rhythm, but you'll handle it better next time."
+    ""
 
-# game/scenario/salles/gymnase.rpy:125
+# game/scenario/salles/gymnase.rpy:126
 translate english GYM_PNC_TAPIS_3f5d1b96:
 
     # "Le tapis est encore tiède."
-    "The treadmill is still warm."
+    ""
 
-# game/scenario/salles/gymnase.rpy:126
+# game/scenario/salles/gymnase.rpy:127
 translate english GYM_PNC_TAPIS_7723a817:
 
     # "Quelqu'un a couru récemment."
-    "Someone was running here recently."
+    ""
 
-# game/scenario/salles/gymnase.rpy:127
+# game/scenario/salles/gymnase.rpy:128
 translate english GYM_PNC_TAPIS_d917d472:
 
     # "Les réglages sont simples."
-    "The controls are simple."
+    ""
 
-# game/scenario/salles/gymnase.rpy:128
+# game/scenario/salles/gymnase.rpy:129
 translate english GYM_PNC_TAPIS_5dc99b4b:
 
     # "Vitesse. Inclinaison. Temps."
-    "Speed. Incline. Time."
+    ""
 
-# game/scenario/salles/gymnase.rpy:129
+# game/scenario/salles/gymnase.rpy:130
 translate english GYM_PNC_TAPIS_f1bc114e:
 
     # think "Même ici, tout est calibré."
-    think "Even here, everything's calibrated."
+    think ""
 
-# game/scenario/salles/gymnase.rpy:134
+# game/scenario/salles/gymnase.rpy:135
 translate english GYM_PNC_POIDS_20fb21e9:
 
     # "Des poids libres."
-    "Free weights."
+    ""
 
-# game/scenario/salles/gymnase.rpy:135
+# game/scenario/salles/gymnase.rpy:136
 translate english GYM_PNC_POIDS_278dfe3b:
 
     # "Des barres."
-    "Bars."
+    ""
 
-# game/scenario/salles/gymnase.rpy:136
+# game/scenario/salles/gymnase.rpy:137
 translate english GYM_PNC_POIDS_9403f583:
 
     # "Des repères au sol comme dans une salle publique."
-    "Floor markings like you'd see in any public gym."
+    ""
 
-# game/scenario/salles/gymnase.rpy:137
+# game/scenario/salles/gymnase.rpy:138
 translate english GYM_PNC_POIDS_f7ce6240:
 
     # "Mais tout est trop propre."
-    "But everything's too clean."
+    ""
 
-# game/scenario/salles/gymnase.rpy:138
+# game/scenario/salles/gymnase.rpy:139
 translate english GYM_PNC_POIDS_e69e5e5c:
 
     # "Trop rangé."
-    "Too tidy."
+    ""
 
-# game/scenario/salles/gymnase.rpy:139
+# game/scenario/salles/gymnase.rpy:140
 translate english GYM_PNC_POIDS_cab5ceee:
 
     # think "On dirait un décor de pub."
-    think "It looks like something out of an ad."
+    think ""
 
-# game/scenario/salles/gymnase.rpy:159
-translate english decouverte_gymnase_b5f65f24:
+# game/scenario/salles/gymnase.rpy:158
+translate english decouverte_gymnase_b25666c0:
 
-    # think "Il y a aussi un gymnase."
-    think "There's a gym too."
+    # elias "Mais c’est quoi ce réglage à la con ?!"
+    elias ""
 
-# game/scenario/salles/gymnase.rpy:160
-translate english decouverte_gymnase_f9166ae8:
+# game/scenario/salles/gymnase.rpy:163
+translate english decouverte_gymnase_89ea16b4:
 
-    # think "Ils ont vraiment pensé à mettre de nombreuses salles différentes."
-    think "They really did think to include all kinds of different rooms."
-
-# game/scenario/salles/gymnase.rpy:166
-translate english decouverte_gymnase_d116d815:
-
-    # "Ça sent le caoutchouc."
-    "It smells like rubber."
-
-# game/scenario/salles/gymnase.rpy:167
-translate english decouverte_gymnase_b4da1e10:
-
-    # "Le produit de nettoyage aussi."
-    "And cleaning products."
-
-# game/scenario/salles/gymnase.rpy:168
-translate english decouverte_gymnase_45db62b5:
-
-    # "Comme partout dans les couloirs mais plus particulièrement là."
-    "Like everywhere else in the halls, only stronger in here."
+    # "Il y a de quoi courir, soulever des poids et s'entraîner. Près d'une machine, un garçon en plein bricolage lâche un juron assez sonore pour me faire sursauter."
+    ""
 
 # game/scenario/salles/gymnase.rpy:170
-translate english decouverte_gymnase_c18ba0cb:
+translate english decouverte_gymnase_2baaecdb:
 
-    # "Un terrain est marqué sur le sol."
-    "There's a court marked out on the floor."
+    # elias colere "Mais c'est pas possible ! J'ai juste demandé la vitesse minimum !"
+    elias colere ""
 
 # game/scenario/salles/gymnase.rpy:171
-translate english decouverte_gymnase_eabe5405:
+translate english decouverte_gymnase_9f37d6ee:
 
-    # "Il y a des tapis de courses, des machines et des poids parfaitement rangés."
-    "There are treadmills, machines, and weights, all perfectly lined up."
+    # noam sourire "Tout va bien ?"
+    noam sourire ""
+
+# game/scenario/salles/gymnase.rpy:172
+translate english decouverte_gymnase_e8db27de:
+
+    # elias surpris "Ouais, ouais. Enfin... je crois. Le tapis m'a fait une accélération de malade, j'ai failli me casser la gueule."
+    elias surpris ""
 
 # game/scenario/salles/gymnase.rpy:173
-translate english decouverte_gymnase_e5967b6d:
+translate english decouverte_gymnase_04de2fe2:
 
-    # "Et au fond…"
-    "And in the back..."
+    # noam taquin "Bon, au moins, tu sais qu'il peut aller vite."
+    noam taquin ""
 
 # game/scenario/salles/gymnase.rpy:174
-translate english decouverte_gymnase_da707ac4:
+translate english decouverte_gymnase_dbb16cae:
 
-    # "Un type est en train de s'entraîner."
-    "Some guy is working out."
+    # elias fatigue "Très drôle. Tu veux essayer pour voir ?"
+    elias fatigue ""
+
+# game/scenario/salles/gymnase.rpy:175
+translate english decouverte_gymnase_035e8654:
+
+    # noam sourire "Pourquoi pas ? Ça a pas l'air si compliqué."
+    noam sourire ""
+
+# game/scenario/salles/gymnase.rpy:176
+translate english decouverte_gymnase_bfd6ed1b:
+
+    # elias content "Attends, je vais te montrer. Je bosse sur des machines toute la journée, normalement je sais les régler."
+    elias content ""
+
+# game/scenario/salles/gymnase.rpy:177
+translate english decouverte_gymnase_64bc007c:
+
+    # noam reflexion "Tu travailles dans quoi ?"
+    noam reflexion ""
+
+# game/scenario/salles/gymnase.rpy:178
+translate english decouverte_gymnase_326ba749:
+
+    # elias neutre "La mécanique, surtout. Je viens de la Forge, à Axiome. Elias, au fait."
+    elias neutre ""
 
 # game/scenario/salles/gymnase.rpy:181
-translate english decouverte_gymnase_a63d3c8a:
+translate english decouverte_gymnase_dedd257a:
 
-    # "Il fait une série."
-    "He's in the middle of a set."
+    # noam sourire "Noam, d'Harmonie. Enchanté."
+    noam sourire ""
 
 # game/scenario/salles/gymnase.rpy:182
-translate english decouverte_gymnase_94606c86:
+translate english decouverte_gymnase_fcd62b1a:
 
-    # "Sans musique."
-    "No music."
-
-# game/scenario/salles/gymnase.rpy:183
-translate english decouverte_gymnase_6d3ac76c:
-
-    # "Sans parler."
-    "No talking."
+    # elias sourire "Pareil. Allez, monte dessus, je te règle ça."
+    elias sourire ""
 
 # game/scenario/salles/gymnase.rpy:184
-translate english decouverte_gymnase_12000470:
+translate english decouverte_gymnase_b3c2c34b:
 
-    # "Juste le bruit de sa respiration."
-    "Just the sound of his breathing."
+    # "Je pose les pieds sur le tapis. Elias manipule l'écran avec l'assurance de quelqu'un qui connaît parfaitement ce qu'il fait."
+    ""
 
 # game/scenario/salles/gymnase.rpy:185
-translate english decouverte_gymnase_b0ec5299:
+translate english decouverte_gymnase_c2680f1d:
 
-    # "Et du métal."
-    "And metal."
+    # noam hesitation "Dis, c'est normal qu'il y ait marqué « entraînement intensif » ?"
+    noam hesitation ""
 
-# game/scenario/salles/gymnase.rpy:187
-translate english decouverte_gymnase_765391ea:
+# game/scenario/salles/gymnase.rpy:186
+translate english decouverte_gymnase_3c62b2c4:
 
-    # noam hesitation "…"
-    noam hesitation "..."
-
-# game/scenario/salles/gymnase.rpy:188
-translate english decouverte_gymnase_d006a495:
-
-    # noam hesitation "Salut."
-    noam hesitation "Hey."
-
-# game/scenario/salles/gymnase.rpy:190
-translate english decouverte_gymnase_37e10405:
-
-    # "Il termine sa lancée."
-    "He finishes the rep."
+    # elias surpris "Quoi ? Non, attends, bouge pas, je vais..."
+    elias surpris ""
 
 # game/scenario/salles/gymnase.rpy:191
-translate english decouverte_gymnase_7d591557:
+translate english decouverte_gymnase_df3ba4e3:
 
-    # "Repose la barre doucement."
-    "Then gently sets the bar down."
+    # "Le tapis démarre beaucoup trop vite. Je m'agrippe à la barre."
+    ""
 
 # game/scenario/salles/gymnase.rpy:192
-translate english decouverte_gymnase_c7cb30e6:
+translate english decouverte_gymnase_a5ea094e:
 
-    # "Puis enfin, il me regarde."
-    "Finally, he looks at me."
+    # noam peur "ELIAS ! ARRÊTE CE TRUC !"
+    noam peur ""
+
+# game/scenario/salles/gymnase.rpy:193
+translate english decouverte_gymnase_5fe45d23:
+
+    # elias panique "PUTAIN, MAIS OÙ IL EST, LE BOUTON ?!"
+    elias panique ""
 
 # game/scenario/salles/gymnase.rpy:194
-translate english decouverte_gymnase_afacf775:
+translate english decouverte_gymnase_57b6a609:
 
-    # elias neutre "Salut."
-    elias neutre "Hey."
+    # "Il tape sur deux commandes sans succès, puis se penche sous la console. Je continue de courir sur place en essayant de ne pas me retrouver par terre."
+    ""
+
+# game/scenario/salles/gymnase.rpy:195
+translate english decouverte_gymnase_f8107ccb:
+
+    # noam desespoir "IL EST JUSTE DEVANT TOI, LE GROS BOUTON ROUGE !"
+    noam desespoir ""
 
 # game/scenario/salles/gymnase.rpy:196
-translate english decouverte_gymnase_c00e7247:
+translate english decouverte_gymnase_d2aca6b1:
 
-    # noam sourire "Je pensais être seul."
-    noam sourire "I thought I was alone."
+    # elias panique "AH, MERDE, OUAIS !"
+    elias panique ""
 
-# game/scenario/salles/gymnase.rpy:197
-translate english decouverte_gymnase_98fe9fa0:
+# game/scenario/salles/gymnase.rpy:201
+translate english decouverte_gymnase_71d206a6:
 
-    # noam sourire "Visiblement non."
-    noam sourire "Guess not."
-
-# game/scenario/salles/gymnase.rpy:199
-translate english decouverte_gymnase_beee2052:
-
-    # elias fatigue "J’aime le sport."
-    elias fatigue "I like working out."
-
-# game/scenario/salles/gymnase.rpy:200
-translate english decouverte_gymnase_89369ba2:
-
-    # elias fatigue "Ça m’empêche de trop cogiter sur ce qui peut merder."
-    elias fatigue "Keeps me from overthinking all the shit that could go wrong."
+    # "Le tapis s'arrête. Je manque de basculer en avant."
+    ""
 
 # game/scenario/salles/gymnase.rpy:202
-translate english decouverte_gymnase_08b4e482:
+translate english decouverte_gymnase_cc13eef4:
 
-    # noam taquin "Ouais... J'imagine que c'est devenu une habitude depuis un an."
-    noam taquin "Yeah... Guess that's become a habit over the past year."
+    # noam inquiet "T'aurais pu me tuer avec ton échauffement !"
+    noam inquiet ""
+
+# game/scenario/salles/gymnase.rpy:203
+translate english decouverte_gymnase_2e55fdcc:
+
+    # elias fatigue "Je sais, je sais ! Désolé, j'ai confondu les deux programmes. Je voulais juste te montrer comment ça marchait."
+    elias fatigue ""
 
 # game/scenario/salles/gymnase.rpy:204
-translate english decouverte_gymnase_e7f0005e:
+translate english decouverte_gymnase_afcc227e:
 
-    # "Il rit de façon courte."
-    "He lets out a short laugh."
+    # "Je descends en gardant une main sur la barre. Elias me regarde, visiblement plus inquiet que moi maintenant que le danger est passé."
+    ""
+
+# game/scenario/salles/gymnase.rpy:205
+translate english decouverte_gymnase_38cd0f83:
+
+    # elias fatigue "Tu t'es fait mal ? Sérieux, dis-moi. J'aurais dû vérifier les réglages avant de te faire monter."
+    elias fatigue ""
 
 # game/scenario/salles/gymnase.rpy:206
-translate english decouverte_gymnase_f433cf8d:
+translate english decouverte_gymnase_469c2ce8:
 
-    # elias neutre "Pas à cause d’elle."
-    elias neutre "Not because of her."
+    # noam neutre "Non, je crois que ça va. Mais on va peut-être éviter de recommencer."
+    noam neutre ""
 
 # game/scenario/salles/gymnase.rpy:207
-translate english decouverte_gymnase_937483d3:
+translate english decouverte_gymnase_60334e11:
 
-    # elias neutre "Avant, une balle ou une guerre, et c’était fini sans sommation."
-    elias neutre "Before, a bullet or a war could end you without warning."
+    # elias rire "Ouais. Bon. On va dire que c'était le programme spécial survie."
+    elias rire ""
 
 # game/scenario/salles/gymnase.rpy:208
-translate english decouverte_gymnase_f6cbe3d7:
+translate english decouverte_gymnase_8a5eda0f:
 
-    # elias neutre "Là au moins, on sait à quoi s’attendre."
-    elias neutre "At least now, we know what to expect."
+    # noam taquin "Ça tombe bien, on a déjà Kami pour s'occuper de notre survie."
+    noam taquin ""
 
 # game/scenario/salles/gymnase.rpy:209
-translate english decouverte_gymnase_19d1460c:
+translate english decouverte_gymnase_d2083ef7:
 
-    # elias raison "Faut juste respecter les règles quoi."
-    elias raison "You just gotta follow the rules, that's all."
+    # elias rire "Ah ouais, j'avais presque oublié notre gentille surveillante."
+    elias rire ""
 
 # game/scenario/salles/gymnase.rpy:211
-translate english decouverte_gymnase_c5b32bff:
+translate english decouverte_gymnase_212c8924:
 
-    # "Il marque une pause un instant."
-    "He pauses for a moment."
+    # "Il débranche la machine et colle dessus une petite étiquette de maintenance, récupérée dans un tiroir voisin."
+    ""
+
+# game/scenario/salles/gymnase.rpy:212
+translate english decouverte_gymnase_98feae50:
+
+    # noam reflexion "Tu sais quand même réparer ce genre de truc, d'habitude ?"
+    noam reflexion ""
 
 # game/scenario/salles/gymnase.rpy:213
-translate english decouverte_gymnase_5f0d8d6c:
+translate english decouverte_gymnase_d83f2675:
 
-    # elias jaloux "Est-ce qu'on vit moins bien qu'avant ?"
-    elias jaloux "Are we really worse off than before?"
+    # elias neutre "Ouais, quand je peux ouvrir le capot et voir ce qui déconne. Là, ils ont tout planqué derrière des menus à la con."
+    elias neutre ""
 
 # game/scenario/salles/gymnase.rpy:214
-translate english decouverte_gymnase_2a3882ed:
+translate english decouverte_gymnase_1aef4d2e:
 
-    # elias jaloux "Perso, j'ai pas la réponse."
-    elias jaloux "Me? I don't have an answer."
+    # noam sourire "Je te crois. Mais pour la prochaine démonstration, on fera des pompes."
+    noam sourire ""
 
 # game/scenario/salles/gymnase.rpy:215
-translate english decouverte_gymnase_a2992f01:
+translate english decouverte_gymnase_450b94dc:
 
-    # elias jaloux "Alors je fais le taf. Le reste, c'est que du bruit dont je ne m'occupe pas vraiment."
-    elias jaloux "So I do my job. The rest is just noise I don't really bother with."
+    # elias content "Ça, au moins, ça risque pas de tomber en panne."
+    elias content ""
 
-# game/scenario/salles/gymnase.rpy:218
-translate english decouverte_gymnase_bdadba15:
+# game/scenario/salles/gymnase.rpy:216
+translate english decouverte_gymnase_e1d2e48e:
 
-    # "Je ne sais pas vraiment quoi répondre."
-    "I don't really know what to say to that."
+    # noam taquin "À condition que tu me demandes pas d'en faire cent."
+    noam taquin ""
+
+# game/scenario/salles/gymnase.rpy:217
+translate english decouverte_gymnase_3fcb0418:
+
+    # elias rire "Je te promets rien."
+    elias rire ""
 
 # game/scenario/salles/gymnase.rpy:219
-translate english decouverte_gymnase_6690ec3b:
+translate english decouverte_gymnase_3a607cc9:
 
-    # "D'un côté, il touche juste. Le monde est plus paisible qu'autrefois."
-    "On one hand, he has a point. The world is more peaceful than it used to be."
+    # "Il me tend une bouteille d'eau et en prend une pour lui. Je bois quelques gorgées en reprenant mon souffle."
+    ""
 
 # game/scenario/salles/gymnase.rpy:220
-translate english decouverte_gymnase_0d65c340:
+translate english decouverte_gymnase_72f0a7e9:
 
-    # "Mais d'un autre, la moindre erreur entraine la mort."
-    "But on the other, one mistake can get you killed."
+    # elias neutre "Tu sais, ça fait du bien de faire autre chose que de penser à ce qui nous attend. Même si j'ai réussi à transformer cinq minutes de sport en catastrophe."
+    elias neutre ""
 
 # game/scenario/salles/gymnase.rpy:221
-translate english decouverte_gymnase_901f0e9a:
+translate english decouverte_gymnase_72af7c4a:
 
-    # "Pas une simple punition."
-    "Not just punished."
+    # noam sourire "On pourra dire qu'on a eu notre premier entraînement en conditions extrêmes."
+    noam sourire ""
 
 # game/scenario/salles/gymnase.rpy:222
-translate english decouverte_gymnase_3e70f61d:
+translate english decouverte_gymnase_aacfccef:
 
-    # "La mort quoi."
-    "Killed. That's it."
+    # elias rire "Voilà ! Et la prochaine fois, je touche plus aux tapis. Enfin... pas avant d'avoir lu la notice."
+    elias rire ""
 
-# game/scenario/salles/gymnase.rpy:224
-translate english decouverte_gymnase_6f577b90:
+# game/scenario/salles/gymnase.rpy:223
+translate english decouverte_gymnase_a8654101:
 
-    # noam reflexion "Au fait, je m'appelle Noam."
-    noam reflexion "By the way, I'm Noam."
-
-# game/scenario/salles/gymnase.rpy:225
-translate english decouverte_gymnase_e37a6ed5:
-
-    # noam reflexion "Je viens du district [codex_dialogue_link('harmonie', 'HARMONIE')]."
-    noam reflexion "I'm from the [codex_dialogue_link('harmonie', 'HARMONY')] district."
-
-# game/scenario/salles/gymnase.rpy:227
-translate english decouverte_gymnase_2eb84f48:
-
-    # "Il hoche la tête, comme si ça validait une info dans sa tête."
-    "He nods, like he's filing that information away in his head."
-
-# game/scenario/salles/gymnase.rpy:229
-translate english decouverte_gymnase_275a6414:
-
-    # elias neutre "Elias."
-    elias neutre "Elias."
-
-# game/scenario/salles/gymnase.rpy:230
-translate english decouverte_gymnase_826c349e:
-
-    # elias neutre "AXIOME. Quartier bas."
-    elias neutre "AXIOME. Lower district."
-
-# game/scenario/salles/gymnase.rpy:232
-translate english decouverte_gymnase_5c045c38:
-
-    # noam surpris "AXIOME…"
-    noam surpris "AXIOME..."
-
-# game/scenario/salles/gymnase.rpy:233
-translate english decouverte_gymnase_f33712ac:
-
-    # noam surpris "La Forge."
-    noam surpris "The Forge."
-
-# game/scenario/salles/gymnase.rpy:235
-translate english decouverte_gymnase_539480ac:
-
-    # elias content "Ouais."
-    elias content "Yeah."
-
-# game/scenario/salles/gymnase.rpy:236
-translate english decouverte_gymnase_6c74d1ec:
-
-    # elias content "C’est là qu’on fabrique presque tout ce que les autres utilisent."
-    elias content "That's where we make almost everything the other districts use."
-
-# game/scenario/salles/gymnase.rpy:238
-translate english decouverte_gymnase_ae3fef4f:
-
-    # "Il dit ça sans fierté particulière."
-    "He says it without any particular pride."
-
-# game/scenario/salles/gymnase.rpy:239
-translate english decouverte_gymnase_0a8b6894:
-
-    # "Mais il sait dans son timbre de voix que AXIOME est nécessaire à tout le monde."
-    "But you can hear it in his voice: he knows AXIOME is essential to everyone."
-
-# game/scenario/salles/gymnase.rpy:240
-translate english decouverte_gymnase_08db0892:
-
-    # "D'un autre côté, chacun des districts est nécessaire aux autres."
-    "Then again, every district is essential to the others."
-
-# game/scenario/salles/gymnase.rpy:241
-translate english decouverte_gymnase_5c7ff463:
-
-    # "C'est pour ça qu'ils ont été découpé ainsi. Pour empêcher les tensions et nous rendre tous dépendants des autres."
-    "That's why they were divided up that way. To prevent tensions and make us all dependent on one another."
-
-# game/scenario/salles/gymnase.rpy:243
-translate english decouverte_gymnase_13ff6bf4:
-
-    # noam reflexion "Tu t'entraînes pour quoi ?"
-    noam reflexion "What are you training for?"
-
-# game/scenario/salles/gymnase.rpy:245
-translate english decouverte_gymnase_15b79eff:
-
-    # elias rire "Pour dormir mieux."
-    elias rire "To sleep better."
-
-# game/scenario/salles/gymnase.rpy:246
-translate english decouverte_gymnase_46792234:
-
-    # elias rire "Une petite session avant 18h, ça serait pas de refus."
-    elias rire "Wouldn't mind squeezing in a quick session before 6."
-
-# game/scenario/salles/gymnase.rpy:247
-translate english decouverte_gymnase_bcb3ed1a:
-
-    # elias rire "J’espère qu’il y a des douches après."
-    elias rire "Hope they've got showers for afterward."
-
-# game/scenario/salles/gymnase.rpy:249
-translate english decouverte_gymnase_21c03661:
-
-    # noam rire "Ah."
-    noam rire "Oh."
-
-# game/scenario/salles/gymnase.rpy:250
-translate english decouverte_gymnase_4675f035:
-
-    # noam rire "La meilleure raison."
-    noam rire "Best reason there is."
-
-# game/scenario/salles/gymnase.rpy:254
-translate english decouverte_gymnase_37a0ae57:
-
-    # "Je m'approche du terrain."
-    "I walk over to the court."
-
-# game/scenario/salles/gymnase.rpy:255
-translate english decouverte_gymnase_5cc78a55:
-
-    # "Je regarde les repères au sol."
-    "I look at the markings on the floor."
-
-# game/scenario/salles/gymnase.rpy:256
-translate english decouverte_gymnase_e61729f1:
-
-    # "Ça me rappelle l'école."
-    "It reminds me of school."
-
-# game/scenario/salles/gymnase.rpy:257
-translate english decouverte_gymnase_cebc2709:
-
-    # "Ça me rappelle avant."
-    "It reminds me of before."
-
-# game/scenario/salles/gymnase.rpy:259
-translate english decouverte_gymnase_4e422a48:
-
-    # "Ça me rappelle qi'avant on était innocent et les problèmes nous passaient au dessus de la tête."
-    "It reminds me of when we were innocent, when problems just went right over our heads."
-
-# game/scenario/salles/gymnase.rpy:261
-translate english decouverte_gymnase_7d452783:
-
-    # elias ecoute "Tu fais du sport, toi ?"
-    elias ecoute "You work out?"
-
-# game/scenario/salles/gymnase.rpy:263
-translate english decouverte_gymnase_996e5f33:
-
-    # noam hesitation "Avant, oui j'en faisais parfois."
-    noam hesitation "I used to, yeah. Sometimes."
-
-# game/scenario/salles/gymnase.rpy:264
-translate english decouverte_gymnase_79a3a9d3:
-
-    # noam hesitation "Mais ça fait un moment que j'en ai pas fait …"
-    noam hesitation "But it's been a while since I last did..."
-
-# game/scenario/salles/gymnase.rpy:265
-translate english decouverte_gymnase_64eecb0c:
-
-    # noam hesitation "Je sais plus trop ce que je fais, honnêtement."
-    noam hesitation "Honestly, I barely remember what I'm doing anymore."
-
-# game/scenario/salles/gymnase.rpy:267
-translate english decouverte_gymnase_0b622393:
-
-    # elias fatigue "C’est pour ça que je continue."
-    elias fatigue "That's why I keep at it."
-
-# game/scenario/salles/gymnase.rpy:268
-translate english decouverte_gymnase_5b5cecb5:
-
-    # elias fatigue "Quand tout part en vrille, faut garder un repère."
-    elias fatigue "When everything goes to shit, you need something to hold on to."
-
-# game/scenario/salles/gymnase.rpy:269
-translate english decouverte_gymnase_33fc160e:
-
-    # elias neutre "C’est le principe."
-    elias neutre "That's the whole point."
-
-# game/scenario/salles/gymnase.rpy:273
-translate english decouverte_gymnase_a609ef20:
-
-    # noam taquin "Donc si je veux survivre ici…"
-    noam taquin "So if I want to survive in here..."
-
-# game/scenario/salles/gymnase.rpy:274
-translate english decouverte_gymnase_dd956d81:
-
-    # noam taquin "Je dois courir et soulever des trucs."
-    noam taquin "I need to run and lift stuff."
-
-# game/scenario/salles/gymnase.rpy:276
-translate english decouverte_gymnase_f1f87bba:
-
-    # elias content "Et bois de l’eau."
-    elias content "And drink water."
-
-# game/scenario/salles/gymnase.rpy:277
-translate english decouverte_gymnase_398d3110:
-
-    # elias content "Respire."
-    elias content "Breathe."
-
-# game/scenario/salles/gymnase.rpy:278
-translate english decouverte_gymnase_a0374866:
-
-    # elias content "Sinon t’auras des crampes, et bon courage."
-    elias content "Otherwise you'll cramp up, and good luck with that."
-
-# game/scenario/salles/gymnase.rpy:280
-translate english decouverte_gymnase_f79b8a70:
-
-    # noam sourire "Merci docteur."
-    noam sourire "Thanks, Doc."
-
-# game/scenario/salles/gymnase.rpy:282
-translate english decouverte_gymnase_dfdc4762:
-
-    # "Il souffle du nez."
-    "He snorts."
-
-# game/scenario/salles/gymnase.rpy:283
-translate english decouverte_gymnase_72f5dc9f:
-
-    # "Ça ressemble presque à un vrai rire."
-    "It almost sounds like a real laugh."
-
-# game/scenario/salles/gymnase.rpy:287
-translate english decouverte_gymnase_72b5cfef:
-
-    # elias ecoute "Tu sais ce qui est drôle ?"
-    elias ecoute "You know what's funny?"
-
-# game/scenario/salles/gymnase.rpy:288
-translate english decouverte_gymnase_c06dcea5:
-
-    # elias ecoute "Ils nous filent un gymnase."
-    elias ecoute "They give us a gym."
-
-# game/scenario/salles/gymnase.rpy:289
-translate english decouverte_gymnase_fac1a03d:
-
-    # elias ecoute "Comme si on était en colonie."
-    elias ecoute "Like we're at summer camp."
-
-# game/scenario/salles/gymnase.rpy:290
-translate english decouverte_gymnase_65457076:
-
-    # elias ecoute "On soit, c'est pas pour me déplaire. J'ai toujours voulu aller en colo."
-    elias ecoute "Honestly, I'm not complaining. I always wanted to go to summer camp."
-
-# game/scenario/salles/gymnase.rpy:292
-translate english decouverte_gymnase_717a64e6:
-
-    # noam reflexion "Ouais. Notre animateur est juste un peu plus cinglé que les autres."
-    noam reflexion "Yeah. Our camp counselor's just a little crazier than most."
-
-# game/scenario/salles/gymnase.rpy:294
-translate english decouverte_gymnase_2c7997db:
-
-    # elias neutre "Exactement."
-    elias neutre "Exactly."
-
-# game/scenario/salles/gymnase.rpy:296
-translate english decouverte_gymnase_1d621260:
-
-    # "Il regarde la machine de muscu."
-    "He looks at the weight machine."
-
-# game/scenario/salles/gymnase.rpy:297
-translate english decouverte_gymnase_39760830:
-
-    # "Puis les lignes au sol."
-    "Then at the lines on the floor."
-
-# game/scenario/salles/gymnase.rpy:298
-translate english decouverte_gymnase_9d1d0abd:
-
-    # "Puis moi."
-    "Then at me."
-
-# game/scenario/salles/gymnase.rpy:300
-translate english decouverte_gymnase_58f98e97:
-
-    # elias inquiet "Ces 30 jours, ça va pas être une partie de plaisir."
-    elias inquiet "These next 30 days aren't gonna be fun."
-
-# game/scenario/salles/gymnase.rpy:301
-translate english decouverte_gymnase_5e059166:
-
-    # elias inquiet "On va être sur le qui-vive tout le temps, pas seulement aux votes."
-    elias inquiet "We're gonna be on edge the whole time, not just during the votes."
-
-# game/scenario/salles/gymnase.rpy:302
-translate english decouverte_gymnase_183eabbb:
-
-    # elias inquiet "Fatigue, nerfs à vif… ça va peser."
-    elias inquiet "Exhaustion, frayed nerves... it's gonna take a toll."
-
-# game/scenario/salles/gymnase.rpy:304
-translate english decouverte_gymnase_735ceaa1:
-
-    # noam inquiet "Tu crois que le sport change quelque chose ?"
-    noam inquiet "You really think working out makes a difference?"
-
-# game/scenario/salles/gymnase.rpy:306
-translate english decouverte_gymnase_315627fd:
-
-    # elias neutre "Non. Pas forcément."
-    elias neutre "No. Not necessarily."
-
-# game/scenario/salles/gymnase.rpy:307
-translate english decouverte_gymnase_4b8d51e5:
-
-    # elias neutre "Mais ça permet au moins de se vider la tête."
-    elias neutre "But at least it helps clear your head."
-
-# game/scenario/salles/gymnase.rpy:311
-translate english decouverte_gymnase_7a9d6186:
-
-    # "Je regarde le tapis puis les poids."
-    "I look at the treadmill, then the weights."
-
-# game/scenario/salles/gymnase.rpy:313
-translate english decouverte_gymnase_31076be5:
-
-    # think "Ils ne me font pas spécialement envie."
-    think "Neither looks particularly appealing."
-
-# game/scenario/salles/gymnase.rpy:314
-translate english decouverte_gymnase_56312166:
-
-    # think "Rien que l'idée d'avoir des courbatures me freine déjà."
-    think "Just thinking about being sore is already putting me off."
-
-# game/scenario/salles/gymnase.rpy:316
-translate english decouverte_gymnase_325bd079:
-
-    # noam hesitation "Bon, allez fais moi une démo, Sensei !"
-    noam hesitation "Alright, come on. Give me a demo, Sensei!"
-
-# game/scenario/salles/gymnase.rpy:317
-translate english decouverte_gymnase_92874c22:
-
-    # noam hesitation "Histoire de faire semblant d'être normal dans ce monde chelou."
-    noam hesitation "Might as well pretend things are normal in this messed-up world."
-
-# game/scenario/salles/gymnase.rpy:319
-translate english decouverte_gymnase_a9679428:
-
-    # elias content "Ok."
-    elias content "Okay."
-
-# game/scenario/salles/gymnase.rpy:320
-translate english decouverte_gymnase_25f41142:
-
-    # elias content "Mais écoute bien."
-    elias content "But pay attention."
-
-# game/scenario/salles/gymnase.rpy:321
-translate english decouverte_gymnase_6e2f24dc:
-
-    # elias content "Sinon tu vas te péter quelque chose."
-    elias content "Otherwise you're gonna hurt yourself."
-
-# game/scenario/salles/gymnase.rpy:323
-translate english decouverte_gymnase_ecfc2ede:
-
-    # noam sourire "Promis."
-    noam sourire "Promise."
-
-# game/scenario/salles/gymnase.rpy:327
-translate english decouverte_gymnase_b808fa18:
-
-    # "Pendant quelques minutes…"
-    "For the next few minutes..."
-
-# game/scenario/salles/gymnase.rpy:328
-translate english decouverte_gymnase_dbb2d18b:
-
-    # "Il me montre les postures à adopter, le rythme de respiration à avoir."
-    "He shows me the right form and how to pace my breathing."
-
-# game/scenario/salles/gymnase.rpy:330
-translate english decouverte_gymnase_8904c643:
-
-    # "C'est bête."
-    "It's silly."
-
-# game/scenario/salles/gymnase.rpy:331
-translate english decouverte_gymnase_4d2f95ed:
-
-    # "C'est simple."
-    "It's simple."
-
-# game/scenario/salles/gymnase.rpy:332
-translate english decouverte_gymnase_a65f3a7a:
-
-    # "Et mine de rien, ça fait quand même du bien."
-    "And somehow, it actually feels pretty good."
-
-# game/scenario/salles/gymnase.rpy:336
-translate english decouverte_gymnase_edf8ab36:
-
-    # "Après une longue série d'exercices."
-    "After a long series of exercises."
-
-# game/scenario/salles/gymnase.rpy:338
-translate english decouverte_gymnase_ced82d0c:
-
-    # think "Je devrais aller voir ailleurs."
-    think "I should go check out somewhere else."
+    # "Je le quitte alors qu'il cherche déjà cette fameuse notice dans le tiroir. J'espère simplement que personne ne lui demandera une nouvelle démonstration avant qu'il l'ait trouvée."
+    ""
 
 translate english strings:
 
-    # game/scenario/salles/gymnase.rpy:88
+    # game/scenario/salles/gymnase.rpy:89
     old "Faire une session de sport ? ([events_left] évènement(s) sport restant(s))"
-    new "Work out? ([events_left] workout event(s) remaining)"
+    new ""
 
-    # game/scenario/salles/gymnase.rpy:96
+    # game/scenario/salles/gymnase.rpy:97
     old "Faire une session de sport ? (Tous les évènements sport ont été découverts)"
-    new "Work out? (All workout events have been discovered)"
-
-# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/salles/gymnase.rpy:201
-translate english decouverte_gymnase_f31a7702:
-
-    # elias fatigue "J'aime bien venir m'entraîner."
-    elias fatigue ""
-
-# game/scenario/salles/gymnase.rpy:202
-translate english decouverte_gymnase_604fbba4:
-
-    # elias fatigue "Ça m'évite de penser à toutes les merdes qui peuvent nous tomber dessus."
-    elias fatigue ""
-
-# game/scenario/salles/gymnase.rpy:209
-translate english decouverte_gymnase_c2a3481d:
-
-    # elias neutre "Avant, tu pouvais te prendre une balle n'importe quand. Une guerre, une embrouille..."
-    elias neutre ""
-
-# game/scenario/salles/gymnase.rpy:210
-translate english decouverte_gymnase_400b833c:
-
-    # elias neutre "Là, au moins, on sait ce qu'il faut pas faire."
-    elias neutre ""
-
-# game/scenario/salles/gymnase.rpy:217
-translate english decouverte_gymnase_47308da5:
-
-    # elias jaloux "Moi, je fais mon boulot et j'essaie de pas trop y penser."
-    elias jaloux ""
-
-# game/scenario/salles/gymnase.rpy:285
-translate english decouverte_gymnase_cdcfbba5:
-
-    # "Elias se penche sur le panneau d'une machine et appuie sur plusieurs touches."
-    "Elias leans over a machine's control panel and presses several buttons."
-
-# game/scenario/salles/gymnase.rpy:286
-translate english decouverte_gymnase_5da5f06f:
-
-    # elias content "Attends, je vais te montrer. Ça se règle facilement, ce truc."
-    elias content ""
-
-# game/scenario/salles/gymnase.rpy:287
-translate english decouverte_gymnase_8f49c1b5:
-
-    # "Le tapis roulant se met brusquement à accélérer. Elias se redresse d'un coup."
-    "The treadmill suddenly speeds up. Elias straightens with a start."
-
-# game/scenario/salles/gymnase.rpy:288
-translate english decouverte_gymnase_78593880:
-
-    # elias panique "Oh, merde ! Non, c'est pas ça !"
-    elias panique ""
-
-# game/scenario/salles/gymnase.rpy:289
-translate english decouverte_gymnase_d6d01541:
-
-    # noam surpris "Euh... Elias ?!"
-    noam surpris ""
-
-# game/scenario/salles/gymnase.rpy:290
-translate english decouverte_gymnase_c5dcb263:
-
-    # "Il appuie sur une touche. Rien. Il trouve enfin le bouton d'arrêt et le tapis ralentit."
-    "He presses a button. Nothing. At last, he finds the stop button, and the belt slows down."
-
-# game/scenario/salles/gymnase.rpy:291
-translate english decouverte_gymnase_9794d402:
-
-    # elias gene "Putain... Je voulais juste régler la vitesse."
-    elias gene ""
-
-# game/scenario/salles/gymnase.rpy:292
-translate english decouverte_gymnase_a5b66579:
-
-    # noam taquin "T'es sûr que tu connais la machine ?"
-    noam taquin ""
-
-# game/scenario/salles/gymnase.rpy:293
-translate english decouverte_gymnase_7b3bcfc5:
-
-    # elias rire "Maintenant, oui. Je sais surtout quel bouton pas toucher."
-    elias rire ""
-
-# game/scenario/salles/gymnase.rpy:294
-translate english decouverte_gymnase_b563aa8d:
-
-    # "Je me mets à rire. Elias aussi, après une seconde."
-    "I burst out laughing. After a second, Elias joins in."
+    new ""
 

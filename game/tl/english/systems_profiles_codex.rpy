@@ -1,56 +1,100 @@
-﻿# TODO: Translation updated at 2026-08-23 12:01
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
-    # game/systems_profiles_codex.rpy:446
+    # game/systems_profiles_codex.rpy:463
     old "TERMINÉ"
-    new "COMPLETED"
+    new ""
 
-    # game/systems_profiles_codex.rpy:446
+    # game/systems_profiles_codex.rpy:463
     old "TERMINÉS"
-    new "COMPLETED"
+    new ""
 
-    # game/systems_profiles_codex.rpy:447
+    # game/systems_profiles_codex.rpy:464
     old "DISPONIBLE"
-    new "AVAILABLE"
+    new ""
 
-    # game/systems_profiles_codex.rpy:447
+    # game/systems_profiles_codex.rpy:464
     old "DISPONIBLES"
-    new "AVAILABLE"
+    new ""
 
-    # game/systems_profiles_codex.rpy:540
+    # game/systems_profiles_codex.rpy:477
+    old "KAMI.CORE // DOSSIERS DES REPRÉSENTANTS"
+    new ""
+
+    # game/systems_profiles_codex.rpy:557
     old "PRÉNOM"
-    new "FIRST NAME"
+    new ""
 
-    # game/systems_profiles_codex.rpy:541
+    # game/systems_profiles_codex.rpy:558
     old "ÂGE"
-    new "AGE"
+    new ""
 
-    # game/systems_profiles_codex.rpy:545
+    # game/systems_profiles_codex.rpy:558
+    old "{} ANS"
+    new ""
+
+    # game/systems_profiles_codex.rpy:562
     old "TAILLE"
-    new "HEIGHT"
+    new ""
 
-    # game/systems_profiles_codex.rpy:546
+    # game/systems_profiles_codex.rpy:563
     old "TOUR DE POITRINE"
-    new "CHEST"
+    new ""
 
-    # game/systems_profiles_codex.rpy:550
+    # game/systems_profiles_codex.rpy:567
     old "DISTRICT"
-    new "DISTRICT"
-
-    # game/systems_profiles_codex.rpy:551
-    old "ANNIVERSAIRE"
-    new "BIRTHDAY"
+    new ""
 
     # game/systems_profiles_codex.rpy:568
+    old "ANNIVERSAIRE"
+    new ""
+
+    # game/systems_profiles_codex.rpy:585
     old "LIEN // TEMPS LIBRES"
-    new "BOND // FREE TIME"
+    new ""
 
-    # game/systems_profiles_codex.rpy:580
+    # game/systems_profiles_codex.rpy:597
     old "AUCUN TEMPS LIBRE ASSOCIÉ"
-    new "NO ASSOCIATED FREE-TIME EVENTS"
+    new ""
 
-    # game/systems_profiles_codex.rpy:582
+    # game/systems_profiles_codex.rpy:599
     old "TENUES & ACCESSOIRES"
-    new "OUTFITS & ACCESSORIES"
+    new ""
+
+    # game/systems_profiles_codex.rpy:962
+    old "GARDE-ROBE"
+    new ""
+
+    # game/systems_profiles_codex.rpy:963
+    old "Les choix équipés sont sauvegardés de façon permanente et appliqués aux sprites en jeu."
+    new ""
+
+    # game/systems_profiles_codex.rpy:985
+    old "TENUES"
+    new ""
+
+    # game/systems_profiles_codex.rpy:1009
+    old "VERROUILLÉE — disponible dans la Boutique"
+    new ""
+
+    # game/systems_profiles_codex.rpy:1011
+    old "ÉQUIPÉE"
+    new ""
+
+    # game/systems_profiles_codex.rpy:1013
+    old "ÉQUIPER"
+    new ""
+
+    # game/systems_profiles_codex.rpy:1021
+    old "ACCESSOIRES"
+    new ""
+
+    # game/systems_profiles_codex.rpy:1046
+    old "VERROUILLÉ — disponible dans la Boutique"
+    new ""
+
+    # game/systems_profiles_codex.rpy:1076
+    old "Codes promo"
+    new ""
 

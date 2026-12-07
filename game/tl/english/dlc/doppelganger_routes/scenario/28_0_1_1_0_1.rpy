@@ -1,2104 +1,2458 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:184
-translate english cc6561e9:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:191
+translate english 85304d19:
 
-    # "Je me réveille en pensant encore à Tomas. Hier, j'ai passé ma journée à fouiller ses papiers. Au final, j'ai surtout découvert qu'il avait encore beaucoup de questions."
+    # "Je passe la main à côté de l'oreiller. Rien. Ma tablette a glissé sous le lit pendant la nuit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:185
-translate english 6bef1952:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:192
+translate english 41b068fc:
 
-    # "Une notification apparaît sur ma tablette : livraison du jour 28."
+    # "Elle affiche toujours les photos des affaires de Tomas. J'ai dû m'endormir dessus."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:186
-translate english 8702262c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:193
+translate english 21f5de74:
 
-    # noam fatigue "Ah oui... Les caisses."
+    # "Au milieu des notifications, il y a encore son dernier message. « Merci pour tout à l'heure. On se voit demain. »"
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:194
+translate english 7d355710:
+
+    # noam fatigue "Ouais..."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:187
-translate english e32ae1f5:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:195
+translate english 79465472:
 
-    # "Je regarde une dernière fois les photos de Keyper, puis je m'habille."
+    # "Je ferme la conversation. Une alerte apparaît : livraison du jour 28."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:188
-translate english 64e49982:
-
-    # think "Aujourd'hui, il faut que je comprenne ce qui s'est passé dans cette chambre."
-    think ""
-
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:196
-translate english 8e56fa61:
+translate english aacccb21:
 
-    # "Près du sas de livraison, Elias et Elen chargent des caisses sur un chariot. Goumi attend derrière eux."
+    # noam reflexion "Les caisses. J'avais complètement oublié."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:197
+translate english 3cd735df:
+
+    # "Je m'habille et regarde une dernière fois la photo de la grille dans la chambre d'Elen. Hier, je l'ai fixée pendant dix minutes sans comprendre ce qui me dérangeait."
     ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:198
-translate english 24a0fbb7:
+translate english c0de3565:
 
-    # elias fatigue "Attends, Elen, pas celle-là."
-    elias fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:199
-translate english da3bf1ae:
-
-    # elen neutre "Pourquoi ?"
-    elen neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:200
-translate english 86ed40ac:
-
-    # elias raison "Elle est plus lourde."
-    elias raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:201
-translate english eb5d674a:
-
-    # "La caisse cogne contre le chariot. Elen la retient de justesse."
+    # "On était tous tellement occupés à regarder cette foutue porte."
     ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:202
-translate english 70f050cd:
-
-    # elen peur "Oh ! Merde !"
-    elen peur ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:203
-translate english 90af76df:
-
-    # noam surpris "Ça va ?"
-    noam surpris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:204
-translate english 56394454:
-
-    # elen fatigue "Ouais. C'est rien."
-    elen fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:206
-translate english e4cc3857:
+translate english dd3a6fb7:
 
-    # lysa blase "C'est la deuxième en cinq minutes."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:207
-translate english 4d8ccaf3:
-
-    # elen colere "Lysa !"
-    elen colere ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:208
-translate english c5631303:
-
-    # lysa neutre "Quoi ? Je compte."
-    lysa neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:209
-translate english 27301617:
-
-    # "Je les aide à remettre la caisse en place."
+    # "Près du sas, Elias et Elen empilent des caisses. Goumi attend avec le chariot, parfaitement immobile. Évidemment, lui n'a aucun problème à faire comme si tout allait bien."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:210
-translate english 28d35622:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:208
+translate english 47d2c58a:
 
-    # noam reflexion "Kami a toujours pas arrêté les livraisons ?"
-    noam reflexion ""
+    # elias fatigue "Hé ! Pas celle-là, elle est lourde !"
+    elias fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:210
+translate english 8a6db1b5:
+
+    # "Elen soulève la caisse et manque de la lâcher. Elias la retient par un coin."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:211
+translate english efd0f7c4:
+
+    # elen peur "Putain ! Pardon..."
+    elen peur ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:212
-translate english 5780ecc0:
+translate english 4df1a665:
 
-    # elias fatigue "Non. C'est pareil que d'habitude. Infirmerie, cafétéria, maintenance."
+    # elias fatigue "Mais dis-le si t'arrives pas à la porter !"
     elias fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:213
-translate english a6a7a78a:
+translate english ac074ef5:
 
-    # elen triste "Elle fait vraiment comme si rien s'était passé."
-    elen triste ""
+    # elen colere "J'y arrive ! J'ai juste glissé."
+    elen colere ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:214
-translate english bfc219b5:
+translate english 9811594c:
 
-    # noam neutre "Tu veux qu'on termine sans toi ?"
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:215
-translate english e31da525:
-
-    # elen fatigue "Non. J'ai besoin de faire quelque chose. Si je reste seule, je vais encore penser à Tomas."
-    elen fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:217
-translate english 3276a14d_1:
-
-    # lysa inquiet "Elen..."
-    lysa inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:218
-translate english cb308866:
-
-    # elen neutre "Ça va. Enfin, non, mais j'ai pas envie d'en parler pour l'instant."
-    elen neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:219
-translate english d6659a37:
-
-    # noam raison "OK. On termine les caisses."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:220
-translate english 135194f9:
-
-    # "Une fois le chargement fini, Elias repart avec Goumi et Elen. Lysa me rejoint."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:221
-translate english 69ab1b93:
-
-    # lysa reflexion "Tu vas à l'infirmerie ?"
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:222
-translate english ff9e7fd0:
-
-    # noam neutre "Ouais. Je veux voir si Iris a avancé."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:223
-translate english 05426797:
-
-    # lysa raison "Je viens."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:231
-translate english 2f7a6f15:
-
-    # "Iris est penchée sur ses résultats. Elle a l'air de ne pas avoir dormi."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:233
-translate english e4e6b6f3:
-
-    # iris fatigue "Si vous venez demander si j'ai trouvé la cause du décès, je vais mettre une affiche sur la porte."
-    iris fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:234
-translate english 64d95b98:
-
-    # noam taquin "Avec juste « non » écrit dessus ?"
-    noam taquin ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:235
-translate english f29f4981:
-
-    # iris blase "Exactement."
-    iris blase ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:236
-translate english eee49b32:
-
-    # lysa reflexion "T'as quand même une piste ?"
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:237
-translate english 686d76dc:
-
-    # iris raison "Une intoxication est possible. On s'est trop concentrés sur les somnifères."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:238
-translate english de3d4445:
-
-    # noam reflexion "Tu crois qu'il a rien pris ?"
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:239
-translate english ccfff807:
-
-    # iris neutre "Je sais pas ce qu'il a pris. C'est bien le problème."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:240
-translate english 8d6c6842:
-
-    # noam raison "Il transpirait beaucoup."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:241
-translate english 8939e124:
-
-    # iris reflexion "Oui. Pas de blessure évidente, des draps trempés... Et vous vous souvenez de nos maux de tête ?"
-    iris reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:242
-translate english f29e3955:
-
-    # lysa blase "Comment oublier cette odeur ?"
+    # lysa blase "C'est la deuxième fois."
     lysa blase ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:243
-translate english 0fde2763:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:215
+translate english 2604977a:
 
-    # iris raison "On a dit que ça venait des déchets. Mais il y avait peut-être autre chose."
-    iris raison ""
+    # elen colere "Lysa, s'il te plaît..."
+    elen colere ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:244
-translate english e2389a99:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:216
+translate english ca4b4a68:
 
-    # noam reflexion "Tu penses à un gaz ?"
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:245
-translate english fa2aa938:
-
-    # iris neutre "À une substance inhalée. Je sais pas encore laquelle, ni même s'il y en avait une."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:246
-translate english 565f77bf:
-
-    # lysa raison "Les restes de nourriture d'Elen auraient pu masquer une odeur."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:247
-translate english 205c6dd8:
-
-    # iris reflexion "Voilà. Et on n'a regardé que la grille d'aération, pas ce qu'il y avait derrière."
-    iris reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:248
-translate english fba8ae52:
-
-    # noam fatigue "Tu veux retourner dans les conduits."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:249
-translate english 288b4b45:
-
-    # iris sourire "Pour une fois, t'as compris avant moi."
-    iris sourire ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:250
-translate english eb224327:
-
-    # noam agace "Merci."
-    noam agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:251
-translate english fce150bb:
-
-    # iris raison "On prend des gants, des masques et des sachets. Si vous trouvez quelque chose, vous ne le touchez pas n'importe comment."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:252
-translate english 14811058:
-
-    # lysa neutre "Je vais chercher une lampe."
-    lysa neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:253
-translate english df1115e3:
-
-    # "Iris rassemble le matériel. Elle propose de rester dans la chambre d'Elen pour nous guider pendant qu'on passe par l'accès de maintenance."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:261
-translate english 23790522:
-
-    # "On rouvre la chambre d'Elen. L'odeur est moins forte, mais elle me rappelle immédiatement le corps de Tomas."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:264
-translate english 67ea8b25:
-
-    # lysa fatigue "Bon. Ça sent toujours la mort ici."
-    lysa fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:265
-translate english 4a840395:
-
-    # iris raison "La plaque est toujours devant la grille. Les fixations n'ont pas bougé."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:266
-translate english 98dda54b:
-
-    # noam neutre "C'est ce qu'on avait vérifié."
+    # noam neutre "Donne, je prends le côté."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:267
-translate english e878b076:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:217
+translate english fa1009da:
 
-    # iris reflexion "Oui. Elle bloque le passage d'une personne, pas le flux d'air."
-    iris reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:268
-translate english a9cdf6be:
-
-    # noam reflexion "Donc quelque chose pouvait venir du conduit sans qu'on ouvre la porte."
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:269
-translate english 5ac4d3ac:
-
-    # iris neutre "C'est possible. Je veux juste savoir si le réseau a été modifié."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:270
-translate english 2e2cd00c:
-
-    # lysa raison "Tu nous guideras par téléphone ?"
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:271
-translate english 550b697e:
-
-    # iris neutre "Oui. Et vous prenez des photos avant de déplacer quoi que ce soit."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:272
-translate english 5e850559:
-
-    # noam sourire "Compris."
-    noam sourire ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:273
-translate english 190edb2c:
-
-    # iris agace "Je parle surtout à toi."
-    iris agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:274
-translate english 952f9848:
-
-    # "Je laisse à Iris une copie du plan des conduits."
+    # "On finit de charger sans parler. Sur le bord d'un carton, je reconnais le symbole de l'infirmerie."
     ""
 
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:218
+translate english 88030f2c:
+
+    # noam reflexion "C'est quand même dingue. Les livraisons continuent."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:219
+translate english 07a650f3:
+
+    # elias fatigue "Bah ouais. On va pas arrêter de bouffer."
+    elias fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:220
+translate english 3755315d:
+
+    # elen triste "Même Goumi, il a rien changé à sa tournée."
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:221
+translate english 2adbad55:
+
+    # lysa neutre "Tu veux rentrer, Elen ?"
+    lysa neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:222
+translate english ea3352a1:
+
+    # elen fatigue "Non. Si je reste seule, je vais juste repenser à..."
+    elen fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:223
+translate english acee4c45:
+
+    # "Elle s'arrête en voyant une petite caisse de fournitures portant la mention ARCHIVE. C'est le district de Tomas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:224
+translate english e6605f35:
+
+    # elen neutre "Allez. Il reste quoi ?"
+    elen neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:225
+translate english 458a8fee:
+
+    # elias neutre "Deux cartons. Après c'est bon."
+    elias neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:226
+translate english 90310ff2:
+
+    # "On termine ensemble. Elen repart avec Elias et Goumi, sans nous regarder."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:227
+translate english 25c2030d:
+
+    # lysa inquiet "Elle dort plus. Ça se voit."
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:228
+translate english acd88e19:
+
+    # noam fatigue "Ouais. Et on continue de lui demander ce qu'elle a fait ce soir-là."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:229
+translate english d8e32847:
+
+    # lysa reflexion "T'as une meilleure idée ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:230
+translate english c1ab80c5:
+
+    # noam neutre "Pas encore."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:231
+translate english a8ad4716:
+
+    # lysa reflexion "Tu voulais voir Sael, non ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:232
+translate english 87ea98e7:
+
+    # noam raison "Ouais. Pour les résultats. Et pour la ventilation."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:233
+translate english ab3987af:
+
+    # lysa neutre "Je viens avec toi."
+    lysa neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:241
+translate english 5e7b8f92:
+
+    # "Sael est encore près du lit où l'on a déposé Tomas. Iris regarde des relevés sur un écran, les yeux rouges de fatigue."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:243
+translate english 1a580273:
+
+    # iris fatigue "Si c'est encore pour me demander si j'ai trouvé le coupable, je vous fais payer la consultation."
+    iris fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:244
+translate english aaabe786:
+
+    # noam taquin "On peut payer en café ?"
+    noam taquin ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:245
+translate english 2166f264:
+
+    # iris fatigue "Vu la tête de celui de ce matin, non."
+    iris fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:246
+translate english 8fa9b26b:
+
+    # sael raison "Laissez-la. Elle a cherché dans les dossiers toute la nuit."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:247
+translate english d581eabb:
+
+    # noam reflexion "Et toi, tu as trouvé quelque chose sur Tomas ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:248
+translate english d1a58a44:
+
+    # sael fatigue "Une chose me gêne. Ses vêtements étaient trempés, il n'avait pas de blessure visible et son état ne colle pas forcément à ce qu'on attendrait des somnifères."
+    sael fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:249
+translate english 6c78433f:
+
+    # lysa reflexion "Alors c'est quoi ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:250
+translate english 7f7eccc1:
+
+    # sael raison "Je n'en sais rien. Une intoxication est possible. Il faut que j'en sache plus sur ce qu'il a respiré."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:251
+translate english da07b89d:
+
+    # iris reflexion "Dans les archives médicales, j'ai retrouvé plusieurs descriptions d'exposition à des substances chauffées. Certains symptômes ressemblent à ceux qu'on a vus."
+    iris reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:252
+translate english c823bf35:
+
+    # noam raison "Et cette odeur, quand on a ouvert la chambre ?"
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:253
+translate english 4d735271:
+
+    # sael inquiet "On a tous eu mal à la tête. Les déchets pouvaient expliquer une partie de l'odeur, mais pas forcément tout."
+    sael inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:254
+translate english 2b77645e:
+
+    # lysa reflexion "On a regardé la grille. Pas ce qu'il y avait derrière."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:255
+translate english b9236a7f:
+
+    # "Sael lève aussitôt les yeux."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:256
+translate english 74384132:
+
+    # sael raison "La protection était intacte ?"
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:257
+translate english ba8a51d3:
+
+    # noam neutre "Oui. Et l'air passait toujours."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:258
+translate english a0513fe8:
+
+    # sael reflexion "Alors il faut inspecter le conduit. Si quelque chose était dedans, on a pu le manquer."
+    sael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:259
+translate english 5a8a20a5:
+
+    # iris neutre "Je peux rester dans la chambre avec le plan du réseau et vous guider par téléphone."
+    iris neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:260
+translate english 01d4ece1:
+
+    # sael raison "Prenez des gants, des masques et des sachets. Et ne touchez à rien avant de l'avoir photographié."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:261
+translate english 0a412270:
+
+    # lysa blase "Ça commence à ressembler à une très bonne journée."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:262
+translate english 8cba0638:
+
+    # iris sourire "Tu peux toujours rester ici avec moi."
+    iris sourire ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:263
+translate english 4db75a4f:
+
+    # lysa neutre "Non merci. Noam ferait une connerie sans surveillance."
+    lysa neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:264
+translate english 69dea3a5_1:
+
+    # noam fatigue "Je suis là, hein."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:265
+translate english 50e73332:
+
+    # "Sael nous passe le matériel. Avant de partir, je regarde le rideau devant le lit de Tomas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:266
+translate english aa897401:
+
+    # sael neutre "Noam. Si tu trouves quelque chose, tu m'appelles. Pas de conclusion tout seul."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:267
+translate english 2d14e011:
+
+    # noam raison "Promis."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:275
+translate english f50f5f8b:
+
+    # "Iris nous attend devant la chambre d'Elen. Elle hésite une seconde avant de débloquer la porte."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:278
+translate english a8fe011b:
+
+    # lysa fatigue "Ah, ouais. Ça sent toujours autant la merde."
+    lysa fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:279
+translate english 5b146d0d:
+
+    # iris neutre "Un peu moins. Mais on ne va pas rester longtemps."
+    iris neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:280
+translate english fb26f8dc:
+
+    # noam reflexion "La plaque qu'Elias avait fixée sur la grille n'a pas bougé."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:281
+translate english 48ece8ae:
+
+    # iris raison "Et elle bloque le passage d'une personne. Pas l'air. Regarde."
+    iris raison ""
+
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:282
+translate english 8340bd72:
+
+    # "Elle approche une bande de papier de l'aération. Elle bouge immédiatement."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:283
+translate english da8e14a3:
+
+    # lysa inquiet "Donc quelqu'un pouvait envoyer quelque chose par là sans ouvrir la porte ?"
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:284
+translate english 0a74bc9c:
+
+    # iris reflexion "C'est une possibilité. Pas une réponse."
+    iris reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:285
+translate english d723ebce:
+
+    # noam raison "Il faut suivre la branche jusqu'à la maintenance."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:286
+translate english de6ed2ef:
+
+    # iris neutre "J'ai le plan. Vous m'appelez au premier croisement et vous prenez des photos avant de déplacer quoi que ce soit."
+    iris neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:287
+translate english 9471b7e1:
+
+    # lysa blase "Et si on se coince ?"
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:288
+translate english 196d349c:
+
+    # iris sourire "J'appellerai Goumi. Il vous sortira comme deux sacs de linge."
+    iris sourire ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:289
+translate english fe61dd99:
+
+    # noam taquin "Très rassurant."
+    noam taquin ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:290
+translate english 455456ba:
+
+    # "Je laisse une copie du plan à Iris et rejoins Lysa. Avant de refermer la porte, je regarde une dernière fois le lit vide."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:298
 translate english 03339ca8:
 
     # lysa blase "Si je reste coincée, tu me sors de là."
     lysa blase ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:283
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:299
 translate english bc4fc0a1:
 
     # noam sourire "Ça va bien se passer."
     noam sourire ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:284
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:300
 translate english 15027431:
 
     # lysa fatigue "C'est pas ce que j'ai demandé."
     lysa fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:285
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:301
 translate english 16c55bc4:
 
     # "On ouvre l'accès technique. Je passe devant, Lysa me suit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:289
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:305
 translate english 5cec7104:
 
     # "La lampe éclaire un conduit très étroit. Derrière moi, Lysa cogne déjà son genou contre le métal."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:290
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:306
 translate english 8b611f21:
 
     # lysa fatigue "Putain, c'est petit."
     lysa fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:291
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:307
 translate english 1befa024:
 
     # noam neutre "Faut suivre les flèches vers les dortoirs."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:298
-translate english 27b4718a:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:314
+translate english a7e18b9b:
 
-    # "On avance vers un réseau plus étroit. Le plan correspond à ce qu'Iris nous a envoyé."
+    # "Je suis les flèches peintes sur la paroi. Le plan d'Iris correspond."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:302
-translate english a9f99b7a:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:318
+translate english c4fc3020:
 
-    # "On débouche devant un ventilateur qui barre complètement le passage."
+    # "On débouche devant un ventilateur protégé par une grille. Le souffle couvre presque ma voix."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:303
-translate english 6c76eebe:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:319
+translate english 4917e77d:
 
-    # lysa fatigue "Tu vois bien qu'on va pas passer là !"
+    # lysa fatigue "Tu veux qu'on passe à travers, peut-être ?"
     lysa fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:304
-translate english 554a06c1:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:320
+translate english 58de7bdd:
 
-    # noam agace "Ouais, demi-tour."
-    noam agace ""
+    # noam fatigue "Non. J'ai compris."
+    noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:305
-translate english 78af5453:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:321
+translate english 66075ebb:
 
-    # "On revient au croisement et reprend la branche des dortoirs."
+    # lysa blase "C'est déjà ça."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:322
+translate english d031b969:
+
+    # "On retourne au croisement et on retrouve la branche des dortoirs."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:309
-translate english a58e202f:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:326
+translate english e24279fb:
 
-    # "Un nouveau croisement apparaît. J'appelle Iris."
+    # "Le passage se divise de nouveau. J'appelle Iris."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:310
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:327
 translate english a8fcbb44:
 
     # iris "Vous voyez le repère quatre ?"
     iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:311
-translate english ab6cf1f4:
-
-    # noam raison "Ouais, avec deux passages."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:312
-translate english 027a4bb7:
-
-    # iris "Prenez la dérivation à droite du boîtier. C'est elle qui mène à la chambre d'Elen."
-    iris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:319
-translate english e69031de:
-
-    # "Une grille donne sur le couloir de l'autre côté des dortoirs."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:320
-translate english dea4dad2:
-
-    # lysa blase "C'est pas du tout sa chambre."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:321
-translate english a30a9bbe:
-
-    # noam fatigue "Je sais. On revient."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:322
-translate english fb44a294:
-
-    # "On retrouve le croisement et suit les indications d'Iris."
-    ""
-
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:328
-translate english 25508738:
+translate english 8c5a20d1:
 
-    # "Un peu plus loin, la lumière accroche une plaque métallique placée de travers. Elle coupe presque toute la largeur du conduit."
-    ""
+    # noam raison "Oui. Deux branches."
+    noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:329
-translate english a4877550:
+translate english cdf83f82:
 
-    # lysa reflexion "Attends. Ça, c'est normal ?"
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:330
-translate english c77cabf3:
-
-    # noam reflexion "J'ai jamais vu une plaque comme ça."
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:331
-translate english 0f552686:
-
-    # iris "Vous êtes à la grille ?"
+    # iris "À droite du boîtier. Si vous avez pris la bonne direction, vous devez sentir l'air tirer vers vous."
     iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:332
-translate english 9b24900f:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:336
+translate english b27e8347:
 
-    # noam neutre "Presque. Il y a un truc en métal juste avant."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:333
-translate english 29e086a8:
-
-    # iris "Ne forcez pas. Regarde comment l'air peut passer."
-    iris ""
+    # "Au bout, une grille donne sur un couloir désert. Un courant d'air froid entre par les fentes."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:337
-translate english 792187b5:
+translate english afd2d695:
 
-    # "La plaque est coincée sur des supports. L'air n'a plus qu'une ouverture étroite pour passer vers la chambre."
+    # lysa blase "Voilà, on a visité un autre bout de couloir. Passionnant."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:338
+translate english 86e91db0:
+
+    # noam neutre "On revient."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:339
+translate english 47aa2ab7:
+
+    # "On reprend la bonne branche et je commence à sentir le souffle décrit par Iris."
     ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:342
-translate english 5b06e6f7:
-
-    # "Le métal résiste et grince contre la paroi."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:343
-translate english 08ddc006:
-
-    # lysa inquiet "Doucement ! Tu vas faire tomber quelque chose."
-    lysa inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:344
-translate english 982ad686:
+translate english 8bb4f1f3:
 
-    # noam neutre "Ouais, attends."
-    noam neutre ""
+    # "Plus loin, le passage s'élargit à peine. Ma lampe éclaire une plaque de métal qui n'a rien à faire là."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:345
-translate english 65c0f487:
+translate english a51b99c5:
 
-    # "Je regarde les attaches. La plaque est posée sur des supports, pas vissée comme les protections habituelles."
-    ""
+    # lysa reflexion "Attends. C'est quoi, cette tôle ?"
+    lysa reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:350
-translate english 66ce9770:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:346
+translate english 797a4bbc:
 
-    # "Je photographie le montage. La plaque détourne la circulation de l'air vers un passage qui débouche près de la chambre d'Elen."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:352
-translate english 4d63a726:
-
-    # noam reflexion "Lysa, tu peux m'aider à la faire glisser ?"
+    # noam reflexion "Il y a une ouverture derrière. On dirait qu'elle force l'air à passer d'un seul côté."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:353
-translate english db4d7a83:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:347
+translate english 02d011b7:
 
-    # lysa raison "Oui. Mais pas comme un bourrin. Un... deux... trois."
-    lysa raison ""
+    # iris "Vous êtes arrivés près de la chambre ?"
+    iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:356
-translate english 7c22375a:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:348
+translate english 562dff97:
 
-    # "La plaque bouge de quelques centimètres. Derrière, il y a un renfoncement sombre."
+    # noam neutre "Presque. Il y a une plaque posée de travers."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:349
+translate english 7427f43a:
+
+    # iris "Ne la bougez pas encore. Il faut comprendre où va l'air."
+    iris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:354
+translate english e015768b:
+
+    # "Je passe un petit morceau de papier devant la fente. Il se plaque aussitôt contre le bord orienté vers les dortoirs."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:357
-translate english 8bc28cac:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:355
+translate english f608a0aa:
 
-    # lysa inquiet "Il y a quelque chose là-dedans."
-    lysa inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:358
-translate english 6d17268f:
-
-    # "Je dirige la lampe vers le fond. Un petit récipient noirci est posé sur une surface métallique. Il contient des résidus brûlés et des fragments qui ressemblent à des feuilles."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:359
-translate english 0dd0d2a3:
-
-    # noam surpris "C'est quoi, ce truc ?"
+    # noam surpris "Lysa... L'air part tout droit vers la chambre d'Elen."
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:360
-translate english a26d9d3c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:356
+translate english ae3e906e:
 
-    # lysa reflexion "On dirait un bol. Mais qu'est-ce qu'il fout là ?"
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:361
-translate english e8728f56:
-
-    # noam raison "Je prends des photos. On touche à rien."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:363
-translate english fe895753:
-
-    # "Je photographie le récipient, le renfoncement et les alentours, puis je rappelle Iris."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:365
-translate english 923d6871:
-
-    # noam raison "On a trouvé un bol avec quelque chose de brûlé dedans. La plaque était juste devant."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:366
-translate english f5d42f6f:
-
-    # iris "OK. Surtout, ne remuez pas les cendres. Ça peut encore être dangereux."
-    iris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:367
-translate english 2663ff41:
-
-    # lysa fatigue "Super. J'adore cette sortie."
-    lysa fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:368
-translate english c0cada64:
-
-    # iris "Vous avez des gants et un sachet. Si vous pouvez récupérer un fragment sans soulever de poussière, faites-le. Sinon, laissez tout."
-    iris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:369
-translate english 2d56d048:
-
-    # "Je prélève avec une pince un fragment déjà détaché, puis je referme le sachet. Le reste ne bouge pas."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:370
-translate english 85b448d8:
-
-    # noam reflexion "Iris, si quelque chose brûlait ici, ça aurait pu passer dans la chambre ?"
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:371
-translate english 723510f9:
-
-    # iris "Avec une plaque qui dirige l'air dans cette direction, peut-être. Mais il faut que je voie les photos."
-    iris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:372
-translate english ec2c964a:
-
-    # lysa inquiet "Quelqu'un aurait pu placer tout ça depuis la maintenance..."
+    # lysa inquiet "Et de l'autre côté ?"
     lysa inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:373
-translate english 49dfc5ca:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:357
+translate english c51e9552:
 
-    # noam neutre "Ouais. Sans jamais ouvrir la porte."
-    noam neutre ""
+    # noam raison "Presque rien. C'est cette plaque qui le dirige."
+    noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:374
-translate english 93ec7d79:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:362
+translate english 536d5e72:
 
-    # iris "Revenez. Maintenant."
-    iris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:375
-translate english dc18a296:
-
-    # "Je jette un dernier regard au bol. C'est la première fois que je vois quelque chose qui ne ressemble pas à un simple accident."
+    # "Le métal grince. Lysa me retient le bras."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:380
-translate english 102d1723:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:363
+translate english 550624bd:
 
-    # lysa fatigue "J'ai de la poussière partout. Je veux une douche."
-    lysa fatigue ""
+    # lysa colere "Hé ! Iris a dit de pas y toucher !"
+    lysa colere ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:381
-translate english 84e8a201_1:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:364
+translate english 292b18f1_2:
 
-    # noam fatigue "Moi aussi."
+    # noam fatigue "Ouais. Désolé."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:382
-translate english 2eab7c45:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:365
+translate english 792197f4:
 
-    # lysa reflexion "Tu crois que c'est à cause de ça que Tomas est mort ?"
-    lysa reflexion ""
+    # iris "Qu'est-ce que vous avez fait ?"
+    iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:383
-translate english 6f6499cc:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:366
+translate english 9c2d674f:
 
-    # noam neutre "Je sais pas. Mais cette plaque n'avait rien à faire là."
+    # noam neutre "Rien. Enfin, presque."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:392
-translate english 5a729503:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:367
+translate english 208486d1:
 
-    # "Iris examine les photos du conduit. Elle garde le sachet fermé et agrandit l'image du fragment sur son écran."
+    # iris "Alors prenez une photo et regardez où passe l'air avant de tout déplacer."
+    iris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:368
+translate english 2f367800:
+
+    # "Je sors un petit bout de papier et suis le souffle jusqu'à la branche d'Elen. Il est beaucoup plus fort de ce côté."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:374
+translate english 62806b06:
+
+    # "Je photographie la plaque et ses supports. L'air est détourné vers la chambre d'Elen, alors qu'il devrait circuler dans plusieurs branches."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:377
+translate english bb90bb13:
+
+    # lysa blase "Bon, au moins on a compris le trajet. On aurait pu éviter de ramper dans toute la station."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:378
+translate english 61ef60b2:
+
+    # noam fatigue "Tu veux vraiment en parler maintenant ?"
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:379
+translate english db54c133:
+
+    # noam reflexion "Il y a un truc derrière. Tu vois ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:380
+translate english 65304078:
+
+    # lysa inquiet "Une espèce de niche. Attends, je vais éclairer."
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:381
+translate english f7369eae:
+
+    # "Je demande à Iris si on peut déplacer la plaque après l'avoir photographiée. Elle nous dit de ne la faire glisser que de quelques centimètres."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:384
+translate english e63c4622:
+
+    # "Le métal résiste, puis se décale. Derrière, un petit récipient noirci repose sur une surface isolante. Le fond est couvert de cendres et de fragments végétaux."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:386
+translate english 63438177:
+
+    # noam surpris "C'est quoi ce bordel... ?"
+    noam surpris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:387
+translate english aa310708:
+
+    # lysa inquiet "Ne le touche pas."
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:388
+translate english 076b8a4a:
+
+    # "Une marque plus claire entoure le fond du récipient. Le métal au-dessous a changé de couleur, comme s'il avait chauffé. Mais je ne vois ni câble ni alimentation."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:389
+translate english bc5939be:
+
+    # noam reflexion "Il a chauffé ici. Regarde le dessous."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:390
+translate english 0f3ca740:
+
+    # lysa reflexion "Et comment ? Il y a rien de branché."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:391
+translate english dd6e0003:
+
+    # "Je prends une photo. Puis une autre, plus proche. Je vérifie les bords du renfoncement et les fixations."
     ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:394
-translate english 5f552801:
+translate english d697654b:
 
-    # iris reflexion "La plaque n'a pas été installée comme les protections habituelles. Et le récipient est bien derrière."
-    iris reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:395
-translate english 6fb8279c:
-
-    # noam neutre "On dirait qu'il a brûlé quelque chose."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:396
-translate english ccdfd388:
-
-    # iris raison "Oui. Un matériau organique, au moins en partie."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:397
-translate english de2e5af6:
-
-    # lysa reflexion "Tu reconnais la plante ?"
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:398
-translate english a9854815:
-
-    # "Iris cherche dans une bibliothèque d'images, puis s'arrête sur une fiche botanique."
+    # "Je rappelle Iris."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:399
-translate english d7eb8769:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:395
+translate english 77bc9a60:
 
-    # iris surpris "Attendez. Ça ressemble beaucoup à du Bulbuma Corienis."
-    iris surpris ""
+    # noam inquiet "On a trouvé un bol. Avec des trucs brûlés dedans. Il est caché juste derrière la plaque."
+    noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:400
-translate english 121390f5:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:396
+translate english c343d9e9:
 
-    # noam reflexion "Du quoi ?"
-    noam reflexion ""
+    # iris "Vous n'avez pas remué les cendres ?"
+    iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:401
-translate english 74e191d4:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:397
+translate english 32a3da4c:
 
-    # iris raison "Bulbuma Corienis. C'est une plante assez rare. Elle pousse surtout dans des régions arides."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:402
-translate english 414db5c5:
-
-    # lysa inquiet "Et c'est dangereux ?"
-    lysa inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:403
-translate english e48fda5e:
-
-    # iris neutre "Selon la préparation, certains composants peuvent dégager des substances toxiques quand on les chauffe. Je veux confirmer l'espèce avant de dire que c'est ce qu'on a ici."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:404
-translate english d1679d72:
-
-    # noam raison "Ça pourrait expliquer comment Tomas est mort ?"
+    # noam raison "Non."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:405
-translate english 07ba5eac:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:398
+translate english 24242596:
 
-    # iris reflexion "Une intoxication par inhalation pourrait expliquer une partie de ce qu'on a vu. Mais ça ne démontre pas qu'il a inhalé ce mélange-là."
-    iris reflexion ""
+    # iris "Bien. Laissez le récipient là. S'il y a des résidus dangereux, je veux pas que vous les respiriez."
+    iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:406
-translate english aa2aa6f7:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:399
+translate english 53126403:
 
-    # lysa raison "Et les maux de tête qu'on a eus en ouvrant la chambre ?"
-    lysa raison ""
+    # lysa fatigue "On a des masques. Ils servent à quoi, du coup ?"
+    lysa fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:407
-translate english 69e011b7:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:400
+translate english de467969:
 
-    # iris neutre "Ça peut correspondre à une exposition, oui. Mais il y avait aussi des déchets et une odeur très forte. Je peux pas en déduire davantage."
-    iris neutre ""
+    # iris "À limiter les risques, pas à faire n'importe quoi."
+    iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:408
-translate english 7bb6f330:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:401
+translate english d9cc86f8:
 
-    # noam reflexion "Donc on a un bol brûlé, une plaque pas normale et une mort qui ressemble à une intoxication..."
+    # "Avec une pince, je récupère seulement un fragment qui s'est détaché sur le bord. Je le glisse dans un sachet."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:402
+translate english 5112ea91:
+
+    # noam reflexion "Iris... Si ça a brûlé pendant qu'il dormait..."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:409
-translate english b681750c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:403
+translate english 42be50f0:
 
-    # iris raison "Ce sont des éléments qui rendent l'hypothèse d'un meurtre beaucoup plus sérieuse. Pas une preuve définitive."
-    iris raison ""
+    # iris "Noam, reviens. Sael regardera ce que vous avez trouvé."
+    iris ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:410
-translate english 616bde5e:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:404
+translate english 3267562d:
 
-    # lysa reflexion "Et le flacon de somnifères, alors ?"
-    lysa reflexion ""
+    # "Je regarde à nouveau la plaque. Je pense à la porte fermée, au verrou, à Tomas qui avait peur de retourner dans sa chambre."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:411
-translate english 5effbb20:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:405
+translate english a30fbc15:
 
-    # iris fatigue "Toujours le même problème : on sait pas ce qu'il a pris. Si quelqu'un a mis ce flacon pour nous tromper, c'est une autre possibilité."
-    iris fatigue ""
+    # "Je revois son message : « On se voit demain. »"
+    ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:412
-translate english 483ff527:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:406
+translate english 960fbd5c_1:
 
-    # noam neutre "Au moins, la porte fermée ne règle plus rien."
+    # noam fatigue "Putain..."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:407
+translate english c4fe2be6:
+
+    # lysa inquiet "Noam ?"
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:408
+translate english c83fe6ec:
+
+    # noam neutre "On rentre."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:413
-translate english b03807ab:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:409
+translate english d69349cf:
 
-    # iris raison "C'est ça. Un verrou fermé n'empêche pas quelqu'un d'agir depuis les conduits."
-    iris raison ""
+    # "Je ne sais pas ce qu'on vient de trouver. Mais quelqu'un a mis ce bol là. Et il fallait savoir exactement quelle branche du conduit menait à cette chambre."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:414
+translate english 7babc476:
+
+    # lysa reflexion "T'as pensé à la même chose que moi ?"
+    lysa reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:415
-translate english 7a48c026:
+translate english f5ddbdfe:
 
-    # noam fatigue "Putain, Tomas..."
+    # noam fatigue "Que quelqu'un aurait pu faire ça sans toucher au verrou ? Oui."
     noam fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:416
-translate english 44b62f70:
+translate english fb463715:
 
-    # lysa reflexion "Tu disais que la plante poussait dans les endroits arides ?"
-    lysa reflexion ""
+    # lysa inquiet "Et si c'était pas Tomas qui devait dormir là ?"
+    lysa inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:417
-translate english 0c84aa02_1:
+translate english 2ad29707:
 
-    # iris raison "Oui."
-    iris raison ""
+    # "Je m'arrête devant l'accès de maintenance."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:418
-translate english 5176f71d:
+translate english b521ada9:
 
-    # lysa neutre "Ça fait penser à Limen."
-    lysa neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:419
-translate english c5f39c2d:
-
-    # noam reflexion "À Ryn et Sael."
+    # noam reflexion "On sait pas quand le bol a été posé."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:420
-translate english ba034712:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:419
+translate english 318ee8b5:
 
-    # iris agace "Pas seulement. Orbite a aussi des territoires arides. Et les livraisons circulent entre districts."
-    iris agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:421
-translate english 780b3fcf:
-
-    # noam raison "Donc Kael et Nyra aussi."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:422
-translate english 87d6c12c:
-
-    # iris neutre "Et ça ne prouve rien contre aucun des quatre. L'origine d'une plante ne te dit pas qui l'a apportée ici."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:423
-translate english 255cccce:
-
-    # lysa raison "On sait. Mais ça fait au moins des gens à qui demander."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:424
-translate english 522e7f4d:
-
-    # iris reflexion "Demandez ce qu'ils connaissent, pas s'ils ont tué Tomas."
-    iris reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:425
-translate english 238df483:
-
-    # noam sourire "J'essaierai."
-    noam sourire ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:426
-translate english 5ad70161:
-
-    # iris agace "Noam..."
-    iris agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:427
-translate english d6008c43:
-
-    # noam neutre "Je plaisante."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:429
-translate english bfa20852:
-
-    # "Je conserve les photos de la plaque et du récipient sur ma tablette. Le sachet reste à l'infirmerie."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:437
-translate english 601aee99:
-
-    # "J'ai les photos du conduit sur ma tablette. Lysa me rejoint, mais elle n'a pas l'air d'avoir envie de reparler de ce qu'on a trouvé."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:439
-translate english e7010e3e:
-
-    # lysa reflexion "Tu vas interroger tout le monde, maintenant ?"
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:440
-translate english 9c7acb7b:
-
-    # noam fatigue "Pas tous. Je voudrais comparer quelques trucs et comprendre d'où vient la plante."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:441
-translate english 4f368918:
-
-    # lysa raison "Alors on garde la même limite qu'hier. Cinq actions. Après, on s'arrête."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:442
-translate english 795c4451:
-
-    # noam neutre "Et si je veux juste passer dans une salle ?"
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:443
-translate english 7a7815c7:
-
-    # lysa neutre "Tu y vas. C'est poser les questions et examiner les indices qui prend du temps."
+    # lysa neutre "C'est justement ce qui me fait peur."
     lysa neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:444
-translate english 45790af3:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:427
+translate english 8b31a269:
 
-    # noam raison "OK. D'ailleurs, je vais laisser Iris tranquille un peu."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:445
-translate english 33ef1545:
-
-    # lysa blase "Bonne idée. Elle va finir par nous jeter dehors."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:446
-translate english 292d2640:
-
-    # "Je sauvegarde les photos de la plaque, du bol et des fragments. Ces découvertes sont déjà acquises : je n'ai pas besoin de dépenser des PA pour les garder."
+    # "Sael étale nos photographies sur la tablette. Iris garde le sachet fermé, à côté des résultats de ses recherches."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:491
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:429
+translate english ba994a0c:
+
+    # sael reflexion "La plaque n'est pas une simple protection. Elle oblige l'air à passer par une seule branche."
+    sael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:430
+translate english ba4ad733:
+
+    # noam raison "Et le bol était juste derrière. Il y a une marque de chaleur sous le fond."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:431
+translate english d7033269:
+
+    # sael inquiet "Vous avez vu comment il a été chauffé ?"
+    sael inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:432
+translate english df045f86:
+
+    # noam neutre "Non. Pas de câble. Rien d'évident."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:433
+translate english 941371f2:
+
+    # iris reflexion "Sur la photo, ça ressemble à des résidus végétaux. Mais je peux pas dire lesquels juste avec ça."
+    iris reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:434
+translate english 585579e6:
+
+    # sael raison "Moi non plus. J'ai déjà entendu parler de plantes qui deviennent dangereuses quand on les chauffe. Ça dépend de la préparation."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:435
+translate english 8af991f4:
+
+    # "Iris ouvre une fiche et agrandit plusieurs images."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:436
+translate english 4e608e33:
+
+    # iris surpris "Attendez. Ça ressemble à du Bulbuma Corienis."
+    iris surpris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:437
+translate english cd40883f:
+
+    # lysa reflexion "Ça se trouve où ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:438
+translate english 062aabc2:
+
+    # sael neutre "Dans certaines régions sèches de Limen. Pas seulement là, d'après ce que je sais."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:439
+translate english bf36255b:
+
+    # iris raison "Il y a aussi des espèces proches. Et certaines préparations dégagent des substances toxiques si elles chauffent. Je vais garder les photos pour comparer."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:440
+translate english 4b480925:
+
+    # noam inquiet "Ça pourrait tuer quelqu'un pendant son sommeil ?"
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:441
+translate english 691ef4da:
+
+    # sael fatigue "Une intoxication par inhalation est possible, oui. Mais je ne vais pas te dire que Tomas est mort de ça sans analyse."
+    sael fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:442
+translate english ea1e40aa:
+
+    # noam reflexion "Et nos maux de tête ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:443
+translate english 6f0a2e0a:
+
+    # sael raison "Ça colle avec une exposition. Mais entre la nourriture pourrie et ce qu'on a trouvé, on ne peut pas isoler une cause."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:444
+translate english 6a59b8ed:
+
+    # lysa reflexion "Les somnifères, alors ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:445
+translate english 116d267c:
+
+    # noam inquiet "On a un flacon, oui. Mais maintenant on a aussi ce montage dans le conduit."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:449
+translate english 8362a55c:
+
+    # iris raison "Exact. Le flacon ne suffit pas à conclure au suicide. Il faut poursuivre les analyses."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:451
+translate english e523f223:
+
+    # sael neutre "Pas d'accusation pour l'instant. On doit encore vérifier le dispositif."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:452
+translate english 1963ef83:
+
+    # sael neutre "On n'a toujours pas la preuve qu'il en ait pris. Le flacon était là. C'est tout."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:453
+translate english 76b6ccba:
+
+    # iris fatigue "Et on ne sait même pas depuis quand ce montage est dans le conduit."
+    iris fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:454
+translate english 5debb0fe:
+
+    # "Je regarde les trois photos : la plaque, le récipient et la chambre."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:455
+translate english 87324f2a:
+
+    # noam reflexion "S'il a été placé avant que Tomas échange sa chambre avec Elen..."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:456
+translate english d1b1f21b:
+
+    # lysa inquiet "Ça voudrait dire qu'Elen devait dormir dedans."
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:457
+translate english 23f6ab61:
+
+    # noam raison "Et s'il a été mis après, quelqu'un savait qu'ils avaient échangé."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:458
+translate english 7f0391d6:
+
+    # sael inquiet "Voilà pourquoi je veux qu'on soit prudents. Il manque encore l'heure, le moyen de chauffer le bol et la personne qui l'a posé."
+    sael inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:459
+translate english 873fd106:
+
+    # iris raison "Le Bulbuma, pour l'instant, c'est une piste. Pas une identification."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:460
+translate english 5c162425:
+
+    # noam fatigue "On a quand même beaucoup plus qu'un flacon de comprimés."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:461
+translate english eeb65a1a:
+
+    # sael neutre "Oui. Assez pour prévenir les autres. Pas pour donner un nom."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:462
+translate english 0330b285:
+
+    # lysa reflexion "On va poser quelques questions avant la réunion."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:463
+translate english b091c917:
+
+    # sael raison "D'accord. Mais allez-y doucement avec Elen."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:465
+translate english 8a53e5af:
+
+    # "Les photos restent sur ma tablette. Le sachet est conservé à l'infirmerie."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:472
+translate english 0f06d9c5:
+
+    # "Dans la salle commune, Lysa s'assoit en face de moi. Je pose la tablette entre nous."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:474
+translate english c6bb54ae:
+
+    # lysa reflexion "Bon. Tu veux aller voir qui ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:475
+translate english d77fcc3d:
+
+    # noam raison "Kael pour la plaque. Les autres pour la plante. Et je voudrais comprendre qui savait que Tomas dormait chez Elen."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:476
+translate english 222b7082:
+
+    # lysa blase "Tout ça aujourd'hui ? T'as vu l'heure ?"
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:477
+translate english 2e535864_5:
+
+    # noam fatigue "Je sais."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:478
+translate english 13422f66:
+
+    # lysa reflexion "Comme hier. Cinq actions. On choisit celles qui nous semblent utiles, et après on fait le point."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:479
+translate english 51308461:
+
+    # noam reflexion "Même si on a pas trouvé le coupable ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:480
+translate english 47cb2782:
+
+    # lysa neutre "On va pas trouver un assassin en courant partout jusqu'à trois heures du matin."
+    lysa neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:481
+translate english 271aac2a:
+
+    # noam neutre "Tu marques un point."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:482
+translate english 249b7a30:
+
+    # "Je note les premières découvertes. La plaque, le bol et les fragments sont acquis. Le reste dépend de ce que j'aurai le temps de vérifier."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:527
 translate english d26ea7d7_1:
 
     # "Les cinq actions du jour sont utilisées. Je fais le point avant la réunion."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:499
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:535
 translate english 6e091d19:
 
     # "Je préfère arrêter avant de faire le tour de tout le monde. On a déjà de quoi parler ce soir."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:505
-translate english f406bb6e:
-
-    # ryn fatigue "Qu'est-ce qu'il y a, encore ?"
-    ryn fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:506
-translate english 7a133ead:
-
-    # noam raison "On a trouvé quelque chose dans un conduit. Je voulais savoir si vous connaissez une plante : Bulbuma Corienis."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:507
-translate english 2b0c6516:
-
-    # sael reflexion "J'en ai entendu parler. On en trouve dans certaines régions de Limen."
-    sael reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:508
-translate english 01a210c0:
-
-    # ryn reflexion "C'est celle qui pousse dans le désert ?"
-    ryn reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:509
-translate english 6aa04008:
-
-    # sael neutre "Il y a plusieurs espèces. Pourquoi ?"
-    sael neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:511
-translate english e0cf9e48:
-
-    # lysa raison "Des restes de plante brûlée, dans un bol. Près de la ventilation d'Elen."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:512
-translate english edff0e56:
-
-    # sael inquiet "Et vous pensez que ça pourrait avoir un rapport avec la mort de Tomas ?"
-    sael inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:513
-translate english 6118af91:
-
-    # noam neutre "Iris dit que c'est possible, oui."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:515
-translate english c5ad7ca7:
-
-    # ryn colere "Ah. Donc parce qu'on vient de Limen, c'est nous maintenant ?"
-    ryn colere ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:516
-translate english 32532d6a:
-
-    # noam agace "Mais j'ai pas dit ça !"
-    noam agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:517
-translate english 31b0350c:
-
-    # ryn colere "Vous arrivez avec une plante du désert et vous nous regardez tous les deux !"
-    ryn colere ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:519
-translate english 0e6d6db1:
-
-    # lysa blase "On cherche aussi du côté de la maintenance. Calme-toi."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:520
-translate english a1292c56:
-
-    # ryn fatigue "Ouais, c'est ça..."
-    ryn fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:522
-translate english 0d8801f5:
-
-    # sael raison "Ryn, laisse-le finir."
-    sael raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:523
-translate english d1f6d69c:
-
-    # noam reflexion "Sael, tu sais ce qui se passe quand on brûle cette plante ?"
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:524
-translate english b5bcee9a:
-
-    # sael neutre "Certaines préparations sont irritantes. Je n'en ai jamais utilisé, alors je ne vais pas inventer."
-    sael neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:525
-translate english ca5b45cb:
-
-    # noam neutre "Tu en as déjà vu ici ?"
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:526
-translate english a32dd5ef:
-
-    # sael neutre "Non. Pas à ma connaissance."
-    sael neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:527
-translate english f18479a5:
-
-    # ryn colere "Et moi non plus, d'accord ? J'ai même jamais touché à cette plante."
-    ryn colere ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:528
-translate english b8c4f719:
-
-    # noam raison "D'accord."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:529
-translate english cb333628:
-
-    # sael reflexion "Vous avez trouvé comment le bol a été placé ?"
-    sael reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:530
-translate english d8eefcd5:
-
-    # noam neutre "Pas encore. Mais la plaque qu'on a trouvée ne vient pas des protections habituelles."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:531
-translate english 807caf49:
-
-    # sael raison "Alors c'est peut-être ça qu'il faut comprendre en priorité."
-    sael raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:538
-translate english 0cc0821a:
-
-    # noam raison "Tu peux regarder ces photos ? On a trouvé une plaque dans le réseau."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:539
-translate english 5d1a4492:
-
-    # kael surpris "Attends... C'est quoi, ça ?"
-    kael surpris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:540
-translate english bdff3d37:
-
-    # lysa neutre "On espérait que tu nous le dirais."
-    lysa neutre ""
-
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:541
-translate english 974d3474:
+translate english 2b43bed7:
 
-    # kael reflexion "C'est pas une des plaques qu'on a installées. Nous, on a protégé les grilles, pas mis des obstacles à l'intérieur."
-    kael reflexion ""
+    # ryn fatigue "Quoi, encore ?"
+    ryn fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:542
-translate english f5cadb6f:
+translate english a45be6a5:
 
-    # noam reflexion "Elle redirigeait l'air vers la chambre d'Elen."
-    noam reflexion ""
+    # noam raison "On cherche d'où peut venir une plante. Du Bulbuma Corienis."
+    noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:543
-translate english c300ab78:
+translate english 6171fdca:
 
-    # kael raison "Ça en a l'air. Il faudrait voir sur place pour être sûr."
-    kael raison ""
+    # sael reflexion "Je t'en ai parlé à l'infirmerie. Ryn, tu en as déjà vu ?"
+    sael reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:544
-translate english 4dd89b12:
+translate english 7ad34318:
 
-    # noam raison "On peut poser cette plaque depuis un accès de maintenance ?"
-    noam raison ""
+    # ryn reflexion "Chez nous ? Oui, près des zones sèches. Enfin, je crois."
+    ryn reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:545
-translate english 4d2026ea:
+translate english d79db737:
 
-    # kael neutre "Oui. Les branches sont reliées."
-    kael neutre ""
+    # noam neutre "Et sur le Conclave ?"
+    noam neutre ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:546
-translate english ee08156b:
+translate english 056f379a:
 
-    # lysa reflexion "Donc pas besoin d'ouvrir la porte de la chambre."
-    lysa reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:547
-translate english 9a3e683e:
-
-    # kael raison "Non, pas pour accéder à cette partie du réseau."
-    kael raison ""
+    # ryn colere "Attends. Pourquoi tu me demandes ça à moi ?"
+    ryn colere ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:548
-translate english f149c135:
+translate english e3facda9:
 
-    # noam neutre "Et le Bulbuma Corienis ? Tu connais ?"
-    noam neutre ""
+    # lysa reflexion "Parce qu'on cherche. On a aussi prévu de parler à Kael."
+    lysa reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:549
-translate english f482e08c:
+translate english 8e46f845:
 
-    # kael reflexion "De nom. On trouve des plantes du même genre dans certains secteurs d'Orbite, mais je suis pas botaniste."
-    kael reflexion ""
+    # ryn colere "Ouais, mais c'est nous les premiers, hein ?"
+    ryn colere ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:550
-translate english 0ea17dad:
+translate english 76cd43d0:
 
-    # lysa blase "Ça, on avait remarqué."
-    lysa blase ""
+    # noam fatigue "Ryn, on a trouvé de la plante brûlée dans un conduit. Je veux juste savoir si tu connais ça."
+    noam fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:551
-translate english b781f938:
+translate english 92b14c2e:
 
-    # kael sourire "Je préfère les moteurs."
-    kael sourire ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:552
-translate english affd7d53:
-
-    # noam raison "Tu peux vérifier les accès de maintenance ?"
-    noam raison ""
+    # ryn colere "Et si je connais, quoi ? Je suis coupable ?"
+    ryn colere ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:553
-translate english d5c4dc6e:
+translate english 6c38bfcb:
 
-    # kael neutre "Je regarderai les journaux, mais il y a du passage. Je promets rien."
-    kael neutre ""
+    # sael raison "Il ne t'a pas accusé. Réponds à sa question."
+    sael raison ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:554
-translate english 51719381_1:
+translate english 2af22ebf:
 
-    # noam neutre "Merci."
-    noam neutre ""
+    # ryn fatigue "Non. J'en ai pas vu ici. Voilà."
+    ryn fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:555
+translate english 0643d9c9:
+
+    # sael reflexion "Ce n'est pas une plante réservée à Limen. Et même si elle l'était, on reçoit des cargaisons de partout."
+    sael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:556
+translate english 2bcae3da:
+
+    # noam raison "Tu as déjà utilisé ça pour soigner quelqu'un ?"
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:557
+translate english 63f39775:
+
+    # sael neutre "Non. Certaines préparations irritent les voies respiratoires. Je ne vais pas faire semblant de connaître les dosages."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:558
+translate english dabfae34:
+
+    # ryn agace "Donc maintenant, je suis censé me souvenir de toutes les mauvaises herbes de mon district ?"
+    ryn agace ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:559
+translate english cbbf8c97:
+
+    # lysa blase "Ce serait pratique, mais on va s'en passer."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:560
+translate english cecc0d06:
+
+    # "Ryn se lève, manifestement furieux. Sael ne le retient pas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:561
+translate english a0bffb8f:
+
+    # sael fatigue "Vous avez autre chose ?"
+    sael fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:562
+translate english 43f76609:
+
+    # noam reflexion "Oui. La plaque dans le conduit. Tu crois qu'elle a pu être posée avant l'échange des chambres ?"
+    noam reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:563
+translate english 778700d8:
+
+    # sael raison "Sans connaître les accès, je ne peux pas te dire quand. Mais si tu veux comprendre la mort de Tomas, c'est une question plus utile que de chercher qui a déjà vu cette plante."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:570
+translate english 1d3160e7:
+
+    # noam raison "Kael, regarde cette photo. C'est toi qui as installé cette plaque ?"
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:571
+translate english 9a8d0a70:
+
+    # kael surpris "Quoi ? Non. Attends..."
+    kael surpris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:572
+translate english 91e0026f:
+
+    # "Il agrandit l'image, puis pose sa tablette."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:573
+translate english 7d26163c:
+
+    # kael reflexion "Nous, on a fixé des protections devant les grilles. Pas ça. Cette plaque est dans le réseau lui-même."
+    kael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:574
+translate english 9113f349:
+
+    # lysa reflexion "Et elle renvoie l'air vers une seule chambre."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:575
+translate english 89662e7b:
+
+    # kael reflexion "Oui. C'est du bricolage, mais ça peut marcher."
+    kael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:576
+translate english 6d58e6b1:
+
+    # noam inquiet "Qui peut entrer dans cette branche ?"
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:577
+translate english fc48a3eb:
+
+    # kael neutre "Ceux qui ont accès à la maintenance. Et je parle pas seulement de moi. On a déplacé des outils là-dedans plusieurs fois."
+    kael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:578
+translate english 881548c2:
+
+    # lysa reflexion "Le journal des entrées ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:579
+translate english 7fec3914:
+
+    # kael raison "Je peux essayer de le récupérer. Mais il y a plusieurs lecteurs, et ils ne conservent pas tous la même chose."
+    kael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:580
+translate english 588e4e94:
+
+    # noam raison "Tu penses que le montage a été posé récemment ?"
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:581
+translate english 285f8843:
+
+    # kael reflexion "Sur photo, impossible de dater ça. Et ne me demande pas une heure, j'en sais rien."
+    kael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:582
+translate english 4eb15c85:
+
+    # lysa blase "On peut au moins exclure que ce soit une pièce normale ?"
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:583
+translate english e777da64:
+
+    # kael neutre "Oui. Ça, je peux te le dire."
+    kael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:584
+translate english 549abcec:
+
+    # noam reflexion "Et tu connais le Bulbuma ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:585
+translate english e7703c44:
+
+    # kael calme "De nom. On a des plantes de ce genre dans certains secteurs d'Orbite. Mais pour l'espèce exacte, demande à quelqu'un d'autre."
+    kael calme ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:586
+translate english cf3db796:
+
+    # noam raison "Préviens-moi si tu retrouves les heures de passage."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:587
+translate english 912c4db4:
+
+    # kael neutre "D'accord. Je regarde ça."
+    kael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:594
 translate english 01e30ede:
 
     # noam reflexion "On avait regardé cette grille le premier jour. Elle n'a pas bougé."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:564
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:595
 translate english 87d0b878:
 
     # lysa neutre "Oui. Mais ce qu'on a trouvé était plus loin dans le conduit."
     lysa neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:565
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:596
 translate english e5d4c23a:
 
     # noam raison "Donc quelqu'un pouvait toucher à cette plaque depuis la maintenance, sans passer par la chambre."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:566
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:597
 translate english 98bf428d:
 
     # lysa inquiet "Ça me plaît pas du tout."
     lysa inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:567
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:598
 translate english 9fc93a52:
 
     # "Je photographie une nouvelle fois les fixations. Elles ont l'air intactes."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:575
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:606
 translate english 2b906f73:
 
     # noam raison "Le flacon avait l'air tellement évident, le jour où on l'a trouvé."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:576
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:607
 translate english a3123709:
 
     # lysa reflexion "Tu crois que quelqu'un l'a mis exprès ?"
     lysa reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:577
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:608
 translate english 71190c21:
 
     # noam fatigue "Je sais pas. Mais il n'explique pas la plaque et les trucs brûlés."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:578
-translate english 3981c17c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:609
+translate english 256e1ccb:
 
-    # lysa raison "Ouais. Et Iris a jamais dit qu'il avait pris ces comprimés."
-    lysa raison ""
+    # lysa reflexion "Ouais. Et Iris a jamais dit qu'il avait pris ces comprimés."
+    lysa reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:579
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:610
 translate english add36217:
 
     # noam neutre "Je vais noter cette contradiction. Pas plus."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:586
-translate english fd8eb45c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:617
+translate english 720b39be:
 
-    # iris fatigue "Dis-moi que tu viens pas encore pour me demander si j'ai trouvé un meurtrier."
-    iris fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:587
-translate english 94cc5302:
-
-    # noam neutre "Non. Je voudrais comprendre ce qu'on sait vraiment sur l'intoxication."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:588
-translate english 868f1bd0:
-
-    # iris raison "Ses symptômes sont compatibles avec une substance inhalée. Le récipient et la plaque nous donnent une piste sérieuse."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:589
-translate english 2839ef7b:
-
-    # noam reflexion "Mais tu peux pas confirmer la cause exacte ?"
+    # noam reflexion "Vous avez pu comparer les symptômes de Tomas avec ce qu'on a trouvé ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:590
-translate english d120dcc4:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:618
+translate english c4d12fce:
 
-    # iris neutre "Non. Et je veux pas faire croire que oui."
-    iris neutre ""
+    # sael raison "Oui. Et ça reste compatible avec une intoxication. Mais ce n'est pas une preuve que le bol l'a tué."
+    sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:591
-translate english a36bd1be_3:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:619
+translate english 5dbaf8a6:
 
-    # noam fatigue "D'accord."
-    noam fatigue ""
+    # iris fatigue "La fiche que j'ai trouvée décrit des réactions proches. Le problème, c'est qu'on n'a pas identifié ce qu'il y avait vraiment dans le récipient."
+    iris fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:592
-translate english fbcfed8f:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:620
+translate english 229f97d5:
 
-    # iris inquiet "Tu te rends compte de ce que ça veut dire, si c'est ça ?"
-    iris inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:593
-translate english cebe02b3:
-
-    # noam neutre "Ouais. C'est pour ça que je voudrais être sûr."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:594
-translate english 20af1e03:
-
-    # iris raison "Alors garde les résultats. Ne rajoute rien."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:600
-translate english d2dec3be:
-
-    # "Iris me laisse regarder la photo du fragment sur son écran. Elle garde le sachet fermé."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:602
-translate english 2b3593eb:
-
-    # noam raison "Tu l'as identifié avec certitude ?"
+    # noam raison "Donc on peut parler d'un dispositif suspect. Pas annoncer la cause exacte."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:603
-translate english 1bf81919:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:621
+translate english f9249661:
 
-    # iris neutre "Non. Ça ressemble beaucoup à du Bulbuma Corienis, mais il y a d'autres espèces proches."
-    iris neutre ""
+    # sael neutre "Voilà."
+    sael neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:604
-translate english 8d05494f:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:622
+translate english a38e3f26:
 
-    # noam reflexion "Et c'est dangereux quand on le brûle ?"
-    noam reflexion ""
+    # iris agace "C'est fou, il nous écoute parfois."
+    iris agace ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:605
-translate english f2ed9211:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:623
+translate english 030f0982:
 
-    # iris raison "Certaines préparations peuvent dégager des substances toxiques. Ça dépend de ce qu'on chauffe."
-    iris raison ""
+    # noam taquin "Très drôle."
+    noam taquin ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:606
-translate english 56369d23:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:624
+translate english 20e40728:
 
-    # noam fatigue "Ça nous laisse pas mal d'inconnues."
-    noam fatigue ""
+    # sael inquiet "Et ne laisse personne aller retirer le bol pour le montrer aux autres. Il faut conserver ce qu'on a trouvé."
+    sael inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:607
-translate english 5316e13e:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:630
+translate english 4f9c4b75:
 
-    # iris fatigue "Bienvenue dans mon quotidien."
-    iris fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:608
-translate english f03e1376:
-
-    # "Je garde la fiche descriptive, sans annoncer que le fragment vient forcément de cette espèce."
+    # "Iris me montre la photo du fragment, à côté d'une fiche botanique. Sael observe les deux images."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:614
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:632
+translate english 1bdadf8a:
+
+    # noam reflexion "C'est vraiment la même plante ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:633
+translate english deaf593d:
+
+    # iris raison "Ça y ressemble. Mais regarde, celle d'à côté aussi. Elles se ressemblent presque toutes sur une photo comme ça."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:634
+translate english 180bbbd4:
+
+    # sael neutre "Et une plante chauffée n'a pas forcément les mêmes effets qu'une plante fraîche."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:635
+translate english 9df36f26:
+
+    # noam fatigue "Donc on ne peut pas dire que ça vient de Limen."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:636
+translate english ea95842e:
+
+    # sael raison "Non. Et on ne sait même pas encore quelle espèce c'est."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:637
+translate english ad9ad20f:
+
+    # iris neutre "Je garde ces deux fiches. Si on retrouve un vrai échantillon exploitable, on pourra comparer."
+    iris neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:643
 translate english 6511586e:
 
     # "Elias m'ouvre le journal des accès locaux. Les lignes ne couvrent pas toute la nuit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:616
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:645
 translate english d0a22781:
 
     # noam raison "C'est tout ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:617
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:646
 translate english 9d42284c:
 
     # elias fatigue "Ouais. Une partie des terminaux enregistre sur place, une autre non. Et je vais pas t'inventer les lignes manquantes."
     elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:618
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:647
 translate english fb971165:
 
     # noam reflexion "Donc on peut pas savoir qui a circulé ici le soir du 25 ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:619
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:648
 translate english 5d118de2:
 
     # elias raison "Pas avec cet écran. Kael verra s'il peut récupérer les journaux du lecteur des dortoirs."
     elias raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:620
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:649
 translate english efeb7c34:
 
     # noam neutre "OK. Tu peux me faire une copie ?"
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:621
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:650
 translate english 9ceb30df:
 
     # elias neutre "Ouais, mais ça sera juste ce qu'on a déjà."
     elias neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:622
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:651
 translate english a2c61bf2:
 
     # "J'enregistre les données partielles. Aucune entrée ne désigne un coupable."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:628
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:657
 translate english eec3a98b:
 
     # "Je consulte les fiches des plantes poussant dans les zones arides."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:629
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:658
 translate english 430ab79e:
 
     # "Le Bulbuma Corienis est surtout cité pour certaines régions de Limen, mais des espèces proches existent aussi dans des secteurs d'Orbite."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:630
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:659
 translate english 01850d03:
 
     # noam reflexion "Donc ça veut rien dire sur le district de celui qui l'a apporté."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:631
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:660
 translate english 5aef70aa:
 
     # "Je garde les pages. Ça évitera au moins qu'on accuse Ryn ou Sael uniquement à cause de leur origine."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:636
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:665
 translate english 6c7a4894:
 
     # "Les registres des livraisons sont longs et pas très bien renseignés. Il y a des lots qui passent d'un district à l'autre sans détailler chaque contenu."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:637
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:666
 translate english 60fa6890:
 
     # "Je cherche les plantes médicinales, les résidus organiques et les petits récipients. Plusieurs lignes pourraient convenir, aucune ne permet d'identifier celui trouvé dans le conduit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:638
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:667
 translate english b6e1217f:
 
     # noam fatigue "Super. Des listes partout et rien de précis."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:639
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:668
 translate english ee52bc07:
 
     # "Je sauvegarde les références des lots. Elles pourront servir si on retrouve une provenance exacte."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:645
-translate english 57ee859c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:674
+translate english 54590323:
 
-    # noam raison "T'as appris ce qu'on a trouvé dans le conduit ?"
-    noam raison ""
+    # "Julian remue son café depuis un bon moment. Quand je m'assois, il pose enfin sa cuillère."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:646
-translate english d5a877a0:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:675
+translate english 8ca75608:
 
-    # julian inquiet "Un bol brûlé, ouais. Kael m'a dit qu'il y avait une plaque bizarre."
-    julian inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:647
-translate english af216a75:
-
-    # noam neutre "Tu penses toujours que Tomas s'est suicidé ?"
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:648
-translate english 6ac5bad3:
-
-    # julian fatigue "J'en sais rien. Je pensais que c'était les somnifères, mais là..."
+    # julian fatigue "Kael m'a raconté pour le conduit. C'est vrai ?"
     julian fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:649
-translate english 8b7d2092:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:676
+translate english a9391e76:
 
-    # noam raison "Iris peut pas encore confirmer."
+    # noam raison "La plaque et le bol, oui. Pour le reste, Sael continue les examens."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:650
-translate english 80966e21:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:677
+translate english 88ff9ac6:
 
-    # julian triste "Tu sais, moi je l'ai vu pleurer presque la veille. J'étais sûr qu'il avait craqué."
+    # julian reflexion "Putain... Et moi qui étais sûr qu'il avait pris ces comprimés."
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:678
+translate english de215461:
+
+    # noam neutre "Tu pouvais pas savoir."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:679
+translate english 471250c2:
+
+    # julian colere "Si. J'aurais surtout pu l'écouter deux minutes, au lieu de lui hurler dessus."
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:680
+translate english ca0d3865_1:
+
+    # noam inquiet "Julian..."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:681
+translate english 5136bed4:
+
+    # julian fatigue "Je l'ai vu pleurer. Je me suis dit qu'il avait craqué. C'était tellement simple comme explication."
+    julian fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:682
+translate english 8d71fe0c:
+
+    # noam raison "Être mal ne veut pas dire qu'on veut mourir."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:683
+translate english ff692dc8:
+
+    # julian triste "Ouais. Je comprends, maintenant."
     julian triste ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:651
-translate english aa40f2ce:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:684
+translate english 8ecb7c08:
 
-    # noam fatigue "On peut être au fond du trou et mourir pour autre chose."
-    noam fatigue ""
+    # "Il serre sa tasse au point que ses doigts blanchissent."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:652
-translate english 2ec8a38b:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:685
+translate english fd7b057f:
 
-    # julian neutre "Ouais. Ça, je commence à le comprendre."
-    julian neutre ""
+    # julian inquiet "Tu crois que quelqu'un a fait ça exprès ?"
+    julian inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:658
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:686
+translate english e09d0a2c:
+
+    # noam reflexion "Je crois que quelqu'un a installé le dispositif. Pourquoi, et pour qui, je sais pas."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:687
+translate english fba5d1cc:
+
+    # julian determine "Alors trouve-le. Parce que si on repart sans savoir..."
+    julian determine ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:688
+translate english ec0cfd2c:
+
+    # noam neutre "Je cherche, Julian."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:689
+translate english 3543acb2:
+
+    # julian fatigue "Je sais. Désolé."
+    julian fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:695
 translate english 954ad5b7:
 
     # "Je repasse l'inventaire des équipements. Plusieurs boîtiers viennent d'Orbite ; d'autres ont été fabriqués dans les ateliers du Conclave."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:659
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:696
 translate english f48b8f38:
 
     # "Je ne trouve toujours rien qui identifie l'appareil vu dans les mains de Tomas."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:660
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:697
 translate english ed689fc6:
 
     # noam fatigue "C'est fou comme je me souviens mal de cette boîte..."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:661
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:698
 translate english 05245c4b:
 
     # "Je ferme l'inventaire. Je n'ai pas le droit de présenter ce manque de souvenir comme une preuve."
     ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:667
-translate english 1394a31d:
-
-    # "Nyra nous rejoint près de la porte. Je lui montre les photos du conduit."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:669
-translate english dbe034d7:
-
-    # nyra surpris "Attends, un bol brûlé ? Dans la ventilation ?"
-    nyra surpris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:670
-translate english fbfc18f4:
-
-    # noam raison "Ouais. Et une plaque qui redirigeait l'air."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:671
-translate english b8519878:
-
-    # nyra reflexion "C'est... bizarre. Vraiment bizarre."
-    nyra reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:672
-translate english 89cb4fbf:
-
-    # lysa raison "Iris pense que le récipient a pu servir à diffuser une substance toxique."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:673
-translate english 82cfcfe3:
-
-    # nyra inquiet "Merde."
-    nyra inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:674
-translate english dd415353:
-
-    # noam neutre "On peut toujours pas affirmer que c'est ça qui l'a tué."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:675
-translate english a15a7148:
-
-    # nyra raison "Mais ça expliquerait comment quelqu'un aurait pu agir sans ouvrir la porte."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:677
-translate english 7d047b4c:
-
-    # lysa neutre "On a posé des questions à ceux qui connaissaient peut-être la plante."
-    lysa neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:678
-translate english 9dead107:
-
-    # nyra reflexion "Et alors ?"
-    nyra reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:679
-translate english 6d69b4d3:
-
-    # noam raison "Rien qui dise d'où viennent les résidus."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:681
-translate english 6cd9895a:
-
-    # lysa neutre "On n'a pas encore demandé aux autres d'où ça peut venir."
-    lysa neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:682
-translate english d79cec16:
-
-    # nyra raison "Alors ne vous pressez pas de désigner quelqu'un. On a le temps d'examiner les documents."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:683
-translate english 1adc2b86:
-
-    # nyra neutre "Ça nous dit pas d'où vient ce qu'on a trouvé."
-    nyra neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:684
-translate english 56bdb8a5:
-
-    # lysa raison "Non. On va regarder les livraisons."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:685
-translate english 6951fb54:
-
-    # nyra sourire "Je peux m'en occuper. J'ai déjà consulté une partie des registres pour Keyper."
-    nyra sourire ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:686
-translate english b109b840:
-
-    # noam neutre "Ouais, merci."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:687
-translate english 110b581c:
-
-    # nyra reflexion "Juste une chose. Si on annonce que Tomas a été assassiné, ça risque de partir en vrille."
-    nyra reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:688
-translate english b4c0a57c:
-
-    # noam raison "Je sais. Iris va présenter les éléments, pas accuser quelqu'un."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:689
-translate english e113f77f:
-
-    # nyra neutre "OK. Je vais regarder ce que je trouve dans les livraisons."
-    nyra neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:690
-translate english 57915614:
-
-    # "Elle part vers les archives. Lysa referme son carnet."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:691
-translate english 1b49a74a:
-
-    # lysa blase "Elle a pas tort. On a déjà assez de gens sur les nerfs."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:692
-translate english dc432b37:
-
-    # noam fatigue "C'est bien pour ça que je veux pas accuser quelqu'un sans preuve."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:701
-translate english bc403d02:
-
-    # "On se retrouve au Conclave à la demande d'Iris. La place de Tomas reste vide, et cette fois personne ne propose de faire semblant de préparer un vote."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:703
-translate english bd3a9b61:
-
-    # iris raison "On a trouvé un récipient avec des résidus brûlés dans le conduit relié à la chambre d'Elen."
-    iris raison ""
-
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:704
-translate english 61952add:
+translate english 79f8867f:
 
-    # julian surpris "Un récipient ?"
-    julian surpris ""
+    # "Nyra nous retrouve près de la porte. Elle regarde les photographies sans rien dire pendant quelques secondes."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:706
-translate english b96cf1be:
+translate english 43e07946:
 
-    # lysa raison "Un petit bol, oui. Il y avait une plaque qui changeait la circulation de l'air."
-    lysa raison ""
+    # nyra surpris "Attends, ce récipient était bien dans la ventilation de la chambre d'Elen ?"
+    nyra surpris ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:707
-translate english 79f87788:
+translate english fb9be6f0:
 
-    # noam neutre "On a photographié le montage. C'était pas une des protections installées par Kael."
-    noam neutre ""
+    # noam raison "Avec une plaque qui dirigeait l'air vers la chambre d'Elen."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:708
+translate english 3e082939:
+
+    # nyra reflexion "Montre-moi les photos. Je voudrais voir ce que vous avez trouvé."
+    nyra reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:709
-translate english 07faef24:
+translate english a4b11fae:
 
-    # elen inquiet "Mais quelqu'un a mis ça là ?"
-    elen inquiet ""
+    # lysa reflexion "Sael pense qu'une intoxication est possible."
+    lysa reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:710
-translate english 1ee3a32b:
+translate english 620171ba:
 
-    # iris raison "Ça ne fait pas partie du réseau normal. Oui, quelqu'un l'a placé."
-    iris raison ""
+    # nyra inquiet "Merde... D'accord. Je comprends mieux pourquoi elle veut qu'on en parle."
+    nyra inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:711
+translate english 15af8379:
+
+    # noam reflexion "On n'a pas réussi à savoir quand le montage a été installé."
+    noam reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:712
-translate english e5fb3af7:
+translate english bf68ae14:
 
-    # julian reflexion "Tu penses que Tomas a été empoisonné ?"
-    julian reflexion ""
+    # nyra raison "Il faudra savoir à quel moment ça a été posé. Sinon on ne pourra même pas dire si Tomas était la personne visée."
+    nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:713
-translate english 14d86014:
+translate english 31325359:
 
-    # iris neutre "C'est une possibilité sérieuse. On a retrouvé des fragments végétaux brûlés. Une partie pourrait provenir d'une plante capable de dégager des substances toxiques."
-    iris neutre ""
+    # lysa inquiet "Ouais."
+    lysa inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:715
-translate english ac525a64:
+translate english e12c46a2:
 
-    # elen peur "Attends... Tu veux dire qu'il a pu respirer ça pendant qu'il dormait ?"
-    elen peur ""
+    # noam raison "J'ai regardé les livraisons. Rien qui permette de retracer le récipient."
+    noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:716
-translate english 041c628b:
+translate english 928de53f:
 
-    # iris reflexion "Ça pourrait correspondre à une intoxication par inhalation. Mais je n'ai pas encore la preuve que ce soit la cause de sa mort."
-    iris reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:717
-translate english 8a2a1df4:
-
-    # elen triste "Oh, putain..."
-    elen triste ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:719
-translate english 44dee981:
-
-    # julian neutre "Et les somnifères ?"
-    julian neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:720
-translate english b943705e:
-
-    # iris neutre "On sait toujours pas s'il en a pris. Le flacon ne suffit pas à expliquer la plaque et le récipient."
-    iris neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:722
-translate english 067db26a:
-
-    # elen colere "Donc il s'est peut-être pas suicidé du tout !"
-    elen colere ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:723
-translate english 597e2eb3:
-
-    # iris raison "Oui. C'est possible."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:726
-translate english 6c460659:
-
-    # ryn agace "Et vous avez commencé par nous demander si on connaissait cette plante."
-    ryn agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:728
-translate english 344d8fc4:
-
-    # ryn agace "Et là, parce qu'on vient de Limen, on devient suspects ?"
-    ryn agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:730
-translate english a449eae3:
-
-    # julian surpris "Quelle plante ?"
-    julian surpris ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:731
-translate english e9f17375:
-
-    # lysa raison "Du Bulbuma Corienis. Ça pousse dans les régions arides."
-    lysa raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:733
-translate english d90a0947:
-
-    # ryn colere "Voilà ! Tu vois !"
-    ryn colere ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:734
-translate english ecc612d7:
-
-    # sael calme "Ryn. Arrête de t'énerver."
-    sael calme ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:735
-translate english b6625971:
-
-    # ryn agace "Mais on nous a posé des questions parce qu'on vient de Limen !"
-    ryn agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:736
-translate english dbcd7a26:
-
-    # noam agace "On sait que cette plante peut venir de plusieurs endroits !"
-    noam agace ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:737
-translate english 8f0c08ed:
-
-    # sael raison "La provenance d'une plante ne permet pas d'identifier celui qui l'a apportée."
-    sael raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:739
-translate english ac415014:
-
-    # nyra raison "Et il y a des régions arides à Orbite. Sans parler des livraisons entre districts."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:741
-translate english 5efa7d57:
-
-    # julian reflexion "C'est pas pour autant qu'on doit ignorer la piste."
-    julian reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:742
-translate english 3ef38914:
-
-    # nyra neutre "Non. Mais on peut chercher sans décider que les gens de Limen sont coupables."
+    # nyra neutre "Laisse-moi les références que tu as déjà vérifiées. Je vais regarder ce qu'on peut retrouver dans les documents d'Orbite."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:744
-translate english c1683e7a:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:718
+translate english a815b2bd:
 
-    # kael raison "La plaque ne ressemble pas aux protections habituelles. Je vais vérifier les journaux de maintenance."
-    kael raison ""
+    # nyra neutre "Je vais reprendre les registres des livraisons. Je les connais déjà assez bien depuis les recherches de Tomas."
+    nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:748
-translate english 60f20711:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:720
+translate english bf203453:
 
-    # noam raison "J'ai consulté les premiers journaux avec Elias. Ils sont incomplets."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:749
-translate english bcf489ff:
-
-    # kael reflexion "Oui. Je vais essayer de récupérer les données locales de l'accès des dortoirs."
-    kael reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:750
-translate english 10e411ed:
-
-    # lysa fatigue "Donc pas de nom, pour le moment."
+    # lysa fatigue "Ryn a pas apprécié qu'on lui parle du Bulbuma."
     lysa fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:753
-translate english 8c8bda80:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:721
+translate english c1cc35f2:
 
-    # noam raison "J'ai regardé les livraisons. Plusieurs lots ont circulé entre districts, mais je n'ai pas retrouvé d'origine certaine."
+    # nyra neutre "Il a ses raisons. J'aimerais éviter qu'il en entende parler une deuxième fois devant tout le monde comme si on avait déjà décidé que ça venait de Limen."
+    nyra neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:722
+translate english edb70f27:
+
+    # noam raison "Sael veut présenter les résultats au groupe."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:754
-translate english 91debfaf:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:723
+translate english ce98af06:
 
-    # nyra raison "Alors on peut pas accuser quelqu'un parce qu'il vient d'une région aride."
-    nyra raison ""
+    # nyra reflexion "D'accord. Sael présente ses conclusions, nous on apporte les documents. Si quelqu'un avance un nom, demande-lui sur quoi il s'appuie."
+    nyra reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:755
-translate english 2e1f638d:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:724
+translate english 84f7aa12:
 
-    # sael neutre "C'est tout ce que je demande."
-    sael neutre ""
+    # lysa blase "À mon avis, elle le sera quand même."
+    lysa blase ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:758
-translate english 49d6559e:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:725
+translate english c481fb6d:
 
-    # julian triste "J'ai parlé avec Noam. Je croyais vraiment qu'il s'était suicidé, mais là... j'en sais plus rien."
-    julian triste ""
+    # nyra neutre "Je vous rejoins après. Je passe aux archives."
+    nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:759
-translate english 8d65989d:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:726
+translate english 1b0cb6a4:
 
-    # elen fatigue "Moi non plus."
-    elen fatigue ""
+    # "Elle s'éloigne. Lysa reste un moment devant les photos."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:762
-translate english 4ae20aa5:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:727
+translate english 29ff3f57:
 
-    # elen inquiet "Vous pensez vraiment que quelqu'un ici a fait ça ?"
-    elen inquiet ""
+    # lysa inquiet "Ça va partir en vrille."
+    lysa inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:763
-translate english 9835bd71:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:728
+translate english 1f60afeb:
 
-    # noam fatigue "On sait pas qui a pu passer par les conduits. Mais quelqu'un y a installé quelque chose."
+    # noam fatigue "Ouais. Je sais."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:765
-translate english 8eaaa115:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:736
+translate english 581cb035:
 
-    # lysa raison "Et cette personne pouvait préparer le dispositif sans ouvrir la porte d'Elen."
-    lysa raison ""
+    # "Quand j'entre au Conclave, presque tout le monde est déjà là. Personne n'a touché à la place de Tomas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:737
+translate english 5c1206a7:
+
+    # "Julian est debout derrière son siège. Elen regarde le pupitre vide. Ryn a les bras croisés et l'air de vouloir être n'importe où ailleurs."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:739
+translate english b109d24e:
+
+    # sael raison "Bon. Je vais pas tourner autour du pot. On a trouvé quelque chose dans la ventilation de la chambre d'Elen."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:740
+translate english 439e8a5d:
+
+    # julian inquiet "Quel genre de chose ?"
+    julian inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:741
+translate english acaed65f:
+
+    # noam raison "Une plaque qui détourne l'air et un récipient avec des restes brûlés. C'était caché dans le conduit."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:742
+translate english a4afc0e6:
+
+    # elen surpris "Dans MA chambre ?"
+    elen surpris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:743
+translate english d957cf77:
+
+    # lysa reflexion "Dans le conduit qui y mène. Il y avait des fragments de plante dedans."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:744
+translate english f561ff49:
+
+    # sael reflexion "Certains symptômes de Tomas sont compatibles avec une intoxication par inhalation. Ça ne me suffit pas à confirmer la cause de sa mort."
+    sael reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:745
+translate english 5b3aa625:
+
+    # julian colere "Mais le bol, il a pas poussé tout seul !"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:746
+translate english bd12186a:
+
+    # kael raison "Non. C'est une installation qui n'existe pas sur les plans."
+    kael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:747
+translate english b38646c6:
+
+    # elen peur "Attendez. Donc... quelqu'un aurait pu mettre un truc là-dedans, et je l'aurais respiré en dormant ?"
+    elen peur ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:748
+translate english 494cdc10:
+
+    # sael raison "C'est possible."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:749
+translate english 5cde9bb2:
+
+    # elen colere "C'est tout ce que tu peux me dire ?"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:750
+translate english 082f0136:
+
+    # sael inquiet "Elen, je sais que ça fait peur. Je préfère te dire ce que je sais plutôt que d'inventer."
+    sael inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:751
+translate english 12297f4c:
+
+    # "Elen se lève. Sa chaise recule d'un coup."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:752
+translate english 22d2f716:
+
+    # elen colere "Mais c'était MA chambre ! C'est moi qui lui ai dit d'y aller !"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:753
+translate english 874484fd:
+
+    # noam inquiet "Elen, attends..."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:754
+translate english bf4c0f13:
+
+    # elen triste "Non. Vous comprenez pas ? Si on avait pas échangé, c'est moi qui aurais dormi là !"
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:756
+translate english 2a9b5d51:
+
+    # "Julian cesse de bouger. Même Ryn ne dit plus rien."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:757
+translate english 9d7335d0:
+
+    # nyra reflexion "Attends, Elen. Il nous manque une information importante : on ne sait pas encore quand le dispositif a été installé."
+    nyra reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:758
+translate english a6049de5:
+
+    # elen surpris "Quoi ?"
+    elen surpris ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:759
+translate english 877a21fc:
+
+    # noam raison "C'est le problème. S'il était déjà là avant l'échange, tu aurais pu être visée. S'il a été installé après, quelqu'un savait que Tomas dormirait chez toi."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:760
+translate english 72cbc1bf:
+
+    # elen peur "Mais... il y avait des gens dans le couloir quand on en a parlé."
+    elen peur ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:761
+translate english f033d0f0:
+
+    # julian inquiet "Qui ?"
+    julian inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:762
+translate english c05afc5a:
+
+    # elen fatigue "J'en sais rien ! Je l'ai déjà dit ! Il voulait pas retourner dans sa chambre, alors j'ai proposé la mienne. J'ai pas pris la liste des gens qui passaient !"
+    elen fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:763
+translate english 1513af89:
+
+    # julian colere "Et personne a rien remarqué ? Personne ?"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:764
+translate english 6a9d3f5f:
+
+    # lysa colere "Julian. Arrête de lui tomber dessus."
+    lysa colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:765
+translate english ba60e81b:
+
+    # julian colere "Je lui tombe pas dessus ! J'essaie de comprendre !"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:766
+translate english ca49d207:
+
+    # elen colere "Bah moi aussi !"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:767
+translate english d8db81bf:
+
+    # "Elen se rassoit brusquement. Elle essuie son visage avec sa manche."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:768
-translate english 583e459e:
+translate english 67f39189:
 
-    # julian fatigue "Je pensais vraiment que Tomas avait pu..."
-    julian fatigue ""
+    # iris fatigue "On va tous se calmer deux secondes. Et le flacon de somnifères, on n'a toujours pas prouvé que Tomas avait pris quoi que ce soit."
+    iris fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:769
-translate english 2864639d:
+translate english cb7fe968:
 
-    # julian triste "Merde. Je lui ai crié dessus jusqu'à la fin."
+    # julian triste "Super. Donc il s'est peut-être pas suicidé. Il s'est peut-être fait tuer pendant que je pensais que..."
     julian triste ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:770
-translate english d0c8f344:
+translate english 94144a34:
 
-    # elen triste "Julian..."
-    elen triste ""
+    # "Il s'arrête. Personne ne termine sa phrase à sa place."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:771
-translate english 6d4e75f7:
+translate english f83e891a:
 
-    # julian fatigue "Non, laisse. Je sais."
-    julian fatigue ""
+    # ryn agace "Et maintenant, vous allez accuser qui ?"
+    ryn agace ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:773
-translate english f9473dd3:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:772
+translate english dd37bea4:
 
-    # iris determine "Je garde les prélèvements et je continue les examens. Et je veux que personne ne touche au montage dans le conduit sans nous prévenir."
-    iris determine ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:774
-translate english 2e1cb42c:
-
-    # nyra raison "On peut aussi reprendre calmement les témoignages de cette nuit-là. Avec ce qu'on vient de trouver, certaines choses vont peut-être changer."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:775
-translate english 22efb286:
-
-    # noam neutre "Ouais. Mais pas ce soir."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:776
-translate english ce767111:
-
-    # "Personne ne proteste. On quitte la table les uns après les autres, sans savoir quoi dire à Elen."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:785
-translate english 2220abcb:
-
-    # "Je pose la tablette sur le lit. Je suis couvert de poussière, mais j'ai pas envie de me lever pour aller me laver."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:786
-translate english 71971ce8:
-
-    # "J'ouvre les photos : la plaque, le bol noirci, les fragments végétaux. Tout ça était juste derrière une chambre où on pensait que personne ne pouvait entrer."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:787
-translate english 345f8564:
-
-    # think "Le verrou était bien fermé. Et pourtant, il suffisait peut-être de passer par les conduits."
-    think ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:788
-translate english 9c9ebe1d:
-
-    # "Je reviens au flacon de somnifères. Il paraît presque trop pratique maintenant. Mais peut-être que je suis en train de lui donner un sens qu'il n'a pas."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:789
-translate english f58fe290:
-
-    # "Je repense à la première fois qu'on a ouvert la porte. Nyra avait proposé d'aérer. Avec cette odeur, je lui aurais demandé la même chose."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:790
-translate english 2e61702e:
-
-    # "Je reprends les témoignages et les quelques notes que j’ai réussi à obtenir aujourd’hui. Rien ne permet de dire qui a installé cette plaque."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:791
-translate english 20ef9dc2:
-
-    # "La plante pourrait venir de Limen, ou d'Orbite. Et même ça, ça ne prouve rien."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:792
-translate english d63ad7e8:
-
-    # noam reflexion "Mais pourquoi Tomas ?"
+    # noam reflexion "Personne, tant qu'on n'a pas recoupé les indices."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:793
-translate english b43a902c:
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:774
+translate english 5d14b6e9:
 
-    # "Pour son vote ? Parce qu'il avait énervé tout le monde ? Ou parce qu'il avait découvert quelque chose que quelqu'un ne voulait pas qu'il trouve ?"
+    # ryn colere "Pourtant, vous êtes venus me parler de cette putain de plante."
+    ryn colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:776
+translate english fa3b4b86:
+
+    # ryn colere "Cette plante vient de Limen, c'est ça ? Parce que je vous vois venir."
+    ryn colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:777
+translate english 49d3d077:
+
+    # sael neutre "On en trouve aussi ailleurs. Et on ne sait même pas si les fragments viennent bien de cette espèce."
+    sael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:778
+translate english 2f784041:
+
+    # ryn colere "Voilà. Mais c'est quand même mon district qu'on regarde !"
+    ryn colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:779
+translate english bfb5126b:
+
+    # julian determine "Ryn, personne n'a dit que tu l'avais tué. Mais je vais pas ignorer une piste juste parce que ça te vexe."
+    julian determine ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:780
+translate english 173fc8e1:
+
+    # ryn colere "Répète ça."
+    ryn colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:782
+translate english 2e9a3b1b:
+
+    # "Ryn se lève. Julian ne recule pas."
     ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:783
+translate english 4bf46ddd:
+
+    # sael determine "Ryn. Assieds-toi."
+    sael determine ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:784
+translate english cb3d2ae1:
+
+    # ryn colere "Laisse-moi."
+    ryn colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:785
+translate english 3dd3248c:
+
+    # sael raison "Je te demande de t'asseoir."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:786
+translate english 1c80403f:
+
+    # "Ryn finit par tirer sa chaise. Le bruit résonne dans toute la salle."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:788
+translate english 87108c61:
+
+    # kael raison "Pour la plaque, un accès de maintenance suffit. Pas besoin d'ouvrir la porte d'Elen."
+    kael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:789
+translate english a93df7a9:
+
+    # julian reflexion "Et combien de personnes ont accès à la maintenance ?"
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:790
+translate english b44d0169:
+
+    # kael fatigue "Plusieurs. Pas juste moi et Elias."
+    kael fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:791
+translate english e2cec5cf:
+
+    # julian colere "C'est pas une réponse."
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:792
+translate english 67c64d54:
+
+    # kael neutre "C'est la seule que je peux te donner aujourd'hui."
+    kael neutre ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:794
-translate english 5ba550ff:
+translate english 2849218b:
 
-    # "J'ouvre une dernière fois le dossier Keyper-IIB. Il y a les unités ÉID-0, le livre sur la résonance Yanma et ce petit appareil disparu."
-    ""
+    # noam raison "J'ai regardé les journaux avec Elias. Il manque une partie des données de cette nuit-là."
+    noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:795
-translate english 1998696c:
+translate english 514429ec:
 
-    # "Je sais pas si c'est lié au bol dans les conduits. Je sais seulement que Tomas avait commencé à chercher, et qu'il n'aura jamais terminé."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:796
-translate english dab534f0:
-
-    # "Demain, je reprends tous les indices. Même ceux qui ont l'air de ne rien avoir à faire là."
-    ""
+    # kael reflexion "Je vais tenter de récupérer ce que le lecteur local a gardé."
+    kael reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:797
-translate english 47089e7b:
+translate english 7e3b6fe0:
 
-    # "Je coupe l'écran."
+    # kael raison "Je vais vérifier les journaux des lecteurs. J'aurai peut-être des heures de passage."
+    kael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:799
+translate english 975000be:
+
+    # noam raison "Et les registres de livraison sont incomplets. On ne sait pas d'où vient le bol."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:800
+translate english 53677d61:
+
+    # nyra raison "Je reprends les livraisons. Kael, est-ce que tu peux vérifier les badges de maintenance de ton côté ?"
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:801
+translate english 56c47a97:
+
+    # julian reflexion "Et si le responsable est dans cette salle ? On va tous le laisser se promener tranquillement ?"
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:802
+translate english 1227edef:
+
+    # lysa reflexion "Tu proposes quoi ? Qu'on s'enferme chacun dans sa chambre ?"
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:803
+translate english 3a02b151:
+
+    # julian colere "Je propose qu'on arrête de faire comme si on avait juste perdu une caisse de nourriture !"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:804
+translate english 902f8a91:
+
+    # elen fatigue "Vous pourriez arrêter de vous engueuler ? Juste ce soir ?"
+    elen fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:806
+translate english 44fbd506:
+
+    # "Personne ne répond tout de suite."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:808
+translate english 145d6e32:
+
+    # julian triste "J'ai déjà dit à Noam que j'avais eu tort sur les somnifères. Mais ça veut pas dire que je vais laisser tomber."
+    julian triste ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:810
+translate english 46bfeed1:
+
+    # julian triste "J'étais persuadé qu'il s'était suicidé. Je lui ai même pas laissé le temps de m'expliquer avant..."
+    julian triste ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:811
+translate english 811b91ab_1:
+
+    # julian fatigue "Merde."
+    julian fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:812
+translate english 7b80ac0d:
+
+    # sael raison "Écoutez. On garde le bol en place, on conserve les prélèvements, et personne ne touche au réseau sans prévenir. Je continuerai l'examen."
+    sael raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:813
+translate english d73459c9:
+
+    # kael neutre "Je m'occupe des journaux."
+    kael neutre ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:814
+translate english 964744af:
+
+    # nyra raison "D'accord. Je te transmettrai les références que je retrouve."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:815
+translate english 8904d7e8:
+
+    # noam raison "Demain, on reprend la chronologie. L'échange des chambres, les accès et ce que Tomas cherchait avant de mourir."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:816
+translate english 95f00e71:
+
+    # elen triste "Moi, je retourne pas dormir dans cette chambre."
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:817
+translate english 9ac38ffd:
+
+    # lysa inquiet "Tu peux rester avec moi."
+    lysa inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:818
+translate english 94f8a143:
+
+    # elen fatigue "Ouais... Merci."
+    elen fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:819
+translate english 36793643:
+
+    # "Elen quitte la table avec Lysa. Ryn part aussitôt après, sans un mot pour Julian."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:820
+translate english 7678e39a:
+
+    # "En quelques minutes, la salle se vide. La chaise de Tomas reste là, exactement comme avant."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:829
+translate english a9b1e7b3:
+
+    # "Je suis encore couvert de poussière. J'ai pris une douche, mais il y a toujours un peu de gris sous mes ongles."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:830
+translate english c403b318:
+
+    # "J'ouvre les photos de cet après-midi : la plaque, le bol noirci, les fragments. Puis celle de la chambre d'Elen, prise le jour où on a trouvé Tomas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:831
+translate english 00de2e00:
+
+    # "Je repense à Elen. Elle aurait pu dormir dans cette chambre. Ou quelqu'un a attendu de savoir que ce serait Tomas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:832
+translate english fe47829c:
+
+    # noam fatigue "C'est pas la même histoire..."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:833
+translate english dddfbe1f:
+
+    # "Le flacon ne prouve toujours rien. Et les résidus non plus, à eux seuls. Mais ça ne ressemble plus du tout à la mort qu'on imaginait il y a deux jours."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:834
+translate english 0baa23c1:
+
+    # "Je rouvre le dossier Keyper-IIB. Les unités ÉID-0, le livre sur la résonance Yanma et ce petit appareil que je n'ai jamais retrouvé."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:835
+translate english 33e47c15:
+
+    # "Tomas voulait nous parler de tout ça. J'étais persuadé qu'il aurait le temps."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:836
+translate english 2e38d92a:
+
+    # "Je fais défiler les images jusqu'à la photo du récipient, prise avant qu'on touche à la plaque."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:837
+translate english 4e4fafd4:
+
+    # "Sur le moment, je regardais les cendres. Là, je remarque surtout la surface autour : une trace claire, le fond du bol noirci, et juste à côté une partie restée presque propre."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:838
+translate english ac86f4d5:
+
+    # "Je zoome. Ce n'est peut-être qu'une marque laissée pendant l'installation. Ou pendant qu'on a déplacé la plaque."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:839
+translate english 9258ac04:
+
+    # noam reflexion "Attends..."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:840
+translate english 924567ac:
+
+    # "Je compare les deux clichés. Il y a une chose que je n'arrive pas à déterminer : est-ce que le récipient est resté exactement au même endroit tout le temps ?"
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:841
+translate english 2a7a6348:
+
+    # "Je pourrais essayer de le deviner pendant des heures. Ça ne me donnera ni l'heure où il a été installé, ni celle où il a servi."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:842
+translate english 2bb7254a:
+
+    # "Mais si le montage a été préparé avant l'échange des chambres, on cherche peut-être la mauvaise cible depuis le début."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:844
+translate english d996a7f8:
+
+    # "Je reviens au dernier message de Tomas. « On se voit demain. »"
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:845
+translate english 5d7fc8a9:
+
+    # "Je laisse la conversation ouverte sur la tablette."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:846
+translate english d02d359d:
+
+    # "Demain, il faudra reprendre la chronologie depuis le début. Et cette fois, je demanderai à chacun ce qu'il faisait vraiment cette nuit-là."
     ""
 
 translate english strings:
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:295
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:311
     old "À quel passage se fier ?"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:295
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:311
     old "La branche des dortoirs"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:295
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:311
     old "Le conduit qui descend vers les machines"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:313
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:330
     old "Quelle direction prendre ?"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:313
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:330
     old "Suivre le repère indiqué par Iris"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:313
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:330
     old "Explorer la branche la plus large"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:334
-    old "Comment examiner la plaque ?"
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:350
+    old "Comment vérifier la dérivation ?"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:334
-    old "Observer les fixations et le passage d'air"
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:350
+    old "Observer les fixations et suivre le courant d'air"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:334
-    old "Essayer de pousser directement"
+    # game/dlc/doppelganger_routes/scenario/28_0_1_1_0_1.rpy:350
+    old "Pousser la plaque pour regarder derrière"
     new ""
 

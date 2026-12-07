@@ -1,44 +1,44 @@
-﻿# TODO: Translation updated at 2026-08-06 18:52
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/salles/conclave.rpy:61
+# game/scenario/salles/conclave.rpy:53
 translate english conclave2_ecran_53bbe4a1:
 
     # "L'écran du Conclave reste allumé."
-    "The Conclave screen stays on."
+    ""
 
-# game/scenario/salles/conclave.rpy:62
+# game/scenario/salles/conclave.rpy:54
 translate english conclave2_ecran_2293608a:
 
     # "Des lignes d'information glissent lentement, trop vite pour être vraiment lues."
-    "Lines of information scroll by slowly, still too fast to really read."
+    ""
 
-# game/scenario/salles/conclave.rpy:63
+# game/scenario/salles/conclave.rpy:55
 translate english conclave2_ecran_aeb5edca:
 
     # think "Même silencieux, cet endroit donne l'impression d'attendre un vote."
-    think "Even in silence, this place feels like it's waiting for a vote."
+    think ""
 
-# game/scenario/salles/conclave.rpy:68
+# game/scenario/salles/conclave.rpy:60
 translate english conclave3_porte_debaras_a9cc72d8:
 
     # "Je pose la main près du capteur."
-    "I place my hand near the sensor."
+    ""
 
-# game/scenario/salles/conclave.rpy:69
+# game/scenario/salles/conclave.rpy:61
 translate english conclave3_porte_debaras_47aa782a:
 
     # "Un bip sec répond aussitôt."
-    "A sharp beep sounds immediately."
+    ""
 
-# game/scenario/salles/conclave.rpy:70
+# game/scenario/salles/conclave.rpy:62
 translate english conclave3_porte_debaras_830e5fba:
 
     # think "Permission denied."
-    think "Permission denied."
+    think ""
 
-# game/scenario/salles/conclave.rpy:75
+# game/scenario/salles/conclave.rpy:67
 translate english CONCLAVE_ENTREE_9160017a:
 
     # "Je rentre dans le Conclave"
-    "I enter the Conclave"
+    ""
 

@@ -1,1492 +1,1726 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:194
-translate english af57f469:
-
-    # "Je me réveille avec le rappel du vote du jour 27 sur ma tablette."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:195
-translate english 38d00549:
-
-    # "J'avais oublié de le désactiver. Après ce qui s'est passé hier, la dernière chose que je veux, c'est retourner voter."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:196
-translate english 02392259:
-
-    # "Je fais défiler mes notes : le flacon de somnifères, les draps trempés, le verrou intérieur, les témoignages..."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:197
-translate english ccddaf47:
-
-    # think "J'ai tout écrit. Et j'ai toujours aucune idée de ce qui lui est arrivé."
-    think ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:198
-translate english c8faddec:
-
-    # "Je me rappelle Tomas devant ses cartes, dans la salle d'observation. Il avait passé sa dernière journée à chercher Keyper."
-    ""
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:199
-translate english d622227c:
+translate english 14588fd5:
 
-    # noam fatigue "Bon. On va regarder ce qu'il a laissé."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:209
-translate english 6b1ae347:
-
-    # "Il reste plusieurs places libres. Celle de Tomas me saute aux yeux."
+    # "Le rappel du vote me réveille. J'avais oublié de désactiver l'alarme."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:211
-translate english 69f5f1d5:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:200
+translate english f6db493c:
 
-    # julian reflexion "Iris, pour les analyses... T'as pu avancer ?"
-    julian reflexion ""
+    # "Je regarde l'écran un moment avant de l'éteindre. Aujourd'hui, il devrait y avoir douze personnes autour de la table. Je sais déjà qui ne viendra pas."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:212
-translate english 433f6a9e:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:201
+translate english fb74f657:
 
-    # iris fatigue "Pas assez pour donner une cause de décès. On en a déjà parlé."
-    iris fatigue ""
+    # "J'ouvre mes notes : le flacon de médicaments, les draps trempés, le verrou intérieur, les premiers témoignages. Une quantité absurde de détails, et toujours aucune cause de décès."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:213
-translate english 2b783e6b_1:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:202
+translate english 8e1f0266:
 
-    # elen inquiet "Et les médicaments ?"
-    elen inquiet ""
+    # think "Tomas aurait repris chaque détail jusqu'à comprendre. Il détestait ne pas terminer ce qu'il avait commencé."
+    think ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:214
-translate english 7cf87117:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:203
+translate english 68c84377:
 
-    # iris raison "On sait pas ce qu'il a pris. Je veux pas conclure à une surdose juste à cause d'un flacon."
-    iris raison ""
+    # "Sur ma dernière photo, il se penche sur une carte orbitale. Je lui avais demandé de m'expliquer plus tard. Maintenant, j'ai tout mon temps pour regretter."
+    ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:215
-translate english 8fb69d12:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:204
+translate english 6a9454e2:
 
-    # julian fatigue "Personne a dit qu'on devait conclure."
-    julian fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:217
-translate english 6fcf2004:
-
-    # lysa blase "C'est vrai. Pas aujourd'hui."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:218
-translate english ebfb7056:
-
-    # noam neutre "Elen, je peux te demander un truc ?"
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:219
-translate english dfbd45be:
-
-    # elen neutre "Bien sûr."
-    elen neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:220
-translate english 6ab21f55:
-
-    # noam reflexion "Tu as dormi dans la chambre de Tomas. Je voudrais y retourner pour regarder ses notes. Il cherchait encore Keyper la veille."
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:221
-translate english 3e034424:
-
-    # elen inquiet "Tu crois que tu vas trouver quelque chose ?"
-    elen inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:222
-translate english 41db1a52:
-
-    # noam fatigue "Franchement, j'en sais rien. Mais je veux pas m'arrêter au flacon."
+    # noam fatigue "Bon. On va au moins regarder ce que t'as laissé."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:223
-translate english 666d4f6c:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:213
+translate english ca5098ac:
 
-    # elen neutre "Vas-y. J'ai rien déplacé là-bas à part les draps."
-    elen neutre ""
+    # "Il reste plusieurs places libres. Celle de Tomas me saute aux yeux : personne n'y a posé son plateau."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:215
+translate english 76d297bb:
+
+    # julian reflexion "Iris, les analyses...?"
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:216
+translate english ac474d74:
+
+    # iris fatigue "Toujours pas de cause de décès. Je te l'ai dit hier."
+    iris fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:217
+translate english c489356d:
+
+    # julian fatigue "D'accord. Désolé."
+    julian fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:218
+translate english db2e940b:
+
+    # iris agace "Non, c'est moi. J'ai presque pas dormi."
+    iris agace ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:219
+translate english a217fc4f:
+
+    # elen inquiet "Et le flacon ? On sait si les comprimés étaient à lui ?"
+    elen inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:220
+translate english 7a43cb73:
+
+    # iris raison "Non. Tant qu'on sait pas ce qu'il a pris, on arrête de parler d'une surdose comme si c'était établi."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:221
+translate english 517dc169:
+
+    # "Elen remue son déjeuner sans manger. Dès que la porte s'ouvre, elle lève la tête."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:222
+translate english 352414da:
+
+    # lysa blase "Elen... Tu peux arrêter de regarder l'entrée."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:223
+translate english fea78d4c:
+
+    # elen triste "Je sais qu'il viendra pas."
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:224
+translate english d8716710:
+
+    # lysa triste "Pardon. C'était idiot."
+    lysa triste ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:225
-translate english 4e207e4c:
+translate english a383c427:
 
-    # nyra raison "Je peux t'accompagner, Noam. On prendra des photos de ce qu'on trouve."
-    nyra raison ""
+    # julian fatigue "Il voulait encore me parler après le vote. Il m'avait écrit."
+    julian fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:226
-translate english ec298e01_2:
+translate english c06cf72c:
 
-    # noam sourire "Merci."
-    noam sourire ""
+    # noam inquiet "Tu lui as répondu ?"
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:227
+translate english e6ada265:
+
+    # julian triste "Non."
+    julian triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:228
+translate english c281c4b5:
+
+    # "Il pose sa tasse un peu trop fort. Personne ne relève."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:229
+translate english 5196e155:
+
+    # noam neutre "Elen, je voudrais retourner dans la chambre de Tomas. Celle où tu as dormi."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:230
+translate english fb7b9088:
+
+    # elen surpris "Pour quoi faire ?"
+    elen surpris ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:231
+translate english 4ed7abfa:
+
+    # noam raison "Il cherchait encore des informations sur Keyper. Peut-être qu'il a laissé des notes."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:232
+translate english 81a17e04:
+
+    # elen hesitation "J'ai pas déplacé ses papiers. Juste les draps, quand on a échangé."
+    elen hesitation ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:233
+translate english 2e951590:
+
+    # elen triste "Je lui avais proposé cet échange pour qu'il se repose. Je pensais lui rendre service..."
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:234
+translate english a5652891:
+
+    # noam inquiet "Tu pouvais pas prévoir ce qui allait se passer."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:235
+translate english 1ec4d13e:
+
+    # elen colere "C'est ce que tout le monde me répète. Mais personne n'en sait rien !"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:238
+translate english 68520e0d:
+
+    # nyra raison "Je viens avec Noam. On fera des copies de ce que Tomas a laissé, et personne n'aura besoin de déplacer ses affaires pour les lire."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:239
+translate english 911492c2_4:
+
+    # noam neutre "D'accord."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:246
 translate english 0f439071:
 
     # kami "Bonjour ! Aujourd'hui, c'est le jour du vote ! Enfin, ça aurait dû l'être."
     kami ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:235
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:248
 translate english dc8a54b2:
 
     # kami "Mais vous avez décidé de bouder tous ensemble. Comme c'est touchant !"
     kami ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:237
-translate english afc8f5d0:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:250
+translate english 10b6fd04:
 
-    # kami "Faute de participants, aucun nouveau Commandement ne sera adopté aujourd'hui. Je précise que cela ne suspend aucune de mes règles."
+    # kami "Faute de participants, aucun nouveau Commandement ne sera adopté aujourd'hui. Toutes mes autres règles restent en vigueur, naturellement !"
     kami ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:239
-translate english 2f899504:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:252
+translate english 20c0ed58:
 
-    # kami "Je vous souhaite une excellente petite journée de repos. Essayez de ne pas trop vous ennuyer sans moi !"
+    # kami "Je vous souhaite une excellente journée libre. Essayez de ne pas trop vous ennuyer sans moi !"
     kami ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:244
-translate english 2a860e26:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:257
+translate english cbfcb847:
 
-    # elen fatigue "Elle pourrait au moins nous laisser tranquilles."
-    elen fatigue ""
+    # iris agace "Elle pourrait fermer sa gueule cinq minutes."
+    iris agace ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:245
-translate english 93e55c41:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:258
+translate english b05e2a99:
 
-    # nyra neutre "On y va ?"
+    # nyra neutre "Noam, viens. On sera mieux dans sa chambre pour discuter."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:246
-translate english 9c64649d_5:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:259
+translate english 9c64649d_3:
 
     # noam neutre "Ouais."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:255
-translate english a9040f06:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:267
+translate english 7eb7bfad:
 
-    # "On passe devant la chambre d'Elen. Je ralentis sans le vouloir, puis je continue."
+    # "Nous passons devant la chambre d'Elen. C'est là qu'on a retrouvé Tomas, alors qu'il aurait dû dormir quelques portes plus loin."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:256
-translate english 58a774b9:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:268
+translate english c1961764:
 
-    # "Nous entrons dans celle de Tomas avec l'accès qu'Elen nous a prêté."
+    # "Je ralentis, puis continue jusqu'à sa chambre avec l'accès qu'Elen nous a prêté."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:258
-translate english cc4f7f97:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+translate english 066212ac:
 
-    # "Les livres sont alignés. Les vêtements sont pliés. Il a même une pile de documents parfaitement droite sur le bureau."
+    # "Les étagères débordent d’ouvrages spécialisés, et son bureau est couvert de plans, de feuilles annotées et de piles de documents classés avec soin."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:260
-translate english 1d26b840:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:272
+translate english 40015578:
 
-    # noam reflexion "Tomas, quoi..."
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:261
-translate english ea1af859:
-
-    # nyra sourire "On dirait qu'il va revenir dans deux minutes pour vérifier qu'on range bien."
-    nyra sourire ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:262
-translate english 88d86dfa_2:
-
-    # noam fatigue "Ouais."
+    # noam fatigue "Il serait capable de revenir pour nous demander de ne pas déplacer ses dossiers."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:263
-translate english b1fdf1d0:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:273
+translate english 6d3350c0:
 
-    # nyra raison "On examine ce qui concerne ses recherches, on photographie et on remet tout ?"
-    nyra raison ""
+    # nyra sourire "Il m'a déjà fait ça aux archives. J'avais déplacé un seul dossier et il a passé cinq minutes à m'expliquer son classement."
+    nyra sourire ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:264
-translate english fd287db8:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:274
+translate english 35c8038c:
 
-    # noam neutre "C'est ça."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:275
-translate english 46445e4a:
-
-    # "Un livre dépasse de l'étagère. Plusieurs pages sont marquées."
+    # "Je souris. Puis je réalise que nous parlons de lui au passé."
     ""
 
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:275
+translate english 7a389936:
+
+    # nyra raison "Bon. Je prends les photos, toi tu regardes ce qu'il a laissé sur le bureau. On note ce qu'on déplace pour Iris."
+    nyra raison ""
+
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:276
+translate english a1a622e5:
+
+    # noam neutre "D'accord. Je commence par le bureau."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:286
+translate english 026e0845:
+
+    # "Sur le coin gauche du bureau, un épais livre sur les transmissions spatiales est posé parmi les notes. Plusieurs pages sont marquées."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:287
 translate english 31810d25:
 
     # noam reflexion "« Résonance Yanma — Transmissions à très faible intensité ». Ça te parle ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:277
-translate english b5884e58:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:288
+translate english 1a96a2c2:
 
-    # nyra reflexion "De nom. C'est une méthode de transmission dans l'espace."
+    # nyra reflexion "Oui, c'est une technique utilisée pour les communications dans l'espace."
     nyra reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:278
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:289
 translate english e6d2f51f:
 
     # noam neutre "Comment ça marche ?"
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:279
-translate english fb8206dc:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:290
+translate english 2f3b6a63:
 
-    # nyra raison "On envoie des signaux très faibles. Difficiles à détecter sans un récepteur adapté. Mais je connais pas tous les détails."
+    # nyra raison "Le signal est très faible. Sans le bon récepteur, tu peux passer à côté sans même le remarquer. Pour les détails techniques, il faudrait demander à Kael."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:280
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:291
 translate english bd92269b:
 
     # noam surpris "Pourquoi Tomas lisait ça ?"
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
-translate english 16f6920d:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:292
+translate english b5a4d39a:
 
-    # nyra neutre "Il cherchait des coordonnées orbitales. Peut-être qu'il a voulu comprendre un système."
+    # nyra neutre "Je suppose que c'est lié à ses recherches sur les coordonnées orbitales. Mais photographie le titre, on regardera ça plus tard."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:282
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:293
 translate english cdc00e2e:
 
     # noam raison "Je prends une photo du livre."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:291
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:302
 translate english 253ec698:
 
     # "Je retrouve les relevés du jour 24, rangés avec un registre de production plus ancien."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:292
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:303
 translate english ad893518:
 
     # noam reflexion "Voilà. Keyper-IIB."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:293
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:304
 translate english 4e4b9ac4:
 
     # "Une ligne indique « UNITÉS ÉID-0 — EFFECTIFS », suivie de chiffres. Plus bas, des quotas de production."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:294
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:305
 translate english cad0840f:
 
     # noam surpris "Des effectifs ? On dirait qu'ils comptent des employés."
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:295
-translate english 11fb32bc:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:306
+translate english cc85575a:
 
-    # nyra raison "Ou des machines. Certains services utilisent aussi ce mot pour des unités automatisées."
+    # nyra raison "Attends, ne pars pas tout de suite sur des employés. Dans certains registres industriels, les effectifs peuvent aussi désigner des machines."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:296
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:307
 translate english 08bbe574:
 
     # noam neutre "Et ici, il y a les quotas qu'on devait augmenter."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:297
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:308
 translate english d069ee8c:
 
     # "Tomas a écrit dans la marge : « ÉID-0 = personnes ? machines ? »"
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:298
-translate english 4c3b2664:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:309
+translate english e02bc1dc:
 
-    # nyra neutre "Il n'avait pas encore la réponse."
+    # nyra neutre "Il avait noté les deux possibilités. Évite de trancher à sa place."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:299
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:310
 translate english af646440:
 
     # noam fatigue "Non. Mais il a voté contre à cause de ça."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:300
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:311
 translate english c684a0ad:
 
     # "Je photographie la page du registre qui mentionne les unités ÉID-0."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:304
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:315
 translate english 1eabf078:
 
     # "Je garde une copie du registre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:310
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:321
 translate english 9ba52cae:
 
     # "Les dernières feuilles contiennent des références orbitales et un tracé de trajet."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:311
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:322
 translate english de8e06b0:
 
     # noam reflexion "C'est ce qu'il m'avait montré. Keyper serait à quelques heures de vol."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:312
-translate english c29132e8:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:323
+translate english c7efc39a:
 
-    # nyra raison "Si ses calculs sont bons. Il a entouré plusieurs positions possibles."
+    # nyra raison "Regarde les positions qu'il a entourées. Il n'avait pas encore réussi à en retenir une seule."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:313
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:324
 translate english 3c0d43f3:
 
     # noam neutre "Il avait encore des trucs à vérifier."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:314
-translate english e0d01c7e:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:325
+translate english 3ac0e9ed:
 
-    # nyra reflexion "Oui. On peut photographier ça aussi."
+    # nyra reflexion "Prends tout le document. Je comparerai les positions avec les cartes que je connais."
     nyra reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:315
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:326
 translate english 30c593ec:
 
     # "Je remarque trois questions sous le trajet : « Pourquoi station non déclarée ? », « Quels effectifs ? », « Accès aux quotas ? »"
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:316
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:327
 translate english e2b20f8e:
 
     # noam fatigue "Il a passé toute la journée là-dessus."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:323
-translate english b9776aff:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:334
+translate english 282fef1f:
 
-    # "Je regarde le verrou et la grille d'aération. Rien ne semble avoir bougé."
+    # "J'examine le verrou, puis la grille d'aération. Les fixations semblent intactes, mais j'ai appris à ne plus tirer de conclusion de ce seul détail."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:324
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:335
 translate english 88a5a9a8:
 
     # noam reflexion "Elen a dormi ici. Et Tomas s'est retrouvé dans sa chambre à elle."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:325
-translate english 7f871f56:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:336
+translate english 36a367cb:
 
-    # nyra neutre "Oui. On sait juste qu'ils ont échangé la veille."
+    # nyra neutre "Oui. Et on ne sait pas encore qui d'autre en avait été informé."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:326
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:337
 translate english 33dde21b:
 
     # noam raison "Il faudrait vérifier qui connaissait l'échange, exactement."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:327
-translate english fe9a691b:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:338
+translate english 66c2a4a2:
 
-    # nyra reflexion "On pourra reprendre les témoignages. Mais ne mélange pas les suppositions avec ce qu'on sait."
+    # nyra reflexion "D'accord. Mais ne donne pas toi-même les détails aux gens que tu interroges. Laisse-les te raconter ce qu'ils savent."
     nyra reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:328
-translate english 9c64649d_6:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:339
+translate english 9c64649d_4:
 
     # noam neutre "Ouais."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:337
-translate english ccda3967:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:348
+translate english 9ac127b7:
 
-    # noam reflexion "Attends. Ce livre sur Yanma me rappelle quelque chose."
+    # noam reflexion "Attends. Ce livre sur Yanma me rappelle un truc."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:338
-translate english e68543fa:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:349
+translate english 0ae6e223:
 
-    # nyra neutre "Quoi ?"
+    # nyra neutre "Attends, tu te souviens de quelque chose ?"
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:339
-translate english bc321bd1:
-
-    # noam raison "Dans la salle d'observation, il tenait un petit appareil métallique. Il l'a posé quand je suis arrivé. Il y avait un voyant dessus."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:340
-translate english 3fb3fe4b:
-
-    # nyra surpris "Tu sais à quoi il servait ?"
-    nyra surpris ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:341
-translate english 1494e968:
-
-    # noam neutre "Non. Lui non plus, d'après ce qu'il m'a dit."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:342
-translate english 2952dcd3:
-
-    # nyra raison "Ça peut être une balise, un capteur, un boîtier de maintenance... Mais ça vaut le coup d'aller voir."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:343
-translate english 95c5b781:
-
-    # noam sourire "On y va."
-    noam sourire ""
-
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:350
-translate english 9d9c59e1:
+translate english 766cd182:
 
-    # noam raison "C'était là, près du pupitre."
+    # noam raison "Le jour 25, Tomas manipulait un petit boîtier dans la salle d'observation. Une boîte métallique, avec un voyant. Il l'a posée quand je suis arrivé."
     noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:351
-translate english b5370f2b:
+translate english 37fa66c3:
 
-    # "Je regarde le dessus du meuble, puis les compartiments. L'appareil n'y est plus."
-    ""
+    # nyra reflexion "Tu l'as vu fonctionner, ou tu l'as seulement vu posé sur le bureau ?"
+    nyra reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:352
+translate english 22d5b889:
+
+    # noam neutre "Non. Il avait pas l'air de savoir non plus."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:353
+translate english a22890ef:
+
+    # nyra raison "Viens, on va voir s'il est encore à l'Observation."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:360
+translate english eda599a0:
+
+    # "Je retrouve le pupitre, le tiroir inférieur et la zone dégagée où Tomas avait posé sa boîte."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:361
+translate english 1574e9c3:
+
+    # noam reflexion "C'était ici."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:362
+translate english 3364b76e:
+
+    # "Je soulève un dossier, vérifie derrière l'écran, puis ouvre chaque compartiment. Je regarde même l'espace entre le pupitre et le mur."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:363
+translate english c15fe916:
+
+    # nyra neutre "Noam, tu es en train de vérifier le même compartiment pour la deuxième fois."
+    nyra neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:364
+translate english 3407d643:
+
+    # noam inquiet "Il était là, je m'en souviens."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:365
+translate english fc2aba6d:
+
+    # "Je reviens au premier tiroir, que j'avais pourtant déjà vérifié."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:366
 translate english d9dc57f5:
 
     # noam surpris "Il a disparu."
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:353
-translate english a07507e9:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:367
+translate english b3b9cbc3:
 
-    # nyra reflexion "T'es sûr de l'endroit ?"
+    # nyra reflexion "Tu l'as vu le poser, d'accord. Mais est-ce qu'il était encore là quand tu es parti ?"
     nyra reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:354
-translate english 1461e3be:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:368
+translate english f2e39ef1:
 
-    # noam agace "Oui ! Je l'ai vu le poser."
-    noam agace ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:356
-translate english 3282263c:
-
-    # nyra raison "Il a pu être rangé. Kael et Elias viennent ici pour le matériel."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:357
-translate english 50227145:
-
-    # noam reflexion "Mais pourquoi celui-là ?"
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:358
-translate english efe19fc9:
-
-    # nyra neutre "Je sais pas. On peut leur demander."
-    nyra neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:359
-translate english 5ae8f450:
-
-    # noam raison "Si c'était un émetteur Yanma, tu saurais le reconnaître ?"
+    # noam raison "Je l'ai vu le poser. Je sais pas ce qu'il en a fait après."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:360
-translate english da4dfa96:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:370
+translate english e9523f80:
 
-    # nyra reflexion "Pas à partir d'un voyant. Et sans l'appareil, encore moins."
-    nyra reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:361
-translate english b038b6c6:
-
-    # noam fatigue "J'aurais dû le prendre en photo."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:362
-translate english e337ab69:
-
-    # nyra sourire "Tu pouvais pas prévoir qu'on reviendrait chercher ce truc."
-    nyra sourire ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:363
-translate english 7ca692aa:
-
-    # "Je regarde encore une fois le meuble vide. Il y a deux jours, je me fichais complètement de cet objet."
-    ""
+    # nyra raison "Il a pu le reprendre, ou quelqu'un a pu le ranger. Kael et Elias utilisent régulièrement cette salle. Ne leur dis pas encore à quoi tu penses."
+    nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:371
-translate english 54239824:
+translate english a585cd66:
 
-    # "J'ai pris les photos de ses livres et constaté que le petit appareil n'est plus en observation. Mais je ne sais toujours pas à quoi servait ce truc."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:373
-translate english 44036d1a:
-
-    # nyra raison "Tu veux continuer aujourd'hui ?"
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:374
-translate english e95b785d:
-
-    # noam raison "Oui, mais pas passer la journée à poser les mêmes questions à tout le monde."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:375
-translate english 5ac339fc:
-
-    # nyra neutre "Alors fais comme hier. Cinq pistes, et tu peux circuler entre les salles."
-    nyra neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:376
-translate english a84fe539:
-
-    # noam reflexion "Et si je trouve rien ?"
+    # noam reflexion "Mais pourquoi cet appareil-là ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:377
-translate english b516f464:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:372
+translate english f5da7fb6:
 
-    # nyra raison "On gardera ce qu'on a. Le livre et le registre existent, même si tu n'interroges personne d'autre."
-    nyra raison ""
+    # nyra neutre "Je préfère qu'on leur demande directement."
+    nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:378
-translate english 911492c2_3:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:373
+translate english 1630707a:
 
-    # noam neutre "D'accord."
-    noam neutre ""
+    # noam raison "Et toi, tu saurais reconnaître un récepteur Yanma ?"
+    noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:379
-translate english fbb3ffcf:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:374
+translate english 1284cfbc:
 
-    # "Je vérifie mon dossier. Le livre Yanma, le registre ÉID-0 et la disparition de l'appareil sont déjà notés : ces éléments ne me coûteront pas de point d'action."
+    # nyra reflexion "Une boîte avec un voyant, ça pourrait être n'importe quoi. Retrouve-moi une référence et je pourrai t'aider."
+    nyra reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:375
+translate english c579292f:
+
+    # "Je vérifie encore le meuble, sans rien découvrir. Deux jours plus tôt, je n'avais même pas songé à prendre l'objet en photo."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:424
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:382
+translate english 8dcb159a:
+
+    # "J'ai les documents de Tomas, mais il manque toujours l'appareil. Si je veux avancer, il faut confronter ce que j'ai trouvé à ce que les autres savent."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:384
+translate english c62b8aad:
+
+    # noam raison "Je vais vérifier les accès et parler à quelques personnes. On a trop d'hypothèses."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:385
+translate english a19e00a8:
+
+    # nyra raison "D'accord. Et garde les témoignages séparés de tes observations. J'aimerais pouvoir relire tes notes sans avoir à te demander d'où vient chaque information."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:386
+translate english 29365537:
+
+    # noam reflexion "Tu viens ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:387
+translate english 3f02fce4:
+
+    # nyra neutre "Non, je reprends les documents sur Keyper. Je te rejoindrai avant la réunion."
+    nyra neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:388
+translate english 9c52ce80:
+
+    # noam neutre "On se retrouve avant la réunion."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:389
+translate english e8a72a42:
+
+    # "J'ai le temps de vérifier cinq pistes. À moi de choisir lesquelles."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:434
 translate english d26ea7d7:
 
     # "Les cinq actions du jour sont utilisées. Je fais le point avant la réunion."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:432
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:442
 translate english b4483816:
 
     # "Je m'arrête avant de dépenser toutes mes actions. J'ai besoin de laisser un peu de temps aux autres, et à moi aussi."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:438
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:448
 translate english 07b92f82:
 
     # noam raison "Tu connais la résonance Yanma ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:439
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:449
 translate english db81b68d:
 
     # kael reflexion "Un peu. C'est des transmissions très faibles, non ?"
     kael reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:440
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:450
 translate english 3f43605e:
 
     # noam neutre "Tomas avait un livre dessus. Et je l'ai vu avec un appareil dans la salle d'observation."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:441
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:451
 translate english 0c7b64b8:
 
     # kael reflexion "Quel appareil ?"
     kael reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:442
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:452
 translate english 29f62c1f:
 
     # noam raison "Une boîte métallique. Un voyant. Petit format."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:443
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:453
 translate english fb81114b:
 
     # kael fatigue "Noam... Tu me décris la moitié des appareils du Conclave."
     kael fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:444
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:454
 translate english c6c8ecf5:
 
     # noam agace "Ouais, je sais."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:445
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:455
 translate english fc334249:
 
     # kael neutre "Je dis pas ça pour me foutre de toi. Mais je peux pas reconnaître un modèle comme ça."
     kael neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:446
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:456
 translate english 93c680be:
 
     # noam reflexion "Tu l'as déplacé récemment ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:447
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:457
 translate english 4938b8fb:
 
     # kael neutre "Non. Elias range parfois les équipements là-bas, tu peux lui demander."
     kael neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:448
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:458
 translate english 9deb11e2:
 
     # noam raison "Et ÉID-0, ça te parle ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:449
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:459
 translate english 9ffafa32:
 
     # kael reflexion "Non. Ça ressemble à un code interne de Kami."
     kael reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:450
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:460
 translate english 3e934640:
 
     # noam fatigue "OK. Merci."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:457
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:467
 translate english a29127cd:
 
     # noam neutre "Tomas avait un registre sur Keyper-IIB. Vous connaissez ces unités ÉID-0 ?"
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:458
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:468
 translate english 04a15d3e:
 
     # ryn reflexion "C'est quoi, encore, ce truc ?"
     ryn reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:459
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:469
 translate english 34630106:
 
     # noam raison "Je sais pas. Des effectifs. Des quotas."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:460
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:470
 translate english 62469395:
 
     # sael reflexion "Je ne connais pas cette désignation."
     sael reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:461
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:471
 translate english 91d345e5:
 
     # ryn agace "Et c'est toujours ça qui l'a poussé à voter contre ?"
     ryn agace ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:463
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:472
+translate english 80d1ff71_3:
+
+    # noam fatigue "Oui."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:473
 translate english 4b145956:
 
     # ryn colere "Putain. Tout ça, et maintenant il est mort..."
     ryn colere ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:464
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:474
 translate english 4aa970c8:
 
     # sael neutre "Ryn, ça suffit."
     sael neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:465
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:475
 translate english 859f5ad8:
 
     # ryn fatigue "Je sais. Pardon."
     ryn fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:466
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:476
 translate english 42476a2c:
 
     # noam reflexion "Vous pensez que Kami nous laisserait accéder aux dossiers ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:467
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:477
 translate english 735726ac:
 
     # sael raison "Elle a déjà refusé. Mais tu peux demander."
     sael raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:468
-translate english 9c64649d_7:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:478
+translate english 9c64649d_5:
 
     # noam neutre "Ouais."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:476
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:486
 translate english d19b5bc7:
 
     # iris fatigue "Si tu viens pour les résultats de Tomas, j'ai rien de plus."
     iris fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:477
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:487
 translate english 8195327e:
 
     # noam raison "Non. Regarde ce registre."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:478
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:488
 translate english e5d78301:
 
     # "Je lui tends la copie. Elle s'arrête au milieu de la page."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:479
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:489
 translate english 7d98eaae:
 
     # iris surpris "Attends... Où t'as trouvé ça ?"
     iris surpris ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:480
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:490
 translate english 90aadd1a:
 
     # noam reflexion "Dans sa chambre. Pourquoi ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:481
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:491
 translate english 727f4340:
 
     # iris reflexion "ÉID-0... Ça vient de quel service ?"
     iris reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:482
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:492
 translate english 69962845:
 
     # noam neutre "Du registre de Keyper. Tu connais ?"
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:483
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:493
 translate english 5b1a82a2:
 
     # iris hesitation "Je sais pas. J'ai l'impression d'avoir vu un code du genre dans un document technique."
     iris hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:484
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:494
 translate english e10c9b22:
 
     # noam surpris "Quel document ?"
     noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:485
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:495
 translate english 83fbc59b:
 
     # iris fatigue "J'en sais rien ! Je viens de passer la nuit sur des dossiers médicaux, Noam."
     iris fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:486
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:496
 translate english f25d0f34:
 
     # noam agace "Tu m'as quand même demandé où je l'avais trouvé."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:487
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:497
 translate english 9c512a15:
 
     # iris agace "Parce que c'est bizarre, cette histoire d'effectifs ! Mais je sais pas ce que c'est. J'essaie de me rappeler !"
     iris agace ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:489
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:499
 translate english d94acd7c:
 
     # iris fatigue "Pardon. J'ai pas dormi."
     iris fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:490
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:500
 translate english b9534aab:
 
     # noam neutre "C'est bon."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:491
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:501
 translate english 01059a0c:
 
     # iris raison "Laisse-moi la copie. Je vais regarder si le code apparaît quelque part."
     iris raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:492
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:502
 translate english feae7d1c:
 
     # noam reflexion "Tu crois qu'il y a un lien avec ce que j'ai vu dans la maintenance ? Avec Mara ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:493
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:503
 translate english fb6cf388:
 
     # iris inquiet "Noam... On y est retournés ensemble. Le corps n'y était plus."
     iris inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:494
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:504
 translate english 2e535864_4:
 
     # noam fatigue "Je sais."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:495
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:505
 translate english f103c00c:
 
     # iris raison "Je dis pas que t'as tout inventé. Mais là, avec Tomas, on a vraiment un corps. C'est pas la même chose."
     iris raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:496
-translate english 9c64649d_8:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:506
+translate english 9c64649d_6:
 
     # noam neutre "Ouais."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:497
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:507
 translate english a915d4e0:
 
     # iris fatigue "Je t'appellerai si je trouve quelque chose. Maintenant, va manger."
     iris fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:505
-translate english bf112313:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:515
+translate english 1c91470c:
 
-    # "Je retrouve un petit carnet coincé derrière ses dossiers. Rien d'extraordinaire : des heures de rendez-vous, des listes, des calculs."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:506
-translate english 6bdf3806:
-
-    # "À la fin, trois lignes sur Keyper. Puis une quatrième, barrée si fort que le papier a presque cédé."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:507
-translate english 52f94973:
-
-    # noam reflexion "Tu préparais quoi, Tomas... ?"
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:508
-translate english ec958277:
-
-    # "J'essaie de déchiffrer les mots, sans succès. Il avait pourtant prévu de continuer ses recherches le lendemain."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:509
-translate english 8b3ca12f:
-
-    # "Je prends une photo du carnet et le remets exactement où il était."
+    # "Je retrouve un carnet glissé derrière les dossiers. Des rendez-vous, des calculs, des listes de vérification : rien qui ressemble à une lettre d'adieu."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:516
-translate english 61f70cf4:
+translate english 6e5fc5c2:
 
-    # "La chambre de Tomas est impeccable, et sa grille possède encore ses fixations d’origine. Je les examine."
+    # "À la dernière page, Tomas a écrit « Keyper » et « revoir les chiffres ». Une ligne a été barrée si fort que le papier est marqué de l'autre côté."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:517
-translate english bc2daea8:
+translate english 22894e78:
 
-    # "Dans la chambre d'Elen, c'est différent : une tôle artisanale est clouée devant l'ouverture. Elle bloque le passage, mais pas la circulation de l'air."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:518
-translate english 8460f721:
-
-    # noam reflexion "Bon. Ça n'explique toujours pas ce qui lui est arrivé."
+    # noam reflexion "Qu'est-ce que tu voulais vérifier ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:519
-translate english 9c32eeab:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:518
+translate english 1af23c7a:
 
-    # "J'enregistre les images sans toucher aux vis. Lysa me ferait une tête pas possible si je démontais tout."
+    # "Je passe le doigt au-dessus du trait sans toucher l'encre. Les mots sont illisibles, mais il avait clairement prévu de poursuivre son travail."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:519
+translate english 1e11a39e:
+
+    # "Je photographie le carnet à sa place. Il ne donne aucune réponse sur sa mort ; il contredit au moins l'idée qu'il avait cessé de chercher."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:526
-translate english 7987992b:
+translate english c5fc5d7d:
 
-    # "Je recherche les dernières consultations de Tomas. Keyper-IIB revient plusieurs fois dans l'historique."
+    # "Dans la chambre de Tomas, les fixations de la grille semblent anciennes et intactes. Je les photographie sans les dévisser."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:527
-translate english a8219cbf:
+translate english a3f342c8:
 
-    # "Il avait ouvert des documents la veille de sa mort, puis repris une partie de ses calculs."
+    # "Dans celle d'Elen, une tôle artisanale est clouée devant l'ouverture. Elle empêcherait un passage, mais pas la circulation de l'air."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:528
-translate english bbd28104:
+translate english 7fc3da7c:
 
-    # noam raison "T'avais vraiment pas lâché l'affaire."
-    noam raison ""
+    # noam reflexion "Une porte verrouillée... et une chambre qui n'était pas complètement isolée."
+    noam reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:529
-translate english 9058600f:
+translate english b0d5dcc1:
 
-    # "Les dates confirment qu'il travaillait encore sur la station. Elles ne disent rien sur ce qui lui est arrivé."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:535
-translate english 13f4c81e:
-
-    # "Je parcours les index de production, à la recherche d'une définition d'ÉID-0."
+    # "Ce n'est pas une preuve que l'aération a servi à quoi que ce soit. C'est seulement une raison supplémentaire de ne pas considérer la porte comme une réponse définitive."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:536
-translate english 3117de6a:
+translate english 7dc8d273:
 
-    # "Il y a des unités de transport, des références de conteneurs, des catégories de machines... mais aucune entrée qui corresponde clairement."
+    # "Je consulte l'historique des documents ouverts par Tomas. Les recherches sur Keyper-IIB se prolongent jusqu'au jour 25."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:537
-translate english 3d7ee24a:
+translate english e31cbe5d:
 
-    # noam fatigue "Sérieux, c'est quoi, ces effectifs ?"
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:538
-translate english 1698e49d:
-
-    # "Je sauvegarde les références des pages consultées. Je n'ai rien trouvé qui permette de dire s'il s'agit de personnes ou de machines."
+    # "Les intitulés changent : trajectoires, ravitaillement, registres de production. Il ne relisait pas simplement le même fichier ; il essayait de vérifier ses hypothèses par plusieurs sources."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:544
-translate english 30a10f03:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:538
+translate english 32a86a81:
 
-    # "Je regarde les journaux de la console. Des mesures, des interférences, des heures de connexion. Je comprends à peine la moitié des colonnes."
+    # noam raison "Tu voulais comprendre exactement ce qu'on nous demandait d'approuver."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:539
+translate english 0c9784ad:
+
+    # "Je conserve les dates. Elles ne révèlent pas la cause de sa mort, mais elles montrent qu'il n'avait pas abandonné son enquête."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:545
-translate english 912576ed:
+translate english 8df51a62:
 
-    # "Je ne repère aucune mention explicite de Yanma, et je n'ai pas le modèle du petit appareil."
+    # "Je parcours les index de production. Il y a des références de conteneurs, des machines, du fret... mais aucune définition claire des unités ÉID-0."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:546
-translate english 0835d0f6:
+translate english c512775f:
 
-    # noam reflexion "Ça pourrait être là, sous mes yeux, et je le verrais même pas."
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:547
-translate english 94263cdc:
-
-    # "J'enregistre le journal sans tirer de conclusion."
+    # "Une chose me frappe : le registre présente les « effectifs » et les quotas côte à côte, comme si l'un déterminait l'autre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:553
-translate english a2efa1e5:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:547
+translate english cbac4ecf:
 
-    # "J'ouvre l'inventaire des appareils censés se trouver ici."
+    # noam reflexion "Des effectifs pour produire davantage... C'est ça qui t'inquiétait, Tomas ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:548
+translate english 5d7cdc84:
+
+    # "Ça ne prouve pas qu'il s'agisse de personnes. En revanche, il faudra demander pourquoi cette catégorie n'est expliquée nulle part dans les documents accessibles."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:554
-translate english 730c1655:
+translate english 6f9b3d20:
 
-    # "Une longue liste de boîtiers et de capteurs apparaît, avec des photos qui se ressemblent presque toutes."
+    # "Les journaux de la console comportent des heures de connexion, des interruptions et des relevés d'interférences. Une partie des valeurs est impossible à interpréter sans connaître l'appareil."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:555
-translate english e3a87a67:
+translate english d8e1c9e4:
 
-    # noam fatigue "Génial... Une boîte grise, puis une autre boîte grise."
-    noam fatigue ""
+    # noam reflexion "Si je retrouve ce boîtier, au moins je pourrai comparer les heures."
+    noam reflexion ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:556
-translate english 7d2b4095:
+translate english 35f7d828:
 
-    # "Aucun modèle ne correspond clairement à mon souvenir. Je demande une copie de l'inventaire."
+    # "Je sauvegarde les lignes utiles. Je n'ai pas découvert un signal mystérieux : seulement une façon concrète de vérifier un appareil si nous le retrouvons."
     ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:562
-translate english 2a9e13da:
+translate english d837312f:
 
-    # noam reflexion "Elias, tu ranges parfois les appareils de la salle d'observation ?"
-    noam reflexion ""
+    # "L'inventaire officiel propose une série de capteurs presque identiques. Certains ressemblent vaguement à mon souvenir, mais aucun ne correspond avec certitude."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:563
-translate english dd1e8e27:
+translate english 7aff2c05:
 
-    # elias raison "Ouais. Quand il traîne des trucs, je les ramène ici."
-    elias raison ""
+    # "Je remarque aussi que la liste concerne le matériel attribué à cette salle. Elle ne recense pas forcément les objets qu'un représentant apporte lui-même."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:564
-translate english b6c582b4:
+translate english de25a109:
 
-    # noam raison "T'as déplacé une petite boîte avec un voyant, depuis le jour 25 ?"
+    # noam raison "Donc même si la boîte n'est pas sur la liste, ça ne veut pas dire que je l'ai imaginée."
     noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:565
-translate english 50aa6b6d:
+translate english bb26cc51:
 
-    # elias surpris "Une petite boîte ? Noam, y en a plein."
+    # "J'enregistre les références possibles pour les soumettre à quelqu'un de plus compétent."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:571
+translate english 3509a52f:
+
+    # noam reflexion "Elias, tu ranges parfois les petits appareils de l'observation ?"
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:572
+translate english d18fbdd4:
+
+    # elias neutre "Ouais, quand ça traîne. Sinon on finit par casser un truc."
+    elias neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:573
+translate english d343ba29:
+
+    # noam raison "T'as déplacé une petite boîte métallique avec un voyant depuis le jour 25 ?"
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:574
+translate english 788760a0:
+
+    # elias surpris "Merde, Noam, ça décrit la moitié des machins que je touche."
     elias surpris ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:566
-translate english f82bda50:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:575
+translate english d90d8e35:
 
-    # noam fatigue "Je sais. J'ai pas mieux comme description."
+    # noam fatigue "Je sais. J'ai rien de mieux."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:567
-translate english 9d30793a:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:576
+translate english 52f690e6:
 
-    # elias reflexion "J'ai pas le souvenir d'en avoir pris une, mais ça veut pas dire que j'ai rien bougé."
+    # elias reflexion "Je me rappelle pas l'avoir prise. Mais je te promets pas que j'ai rien rangé non plus."
     elias reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:568
-translate english a18311d4:
-
-    # noam neutre "Ça marche. Tu peux vérifier si un modèle manque ?"
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:569
-translate english dbc9638d:
-
-    # elias raison "Je peux regarder, oui. Mais je te promets pas que je vais retrouver ton truc."
-    elias raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:570
-translate english ec298e01_3:
-
-    # noam sourire "Merci."
-    noam sourire ""
-
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:577
-translate english 8ff83886:
+translate english 570b1b4d:
 
-    # noam raison "Je voulais revenir sur le vote. Tu savais ce que Tomas cherchait exactement ?"
+    # noam raison "Tu peux vérifier les bacs ?"
     noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:578
-translate english b8fd2196:
+translate english d0c2f63b:
 
-    # julian agace "Tu vas encore me demander pourquoi je me suis énervé ?"
-    julian agace ""
+    # elias neutre "Ouais. Par contre, venez pas dire que je l'ai volée si elle ressort pas."
+    elias neutre ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:579
-translate english c75e573c:
+translate english 9ac65b2a:
 
-    # noam neutre "Non. Je veux savoir s'il t'a parlé de Keyper ou des unités ÉID-0."
-    noam neutre ""
+    # noam inquiet "Je t'accuse de rien."
+    noam inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:580
-translate english 1f22789d:
+translate english beb70d76:
 
-    # julian reflexion "Keyper, oui, il avait dit un truc sur des quotas. ÉID-quoi, j'en ai aucune idée."
-    julian reflexion ""
+    # elias fatigue "Je sais. C'est juste que tout le monde commence à regarder les autres bizarrement depuis hier."
+    elias fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:581
-translate english dee59193:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:588
+translate english 6fe6590c:
 
-    # noam raison "Il t'avait montré ses dossiers ?"
+    # "Julian regarde une tasse presque pleine. Il ne semble pas avoir remarqué que son café a refroidi."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:589
+translate english cbc41da3:
+
+    # noam raison "Tomas t'avait expliqué ce qu'il avait trouvé sur Keyper ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:582
-translate english b9078fd0:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:590
+translate english e2b69a06:
 
-    # julian fatigue "Non. On s'est engueulés avant qu'il puisse m'expliquer. Je l'ai pas laissé finir."
+    # julian reflexion "Il a essayé. Il voulait me montrer ses chiffres, me convaincre d'attendre avant de me prononcer."
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:591
+translate english 874a18fd:
+
+    # noam neutre "Et ?"
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:592
+translate english 955442ff:
+
+    # julian fatigue "Je lui ai répondu que s'il avait quelque chose d'important à dire, il n'avait qu'à trouver le courage de le dire devant tout le monde."
     julian fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:583
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:593
 translate english ca0d3865:
 
     # noam inquiet "Julian..."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:584
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:594
 translate english 53919478:
 
     # julian triste "Ouais. Je sais."
     julian triste ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:585
-translate english bb93d65e:
-
-    # "Il détourne la tête. Je n'insiste pas."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:592
-translate english bcf957f8:
-
-    # "Je retrouve Nyra. Elle m'a gardé un plateau."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:594
-translate english aad00d39:
-
-    # nyra sourire "Tu m'as dit que t'avais pas mangé. Alors mange."
-    nyra sourire ""
-
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:595
-translate english da244434:
+translate english 2b9b3dae:
 
-    # noam sourire "Merci. T'es la troisième personne à me le dire."
-    noam sourire ""
+    # "Il baisse la tête, puis reprend sans essayer de sourire."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:596
-translate english a1f78f36:
+translate english 5b49c6ae:
 
-    # nyra reflexion "Alors, ils ont dit quoi ?"
-    nyra reflexion ""
+    # julian fatigue "Il m'a écrit après le vote. J'ai lu son message et je l'ai laissé sans réponse."
+    julian fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:597
-translate english 25bfa30d:
+translate english d4e54b95:
 
-    # noam raison "J'ai vérifié quelques pistes. Pour le moment, personne ne m'a donné une réponse claire sur les unités ÉID-0."
+    # noam raison "Tu pouvais pas prévoir ce qui allait lui arriver."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:599
-translate english 989b3282:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:598
+translate english 64402025:
 
-    # noam reflexion "Kael connaît Yanma, mais il ne reconnaît pas l'appareil."
-    noam reflexion ""
+    # julian colere "Ne me dis pas ça. Je sais. Ça change rien à ce que je lui ai dit."
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:600
+translate english c7193097:
+
+    # julian triste "Si tu trouves ce qu'il voulait me montrer, fais-moi au moins la faveur de me l'envoyer."
+    julian triste ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:601
-translate english 2cfce399:
+translate english a00be02f:
 
-    # noam raison "Iris croit avoir déjà vu une nomenclature proche. Elle va regarder."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:602
-translate english a91be0dc:
-
-    # nyra raison "Ça vaut le coup de suivre ça."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:604
-translate english b79d7e4d:
-
-    # noam raison "Sael et Ryn ne savent pas davantage ce que sont ces unités."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:606
-translate english 35f7fb8b:
-
-    # nyra raison "Au moins, on a les documents de Tomas. Ça nous permet de chercher demain."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:607
-translate english 1c4cd1ac:
-
-    # noam neutre "Mais pas forcément pourquoi il est mort."
+    # noam neutre "Je le ferai."
     noam neutre ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:608
-translate english c878714e:
+translate english f24b7b4b:
 
-    # nyra reflexion "Non, pas forcément."
-    nyra reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:609
-translate english 182d1b12:
-
-    # noam raison "J'ai toujours l'appareil en tête."
-    noam raison ""
+    # "Je retrouve Nyra avec deux plateaux. Elle pousse le second vers moi sans commentaire."
+    ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:610
-translate english cb51684d:
+translate english 83e7b63b:
 
-    # nyra neutre "On y reviendra. Pour l'instant, on sait même pas ce que c'était. Je voudrais éviter qu'on accuse quelqu'un juste pour ça."
-    nyra neutre ""
+    # noam sourire "Tu m'as gardé à manger ?"
+    noam sourire ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:611
-translate english 3efca8ee:
+translate english d2dc6e0d:
 
-    # noam fatigue "Ouais. T'as raison."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:612
-translate english 90cbfe44:
-
-    # nyra sourire "On peut faire deux dossiers. Keyper et ses unités d'un côté ; la mort de Tomas de l'autre. Si ça se recoupe, on le verra."
+    # nyra sourire "Oui, je savais que tu finirais par oublier de venir manger. Assieds-toi, c'est encore chaud."
     nyra sourire ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:613
-translate english f367de47_1:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:612
+translate english b015ac63:
 
-    # noam neutre "Ça me va."
-    noam neutre ""
+    # "Je pose la tablette entre nous et affiche les preuves recueillies."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:613
+translate english 7d3b50e0:
+
+    # noam raison "Tout se mélange. La mort de Tomas, ses recherches sur Keyper, cet appareil... J'ai du mal à savoir ce qui a vraiment un lien."
+    noam raison ""
 
 # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:614
-translate english 75105b27:
+translate english 1bbfb7ff:
 
-    # "Je m'assois à côté d'elle et on trie mes notes pendant que je mange."
-    ""
+    # nyra reflexion "Je comprends. Mais on n'a pas encore de preuve que l'appareil soit lié à sa mort. On a plusieurs choses à vérifier avant de pouvoir relier tout ça."
+    nyra reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:623
-translate english edd828dd:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:615
+translate english 6fd566cd:
 
-    # "On se réunit autour de la table. La place de Tomas est toujours vide."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:625
-translate english 93044abd:
-
-    # julian reflexion "On peut au moins faire le point ?"
-    julian reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:626
-translate english a2258000:
-
-    # elen inquiet "Iris a dit qu'elle avait pas encore la cause."
-    elen inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:627
-translate english b499dc15:
-
-    # julian neutre "Je sais. Mais on va pas juste attendre sans rien faire."
-    julian neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:628
-translate english 6955ac28:
-
-    # elen colere "Et tu veux qu'on dise qu'il s'est suicidé ?!"
-    elen colere ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:629
-translate english 8c105667:
-
-    # julian colere "J'ai pas dit ça !"
-    julian colere ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:631
-translate english 901dfa3f:
-
-    # lysa blase "C'est reparti..."
-    lysa blase ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:632
-translate english 684e05fd:
-
-    # iris agace "Stop. On n'a toujours pas de preuve qu'il a pris ces comprimés. Et on n'a pas de preuve qu'on l'a tué non plus."
-    iris agace ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:634
-translate english 7b57a9cb:
-
-    # julian fatigue "D'accord."
-    julian fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:635
-translate english 89f354fe:
-
-    # noam raison "J'ai trouvé les documents de Tomas. Sur Keyper-IIB et les unités ÉID-0."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:636
-translate english 0442ba67:
-
-    # elen reflexion "Ça nous dit ce que c'est ?"
-    elen reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:637
-translate english 0a135b9f:
-
-    # noam fatigue "Non. Il y a des effectifs et des quotas. Et Tomas avait localisé la station à quelques heures de vol."
-    noam fatigue ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:638
-translate english ebe0c04f:
-
-    # noam raison "Il y avait aussi un livre sur la résonance Yanma. C'est une méthode de transmission dans l'espace."
-    noam raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:639
-translate english 45c4cb78:
-
-    # julian reflexion "Quel rapport avec sa mort ?"
-    julian reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:640
-translate english 8986a82f:
-
-    # noam neutre "J'en sais rien. Mais il avait un petit appareil dans la salle d'observation, le jour 25. Aujourd'hui, cet appareil avait disparu."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:642
-translate english 01974e75:
-
-    # lysa surpris "Disparu ?"
-    lysa surpris ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:643
-translate english 2f43a600:
-
-    # nyra raison "Il a pu être déplacé par quelqu'un de la maintenance. Mais on sait toujours pas ce que c'était."
-    nyra raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:645
-translate english 97f844f9:
-
-    # elen triste "Donc on sait toujours pas..."
-    elen triste ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:646
-translate english c1ab80c5:
-
-    # noam neutre "Pas encore."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:647
-translate english d1370ce1:
-
-    # iris raison "Continuez à chercher. Moi je poursuis les examens. Mais arrêtez de tirer des conclusions avec une moitié d'indice."
-    iris raison ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:651
-translate english 5665ba2b:
-
-    # noam reflexion "J'ai aussi regardé l'inventaire des appareils. Aucune référence ne correspond clairement à ce que j'ai vu."
+    # noam reflexion "Sauf que je refuse de classer ça comme un suicide."
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:652
-translate english 96b794b0:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:616
+translate english 6f18c0cf:
 
-    # lysa raison "Donc il a peut-être été rangé. Ou c'était pas un appareil officiel."
-    lysa raison ""
+    # nyra raison "On est d'accord. On ne va pas dire que Tomas s'est suicidé juste parce que ça arrange quelqu'un. On ne va pas non plus annoncer un meurtre sans éléments suffisants."
+    nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:653
-translate english fb7b05b2:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:618
+translate english 3825e240:
 
-    # nyra neutre "On n'a pas de quoi trancher."
+    # noam reflexion "Kael connaît Yanma de nom, mais ne reconnaît pas la boîte. Il dit ne pas l'avoir déplacée."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:619
+translate english a511a162:
+
+    # nyra neutre "D'accord. On note qu'il ne reconnaît pas la boîte et qu'il dit ne pas l'avoir déplacée."
     nyra neutre ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:656
-translate english 2090fa18:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:621
+translate english f5a9be0c:
 
-    # noam raison "Elias m'a dit qu'il déplaçait parfois du matériel. Mais il ne se souvient pas de celui-là."
+    # noam raison "Elias ne se rappelle pas l'avoir rangée. Il doit vérifier ses bacs."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:657
-translate english e21c6e8c:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:622
+translate english 41f387ff:
 
-    # julian reflexion "Donc il l'a peut-être juste rangé ?"
-    julian reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:658
-translate english 18153164:
-
-    # noam neutre "Peut-être."
-    noam neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:661
-translate english 60f132c5:
-
-    # noam reflexion "J'ai cherché une définition des unités ÉID-0. Aucun des index ouverts ne répond clairement."
-    noam reflexion ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:662
-translate english 187b978e:
-
-    # elen inquiet "Alors Tomas avait peut-être raison de s'inquiéter..."
-    elen inquiet ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:663
-translate english 9d9a2c08:
-
-    # nyra raison "Peut-être, oui. Ça reste à vérifier."
+    # nyra raison "Laisse-le vérifier ses bacs. On lui demandera demain s'il a trouvé quelque chose."
     nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:667
-translate english 7a723760:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:624
+translate english db63c03b:
 
-    # julian fatigue "Je peux avoir une copie des documents ?"
-    julian fatigue ""
+    # noam raison "Iris croit avoir déjà vu une désignation proche d'ÉID-0."
+    noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:668
-translate english c038b501:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:625
+translate english fedcf483:
 
-    # noam surpris "Oui. Bien sûr."
-    noam surpris ""
+    # nyra raison "Bien. Demande-lui de garder une copie si elle remet la main dessus."
+    nyra raison ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:669
-translate english 357c5b9a:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:627
+translate english 45c64870:
 
-    # julian neutre "Merci."
-    julian neutre ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:670
-translate english 667108de:
-
-    # "Pour une fois, la réunion se termine sans que quelqu'un sorte en claquant la porte."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:679
-translate english 215bb679:
-
-    # "Je relis les notes de Tomas. Keyper-IIB, les effectifs des unités ÉID-0, les trajets orbitaux, le livre sur Yanma."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:680
-translate english 31d63cfd:
-
-    # "J'avais espéré comprendre pourquoi il était mort. À la place, j'ai surtout découvert à quel point il cherchait encore."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:681
-translate english 64869159:
-
-    # think "Et cet appareil qu'il examinait..."
-    think ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:682
-translate english 639b31d0:
-
-    # "Je n'ai pas de photo. Aucun numéro de série. Juste un souvenir d'une petite boîte métallique et d'un voyant."
-    ""
-
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:683
-translate english b713a74f_1:
-
-    # noam fatigue "Merde, Tomas..."
+    # noam fatigue "Julian s'en veut d'avoir repoussé Tomas. Il ne savait pas ce qu'il voulait lui montrer."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:684
-translate english 8228143e:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:628
+translate english 3ce44f10:
 
-    # "Demain, je voudrais retourner voir cette chambre où on l'a trouvé. Il reste peut-être quelque chose qu'on a raté."
+    # nyra neutre "Ne lui mets pas la pression là-dessus. Il a déjà assez de mal à accepter de ne pas avoir écouté Tomas. Il pourra nous reparler de leur discussion plus tard."
+    nyra neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:630
+translate english 0842b5cf:
+
+    # noam raison "Et la protection de l'aération dans la chambre d'Elen ne bloquait pas l'air."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:631
+translate english 2c4f83f4:
+
+    # nyra reflexion "Garde la photo avec les autres. On ne sait pas encore si quelqu'un est passé par cette grille."
+    nyra reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:632
+translate english cd7e9a37:
+
+    # noam inquiet "Le plus dur, c'est qu'on était tous là. Et maintenant chacun peut raconter quelque chose de différent."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:633
+translate english 586f160f:
+
+    # nyra raison "On commence par les heures, les objets qu'on a réellement retrouvés et les déplacements confirmés. Passe-moi tes notes, je vais t'aider à faire le tri."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:634
+translate english 7603266c:
+
+    # noam fatigue "Tu crois qu'on trouvera quelque chose ?"
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:635
+translate english c3df4935:
+
+    # nyra neutre "Je ne sais pas, Noam. Mais j'aimerais que tu présentes ce que tu as trouvé sans avancer de nom devant tout le monde."
+    nyra neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:637
+translate english 5de6a2a0:
+
+    # noam neutre "D'accord. Je présenterai les documents sans accuser personne."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:638
+translate english 90ee66db:
+
+    # nyra sourire "Merci. Termine ton repas, je m'occupe des copies."
+    nyra sourire ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:639
+translate english 69af48a1:
+
+    # "Je mange pendant qu'elle classe les copies en deux dossiers : les travaux sur Keyper d'un côté, les circonstances de la mort de Tomas de l'autre. L'ordre me semble raisonnable, alors je le conserve."
     ""
 
-# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:685
-translate english 201e3a8f:
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:647
+translate english 0de8cfd9:
 
-    # "Je pose ma tablette et ferme les yeux."
+    # "Nous nous réunissons autour de la table. La place de Tomas est vide, mais personne n'a demandé à retirer sa tablette du pupitre."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:649
+translate english 40025f37:
+
+    # julian reflexion "On peut faire le point ? Pas pour tirer une conclusion. Pour savoir ce qu'on fait maintenant."
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:650
+translate english bf46b0a7:
+
+    # elen inquiet "Iris n'a toujours pas la cause de sa mort."
+    elen inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:651
+translate english e3e4f7c0:
+
+    # iris fatigue "Et je ne vais pas l'inventer parce que vous voulez tous dormir cette nuit."
+    iris fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:652
+translate english 56ac1bd7:
+
+    # julian neutre "Je ne te demande pas ça."
+    julian neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:653
+translate english 54908e7b:
+
+    # elen colere "Alors qu'est-ce que tu veux ? Qu'on dise qu'il a pris les comprimés et qu'on passe à autre chose ?"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:654
+translate english 04c8520a:
+
+    # julian colere "Arrête de me faire dire ce que j'ai pas dit !"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:655
+translate english 0ccb8b8c:
+
+    # "Elen se lève si brusquement que sa chaise recule contre le sol."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:656
+translate english 2f187650:
+
+    # elen triste "C'est moi qui lui ai proposé d'échanger les chambres. S'il avait refusé, il aurait dormi dans la sienne."
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:657
+translate english 3d68e7d6:
+
+    # noam inquiet "Elen..."
+    noam inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:658
+translate english 824ce40e:
+
+    # elen colere "Et surtout, ne me dites pas que c'est pas ma faute ! Vous en savez rien !"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:659
+translate english 8b411aa3:
+
+    # lysa triste "Non, on en sait rien. Mais ça marche aussi pour le contraire."
+    lysa triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:661
+translate english fcf26b64:
+
+    # "Elen se rassoit sans regarder personne. Julian fixe ses mains."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:662
+translate english 041b71ef:
+
+    # iris raison "Voilà ce qu'on sait : un flacon de comprimés a été retrouvé. On ignore encore ce que Tomas a pris. On n'a ni preuve de suicide, ni preuve de meurtre."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:663
+translate english c5563568:
+
+    # noam raison "J'ai retrouvé les dossiers de Tomas : Keyper-IIB, des effectifs appelés ÉID-0, des quotas de production et des trajectoires orbitales."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:664
+translate english 6c094560:
+
+    # julian reflexion "Il s'inquiétait vraiment de ce vote."
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:665
+translate english 944ea323:
+
+    # noam neutre "Oui. Il avait aussi un livre sur la résonance Yanma, une méthode de transmission spatiale à faible intensité."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:666
+translate english 393a868a:
+
+    # noam raison "Le jour 25, je l'ai vu avec un petit appareil dans la salle d'observation. Aujourd'hui, il n'était plus à l'endroit où je l'avais vu."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:667
+translate english 552b22c8:
+
+    # lysa surpris "L'appareil a disparu ?"
+    lysa surpris ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:668
+translate english 199e52b3:
+
+    # noam reflexion "Je ne l'ai pas retrouvé. Mais je sais pas s'il était encore là quand Tomas est parti."
+    noam reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:669
+translate english eef7c6cb:
+
+    # julian colere "Et on va vraiment faire comme si ça n'avait aucune importance ?"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:670
+translate english c225fbee:
+
+    # nyra raison "Julian, personne n'a dit que ça n'avait pas d'importance. Pour l'instant, on ne sait même pas si l'appareil a été déplacé par Tomas ou par quelqu'un d'autre."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:671
+translate english d1b5cb24:
+
+    # julian reflexion "Qui s'occupe de ces appareils ?"
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:672
+translate english 5e207b6e:
+
+    # nyra neutre "Kael et Elias. On peut leur demander s'ils ont rangé du matériel, avant de les soupçonner de quoi que ce soit."
+    nyra neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:674
+translate english 3f55225a:
+
+    # noam raison "Kael ne reconnaît pas l'appareil avec ma description. Il ne se souvient pas de l'avoir déplacé."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:676
+translate english 86654f63:
+
+    # noam raison "Elias n'est pas certain d'avoir touché cette boîte. Il doit vérifier les bacs."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:677
+translate english a1b786af:
+
+    # lysa blase "Donc si on résume, on cherche une petite boîte grise parmi cinquante petites boîtes grises."
+    lysa blase ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:679
+translate english 2d806696:
+
+    # noam raison "Je n'ai trouvé aucun modèle correspondant avec certitude dans l'inventaire officiel."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:680
+translate english da900a1c:
+
+    # julian reflexion "Il aurait pu l'apporter lui-même."
+    julian reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:681
+translate english b54734e7:
+
+    # noam neutre "Oui. L'inventaire ne suffit pas à trancher."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:683
+translate english b34d67cd:
+
+    # noam raison "Les effectifs et les quotas figurent côte à côte dans le registre. Mais aucune définition d'ÉID-0 n'est accessible."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:684
+translate english 991f7242:
+
+    # elen inquiet "Alors il avait peut-être raison d'avoir peur de ce qu'on votait..."
+    elen inquiet ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:686
+translate english 977bfb38:
+
+    # noam raison "L'historique montre qu'il vérifiait encore plusieurs documents au jour 25. Ses recherches n'étaient pas terminées."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:688
+translate english 2a34cea5:
+
+    # noam raison "La protection d'aération de la chambre d'Elen bloquait le passage, pas entièrement le flux d'air."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:689
+translate english dcd5c637:
+
+    # iris reflexion "Je le note. Mais ça ne dit pas ce qui s'est passé dans la chambre."
+    iris reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:691
+translate english 8c43237c:
+
+    # julian triste "Il m'avait demandé de l'écouter. Je lui ai pas laissé le temps de m'expliquer. Je veux au moins comprendre ce qu'il avait trouvé."
+    julian triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:692
+translate english 5a2c4711:
+
+    # julian colere "Ce qui me rend fou, c'est qu'on parle tous de ce qu'on ne sait pas, comme si ça suffisait à finir la discussion !"
+    julian colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:693
+translate english 85db887f:
+
+    # elen colere "Parce qu'on a peur, Julian ! Tu crois que t'es le seul à ne pas dormir ?"
+    elen colere ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:694
+translate english 80f7fcdc:
+
+    # "Julian ouvre la bouche, puis la referme. Il n'essaie pas de répondre."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:695
+translate english 22920142:
+
+    # lysa reflexion "On devrait pouvoir se demander si quelqu'un lui a fait du mal sans devoir pointer du doigt la première personne qui passe."
+    lysa reflexion ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:696
+translate english e6f1a4d7:
+
+    # iris raison "Oui. Mais pas de procès improvisé avant les analyses. Si vous commencez à vous accuser entre vous, on n'obtiendra plus un seul témoignage fiable."
+    iris raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:697
+translate english 6a069b8c:
+
+    # nyra raison "Iris a raison. Notez quand vous avez vu Tomas pour la dernière fois. Je laisserai les copies de ses documents à disposition de tous, mais ne commencez pas à vous accuser."
+    nyra raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:698
+translate english 5c86b3d4:
+
+    # noam raison "Et on ne conclut pas au suicide à partir d'un flacon."
+    noam raison ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:699
+translate english ac6c61c4:
+
+    # iris neutre "Ça, je peux le soutenir."
+    iris neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:700
+translate english ff11c652:
+
+    # elen triste "Je voudrais juste qu'on arrête de parler de ma chambre comme si c'était une preuve contre moi."
+    elen triste ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:701
+translate english 8fe0fc81:
+
+    # julian fatigue "T'es pas la seule à te répéter ce que t'aurais dû faire."
+    julian fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:702
+translate english 1ebcdfc0:
+
+    # "Il regarde le pupitre vide. Elen suit son regard, puis baisse les yeux."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:703
+translate english 5696abe1:
+
+    # julian neutre "Noam, tu peux m'envoyer une copie des recherches de Tomas ?"
+    julian neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:704
+translate english 6b8d098c:
+
+    # noam neutre "Bien sûr."
+    noam neutre ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:705
+translate english 434bd330:
+
+    # "La réunion se termine sans solution. Pour la première fois, cependant, personne ne parle du flacon comme d'une explication suffisante."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:713
+translate english 3de99148:
+
+    # "J'envoie à Julian les documents que Tomas avait conservés. L'accusé de réception apparaît, mais Julian ne répond pas."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:714
+translate english 75bcf1f5:
+
+    # "Je fais défiler mes photographies. Les relevés de Keyper-IIB, les effectifs ÉID-0, le livre sur Yanma. Et cette boîte que je n'ai pas retrouvée."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:715
+translate english e2783f8d:
+
+    # "J'avais espéré comprendre pourquoi Tomas était mort. À la place, j'ai découvert qu'il cherchait encore des réponses, lui aussi."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:716
+translate english 73b1a72e:
+
+    # "Je repense à Elen qui n'a presque pas mangé, à Julian devant sa tasse froide, à la chaise que personne n'ose occuper."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:717
+translate english 9a22f893:
+
+    # noam fatigue "On aurait dû t'écouter..."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:718
+translate english 95d245cb:
+
+    # "Je reviens à la photo du verrou et de la grille. On a trouvé la porte fermée. Ça dit rien sur la grille."
+    ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:719
+translate english e57af6cc:
+
+    # think "Faut que je retourne voir la chambre. On a peut-être raté quelque chose."
+    think ""
+
+# game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:720
+translate english 507b0529:
+
+    # "Je règle un rappel pour le lendemain. Cette fois, ce n'est pas pour un vote."
     ""
 
 translate english strings:
 
-    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
     old "Que regarder ?"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
     old "Les livres techniques"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
     old "Le registre de Keyper"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
     old "Ses notes de transport"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
     old "La porte et les accès"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:270
+    # game/dlc/doppelganger_routes/scenario/27_0_1_1_0_1.rpy:281
     old "Terminer la fouille"
     new ""
 

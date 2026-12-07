@@ -1,12 +1,12 @@
-﻿# TODO: Translation updated at 2026-08-06 18:53
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
     # game/options.rpy:18
     old "Kami's Desires"
-    new "Kami's Desires"
+    new ""
 
-    # game/options.rpy:35
-    old "Visual novel de tension, de votes et de survie sociale dans le Conclave orbital.\n\nVersion de développement. Les choix, les arguments et les liens de personnage peuvent encore évoluer."
-    new "A visual novel about tension, voting, and social survival in the orbital Conclave.\n\nDevelopment version. Choices, arguments, and character bonds may still change."
+    # game/options.rpy:83
+    old "Visual novel de tension, de votes et de survie sociale dans le Conclave orbital.\n\nÉdition évolutive. Découvrez une première histoire gratuite et de nouvelles chronologies au fil des mises à jour."
+    new ""
 

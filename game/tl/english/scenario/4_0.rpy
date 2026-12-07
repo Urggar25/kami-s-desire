@@ -1,1448 +1,4230 @@
-﻿# TODO: Translation updated at 2026-08-06 18:52
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/4_0.rpy:129
-translate english 5319f650:
+# game/scenario/4_0.rpy:89
+translate english 802590fe:
 
-    # "Je reviens à moi sous la lumière bleue des veilleuses."
-    "I come to under the blue glow of the night-lights."
+    # "Un objet métallique tombe dans le couloir, suivi d'un juron qu'on essaie beaucoup trop tard de rendre discret."
+    ""
 
-# game/scenario/4_0.rpy:131
-translate english 44bed452:
+# game/scenario/4_0.rpy:90
+translate english 1239de55:
 
-    # think "Hier, il a suffi d'un non. Un seul et tout a été refusé."
-    think "Yesterday, all it took was one no. One vote, and the whole thing was rejected."
+    # noam "Cinq minutes de sommeil supplémentaire, c'est trop demandé ...?"
+    noam ""
 
-# game/scenario/4_0.rpy:132
-translate english 20265b30:
+# game/scenario/4_0.rpy:92
+translate english 97750810:
 
-    # think "Le bouton vert est resté éteint, et le monde a repris sa place exacte."
-    think "The green button stayed dark, and the world settled right back into its old place."
+    # "Je reste étendu un moment, les yeux ouverts. J'ai encore rêvé de l'urne. Sauf que, cette fois, c'était moi qui devais compter les bulletins et ils n'arrêtaient pas de se multiplier."
+    ""
 
-# game/scenario/4_0.rpy:135
-translate english d4c3d706:
+# game/scenario/4_0.rpy:93
+translate english f377abad:
 
-    # think "Mon cœur bat comme s'il voulait économiser ses forces. Aurais-je pu faire autrement ?"
-    think "My heart is beating like it's trying to conserve its strength. Could I have done anything differently?"
+    # think "Quelle idée, aussi, de laisser mon cerveau organiser des élections pendant mon sommeil."
+    think ""
+
+# game/scenario/4_0.rpy:95
+translate english 6bd39cd4:
+
+    # "Sur le bureau, une feuille dépasse du dessous de ma tablette. Elle s'est recourbée pendant la nuit."
+    ""
+
+# game/scenario/4_0.rpy:96
+translate english deb076cb:
+
+    # "Je la dégage avec précaution. C'est le dessin de Juliette."
+    ""
+
+# game/scenario/4_0.rpy:97
+translate english 8a59e3e7:
+
+    # "Elle m'a représenté avec une tête immense, deux yeux verts de tailles différentes et des bras assez longs pour toucher le sol. À côté, elle a écrit mon nom, puis l'a barré pour en inventer un autre."
+    ""
+
+# game/scenario/4_0.rpy:98
+translate english 405d7b71:
+
+    # think "Elle soutenait que les bras, c'était pour que je puisse lui attraper des choses sur les étagères. Et que la tête... non, elle n'avait pas voulu expliquer la tête."
+    think ""
+
+# game/scenario/4_0.rpy:99
+translate english cac292fc:
+
+    # "Je me souviens lui avoir demandé pourquoi j'avais six doigts à une main."
+    ""
+
+# game/scenario/4_0.rpy:100
+translate english 4af24eac:
+
+    # think "« C'est pour les jours où t'en perds un. » Elle avait répondu ça sans même lever les yeux de ses feutres."
+    think ""
+
+# game/scenario/4_0.rpy:101
+translate english e074c029:
+
+    # "Je lisse un coin de la feuille. Il reste une toute petite tache violette près de mon épaule. Au verso, elle s'est dessinée avec sa peluche. Elle avait insisté pour que je garde les deux dessins sur la même feuille."
+    ""
+
+# game/scenario/4_0.rpy:102
+translate english 28764828:
+
+    # think "Je me demande ce qu'elle dessine en ce moment."
+    think ""
+
+# game/scenario/4_0.rpy:103
+translate english e65c0542:
+
+    # "Je repose le dessin bien à plat, loin du bord du bureau. Pas question de le laisser tomber derrière un meuble."
+    ""
+
+# game/scenario/4_0.rpy:111
+translate english 936f7680:
+
+    # kami "Bonjour, mes petits perdants ! Félicitations : vous avez tous survécu à votre premier exercice de démocratie."
+    kami ""
+
+# game/scenario/4_0.rpy:112
+translate english 1f0b7afc:
+
+    # kami "Le monde, lui, est resté exactement comme hier. Ce qui est une manière très économique de faire de la politique, il faut le reconnaître."
+    kami ""
+
+# game/scenario/4_0.rpy:114
+translate english 876b6615:
+
+    # kami "Puisque la distribution gratuite est maintenue, j'ai envoyé quelques provisions supplémentaires sur Terre. Vous allez adorer la démonstration."
+    kami ""
+
+# game/scenario/4_0.rpy:115
+translate english 0a0189d9:
+
+    # kami "Elen, mon trésor, un conseil : prends ton petit-déjeuner avant de découvrir les nouveautés. C'est pour ton bien."
+    kami ""
+
+# game/scenario/4_0.rpy:119
+translate english fce10a32:
+
+    # noam "Si Kami a modifié les règles du petit-déjeuner, j'en connais une qui va être d'une humeur massacrante..."
+    noam ""
+
+# game/scenario/4_0.rpy:120
+translate english 288ff9fd:
+
+    # "J'enfile ma veste, vérifie une dernière fois que le dessin ne risque pas de glisser et prends ma tablette."
+    ""
+
+# game/scenario/4_0.rpy:128
+translate english 8a93b756:
+
+    # "Dans le couloir, Elias est à genoux devant un casier entrouvert. Il a étalé ses outils par terre. Sa tasse de café tient en équilibre au bord du casier."
+    ""
 
 # game/scenario/4_0.rpy:136
-translate english 84fa60f2:
+translate english 9d5b4ab0:
 
-    # think "On a gardé le système de rations. La sécurité. Mais aussi les chaînes avec."
-    think "We kept the rationing system. The security. And the chains that come with it."
+    # noam sourire "C'est toi, le bruit de tout à l'heure ?"
+    noam sourire ""
+
+# game/scenario/4_0.rpy:137
+translate english f7f5fd21:
+
+    # elias gene "Quel bruit ?"
+    elias gene ""
+
+# game/scenario/4_0.rpy:138
+translate english f546f5d5:
+
+    # noam neutre "Du métal qui tombe. Et toi qui jures."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:140
+translate english eb2ab37c:
+
+    # elias inquiet "Ah. Celui-là."
+    elias inquiet ""
 
 # game/scenario/4_0.rpy:141
-translate english b1687e6f:
+translate english 9528a196:
 
-    # "Parmi les affaires qui ont été amenées ici lors de mon arrivée, il y avait cette photo."
-    "Among the belongings brought here when I arrived was this photograph."
+    # "Il essaie de repousser le ressort du bout du doigt. Le ressort roule jusqu'à ma chaussure."
+    ""
 
-# game/scenario/4_0.rpy:146
-translate english 4bd403e9:
+# game/scenario/4_0.rpy:142
+translate english 804b0ab5:
 
-    # think "Le cadre est froid et le papier représente une famille souriante. Pas la mienne : ce sont des amis."
-    think "The frame is cold, and the picture shows a smiling family. Not mine—they're friends."
+    # noam sourire "Tu veux de l'aide ?"
+    noam sourire ""
+
+# game/scenario/4_0.rpy:143
+translate english 40a26b68:
+
+    # "Je tends la main vers sa tasse pour la mettre à l'abri."
+    ""
+
+# game/scenario/4_0.rpy:147
+translate english 79c69f8b:
+
+    # elias panique "Hé ! Pas le café !"
+    elias panique ""
 
 # game/scenario/4_0.rpy:148
-translate english 182f3803:
+translate english 1cc57d7b:
 
-    # think "Pourquoi est-ce que je les regarde comme ça ?"
-    think "Why am I looking at them like this?"
+    # noam surpris "Je voulais juste le poser par terre."
+    noam surpris ""
 
-# game/scenario/4_0.rpy:149
-translate english 64a9b3e3:
+# game/scenario/4_0.rpy:150
+translate english d5c4f009:
 
-    # think "Est-ce qu'ils sourient encore ? Est-ce qu'ils auraient préféré abandonner ces putains de bons de rationnement ?"
-    think "Are they still smiling? Would they rather have given up those fucking ration vouchers?"
+    # elias gene "Ah. Oui, vas-y. Mais pas près de la vis, là."
+    elias gene ""
 
-# game/scenario/4_0.rpy:153
-translate english 3261708b:
+# game/scenario/4_0.rpy:151
+translate english 2ed2ad7a:
 
-    # "Je repose la photo face contre la table."
-    "I set the photograph facedown on the table."
+    # noam "Tu protèges plus ton café que ta réparation."
+    noam ""
+
+# game/scenario/4_0.rpy:152
+translate english 333f7c0c:
+
+    # elias reflechit "Non. Enfin... si tu peux ramasser ça, ce serait gentil. Mais ne touche pas à la porte."
+    elias reflechit ""
 
 # game/scenario/4_0.rpy:154
-translate english 77f1d142:
+translate english 56a01ae9_3:
 
-    # think "À quoi ça sert de se poser ce genre de questions... Je n'aurai pas la réponse."
-    think "What's the point of asking myself questions like that...? I'll never get an answer."
+    # noam surpris "Pourquoi ?"
+    noam surpris ""
 
-# game/scenario/4_0.rpy:163
-translate english 57370326:
+# game/scenario/4_0.rpy:155
+translate english d0773a52:
 
-    # kami "Et bien booooonjour tout le monde ! J'espère que vous n'avez pas trop la gueule de bois ?!"
-    kami "Well, goooood morning, everyone! How are those hangovers treating you?"
+    # elias gene "Parce qu'elle tient."
+    elias gene ""
 
-# game/scenario/4_0.rpy:164
-translate english 1441e9d1:
+# game/scenario/4_0.rpy:156
+translate english 989d3a21:
 
-    # kami "Il est huit heures et, bonne nouvelle : votre petite révolution a été annulée faute de courage."
-    kami "It's eight o'clock, and here's the good news: your little revolution has been canceled due to a severe lack of backbone."
+    # "Je regarde la porte. Elle semble parfaitement normale."
+    ""
+
+# game/scenario/4_0.rpy:157
+translate english a15f9235:
+
+    # noam neutre "Et avant que tu t'en occupes ?"
+    noam neutre ""
+
+# game/scenario/4_0.rpy:158
+translate english cdee9dc6:
+
+    # elias inquiet "Elle tenait aussi, mais avec une petite résistance. Maintenant elle ferme toute seule."
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:160
+translate english a6de6828:
+
+    # "Elias pousse la porte du casier. Elle se ferme. Puis elle se rouvre immédiatement."
+    ""
+
+# game/scenario/4_0.rpy:162
+translate english 0933ce64:
+
+    # elias colere "C'EST PAS POSSIBLE !"
+    elias colere ""
+
+# game/scenario/4_0.rpy:166
+translate english faf664c7:
+
+    # noam sourire "C'est impressionnant. Mais... J'ai peur de la réponse."
+    noam sourire ""
 
 # game/scenario/4_0.rpy:167
-translate english 28ba0661:
+translate english 5b7cd2b8:
 
-    # kami "Oh mais ne vous en faites pas, vous aurez bien des occasions de voir les conséquences de vos choix."
-    kami "Oh, don't worry. You'll have plenty of opportunities to witness the consequences of your choices."
+    # noam reflechit "Pourquoi tu es en train de bricoler sur cette porte en fait ?!"
+    noam reflechit ""
 
 # game/scenario/4_0.rpy:168
-translate english d63f39f1:
+translate english 3cf77e00:
 
-    # kami "La situation reste impeccablement identique à tout ce que vous avez connu depuis un an : pas une pièce qui circule, pas une once de liberté supplémentaire."
-    kami "The situation remains flawlessly identical to everything you've known for the past year: not a coin in circulation, not an ounce of extra freedom."
+    # elias inquiet "Elle grinçait trop hier quand on l'utilisait... Alors jeme suis dis que j'allais réparer ça !"
+    elias inquiet ""
 
 # game/scenario/4_0.rpy:169
-translate english e7039bfd:
+translate english d24a9c97:
 
-    # kami "Après tout, la liberté et la sécurité sont rarement compatibles !"
-    kami "After all, freedom and security rarely go hand in hand!"
+    # noam inquiet "Hein ?! Mais y'a pas besoin d'enlever des boulons pour ça, si ?!"
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:170
+translate english de5d483d:
+
+    # elias inquiet "Bah... Ouais, disons que j'aurai pu faire plus simple..."
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:171
+translate english a6118648:
+
+    # elias gene "Mais t'inquiète, sur Terre, j'ai déjà réparé un distributeur entier, tu sais. Les gens étaient ravis."
+    elias gene ""
 
 # game/scenario/4_0.rpy:172
-translate english 6d21d504:
+translate english bbd36751:
 
-    # kami "C'est beau, non ? Ce calme avant… le calme."
-    kami "Beautiful, isn't it? The calm before... absolutely nothing."
+    # noam neutre "Il distribuait quoi ?"
+    noam neutre ""
 
 # game/scenario/4_0.rpy:173
-translate english 89ea3f5d:
+translate english cbaff9cd:
 
-    # kami "Pas d'alarme. Pas de chaos. Juste la garantie que demain ressemblera exactement à aujourd'hui."
-    kami "No alarms. No chaos. Just the certainty that tomorrow will look exactly like today."
+    # elias reflechit "Pas grand chose, justement. C'était son problème."
+    elias reflechit ""
 
 # game/scenario/4_0.rpy:174
-translate english a8b168cd:
+translate english 5bce2806:
 
-    # kami "Mais vous avez confirmé ce que je pensais : l'humanité aime la liberté tant qu'elle ne menace pas son dîner."
-    kami "But you did confirm what I thought: humanity loves freedom right up until it threatens dinner."
+    # noam surpris "Et après ?"
+    noam surpris ""
 
-# game/scenario/4_0.rpy:177
-translate english 94c96074:
+# game/scenario/4_0.rpy:176
+translate english 7c8e2e78:
 
-    # kami "Allez, ne faites pas cette tête ! Vous avez probablement sauvé des gens."
-    kami "Come on, chin up! You probably saved a few lives."
+    # elias gene "Après... des sachets de nourriture. Mais genre tous à la fois. Du coup les gens étaient contents, ils recevaient d'un coup toutes les rations contre un seul bon de rationnement."
+    elias gene ""
 
 # game/scenario/4_0.rpy:178
-translate english ea9d59b7:
+translate english f94b0a73:
 
-    # kami "Vous verrez tout ça de vos propres yeux à la cafétéria. Les écrans sont chauds et vos rations sont prêtes."
-    kami "You'll see it all with your own eyes in the cafeteria. The screens are warmed up, and your rations are ready."
+    # think "Impossible que ce soit voulu !"
+    think ""
 
-# game/scenario/4_0.rpy:186
-translate english 90f5880d:
+# game/scenario/4_0.rpy:179
+translate english 564a9687:
 
-    # "Un bruit sec retentit dans le couloir, comme si on avait donné un coup dans une surface métallique."
-    "A sharp bang rings out in the hallway, as though someone struck a metal surface."
+    # noam surpris "Ou-Ouais... Je vois..."
+    noam surpris ""
+
+# game/scenario/4_0.rpy:181
+translate english 55714294:
+
+    # "Il ramasse les derniers outils en évitant soigneusement mon regard."
+    ""
+
+# game/scenario/4_0.rpy:184
+translate english 7a94dd21:
+
+    # "Nous avançons de quelques pas. Derrière nous, la porte claque enfin. Elias s'arrête, écoute, puis décide de ne surtout pas aller vérifier si tout est enfin bon."
+    ""
+
+# game/scenario/4_0.rpy:188
+translate english 0318d672:
+
+    # "Devant la cafétéria, une voix familière couvre presque le bruit des plateaux."
+    ""
+
+# game/scenario/4_0.rpy:198
+translate english 56a45654:
+
+    # "Nyra tente de faire passer un chariot dans le couloir. Deux cartons dépassent de chaque côté et bloquent le virage."
+    ""
+
+# game/scenario/4_0.rpy:199
+translate english c27d56e1:
+
+    # noam sourire "Tu prépares un déménagement ?"
+    noam sourire ""
+
+# game/scenario/4_0.rpy:200
+translate english cf075230:
+
+    # nyra reflechit "Les couverts du petit-déjeuner. J'ai chargé un peu trop large. Si tu as deux minutes, j'ai besoin de tes mains."
+    nyra reflechit ""
+
+# game/scenario/4_0.rpy:201
+translate english deb18c2f:
+
+    # noam "Il a peut-être maigri depuis tout à l'heure."
+    noam ""
 
 # game/scenario/4_0.rpy:203
-translate english day4_photo_take_trace_loop_5bd659c7:
+translate english 1037cef2:
 
-    # "Mes doigts glissent une première fois, puis finissent par trouver le bord du cadre."
-    "My fingers slip the first time, then finally find the edge of the frame."
+    # nyra neutre "Non. Si seulement..."
+    nyra neutre ""
 
-# game/scenario/4_0.rpy:206
-translate english day4_photo_take_trace_loop_8eb21165:
+# game/scenario/4_0.rpy:204
+translate english e7d4759a:
 
-    # "Je m'y reprends."
-    "I try again."
+    # noam "Bon, tu veux que je t'aide à le faire tourner ?"
+    noam ""
+
+# game/scenario/4_0.rpy:205
+translate english f66237d6:
+
+    # nyra reflechit "Tiens-la bien droite pendant que je tourne. Je te dirai quand la poser."
+    nyra reflechit ""
+
+# game/scenario/4_0.rpy:207
+translate english 8e98dd39:
+
+    # "Je soulève un côté du carton. Nyra pousse le chariot, centimètre par centimètre."
+    ""
+
+# game/scenario/4_0.rpy:211
+translate english 6ef5257a:
+
+    # nyra colere "Non, Noam, redresse-la ! Elle glisse."
+    nyra colere ""
+
+# game/scenario/4_0.rpy:212
+translate english be89d62d:
+
+    # noam surpris "Je fais ce que je peux !"
+    noam surpris ""
+
+# game/scenario/4_0.rpy:213
+translate english 7faf0e47:
+
+    # nyra "Attends, bouge plus. Je recule un peu."
+    nyra ""
+
+# game/scenario/4_0.rpy:214
+translate english a191719e:
+
+    # "Le chariot finit par franchir le passage sans rien renverser."
+    ""
+
+# game/scenario/4_0.rpy:215
+translate english c80700b7:
+
+    # noam "On aurait pu enlever les caisses avant."
+    noam ""
+
+# game/scenario/4_0.rpy:217
+translate english 67b5d6c0:
+
+    # "Nyra regarde successivement le chariot et les cartons."
+    ""
+
+# game/scenario/4_0.rpy:218
+translate english 92a62322:
+
+    # nyra reflechit "Oui. J'aurais dû y penser avant de te faire soulever ça."
+    nyra reflechit ""
+
+# game/scenario/4_0.rpy:219
+translate english a9156c3f:
+
+    # "Elle soupire, puis reprend la poignée."
+    ""
 
 # game/scenario/4_0.rpy:222
-translate english day4_photo_put_trace_loop_293ff1e2:
+translate english d55bb9fa:
 
-    # "Je finis par la reposer, maladroitement."
-    "I eventually manage to put it back down, awkwardly."
+    # nyra neutre "Merci. Dis-moi, tu sais pourquoi Elen a demandé trois fois plus de cannelle que prévu ?"
+    nyra neutre ""
+
+# game/scenario/4_0.rpy:223
+translate english 48db534e:
+
+    # noam reflechit "Aucune idée."
+    noam reflechit ""
+
+# game/scenario/4_0.rpy:224
+translate english 04b34d64:
+
+    # nyra "Trois pages. Elle a même détaillé les quantités par pancake."
+    nyra ""
 
 # game/scenario/4_0.rpy:225
-translate english day4_photo_put_trace_loop_fb73e217:
+translate english 4c5a868a:
 
-    # "Le cadre accroche mes doigts."
-    "The frame catches against my fingers."
+    # noam sourire "Tu crois qu'elle prépare une révolution ?"
+    noam sourire ""
 
-# game/scenario/4_0.rpy:234
-translate english day4_photo_put_trace_loop_a5e69b7f:
+# game/scenario/4_0.rpy:226
+translate english af74428a:
 
-    # "Je sors de la chambre."
-    "I leave the room."
+    # nyra "Je vais lui demander de refaire sa demande avec ce qu'on a réellement en stock."
+    nyra ""
 
-# game/scenario/4_0.rpy:235
-translate english day4_photo_put_trace_loop_95c2d75b:
+# game/scenario/4_0.rpy:228
+translate english 62e6fd66:
 
-    # think "Lumière froide. Portes fermées. Personne ne veut être le premier à sortir."
-    think "Cold light. Closed doors. No one wants to be the first one out."
+    # "Un cri indigné traverse la porte de la cafétéria. Nyra tourne la tête."
+    ""
 
-# game/scenario/4_0.rpy:240
-translate english day4_photo_put_trace_loop_00f555b8:
+# game/scenario/4_0.rpy:229
+translate english 845b08bf:
 
-    # "Je prends enfin la direction de la cafétéria."
-    "Eventually, I head toward the cafeteria."
+    # noam "Je pense que tu vas avoir ta réponse."
+    noam ""
 
-# game/scenario/4_0.rpy:250
-translate english day4_photo_put_trace_loop_5a3dd161:
+# game/scenario/4_0.rpy:230
+translate english bffe7913:
 
-    # "À peine entré dans la cafétéria, je repère Elen près du comptoir."
-    "The moment I enter the cafeteria, I spot Elen by the counter."
+    # nyra reflechit "Bon, allons voir. Je vais lui laisser sa cannelle si on en a encore."
+    nyra reflechit ""
 
-# game/scenario/4_0.rpy:251
-translate english day4_photo_put_trace_loop_5a9efde1:
+# game/scenario/4_0.rpy:242
+translate english bb242e0d:
 
-    # think "Elle ne parle pas. Elle bouillonne."
-    think "She isn't saying anything. She's seething."
+    # "Elen est penchée sur le comptoir. Goumi n'a pas bougé."
+    ""
+
+# game/scenario/4_0.rpy:243
+translate english 2fd4993e:
+
+    # think "Je crois qu'elle a trouvé quelqu'un de plus têtu qu'elle. Ce qui est franchement ambitieux."
+    think ""
+
+# game/scenario/4_0.rpy:254
+translate english f5bd7647:
+
+    # elen colere "GOUMI ! Regarde-moi bien. Hier, tu avais de la cannelle."
+    elen colere ""
+
+# game/scenario/4_0.rpy:255
+translate english 91c93ee3:
+
+    # goumi "Je ne possède pas de dispositif permettant de détourner le regard."
+    goumi ""
+
+# game/scenario/4_0.rpy:256
+translate english 466c186e:
+
+    # elen surpris "C'est PAS ce que je te demande !"
+    elen surpris ""
+
+# game/scenario/4_0.rpy:257
+translate english 7884fc2d:
+
+    # elias inquiet "Il reste du pain au moins ? Parce que j'aimerais éviter un petit-déjeuner composé uniquement d'eau chaude."
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:258
+translate english 5999a209:
+
+    # goumi "Les apports nutritionnels nécessaires sont maintenus. Provisions non essentielles réaffectées aux distributions terrestres."
+    goumi ""
 
 # game/scenario/4_0.rpy:259
-translate english day4_photo_put_trace_loop_139a799f:
+translate english 23b9c33f:
 
-    # elen "Noam. Viens voir ça."
-    elen "Noam. Come look at this."
+    # elen colere "Non essentielles ?! Depuis quand la cannelle est devenue un objet de luxe ?!"
+    elen colere ""
 
-# game/scenario/4_0.rpy:271
-translate english day4_photo_put_trace_loop_550eb465:
+# game/scenario/4_0.rpy:260
+translate english 75d6524b:
 
-    # "Je m'approche d'Elen quand elle se met à crier."
-    "I walk over to Elen just as she starts shouting."
+    # nyra reflechit "Goumi, donne-nous la liste des produits qui ont été retirés."
+    nyra reflechit ""
 
-# game/scenario/4_0.rpy:276
-translate english day4_photo_put_trace_loop_d6c42ea3:
+# game/scenario/4_0.rpy:261
+translate english 9e3a6f9d:
 
-    # elen "Allez, Goumi, s'il te plaît ! Un peu de cannelle. Ou du poivre. Ou un truc qui prouve que j'ai encore une langue ! Allez Steeuuuplait !"
-    elen "Come on, Goumi! Please! Cinnamon, pepper, anything that'll remind me I still have taste buds! Pleeease!"
+    # goumi "Oui."
+    goumi ""
+
+# game/scenario/4_0.rpy:262
+translate english 40162d60:
+
+    # nyra neutre "Affiche-la, s'il te plaît. Elen, attends qu'on voie ce qui reste."
+    nyra neutre ""
+
+# game/scenario/4_0.rpy:263
+translate english 47bdf7bd:
+
+    # goumi "Affichage indisponible sur le comptoir de préparation. Consultation possible sur la tablette commune."
+    goumi ""
+
+# game/scenario/4_0.rpy:264
+translate english 6096de93:
+
+    # nyra reflechit "D'accord, je regarderai sur la tablette. On trouvera autre chose pour les pancakes si on n'en a plus."
+    nyra reflechit ""
+
+# game/scenario/4_0.rpy:265
+translate english 889d1c04:
+
+    # elen desaccord "Mais moi je veux une réponse qui se mange !"
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:266
+translate english ee5b5f3d:
+
+    # elen triste "Comment je vais faire pour manger mes pancakes sans cannelle, moi !"
+    elen triste ""
+
+# game/scenario/4_0.rpy:267
+translate english e2559911:
+
+    # noam sourire "Tu veux que je te trouve un panneau de réclamation ?"
+    noam sourire ""
+
+# game/scenario/4_0.rpy:268
+translate english 75ad85fb:
+
+    # elen colere "Ne commence pas, Noam. Tu ne peux pas comprendre."
+    elen colere ""
+
+# game/scenario/4_0.rpy:269
+translate english 9a1d245f:
+
+    # noam neutre "D'accord. Tu voulais vraiment cette cannelle."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:270
+translate english 378d3c82:
+
+    # elen desaccord "Je parle sérieusement !"
+    elen desaccord ""
 
 # game/scenario/4_0.rpy:278
-translate english day4_photo_put_trace_loop_04654647:
+translate english 1df329aa:
 
-    # goumi "Demande refusée, représentante Elen."
-    goumi "Request denied, Representative Elen."
+    # kami "Ooooh, Elen ! Tu as réussi à organiser un sommet international sur une épice. Je suis émue."
+    kami ""
 
 # game/scenario/4_0.rpy:279
-translate english day4_photo_put_trace_loop_fb1a6f6c:
+translate english 40caa9b7:
 
-    # goumi "Les provisions restantes du Conclave ont été redirigées vers la Terre ce matin."
-    goumi "The Conclave's remaining supplies were redirected to Earth this morning."
+    # kami "Les sacs sont déjà partis vers la Terre. Vous avez conservé les distributions gratuites ; j'ai décidé de les approvisionner davantage. C'est beau, la cohérence."
+    kami ""
 
 # game/scenario/4_0.rpy:281
-translate english day4_photo_put_trace_loop_e0e16efa:
+translate english 047c47c5:
 
-    # elen "Quoi ?! Mais nooon, on n'a déjà presque rien ici !"
-    elen "What?! Noooo! We barely have anything as it is!"
+    # kami "Pas d'inquiétude. Vous mangerez tous à votre faim jusqu'au ravitaillement du jour 7. Simplement, vous aurez moins d'occasions de faire les difficiles."
+    kami ""
 
 # game/scenario/4_0.rpy:283
-translate english day4_photo_put_trace_loop_fa3c2750:
+translate english 7665c8cd:
 
-    # elias "Moi, j'voulais juste des barres moins dégueulasses. C'est chaud, elles ont même pas de goût, celles-là."
-    elias "I just wanted bars that tasted less like crap. Seriously, these ones don't taste like anything."
-
-# game/scenario/4_0.rpy:285
-translate english day4_photo_put_trace_loop_5fcb6f5d:
-
-    # nyra "Je crois bien qu'on a pas le choix. J'imagine que c'est un ordre de Kami pour nous punir d'avoir échoué."
-    nyra "Looks like we don't have a choice. I'm guessing Kami ordered it to punish us for failing."
-
-# game/scenario/4_0.rpy:287
-translate english day4_photo_put_trace_loop_7b5b55f0:
-
-    # goumi "Ordre direct de Kami. Priorité absolue à la distribution planétaire."
-    goumi "Direct order from Kami. Planetary distribution takes absolute priority."
-
-# game/scenario/4_0.rpy:289
-translate english day4_photo_put_trace_loop_1467caee:
-
-    # elen "Mais c'est injuste ! On est coincés ici et on peut même pas avoir un tout petit truc qui soit… différent ?"
-    elen "But that's not fair! We're trapped in here, and we can't even have one tiny thing that's... different?"
-
-# game/scenario/4_0.rpy:291
-translate english day4_photo_put_trace_loop_a5286d93:
-
-    # elias "Ouais, on est censés bosser pour tout le monde et on bouffe des trucs immangeables."
-    elias "Yeah, we're supposed to work for everyone, and we get fed inedible garbage."
-
-# game/scenario/4_0.rpy:293
-translate english day4_photo_put_trace_loop_32690014:
-
-    # elen "…Je voulais juste que ça ait un peu de goût pour une fois."
-    elen "...I just wanted it to have some flavor for once."
+    # kami "Et comme je sais à quel point vous adorez discuter de mes décisions, j'ai laissé les images de la distribution sur votre télévision. De rien !"
+    kami ""
 
 # game/scenario/4_0.rpy:302
-translate english day4_photo_put_trace_loop_ffd166cc:
+translate english 9b13c6a2:
 
-    # kami "Oh là là, ma petite Elen… Eh bien il faut assumer les conséquences du vote d'hier !"
-    kami "Aww, poor little Elen. Guess that's what happens when you have to live with yesterday's vote!"
+    # elen colere "JE NE SUIS PAS DIFFICILE !"
+    elen colere ""
 
 # game/scenario/4_0.rpy:303
-translate english day4_photo_put_trace_loop_3070d264:
+translate english 63e54aa2:
 
-    # kami "Le Conclave ne va tout de même pas devenir un buffet pour privilégiés pendant que la Terre se serre la ceinture."
-    kami "We can't have the Conclave turn into a buffet for the privileged while the rest of Earth tightens its belt."
+    # elias reflechit "Tu as quand même crié pendant trois minutes à cause de..."
+    elias reflechit ""
 
-# game/scenario/4_0.rpy:306
-translate english day4_photo_put_trace_loop_37eb0b48:
+# game/scenario/4_0.rpy:305
+translate english 54fe12f4:
 
-    # kami "Équité. Justice. Sacrifice partagé. Vous aimiez beaucoup ces mots, hier."
-    kami "Fairness. Justice. Shared sacrifice. You were awfully fond of those words yesterday."
-
-# game/scenario/4_0.rpy:307
-translate english day4_photo_put_trace_loop_edcbe80a:
-
-    # kami "Ne vous inquiétez pas trop… de nouvelles provisions arriveront au Jour 7."
-    kami "Don't fret... more supplies are coming on Day 7."
+    # elen colere "ELIAS."
+    elen colere ""
 
 # game/scenario/4_0.rpy:308
-translate english day4_photo_put_trace_loop_cab303ef:
+translate english d1efd3a7:
 
-    # kami "En attendant, contentez-vous de ce que vous avez. Comme tout le monde."
-    kami "Until then, make do with what you have. Just like everyone else."
+    # elias inquiet "Oui. Rien."
+    elias inquiet ""
 
-# game/scenario/4_0.rpy:309
-translate english day4_photo_put_trace_loop_a27f17ef:
+# game/scenario/4_0.rpy:310
+translate english 5ff6330d:
 
-    # kami "Et surtout… comme vous l’avez vous-mêmes décidé hier."
-    kami "And most importantly... just as you yourselves decided yesterday."
+    # "Elen prend son plateau vide et sort."
+    ""
 
-# game/scenario/4_0.rpy:315
-translate english day4_photo_put_trace_loop_cecc5af7:
+# game/scenario/4_0.rpy:311
+translate english 59b6053e:
 
-    # "L’écran s’éteint. Elen reste figée deux secondes, les yeux humides. Puis elle tourne les talons et sort presque en courant."
-    "The screen goes dark. Elen stands frozen for two seconds, her eyes wet. Then she spins around and almost runs out."
+    # "À peine la porte refermée, quelqu'un déplace sa tasse pour l'empêcher de tomber du comptoir."
+    ""
 
 # game/scenario/4_0.rpy:326
-translate english day4_photo_put_trace_loop_9ddb3ff8:
+translate english b21bc728:
 
-    # mara triste "Génial. Kami humilie Elen. Et nous, on contemple le décor. Quel collectif de rêve."
-    mara triste "Great. Kami humiliates Elen, and we all just stand here admiring the scenery. What a dream team."
-
-# game/scenario/4_0.rpy:328
-translate english day4_photo_put_trace_loop_b256c8a9:
-
-    # julian colere "Pff, évidemment, c'était prévisible. Mais finalement, vous le méritez bien."
-    julian colere "Tch. Of course. It was predictable. But in the end, you deserve it."
+    # mara taquin "Je donne dix minutes avant qu'elle revienne annoncer une grève de la faim."
+    mara taquin ""
 
 # game/scenario/4_0.rpy:329
-translate english day4_photo_put_trace_loop_7b0e6e6d:
+translate english 9b1c95be:
 
-    # julian taquin "Voilà donc la grande victoire que l'histoire retiendra d'hier."
-    julian taquin "So this is the great victory history will remember from yesterday."
+    # iris colere "Tu rigoles, mais Kami a décidé toute seule de ce qu'on pouvait garder."
+    iris colere ""
+
+# game/scenario/4_0.rpy:330
+translate english e5ff5a11:
+
+    # mara neutre "Je peux trouver ça inquiétant et trouver Elen ridicule. J'ai le droit aux deux."
+    mara neutre ""
 
 # game/scenario/4_0.rpy:331
-translate english day4_photo_put_trace_loop_0ab5082f:
+translate english 0faa99c9:
 
-    # ryn colere "On a pas besoin de ton avis, Julian."
-    ryn colere "We don't need your opinion, Julian."
+    # "Lysa essaie de casser une tranche de pain. Elle n'y parvient pas et la repose comme si elle n'avait jamais eu l'intention de la manger."
+    ""
 
 # game/scenario/4_0.rpy:333
-translate english day4_photo_put_trace_loop_ef045829:
+translate english 9a153d2e:
 
-    # lysa triste "C'est inutile de se prendre la tête. Ce qui est fait est fait."
-    lysa triste "There's no point tearing each other apart. What's done is done."
+    # kael reflechit "Le pain n'a pas survécu au voyage ? Il est déjà tout rassis ?"
+    kael reflechit ""
 
 # game/scenario/4_0.rpy:335
-translate english day4_photo_put_trace_loop_c6fb0233:
+translate english b40089e5:
 
-    # iris colere "Ouais, c'était évidemment trop en demander de se mettre d'accord."
-    iris colere "Yeah, apparently getting everyone to agree was too much to ask."
+    # lysa blase "C'est nous qui risquons de ne pas y survivre."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:336
+translate english 9ffb8917:
+
+    # lysa sourire "Sinon ce morceau de pain date d'hier. Goumi cuit du pain en direct si on en demande."
+    lysa sourire ""
 
 # game/scenario/4_0.rpy:337
-translate english day4_photo_put_trace_loop_eed54be6:
+translate english db62699b:
 
-    # noam colere "Bon, calmez-vous. On avancera à rien avec cette mentalité."
-    noam colere "Enough. Calm down. We're not getting anywhere with that attitude."
+    # noam sourire "Pourquoi tu en demandes pas un d'aujourd'hui ? Si tu peux, autant éviter de manger du pain dur."
+    noam sourire ""
 
 # game/scenario/4_0.rpy:338
-translate english day4_photo_put_trace_loop_c539e3c5:
+translate english 56375e2f:
 
-    # noam reflechit "Cette fois, on a échoué, mais on arrivera sans doute à faire passer autre chose. Ok ?!"
-    noam reflechit "We failed this time, but we'll probably manage to pass something else. Okay?!"
+    # lysa neutre "J'ai bien envie de cuisiner..."
+    lysa neutre ""
 
-# game/scenario/4_0.rpy:340
-translate english day4_photo_put_trace_loop_5a2ea304:
+# game/scenario/4_0.rpy:341
+translate english 74bc45e1:
 
-    # "Personne ne répond. Chacun se regarde sans vraiment se parler."
-    "No one answers. Everyone looks at one another without really speaking."
+    # mara surpris "Hein ?! Cuisiner ? TOI ?!"
+    mara surpris ""
 
 # game/scenario/4_0.rpy:342
-translate english day4_photo_put_trace_loop_a88261bf:
+translate english 2f95eb88:
 
-    # kael reflechit "En attendant, il ne faut pas se leurrer. On a décidé."
-    kael reflechit "In the meantime, let's not kid ourselves. We made our choice."
+    # kael calme "Non, mais sérieusement. On peut utiliser ce pain pour cuisiner ?"
+    kael calme ""
 
 # game/scenario/4_0.rpy:343
-translate english day4_photo_put_trace_loop_cb5eedf7:
+translate english a830b5c9:
 
-    # kael triste "Je sais pas si on a foiré ou pas. Mais il faudra l'assumer."
-    kael triste "I don't know whether we screwed up or not. But we'll have to own it."
+    # lysa reflechit "Pour faire des miettolunes, oui. C'est presque fait pour."
+    lysa reflechit ""
 
-# game/scenario/4_0.rpy:345
-translate english day4_photo_put_trace_loop_260c72d3:
+# game/scenario/4_0.rpy:346
+translate english d1b2bbff:
 
-    # lysa triste "Ouais... On peut peut-être regarder la télévision, voir ce que les infos disent."
-    lysa triste "Yeah... Maybe we should watch TV. See what the news is saying."
+    # noam surpris "Des quoi ?"
+    noam surpris ""
 
 # game/scenario/4_0.rpy:347
-translate english day4_photo_put_trace_loop_59c17407:
+translate english 3721b16b:
 
-    # noam reflechit "Ouais, c'est bien notre seul lien avec l'extérieur."
-    noam reflechit "Yeah. It's our only real connection to the outside world."
+    # lysa neutre "Des miettolunes."
+    lysa neutre ""
 
-# game/scenario/4_0.rpy:348
-translate english day4_photo_put_trace_loop_34c90d80:
+# game/scenario/4_0.rpy:350
+translate english 28347b4a:
 
-    # noam triste "On devrait la regarder souvent, histoire de pas être tout le temps déconnecté."
-    noam triste "We should check it regularly, so we're not completely cut off all the time."
+    # mara taquin "Il faut prononcer ça en regardant la lune, ou ça marche en plein jour ?"
+    mara taquin ""
+
+# game/scenario/4_0.rpy:352
+translate english 0282a0fc:
+
+    # lysa blase "Tu pourrais essayer de te taire, on verrait déjà si ça améliore le goût."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:353
+translate english 6edace05:
+
+    # kael reflechit "Je n'ai jamais entendu ce nom. C'est une spécialité d'où ?"
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:356
+translate english 536bd0c7:
+
+    # lysa neutre "C'est devenu très courant à Harmonie depuis Kami. Tu prends du pain sec, tu l'émiettes et tu le ramollis avec un peu de lait."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:357
+translate english e99f83ac:
+
+    # noam reflechit "Et après ?"
+    noam reflechit ""
+
+# game/scenario/4_0.rpy:358
+translate english 48068eaf:
+
+    # lysa neutre "Tu ajoutes ce que tu as : du sucre, une cuillère de confiture... Un œuf quand il y en a. Ça tient mieux à la cuisson."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:359
+translate english f46477cc:
+
+    # kael reflechit "Tu formes de petites galettes et tu les fais dorer ?"
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:360
+translate english 7063c994:
+
+    # lysa neutre "Voilà. Quelques condiments pour le goût et c'est prêt. Ça coûte presque rien."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:361
+translate english 44dad412:
+
+    # mara taquin "J'étais persuadée que tu gardais un ingrédient secret."
+    mara taquin ""
+
+# game/scenario/4_0.rpy:362
+translate english 7b7ac7d6:
+
+    # lysa blase "Oui. Ne pas laisser Mara toucher à la poêle."
+    lysa blase ""
 
 # game/scenario/4_0.rpy:364
-translate english day4_photo_put_trace_loop_fd4c856f:
+translate english 1417305f:
 
-    # think "Je pose ma ration intacte sur la table."
-    think "I set my untouched ration down on the table."
-
-# game/scenario/4_0.rpy:366
-translate english day4_photo_put_trace_loop_10c397f2:
-
-    # lysa blase "Alors, Noam ? Tu regrettes qu’on n’ait pas osé ?"
-    lysa blase "So, Noam? Do you regret that we didn't dare go through with it?"
+    # kael reflechit "C'est tout ? Pas de poudre levante ? Pas d'extrait aromatique ?"
+    kael reflechit ""
 
 # game/scenario/4_0.rpy:367
-translate english day4_photo_put_trace_loop_9a363b89:
+translate english 5246836c:
 
-    # lysa reflechit "Ou tu es soulagé qu’on ait préféré rester dans nos petites chaînes bien confortables ?"
-    lysa reflechit "Or are you relieved we chose to stay in our cozy little chains?"
+    # lysa blase "Tu veux que je te donne aussi le numéro de série de la poêle ?"
+    lysa blase ""
+
+# game/scenario/4_0.rpy:368
+translate english f0b124fa:
+
+    # kael calme "Non. Mais je serais curieux de goûter."
+    kael calme ""
+
+# game/scenario/4_0.rpy:369
+translate english 65d49cff:
+
+    # lysa neutre "Pourquoi ?"
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:370
+translate english 8ce7dac4:
+
+    # kael sourire "Parce que tu en parles comme si c'était délicieux et que, pour l'instant, ça ressemble à du pain mouillé."
+    kael sourire ""
 
 # game/scenario/4_0.rpy:371
-translate english day4_photo_put_trace_loop_e88bfca6:
+translate english 9dd77eb5:
 
-    # noam "Je crois que oui."
-    noam "I think I do."
+    # lysa blase "Évidemment que c'est délicieux. Enfin... c'est pas mauvais."
+    lysa blase ""
 
-# game/scenario/4_0.rpy:372
-translate english day4_photo_put_trace_loop_c42e3f85:
+# game/scenario/4_0.rpy:373
+translate english bf21ae46:
 
-    # noam "Mais je ne sais même pas ce que je regrette exactement."
-    noam "But I don't even know what I regret anymore."
+    # iris taquin "Attendez. Lysa fait des pâtisseries ?"
+    iris taquin ""
+
+# game/scenario/4_0.rpy:374
+translate english 5bf2c02a:
+
+    # lysa determine "J'ai dit que je savais faire une galette. Détendez-vous."
+    lysa determine ""
 
 # game/scenario/4_0.rpy:375
-translate english day4_photo_put_trace_loop_cb1c5e72:
+translate english 32b764b1:
 
-    # noam triste "J'en sais rien... Tu crois qu'ils nous en veulent ?"
-    noam triste "I don't know... Do you think they blame us?"
-
-# game/scenario/4_0.rpy:376
-translate english day4_photo_put_trace_loop_f14948ca:
-
-    # lysa "Je ne sais pas. En tout cas, ils auront à manger aujourd'hui."
-    lysa "I don't know. At least they'll have food today."
+    # noam sourire "Une galette que tu viens de défendre avec plus d'énergie que la moitié des décisions d'hier."
+    noam sourire ""
 
 # game/scenario/4_0.rpy:377
-translate english day4_photo_put_trace_loop_bc796bb9:
+translate english 431ef751:
 
-    # lysa blase "C'est déjà ça..."
-    lysa blase "That's something, I guess..."
+    # lysa blase "Encore un mot, et je t'apprends la recette à coup de plateau."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:378
+translate english c5b910af:
+
+    # "Kael reprend un morceau de pain et l'examine avec le sérieux de quelqu'un qui vient de découvrir un nouveau matériau."
+    ""
+
+# game/scenario/4_0.rpy:379
+translate english 4ce1abfd:
+
+    # kael reflechit "Ça fonctionnerait avec une cuisson moins forte ?"
+    kael reflechit ""
 
 # game/scenario/4_0.rpy:380
-translate english day4_photo_put_trace_loop_1fd429f3:
+translate english b57951c3:
 
-    # think "Je regarde les files d'attente. Ma réponse ne vaut pas grand-chose face à ces files."
-    think "I watch the lines of people waiting. Whatever answer I give feels worthless beside them."
+    # lysa neutre "Tu essaies déjà de l'améliorer, alors que tu n'y as jamais goûté."
+    lysa neutre ""
 
 # game/scenario/4_0.rpy:381
-translate english day4_photo_put_trace_loop_b977855c:
+translate english 612a9e89:
 
-    # noam "Je ne sais plus. J'en sais rien."
-    noam "I don't know anymore. I really don't."
+    # kael calme "C'est une question."
+    kael calme ""
+
+# game/scenario/4_0.rpy:382
+translate english 28b7aabd:
+
+    # lysa blase "Et ma réponse, c'est non. On ne change pas une recette traditionnelle !"
+    lysa blase ""
 
 # game/scenario/4_0.rpy:383
-translate english day4_photo_put_trace_loop_f51edbec:
+translate english 3099efde:
 
-    # noam reflechit "Je me demande si... ne rien risquer hier... c’était du confort. Ou juste de la peur."
-    noam reflechit "I wonder if... refusing to take any risk yesterday... was comfort. Or just fear."
+    # "Iris a un sourire qu'elle prend à peine la peine de cacher."
+    ""
 
 # game/scenario/4_0.rpy:387
-translate english day4_photo_put_trace_loop_08c4bef0:
+translate english ac749303:
 
-    # think "Chacun fixe les écrans comme une sentence collective."
-    think "Everyone stares at the screens as though they were a collective sentence."
+    # julian decu "Amusant. On est en train de discuter d'un dessert, alors qu'on aurait pu retirer à Kami ce pouvoir hier."
+    julian decu ""
 
-# game/scenario/4_0.rpy:388
-translate english day4_photo_put_trace_loop_41f8eaac:
+# game/scenario/4_0.rpy:390
+translate english 7f60670f:
 
-    # think "On n'a rien gagné. On sait seulement qu'on aurait pu faire mieux."
-    think "We didn't gain anything. We only know we could have done better."
+    # "Le morceau de pain reste immobile dans les mains de Kael."
+    ""
+
+# game/scenario/4_0.rpy:393
+translate english be185f1b:
+
+    # ryn colere "Hier, le texte supprimait aussi les rations. C'est pas un détail."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:395
+translate english 55c84e66:
+
+    # julian neutre "Je n'ai pas dit que c'en était un."
+    julian neutre ""
+
+# game/scenario/4_0.rpy:396
+translate english 0e530393:
+
+    # ryn colere "Mais tu le penses assez fort pour que tout le monde l'entende."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:398
+translate english c503e0bc:
+
+    # lysa blase "J'avais presque réussi à parler d'autre chose. C'était trop demander, visiblement."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:399
+translate english 4267e240:
+
+    # julian decu "Je n'empêche personne de parler de ses gâteaux."
+    julian decu ""
+
+# game/scenario/4_0.rpy:400
+translate english 8037c93e:
+
+    # lysa determine "T'as vraiment décidé d'être pénible jusqu'au dernier repas ?"
+    lysa determine ""
+
+# game/scenario/4_0.rpy:401
+translate english 15a2faf0:
+
+    # julian neutre "On a le droit de parler de ce qu'on a perdu."
+    julian neutre ""
+
+# game/scenario/4_0.rpy:402
+translate english a3ec842c:
+
+    # ryn colere "Et de ce qu'on aurait pu perdre en votant oui, non ?"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:405
+translate english 3315a42f:
+
+    # "Ryn repousse son plateau. Mara retire sa tasse du bord sans interrompre son geste."
+    ""
+
+# game/scenario/4_0.rpy:407
+translate english 2c5657c7:
+
+    # mara agace "Vous voulez refaire toute la journée d'hier ici ? Dites-le, que je trouve un endroit où manger."
+    mara agace ""
+
+# game/scenario/4_0.rpy:408
+translate english 73659021:
+
+    # noam inquiet "On ne sait même pas qui a voté contre, Julian."
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:409
+translate english 48d15b25:
+
+    # julian decu "Je sais. C'est bien ce qui m'agace."
+    julian decu ""
+
+# game/scenario/4_0.rpy:410
+translate english 8a78465c:
+
+    # kael reflechit "On pourrait au moins regarder la distribution. L'écran diffuse les images depuis tout à l'heure."
+    kael reflechit ""
 
 # game/scenario/4_0.rpy:411
-translate english day4_photo_put_trace_loop_1a56a5d4:
+translate english 5590ebec:
 
-    # "Le flux d'information bascule sur une rue d'un district que je ne connais pas. Sous une tente, des bénévoles remplissent des sacs de vivres."
-    "The news feed switches to a street in a district I don't recognize. Beneath a tent, volunteers fill bags with food."
+    # iris desaccord "Une caméra ne nous dira pas si Kami a pris la bonne décision."
+    iris desaccord ""
 
 # game/scenario/4_0.rpy:412
-translate english day4_photo_put_trace_loop_55fff164:
+translate english d9a8b0b0:
 
-    # "Les distributions de rationnement continuent. Les cartons passent de main en main, gratuitement, sans interruption."
-    "Ration distributions are still under way. Boxes pass from hand to hand, free of charge, without pause."
+    # kael calme "Non. Mais j'aimerais savoir où sont arrivées les provisions."
+    kael calme ""
 
 # game/scenario/4_0.rpy:414
-translate english day4_photo_put_trace_loop_6f27e113:
+translate english 5b0ac63d:
 
-    # think "Sans sourire, également."
-    think "And without a smile."
-
-# game/scenario/4_0.rpy:416
-translate english day4_photo_put_trace_loop_6f6bbe47:
-
-    # kael "La chaîne tient encore. C'est comme d'hab, ce ne sont pas les institutions qui distribuent. Ce sont les bénévoles."
-    kael "The chain is still holding. Same as always, it isn't the institutions doing the distributing. It's the volunteers."
-
-# game/scenario/4_0.rpy:418
-translate english day4_photo_put_trace_loop_de80edda:
-
-    # iris "Ils donnent tout gratuitement… Alors que notre vote n'a rien arrangé. Pff, la haine."
-    iris "They're giving it all away for free... and our vote didn't improve a damn thing. Ugh, this sucks."
-
-# game/scenario/4_0.rpy:420
-translate english day4_photo_put_trace_loop_a9c12a1d:
-
-    # noam "Malgré l'échec, voir ça reste un soulagement. Au moins, les gens ne sont pas abandonnés."
-    noam "Even though we failed, seeing this is still a relief. At least people haven't been abandoned."
-
-# game/scenario/4_0.rpy:422
-translate english day4_photo_put_trace_loop_8ccd1fd4:
-
-    # "Un homme récupère son sac sans un mot. Derrière lui, plusieurs personnes crachent au sol en quittant la file."
-    "A man takes his bag without a word. Behind him, several people spit on the ground as they leave the line."
-
-# game/scenario/4_0.rpy:423
-translate english day4_photo_put_trace_loop_901bc800:
-
-    # "Leurs regards restent braqués sur les cartons et les tentes improvisées. La distribution continue, mais personne ne semble satisfait de ce qu'elle est devenue."
-    "Their eyes remain fixed on the boxes and makeshift tents. The distribution continues, but no one seems satisfied with what it has become."
-
-# game/scenario/4_0.rpy:425
-translate english day4_photo_put_trace_loop_fd28e9bd:
-
-    # ryn "Ils ont encore besoin de faire la queue pour qu'on leur donne de quoi tenir une journée. Évidemment qu'ils sont en colère."
-    ryn "They still have to stand in line just to get enough food for one day. Of course they're angry."
-
-# game/scenario/4_0.rpy:427
-translate english day4_photo_put_trace_loop_719a3e74:
-
-    # iris "Je te rappelle que t'hésitais encore à changer tout ça hier, c'est peut-être même toi qui as voté contre !"
-    iris "Let me remind you that you were still hesitating to change any of this yesterday. For all we know, you were the one who voted no!"
-
-# game/scenario/4_0.rpy:429
-translate english day4_photo_put_trace_loop_de540315:
-
-    # ryn "Quoi ?! T'insinues que c'est ma faute, c'est ça ?!"
-    ryn "What?! You're blaming me now?! Is that it?!"
-
-# game/scenario/4_0.rpy:431
-translate english day4_photo_put_trace_loop_45c5e8ad:
-
-    # noam "Oh oh ! Du calme !"
-    noam "Hey, hey! Calm down!"
-
-# game/scenario/4_0.rpy:432
-translate english day4_photo_put_trace_loop_061c21b2:
-
-    # noam "C'est bon, c'est du passé, il faut passer à autre chose maintenant !"
-    noam "Enough. It's in the past. We need to move on now!"
-
-# game/scenario/4_0.rpy:434
-translate english day4_photo_put_trace_loop_3ca9920e:
-
-    # lysa "Le soulagement et l'humiliation dans la même image. Tantale aurait apprécié la mise en scène."
-    lysa "Relief and humiliation in the same image. Tantalus would have appreciated the staging."
+    # "Lysa repousse sa tranche de pain sans un mot. Kael la regarde encore une seconde, puis se tourne vers l'écran."
+    ""
 
 # game/scenario/4_0.rpy:436
-translate english day4_photo_put_trace_loop_7b09b1a3:
+translate english 85155d37:
 
-    # julian "Tout ça me donne la nausée. Excusez-moi mais je préfère m'en aller."
-    julian "This is making me sick. Excuse me, but I'd rather leave."
+    # "Je récupère un morceau de pain. Il est moins dur que celui de Lysa, mais pas de beaucoup."
+    ""
 
-# game/scenario/4_0.rpy:445
-translate english day4_photo_put_trace_loop_d592d8fb:
+# game/scenario/4_0.rpy:437
+translate english b592d458:
 
-    # noam "Ryn… ça va ?"
-    noam "Ryn... are you okay?"
+    # lysa neutre "T'as l'air épuisé."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:438
+translate english 170a26a6:
+
+    # noam neutre "Je n'ai même pas encore commencé à le mâcher."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:439
+translate english 1d4c321c:
+
+    # lysa blase "Je parlais d'hier. Enfin, peu importe."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:443
+translate english 0a8340ad:
+
+    # noam triste "J'arrête pas de me demander si on aurait pu trouver un meilleur texte."
+    noam triste ""
+
+# game/scenario/4_0.rpy:444
+translate english 85a1854c:
+
+    # lysa neutre "Peut-être. Mais ce n'est pas nous qui l'avons rédigé."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:446
+translate english bf60644b:
+
+    # noam inquiet "Supprimer les rations d'un seul coup... je pouvais pas faire comme si ça n'avait aucune importance."
+    noam inquiet ""
 
 # game/scenario/4_0.rpy:447
-translate english day4_photo_put_trace_loop_7eaa0386:
+translate english fb7245ef:
 
-    # ryn colere "Tu sais ce que je comprends pas ? Pourquoi tout le monde est aussi froid avec moi."
-    ryn colere "You know what I don't get? Why everyone's acting so cold toward me."
+    # lysa reflechit "Ça n'en avait pas aucune. Le reste non plus."
+    lysa reflechit ""
 
-# game/scenario/4_0.rpy:448
-translate english day4_photo_put_trace_loop_0ee830d6:
+# game/scenario/4_0.rpy:449
+translate english a2bab558:
 
-    # ryn "Ils me regardent comme si j'avais provoqué tout ça. Comme si j'avais choisi les files et les ventres vides."
-    ryn "They look at me like I caused all of this. Like I chose the lines and the empty stomachs."
+    # noam neutre "J'en sais rien. Je pensais être soulagé ce matin. C'est raté."
+    noam neutre ""
 
 # game/scenario/4_0.rpy:450
-translate english day4_photo_put_trace_loop_67ff8fbd:
+translate english 611295dd:
 
-    # noam "Les nerfs sont à vif. Ils cherchent peut-être juste quelqu'un sur qui les poser."
-    noam "Everyone's nerves are raw. Maybe they just need someone to take it out on."
-
-# game/scenario/4_0.rpy:452
-translate english day4_photo_put_trace_loop_a73a6b94:
-
-    # ryn colere2 "J'ai fait que dire la vérité sur ce qui se passe à Limen !"
-    ryn colere2 "All I did was tell the truth about what's happening in Limen!"
+    # lysa blase "Au moins, ça nous fait un point commun."
+    lysa blase ""
 
 # game/scenario/4_0.rpy:453
-translate english day4_photo_put_trace_loop_5ad5422f:
+translate english a644a756:
 
-    # ryn "Les gens attendent des heures. Ils se battent pour des rations. J'allais pas sourire et faire semblant que tout allait bien."
-    ryn "People wait for hours. They fight over rations. I wasn't going to smile and pretend everything was fine."
+    # iris fatigue "Vous avez prévu de manger ce pain avant le prochain ravitaillement ?"
+    iris fatigue ""
+
+# game/scenario/4_0.rpy:454
+translate english a758d40f:
+
+    # noam sourire "J'essaie de déterminer par quel côté l'attaquer."
+    noam sourire ""
 
 # game/scenario/4_0.rpy:455
-translate english day4_photo_put_trace_loop_97dd49f2:
+translate english fc809060:
 
-    # noam reflexion "Dire la vérité ne veut pas toujours dire que les autres sont prêts à l'entendre."
-    noam reflexion "Telling the truth doesn't always mean people are ready to hear it."
+    # kael reflechit "Lysa, pour les miettolunes..."
+    kael reflechit ""
 
-# game/scenario/4_0.rpy:457
-translate english day4_photo_put_trace_loop_751c9d31:
+# game/scenario/4_0.rpy:458
+translate english bc62edba:
 
-    # ryn colere "Alors qu'ils m'en veuillent. Ça rendra pas Limen moins affamée."
-    ryn colere "Then let them hate me. It won't make Limen any less hungry."
+    # lysa determine "NON."
+    lysa determine ""
 
-# game/scenario/4_0.rpy:468
-translate english day4_photo_put_trace_loop_2694a7d2:
+# game/scenario/4_0.rpy:459
+translate english 92116fca:
 
-    # noam "Tu ne dis rien. C'est pas vraiment ton genre."
-    noam "You're awfully quiet. That's not really like you."
+    # kael calme "Je n'ai encore rien demandé."
+    kael calme ""
 
-# game/scenario/4_0.rpy:470
-translate english day4_photo_put_trace_loop_507cbe27:
+# game/scenario/4_0.rpy:460
+translate english 951608a2:
 
-    # julian neutre "Je n'ai rien à ajouter."
-    julian neutre "I have nothing to add."
+    # lysa blase "Tu allais le faire."
+    lysa blase ""
 
-# game/scenario/4_0.rpy:472
-translate english day4_photo_put_trace_loop_315bf8a1:
+# game/scenario/4_0.rpy:461
+translate english 6bdeb786:
 
-    # noam "Depuis quand ça t'arrête ?"
-    noam "Since when has that ever stopped you?"
-
-# game/scenario/4_0.rpy:474
-translate english day4_photo_put_trace_loop_3371198e:
-
-    # julian "J'étais sûr que le texte passerait. Vraiment sûr."
-    julian "I was sure the proposal would pass. Completely sure."
-
-# game/scenario/4_0.rpy:475
-translate english day4_photo_put_trace_loop_75856ab8:
-
-    # julian decu "Les arguments étaient là. Les conséquences aussi. Il suffisait de choisir."
-    julian decu "The arguments were there. So were the consequences. All anyone had to do was choose."
-
-# game/scenario/4_0.rpy:479
-translate english day4_photo_put_trace_loop_f232facb:
-
-    # julian neutre "Qui a voté contre ?"
-    julian neutre "Who voted no?"
-
-# game/scenario/4_0.rpy:481
-translate english day4_photo_put_trace_loop_e4d42177:
-
-    # noam surpris "Je ne sais pas. Et même si je le savais—"
-    noam surpris "I don't know. And even if I did—"
-
-# game/scenario/4_0.rpy:483
-translate english day4_photo_put_trace_loop_0d8788c9:
-
-    # julian "Ce n'était pas une question compliquée, Noam. Qui a voté contre ?"
-    julian "It wasn't a difficult question, Noam. Who voted no?"
-
-# game/scenario/4_0.rpy:485
-translate english day4_photo_put_trace_loop_82be27b4:
-
-    # noam inquiet "Pourquoi tu veux savoir ?"
-    noam inquiet "Why do you want to know?"
+    # "Cette fois, je commence à rire. Même Lysa détourne la tête pour cacher un sourire."
+    ""
 
 # game/scenario/4_0.rpy:487
-translate english day4_photo_put_trace_loop_24831c8d:
+translate english 2975a34a:
 
-    # julian "Pour comprendre."
-    julian "To understand."
+    # "L'écran montre une file de personnes devant un centre de distribution. Des bénévoles chargent des sacs sur une table ; derrière eux, les cartons s'empilent jusque sous une bâche."
+    ""
 
 # game/scenario/4_0.rpy:488
-translate english day4_photo_put_trace_loop_f4e1725b:
+translate english 68a00ffd:
 
-    # julian decu "Pour l'instant."
-    julian decu "For now."
+    # elias inquiet "Bon. Il y a vraiment quelque chose dans les sacs."
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:489
+translate english 31455c4b:
+
+    # kael reflechit "On voit des livraisons. Pas ce qu'il reste dans les entrepôts."
+    kael reflechit ""
 
 # game/scenario/4_0.rpy:490
-translate english day4_photo_put_trace_loop_b6589a8a:
+translate english 1dd12354:
 
-    # think "Pas de sourire. Pas de geste pour la caméra. Sa voix est basse, sèche, presque agressive."
-    think "No smile. No gesture for the cameras. His voice is low, clipped, almost aggressive."
+    # "Une petite fille se hisse sur la pointe des pieds pour regarder le contenu d'un carton. La bénévole lui tend un sachet, qu'elle serre aussitôt contre elle."
+    ""
+
+# game/scenario/4_0.rpy:491
+translate english 934d24b0:
+
+    # "Dans un coin de l'image, une femme âgée prend deux sacs, en repose un, puis demande quelque chose à l'homme derrière la table. Le son ne porte pas jusque-là."
+    ""
+
+# game/scenario/4_0.rpy:492
+translate english 165da064:
+
+    # iris reflechit "Pourquoi elle a reposé le deuxième ?"
+    iris reflechit ""
+
+# game/scenario/4_0.rpy:493
+translate english 07bb800e:
+
+    # nyra neutre "On ne sait pas. Peut-être qu'elle n'y avait pas droit."
+    nyra neutre ""
+
+# game/scenario/4_0.rpy:494
+translate english 3313cb1d:
+
+    # mara neutre "Ou qu'elle n'arrivait pas à le porter."
+    mara neutre ""
 
 # game/scenario/4_0.rpy:498
-translate english day4_optional_news_90d4da0f:
+translate english 87b9d83c:
 
-    # think "Les mêmes distributions continuent de défiler."
-    think "The same distributions keep scrolling across the screens."
+    # "La journaliste se tourne vers la petite fille. Elle lui demande ce qu'elle préfère dans le paquet. L'enfant regarde sa mère avant de répondre."
+    ""
 
-# game/scenario/4_0.rpy:499
-translate english day4_optional_news_f87e6762:
+# game/scenario/4_0.rpy:501
+translate english 218eb3cd:
 
-    # think "Même file. Même attente. Même colère contenue."
-    think "Same line. Same waiting. Same restrained anger."
+    # "Une seconde plus tard, la petite fille sourit à la caméra, sans donner le nom d'un seul aliment."
+    ""
 
-# game/scenario/4_0.rpy:506
-translate english day4_tray_scene_77cf0f9d:
+# game/scenario/4_0.rpy:502
+translate english 66dff8ff:
 
-    # think "Je baisse les yeux vers mon plateau."
-    think "I lower my eyes to my tray."
+    # elias reflechit "Elle est contente, non ?"
+    elias reflechit ""
+
+# game/scenario/4_0.rpy:503
+translate english 93cdcfd3:
+
+    # ryn neutre "Elle a reçu à manger. Bien sûr qu'elle est contente."
+    ryn neutre ""
 
 # game/scenario/4_0.rpy:507
-translate english day4_tray_scene_c7878bfc:
+translate english a85031bb:
 
-    # think "Il n'y a pas grand-chose à manger là-dedans. Rien n'a l'air vraiment bon."
-    think "There isn't much food on it. None of it looks particularly good."
+    # "Ryn garde les yeux sur l'écran. La journaliste s'adresse maintenant à une femme qui tient un enfant endormi contre son épaule."
+    ""
 
-# game/scenario/4_0.rpy:515
-translate english day4_tray_scene_loop_c40c3e99:
+# game/scenario/4_0.rpy:508
+translate english 10126be2:
 
-    # "Je croque."
-    "I take a bite."
+    # "La femme remercie les bénévoles, puis demande quand arrivera la prochaine livraison. On lui répond qu'aucune date n'est garantie."
+    ""
+
+# game/scenario/4_0.rpy:509
+translate english e4a30c42:
+
+    # iris fatigue "Super."
+    iris fatigue ""
+
+# game/scenario/4_0.rpy:510
+translate english a5944192:
+
+    # noam inquiet "Au moins, elles ont de quoi manger aujourd'hui."
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:511
+translate english f73e038a:
+
+    # lysa neutre "Aujourd'hui, oui."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:512
+translate english b2974d6c:
+
+    # "La journaliste demande à la femme si elle souhaiterait autre chose. Celle-ci commence à répondre, hésite et jette un regard vers la caméra."
+    ""
 
 # game/scenario/4_0.rpy:516
-translate english day4_tray_scene_loop_73366c29:
+translate english 1b4c0971:
 
-    # think "Ça fait plus de bruit que de goût."
-    think "It makes more noise than flavor."
+    # "Le reportage coupe sur les bénévoles qui déchargent un autre camion."
+    ""
+
+# game/scenario/4_0.rpy:517
+translate english cdc4a317:
+
+    # kael reflechit "Elle allait dire quoi ?"
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:518
+translate english 9021af15:
+
+    # nyra reflechit "On n'en saura rien."
+    nyra reflechit ""
 
 # game/scenario/4_0.rpy:519
-translate english day4_tray_scene_loop_aa453634:
+translate english abf11033:
 
-    # think "Tiède. Même la température refuse de prendre parti."
-    think "Lukewarm. Even the temperature refuses to take a side."
-
-# game/scenario/4_0.rpy:522
-translate english day4_tray_scene_loop_f6b0f344:
-
-    # think "Le genre d'aliment qu'on mange uniquement parce que le corps insiste."
-    think "The kind of food you eat only because your body insists."
-
-# game/scenario/4_0.rpy:524
-translate english day4_tray_scene_loop_c0f07efa:
-
-    # think "Je fixe le vide."
-    think "I stare into space."
+    # lysa blase "Ils pouvaient lui laisser finir. Ça leur aurait coûté trente secondes."
+    lysa blase ""
 
 # game/scenario/4_0.rpy:525
-translate english day4_tray_scene_loop_bd74e08d:
+translate english fb23d6f3:
 
-    # think "C'est idiot, mais c'est ça qui me met le plus en colère."
-    think "It's stupid, but somehow that's what makes me angriest."
+    # "Elias remue la cuillère dans sa tasse. Il ne boit pas."
+    ""
 
-# game/scenario/4_0.rpy:527
-translate english day4_tray_scene_loop_6bbe199b:
+# game/scenario/4_0.rpy:526
+translate english a247881a:
 
-    # "Je repousse le plateau de quelques centimètres."
-    "I push the tray away a few inches."
+    # elias inquiet "J'aimerais bien qu'ils aient quelque chose pour demain aussi."
+    elias inquiet ""
 
-# game/scenario/4_0.rpy:531
-translate english day4_tray_scene_loop_b03aee8c:
+# game/scenario/4_0.rpy:528
+translate english 083056a8:
 
-    # think "Mon corps a compris le message : il n'y aura rien de plus."
-    think "My body got the message: there won't be anything else."
+    # ryn colere "C'est ce que je dis depuis hier."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:530
+translate english b5982115:
+
+    # julian decu "Et hier, quelqu'un a quand même préféré ne rien changer."
+    julian decu ""
+
+# game/scenario/4_0.rpy:532
+translate english 23910cb1:
+
+    # ryn colere "Tu vas recommencer ?"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:533
+translate english 8409e519:
+
+    # julian neutre "Je n'ai cité personne."
+    julian neutre ""
+
+# game/scenario/4_0.rpy:535
+translate english ff38325a:
+
+    # ryn colere "T'as pas besoin de citer mon nom pour me regarder comme ça !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:536
+translate english a6d1b46d:
+
+    # julian colere "Alors arrête de prétendre que je te regarde !"
+    julian colere ""
+
+# game/scenario/4_0.rpy:537
+translate english 11c564d2:
+
+    # "Le bruit de leurs voix couvre la fin du reportage. La petite fille réapparaît à l'écran : elle mâche lentement quelque chose, les joues gonflées."
+    ""
+
+# game/scenario/4_0.rpy:538
+translate english 01e8e65d:
+
+    # iris desaccord "Vous pourriez la fermer trente secondes ?"
+    iris desaccord ""
+
+# game/scenario/4_0.rpy:539
+translate english e3770c44:
+
+    # julian decu "Très bien."
+    julian decu ""
+
+# game/scenario/4_0.rpy:540
+translate english 23feac51:
+
+    # "Julian prend son plateau et se lève. Il regarde brièvement Noam, puis la place vide à côté de Tomas."
+    ""
 
 # game/scenario/4_0.rpy:541
-translate english day4_tray_scene_loop_49e5b2d5:
+translate english 9f8a9cc3:
 
-    # "Après le petit-déjeuner, j'ai un peu de temps devant moi."
-    "After breakfast, I have some time to kill."
+    # "Tomas entrouvre les lèvres, mais Julian a déjà rejoint la porte."
+    ""
 
-# game/scenario/4_0.rpy:542
-translate english day4_tray_scene_loop_c5b13125:
+# game/scenario/4_0.rpy:547
+translate english 8b96a2a0:
 
-    # think "Je ne sais pas encore quoi faire."
-    think "I still don't know what to do."
+    # "Ryn se rassoit si brusquement qu'une cuillère tombe sur le sol. Personne ne la ramasse."
+    ""
 
-# game/scenario/4_0.rpy:553
-translate english day4_tray_scene_loop_d6fce992:
+# game/scenario/4_0.rpy:548
+translate english 785933a9:
 
-    # think "L'après-midi s'étire et chacun se sépare. L'espoir d'hier a laissé place à un marasme de honte et de désespoir."
-    think "The afternoon drags on, and everyone goes their separate ways. Yesterday's hope has given way to a mire of shame and despair."
+    # "L'écran continue à diffuser des images de sacs alignés. Pendant quelques secondes, on entend seulement les commentaires de la journaliste."
+    ""
 
-# game/scenario/4_0.rpy:554
-translate english day4_tray_scene_loop_b60222c8:
+# game/scenario/4_0.rpy:549
+translate english 8d7301ba:
 
-    # think "Finalement, pourra-t-on changer quoi que ce soit ?"
-    think "In the end, can we really change anything at all?"
+    # "Une porte s'ouvre derrière nous."
+    ""
 
-# game/scenario/4_0.rpy:564
-translate english day4_tray_scene_loop_77a45a19:
+# game/scenario/4_0.rpy:571
+translate english 3e5bbb3b:
 
-    # kami "Ahem, je sais bien que vous n'êtes pas encore tout à fait remis, mais le temps ne s'écoule que dans un sens."
-    kami "Ahem. I know you're not quite over it yet, but time only moves in one direction."
-
-# game/scenario/4_0.rpy:565
-translate english day4_tray_scene_loop_606f5744:
-
-    # kami "Il va donc falloir passer à la suite. Vous devriez donc venir dans la salle du Conclave !"
-    kami "So it's time to move on. You should all come to the Conclave chamber!"
-
-# game/scenario/4_0.rpy:568
-translate english day4_tray_scene_loop_8c2cfe12:
-
-    # kami "Un nouveau vote vous attend. Attention, l'audimat monte en FLÈCHE !"
-    kami "A new vote awaits you. Careful, the ratings are going THROUGH THE ROOF!"
+    # elen joie "BON ! J'AI DÉCIDÉ QU'ON ALLAIT FAIRE QUELQUE CHOSE DE FORMIDABLE !"
+    elen joie ""
 
 # game/scenario/4_0.rpy:572
-translate english day4_tray_scene_loop_e47d5eae:
+translate english 2ab3cc00:
 
-    # "L'écran se coupe sous le rire aigu de Kami. Des portes s'ouvrent une à une, puis des pas traînent dans le couloir."
-    "The screen cuts out beneath Kami's shrill laughter. Doors open one after another, followed by dragging footsteps in the hallway."
+    # "Je me retourne. Elen a les bras levés et un air parfaitement ravi, comme si elle n'avait pas quitté la pièce en déclarant la guerre à un robot."
+    ""
 
-# game/scenario/4_0.rpy:588
-translate english day4_tray_scene_loop_db8cbaf7:
+# game/scenario/4_0.rpy:573
+translate english bd795299:
 
-    # ryn colere "On est vraiment obligé de se retaper tout ça ?"
-    ryn colere "Do we really have to go through all this crap again?"
+    # iris hesitation "Tu as retrouvé ta cannelle ?"
+    iris hesitation ""
 
-# game/scenario/4_0.rpy:590
-translate english day4_tray_scene_loop_928eb1bb:
+# game/scenario/4_0.rpy:574
+translate english 20c27360:
 
-    # kael triste "Julian ne viendra pas. J'ai frappé. Il m'a dit de le laisser."
-    kael triste "Julian isn't coming. I knocked. He told me to leave him alone."
+    # elen desaccord "Non, mais j'ai trouvé beaucoup mieux !"
+    elen desaccord ""
 
-# game/scenario/4_0.rpy:591
-translate english day4_tray_scene_loop_f3220e65:
+# game/scenario/4_0.rpy:576
+translate english 274d6973:
 
-    # kael reflechit "Il avait l'air d'être encore malade."
-    kael reflechit "He still seemed sick."
+    # mara taquin "Le sel ?"
+    mara taquin ""
 
-# game/scenario/4_0.rpy:593
-translate english day4_tray_scene_loop_73ada004:
+# game/scenario/4_0.rpy:577
+translate english d0bcea5b:
 
-    # mara "On parle bien du même gars ? Genre celui qui faisait tout pour se faire remarquer hier ?"
-    mara "We're talking about the same guy, right? The one who spent all day showing off yesterday?"
+    # elen joie "Une idée !"
+    elen joie ""
 
-# game/scenario/4_0.rpy:594
-translate english day4_tray_scene_loop_77980a9d:
+# game/scenario/4_0.rpy:579
+translate english a34acb63:
 
-    # mara "MDR ! Quelqu'un pense à prévenir les caméras que leur héros est souffrant ?"
-    mara "Ha! Somebody tell the cameras their leading man is feeling under the weather!"
+    # lysa blase "C'est précisément ce qui m'inquiète."
+    lysa blase ""
 
-# game/scenario/4_0.rpy:596
-translate english day4_tray_scene_loop_bdadff79:
+# game/scenario/4_0.rpy:580
+translate english 84f1e313:
 
-    # tomas "M-Mara…"
-    tomas "M-Mara..."
+    # elen joie "J'ai entendu parler de vos miettolunes dans le couloir !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:581
+translate english 3eab548e:
+
+    # lysa neutre "Tu nous écoutais ?"
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:582
+translate english 88f0a498:
+
+    # elen inquiet "J'étais juste... devant la porte. Et ça résonne très bien, ici."
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:583
+translate english a9c8d279:
+
+    # kael reflechit "En théorie, avec les ingrédients qui restent, on pourrait en préparer."
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:584
+translate english 4b903832:
+
+    # elen joie "EXACTEMENT ! GOUMI !"
+    elen joie ""
 
 # game/scenario/4_0.rpy:598
-translate english day4_tray_scene_loop_d76659f9:
+translate english 4df73005:
 
-    # mara agace "Quoi ? Tu vas pas me dire que tu le défends ?!"
-    mara agace "What? Don't tell me you're defending him?!"
-
-# game/scenario/4_0.rpy:599
-translate english day4_tray_scene_loop_fa40495d:
-
-    # mara colere "C'est pas toi qu'il est limite venu menacer hier ?"
-    mara colere "Wasn't he the one who practically threatened you yesterday?"
+    # goumi "Je vous écoute."
+    goumi ""
 
 # game/scenario/4_0.rpy:601
-translate english day4_tray_scene_loop_672c5e21:
+translate english 93a5f5ed:
 
-    # tomas reflechit "Menacer ? J-J'irais pas jusque-là mais..."
-    tomas reflechit "Threatened? I-I wouldn't go that far, but..."
+    # elen joie "Prépare des miettolunes pour TOUT LE MONDE ! On va se faire un énorme petit-déjeuner !"
+    elen joie ""
 
-# game/scenario/4_0.rpy:603
-translate english day4_tray_scene_loop_215a8e0c:
+# game/scenario/4_0.rpy:602
+translate english c6ae467f:
 
-    # nyra taquin "On a bien fait d'intervenir quand même. Il peut être lourd parfois."
-    nyra taquin "We were still right to step in. He can be a lot sometimes."
+    # goumi "Recette introuvable."
+    goumi ""
 
 # game/scenario/4_0.rpy:604
-translate english day4_tray_scene_loop_0cd50ebb:
+translate english 76ab66db:
 
-    # nyra reflechit "Mais bon, je pensais pas que ça l'affecterait autant. Je pensais que ce n'était que du cinéma."
-    nyra reflechit "But I didn't think it would get to him that badly. I thought it was all an act."
+    # elen surpris "Comment ça, introuvable ?!"
+    elen surpris ""
+
+# game/scenario/4_0.rpy:605
+translate english 75fdca5f:
+
+    # goumi "Aucune recette référencée sous la dénomination « miettolunes »."
+    goumi ""
 
 # game/scenario/4_0.rpy:606
-translate english day4_tray_scene_loop_94bcec37:
+translate english f63a0e9d:
 
-    # ryn colere "Cinéma ou pas, c'est plus reposant d'avoir ce mec loin de nous."
-    ryn colere "Act or not, it's a lot more peaceful with that guy away from us."
+    # kael reflechit "Lysa, tu pourrais lui dicter les proportions ?"
+    kael reflechit ""
 
 # game/scenario/4_0.rpy:607
-translate english day4_tray_scene_loop_024d4d77:
+translate english 97cbbe4a:
 
-    # ryn colere "Surtout si faut continuer ce putain de cirque."
-    ryn colere "Especially if we have to keep putting up with this fucking circus."
+    # lysa blase "Je viens de le dire. Du pain sec, du lait et, selon les stocks, du sucre, de la confiture ou un œuf."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:608
+translate english fef7445b:
+
+    # goumi "Précisez la quantité de lait."
+    goumi ""
+
+# game/scenario/4_0.rpy:609
+translate english 3422e1df:
+
+    # lysa neutre "Un peu. Juste assez pour ramollir le pain, pas pour le noyer."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:610
+translate english 48f68e34:
+
+    # goumi "Unité de mesure non reconnue."
+    goumi ""
+
+# game/scenario/4_0.rpy:612
+translate english 70203af0:
+
+    # lysa determine "Oh, ça va ! Assez pour que ça colle. Tu vas pas leur faire passer un examen d'hydratation !"
+    lysa determine ""
+
+# game/scenario/4_0.rpy:613
+translate english 2526bec7:
+
+    # elen joie "Lysa, viens ! Tu peux lui montrer !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:615
+translate english 6aa27719:
+
+    # lysa neutre "Pardon ?"
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:616
+translate english 3ca8422a:
+
+    # elen joie "C'est ta recette. Tu vas être notre cheffe !"
+    elen joie ""
 
 # game/scenario/4_0.rpy:617
-translate english day4_tray_scene_loop_007b5c74:
+translate english 76df017a:
 
-    # kami "Bon, je vois que certains sont en train de chouiner dans leurs lits."
-    kami "Well, I see some of you are still sniveling in bed."
+    # lysa determine "J'ai jamais dit que je voulais cuisiner pour une assemblée entière."
+    lysa determine ""
 
-# game/scenario/4_0.rpy:620
-translate english day4_tray_scene_loop_56c7f5d1:
+# game/scenario/4_0.rpy:618
+translate english 4d83ae03:
 
-    # kami "Tu feras gaffe, mon cher Julian, ton brouilleur n'a pas été réactivé !"
-    kami "Careful, my dear Julian, your jammer hasn't been switched back on!"
+    # kael calme "Moi, je veux surtout goûter. Tu peux ne faire que deux galettes."
+    kael calme ""
+
+# game/scenario/4_0.rpy:619
+translate english 05a0a39c:
+
+    # elen desaccord "Deux ?! Mais on est..."
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:621
+translate english 1bd729a7:
+
+    # iris taquin "Elen. Tu as déjà réussi à réquisitionner tout le comptoir pour une épice. Laisse-lui une chance de refuser."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:622
+translate english 3cea2b8b:
+
+    # "Lysa regarde Kael, puis le morceau de pain qu'il tient encore entre deux doigts."
+    ""
 
 # game/scenario/4_0.rpy:623
-translate english day4_tray_scene_loop_8f3c0d02:
+translate english db0fcaa6:
 
-    # kami "Enfin, bref, poursuivons votre petite aventure démocratique ! Je vais donc vous annoncer le prochain vote..."
-    kami "Anyway! Back to your adorable little experiment in democracy. Next up on the ballot..."
+    # lysa neutre "D'accord. Deux. Et vous arrêtez de me regarder comme si j'avais découvert une nouvelle planète."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:624
+translate english b88b3ffc:
+
+    # kael sourire "Je peux observer la cuisson ?"
+    kael sourire ""
+
+# game/scenario/4_0.rpy:625
+translate english 1b3bb3ea:
+
+    # lysa blase "Non."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:626
+translate english 2265e3ea:
+
+    # kael reflechit "Même de loin ?"
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:628
+translate english c461b074:
+
+    # lysa determine "SURTOUT PAS DE LOIN."
+    lysa determine ""
 
 # game/scenario/4_0.rpy:629
-translate english day4_tray_scene_loop_1d93b6b7:
+translate english d52a6530:
 
-    # kami "Je cite : Autoriser les déplacements de personnes entre les districts."
-    kami "I quote: Allow people to travel between districts."
+    # elen joie "C'EST DÉCIDÉ ! Ce soir, on mange des miettolunes !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:630
+translate english 58376d87:
+
+    # goumi "Aucune réservation de salle n'a été demandée."
+    goumi ""
+
+# game/scenario/4_0.rpy:631
+translate english b3fa9377:
+
+    # elen desaccord "Goumi, ne gâche pas tout !"
+    elen desaccord ""
 
 # game/scenario/4_0.rpy:632
-translate english day4_tray_scene_loop_5713785f:
+translate english 2894820d:
 
-    # kami "Cette fois la formulation est claire et ne mérite aucune réédition !"
-    kami "And this time, the wording's crystal clear. No surprise edits required!"
+    # "Goumi pose sur le comptoir une assiette avec deux portions de pain sec."
+    ""
 
 # game/scenario/4_0.rpy:633
-translate english day4_tray_scene_loop_6082604b:
+translate english 859632ba:
 
-    # kami "Oui : libre circulation entre tous les districts."
-    kami "Yes: free movement between all districts."
+    # goumi "Ingrédients disponibles. La préparation reste à votre charge."
+    goumi ""
 
 # game/scenario/4_0.rpy:634
-translate english day4_tray_scene_loop_ce477525:
+translate english 5167a772:
 
-    # kami "Non : les frontières restent fermées comme aujourd’hui."
-    kami "No: the borders remain closed, just as they are today."
+    # "Elen regarde l'assiette, incrédule. Puis elle la soulève comme s'il s'agissait d'un trophée."
+    ""
 
-# game/scenario/4_0.rpy:643
-translate english day4_tray_scene_loop_f07a9c65:
+# game/scenario/4_0.rpy:635
+translate english 32df0337:
 
-    # kami "C’est simple. C'est binaire. Même vous, vous devriez réussir à comprendre celui-là."
-    kami "It's simple. It's binary. Even you lot should be able to understand this one."
+    # elen joie "ON A LE MATÉRIEL !"
+    elen joie ""
 
-# game/scenario/4_0.rpy:649
-translate english day4_tray_scene_loop_27c76d4a:
+# game/scenario/4_0.rpy:637
+translate english 11277fed:
 
-    # think "Le mot « frontières » reste dans l'air comme une odeur de brûlé."
-    think "The word “borders” hangs in the air like the smell of something burning."
+    # lysa blase "On a du pain, Elen."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:638
+translate english affe4e85:
+
+    # elen joie "Chaque grande idée commence quelque part."
+    elen joie ""
+
+# game/scenario/4_0.rpy:639
+translate english 3e82c136:
+
+    # "Tomas sourit enfin, tout petit. Ryn se contente de relever les yeux."
+    ""
+
+# game/scenario/4_0.rpy:640
+translate english 5ebb032d:
+
+    # "Sur l'écran derrière nous, les bénévoles poursuivent leur distribution. Personne ne sait encore quand le prochain camion arrivera."
+    ""
+
+# game/scenario/4_0.rpy:661
+translate english 55ee0e68:
+
+    # noam inquiet "Tu comptes manger ce plateau ou lui demander ce qu'il pense du vote ?"
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:662
+translate english 7487ef5d:
+
+    # ryn colere "Très drôle."
+    ryn colere ""
 
 # game/scenario/4_0.rpy:663
-translate english day4_tray_scene_loop_118cf35f:
+translate english 05f9335c:
 
-    # lysa reflechit "On n’a même pas réussi à faire adopter le droit d’acheter ce qu’on veut, et on doit déjà débattre de l’ouverture des frontières ?"
-    lysa reflechit "We couldn't even pass the right to buy what we want, and now we're already supposed to debate opening the borders?"
+    # noam neutre "J'essayais."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:664
+translate english 2317c22f:
+
+    # ryn colere "Depuis hier, j'ai l'impression d'avoir un panneau sur le front. Il suffit que je passe quelque part pour que tout le monde se taise."
+    ryn colere ""
 
 # game/scenario/4_0.rpy:665
-translate english day4_tray_scene_loop_30d7c78b:
+translate english 124c6164:
 
-    # iris blase "Qu'est-ce qui pourrait mal tourner ? Si ce n'est retourner aux sources de toutes les guerres qui nous ont opposés ?"
-    iris blase "What could possibly go wrong? Other than taking us straight back to the roots of every war we've ever fought?"
+    # noam neutre "Je crois que certains sont encore énervés. Pas forcément contre toi."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:666
+translate english 62190934:
+
+    # ryn colere "Julian, lui, il l'est."
+    ryn colere ""
 
 # game/scenario/4_0.rpy:667
-translate english day4_tray_scene_loop_8b285457:
+translate english 30795fae:
 
-    # elias reflechit "Ouais, le sujet est chaud, il fera probablement pas l'unanimité. Mais c'est pas inutile."
-    elias reflechit "Yeah, it's a pretty heated subject. It probably won't be unanimous. But that doesn't make it pointless."
+    # "Ryn frotte le bord de son assiette avec son pouce."
+    ""
 
 # game/scenario/4_0.rpy:669
-translate english day4_tray_scene_loop_63dda503:
+translate english 506ba734:
 
-    # kael reflechit "À Orbite, le débat ne nous concerne pas vraiment. On a pas vraiment de frontières avec les autres districts nous."
-    kael reflechit "In Orbit, the debate doesn't really affect us. We don't exactly share borders with the other districts."
+    # ryn neutre "Quand j'étais plus jeune, les gens de mon quartier m'appelaient « la sirène ». Si j'avais un problème, toute la rue était au courant."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:670
+translate english ab207e17:
+
+    # noam sourire "Ça devait être reposant pour tes voisins."
+    noam sourire ""
 
 # game/scenario/4_0.rpy:671
-translate english day4_tray_scene_loop_68661b5a:
+translate english 6d1348b3:
 
-    # ryn sourire "Ah, enfin une proposition qui va dans le bon sens ! Parce que ça fait des années qu’on nous apprend à vivre séparés comme du bétail bien rangé."
-    ryn sourire "Finally, a proposal that actually moves things in the right direction! They've spent years teaching us to live apart like neatly penned cattle."
+    # ryn colere "Hé ! C'était pratique quand il fallait prévenir d'un danger."
+    ryn colere ""
 
 # game/scenario/4_0.rpy:672
-translate english day4_tray_scene_loop_dba35bd0:
+translate english 0e7493e5:
 
-    # ryn colere "On est des humains putain de merde ! On devrait pouvoir aller partout où on veut !"
-    ryn colere "We're human beings, for fuck's sake! We should be able to go wherever we want!"
+    # noam neutre "Et quand il n'y avait pas de danger ?"
+    noam neutre ""
 
-# game/scenario/4_0.rpy:674
-translate english day4_tray_scene_loop_c62f594f:
+# game/scenario/4_0.rpy:673
+translate english 68e8fb5c:
 
-    # mara colere "Je te rappelle qu'on est les esclaves de Kami, hein."
-    mara colere "You do remember we're Kami's slaves, right?"
+    # ryn neutre "Bon. Ils avaient un système pour savoir si je râlais juste parce que j'avais perdu quelque chose."
+    ryn neutre ""
 
-# game/scenario/4_0.rpy:676
-translate english day4_tray_scene_loop_fc82daf8:
+# game/scenario/4_0.rpy:675
+translate english 6de42f41:
 
-    # ryn colere "À Limen, les frontières, c'est pas qu'une llgne sur une carte. C’est des types armés. C’est des gens qu’on enterre."
-    ryn colere "In Limen, the borders aren't just lines on a map. They're armed men. They're people we bury."
+    # noam surpris "Lequel ?"
+    noam surpris ""
 
 # game/scenario/4_0.rpy:677
-translate english day4_tray_scene_loop_ac5afd95:
+translate english 57ecc7b6:
 
-    # ryn colere "C’est des gosses qui grandissent soit en pensant que de l’autre côté, y a forcément un ennemi, soit en se disant à tout prix qu'ils doivent se barrer de Limen."
-    ryn colere "They're kids who grow up either believing there's always an enemy on the other side, or thinking they have to get the hell out of Limen at any cost."
+    # ryn sourire "Ils attendaient une minute. Si je jurais encore, c'était sérieux."
+    ryn sourire ""
 
-# game/scenario/4_0.rpy:679
-translate english day4_tray_scene_loop_30a07a54:
+# game/scenario/4_0.rpy:678
+translate english 028d255e:
 
-    # sael reflechit "Ces frontières ont du sens. Tu en parles comme si elles étaient là pour le seul plaisir de nous punir."
-    sael reflechit "Those borders serve a purpose. You talk about them as if they exist solely to punish us."
+    # "Il sourit une seconde, puis revient à son plateau."
+    ""
 
 # game/scenario/4_0.rpy:681
-translate english day4_tray_scene_loop_5a93088f:
+translate english a950b3a1:
 
-    # ryn colere "Tu veux qu’on dise quoi ? Merci ?"
-    ryn colere "What do you want us to say? Thank you?"
+    # ryn colere "Mais là c'est sérieux. Des familles dépendent de ces sacs. J'allais pas me taire pendant le vote pour faire plaisir à Julian."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:682
+translate english 0293535a:
+
+    # noam inquiet "Je sais. Et personne ne sait qui a voté contre."
+    noam inquiet ""
 
 # game/scenario/4_0.rpy:683
-translate english day4_tray_scene_loop_753b273e:
+translate english f23572d5:
 
-    # sael determine "Je veux que tu arrêtes de faire semblant de ne pas savoir."
-    sael determine "I want you to stop pretending you don't know."
-
-# game/scenario/4_0.rpy:684
-translate english day4_tray_scene_loop_3e05653d:
-
-    # sael reflechit "Les morts de Limen se souviennent du prix de ces lignes. Les Gardiens aussi."
-    sael reflechit "The dead of Limen remember the price of those lines. So do the Guardians."
+    # ryn colere "Alors pourquoi tout le monde croit le savoir ?!"
+    ryn colere ""
 
 # game/scenario/4_0.rpy:686
-translate english day4_tray_scene_loop_be1dcb4a:
+translate english 4e571c79:
 
-    # noam reflechit "Qu'est-ce que tu veux dire par là ?"
-    noam reflechit "What do you mean by that?"
+    # noam calme "Tu peux lui parler. Mais essaie de lui parler, pas de lui hurler dessus."
+    noam calme ""
+
+# game/scenario/4_0.rpy:687
+translate english f33db8e7:
+
+    # ryn colere "Tu pourrais lui dire la même chose. Surtout que toi, il t'écoute parfois."
+    ryn colere ""
 
 # game/scenario/4_0.rpy:688
-translate english day4_tray_scene_loop_9f1b267a:
+translate english 810cbfdc:
 
-    # ryn colere "Pff, comment elle pourrait en parler ! Le Mont Kensen, c'est super loin des frontières."
-    ryn colere "Pfft, how would she know anything about it? Mount Kensen is nowhere near the borders."
+    # noam sourire "Parfois. Pas longtemps."
+    noam sourire ""
 
 # game/scenario/4_0.rpy:689
-translate english day4_tray_scene_loop_193e596d:
+translate english 614bdb21:
 
-    # ryn triste "Actuellement, quand quelqu'un traverse la frontière, il meurt sur le coup."
-    ryn triste "Right now, anyone who crosses the border dies on the spot."
+    # ryn neutre "Ouais. Bonne chance."
+    ryn neutre ""
 
-# game/scenario/4_0.rpy:693
-translate english day4_tray_scene_loop_0f84b15c:
+# game/scenario/4_0.rpy:711
+translate english c0e21320:
 
-    # ryn colere "BAM ! Un coup de laser dans la nuque."
-    ryn colere "BAM! A laser straight through the back of the neck."
-
-# game/scenario/4_0.rpy:695
-translate english day4_tray_scene_loop_5fc59ca1:
-
-    # lysa blase "Et c'est pour ça que tu veux tout faire sauter ?"
-    lysa blase "And that's why you want to blow the whole thing apart?"
-
-# game/scenario/4_0.rpy:697
-translate english day4_tray_scene_loop_0d31e58b:
-
-    # ryn colere "Parce que j'en ai ras le cul de ramasser des cadavres ! La frontière, je la connais ! Je la garde !"
-    ryn colere "Because I'm sick to death of picking up bodies! I know the border! I guard it!"
-
-# game/scenario/4_0.rpy:699
-translate english day4_tray_scene_loop_d9e11047:
-
-    # iris desaccord "Imaginons qu'on réouvre les frontières : les gens peuvent passer. Super. Et après ?"
-    iris desaccord "Say we reopen the borders. People can cross. Great. Then what?"
-
-# game/scenario/4_0.rpy:700
-translate english day4_tray_scene_loop_af23965b:
-
-    # iris desaccord "C'est pas comme s'ils partaient ailleurs pour travailler avec ces foutus bons de rationnement."
-    iris desaccord "It's not like they can go work somewhere else with those damn ration vouchers."
-
-# game/scenario/4_0.rpy:702
-translate english day4_tray_scene_loop_88d97dbb:
-
-    # ryn triste "On revient encore là-dessus ?"
-    ryn triste "Are we really back to this again?"
-
-# game/scenario/4_0.rpy:704
-translate english day4_tray_scene_loop_8821f239:
-
-    # nyra reflechit "Faut dire que tout est lié, Ryn !"
-    nyra reflechit "Everything is connected, Ryn!"
-
-# game/scenario/4_0.rpy:706
-translate english day4_tray_scene_loop_7eacbcc6:
-
-    # ryn colere "Me dites pas que vous voulez ignorer tout ça ? Que vous voulez ENCORE voter contre ?!"
-    ryn colere "Don't tell me you want to ignore all of this. Don't tell me you're going to vote no AGAIN?!"
-
-# game/scenario/4_0.rpy:707
-translate english day4_tray_scene_loop_41e08620:
-
-    # ryn triste "Putain, c'est vraiment ce que vous voulez ? RÉPONDEZ !"
-    ryn triste "Fuck, is that seriously what you want? ANSWER ME!"
-
-# game/scenario/4_0.rpy:709
-translate english day4_tray_scene_loop_f87b5d78:
-
-    # sael determine "Les frontières sont une digue. Elles nous empêchent de nous faire submerger."
-    sael determine "The borders are a dam. They keep us from being overrun."
-
-# game/scenario/4_0.rpy:710
-translate english day4_tray_scene_loop_e881390a:
-
-    # sael determine "Elles ont un rôle. Et une histoire aussi."
-    sael determine "They serve a purpose. And they have a history."
+    # noam neutre "Julian, tu vas manger ton pain ou continuer à le punir ?"
+    noam neutre ""
 
 # game/scenario/4_0.rpy:712
-translate english day4_tray_scene_loop_9fcc99f7:
+translate english eab158cc:
 
-    # ryn colere "Non. Moi, j’en ai juste marre de vivre dans une cage."
-    ryn colere "No. I'm just sick of living in a cage."
+    # julian decu "Pas faim."
+    julian decu ""
+
+# game/scenario/4_0.rpy:713
+translate english 35d2bd5b:
+
+    # noam sourire "Il n'a pourtant rien fait."
+    noam sourire ""
+
+# game/scenario/4_0.rpy:714
+translate english 76186cda:
+
+    # julian neutre "Tu n'es pas obligé de plaisanter."
+    julian neutre ""
+
+# game/scenario/4_0.rpy:715
+translate english ff70810d:
+
+    # noam neutre "Non. C'est vrai."
+    noam neutre ""
 
 # game/scenario/4_0.rpy:716
-translate english day4_tray_scene_loop_3c1c687e:
+translate english 6fa0c04d:
 
-    # sael determine "Alors vote pour. Mais ne compte pas sur moi pour autoriser ça. Je protégerai mes camarades de la haine des autres."
-    sael determine "Then vote yes. But don't expect me to authorize this. I will protect my comrades from everyone else's hatred."
-
-# game/scenario/4_0.rpy:717
-translate english day4_tray_scene_loop_20398330:
-
-    # sael colere "Je voterai contre."
-    sael colere "I'll vote no."
+    # "Je reste près de la table. Julian pousse son plateau de quelques centimètres."
+    ""
 
 # game/scenario/4_0.rpy:718
-translate english day4_tray_scene_loop_2a0714d7:
+translate english 8f9064df:
 
-    # sael "Et cette fois, c'est certain. Maintenant, excusez-moi."
-    sael "And this time, I'm certain. Now, excuse me."
+    # julian decu "Hier, quelqu'un nous a empêchés d'essayer. Et aujourd'hui, on devrait tous faire comme si de rien n'était."
+    julian decu ""
 
-# game/scenario/4_0.rpy:724
-translate english day4_tray_scene_loop_3079b1db:
+# game/scenario/4_0.rpy:719
+translate english 45bb0f1a:
 
-    # "Sael se lève ; la chaise racle le sol, puis la porte claque."
-    "Sael stands. The chair scrapes across the floor, then the door slams shut."
+    # noam inquiet "Le texte pouvait aussi faire des morts. Tu le sais."
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:721
+translate english c3a50a01:
+
+    # julian colere "Je le sais, Noam. J'étais là."
+    julian colere ""
+
+# game/scenario/4_0.rpy:722
+translate english 1e76cb71:
+
+    # "Il prend une inspiration, puis détourne les yeux."
+    ""
+
+# game/scenario/4_0.rpy:725
+translate english c5901593:
+
+    # julian neutre "Tu sais qui a voté contre ?"
+    julian neutre ""
+
+# game/scenario/4_0.rpy:726
+translate english 0b122899:
+
+    # noam surpris "Non. Et tu sais très bien que je ne peux pas le savoir."
+    noam surpris ""
+
+# game/scenario/4_0.rpy:727
+translate english 8b3e2b64:
+
+    # julian decu "Je voudrais juste comprendre."
+    julian decu ""
 
 # game/scenario/4_0.rpy:728
-translate english day4_tray_scene_loop_194c5ef4:
+translate english 12d95045:
 
-    # mara taquin "SU-PER. À peine la prochaine proposition est-elle annoncée qu’elle est déjà foutue ?"
-    mara taquin "SU-PER. The next proposal has barely been announced, and it's already dead?"
+    # noam neutre "Si la personne voulait l'expliquer, elle pourrait le faire. Le vote est secret pour une raison."
+    noam neutre ""
 
 # game/scenario/4_0.rpy:729
-translate english day4_tray_scene_loop_698530b7:
+translate english 5688b562:
 
-    # mara colere "Un vote foire et, soudain, chacun étale sa névrose sur la table."
-    mara colere "One vote goes wrong, and suddenly everyone dumps their neuroses onto the table."
+    # julian colere "Formidable. Une personne peut faire échouer tout le monde, et tout ce qu'on peut faire, c'est lui souhaiter une bonne journée."
+    julian colere ""
 
 # game/scenario/4_0.rpy:731
-translate english day4_tray_scene_loop_eb5490a9:
+translate english 80018315:
 
-    # ryn colere "Ferme-là, parle pas de ce que tu connais pas !"
-    ryn colere "Shut the hell up. Don't talk about things you know nothing about!"
+    # noam colere "Tu voudrais qu'on puisse lui demander des comptes ? Jusqu'où ?"
+    noam colere ""
 
-# game/scenario/4_0.rpy:737
-translate english day4_tray_scene_loop_160dd09e:
+# game/scenario/4_0.rpy:733
+translate english 49ca7a78:
 
-    # "Mara part juste après elle, presque en rage."
-    "Mara leaves right after her, almost shaking with rage."
+    # julian decu "Tu m'as déjà posé cette question hier. Devant Tomas."
+    julian decu ""
 
-# game/scenario/4_0.rpy:739
-translate english day4_tray_scene_loop_55005a6c:
+# game/scenario/4_0.rpy:734
+translate english 4cdc8a9c:
 
-    # tomas "Je... Tout est allé trop vite."
-    tomas "I... Everything happened too fast."
+    # noam hesitation "Oui. Je sais."
+    noam hesitation ""
 
-# game/scenario/4_0.rpy:741
-translate english day4_tray_scene_loop_fa749ba4:
+# game/scenario/4_0.rpy:735
+translate english 240fe98d:
 
-    # ryn colere "On va surtout nulle part. Comme d’habitude."
-    ryn colere "We're not going anywhere. Same as always."
+    # "Julian baisse les yeux. Il a encore quelque chose à dire, c'est évident. Mais il se contente de toucher sa tasse froide."
+    ""
 
-# game/scenario/4_0.rpy:743
-translate english day4_tray_scene_loop_2b946de8:
+# game/scenario/4_0.rpy:738
+translate english a11630df:
 
-    # nyra raison "On n'a même pas commencé le vrai débat. Alors dites-moi : vous voulez à tout prix avoir raison, ou enfin commencer à vous écouter pour pas que le vote finisse comme le précédent ?"
-    nyra raison "We haven't even started the real debate. So tell me: do you all care more about being right, or are you finally going to listen to one another so this vote doesn't end like the last one?"
+    # julian neutre "Laisse-moi seul, Noam. S'il te plaît."
+    julian neutre ""
 
-# game/scenario/4_0.rpy:745
-translate english day4_tray_scene_loop_ca38c76b:
+# game/scenario/4_0.rpy:750
+translate english day4_optional_news_9c652fac:
 
-    # think "Trois sièges vides. Le vote n'a même pas commencé. On est pas sorti de l'auberge..."
-    think "Three empty seats. The vote hasn't even started. We're already in deep shit..."
+    # think "Les images de distribution tournent en boucle. Des sacs remplis, des files interminables, des sourires devant la caméra."
+    think ""
 
 # game/scenario/4_0.rpy:751
-translate english day4_thread_debate_game_be121e78:
+translate english day4_optional_news_a1bc87d1:
 
-    # think "Le débat part comme un fil tiré jusqu'à la rupture."
-    think "The debate starts like a loose thread being pulled until it snaps."
+    # think "Je voudrais savoir combien de personnes repartiront réellement avec quelque chose. L'écran ne le dit pas."
+    think ""
 
-# game/scenario/4_0.rpy:765
-translate english day4_thread_debate_success_7fba73bc:
+# game/scenario/4_0.rpy:761
+translate english day4_optional_news_faef44fc:
 
-    # noam "Attendez."
-    noam "Wait."
-
-# game/scenario/4_0.rpy:766
-translate english day4_thread_debate_success_7bb23178:
-
-    # noam "Ryn parle d'une cage. Sael parle d'une digue. Iris parle de ce qui arrivera après l'ouverture."
-    noam "Ryn calls it a cage. Sael calls it a dam. Iris is talking about what happens after the borders open."
-
-# game/scenario/4_0.rpy:767
-translate english day4_thread_debate_success_38141657:
-
-    # noam "Vous ne défendez pas la même solution, mais vous refusez tous qu'une nouvelle décision transforme encore des gens en victimes."
-    noam "You don't support the same solution, but none of you wants another decision to turn more people into victims."
+    # think "Je ne suis pas sûr de pouvoir supporter une nouvelle conversation sur les bulletins de vote. Une balade, ou quelqu'un qui accepte de parler d'autre chose, ce serait déjà pas mal."
+    think ""
 
 # game/scenario/4_0.rpy:768
-translate english day4_thread_debate_success_b2fe3bd9:
+translate english day4_optional_news_fb9cdaca:
 
-    # noam "Alors discutons d'un passage encadré : assez libre pour ne plus condamner, assez préparé pour ne pas abandonner."
-    noam "So let's discuss regulated crossings: free enough that no one is condemned anymore, prepared enough that no one is abandoned."
-
-# game/scenario/4_0.rpy:769
-translate english day4_thread_debate_success_c8b3f654:
-
-    # think "Ryn ravale sa colère. Iris ne détourne pas les yeux. Même Sael hésite avant de répondre."
-    think "Ryn swallows his anger. Iris doesn't look away. Even Sael hesitates before answering."
-
-# game/scenario/4_0.rpy:770
-translate english day4_thread_debate_success_c1a1195d:
-
-    # think "Je ne les ai pas ralliés. Mais, pour la première fois, ils discutent de la même chose."
-    think "I haven't won them over. But for the first time, they're talking about the same thing."
+    # "En revenant vers le dortoir, je croise Elen avec une assiette soigneusement recouverte d'une serviette."
+    ""
 
 # game/scenario/4_0.rpy:775
-translate english day4_thread_debate_failure_473b5f96:
+translate english day4_optional_news_d2ebc793:
 
-    # noam "On peut peut-être ralentir et poser un cadre…"
-    noam "Maybe we can slow down and put some rules in place..."
+    # noam surpris "C'est pour quoi ?"
+    noam surpris ""
 
 # game/scenario/4_0.rpy:776
-translate english day4_thread_debate_failure_f5a6987c:
+translate english day4_optional_news_9ba83fe1:
 
-    # ryn "Non, Noam. Là, tu empiles juste nos mots pour éviter de choisir."
-    ryn "No, Noam. You're just stacking our words together so you don't have to choose."
+    # elen joie "Pour ce soir."
+    elen joie ""
 
 # game/scenario/4_0.rpy:777
-translate english day4_thread_debate_failure_cb7a488c:
+translate english day4_optional_news_cc2bdc7c:
 
-    # sael "Tu veux traduire une peur que tu ne connais pas."
-    sael "You're trying to put a fear you don't understand into words."
-
-# game/scenario/4_0.rpy:778
-translate english day4_thread_debate_failure_7f076d8a:
-
-    # iris "Et tu promets un cadre qui n'existe encore nulle part."
-    iris "And you're promising a framework that doesn't exist anywhere yet."
+    # noam neutre "Il y a quoi dessous ?"
+    noam neutre ""
 
 # game/scenario/4_0.rpy:779
-translate english day4_thread_debate_failure_a8946831:
+translate english day4_optional_news_ab5bba1d:
 
-    # think "Ma tentative se dissout avant même de devenir une proposition. Chacun récupère sa colère intacte."
-    think "My attempt falls apart before it can even become a proposal. Everyone reclaims their anger, entirely intact."
+    # elen inquiet "Pour l'instant ? Du pain."
+    elen inquiet ""
 
-# game/scenario/4_0.rpy:786
-translate english day4_thread_debate_failure_8a5000c5:
+# game/scenario/4_0.rpy:780
+translate english day4_optional_news_2fb01bc1:
 
-    # ryn colere "Super. On a réussi à se déchirer avant même de voter."
-    ryn colere "Great. We managed to tear each other apart before we even voted."
+    # noam sourire "Tu vas le promener longtemps ?"
+    noam sourire ""
 
-# game/scenario/4_0.rpy:788
-translate english day4_thread_debate_failure_3dff7455:
+# game/scenario/4_0.rpy:782
+translate english day4_optional_news_9a3926fe:
 
-    # tomas triste "C'est… c'est pas ce qu'on voulait."
-    tomas triste "This... this isn't what we wanted."
+    # elen desaccord "C'est une opération délicate. N'en parle pas à Lysa !"
+    elen desaccord ""
 
-# game/scenario/4_0.rpy:790
-translate english day4_thread_debate_failure_87c858b2:
+# game/scenario/4_0.rpy:783
+translate english day4_optional_news_997b0d83:
 
-    # ryn triste "Et pourtant."
-    ryn triste "And yet, here we are."
+    # "Elle disparaît avant que j'aie le temps de répondre."
+    ""
 
-# game/scenario/4_0.rpy:792
-translate english day4_thread_debate_failure_34257192:
+# game/scenario/4_0.rpy:791
+translate english day4_optional_news_90364a40:
 
-    # kael reflechit "C'est probablement pas foutu encore, peut-être que quand elle sera..."
-    kael reflechit "It's probably not hopeless yet. Maybe when she..."
+    # kami "Mes petits représentants ! Rendez-vous au Conclave. Votre deuxième proposition vous attend."
+    kami ""
 
-# game/scenario/4_0.rpy:794
-translate english day4_thread_debate_failure_1e66fa3c:
+# game/scenario/4_0.rpy:793
+translate english day4_optional_news_54fad56a:
 
-    # nyra determine "Tu as entendu sa voix : ce soir, elle n'écoutera que sa colère. Il faudra essayer de lui parler calmement demain."
-    nyra determine "You heard her voice. Tonight, she'll only listen to her anger. We'll have to try talking to her calmly tomorrow."
+    # kami "Je sais, je sais, vous avez mieux à faire. Personnellement, je trouve votre emploi du temps admirablement vide."
+    kami ""
 
 # game/scenario/4_0.rpy:796
-translate english day4_thread_debate_failure_a97e5ee1:
+translate english day4_optional_news_590ae041:
 
-    # elias reflechit "Bon. Quelqu'un propose un truc, ou on reste là comme des plantes mortes ? C'est chaud, même elles ont l'air plus vivantes."
-    elias reflechit "Well? Anyone got an idea, or are we just going to stand here like dead plants? Seriously, even they look more alive than we do."
+    # "Ryn passe près de moi en maugréant qu'il n'a même pas pu terminer sa sieste."
+    ""
 
-# game/scenario/4_0.rpy:798
-translate english day4_thread_debate_failure_9c3a3b5e:
+# game/scenario/4_0.rpy:818
+translate english day4_optional_news_a89d62c5:
 
-    # iris sourire "On pourrait se poser un coup à la salle de repos. Enfin, si cette brillante assemblée sait encore décompresser sans se prendre la tête."
-    iris sourire "We could hang out in the lounge for a bit. Assuming this brilliant assembly still knows how to unwind without starting another fight."
-
-# game/scenario/4_0.rpy:800
-translate english day4_thread_debate_failure_10935bf2:
-
-    # lysa reflechit "Décompresser ? Ouais. Bonne idée en théorie."
-    lysa reflechit "Unwind? Yeah. Good idea in theory."
-
-# game/scenario/4_0.rpy:802
-translate english day4_thread_debate_failure_8672d9d7:
-
-    # think "Personne ne bouge ni ne répond. Au final, l'invitation meurt sans même être refusée."
-    think "No one moves or answers. In the end, the invitation dies without anyone even refusing it."
-
-# game/scenario/4_0.rpy:804
-translate english day4_thread_debate_failure_cefb57f6:
-
-    # "Ils partent un par un. Tomas d'abord, puis Nyra, Kael et Ryn. Chacun vers sa solitude."
-    "They leave one by one. Tomas first, then Nyra, Kael, and Ryn. Each retreating into their own solitude."
-
-# game/scenario/4_0.rpy:805
-translate english day4_thread_debate_failure_05428682:
-
-    # think "Je reste seul devant les chaises vides et les verres intacts. On n'a pas tenu une journée. Pas même une."
-    think "I'm left alone in front of the empty chairs and untouched glasses. We couldn't even hold together for a day. Not one."
-
-# game/scenario/4_0.rpy:817
-translate english day4_thread_debate_failure_698ce363:
-
-    # "Finalement, je fais un petit tour par la cafétéria, histoire de prendre quelque chose à grignoter."
-    "Eventually, I swing by the cafeteria to grab a bite."
+    # ryn colere "ON REVIENT ENCORE ICI ?! Hier, on y a passé la moitié de la journée !"
+    ryn colere ""
 
 # game/scenario/4_0.rpy:819
-translate english day4_thread_debate_failure_3cbc12c0:
+translate english day4_optional_news_96f1c741:
 
-    # think "Le couloir est désert. Le système, lui, n'a pas besoin de nous pour tourner."
-    think "The hallway is deserted. The system, on the other hand, doesn't need us to keep itself running."
+    # kael inquiet "Julian a dit qu'il ne viendrait pas. J'ai cru qu'il plaisantait."
+    kael inquiet ""
 
 # game/scenario/4_0.rpy:820
-translate english day4_thread_debate_failure_9040b10e:
+translate english day4_optional_news_3a1003fc:
 
-    # think "De la lumière sous la porte de Julian. Je ralentis, puis je passe."
-    think "Light spills from beneath Julian's door. I slow down, then keep walking."
+    # mara taquin "Julian qui évite une réunion ? Tu lui as proposé de parler de lui, pour voir ?"
+    mara taquin ""
 
 # game/scenario/4_0.rpy:821
-translate english day4_thread_debate_failure_57195649:
+translate english day4_optional_news_ed96d582:
 
-    # think "Je pourrais frapper. Enfin… pour lui dire quoi ?"
-    think "I could knock. But... what would I even say?"
+    # tomas hesitation "Il ne répond pas à mes messages."
+    tomas hesitation ""
+
+# game/scenario/4_0.rpy:822
+translate english day4_optional_news_29641996:
+
+    # mara neutre "Tu lui as écrit ?"
+    mara neutre ""
+
+# game/scenario/4_0.rpy:823
+translate english day4_optional_news_ee8bb15d:
+
+    # tomas hesitation "J'ai commencé."
+    tomas hesitation ""
+
+# game/scenario/4_0.rpy:824
+translate english day4_optional_news_8d3edbec:
+
+    # ryn colere "C'est-à-dire ?"
+    ryn colere ""
 
 # game/scenario/4_0.rpy:826
-translate english day4_thread_debate_failure_34e5ab30:
+translate english day4_optional_news_80c462b6:
 
-    # "La porte de ma chambre se referme d'un clic. Je m'assieds dans le noir."
-    "My bedroom door clicks shut behind me. I sit down in the dark."
+    # tomas inquiet "J'avais écrit « Salut ». Ensuite, j'ai effacé. Ça me paraissait bizarre de commencer par « Salut »."
+    tomas inquiet ""
+
+# game/scenario/4_0.rpy:827
+translate english day4_optional_news_aaf11684:
+
+    # mara agace "Tomas."
+    mara agace ""
+
+# game/scenario/4_0.rpy:829
+translate english day4_optional_news_7f8660c0:
+
+    # tomas colere "Quoi ?! Je peux être en colère contre lui sans avoir envie qu'il reste seul !"
+    tomas colere ""
+
+# game/scenario/4_0.rpy:830
+translate english day4_optional_news_d344377d:
+
+    # "Mara ouvre la bouche, puis la referme. Tomas regarde sa tablette comme s'il envisageait de tout recommencer."
+    ""
 
 # game/scenario/4_0.rpy:831
-translate english day4_thread_debate_failure_6f332042:
+translate english day4_optional_news_5d32f143:
 
-    # think "Sael qui part en claquant la porte. Julian derrière la sienne."
-    think "Sael slamming the door on her way out. Julian behind his."
+    # nyra neutre "Il a demandé à être seul, Tomas. Ne va pas chez lui maintenant. Si demain il ne veut toujours voir personne, on avisera."
+    nyra neutre ""
 
 # game/scenario/4_0.rpy:832
-translate english day4_thread_debate_failure_e311976c:
+translate english day4_optional_news_66c4f09b:
 
-    # think "Un siège vide, puis trois."
-    think "One empty seat, then three."
+    # ryn neutre "Pour une fois, je suis d'accord."
+    ryn neutre ""
 
-# game/scenario/4_0.rpy:836
-translate english day4_thread_debate_failure_8d828f37:
+# game/scenario/4_0.rpy:834
+translate english day4_optional_news_3220ffc5:
 
-    # think "On n'était ni d'accord ni particulièrement proches. Mais on était là. Même ça, on le perd."
-    think "We didn't agree, and we weren't particularly close. But we were there. Now we're losing even that."
-
-# game/scenario/4_0.rpy:839
-translate english day4_thread_debate_failure_5b650a7e:
-
-    # think "Le plafond reste inerte, rassurant dans sa stupidité totale."
-    think "The ceiling stays perfectly still, comforting in its utter stupidity."
+    # mara taquin "Profite bien de cet instant, Nyra."
+    mara taquin ""
 
 # game/scenario/4_0.rpy:843
-translate english day4_thread_debate_failure_110947b4:
+translate english day4_optional_news_fb47f20a:
 
-    # think "La libre circulation ? C'est encore plus chaud à faire adopter !"
-    think "Free movement? That's going to be even harder to pass!"
+    # kami "Oh ! Un siège vide ! Julian, mon chéri, tu boudes ? Pourtant, j'avais réservé ton meilleur angle de caméra."
+    kami ""
 
-# game/scenario/4_0.rpy:844
-translate english day4_thread_debate_failure_604ccb92:
+# game/scenario/4_0.rpy:845
+translate english day4_optional_news_8cad5141:
 
-    # think "Je ne sais plus ce que je veux. Enfin, je ne sais même plus ce qu'on sait faire ensemble."
-    think "I don't know what I want anymore. Hell, I don't even know what we're capable of doing together."
-
-# game/scenario/4_0.rpy:846
-translate english day4_thread_debate_failure_b0e6ed23:
-
-    # think "Ah et puis merde, j'ai même plus faim."
-    think "Ah, fuck it. I'm not even hungry anymore."
+    # kami "Nous pouvons commencer sans notre vedette. Je lui enverrai une invitation pour le vote. Peut-être avec des fleurs."
+    kami ""
 
 # game/scenario/4_0.rpy:847
-translate english day4_thread_debate_failure_800a45dd:
+translate english day4_optional_news_d94f0d6d:
 
-    # "Je repose le bout de pain que j'avais embarqué sur mon bureau."
-    "I set the piece of bread I'd grabbed on my desk."
+    # kami "Voici votre deuxième proposition..."
+    kami ""
+
+# game/scenario/4_0.rpy:851
+translate english day4_optional_news_63441ee4:
+
+    # kami "« Autoriser les déplacements de personnes entre les districts. »"
+    kami ""
+
+# game/scenario/4_0.rpy:853
+translate english day4_optional_news_963b675c:
+
+    # kami "Pas de réécriture, pas de clause cachée dans une petite ligne. Cette fois, je vous laisse les mots tels quels."
+    kami ""
+
+# game/scenario/4_0.rpy:854
+translate english day4_optional_news_2bda64fa:
+
+    # kami "Un vote favorable : les personnes pourront circuler entre les districts."
+    kami ""
 
 # game/scenario/4_0.rpy:855
-translate english day4_thread_debate_failure_a353ec1e:
+translate english day4_optional_news_3447335e:
 
-    # think "Finalement, la fatigue rend mon corps encore plus lourd."
-    think "In the end, the exhaustion makes my body feel even heavier."
+    # kami "Un vote défavorable : les frontières restent fermées, avec les sanctions actuelles. Vous connaissez la chanson."
+    kami ""
 
-# game/scenario/4_0.rpy:856
-translate english day4_thread_debate_failure_99bf3468:
+# game/scenario/4_0.rpy:864
+translate english day4_optional_news_9814ad5e:
 
-    # think "Une porte s'ouvre dans le couloir. Quelqu'un d'autre ne dort pas."
-    think "A door opens in the hallway. Someone else is still awake."
+    # kami "Alors ? Deux possibilités seulement. Ne dites pas que je ne vous facilite jamais les choses."
+    kami ""
 
-# game/scenario/4_0.rpy:861
-translate english day4_thread_debate_failure_dc11b682:
+# game/scenario/4_0.rpy:867
+translate english day4_optional_news_73c89091:
 
-    # think "Une voix. Un vote. Une table. Et douze façons de tout rater."
-    think "One voice. One vote. One table. And twelve different ways to screw it all up."
+    # "Ryn se redresse. Sael, au contraire, reste immobile. Elle a serré ses mains sur ses genoux."
+    ""
 
-# game/scenario/4_0.rpy:865
-translate english day4_thread_debate_failure_8ef22f93:
+# game/scenario/4_0.rpy:883
+translate english day4_optional_news_cf535180:
 
-    # think "Demain sera peut-être mieux. Je ne suis même plus sûr d'en avoir envie."
-    think "Maybe tomorrow will be better. I'm not even sure I want it to be anymore."
+    # elen surpris "Attendez. Je pourrais aller voir quelqu'un dans un autre district sans autorisation ?"
+    elen surpris ""
 
-# game/scenario/4_0.rpy:870
-translate english day4_thread_debate_failure_713aee7a:
+# game/scenario/4_0.rpy:885
+translate english day4_optional_news_3601e165:
 
-    # "Le sommeil arrive, lourd, sans rêve et sans réponse."
-    "Sleep finally comes—heavy, dreamless, and without answers."
+    # ryn sourire "ENFIN !"
+    ryn sourire ""
+
+# game/scenario/4_0.rpy:887
+translate english day4_optional_news_9db08d37:
+
+    # lysa blase "Quatre secondes. Tu pourrais au moins faire semblant de lire le texte."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:888
+translate english day4_optional_news_4921a4b0:
+
+    # ryn colere "À Limen, on retrouve des gens qui ont tenté de rejoindre leur famille. Parfois trop tard. J'ai pas besoin d'une heure pour savoir ce que j'en pense."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:890
+translate english day4_optional_news_4f15b4a1:
+
+    # iris reflechit "Et les contrôles aux passages ? Il faudrait bien organiser quelque chose."
+    iris reflechit ""
+
+# game/scenario/4_0.rpy:891
+translate english day4_optional_news_ec45c61f:
+
+    # ryn colere "Organiser quoi ? Les tirs ?!"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:892
+translate english day4_optional_news_b7937866:
+
+    # iris colere "Non ! Les passages ! C'est fou comme tu écoutes !"
+    iris colere ""
+
+# game/scenario/4_0.rpy:893
+translate english day4_optional_news_c7121472:
+
+    # elias reflechit "Moi, ça me plairait juste de pouvoir aller voir des amis. Ça fait longtemps que..."
+    elias reflechit ""
+
+# game/scenario/4_0.rpy:894
+translate english day4_optional_news_b86faf7c:
+
+    # "Il s'arrête. Personne ne lui demande de finir."
+    ""
+
+# game/scenario/4_0.rpy:895
+translate english day4_optional_news_6e85cd0b:
+
+    # kael calme "Sur Orbite, les accès sont déjà surveillés. On ne peut pas comparer tous les districts."
+    kael calme ""
+
+# game/scenario/4_0.rpy:896
+translate english day4_optional_news_a20d7a9b:
+
+    # mara neutre "Et les usines d'Axiome ne régleront pas le problème en fabriquant des barrières. Manupolis a déjà passé des siècles à vendre des armes sans jamais déclarer la guerre à personne."
+    mara neutre ""
+
+# game/scenario/4_0.rpy:901
+translate english day4_optional_news_a8514e00:
+
+    # sael mefiant "Et les villages qui n'ont pas vos moyens de surveillance ?"
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:902
+translate english day4_optional_news_6b7497f1:
+
+    # ryn colere "On a déjà des gardiens. On peut surveiller les routes."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:903
+translate english day4_optional_news_38f3bbee:
+
+    # sael neutre "Pas partout. Tu le sais aussi bien que moi."
+    sael neutre ""
+
+# game/scenario/4_0.rpy:904
+translate english day4_optional_news_44ed1a29:
+
+    # ryn colere "Alors on demande des renforts. Ça se prépare !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:905
+translate english day4_optional_news_c5c4e9b4:
+
+    # sael mefiant "Tu parles comme si les gens attendaient seulement une autorisation pour se serrer la main."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:906
+translate english day4_optional_news_3a66a1b5:
+
+    # ryn "C'est pas ce que j'ai dit."
+    ryn ""
+
+# game/scenario/4_0.rpy:907
+translate english day4_optional_news_0fe6670a:
+
+    # sael colere "Tu crois que les vieux de mon village ont oublié ce que les Veyroniens et les Nessairois ont fait chez nous ?"
+    sael colere ""
+
+# game/scenario/4_0.rpy:908
+translate english day4_optional_news_f82c1c12:
+
+    # sael "Tu les as entendus, toi. Tu sais ce qu'ils disent quand quelqu'un vient d'un autre territoire."
+    sael ""
+
+# game/scenario/4_0.rpy:912
+translate english day4_optional_news_28f6a40e:
+
+    # ryn neutre "Arrête de parler comme si tout le monde pensait pareil."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:914
+translate english day4_optional_news_75ac4f7a:
+
+    # sael colere "Et toi, t'as pardonné ?"
+    sael colere ""
+
+# game/scenario/4_0.rpy:916
+translate english day4_optional_news_a16865a3:
+
+    # ryn neutre "Quoi ?"
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:917
+translate english day4_optional_news_9af5fcc9:
+
+    # sael "Aux Veyroniens. Aux Nessairois. À ceux qui ont transformé nos terres en désert. Tu leur as pardonné, toi ?"
+    sael ""
+
+# game/scenario/4_0.rpy:918
+translate english day4_optional_news_230a55f0:
+
+    # "Ryn cherche sa réponse. Il ne la trouve pas tout de suite."
+    ""
+
+# game/scenario/4_0.rpy:921
+translate english day4_optional_news_6d025cf1:
+
+    # ryn neutre "Je ne sais pas si j'ai pardonné."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:922
+translate english day4_optional_news_51a40f8d:
+
+    # ryn "Mais je ne vais pas condamner leurs enfants pour ce qu'ils ont fait."
+    ryn ""
+
+# game/scenario/4_0.rpy:923
+translate english day4_optional_news_56abf317:
+
+    # sael mefiant "Tu crois que tous les autres auront cette patience ?"
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:924
+translate english day4_optional_news_1a859c46:
+
+    # ryn colere "Non. Mais je refuse de décider à leur place qu'ils se détestent pour toujours."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:925
+translate english day4_optional_news_6404775d:
+
+    # "Sael se lève à moitié, puis se rassied."
+    ""
+
+# game/scenario/4_0.rpy:926
+translate english day4_optional_news_93c6798d:
+
+    # sael "Chez nous, il reste des gens qui n'ont jamais posé le pied hors des Terres ravagées. Ils ont grandi avec les ruines et les histoires de leurs parents."
+    sael ""
+
+# game/scenario/4_0.rpy:927
+translate english day4_optional_news_23e7575b:
+
+    # sael "Tu ouvres les frontières demain, et tu crois qu'ils vont tous aller faire du tourisme ? Ils vont se jeter les uns sur les autres."
+    sael ""
+
+# game/scenario/4_0.rpy:928
+translate english day4_optional_news_dac4b75c:
+
+    # ryn "Ou ils vont simplement partir."
+    ryn ""
+
+# game/scenario/4_0.rpy:929
+translate english day4_optional_news_ba69030f:
+
+    # sael mefiant "Voilà. Partir."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:930
+translate english day4_optional_news_a3133cb9:
+
+    # sael "Les jeunes d'abord. Ceux qui savent travailler, ceux qui peuvent encore faire quelque chose de leur vie. Et les autres restent là, avec les tombes."
+    sael ""
+
+# game/scenario/4_0.rpy:931
+translate english day4_optional_news_b4a67633:
+
+    # elen inquiet "Mais on ne peut pas obliger les gens à rester..."
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:932
+translate english day4_optional_news_8be5cb1a:
+
+    # sael colere "Je ne veux obliger personne, Elen !"
+    sael colere ""
+
+# game/scenario/4_0.rpy:933
+translate english day4_optional_news_df27693d:
+
+    # "Elen recule légèrement. Sael baisse la voix."
+    ""
+
+# game/scenario/4_0.rpy:934
+translate english day4_optional_news_f1516442:
+
+    # sael neutre "Mais si tout le monde quitte Limen, qu'est-ce qui restera ? Nos villages ? Nos langues ? Ce que nos parents ont réussi à garder ?"
+    sael neutre ""
+
+# game/scenario/4_0.rpy:935
+translate english day4_optional_news_400bf15f:
+
+    # sael "J'ai peur qu'on nous demande encore de disparaître, mais cette fois en nous disant que c'est pour notre bien."
+    sael ""
+
+# game/scenario/4_0.rpy:936
+translate english day4_optional_news_3768b219:
+
+    # "Ryn s'appuie sur la table. Il ne la regarde plus de la même manière."
+    ""
+
+# game/scenario/4_0.rpy:942
+translate english day4_optional_news_09ca9b71:
+
+    # sael neutre "Avant la fermeture, des groupes armés passaient par chez nous. Ils prenaient de la nourriture, des outils. Et parfois des gens."
+    sael neutre ""
+
+# game/scenario/4_0.rpy:943
+translate english day4_optional_news_0cd01da7:
+
+    # elen inquiet "Des gens ?"
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:945
+translate english day4_optional_news_aa4f6caa:
+
+    # sael triste "On attendait qu'ils reviennent. Des jours. Après, on arrêtait de demander."
+    sael triste ""
+
+# game/scenario/4_0.rpy:946
+translate english day4_optional_news_23d01b92:
+
+    # "Le visage de Ryn se ferme."
+    ""
+
+# game/scenario/4_0.rpy:947
+translate english day4_optional_news_da50dbb7:
+
+    # sael mefiant "Depuis la fermeture, ils ne viennent plus. La première nuit où les enfants ont dormi sans avoir peur, je m'en souviens encore."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:949
+translate english day4_optional_news_3591d3f6:
+
+    # ryn triste "Chez moi, les enfants attendent ceux qui ne pourront plus traverser."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:950
+translate english day4_optional_news_4dbdeb67:
+
+    # sael triste "Je sais."
+    sael triste ""
+
+# game/scenario/4_0.rpy:953
+translate english day4_optional_news_3c2ee65b:
+
+    # ryn colere "Non, je crois pas !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:956
+translate english day4_optional_news_8134ada6:
+
+    # sael colere "Tu crois être le seul à avoir ramassé des morts ?"
+    sael colere ""
+
+# game/scenario/4_0.rpy:959
+translate english day4_optional_news_ca4afaf6:
+
+    # "Ryn se lève si vite que sa chaise grince, puis se rassoit."
+    ""
+
+# game/scenario/4_0.rpy:961
+translate english day4_optional_news_6bf35715:
+
+    # nyra raison "Ryn, laisse-la terminer. Je veux savoir ce qu'elle propose avant de décider si c'est acceptable."
+    nyra raison ""
+
+# game/scenario/4_0.rpy:962
+translate english day4_optional_news_b0045514:
+
+    # ryn colere "Elle a fini ! Elle veut garder les frontières fermées !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:963
+translate english day4_optional_news_aa9b37ec:
+
+    # tomas hesitation "Et des passages autorisés ? Avec des gardiens, des listes..."
+    tomas hesitation ""
+
+# game/scenario/4_0.rpy:964
+translate english day4_optional_news_750524cf:
+
+    # ryn colere "Des listes ? On en a déjà assez, Tomas ! Des noms de gens qu'on doit prévenir, tu veux les voir ?!"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:966
+translate english day4_optional_news_4cc1823f:
+
+    # tomas peur "Non, je... je parlais de vérifier qui entre..."
+    tomas peur ""
+
+# game/scenario/4_0.rpy:967
+translate english day4_optional_news_e1ba3043:
+
+    # sael mefiant "Une liste ne retiendra pas des hommes armés."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:968
+translate english day4_optional_news_e8196c49:
+
+    # iris desaccord "Alors on fait quoi ? On accepte de tirer sur les gens pour toujours ?"
+    iris desaccord ""
+
+# game/scenario/4_0.rpy:969
+translate english day4_optional_news_2a14b45c:
+
+    # sael colere "Ceux qui essaient de passer savent pourtant ce qui les attend !"
+    sael colere ""
+
+# game/scenario/4_0.rpy:970
+translate english day4_optional_news_c27bbb64:
+
+    # "Sael s'interrompt. Elle regarde la table, comme si elle regrettait déjà de s'être entendue."
+    ""
+
+# game/scenario/4_0.rpy:973
+translate english day4_optional_news_379af09a:
+
+    # ryn triste "Oui. Ils le savent."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:974
+translate english day4_optional_news_5db41b59:
+
+    # ryn colere "Et ils y vont quand même. Tu te demandes jamais pourquoi ?"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:975
+translate english day4_optional_news_1e02dafc:
+
+    # sael triste "Ryn, je..."
+    sael triste ""
+
+# game/scenario/4_0.rpy:976
+translate english day4_optional_news_bac5d7a4:
+
+    # ryn colere "Laisse tomber. Je sais ce que tu penses."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:980
+translate english day4_optional_news_f280c15e:
+
+    # sael colere "NON ! Tu sais ce que j'ai dit parce que j'ai peur. Ça te donne pas le droit de décider ce que je pense !"
+    sael colere ""
+
+# game/scenario/4_0.rpy:982
+translate english day4_optional_news_9561e27e:
+
+    # mara agace "Vous êtes en train de vous déchirer pour le plaisir de Kami. Vous vous rendez compte ?"
+    mara agace ""
+
+# game/scenario/4_0.rpy:983
+translate english day4_optional_news_d8d98f62:
+
+    # ryn colere "Et alors ?! Ça va faire revenir ceux que j'ai enterrés ?!"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:985
+translate english day4_optional_news_457764df:
+
+    # sael determine "Même avec des gardiens, je voterai contre. Pas seulement contre ce texte. Contre l'ouverture des frontières. Je ne veux pas de ça."
+    sael determine ""
+
+# game/scenario/4_0.rpy:986
+translate english day4_optional_news_7077e879:
+
+    # elen inquiet "Mais... on a encore deux jours. On peut peut-être en parler autrement ?"
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:987
+translate english day4_optional_news_6dadb336:
+
+    # sael neutre "On peut en parler. Mais pas pour me faire changer mon vote. Je suis contre. Et je le resterai."
+    sael neutre ""
+
+# game/scenario/4_0.rpy:990
+translate english day4_optional_news_57902efa:
+
+    # "Ryn détourne la tête. J'ai envie d'intervenir, mais chaque phrase qui me vient sonne comme un reproche adressé à l'un des deux."
+    ""
+
+# game/scenario/4_0.rpy:1002
+translate english day4_optional_news_31b71b74:
+
+    # "Le silence n'a rien d'apaisant. Ryn garde les bras croisés ; Sael regarde le siège vide à côté de lui."
+    ""
+
+# game/scenario/4_0.rpy:1003
+translate english day4_optional_news_f24a07cb:
+
+    # sael reflechit "Ce que j'ai dit sur ceux qui traversent..."
+    sael reflechit ""
+
+# game/scenario/4_0.rpy:1004
+translate english day4_optional_news_abf2fcfd:
+
+    # "Elle s'arrête, agacée de ne pas trouver ses mots."
+    ""
+
+# game/scenario/4_0.rpy:1006
+translate english day4_optional_news_f19af660:
+
+    # sael triste "C'était pas juste. J'aurais pas dû le dire comme ça."
+    sael triste ""
+
+# game/scenario/4_0.rpy:1008
+translate english day4_optional_news_646a5e6e:
+
+    # ryn triste "Non."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:1009
+translate english day4_optional_news_9cbf60da:
+
+    # sael mefiant "Et je suis toujours contre l'ouverture. Pas seulement contre cette formulation. Je veux que tu le comprennes."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:1010
+translate english day4_optional_news_94061fc5:
+
+    # ryn neutre "Je t'ai entendue."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1011
+translate english day4_optional_news_03f03021:
+
+    # sael neutre "Si tu veux me raconter ce qui s'est passé chez toi, je t'écouterai. Mais je ne veux pas que tu prennes ça pour une négociation."
+    sael neutre ""
+
+# game/scenario/4_0.rpy:1012
+translate english day4_optional_news_3e82a7e4:
+
+    # ryn colere "Tu pourrais commencer par me laisser finir deux phrases la prochaine fois."
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1014
+translate english day4_optional_news_278c3ca0:
+
+    # sael colere "Tu pourrais éviter de m'accuser de vouloir des morts !"
+    sael colere ""
+
+# game/scenario/4_0.rpy:1016
+translate english day4_optional_news_2ec13e47:
+
+    # "Ils se regardent un instant. Ni l'un ni l'autre ne semble prêt à ajouter quoi que ce soit."
+    ""
+
+# game/scenario/4_0.rpy:1017
+translate english day4_optional_news_416ce2b0:
+
+    # ryn neutre "Demain. On en parlera demain."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1018
+translate english day4_optional_news_095ce2a3:
+
+    # sael determine "On peut s'écouter. Ça ne veut pas dire qu'on sera d'accord."
+    sael determine ""
+
+# game/scenario/4_0.rpy:1020
+translate english day4_optional_news_b19b4d82:
+
+    # "Elle quitte la salle."
+    ""
+
+# game/scenario/4_0.rpy:1035
+translate english day4_optional_news_98ed97c1:
+
+    # mara neutre "Bon. Personne n'a jeté de chaise. C'est déjà ça."
+    mara neutre ""
+
+# game/scenario/4_0.rpy:1036
+translate english day4_optional_news_f02e9491:
+
+    # iris fatigue "Mara..."
+    iris fatigue ""
+
+# game/scenario/4_0.rpy:1037
+translate english day4_optional_news_fa10fa5f:
+
+    # mara agace "Quoi ? J'essaie de voir le bon côté."
+    mara agace ""
+
+# game/scenario/4_0.rpy:1040
+translate english day4_optional_news_50aeef56:
+
+    # ryn triste "Je lui parlerai. Mais pas ce soir."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:1041
+translate english day4_optional_news_3aebc122:
+
+    # tomas hesitation "Je peux t'accompagner si tu..."
+    tomas hesitation ""
+
+# game/scenario/4_0.rpy:1042
+translate english day4_optional_news_1d4731b3:
+
+    # ryn neutre "Non, Tomas. Merci."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1043
+translate english day4_optional_news_72a27385:
+
+    # "Tomas acquiesce. Ryn pousse sa chaise contre la table, cette fois sans bruit."
+    ""
+
+# game/scenario/4_0.rpy:1052
+translate english day4_optional_news_c466a7fa:
+
+    # sael colere "Vous voulez que je promette quoi ? Que les hommes qui nous ont attaqués ne reviendront pas ?!"
+    sael colere ""
+
+# game/scenario/4_0.rpy:1054
+translate english day4_optional_news_04909bb8:
+
+    # ryn colere "Je veux que tu regardes les gens qu'on tue en prétendant protéger les autres !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1055
+translate english day4_optional_news_a99c1503:
+
+    # sael colere "Et s'ils reviennent chez nous, c'est toi qui iras l'expliquer à mon village ?!"
+    sael colere ""
+
+# game/scenario/4_0.rpy:1058
+translate english day4_optional_news_1d3760f8:
+
+    # "Tomas recule sa chaise. Le bruit fait sursauter Elen."
+    ""
+
+# game/scenario/4_0.rpy:1059
+translate english day4_optional_news_9fbee391:
+
+    # tomas inquiet "Sael, je crois que personne ne te demande..."
+    tomas inquiet ""
+
+# game/scenario/4_0.rpy:1060
+translate english day4_optional_news_a4749753:
+
+    # sael mefiant "Tomas, s'il te plaît. Pas toi aussi."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:1062
+translate english day4_optional_news_9b4b73c2:
+
+    # sael determine "Je voterai contre. Même si vous changez le texte, ce sera non. Et je ne discuterai plus de ça aujourd'hui."
+    sael determine ""
+
+# game/scenario/4_0.rpy:1064
+translate english day4_optional_news_e538ed81:
+
+    # "La porte se referme avant que Ryn ait trouvé quoi répondre."
+    ""
+
+# game/scenario/4_0.rpy:1079
+translate english day4_optional_news_8f8b9e19:
+
+    # mara colere "Tu l'as entendue parler de son village, oui ou non ?!"
+    mara colere ""
+
+# game/scenario/4_0.rpy:1080
+translate english day4_optional_news_b42024b6:
+
+    # ryn colere "Je l'ai entendue dire non !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1081
+translate english day4_optional_news_4d2f9101:
+
+    # mara agace "Ça, on avait remarqué."
+    mara agace ""
+
+# game/scenario/4_0.rpy:1082
+translate english day4_optional_news_5340a42c:
+
+    # ryn colere "Tu vas me faire la morale aussi ? Tu sais pas ce que c'est !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1084
+translate english day4_optional_news_ec4c2b98:
+
+    # mara neutre "Non. Et je vais pas prétendre le contraire."
+    mara neutre ""
+
+# game/scenario/4_0.rpy:1085
+translate english day4_optional_news_76d5fa86:
+
+    # mara colere "Mais toi, tu prétends savoir ce qu'elle pense, alors que tu n'as même pas écouté la moitié de ses phrases."
+    mara colere ""
+
+# game/scenario/4_0.rpy:1087
+translate english day4_optional_news_5df76f2d:
+
+    # "Mara s'en va. Ryn la regarde partir sans rien dire."
+    ""
+
+# game/scenario/4_0.rpy:1101
+translate english day4_optional_news_a4a911d1:
+
+    # ryn triste "Je voulais juste que quelqu'un dise que c'était pas normal."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:1102
+translate english day4_optional_news_e29ee813:
+
+    # iris triste "Personne n'a dit que c'était normal."
+    iris triste ""
+
+# game/scenario/4_0.rpy:1103
+translate english day4_optional_news_dffd384b:
+
+    # ryn colere "Alors pourquoi ça continue ?!"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1105
+translate english day4_optional_news_2652d76c:
+
+    # "Personne ne répond. J'ai envie d'essayer, mais je viens de voir ce que donnent mes bonnes intentions."
+    ""
+
+# game/scenario/4_0.rpy:1113
+translate english day4_thread_debate_game_8391c9f4:
+
+    # think "Si je parle maintenant, il faut au moins que ce soit pour quelque chose. Je vais essayer de reprendre ce qu'ils ont dit, pas de leur faire la leçon."
+    think ""
+
+# game/scenario/4_0.rpy:1125
+translate english day4_thread_debate_success_a99f77a5:
+
+    # think "Je ne vais pas les mettre d'accord sur un texte en deux phrases. Peut-être qu'ils peuvent au moins arrêter de se parler comme s'ils s'étaient toujours détestés."
+    think ""
+
+# game/scenario/4_0.rpy:1129
+translate english day4_thread_debate_success_70a23c84:
+
+    # noam determine "Ryn, elle refuse le texte. Elle n'a pas dit qu'elle voulait qu'on tire sur les gens."
+    noam determine ""
+
+# game/scenario/4_0.rpy:1130
+translate english day4_thread_debate_success_4e36d968:
+
+    # ryn colere "Et moi, je suis censé faire quoi de ceux qui meurent ?!"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1131
+translate english day4_thread_debate_success_0f08aef6:
+
+    # noam inquiet "Rien oublier. Mais écoute pourquoi elle a peur avant de lui répondre."
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:1134
+translate english day4_thread_debate_success_b9f77dc3:
+
+    # sael reflechit "Je ne veux pas qu'on tue des gens. Mais je ne vais pas ouvrir mon village à ceux dont on a encore peur."
+    sael reflechit ""
+
+# game/scenario/4_0.rpy:1135
+translate english day4_thread_debate_success_32321528:
+
+    # ryn triste "Alors on surveille les passages. On ne les ferme pas à coups de tirs."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:1136
+translate english day4_thread_debate_success_458bb80e:
+
+    # sael mefiant "Tu peux me garantir que ça marchera ?"
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:1138
+translate english day4_thread_debate_success_38ac1892:
+
+    # ryn neutre "Non."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1139
+translate english day4_thread_debate_success_439bf6af:
+
+    # "Sael lève les yeux. Il ne cherche pas à se rattraper."
+    ""
+
+# game/scenario/4_0.rpy:1140
+translate english day4_thread_debate_success_1190760d:
+
+    # ryn neutre "Je ne te demande pas de voter oui aujourd'hui. Je veux seulement que tu saches pourquoi je refuse d'abandonner."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1142
+translate english day4_thread_debate_success_305a1379:
+
+    # sael neutre "Je sais. Et moi, je voterai non. Tu peux accepter au moins ça ?"
+    sael neutre ""
+
+# game/scenario/4_0.rpy:1143
+translate english day4_thread_debate_success_87617f9f:
+
+    # ryn triste "Je peux l'entendre."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:1150
+translate english day4_thread_debate_failure_aa7109f6:
+
+    # think "J'ouvre la bouche trop vite. Je veux absolument trouver une solution, et je n'ai même pas demandé ce qu'ils attendaient de moi."
+    think ""
+
+# game/scenario/4_0.rpy:1153
+translate english day4_thread_debate_failure_e15f78b3:
+
+    # noam inquiet "Il doit bien y avoir une solution... des contrôles, une exception, quelque chose !"
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:1156
+translate english day4_thread_debate_failure_0a9ce165:
+
+    # ryn colere "QUELLE exception ?! Tu comprends même pas pourquoi on se dispute !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1157
+translate english day4_thread_debate_failure_611879f4:
+
+    # sael mefiant "Tu nous demandes encore de te faire confiance sans rien proposer de précis."
+    sael mefiant ""
+
+# game/scenario/4_0.rpy:1158
+translate english day4_thread_debate_failure_8cd0bb24:
+
+    # noam hesitation "Je voulais juste éviter que vous..."
+    noam hesitation ""
+
+# game/scenario/4_0.rpy:1160
+translate english day4_thread_debate_failure_2d38cea7:
+
+    # sael colere "Que nous quoi ? Que nous ayons peur ? Ça te dérange tant que ça ?"
+    sael colere ""
+
+# game/scenario/4_0.rpy:1162
+translate english day4_thread_debate_failure_060376d2:
+
+    # iris fatigue "Noam, arrête. Là, tu leur demandes de se calmer pour qu'on se sente mieux, nous."
+    iris fatigue ""
+
+# game/scenario/4_0.rpy:1164
+translate english day4_thread_debate_failure_267db65d:
+
+    # "J'essaie de reprendre la parole, mais Ryn et Sael se regardent sans plus m'écouter."
+    ""
+
+# game/scenario/4_0.rpy:1175
+translate english day4_thread_debate_failure_9757e251:
+
+    # elen inquiet "Est-ce qu'on peut considérer que ça s'est mieux terminé que prévu ?"
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1176
+translate english day4_thread_debate_failure_18d187bf:
+
+    # lysa blase "Tu peux considérer que personne n'a fini sur la table d'opération. C'est déjà ça..."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1177
+translate english day4_thread_debate_failure_b6fdb0ad:
+
+    # ryn neutre "Je lui parlerai demain. Pas ce soir."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1178
+translate english day4_thread_debate_failure_27cdadf3:
+
+    # iris taquin "Bonne idée. Fais une nuit complète avant de recommencer à hurler."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1179
+translate english day4_thread_debate_failure_b429edd6:
+
+    # ryn colere "Je hurle pas tout le temps !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1180
+translate english day4_thread_debate_failure_dce3b12b:
+
+    # iris sourire "Ça, tu l'as murmuré, peut-être ?"
+    iris sourire ""
+
+# game/scenario/4_0.rpy:1182
+translate english day4_thread_debate_failure_29fe2b53:
+
+    # tomas inquiet "Je... je crois qu'on devrait les laisser tranquilles."
+    tomas inquiet ""
+
+# game/scenario/4_0.rpy:1183
+translate english day4_thread_debate_failure_1a3a594d:
+
+    # elen triste "Même Ryn ? Il a l'air tellement mal."
+    elen triste ""
+
+# game/scenario/4_0.rpy:1184
+translate english day4_thread_debate_failure_05b7f3df:
+
+    # lysa blase "Surtout Ryn. S'il a envie de parler, il saura nous trouver."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1185
+translate english day4_thread_debate_failure_ba89c612:
+
+    # ryn colere "Je suis encore là, vous savez !"
+    ryn colere ""
+
+# game/scenario/4_0.rpy:1186
+translate english day4_thread_debate_failure_49a2c4b7:
+
+    # iris fatigue "Oui, ça s'entend."
+    iris fatigue ""
+
+# game/scenario/4_0.rpy:1188
+translate english day4_thread_debate_failure_7858e6cb:
+
+    # "Elias se lève. Le bruit de sa chaise fait tourner plusieurs têtes."
+    ""
+
+# game/scenario/4_0.rpy:1190
+translate english day4_thread_debate_failure_d32227ba:
+
+    # elias gene "Je voulais juste aller manger. Vous pouvez arrêter de me regarder comme ça ?"
+    elias gene ""
+
+# game/scenario/4_0.rpy:1191
+translate english day4_thread_debate_failure_4808fe38:
+
+    # tomas sourire "Je viens avec toi."
+    tomas sourire ""
+
+# game/scenario/4_0.rpy:1194
+translate english day4_thread_debate_failure_fb8007ce:
+
+    # elen surpris "Attendez, personne n'a parlé du goûter de ce soir !"
+    elen surpris ""
+
+# game/scenario/4_0.rpy:1195
+translate english day4_thread_debate_failure_875ca1cb:
+
+    # lysa blase "Je savais qu'on finirait par en arriver là."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1196
+translate english day4_thread_debate_failure_2a99051c:
+
+    # kael reflechit "Il y avait une préparation à essayer, non ?"
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:1197
+translate english day4_thread_debate_failure_2a79d3c4:
+
+    # lysa determine "J'ai dit deux galettes. Pas une cérémonie officielle."
+    lysa determine ""
+
+# game/scenario/4_0.rpy:1198
+translate english day4_thread_debate_failure_e4fe00ad:
+
+    # elen joie "Mais on peut au moins s'installer à la salle de repos. J'ai déjà trouvé un jeu !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:1199
+translate english day4_thread_debate_failure_1be321f0:
+
+    # iris taquin "Et si on évitait de parler du vote pendant une heure ?"
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1200
+translate english day4_thread_debate_failure_74ef07f9:
+
+    # elias sourire "Je vote pour."
+    elias sourire ""
+
+# game/scenario/4_0.rpy:1202
+translate english day4_thread_debate_failure_dc6c5cf9:
+
+    # "Tout le monde le regarde."
+    ""
+
+# game/scenario/4_0.rpy:1204
+translate english day4_thread_debate_failure_27908aa2:
+
+    # elias inquiet "Quoi ? Qu'est-ce que j'ai dit ?"
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:1205
+translate english day4_thread_debate_failure_0bb2f9ad:
+
+    # lysa neutre "Allez. On va manger avant qu'il fasse une autre proposition."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1206
+translate english day4_thread_debate_failure_be2114f0:
+
+    # kael calme "Je passe prendre quelque chose au dortoir. Je vous rejoins."
+    kael calme ""
+
+# game/scenario/4_0.rpy:1207
+translate english day4_thread_debate_failure_4be95abe:
+
+    # "Personne ne lui demande quoi. Nous nous séparons sans autre décision."
+    ""
+
+# game/scenario/4_0.rpy:1217
+translate english day4_thread_debate_failure_87f97533:
+
+    # "Devant la salle de repos, j'entends Elen compter très fort jusqu'à trois, puis demander aux autres de faire comme si elle n'avait rien dit."
+    ""
+
+# game/scenario/4_0.rpy:1218
+translate english day4_thread_debate_failure_abb9620e:
+
+    # think "Ça commence bien."
+    think ""
+
+# game/scenario/4_0.rpy:1233
+translate english day4_thread_debate_failure_97bf7ea9:
+
+    # elen joie "Noam ! Viens ! On est à deux doigts de disqualifier Elias."
+    elen joie ""
+
+# game/scenario/4_0.rpy:1235
+translate english day4_thread_debate_failure_f17027d1:
+
+    # elias colere "J'ai RIEN FAIT !"
+    elias colere ""
+
+# game/scenario/4_0.rpy:1236
+translate english day4_thread_debate_failure_15e5829b:
+
+    # noam surpris "Je peux savoir à quoi on joue ?"
+    noam surpris ""
+
+# game/scenario/4_0.rpy:1237
+translate english day4_thread_debate_failure_a0e9f142:
+
+    # iris taquin "C'est une excellente question. On aimerait bien savoir aussi."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1238
+translate english day4_thread_debate_failure_f220ac1f:
+
+    # elen desaccord "Les règles sont très simples."
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:1240
+translate english day4_thread_debate_failure_4a470513:
+
+    # lysa blase "Elle a dit ça trois fois. Les règles ont changé quatre fois."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1242
+translate english day4_thread_debate_failure_4c03b02f:
+
+    # elen colere "Parce que vous refusez de les comprendre !"
+    elen colere ""
+
+# game/scenario/4_0.rpy:1243
+translate english day4_thread_debate_failure_5ba2950a:
+
+    # tomas sourire "Le principe, c'est de lancer deux dés et de former une paire. Enfin, je crois."
+    tomas sourire ""
+
+# game/scenario/4_0.rpy:1244
+translate english day4_thread_debate_failure_dca556ef:
+
+    # elias inquiet "J'avais une paire !"
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:1246
+translate english day4_thread_debate_failure_f7d1dfcf:
+
+    # iris taquin "Oui. Après avoir rattrapé le dé au vol et retourné la face qui ne t'arrangeait pas."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1247
+translate english day4_thread_debate_failure_64e2fbb9:
+
+    # elias colere "Je l'ai rattrapé parce qu'il allait tomber !"
+    elias colere ""
+
+# game/scenario/4_0.rpy:1250
+translate english day4_thread_debate_failure_5f2beb6c:
+
+    # elen joie "On recommence. Cette fois, tout le monde garde les mains sur ses genoux avant de lancer."
+    elen joie ""
+
+# game/scenario/4_0.rpy:1252
+translate english day4_thread_debate_failure_0975a547:
+
+    # lysa neutre "Comment on lance, du coup ?"
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1253
+translate english day4_thread_debate_failure_48527179:
+
+    # "Elen réfléchit. Elle regarde ses mains. Puis les dés."
+    ""
+
+# game/scenario/4_0.rpy:1254
+translate english day4_thread_debate_failure_2bd79a94:
+
+    # elen inquiet "Bon. Sauf celui qui lance."
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1255
+translate english day4_thread_debate_failure_5ff15cd3:
+
+    # iris sourire "Une règle parfaite. Aucune ambiguïté."
+    iris sourire ""
+
+# game/scenario/4_0.rpy:1256
+translate english day4_thread_debate_failure_e3cad80b:
+
+    # "La première manche dure à peine quelques secondes. Tomas obtient une paire et s'excuse immédiatement."
+    ""
+
+# game/scenario/4_0.rpy:1257
+translate english day4_thread_debate_failure_6040b6c7:
+
+    # elen surpris "Mais pourquoi tu t'excuses ?!"
+    elen surpris ""
+
+# game/scenario/4_0.rpy:1258
+translate english day4_thread_debate_failure_7ce361bb:
+
+    # tomas hesitation "J'ai eu de la chance."
+    tomas hesitation ""
+
+# game/scenario/4_0.rpy:1259
+translate english day4_thread_debate_failure_80df5890:
+
+    # lysa blase "Fais attention, Elen va sûrement l'interdire à la manche suivante."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1261
+translate english day4_thread_debate_failure_a90fbcd6:
+
+    # elen colere "JE N'INTERDIS PAS LA CHANCE !"
+    elen colere ""
+
+# game/scenario/4_0.rpy:1262
+translate english day4_thread_debate_failure_21aa67d4:
+
+    # ryn sourire "Si tu pouvais l'interdire aux autres, tu le ferais."
+    ryn sourire ""
+
+# game/scenario/4_0.rpy:1263
+translate english day4_thread_debate_failure_ab9e49ab:
+
+    # elen desaccord "Toi aussi ?!"
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:1264
+translate english day4_thread_debate_failure_315c18df:
+
+    # "Je prends les dés à mon tour. Le premier roule correctement. Le second s'arrête contre la chaussure d'Elias."
+    ""
+
+# game/scenario/4_0.rpy:1266
+translate english day4_thread_debate_failure_16220a6c:
+
+    # elias inquiet "Hé ! Je l'ai pas touché !"
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:1267
+translate english day4_thread_debate_failure_ddb40530:
+
+    # noam neutre "Personne ne t'accuse."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:1268
+translate english day4_thread_debate_failure_3f403da6:
+
+    # elias inquiet "Ah. Bon."
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:1269
+translate english day4_thread_debate_failure_d4278047:
+
+    # iris taquin "Il plaide déjà non coupable, ça devient suspect."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1270
+translate english day4_thread_debate_failure_563abae9:
+
+    # "Elias recule ses pieds si loin sous sa chaise qu'il manque de tomber."
+    ""
+
+# game/scenario/4_0.rpy:1271
+translate english day4_thread_debate_failure_ea27cff3:
+
+    # tomas surpris "Doucement !"
+    tomas surpris ""
+
+# game/scenario/4_0.rpy:1273
+translate english day4_thread_debate_failure_b1282f9f:
+
+    # elias colere "Vous êtes tous contre moi !"
+    elias colere ""
+
+# game/scenario/4_0.rpy:1275
+translate english day4_thread_debate_failure_4d3d801f:
+
+    # lysa sourire "Pas tous. Le dé, peut-être."
+    lysa sourire ""
+
+# game/scenario/4_0.rpy:1276
+translate english day4_thread_debate_failure_8363a391:
+
+    # "Ryn rit franchement. Il se surprend lui-même et regarde aussitôt ailleurs."
+    ""
+
+# game/scenario/4_0.rpy:1277
+translate english day4_thread_debate_failure_576fcb0a:
+
+    # elen joie "Bon ! Nouvelle manche ! Celui qui perd doit aller chercher les assiettes !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:1278
+translate english day4_thread_debate_failure_abc63091:
+
+    # lysa determine "Attends. Les assiettes de quoi ?"
+    lysa determine ""
+
+# game/scenario/4_0.rpy:1279
+translate english day4_thread_debate_failure_daec9ae3:
+
+    # "Elen retire une serviette du plateau caché derrière le canapé. On y découvre des morceaux de pain et un petit récipient de sucre."
+    ""
+
+# game/scenario/4_0.rpy:1280
+translate english day4_thread_debate_failure_f3338b25:
+
+    # elen joie "Surprise !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:1282
+translate english day4_thread_debate_failure_429215c8:
+
+    # lysa neutre "Tu as promené ça toute la journée ?"
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1283
+translate english day4_thread_debate_failure_183936ed:
+
+    # elen inquiet "Pas toute la journée."
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1284
+translate english day4_thread_debate_failure_d799ba23:
+
+    # noam sourire "Je peux témoigner qu'elle l'a fait au moins une partie de l'après-midi."
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1285
+translate english day4_thread_debate_failure_153ddd6a:
+
+    # lysa blase "C'est un morceau de pain, pas une relique."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1286
+translate english day4_thread_debate_failure_5a17b478:
+
+    # elen joie "Et maintenant, on va faire les miettolunes !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:1287
+translate english day4_thread_debate_failure_4aa1e499:
+
+    # iris hesitation "Ici ?"
+    iris hesitation ""
+
+# game/scenario/4_0.rpy:1288
+translate english day4_thread_debate_failure_11436080:
+
+    # elen desaccord "À la cafétéria, après la partie. J'ai réservé un accès au comptoir."
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:1289
+translate english day4_thread_debate_failure_a741bbb8:
+
+    # tomas hesitation "Je croyais qu'on jouait pour décider qui allait chercher les assiettes."
+    tomas hesitation ""
+
+# game/scenario/4_0.rpy:1290
+translate english day4_thread_debate_failure_f84e8213:
+
+    # elen inquiet "Oui, bon. Ça aussi."
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1291
+translate english day4_thread_debate_failure_80db022c:
+
+    # "Quelqu'un frappe au cadre de la porte. Kael nous observe, l'air satisfait de découvrir que rien n'a encore brûlé."
+    ""
+
+# game/scenario/4_0.rpy:1305
+translate english day4_thread_debate_failure_9476d988:
+
+    # kael calme "J'ai raté quoi ?"
+    kael calme ""
+
+# game/scenario/4_0.rpy:1306
+translate english day4_thread_debate_failure_ed90277d:
+
+    # iris taquin "Les règles, mais nous aussi."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1307
+translate english day4_thread_debate_failure_c47244da:
+
+    # kael sourire "Parfait. Je déteste arriver au milieu d'une partie que tout le monde comprend."
+    kael sourire ""
+
+# game/scenario/4_0.rpy:1309
+translate english day4_thread_debate_failure_fb2c61f1:
+
+    # elias colere "PERSONNE NE M'ACCORDERA CETTE VICTOIRE ?!"
+    elias colere ""
+
+# game/scenario/4_0.rpy:1310
+translate english day4_thread_debate_failure_f567a480:
+
+    # kael reflechit "Tu as gagné ?"
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:1311
+translate english day4_thread_debate_failure_811a1c44:
+
+    # elias sourire "Merci ! Enfin quelqu'un..."
+    elias sourire ""
+
+# game/scenario/4_0.rpy:1312
+translate english day4_thread_debate_failure_ae00e3fc:
+
+    # lysa blase "Il a attrapé un dé au vol et choisi sa face."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1313
+translate english day4_thread_debate_failure_9e1a9d9f:
+
+    # kael reflechit "Ah. Il faudrait peut-être modifier la manière de lancer."
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:1315
+translate english day4_thread_debate_failure_33e9ee63:
+
+    # elias colere "PAS TOI AUSSI !"
+    elias colere ""
+
+# game/scenario/4_0.rpy:1316
+translate english day4_thread_debate_failure_7d9eee16:
+
+    # "Kael prend les dés, les pose dans un gobelet et secoue celui-ci."
+    ""
+
+# game/scenario/4_0.rpy:1317
+translate english day4_thread_debate_failure_98072967:
+
+    # kael calme "Voilà. Plus de contact avec les mains pendant le lancer."
+    kael calme ""
+
+# game/scenario/4_0.rpy:1319
+translate english day4_thread_debate_failure_1bfdb9e8:
+
+    # elen joie "Mais c'est une idée GÉNIALE !"
+    elen joie ""
+
+# game/scenario/4_0.rpy:1320
+translate english day4_thread_debate_failure_c6fe647d:
+
+    # lysa blase "Ça existe depuis très longtemps, Elen."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1321
+translate english day4_thread_debate_failure_8c659746:
+
+    # elen desaccord "Tu pourrais me laisser être impressionnée cinq minutes ?"
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:1324
+translate english day4_thread_debate_failure_a6816705:
+
+    # "La manche reprend. Kael fait tomber les deux dés sur la table, tous deux montrant la même face."
+    ""
+
+# game/scenario/4_0.rpy:1329
+translate english day4_thread_debate_failure_1c75d98c:
+
+    # elias inquiet "Quoi ?! Mais..."
+    elias inquiet ""
+
+# game/scenario/4_0.rpy:1330
+translate english day4_thread_debate_failure_217541cf:
+
+    # iris taquin "Une victoire propre. Elias, prends des notes."
+    iris taquin ""
+
+# game/scenario/4_0.rpy:1331
+translate english day4_thread_debate_failure_86cf90bb:
+
+    # elias colere "JE SAIS LANCER DES DÉS !"
+    elias colere ""
+
+# game/scenario/4_0.rpy:1332
+translate english day4_thread_debate_failure_66cf0c9c:
+
+    # "Cette fois, même Tomas éclate de rire. Elias boude environ trois secondes avant de demander sa revanche."
+    ""
+
+# game/scenario/4_0.rpy:1333
+translate english day4_thread_debate_failure_77b1ee37:
+
+    # "Nous finissons par perdre le fil des points. Elen est persuadée d'avoir gagné deux manches de plus que les autres ; personne ne trouve la feuille où elle prétend les avoir notées."
+    ""
+
+# game/scenario/4_0.rpy:1334
+translate english day4_thread_debate_failure_a2191057:
+
+    # elen joie "BON. Le grand gagnant, c'est..."
+    elen joie ""
+
+# game/scenario/4_0.rpy:1336
+translate english day4_thread_debate_failure_34233046:
+
+    # lysa neutre "Les assiettes. Va les chercher."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1337
+translate english day4_thread_debate_failure_f8a64b93:
+
+    # "Elen ouvre la bouche, mais Iris la pousse doucement vers la porte. Lysa prend finalement le plateau avec un soupir."
+    ""
+
+# game/scenario/4_0.rpy:1338
+translate english day4_thread_debate_failure_9e83e46d:
+
+    # lysa blase "Vous allez me suivre à la cafétéria, et personne ne touche à la poêle tant que j'ai pas fini."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1339
+translate english day4_thread_debate_failure_781dd5ec:
+
+    # kael sourire "Je peux regarder ?"
+    kael sourire ""
+
+# game/scenario/4_0.rpy:1340
+translate english day4_thread_debate_failure_bc62edba:
+
+    # lysa determine "NON."
+    lysa determine ""
+
+# game/scenario/4_0.rpy:1341
+translate english day4_thread_debate_failure_4dcad4b7:
+
+    # kael calme "Je m'en doutais."
+    kael calme ""
+
+# game/scenario/4_0.rpy:1346
+translate english day4_thread_debate_failure_1c1f6b46:
+
+    # "Goumi nous autorise le comptoir. Lysa émiette le pain sec dans un saladier, puis verse un peu de lait pour l'assouplir. Elle ajoute une pincée de sucre : ce soir, il n'y a ni confiture ni œufs disponibles."
+    ""
+
+# game/scenario/4_0.rpy:1347
+translate english day4_thread_debate_failure_4e99e62d:
+
+    # "Elle mélange, attend que le pain absorbe le lait, puis façonne deux petites galettes à la main. Kael observe les gestes avec une attention qui commence déjà à l'agacer."
+    ""
+
+# game/scenario/4_0.rpy:1360
+translate english day4_thread_debate_failure_3218d88d:
+
+    # elen surpris "Mais c'est tout ?"
+    elen surpris ""
+
+# game/scenario/4_0.rpy:1361
+translate english day4_thread_debate_failure_6428383f:
+
+    # lysa neutre "Aujourd'hui, oui. Avec de la confiture ou un œuf, c'est meilleur. Mais le principe, c'est de faire avec ce qu'on a."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1362
+translate english day4_thread_debate_failure_ca0f434b:
+
+    # elen desaccord "On aurait pu faire ça ce matin !"
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:1363
+translate english day4_thread_debate_failure_2b2045c0:
+
+    # lysa blase "Ce matin, tu étais occupée à menacer Goumi."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1364
+translate english day4_thread_debate_failure_ab070884:
+
+    # goumi "Menace enregistrée. Aucun dommage constaté."
+    goumi ""
+
+# game/scenario/4_0.rpy:1365
+translate english day4_thread_debate_failure_d9164641:
+
+    # iris sourire "Merci, Goumi. Heureusement que quelqu'un tient les comptes."
+    iris sourire ""
+
+# game/scenario/4_0.rpy:1366
+translate english day4_thread_debate_failure_5974bf65:
+
+    # "Lysa fait dorer les galettes sur la plaque du comptoir. Une odeur de pain chaud se répand dans la pièce ; même Ryn se rapproche."
+    ""
+
+# game/scenario/4_0.rpy:1367
+translate english day4_thread_debate_failure_2acc8244:
+
+    # kael reflechit "C'est drôle. Avec si peu d'ingrédients, je m'attendais à quelque chose de plus sec."
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:1368
+translate english day4_thread_debate_failure_bfa105e8:
+
+    # lysa neutre "Goûte avant de faire ton rapport."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1371
+translate english day4_thread_debate_failure_32e004c7:
+
+    # "Elle partage une galette en plusieurs morceaux. Kael en prend un, le mâche lentement et se fige."
+    ""
+
+# game/scenario/4_0.rpy:1372
+translate english day4_thread_debate_failure_f0d66e09:
+
+    # elen inquiet "Alors ?!"
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1375
+translate english day4_thread_debate_failure_7e5bc5f9:
+
+    # kael reflechit "C'est... vraiment bon."
+    kael reflechit ""
+
+# game/scenario/4_0.rpy:1379
+translate english day4_thread_debate_failure_fabe454c:
+
+    # lysa taquin "Tu vois ? T'as survécu à une recette sans mode d'emploi."
+    lysa taquin ""
+
+# game/scenario/4_0.rpy:1380
+translate english day4_thread_debate_failure_13bde0e9:
+
+    # elias sourire "Moi aussi, je peux goûter ?"
+    elias sourire ""
+
+# game/scenario/4_0.rpy:1383
+translate english day4_thread_debate_failure_623ab1a8:
+
+    # elen colere "Attends ton tour !"
+    elen colere ""
+
+# game/scenario/4_0.rpy:1384
+translate english day4_thread_debate_failure_3ce64bc2:
+
+    # tomas sourire "Il en reste assez pour tout le monde, je crois."
+    tomas sourire ""
+
+# game/scenario/4_0.rpy:1385
+translate english day4_thread_debate_failure_e1e5a576:
+
+    # "Tomas divise les derniers morceaux en portions si petites qu'il finit par s'excuser de leur taille."
+    ""
+
+# game/scenario/4_0.rpy:1386
+translate english day4_thread_debate_failure_80cf4bf4:
+
+    # noam sourire "C'est pas mal, pour du pain dont personne ne voulait ce matin."
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1387
+translate english day4_thread_debate_failure_7f8cb191:
+
+    # lysa blase "Ce n'est pas « pas mal ». C'est bon."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1390
+translate english day4_thread_debate_failure_430ca1d3:
+
+    # noam calme "C'est bon."
+    noam calme ""
+
+# game/scenario/4_0.rpy:1391
+translate english day4_thread_debate_failure_f8dc07a1:
+
+    # "Lysa baisse les yeux, satisfaite. Elle fait mine de s'occuper de la plaque, qui est pourtant déjà éteinte."
+    ""
+
+# game/scenario/4_0.rpy:1393
+translate english day4_thread_debate_failure_e086580e:
+
+    # ryn sourire "Tu pourrais nous en refaire demain ?"
+    ryn sourire ""
+
+# game/scenario/4_0.rpy:1394
+translate english day4_thread_debate_failure_eeea6d8a:
+
+    # lysa neutre "Demain ?"
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1395
+translate english day4_thread_debate_failure_5e82dd80:
+
+    # ryn neutre "Enfin, si tu veux."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1396
+translate english day4_thread_debate_failure_e7d3b5cb:
+
+    # lysa blase "On verra."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1398
+translate english day4_thread_debate_failure_f8e99f3d:
+
+    # "Il manque encore deux personnes. Sael et Julian n'ont pas répondu à l'invitation d'Elen."
+    ""
+
+# game/scenario/4_0.rpy:1399
+translate english day4_thread_debate_failure_dcdb7cfe:
+
+    # elen inquiet "On devrait leur en garder ?"
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1400
+translate english day4_thread_debate_failure_57aaed11:
+
+    # iris reflechit "Oui. Mais ne va pas frapper chez eux ce soir pour leur faire goûter."
+    iris reflechit ""
+
+# game/scenario/4_0.rpy:1401
+translate english day4_thread_debate_failure_08f6f3f4:
+
+    # elen desaccord "J'allais pas faire ça !"
+    elen desaccord ""
+
+# game/scenario/4_0.rpy:1404
+translate english day4_thread_debate_failure_cefcf63c:
+
+    # mara taquin "C'est bien pour ça que tu as déjà une assiette à la main."
+    mara taquin ""
+
+# game/scenario/4_0.rpy:1405
+translate english day4_thread_debate_failure_f0d3ffe6:
+
+    # "Mara vient d'apparaître à l'entrée. Elen cache aussitôt l'assiette derrière son dos."
+    ""
+
+# game/scenario/4_0.rpy:1420
+translate english day4_thread_debate_failure_546c889b:
+
+    # elen inquiet "C'est pour demain."
+    elen inquiet ""
+
+# game/scenario/4_0.rpy:1421
+translate english day4_thread_debate_failure_56aeb37e:
+
+    # mara sourire "Bien sûr."
+    mara sourire ""
+
+# game/scenario/4_0.rpy:1423
+translate english day4_thread_debate_failure_bcb972dd:
+
+    # ryn neutre "Tu peux leur laisser une part. Je parlerai à Sael demain."
+    ryn neutre ""
+
+# game/scenario/4_0.rpy:1424
+translate english day4_thread_debate_failure_bf9ff2f9:
+
+    # tomas sourire "D'accord."
+    tomas sourire ""
+
+# game/scenario/4_0.rpy:1426
+translate english day4_thread_debate_failure_c181df79:
+
+    # ryn triste "Gardez-la. Moi, j'ai pas très faim."
+    ryn triste ""
+
+# game/scenario/4_0.rpy:1427
+translate english day4_thread_debate_failure_75429e5e:
+
+    # "Il dépose son morceau et sort sans ajouter un mot."
+    ""
+
+# game/scenario/4_0.rpy:1438
+translate english day4_thread_debate_failure_e245710b:
+
+    # tomas inquiet "Je lui en mettrai une de côté."
+    tomas inquiet ""
+
+# game/scenario/4_0.rpy:1439
+translate english day4_thread_debate_failure_9a497afe:
+
+    # "Personne ne relance la discussion sur les frontières. Elen recommence simplement à raconter sa victoire au jeu, avec trois manches de plus que tout à l'heure."
+    ""
+
+# game/scenario/4_0.rpy:1451
+translate english day4_thread_debate_failure_fe5f6d59:
+
+    # "Lysa sort derrière moi avec un petit morceau de miettolune enveloppé dans une serviette."
+    ""
+
+# game/scenario/4_0.rpy:1452
+translate english day4_thread_debate_failure_056ae5fc:
+
+    # lysa neutre "Il en reste, si tu as encore faim."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1453
+translate english day4_thread_debate_failure_16e1133a:
+
+    # noam sourire "Tu gardes les restes pour toi ?"
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1454
+translate english day4_thread_debate_failure_004a5b92:
+
+    # lysa blase "Je garde les restes pour éviter qu'Elen décide d'organiser une deuxième fête."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1455
+translate english day4_thread_debate_failure_e0da38c9:
+
+    # "Elle s'éloigne lentement vers le croisement. Je peux la rejoindre avant de rentrer."
+    ""
+
+# game/scenario/4_0.rpy:1460
+translate english day4_thread_debate_failure_e7f13a5a:
+
+    # "Je retrouve enfin le couloir des chambres."
+    ""
+
+# game/scenario/4_0.rpy:1471
+translate english day4_thread_debate_failure_a17a6cd1:
+
+    # noam sourire "Attends. Finalement, c'était comment, ta soirée ?"
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1472
+translate english day4_thread_debate_failure_b54aded7:
+
+    # lysa reflechit "Tu me poses vraiment la question ?"
+    lysa reflechit ""
+
+# game/scenario/4_0.rpy:1473
+translate english day4_thread_debate_failure_46081631:
+
+    # noam "Oui."
+    noam ""
+
+# game/scenario/4_0.rpy:1474
+translate english day4_thread_debate_failure_007bbd7e:
+
+    # lysa blase "Étrange."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1475
+translate english day4_thread_debate_failure_0e6a1b87:
+
+    # noam "Je peux repartir."
+    noam ""
+
+# game/scenario/4_0.rpy:1476
+translate english day4_thread_debate_failure_4209918d:
+
+    # lysa "Non, reste. C'est juste..."
+    lysa ""
+
+# game/scenario/4_0.rpy:1478
+translate english day4_thread_debate_failure_ad809f08:
+
+    # "Elle regarde le petit morceau de galette qu'elle tient encore."
+    ""
+
+# game/scenario/4_0.rpy:1479
+translate english day4_thread_debate_failure_1e5da5f3:
+
+    # lysa neutre "J'avais oublié que je savais faire ça pour d'autres gens."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1480
+translate english day4_thread_debate_failure_21999306:
+
+    # noam "Cuisiner ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1482
+translate english day4_thread_debate_failure_d65c10f4:
+
+    # lysa "Non. Leur faire plaisir."
+    lysa ""
+
+# game/scenario/4_0.rpy:1483
+translate english day4_thread_debate_failure_c2516be4:
+
+    # "Elle se renfrogne immédiatement."
+    ""
+
+# game/scenario/4_0.rpy:1484
+translate english day4_thread_debate_failure_20dfa199:
+
+    # lysa "Et avant que tu fasses une blague, oui, je sais, c'est très inquiétant."
+    lysa ""
+
+# game/scenario/4_0.rpy:1486
+translate english day4_thread_debate_failure_b1ec7f82:
+
+    # noam sourire "Je n'allais rien dire."
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1487
+translate english day4_thread_debate_failure_290932c8:
+
+    # lysa "C'est encore pire."
+    lysa ""
+
+# game/scenario/4_0.rpy:1488
+translate english day4_thread_debate_failure_6af47b99:
+
+    # noam "Tu faisais souvent des miettolunes, chez toi ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1489
+translate english day4_thread_debate_failure_b154a218:
+
+    # lysa reflechit "Souvent ? Quand on n'avait plus de pain frais, oui. Donc assez souvent."
+    lysa reflechit ""
+
+# game/scenario/4_0.rpy:1490
+translate english day4_thread_debate_failure_db2ee7db:
+
+    # noam "Avec de la confiture ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1492
+translate english day4_thread_debate_failure_800f385a:
+
+    # lysa "Quand ma mère avait réussi à en garder. Sinon juste avec du lait et du sucre. Parfois rien d'autre."
+    lysa ""
+
+# game/scenario/4_0.rpy:1493
+translate english day4_thread_debate_failure_b18d00de:
+
+    # noam "Tu les préparais avec elle ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1495
+translate english day4_thread_debate_failure_426ee91b:
+
+    # lysa neutre "Elle me laissait mélanger. Et elle disait que je mettais toujours trop de lait."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1496
+translate english day4_thread_debate_failure_f3bb1b56:
+
+    # noam "C'était vrai ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1497
+translate english day4_thread_debate_failure_59baab25:
+
+    # lysa sourire "Oui. Mais elle n'avait pas besoin de me le répéter."
+    lysa sourire ""
+
+# game/scenario/4_0.rpy:1500
+translate english day4_thread_debate_failure_4d7ee999:
+
+    # "Elle sourit encore un instant, puis relève les yeux."
+    ""
+
+# game/scenario/4_0.rpy:1501
+translate english day4_thread_debate_failure_1610c429:
+
+    # lysa reflechit "Par contre, j'aurais préféré qu'on termine la journée sans se hurler dessus au Conclave."
+    lysa reflechit ""
+
+# game/scenario/4_0.rpy:1504
+translate english day4_thread_debate_failure_cd5d1580:
+
+    # noam neutre "Au moins, Ryn et Sael se sont parlé."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:1505
+translate english day4_thread_debate_failure_0c9f898a:
+
+    # lysa "Ils se sont écoutés deux minutes. C'est déjà plus que d'habitude."
+    lysa ""
+
+# game/scenario/4_0.rpy:1506
+translate english day4_thread_debate_failure_64d16442:
+
+    # noam "Tu crois qu'ils vont recommencer ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1507
+translate english day4_thread_debate_failure_a7bae076:
+
+    # lysa blase "Je ne suis pas voyante."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1509
+translate english day4_thread_debate_failure_81a48110:
+
+    # noam neutre "Ça s'est mal passé."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:1510
+translate english day4_thread_debate_failure_006d6158:
+
+    # lysa "Oui."
+    lysa ""
+
+# game/scenario/4_0.rpy:1511
+translate english day4_thread_debate_failure_7175c619:
+
+    # noam "Tu crois qu'on aurait dû faire quelque chose ?"
+    noam ""
+
+# game/scenario/4_0.rpy:1512
+translate english day4_thread_debate_failure_a39c9d16:
+
+    # lysa reflechit "Je crois surtout qu'on aurait dû leur laisser un peu d'air."
+    lysa reflechit ""
+
+# game/scenario/4_0.rpy:1514
+translate english day4_thread_debate_failure_f4a2ad0e:
+
+    # lysa neutre "Enfin. La soirée, elle, était bien."
+    lysa neutre ""
+
+# game/scenario/4_0.rpy:1515
+translate english day4_thread_debate_failure_a790ddc4:
+
+    # noam sourire "Tu vois. Tu arrives à le dire."
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1516
+translate english day4_thread_debate_failure_0d9891a9:
+
+    # lysa blase "Ne t'habitue pas."
+    lysa blase ""
+
+# game/scenario/4_0.rpy:1518
+translate english day4_thread_debate_failure_c858a5bd:
+
+    # "Elle me donne la moitié de son dernier morceau."
+    ""
+
+# game/scenario/4_0.rpy:1519
+translate english day4_thread_debate_failure_b5ae609c:
+
+    # noam surpris "Tu partages, maintenant ?"
+    noam surpris ""
+
+# game/scenario/4_0.rpy:1520
+translate english day4_thread_debate_failure_73f38206:
+
+    # lysa "C'est juste pour que tu arrêtes de parler."
+    lysa ""
+
+# game/scenario/4_0.rpy:1521
+translate english day4_thread_debate_failure_a67ce104:
+
+    # "Je prends le morceau. Elle attend que je goûte."
+    ""
+
+# game/scenario/4_0.rpy:1523
+translate english day4_thread_debate_failure_6fcbd9c1:
+
+    # noam sourire "C'est bon."
+    noam sourire ""
+
+# game/scenario/4_0.rpy:1524
+translate english day4_thread_debate_failure_dbba0766:
+
+    # lysa "Je sais."
+    lysa ""
+
+# game/scenario/4_0.rpy:1526
+translate english day4_thread_debate_failure_676b311f:
+
+    # "Elle s'éloigne vers le dortoir. Je peux la suivre, mais je préfère finir de manger avant."
+    ""
+
+# game/scenario/4_0.rpy:1536
+translate english day4_thread_debate_failure_38b207f0:
+
+    # "La porte de Julian est fermée. Une ligne de lumière passe dessous."
+    ""
+
+# game/scenario/4_0.rpy:1537
+translate english day4_thread_debate_failure_1da8bf5a:
+
+    # think "Je pourrais frapper. Il m'a demandé de le laisser tranquille, pourtant. Pour une fois, je vais essayer de l'écouter."
+    think ""
+
+# game/scenario/4_0.rpy:1538
+translate english day4_thread_debate_failure_c3c05b06:
+
+    # "Un peu plus loin, un morceau de tissu sombre est noué à une poignée. Sael est déjà rentrée."
+    ""
+
+# game/scenario/4_0.rpy:1539
+translate english day4_thread_debate_failure_1f8e73f1:
+
+    # "Mara arrive derrière moi, les mains dans les poches."
+    ""
+
+# game/scenario/4_0.rpy:1546
+translate english day4_thread_debate_failure_009bd158:
+
+    # noam inquiet "Tu vas la voir ?"
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:1547
+translate english day4_thread_debate_failure_c6db893a:
+
+    # mara neutre "Ouais."
+    mara neutre ""
+
+# game/scenario/4_0.rpy:1548
+translate english day4_thread_debate_failure_48ef4359:
+
+    # noam neutre "Pour reparler du vote ?"
+    noam neutre ""
+
+# game/scenario/4_0.rpy:1550
+translate english day4_thread_debate_failure_7bf1c658:
+
+    # mara agace "Tu sais, parfois, les gens se parlent sans préparer un scrutin."
+    mara agace ""
+
+# game/scenario/4_0.rpy:1551
+translate english day4_thread_debate_failure_5b6db420:
+
+    # noam hesitation "Oui. Pardon."
+    noam hesitation ""
+
+# game/scenario/4_0.rpy:1553
+translate english day4_thread_debate_failure_29478ec7:
+
+    # mara neutre "Je veux savoir comment elle va. Après, si elle veut me parler de son village, je l'écouterai."
+    mara neutre ""
+
+# game/scenario/4_0.rpy:1554
+translate english day4_thread_debate_failure_0e82ffb2:
+
+    # noam inquiet "Et Ryn ?"
+    noam inquiet ""
+
+# game/scenario/4_0.rpy:1556
+translate english day4_thread_debate_failure_a0e0fa32:
+
+    # mara agace "Quoi, Ryn ? Je dois lui demander la permission ?"
+    mara agace ""
+
+# game/scenario/4_0.rpy:1557
+translate english day4_thread_debate_failure_1cbf5525:
+
+    # noam neutre "Non. Je me demandais juste..."
+    noam neutre ""
+
+# game/scenario/4_0.rpy:1558
+translate english day4_thread_debate_failure_3a12e944:
+
+    # mara neutre "Alors arrête de te demander des trucs à sa place."
+    mara neutre ""
+
+# game/scenario/4_0.rpy:1560
+translate english day4_thread_debate_failure_95591442:
+
+    # "Mara frappe. Sael entrouvre, regarde dans le couloir, puis s'écarte pour la laisser entrer."
+    ""
+
+# game/scenario/4_0.rpy:1561
+translate english day4_thread_debate_failure_5a8131b1:
+
+    # "Je ne reste pas écouter."
+    ""
+
+# game/scenario/4_0.rpy:1565
+translate english day4_thread_debate_failure_8c627715:
+
+    # "Le dessin de Juliette m'attend sur le bureau, à côté de ma tablette. Je remarque que j'avais oublié un détail : elle m'a aussi dessiné une cape."
+    ""
+
+# game/scenario/4_0.rpy:1566
+translate english day4_thread_debate_failure_ed9205fa:
+
+    # think "Elle m'avait assuré que c'était parce que j'étais nul pour courir et qu'une cape, au moins, ça donnerait l'impression."
+    think ""
+
+# game/scenario/4_0.rpy:1567
+translate english day4_thread_debate_failure_6903321f:
+
+    # "Je souris malgré moi."
+    ""
+
+# game/scenario/4_0.rpy:1570
+translate english day4_thread_debate_failure_6007dc9b:
+
+    # "Dans la chambre voisine, quelqu'un éclate de rire. Une autre voix lui demande de parler moins fort."
+    ""
+
+# game/scenario/4_0.rpy:1571
+translate english day4_thread_debate_failure_cc9c4152:
+
+    # "Ma tablette s'allume. Le dossier du deuxième vote a été actualisé."
+    ""
+
+# game/scenario/4_0.rpy:1573
+translate english day4_thread_debate_failure_21755943:
+
+    # think "Ryn et Sael ont dit qu'ils reparleraient. J'espère seulement qu'ils tiendront assez longtemps pour finir une conversation."
+    think ""
+
+# game/scenario/4_0.rpy:1575
+translate english day4_thread_debate_failure_7a6720bb:
+
+    # think "Je repense à ce que j'ai dit devant Ryn et Sael. Je crois que, demain, je ferais mieux de les écouter avant de proposer quoi que ce soit."
+    think ""
+
+# game/scenario/4_0.rpy:1576
+translate english day4_thread_debate_failure_fac06dd4:
+
+    # "Je retourne la tablette sur le bureau. Le vote aura lieu dans deux jours."
+    ""
+
+# game/scenario/4_0.rpy:1577
+translate english day4_thread_debate_failure_fbe36995:
+
+    # "Je cherche encore quelques secondes une position confortable, puis je ferme les yeux."
+    ""
 
 translate english strings:
 
-    # game/scenario/4_0.rpy:369
-    old "Répondre franchement."
-    new "Answer honestly."
+    # game/scenario/4_0.rpy:441
+    old "Dire que le résultat te travaille."
+    new ""
 
-    # game/scenario/4_0.rpy:369
-    old "Éviter son regard."
-    new "Avoid her gaze."
+    # game/scenario/4_0.rpy:441
+    old "Dire que le texte était trop risqué."
+    new ""
 
-    # game/scenario/4_0.rpy:369
-    old "Regarder les écrans avant de répondre."
-    new "Look at the screens before answering."
+    # game/scenario/4_0.rpy:441
+    old "Admettre que tu n'en sais rien."
+    new ""
 
-# TODO: Translation updated at 2026-08-15 11:35
+    # game/scenario/4_0.rpy:481
+    old "APRÈS LE VOTE DU CONCLAVE"
+    new ""
 
-# game/scenario/4_0.rpy:679
-translate english day4_tray_scene_loop_a99ddca2:
+    # game/scenario/4_0.rpy:481
+    old "ÉDITION SPÉCIALE"
+    new ""
 
-    # ryn colere "À Limen, les frontières, c'est pas qu'une ligne sur une carte. C’est des types armés. C’est des gens qu’on enterre."
-    ryn colere "In Limen, the borders aren't just lines on a map. They're armed men. They're people we bury."
+    # game/scenario/4_0.rpy:484
+    old "LIMEN — CENTRE DE DISTRIBUTION"
+    new ""
 
-# game/scenario/4_0.rpy:734
-translate english day4_tray_scene_loop_5f7709e2:
+    # game/scenario/4_0.rpy:484
+    old "La distribution gratuite se poursuit"
+    new ""
 
-    # ryn colere "Ferme-la, parle pas de ce que tu connais pas !"
-    ryn colere "Shut the hell up. Don't talk about things you know nothing about!"
+    # game/scenario/4_0.rpy:484
+    old "Le premier amendement du Conclave a été rejeté."
+    new ""
 
-# TODO: Translation updated at 2026-11-06 17:50
+    # game/scenario/4_0.rpy:484
+    old "La distribution gratuite des denrées reste en vigueur."
+    new ""
 
-# game/scenario/4_0.rpy:725
-translate english day4_tray_scene_loop_c1819e3e:
+    # game/scenario/4_0.rpy:484
+    old "Les habitants attendent les prochaines décisions du Conclave."
+    new ""
 
-    # sael determine "Les frontières, c'est ce qui nous empêche de revivre ça. Moi, je veux pas voir revenir la guerre."
-    sael determine ""
+    # game/scenario/4_0.rpy:496
+    old "Les familles récupèrent leurs denrées"
+    new ""
+
+    # game/scenario/4_0.rpy:496
+    old "Distribution de colis alimentaires"
+    new ""
+
+    # game/scenario/4_0.rpy:505
+    old "Des habitants s’inquiètent des prochaines livraisons"
+    new ""
+
+    # game/scenario/4_0.rpy:505
+    old "TÉMOIGNAGE"
+    new ""
+
+    # game/scenario/4_0.rpy:505
+    old "Une mère attend des réponses"
+    new ""
+
+    # game/scenario/4_0.rpy:514
+    old "Une nouvelle livraison en cours"
+    new ""
+
+    # game/scenario/4_0.rpy:745
+    old "REDIFFUSION"
+    new ""
 

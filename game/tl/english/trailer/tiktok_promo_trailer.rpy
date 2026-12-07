@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
@@ -8,6 +8,18 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:99
     old "Le vote doit être unanime."
+    new ""
+
+    # game/trailer/tiktok_promo_trailer.rpy:116
+    old "POUR"
+    new ""
+
+    # game/trailer/tiktok_promo_trailer.rpy:123
+    old "ABSTENTION"
+    new ""
+
+    # game/trailer/tiktok_promo_trailer.rpy:130
+    old "CONTRE"
     new ""
 
     # game/trailer/tiktok_promo_trailer.rpy:145
@@ -20,6 +32,10 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:155
     old "ENQUÊTER"
+    new ""
+
+    # game/trailer/tiktok_promo_trailer.rpy:155
+    old "CONVAINCRE"
     new ""
 
     # game/trailer/tiktok_promo_trailer.rpy:155

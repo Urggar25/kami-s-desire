@@ -1,0 +1,720 @@
+﻿# TODO: Translation updated at 2026-12-07 19:17
+
+translate english strings:
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "JULIAN — PRENDRE LA PAROLE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "On veut tous que ça passe. [[Je ne fais que les aider]] à se décider."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "Julian, je t'ai demandé de [[me laisser réfléchir]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "Je force personne. Je leur donne juste [[un peu d'élan]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "Les indécis [[m'ont choisi pour les représenter]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "Tu devrais surtout arrêter de [[parler à leur place]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "Personne ne t'a mandaté"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "La demande de Tomas"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:5
+    old "Le contenu du vote"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "ASSEMBLÉE — LES RATIONS"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Le commerce va [[récompenser ceux qui travaillent]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Et si tu ne peux pas travailler, [[tu manges comment]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Au moins avec ce texte [[tout le monde aura sa chance]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Avec les échanges, [[il n'y aura plus de pénuries]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Le problème, c'est qu'on ne sait pas [[qui assurera la transition]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Vous parlez de chiffres. Chez moi, [[les gens ont faim maintenant]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "Le texte permet des échanges, pas [[une distribution garantie]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "La réalité des pénuries"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "L’énoncé précis du vote"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:18
+    old "La liberté de commercer"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "FRONTIÈRES — DEUX PEURS"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Tu votes contre, donc [[tu veux qu'on reste enfermés]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Je veux protéger mon village. [[Ouvrir sans contrôle]] serait dangereux."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Vous allez finir par [[vous hurler dessus toute la nuit]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Elle refuse le texte, alors [[elle défend les exécutions]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Tu peux m'écouter [[sans décider à ma place]] ce que je pense ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Refus du texte ≠ soutien aux tirs"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Morts aux frontières"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:33
+    old "Sécurité du village"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "ANYA — DÉFIER KAMI"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Une clandestine ? Très bien. [[Je vais l'éliminer]], le règlement est clair !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Montre-nous [[la règle qui interdit sa présence]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Ce n'est pas une représentante. [[Elle n'a rien à faire ici]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Un tir dans ce sas [[pourrait percer la coque]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Vous croyez vraiment pouvoir [[m'empêcher de décider]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Aucune interdiction explicite"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Risque pour la coque"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:46
+    old "Seuls les représentants votent"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "KAEL — UNE SECONDE DISPARITION"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "T'as peut-être [[rangé ta photo ailleurs sans t'en rendre compte]], Kael."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Je suis sûr que [[la photo était sous mon oreiller hier soir]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Pour l'instant, c'est peut-être juste [[une affaire égarée]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "J'ai l'impression qu'[[il se passe quelque chose d'étrange ici]], et ça commence à me faire peur."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Il faudrait [[savoir qui est passé devant sa chambre]] avant d'accuser quelqu'un."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Dessin de Juliette disparu"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Porte verrouillée"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Aucun de ces indices ne permet de savoir ce que Kael a fait de sa photo."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Je n'étais pas dans sa chambre hier soir. Je ne peux pas confirmer où il avait rangé sa photo."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Le verrou ne montre pas qu'un autre objet a disparu. Il faut une autre preuve."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "On ne sait pas comment Kael a perdu sa photo. Cherche plutôt à appuyer son constat."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Mes indices ne disent pas qui est passé devant la chambre de Kael."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:60
+    old "Cette preuve ne permet pas de trancher ce passage. Écoute encore Kael."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "REGROUPEMENTS — LE TEXTE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Si on vote tous pour, [[les campements seront forcément sauvés]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Il faut [[voter tout de suite]], ils n'ont pas le temps d'attendre !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Je préfère qu'on vote plutôt que de [[perdre du temps sur un mot]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Relisez le texte : [[rien ne garantit que les campements non déclarés seront épargnés]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Dans mes données, je n'ai trouvé [[aucune déclaration enregistrée]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Intitulé de l'amendement"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Campements non déclarés"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Suspension des sanctions"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Il faut montrer le texte lui-même, pas seulement l'état des campements."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "Ce constat est déjà établi. Il faut montrer pourquoi le vote ne garantit pas leur sécurité."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:86
+    old "L'urgence ne suffit pas à prouver ce que l'amendement garantit. Écoute Nyra."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "REGROUPEMENTS — GAGNER DU TEMPS"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "Je demande simplement [[une réponse sur l'application du texte]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "Vous avez [[déjà toutes les informations nécessaires]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "Des gens [[sont encore en train de se disperser]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "Quelques minutes de discussion [[ne changeront rien au sort de ces campements]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "On peut au moins [[la faire répondre une dernière fois]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:110
+    old "Il faut montrer que tant que le résultat n'est pas proclamé, les campements peuvent encore agir."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "BROUILLEURS — VIE PRIVÉE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Sans surveillance, [[on ne pourra plus prévenir les crimes]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Protéger une conversation ne signifie pas [[supprimer toutes les caméras]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Avec un brouilleur, [[on peut cacher n'importe quoi]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Tu veux vraiment [[une caméra dans chaque chambre]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Alors vous proposez [[une station sans aucun contrôle]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Brouillage ponctuel, pas suppression"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Les caméras protègent parfois"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:130
+    old "Appareils enregistrés et encadrés"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "KAEL — L'ENREGISTREMENT"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Je t'ai dit tout ce que je savais. [[Je n'ai rien caché]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Et pourtant [[la vidéo ne colle pas]] avec ce que tu racontes."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Une caméra montre des images. [[Pas les intentions]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Ce fichier, tu ne sais même pas [[s'il est complet]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Alors explique-moi pourquoi [[on voit cette séquence]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "L'enregistrement retrouvé"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Chronologie de la soirée"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:143
+    old "Mon intuition"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "MARA — UN SOUVENIR IMPOSSIBLE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Tu mélanges peut-être [[deux conversations différentes]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Je me souviens de la salle des Goumi et du passage derrière ma chambre."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Je te dis que [[je n'étais pas avec toi dans les conduits]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Même si cette salle existe, [[ça ne prouve pas que j'y étais]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Il faut que je lui rappelle quelque chose que nous avons vécu ensemble."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Souvenir : exploration avec Mara"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Salle cachée des Goumi"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Réseau des conduits"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Je ne peux pas établir ce qu'elle se rappelle."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "L'existence de la salle ne prouve pas que Mara était avec moi."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Le réseau existe, mais cet indice ne dit rien sur la présence de Mara."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Elle a raison : la salle n'est pas une preuve de sa présence. Je dois lui rappeler notre exploration."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:156
+    old "Je dois m'appuyer sur un souvenir précis de ce qu'on a vécu ensemble."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "NOAM — SOUS PRESSION"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Tu dis avoir vu Mara morte, mais [[personne n'a retrouvé son corps]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "On ne t'accuse pas. On dit seulement [[qu'on n'a pas de preuve]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Et tu veux qu'on accepte [[toute ton histoire sur parole]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Je peux au moins vous dire [[où je l'ai vue]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Une chose à la fois. [[Qui avait accès à cet endroit]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Le lieu de la découverte"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Le réseau d'aération"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:181
+    old "Mon souvenir"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "TOMAS — UN TEXTE IMPARFAIT"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "Le Commandement est trop vague. [[Kami pourra l'appliquer au minimum]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "Alors selon toi, [[il vaut mieux ne rien voter]] ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "Je n'ai pas dit ça ! [[Je demande des garanties]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "À t'écouter, [[on ne fera jamais rien]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "Le texte est imparfait. Mais [[le rejeter n'améliore rien]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "Tomas soutient le principe"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "Une amélioration partielle"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:194
+    old "La précision des termes"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "TOMAS — SUICIDE OU MEURTRE ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "Il y avait un flacon. [[Ça ressemble à un suicide]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "On ne sait même pas [[s'il a pris ces comprimés]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "La chambre était fermée. [[Personne n'a pu entrer]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "Les conduits sont accessibles. [[La porte n'est pas la seule entrée]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "On a relevé des signes d'intoxication. [[Ça ne prouve pas le suicide]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "Accès par les conduits"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "Conclusions médicales"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:207
+    old "Le flacon de comprimés"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:220
+    old "DOSSIER TOMAS — PORTE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:220
+    old "La chambre était verrouillée. [[Personne n'a pu y entrer]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:220
+    old "Les techniciens passent aussi [[par le réseau d'aération]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:220
+    old "Et le livre de Tomas [[ne prouve rien là-dessus]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:220
+    old "Photos du dispositif d'aération"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:220
+    old "Le livre de Tomas"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:231
+    old "DOSSIER TOMAS — FLACON"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:231
+    old "Le flacon près du corps... [[il voulait peut-être mourir]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:231
+    old "On ignore [[s'il a avalé un comprimé]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:231
+    old "Alors les menaces reçues prouvent [[qu'il était désespéré]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:231
+    old "Conclusions d'Iris"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:231
+    old "Messages menaçants"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:242
+    old "DOSSIER TOMAS — PLANTE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:242
+    old "Je connais son nom. Ça veut dire [[que je suis coupable]], maintenant ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:242
+    old "Cette plante pousse dans [[plusieurs régions arides]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:242
+    old "Mais elle vient de Limen. [[Un Limenois l'a forcément apportée]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:242
+    old "Registres des livraisons"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:242
+    old "Origine de la plante"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:253
+    old "DOSSIER TOMAS — MOBILE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:253
+    old "Tout le monde lui en voulait pour son vote. [[C'est la seule piste]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:253
+    old "Il fouillait aussi dans [[une histoire de matériel disparu]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:253
+    old "Ses recherches sur Keyper [[n'impliquent pas un meurtrier]]."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:253
+    old "Dossier Keyper et appareil disparu"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "KAMI — ACCÈS REFUSÉ"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "La demande d'effacement a été faite depuis un accès autorisé."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Les autres créneaux sont toujours disponibles."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Je ne peux pas te révéler l'identité de la personne qui a demandé la suppression."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Tu peux vérifier qui avait accès à la console."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Je ne te donnerai pas le nom de la personne qui a fait la demande."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Tu as le droit de chercher toi-même, Noam."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Tu ne peux pas me cacher ça. [[Tu dois me le dire]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Segment vidéo supprimé"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:293
+    old "Accès autorisé à bord"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "KAEL — LE TROU DE MÉMOIRE"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Tu sais ce qu'on a vu et tu refuses de me le dire !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "J'ai essayé de retrouver les enregistrements. Ils ne sont plus accessibles."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Je me souviens juste d'avoir ouvert la porte !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Attends, il y a peut-être quelque chose qu'on peut vérifier."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "[[Rien ne permet d'expliquer ma perte de mémoire]] !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Messages de Kael"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Enregistrements disparus"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "J'étais dans le couloir !"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Il me cache quelque chose."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Pourquoi j'ai oublié ?"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Il faut qu'il me réponde."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Écoute Kael. Brise les pensées parasites en cliquant dessus."
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Vote adopté"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "Rien ne permet"
+    new ""
+
+    # game/minijeu/refutation_scenes.rpy:312
+    old "d'expliquer ma perte de mémoire"
+    new ""
+

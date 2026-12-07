@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/scenario/doppelganger_character_interludes.rpy:7
 translate english KD_EXTRA_J8_JULIAN_58a064ff:
@@ -193,372 +193,384 @@ translate english KD_EXTRA_J13_LYSA_8d5a33b1:
     lysa taquin ""
 
 # game/scenario/doppelganger_character_interludes.rpy:51
-translate english KD_EXTRA_J16_NYRA_04c9f5c2:
+translate english KD_EXTRA_J16_NYRA_08332f3e:
 
-    # "En passant par le stockage, je trouve Nyra devant un terminal. Elle compare deux relevés en pointant chaque ligne du doigt."
+    # "Nyra est penchée sur le terminal. Elle me fait signe de venir regarder."
     ""
 
 # game/scenario/doppelganger_character_interludes.rpy:52
-translate english KD_EXTRA_J16_NYRA_cd6c0873:
+translate english KD_EXTRA_J16_NYRA_9da63e0f:
 
-    # noam "Encore un inventaire ?"
-    noam ""
+    # nyra raison "Regarde la colonne de droite. J'ai repris les registres de la livraison d'avant-hier : on est censés avoir de quoi tenir toute la semaine. Sauf que les quantités baissent beaucoup plus vite que prévu."
+    nyra raison ""
 
 # game/scenario/doppelganger_character_interludes.rpy:53
-translate english KD_EXTRA_J16_NYRA_92de9696:
+translate english KD_EXTRA_J16_NYRA_01763502:
 
-    # nyra raison "Une vérification. Les rations distribuées ne correspondent pas aux quantités qui disparaissent."
-    nyra raison ""
+    # noam fatigue "On est douze. C'est pas évident de prévoir exactement ce qu'on mange."
+    noam fatigue ""
 
 # game/scenario/doppelganger_character_interludes.rpy:54
-translate english KD_EXTRA_J16_NYRA_482a7a07:
+translate english KD_EXTRA_J16_NYRA_741792e8:
 
-    # noam reflexion "On mange plus que prévu ?"
-    noam reflexion ""
+    # nyra "Justement, Kami a noté nos habitudes alimentaires. Elle sait même combien de portions on prend d'habitude. Et les quantités livrées en tiennent compte."
+    nyra ""
 
 # game/scenario/doppelganger_character_interludes.rpy:55
-translate english KD_EXTRA_J16_NYRA_ae3f76a7:
+translate english KD_EXTRA_J16_NYRA_11d4d5ac:
 
-    # nyra "Pas tous. Les écarts sont trop réguliers. Quelqu'un prend des portions supplémentaires, en dehors des repas."
-    nyra ""
+    # noam "Ah bon ?"
+    noam ""
 
 # game/scenario/doppelganger_character_interludes.rpy:56
-translate english KD_EXTRA_J16_NYRA_bfccccce:
+translate english KD_EXTRA_J16_NYRA_12ca94fc:
 
-    # noam "Tu sais qui ?"
-    noam ""
-
-# game/scenario/doppelganger_character_interludes.rpy:57
-translate english KD_EXTRA_J16_NYRA_c3872ae3:
-
-    # nyra "Non. Mais je sais à peu près combien cette personne prélève chaque jour."
-    nyra ""
-
-# game/scenario/doppelganger_character_interludes.rpy:58
-translate english KD_EXTRA_J16_NYRA_c1300b70:
-
-    # noam "Et tu comptes faire quoi ?"
-    noam ""
-
-# game/scenario/doppelganger_character_interludes.rpy:59
-translate english KD_EXTRA_J16_NYRA_17c3d4fd:
-
-    # nyra determine "Relever les sorties du stockage, comparer les horaires et trouver qui se sert."
-    nyra determine ""
-
-# game/scenario/doppelganger_character_interludes.rpy:60
-translate english KD_EXTRA_J16_NYRA_a0a5e3b2:
-
-    # noam "Tu vas accuser quelqu'un pour quelques biscuits ?"
-    noam ""
-
-# game/scenario/doppelganger_character_interludes.rpy:61
-translate english KD_EXTRA_J16_NYRA_36ac0d09:
-
-    # nyra colere "Je n'ai accusé personne. Justement, je vérifie avant."
-    nyra colere ""
-
-# game/scenario/doppelganger_character_interludes.rpy:62
-translate english KD_EXTRA_J16_NYRA_fbcfa054:
-
-    # "Elle fait défiler les dates sur l'écran."
-    ""
-
-# game/scenario/doppelganger_character_interludes.rpy:63
-translate english KD_EXTRA_J16_NYRA_b05ef85d:
-
-    # nyra raison "Quand douze personnes partagent des réserves limitées, quelques portions prises en cachette finissent par manquer à tout le monde."
+    # nyra raison "Oui. Elle a prévu deux fois plus de nourriture pour Elen que pour chacun des autres."
     nyra raison ""
 
-# game/scenario/doppelganger_character_interludes.rpy:64
-translate english KD_EXTRA_J16_NYRA_62d1eeee:
+# game/scenario/doppelganger_character_interludes.rpy:57
+translate english KD_EXTRA_J16_NYRA_18db7c5f:
 
-    # noam reflexion "Ça pourrait être plusieurs personnes."
-    noam reflexion ""
+    # noam surpris "Deux fois ?!"
+    noam surpris ""
 
-# game/scenario/doppelganger_character_interludes.rpy:65
-translate english KD_EXTRA_J16_NYRA_55de1ce2:
+# game/scenario/doppelganger_character_interludes.rpy:58
+translate english KD_EXTRA_J16_NYRA_f98b5401:
 
-    # nyra "C'est possible. Si c'est le cas, les horaires me le diront."
-    nyra ""
-
-# game/scenario/doppelganger_character_interludes.rpy:66
-translate english KD_EXTRA_J16_NYRA_eaffb802:
-
-    # noam "Tu veux de l'aide ?"
-    noam ""
-
-# game/scenario/doppelganger_character_interludes.rpy:67
-translate english KD_EXTRA_J16_NYRA_1de971ad:
-
-    # nyra neutre "Pas encore. Et ne va pas raconter à tout le monde que je cherche un voleur. Je veux des faits, pas une chasse aux coupables."
+    # nyra neutre "Deux fois. J'ai vérifié. Je ne sais pas comment elle fait, mais elle mange tout."
     nyra neutre ""
 
-# game/scenario/doppelganger_character_interludes.rpy:68
-translate english KD_EXTRA_J16_NYRA_e71add38:
+# game/scenario/doppelganger_character_interludes.rpy:59
+translate english KD_EXTRA_J16_NYRA_980e9f0f:
 
-    # "Elle revient à son relevé avant même que j'aie répondu."
+    # "Nyra fait défiler les relevés. Elle revient deux fois sur la même ligne."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:75
+# game/scenario/doppelganger_character_interludes.rpy:60
+translate english KD_EXTRA_J16_NYRA_3b085573:
+
+    # nyra reflexion "Même en comptant les portions supplémentaires, je n'arrive pas à retrouver ce qui manque. Et ça ne correspond pas à un seul repas."
+    nyra reflexion ""
+
+# game/scenario/doppelganger_character_interludes.rpy:61
+translate english KD_EXTRA_J16_NYRA_dc1180ec:
+
+    # noam inquiet "Quelqu'un pourrait garder des trucs dans sa chambre."
+    noam inquiet ""
+
+# game/scenario/doppelganger_character_interludes.rpy:62
+translate english KD_EXTRA_J16_NYRA_8eb805e9:
+
+    # nyra "Oui. Mais ça devrait apparaître dans les sorties. Je vais recompter les stocks moi-même."
+    nyra ""
+
+# game/scenario/doppelganger_character_interludes.rpy:63
+translate english KD_EXTRA_J16_NYRA_3e10126b:
+
+    # noam hesitation "Tu veux que je t'aide à compter ?"
+    noam hesitation ""
+
+# game/scenario/doppelganger_character_interludes.rpy:64
+translate english KD_EXTRA_J16_NYRA_15138627:
+
+    # nyra raison "Non, ça ira. T'as l'air de tenir debout par miracle. Si tu vois quelqu'un repartir avec des provisions, dis-le-moi, mais ne va pas l'accuser."
+    nyra raison ""
+
+# game/scenario/doppelganger_character_interludes.rpy:65
+translate english KD_EXTRA_J16_NYRA_c3686b25:
+
+    # "Elle revient au terminal. Je repense au sac qu'on m'a laissé hier matin."
+    ""
+
+# game/scenario/doppelganger_character_interludes.rpy:66
+translate english KD_EXTRA_J16_NYRA_699456fc:
+
+    # noam fatigue "Au fait... on m'a déposé un sac de nourriture devant ma porte hier. Je sais pas qui."
+    noam fatigue ""
+
+# game/scenario/doppelganger_character_interludes.rpy:67
+translate english KD_EXTRA_J16_NYRA_483a2a41:
+
+    # nyra surpris "Un sac entier ?"
+    nyra surpris ""
+
+# game/scenario/doppelganger_character_interludes.rpy:68
+translate english KD_EXTRA_J16_NYRA_56364b55:
+
+    # noam "Oui, de quoi tenir plusieurs jours."
+    noam ""
+
+# game/scenario/doppelganger_character_interludes.rpy:69
+translate english KD_EXTRA_J16_NYRA_346a770a:
+
+    # nyra reflexion "D'accord. Ça peut expliquer une partie des écarts. Je vais le noter. Si tu apprends qui te l'a apporté, préviens-moi."
+    nyra reflexion ""
+
+# game/scenario/doppelganger_character_interludes.rpy:70
+translate english KD_EXTRA_J16_NYRA_596f5ec4:
+
+    # noam "Ouais."
+    noam ""
+
+# game/scenario/doppelganger_character_interludes.rpy:79
 translate english KD_EXTRA_J19_JULIAN_18ce8fd0:
 
     # "Julian s'est installé devant un miroir, une serviette sur les épaules comme une cape."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:76
+# game/scenario/doppelganger_character_interludes.rpy:80
 translate english KD_EXTRA_J19_JULIAN_94c2b0e1:
 
     # julian rire "Ah ! Parfait. Je cherchais justement un spectateur."
     julian rire ""
 
-# game/scenario/doppelganger_character_interludes.rpy:77
+# game/scenario/doppelganger_character_interludes.rpy:81
 translate english KD_EXTRA_J19_JULIAN_d5bbf650:
 
     # noam "Tu prépares ton discours ?"
     noam ""
 
-# game/scenario/doppelganger_character_interludes.rpy:78
+# game/scenario/doppelganger_character_interludes.rpy:82
 translate english KD_EXTRA_J19_JULIAN_01e4613f:
 
     # julian sourire "Mieux. Devine qui je suis."
     julian sourire ""
 
-# game/scenario/doppelganger_character_interludes.rpy:79
+# game/scenario/doppelganger_character_interludes.rpy:84
 translate english KD_EXTRA_J19_JULIAN_9b27371e:
 
     # "Il relève le menton et prend une voix appliquée."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:80
+# game/scenario/doppelganger_character_interludes.rpy:85
 translate english KD_EXTRA_J19_JULIAN_431dd75a:
 
     # julian "Techniquement, si nous examinons la formulation de l'alinéa..."
     julian ""
 
-# game/scenario/doppelganger_character_interludes.rpy:81
+# game/scenario/doppelganger_character_interludes.rpy:86
 translate english KD_EXTRA_J19_JULIAN_72829064:
 
     # noam taquin "Tomas. Facile."
     noam taquin ""
 
-# game/scenario/doppelganger_character_interludes.rpy:82
+# game/scenario/doppelganger_character_interludes.rpy:87
 translate english KD_EXTRA_J19_JULIAN_8a842f65:
 
     # "Julian laisse retomber ses épaules."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:83
+# game/scenario/doppelganger_character_interludes.rpy:88
 translate english KD_EXTRA_J19_JULIAN_81daf4cb:
 
     # julian "Super. Encore une idée géniale qui va nous exploser au visage."
     julian ""
 
-# game/scenario/doppelganger_character_interludes.rpy:84
+# game/scenario/doppelganger_character_interludes.rpy:89
 translate english KD_EXTRA_J19_JULIAN_c4250dca:
 
     # noam "Lysa."
     noam ""
 
-# game/scenario/doppelganger_character_interludes.rpy:85
+# game/scenario/doppelganger_character_interludes.rpy:90
 translate english KD_EXTRA_J19_JULIAN_6dd360a8:
 
     # julian joie "Excellent. Dernier essai."
     julian joie ""
 
-# game/scenario/doppelganger_character_interludes.rpy:86
+# game/scenario/doppelganger_character_interludes.rpy:91
 translate english KD_EXTRA_J19_JULIAN_668e9aac:
 
     # "Il se redresse, tend la main pour réclamer le silence."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:87
+# game/scenario/doppelganger_character_interludes.rpy:92
 translate english KD_EXTRA_J19_JULIAN_f94f8221:
 
     # julian "Attendez, on peut peut-être discuter avant de prendre une décision ?"
     julian ""
 
-# game/scenario/doppelganger_character_interludes.rpy:88
+# game/scenario/doppelganger_character_interludes.rpy:93
 translate english KD_EXTRA_J19_JULIAN_f1411cee:
 
     # noam sourire "Moi, évidemment."
     noam sourire ""
 
-# game/scenario/doppelganger_character_interludes.rpy:89
+# game/scenario/doppelganger_character_interludes.rpy:94
 translate english KD_EXTRA_J19_JULIAN_3e44edaa:
 
     # julian "Très bien. Maintenant la version récente."
     julian ""
 
-# game/scenario/doppelganger_character_interludes.rpy:90
+# game/scenario/doppelganger_character_interludes.rpy:96
 translate english KD_EXTRA_J19_JULIAN_998f637e:
 
     # "Son sourire disparaît. Il frappe sa paume du poing."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:91
+# game/scenario/doppelganger_character_interludes.rpy:97
 translate english KD_EXTRA_J19_JULIAN_d90f9ff8:
 
     # julian colere "Vous allez finir par m'écouter, oui ?! Je suis pas fou !"
     julian colere ""
 
-# game/scenario/doppelganger_character_interludes.rpy:92
+# game/scenario/doppelganger_character_interludes.rpy:100
 translate english KD_EXTRA_J19_JULIAN_4f1e4bec:
 
     # "Je ne ris plus. Julian baisse la main."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:93
+# game/scenario/doppelganger_character_interludes.rpy:101
 translate english KD_EXTRA_J19_JULIAN_aeaebe6c:
 
     # julian hesitation "Quoi ? C'était pas ressemblant ?"
     julian hesitation ""
 
-# game/scenario/doppelganger_character_interludes.rpy:94
+# game/scenario/doppelganger_character_interludes.rpy:102
 translate english KD_EXTRA_J19_JULIAN_167b0f71:
 
     # noam desaccord "Arrête."
     noam desaccord ""
 
-# game/scenario/doppelganger_character_interludes.rpy:95
+# game/scenario/doppelganger_character_interludes.rpy:103
 translate english KD_EXTRA_J19_JULIAN_ab153fd7:
 
     # julian inquiet "Noam, je plaisantais. Je fais ça avec tout le monde."
     julian inquiet ""
 
-# game/scenario/doppelganger_character_interludes.rpy:96
+# game/scenario/doppelganger_character_interludes.rpy:104
 translate english KD_EXTRA_J19_JULIAN_5b14a73c:
 
     # noam fatigue "Je sais. C'est juste... arrête."
     noam fatigue ""
 
-# game/scenario/doppelganger_character_interludes.rpy:97
+# game/scenario/doppelganger_character_interludes.rpy:105
 translate english KD_EXTRA_J19_JULIAN_6120c34e:
 
     # "Julian retire lentement sa cape ridicule."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:98
+# game/scenario/doppelganger_character_interludes.rpy:106
 translate english KD_EXTRA_J19_JULIAN_25e98b83:
 
     # julian neutre "D'accord. Désolé."
     julian neutre ""
 
-# game/scenario/doppelganger_character_interludes.rpy:105
+# game/scenario/doppelganger_character_interludes.rpy:118
 translate english KD_EXTRA_J20_ELEN_9e03666a:
 
     # "La porte s'ouvre de nouveau. Elen entre avec deux gobelets, puis aperçoit les attaches à mes poignets."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:106
+# game/scenario/doppelganger_character_interludes.rpy:119
 translate english KD_EXTRA_J20_ELEN_b31051e4:
 
     # elen inquiet "Je... Je voulais apporter quelque chose à boire. Je savais pas qu'ils t'avaient laissé comme ça."
     elen inquiet ""
 
-# game/scenario/doppelganger_character_interludes.rpy:107
+# game/scenario/doppelganger_character_interludes.rpy:120
 translate english KD_EXTRA_J20_ELEN_d97619cf:
 
     # noam fatigue "Pose ça là. Merci."
     noam fatigue ""
 
-# game/scenario/doppelganger_character_interludes.rpy:108
+# game/scenario/doppelganger_character_interludes.rpy:121
 translate english KD_EXTRA_J20_ELEN_98a1de46:
 
     # "Elle dépose les gobelets sur la table roulante et cherche une place pour s'asseoir."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:109
+# game/scenario/doppelganger_character_interludes.rpy:122
 translate english KD_EXTRA_J20_ELEN_bd8b9114:
 
     # elen sourire "On pourrait tous prendre un moment ensemble, demain. Un vrai petit-déjeuner, sans se disputer."
     elen sourire ""
 
-# game/scenario/doppelganger_character_interludes.rpy:110
+# game/scenario/doppelganger_character_interludes.rpy:123
 translate english KD_EXTRA_J20_ELEN_b7d82e22:
 
     # noam "Tu crois vraiment que ça suffirait ?"
     noam ""
 
-# game/scenario/doppelganger_character_interludes.rpy:111
+# game/scenario/doppelganger_character_interludes.rpy:124
 translate english KD_EXTRA_J20_ELEN_9396b4ba:
 
     # elen "Je dis pas que ça réglerait tout."
     elen ""
 
-# game/scenario/doppelganger_character_interludes.rpy:112
+# game/scenario/doppelganger_character_interludes.rpy:125
 translate english KD_EXTRA_J20_ELEN_93879499:
 
     # noam fatigue "Et si rien ne s'arrange ? Si on continue à se détester jusqu'au départ ?"
     noam fatigue ""
 
-# game/scenario/doppelganger_character_interludes.rpy:113
+# game/scenario/doppelganger_character_interludes.rpy:126
 translate english KD_EXTRA_J20_ELEN_21e24c2a:
 
     # elen inquiet "Noam..."
     elen inquiet ""
 
-# game/scenario/doppelganger_character_interludes.rpy:114
+# game/scenario/doppelganger_character_interludes.rpy:127
 translate english KD_EXTRA_J20_ELEN_326b19c4:
 
     # noam "Je demande juste."
     noam ""
 
-# game/scenario/doppelganger_character_interludes.rpy:115
+# game/scenario/doppelganger_character_interludes.rpy:129
 translate english KD_EXTRA_J20_ELEN_9ec4c88e:
 
     # "Elen regarde la porte, puis mes poignets."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:116
+# game/scenario/doppelganger_character_interludes.rpy:130
 translate english KD_EXTRA_J20_ELEN_0df43e90:
 
     # elen triste "Je sais très bien que ça peut mal finir."
     elen triste ""
 
-# game/scenario/doppelganger_character_interludes.rpy:117
+# game/scenario/doppelganger_character_interludes.rpy:131
 translate english KD_EXTRA_J20_ELEN_2c5f5891:
 
     # "Elle se rassied, les doigts serrés autour de son propre gobelet."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:118
+# game/scenario/doppelganger_character_interludes.rpy:132
 translate english KD_EXTRA_J20_ELEN_11231966:
 
     # elen triste "Mais si je commence à dire aux autres que ça va mal finir, qui va leur dire qu'on peut encore s'en sortir ?"
     elen triste ""
 
-# game/scenario/doppelganger_character_interludes.rpy:119
+# game/scenario/doppelganger_character_interludes.rpy:133
 translate english KD_EXTRA_J20_ELEN_80100c97:
 
     # noam fatigue "T'es pas obligée de porter ça toute seule."
     noam fatigue ""
 
-# game/scenario/doppelganger_character_interludes.rpy:120
+# game/scenario/doppelganger_character_interludes.rpy:135
 translate english KD_EXTRA_J20_ELEN_f7117ecb:
 
     # elen sourire "Peut-être. En attendant, je peux au moins t'aider à boire."
     elen sourire ""
 
-# game/scenario/doppelganger_character_interludes.rpy:121
+# game/scenario/doppelganger_character_interludes.rpy:136
 translate english KD_EXTRA_J20_ELEN_43393957:
 
     # "Elle approche le gobelet de mes mains attachées, puis comprend que je ne peux pas le prendre."
     ""
 
-# game/scenario/doppelganger_character_interludes.rpy:122
+# game/scenario/doppelganger_character_interludes.rpy:137
 translate english KD_EXTRA_J20_ELEN_f7e8b48f:
 
     # elen inquiet "Ah. Pardon."
     elen inquiet ""
 
-# game/scenario/doppelganger_character_interludes.rpy:123
+# game/scenario/doppelganger_character_interludes.rpy:138
 translate english KD_EXTRA_J20_ELEN_5460ff26:
 
     # noam sourire "Tu peux me le tenir. Ça ira."
     noam sourire ""
 
-# game/scenario/doppelganger_character_interludes.rpy:124
+# game/scenario/doppelganger_character_interludes.rpy:139
 translate english KD_EXTRA_J20_ELEN_f9c1eb22:
 
     # "Elle m’aide à boire, reste encore quelques minutes, puis repart chercher les autres. La porte se referme et je me retrouve de nouveau seul."

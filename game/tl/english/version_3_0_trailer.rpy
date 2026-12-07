@@ -1,90 +1,116 @@
+﻿# TODO: Translation updated at 2026-12-07 19:17
+
 translate english strings:
 
+    # game/version_3_0_trailer.rpy:54
     old "NOUVELLE BRANCHE NARRATIVE"
-    new "NEW STORY BRANCH"
+    new ""
 
+    # game/version_3_0_trailer.rpy:58
     old "ROUTE DE L'ESPOIR DÉBLOQUÉE"
-    new "HOPE ROUTE UNLOCKED"
+    new ""
 
+    # game/version_3_0_trailer.rpy:141
     old "PERSONNALISATION"
-    new "CUSTOMIZATION"
+    new ""
 
+    # game/version_3_0_trailer.rpy:142
     old "PLUSIEURS SKINS"
-    new "MULTIPLE SKINS"
+    new ""
 
+    # game/version_3_0_trailer.rpy:143
     old "ACCESSIBLES GRATUITEMENT"
-    new "AVAILABLE FOR FREE"
+    new ""
 
+    # game/version_3_0_trailer.rpy:184
     old "LE CONCLAVE N'A PAS FINI"
-    new "THE CONCLAVE ISN'T DONE"
+    new ""
 
+    # game/version_3_0_trailer.rpy:184
     old "DE VOUS METTRE À L'ÉPREUVE."
-    new "PUTTING YOU TO THE TEST."
-
-    old "JOURS 4_1 ET 5_1"
-    new "DAYS 4_1 AND 5_1"
-
-    old "MAINTENANT DISPONIBLES."
-    new "AVAILABLE NOW."
-
-    old "NOUVEAUX CHOIX · NOUVELLES CONSÉQUENCES"
-    new "NEW CHOICES · NEW CONSEQUENCES"
-
-    old "NOUVEAU CONTENU EN DIRECT"
-    new "NEW LIVE CONTENT"
-
-    old "ÉVÈNEMENTS LIMITÉS DANS LE TEMPS"
-    new "TIME-LIMITED EVENTS"
-
-    old "Des défis temporaires, une progression dédiée et des récompenses à récupérer avant la fin du compte à rebours."
-    new "Temporary challenges, dedicated progression, and rewards to claim before the countdown ends."
-
-    old "SYSTÈME AMÉLIORÉ"
-    new "IMPROVED SYSTEM"
-
-    old "UN CODEX PLUS VIVANT"
-    new "A MORE DYNAMIC CODEX"
-
-    old "Navigation enrichie, profils plus lisibles, souvenirs et personnalisation réunis au même endroit."
-    new "Enhanced navigation, clearer profiles, memories, and customization all in one place."
-
-    old "MATIN · LUMIÈRE CHAUDE"
-    new "MORNING · WARM LIGHT"
-
-    old "APRÈS-MIDI · LUMIÈRE CLAIRE"
-    new "AFTERNOON · CLEAR LIGHT"
-
-    old "SOIR · LUMIÈRE TAMISÉE"
-    new "EVENING · DIMMED LIGHT"
-
-    old "LE MONDE CHANGE"
-    new "THE WORLD CHANGES"
-
-    old "AVEC L'HEURE ET VOS DÉPLACEMENTS."
-    new "WITH THE TIME OF DAY AND YOUR MOVEMENTS."
-
-    old "LUMIÈRE AUTOMATIQUE · CHANGEMENTS DE SALLES ANIMÉS"
-    new "AUTOMATIC LIGHTING · ANIMATED ROOM TRANSITIONS"
-
-    old "VERSION 3.0 — LA ROUTE DE L'ESPOIR"
-    new "VERSION 3.0 — THE HOPE ROUTE"
-
-    old "JOURS 4_1 ET 5_1 DISPONIBLES"
-    new "DAYS 4_1 AND 5_1 AVAILABLE NOW"
-
-    old "ÉVÈNEMENTS LIMITÉS  ·  SKINS GRATUITS  ·  CODEX AMÉLIORÉ  ·  MONDE ANIMÉ"
-    new "TIME-LIMITED EVENTS  ·  FREE SKINS  ·  IMPROVED CODEX  ·  ANIMATED WORLD"
-
-    old "L'ESPOIR N'EST PLUS UNE HYPOTHÈSE."
-    new "HOPE IS NO LONGER A HYPOTHESIS."
-
-    old "C'EST UNE ROUTE."
-    new "IT'S A ROUTE."
-# TODO: Translation updated at 2026-08-27 17:51
-
-translate english strings:
+    new ""
 
     # game/version_3_0_trailer.rpy:184
     old "KAMI'S DESIRES 3.0"
+    new ""
+
+    # game/version_3_0_trailer.rpy:204
+    old "JOURS 4_1 ET 5_1"
+    new ""
+
+    # game/version_3_0_trailer.rpy:204
+    old "MAINTENANT DISPONIBLES."
+    new ""
+
+    # game/version_3_0_trailer.rpy:204
+    old "NOUVEAUX CHOIX · NOUVELLES CONSÉQUENCES"
+    new ""
+
+    # game/version_3_0_trailer.rpy:228
+    old "NOUVEAU CONTENU EN DIRECT"
+    new ""
+
+    # game/version_3_0_trailer.rpy:228
+    old "ÉVÈNEMENTS LIMITÉS DANS LE TEMPS"
+    new ""
+
+    # game/version_3_0_trailer.rpy:228
+    old "Des défis temporaires, une progression dédiée et des récompenses à récupérer avant la fin du compte à rebours."
+    new ""
+
+    # game/version_3_0_trailer.rpy:251
+    old "SYSTÈME AMÉLIORÉ"
+    new ""
+
+    # game/version_3_0_trailer.rpy:251
+    old "UN CODEX PLUS VIVANT"
+    new ""
+
+    # game/version_3_0_trailer.rpy:251
+    old "Navigation enrichie, profils plus lisibles, souvenirs et personnalisation réunis au même endroit."
+    new ""
+
+    # game/version_3_0_trailer.rpy:267
+    old "MATIN · LUMIÈRE CHAUDE"
+    new ""
+
+    # game/version_3_0_trailer.rpy:273
+    old "APRÈS-MIDI · LUMIÈRE CLAIRE"
+    new ""
+
+    # game/version_3_0_trailer.rpy:279
+    old "SOIR · LUMIÈRE TAMISÉE"
+    new ""
+
+    # game/version_3_0_trailer.rpy:297
+    old "LE MONDE CHANGE"
+    new ""
+
+    # game/version_3_0_trailer.rpy:297
+    old "AVEC L'HEURE ET VOS DÉPLACEMENTS."
+    new ""
+
+    # game/version_3_0_trailer.rpy:297
+    old "LUMIÈRE AUTOMATIQUE · CHANGEMENTS DE SALLES ANIMÉS"
+    new ""
+
+    # game/version_3_0_trailer.rpy:319
+    old "VERSION 3.0 — LA ROUTE DE L'ESPOIR"
+    new ""
+
+    # game/version_3_0_trailer.rpy:319
+    old "JOURS 4_1 ET 5_1 DISPONIBLES"
+    new ""
+
+    # game/version_3_0_trailer.rpy:319
+    old "ÉVÈNEMENTS LIMITÉS  ·  SKINS GRATUITS  ·  CODEX AMÉLIORÉ  ·  MONDE ANIMÉ"
+    new ""
+
+    # game/version_3_0_trailer.rpy:332
+    old "L'ESPOIR N'EST PLUS UNE HYPOTHÈSE."
+    new ""
+
+    # game/version_3_0_trailer.rpy:332
+    old "C'EST UNE ROUTE."
     new ""
 

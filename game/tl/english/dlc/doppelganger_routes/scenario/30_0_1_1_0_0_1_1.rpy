@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:17
 translate english 1d34637d:
@@ -228,445 +228,445 @@ translate english d21d5f4e:
     # "Je regarde le dessin de Juliette, puis mon double. Il ne dit rien. Il attend que je me décide."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:93
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:94
 translate english beca5bc4:
 
     # noam raison "Je vais rentrer. J'ai promis à Juliette que je serais là, et j'arrive pas à me dire que je vais encore lui faire faux bond."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:94
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:95
 translate english c809ca0d:
 
     # dg_noam fatigue "D'accord... Je m'en doutais un peu. Mais ça fait mal quand même."
     dg_noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:95
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:96
 translate english f908fe2a:
 
     # dg_noam agace "J'ai passé ces journées avec Iris. J'ai envie de rentrer avec elle. Une partie de moi espérait que tu me laisserais partir, tu vois ?"
     dg_noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:96
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:97
 translate english 39d9135f:
 
     # noam inquiet "Ouais. Je sais."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:97
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:98
 translate english 08531bed:
 
     # dg_noam fatigue "Et puis je pense à Juliette. Je peux pas te demander de lui mentir, ni de manquer ta promesse à cause de moi."
     dg_noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:98
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:99
 translate english ab7e7638:
 
     # "Il baisse les yeux quelques secondes, visiblement déçu."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:99
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:100
 translate english f66df0ba:
 
     # noam inquiet "Je suis désolé pour Iris. Je sais que t'as vraiment envie de la revoir."
     noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:100
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:101
 translate english 337ec3c1:
 
     # dg_noam raison "C'est pas grave. Enfin, si, ça me fait chier, évidemment. Mais c'était le risque quand on a échangé nos places."
     dg_noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:101
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:102
 translate english c0e3f77a:
 
     # noam reflexion "Tu vas faire quoi, alors ?"
     noam reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:102
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:103
 translate english a024cd75:
 
     # dg_noam fatigue "Je sais pas encore. Je vais trouver. T'occupe pas de moi maintenant, la navette va pas t'attendre."
     dg_noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:103
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:104
 translate english 77bbb681:
 
     # noam neutre "Merci. Pour m'avoir laissé décider."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:104
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:105
 translate english f1c18c6c:
 
     # dg_noam neutre "Attends mon signal avant de sortir. Je dois finir ce que je t'ai dit dans les conduits. Après, tu pourras passer sans qu'on se retrouve face à face."
     dg_noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:105
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:106
 translate english ce20da8f:
 
     # "Il ressort par la grille, puis j'attends quelques minutes dans la chambre. Quand j'entends deux petits coups contre la tôle, je sais qu'il a terminé et que le passage est libre."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:106
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:107
 translate english f27c0385:
 
     # dg_noam neutre "Ouais. Allez, file."
     dg_noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:113
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:114
 translate english 1cebaf3d:
 
     # "Je passe par la petite salle où les autres terminent leurs préparatifs. Mara ferme un sac, Kael surveille l'heure."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:115
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:116
 translate english a153059e:
 
     # kael inquiet "Noam ? T'étais où ? On t'attendait. Tu fais quoi, là ?"
     kael inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:116
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:117
 translate english 6086286f:
 
     # noam raison "Je rentre chez moi. Je prends la navette."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:117
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:118
 translate english 6c2303ca:
 
     # think "Ils croient toujours que je suis le double. S'ils comprennent que je leur ai menti tout ce temps, je sais pas comment ils réagiront. Pas question de leur donner une raison de me retenir maintenant."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:118
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:119
 translate english e0dc1fe4:
 
     # mara surpris "Attends, tu rentres ? Et ton original, t'en fais quoi ?"
     mara surpris ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:119
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:120
 translate english 62695ade:
 
     # noam hesitation "Je... je me débrouille."
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:120
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:121
 translate english 9bb8e335:
 
     # mara agace "Tu te débrouilles ? Putain, c'est pas une réponse !"
     mara agace ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:121
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:122
 translate english c6edb908:
 
     # noam raison "C'est tout ce que je peux vous dire. Il reste pas une heure, j'ai pas envie de discuter pendant dix minutes."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:122
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:123
 translate english 94e48b8b:
 
     # kael calme "Bon. Si t'as réglé ça, on te retrouve à l'embarquement. Mais fais attention."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:123
-translate english 88d86dfa_5:
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:124
+translate english 88d86dfa_6:
 
     # noam fatigue "Ouais."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:126
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:127
 translate english 65662945:
 
     # "Au sas, Iris m'attrape par le bras dès qu'elle m'aperçoit."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:128
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:129
 translate english 39f26319:
 
     # iris inquiet "Eh ! Je te cherchais ! T'en as mis, du temps !"
     iris inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:129
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:130
 translate english 863d8d59:
 
     # noam hesitation "Ouais, désolé. J'avais un truc à régler."
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:130
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:131
 translate english 9cf13d77:
 
     # iris agace "Bon, tu viens ? Ils vont fermer les portes et j'ai pas envie de courir après toi."
     iris agace ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:131
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:132
 translate english 35d4417e:
 
     # noam raison "J'arrive. Et... faut qu'on parle, une fois qu'on sera partis."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:132
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:133
 translate english dbafde1c:
 
     # iris reflexion "Ouais, d'accord. Mais monte déjà, idiot."
     iris reflexion ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:140
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:141
 translate english 7b07eeb2:
 
     # "À dix heures, la navette se détache du Conclave. Iris est assise à côté de moi, et les autres parlent déjà de leur retour."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:141
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:142
 translate english e6ec19a7:
 
     # "Je pense à Julian. À celui qui est mort, et à celui qui est ici avec nous."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:142
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:143
 translate english ce19a65d:
 
     # "Je sors le dessin de Juliette de ma poche. Elle doit compter les jours depuis mon départ."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:143
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:144
 translate english b2050313:
 
     # think "J'arrive, Juliette. Cette fois, je rentre."
     think ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:159
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:160
 translate english c546fa63:
 
     # noam raison "Je vais sur Keyper. Tu peux rentrer sur Terre à ma place."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:160
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:161
 translate english ce5a2c72:
 
     # dg_noam surpris "T'es sérieux ?"
     dg_noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:161
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:162
 translate english cd234117:
 
-    # dg_noam fatigue "Je vais pas te cacher que j'espérais ça. Mais si tu changes d'avis pour Juliette, je te laisserai rentrer. Je veux pas te voler ta promesse."
+    # dg_noam fatigue "J'espérais que tu dirais ça. Mais si tu changes d'avis pour Juliette, je te laisserai rentrer. Je veux pas que tu rates ça à cause de moi."
     dg_noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:162
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:163
 translate english 74533b43:
 
     # noam fatigue "Ouais. Je sais pas du tout comment je vais m'en sortir là-bas, mais je peux pas laisser tous ces gens sans même essayer."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:163
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:164
 translate english 0b9812ef:
 
     # dg_noam inquiet "Et Juliette ?"
     dg_noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:164
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:165
 translate english ef360e72:
 
     # noam raison "C'est justement ce dont je voulais te parler. Tu te souviens de sa promesse pour son anniversaire ?"
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:165
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:166
 translate english 7e0ba934:
 
     # dg_noam neutre "Ouais, je m'en souviens. Je lui dirai pas que tu l'as oubliée, promis."
     dg_noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:166
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:167
 translate english 24a4b16b:
 
     # noam agace "C'est pas ce que je te demande. Fais attention à elle, d'accord ? C'est ma sœur, et elle a besoin de quelqu'un sur qui compter."
     noam agace ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:167
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:168
 translate english 2a4ea080:
 
     # dg_noam raison "Je ferai attention à elle. Et à Iris aussi. Je sais que tu me fais pas entièrement confiance, mais je te promets que je vais essayer de bien faire."
     dg_noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:168
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:169
 translate english 7e8eac13:
 
     # noam fatigue "J'espère. Et arrête de dire à Iris que je suis nul au baby-foot."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:169
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:170
 translate english ffebc49b:
 
     # dg_noam surpris "Quoi ? J'ai jamais dit ça !"
     dg_noam surpris ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:170
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:171
 translate english 5ede96d4:
 
     # noam neutre "Ouais, ben fais pas ça, alors."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:171
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:172
 translate english ae5c3e25:
 
     # "Il sourit, puis devient sérieux."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:172
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:173
 translate english c6a97f68:
 
     # dg_noam inquiet "Tu sais si tu pourras revenir ?"
     dg_noam inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:173
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:174
 translate english d1b9ff69:
 
     # noam fatigue "Non. Zero le sait pas non plus."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:174
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:175
 translate english 76931a6a:
 
     # dg_noam raison "Putain... Bon. Fais gaffe à toi."
     dg_noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:175
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:176
 translate english fb337d85:
 
     # noam neutre "Toi aussi."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:182
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:183
 translate english af441519:
 
     # "Je retourne dans la petite salle. Les derniers sacs sont prêts. Kael et Mara relèvent la tête en me voyant."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:184
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:185
 translate english 55c88219:
 
     # kael inquiet "Noam ? Qu'est-ce que tu fais encore là ? C'est l'heure d'aller au sas."
     kael inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:185
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:186
 translate english 861f4734:
 
     # noam raison "Je vais pas prendre la navette. Je pars sur Keyper avec Zero."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:186
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:187
 translate english cf3ae3b9:
 
     # mara surpris "Hein ? Depuis quand tu lui parles, toi ?"
     mara surpris ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:187
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:188
 translate english a64fc86b:
 
     # noam hesitation "Depuis hier. C'est compliqué, et on a pas le temps de tout reprendre."
     noam hesitation ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:188
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:189
 translate english 5a2235f6:
 
     # kael inquiet "Et... tu veux vraiment aller là-bas ?"
     kael inquiet ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:189
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:190
 translate english 99819acf:
 
     # noam raison "Ouais. Je sais pas si je pourrai revenir, mais j'ai décidé d'essayer de les aider."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:190
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:191
 translate english 85a727ec:
 
     # mara fatigue "Putain. Bon... on pourra pas dire que t'as choisi la solution facile."
     mara fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:191
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:192
 translate english 988a0d6c:
 
     # kael calme "C'est ta décision. Je vais pas te retenir, mais fais attention à ce que tu fais."
     kael calme ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:192
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:193
 translate english 0a1365ec:
 
     # noam neutre "Ouais. Vous aussi."
     noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:195
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:196
 translate english c983c514:
 
     # "Je reste en retrait, assez loin pour que personne ne me remarque. Iris rejoint mon double juste avant la fermeture des portes."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:197
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:198
 translate english 683a640c:
 
     # iris agace "Enfin ! Ça fait vingt minutes que je te cherche !"
     iris agace ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:198
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:199
 translate english 4dda274f:
 
     # dg_noam neutre "Je suis là. Allez, viens."
     dg_noam neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:199
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:200
 translate english 2ee7a419:
 
     # "Ils montent ensemble, et je ne les vois plus."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:201
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:202
 translate english 5fa5bf31:
 
     # "Je rejoins Zero derrière le sas. Il porte toujours les traits de Nyra."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:203
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:204
 translate english 8cdf4373:
 
     # zero_nyra_j29 neutre "Tu as vraiment décidé de venir ?"
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:204
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:205
 translate english c72a3dff:
 
     # noam raison "Ouais. Mais je te préviens, je te pardonne toujours pas ce qui s'est passé avec Julian."
     noam raison ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:205
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:206
 translate english 3319bba0:
 
     # zero_nyra_j29 neutre "Je ne te demande pas de me pardonner. Tu peux encore renoncer."
     zero_nyra_j29 neutre ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:206
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:207
 translate english 27a343c7:
 
     # noam fatigue "Non. On y va."
     noam fatigue ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:214
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:215
 translate english 77dfa1df:
 
     # "À dix heures, la navette pour la Terre quitte le Conclave. Je la regarde s'éloigner depuis le hublot de la petite navette où Zero m'attend."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:215
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:216
 translate english b94353fe:
 
     # "Je récupère le dessin de Juliette. Je ne sais pas si je la reverrai un jour, et rien que d'y penser, j'ai envie de tout arrêter."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:216
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:217
 translate english 38cce665:
 
     # "Mais la Terre disparaît lentement derrière nous. Notre navette se met en route vers Keyper-IIB."
     ""
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:217
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:218
 translate english 4cc78585:
 
     # think "Je suis désolé, Juliette. J'espère que tu comprendras un jour."
@@ -674,15 +674,15 @@ translate english 4cc78585:
 
 translate english strings:
 
-    # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:80
+    # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:81
     old "QU'EST-CE QUE JE DÉCIDE ?"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:80
+    # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:81
     old "Retourner sur Terre"
     new ""
 
-    # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:80
+    # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:81
     old "Aller sur Keyper-IIB"
     new ""
 

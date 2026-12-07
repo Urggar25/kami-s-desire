@@ -1,1664 +1,1208 @@
-﻿# TODO: Translation updated at 2026-08-23 12:01
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
+# game/scenario/16_0_1_1_0.rpy:43
+translate english 314cb835:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-translate english strings:
-
-    # game/scenario/16_0_1_1_0.rpy:252
-    old "Envoyer un message a Kael"
-    new "Send Kael a message"
-
-    # game/scenario/16_0_1_1_0.rpy:252
-    old "Ne rien envoyer"
-    new "Don't send anything"
-
-    # game/scenario/16_0_1_1_0.rpy:323
-    old "Prendre la chaise"
-    new "Take the chair"
-
-    # game/scenario/16_0_1_1_0.rpy:323
-    old "Rester debout"
-    new "Remain standing"
-
-    # game/scenario/16_0_1_1_0.rpy:501
-    old "Accuser Kael frontalement"
-    new "Confront Kael directly"
-
-    # game/scenario/16_0_1_1_0.rpy:501
-    old "Le pousser sur sa voix de la veille"
-    new "Press him about the way he spoke last night"
-
-    # game/scenario/16_0_1_1_0.rpy:501
-    old "Demander les logs"
-    new "Ask for the logs"
-
-# TODO: Translation updated at 2026-09-04 18:15
-
-
-# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/16_0_1_1_0.rpy:12
-translate english dc04df4a:
-
-    # "J'ouvre les yeux avec l'impression d'avoir dormi dix minutes et dix heures à la fois. Ma tête pèse une tonne, ma bouche est sèche et pendant quelques secondes je reste allongé sans même savoir pourquoi quelque chose me paraît aussi profondément anormal."
-    "I open my eyes feeling as though I've slept for ten minutes and ten hours at once. My head weighs a ton, my mouth is dry, and for a few seconds I just lie there, unable to understand why everything feels so profoundly wrong."
-
-# game/scenario/16_0_1_1_0.rpy:17
-translate english 76264c3c_13:
-
-    # noam panne "..."
-    noam panne "..."
-
-# game/scenario/16_0_1_1_0.rpy:19
-translate english 6e9cfb37:
-
-    # "Je fixe le plafond en attendant que mon cerveau se remette en marche. La chambre est la même que d'habitude, mes affaires sont à leur place, la lumière passe entre les stores... pourtant cette sensation ne part pas."
-    "I stare at the ceiling, waiting for my brain to start working. The room looks the same as always, my things are where I left them, sunlight filters through the blinds... and yet I can't shake the feeling."
-
-# game/scenario/16_0_1_1_0.rpy:20
-translate english 988fac2f:
-
-    # "Il manque quelque chose. Pas un objet. Quelque chose dans ma tête."
-    "Something's missing. Not an object. Something inside my head."
-
-# game/scenario/16_0_1_1_0.rpy:22
-translate english 3ed05614:
-
-    # "Je me redresse lentement et aussitôt une douleur sourde me traverse le crâne. Je ferme les yeux, une main contre mon front, puis j'essaie simplement de me rappeler comment je suis rentré ici."
-    "I slowly sit up, and a dull pain immediately shoots through my skull. I shut my eyes, press a hand to my forehead, and try to remember how I got back here."
-
-# game/scenario/16_0_1_1_0.rpy:24
-translate english bd6ee628:
-
-    # noam inquiet "Hier soir..."
-    noam inquiet "Last night..."
-
-# game/scenario/16_0_1_1_0.rpy:26
-translate english 1afa7a09:
-
-    # "La salle d'observation me revient. Les vidéos. La photo de Léa dans les mains de Kael. Puis l'enregistrement de ma propre chambre, avec Kael qui entre et repart avec le dessin de Juliette."
-    "The observation room comes back to me. The recordings. The picture of Léa in Kael's hands. Then the footage from my own room, showing Kael coming in and leaving with Juliette's drawing."
-
-# game/scenario/16_0_1_1_0.rpy:28
-translate english 3932e62b:
-
-    # noam reflexion "Après ça, je suis parti le chercher..."
-    noam reflexion "After that, I went looking for him..."
-
-# game/scenario/16_0_1_1_0.rpy:30
-translate english 662adc1b:
-
-    # "Je me souviens du couloir. Je me souviens de l'avoir aperçu plus loin et de l'avoir appelé. Je me souviens même d'avoir accéléré pour le rattraper."
-    "I remember the corridor. I remember spotting him farther down and calling out. I even remember speeding up to catch him."
-
-# game/scenario/16_0_1_1_0.rpy:31
-translate english 2411ba86:
-
-    # "Et ensuite, rien. Plus rien."
-    "And then, nothing. Absolutely nothing."
-
-# game/scenario/16_0_1_1_0.rpy:33
-translate english a59161de:
-
-    # noam hesitation "... Non."
-    noam hesitation "...No."
-
-# game/scenario/16_0_1_1_0.rpy:35
-translate english 62ed7e02:
-
-    # "Je recommence à réflechir depuis le début, plus lentement, comme si j'avais simplement sauté une étape. La vidéo. Le dessin. Le couloir. Kael."
-    "I go over it again from the beginning, more slowly, as though I've simply skipped a step. The recording. The drawing. The corridor. Kael."
-
-# game/scenario/16_0_1_1_0.rpy:37
-translate english dfd8ba81:
-
-    # noam inquiet "Je l'ai trouvé... Je sais que je l'ai trouvé. Je lui ai parlé."
-    noam inquiet "I found him... I know I found him. I spoke to him."
-
-# game/scenario/16_0_1_1_0.rpy:38
-translate english c8447a8d:
-
-    # think "Mais de quoi ...?"
-    think "But what did we talk about...?"
-
-# game/scenario/16_0_1_1_0.rpy:40
-translate english 5bb96251:
-
-    # "J'en suis certain sans réussir à expliquer pourquoi. Il s'est passé quelque chose d'important, quelque chose qui devrait être juste là, à quelques secondes de portée, mais chaque fois que j'essaie de l'attraper, ma tête se vide complètement."
-    "I'm certain of it, though I can't explain why. Something important happened, something that should be right there, only seconds out of reach. But every time I try to grasp it, my mind goes completely blank."
-
-# game/scenario/16_0_1_1_0.rpy:42
-translate english 378ed552:
-
-    # noam colere "Allez... réfléchis."
-    noam colere "Come on... think."
+    # noam peur "Quoi ?!"
+    noam peur ""
 
 # game/scenario/16_0_1_1_0.rpy:44
-translate english a4b461fc:
+translate english 7e8e2e1b:
 
-    # "Je ferme les yeux plus fort, comme si ça pouvait aider. J'essaie de retrouver sa voix, l'endroit où on était, ce que je lui ai dit. Une image menace de revenir, puis disparaît avant même que je puisse la reconnaître."
-    "I squeeze my eyes shut, as if that might help. I try to remember his voice, where we were, what I said to him. An image almost surfaces, then vanishes before I can make it out."
+    # "Je me redresse d'un coup et manque de tomber du lit. Je regarde de chaque côté de moi, puis vers la porte. Je suis dans ma chambre."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:45
+translate english e1074994:
+
+    # noam inquiet "Mais... j'étais dans le couloir, là !"
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:46
-translate english 5a782a7b:
+translate english 2a638208:
 
-    # noam colere "Putain !"
-    noam colere "Fuck!"
+    # "Je venais d'ouvrir la porte de l'Observation. Je devais retrouver Kael. J'en suis certain, c'était il y a quelques secondes."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:49
-translate english f6cd701b:
+# game/scenario/16_0_1_1_0.rpy:48
+translate english 6f978947:
 
-    # "Je frappe du plat de la main contre le matelas. La douleur dans mon crâne pulse immédiatement plus fort et je regrette mon geste."
-    "I smack the mattress with my palm. The pain in my head immediately throbs harder, and I regret it."
+    # noam colere "Aïe... Putain !"
+    noam colere ""
 
-# game/scenario/16_0_1_1_0.rpy:50
-translate english f4b7f6d0:
+# game/scenario/16_0_1_1_0.rpy:51
+translate english 5d3b3dd7:
 
-    # "Ce n'est pas un souvenir flou. Ce n'est pas le genre de soirée où tout finit par se mélanger avec la fatigue. C'est un trou net. Je sais ce qu'il y avait juste avant, je sais que quelque chose est venu après, mais entre les deux il n'y a absolument rien."
-    "This isn't a hazy memory. It isn't the kind of evening where exhaustion makes everything blur together. It's a clean break. I know what came just before, and I know something happened afterward, but there's absolutely nothing in between."
-
-# game/scenario/16_0_1_1_0.rpy:52
-translate english eadbe5aa:
-
-    # "Je me lève et manque de perdre l'équilibre. En passant devant le miroir, je remarque seulement à quel point j'ai mauvaise mine : les yeux rouges, le visage tiré et cette expression d'idiot qui cherche une réponse sur son propre visage."
-    "I get up and nearly lose my balance. As I pass the mirror, I finally notice how awful I look: bloodshot eyes, a drawn face, and the expression of an idiot searching his own reflection for answers."
+    # "J'appuie mes deux mains contre mes tempes. J'ai tellement mal que j'ai du mal à garder les yeux ouverts."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:54
-translate english 97573df6:
+translate english 057b03b5:
 
-    # noam triste "Qu'est-ce qui s'est passé... ?"
-    noam triste "What happened...?"
+    # "Mes chaussures sont au pied du lit. J'ai encore mes vêtements de la veille. Je regarde la porte, puis mon lit. Comment je suis arrivé là ?"
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:61
-translate english 12d5fa33:
+# game/scenario/16_0_1_1_0.rpy:55
+translate english 5dd61301:
 
-    # kami "Bonjour, mes chers représentants. J'espère que cette nouvelle journée vous trouve dans une forme éclatante."
-    kami "Good morning, my dear representatives. I hope this new day finds you in excellent health."
+    # noam inquiet "Kael ?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:65
-translate english 2a73f9b5:
+# game/scenario/16_0_1_1_0.rpy:56
+translate english dad6b863:
 
-    # kami "Enfin... certains plus que d'autres."
-    kami "Well... some of you more than others."
+    # "Personne ne répond. Je reste assis au bord du lit, incapable de décider si je dois me lever ou attendre que ça passe."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:62
+translate english 8b866984:
+
+    # kami "Bonjour, mes chers représentants ! Bienvenue dans votre seizième journée au Conclave !"
+    kami ""
+
+# game/scenario/16_0_1_1_0.rpy:64
+translate english a8cf73b6:
+
+    # noam peur "Seizième ?!"
+    noam peur ""
 
 # game/scenario/16_0_1_1_0.rpy:67
-translate english bd69ef90:
+translate english 1dd5796c:
 
-    # "Je relève immédiatement les yeux vers l'écran."
-    "I immediately look up at the screen."
+    # kami "Pas de vote aujourd'hui ! Vous avez donc tout le loisir de profiter des merveilleux équipements mis à votre disposition."
+    kami ""
 
-# game/scenario/16_0_1_1_0.rpy:69
-translate english d3220ce6_3:
+# game/scenario/16_0_1_1_0.rpy:68
+translate english 503f40b9:
 
-    # noam inquiet "..."
-    noam inquiet "..."
+    # kami "Et, si possible, de faire un peu moins de bruit dans les couloirs qu'hier. Bonne journée !"
+    kami ""
 
-# game/scenario/16_0_1_1_0.rpy:71
-translate english c28cc79d:
+# game/scenario/16_0_1_1_0.rpy:72
+translate english aa175b53:
 
-    # kami "Aucun vote n'est prévu aujourd'hui. Profitez-en pour vous reposer, discuter, réfléchir à vos merveilleux choix passés... ou simplement essayer de passer quelques heures sans vous accuser mutuellement de quelque chose."
-    kami "There will be no vote today. Take the opportunity to rest, chat, reflect on all those wonderful decisions you've made... or simply try to go a few hours without accusing one another of something."
+    # "Je saisis ma tablette et vérifie la date. Jour seize. Je regarde la date une deuxième fois."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:73
+translate english b99ad3d1:
+
+    # noam inquiet "Non... Attends, c'est pas possible."
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:75
-translate english de6e79d2:
+translate english 59ef74cf:
 
-    # kami "Je sais, je sais. Je vous en demande beaucoup."
-    kami "I know, I know. I'm asking a lot."
+    # "Je cherche la conversation avec Kael. Il m'avait envoyé un message juste avant que je parte le retrouver."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:79
-translate english af6fa7d2:
+translate english 59864c6c:
 
-    # kami "Bonne journée à tous."
-    kami "Have a lovely day, everyone."
+    # "Le dernier message est bien celui d'hier. Rien après. J'ai beau remonter la conversation, je ne trouve rien qui m'aide à comprendre comment j'ai passé le reste de la journée."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:84
-translate english e750a4aa:
+# game/scenario/16_0_1_1_0.rpy:80
+translate english ff4ae8f9:
 
-    # "L'écran s'éteint. Je reste encore quelques secondes devant lui, avec la désagréable impression que sa remarque m'était destinée sans pouvoir en être sûr."
-    "The screen goes dark. I stand there a little longer, with the unpleasant feeling that her remark was aimed at me. I just can't be sure."
+    # "Je voudrais rester au lit, mais si Kael est à la cafétéria, je pourrai enfin lui demander ce qu'on a fait."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:86
-translate english c4a15771:
+# game/scenario/16_0_1_1_0.rpy:81
+translate english c2d8250d:
 
-    # noam reflexion "Kael..."
-    noam reflexion "Kael..."
+    # noam fatigue "Faut que je le trouve."
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:88
-translate english e4919a89:
+# game/scenario/16_0_1_1_0.rpy:92
+translate english 7e62ef88:
 
-    # "Je pourrais aller le voir tout de suite. Une partie de moi en a envie. Une autre refuse de débarquer devant lui sans même savoir ce que j'ai fait ou dit la veille."
-    "I could go see him right now. Part of me wants to. Another part refuses to show up at his door when I don't even know what I did or said yesterday."
+    # "Je dois m'appuyer contre le mur dès que je sors de ma chambre. Je reste un moment comme ça, le temps que le couloir arrête de tourner."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:89
-translate english 158638dc:
+# game/scenario/16_0_1_1_0.rpy:106
+translate english KD_ROUTE_J16_JULIAN_WALK_7dc0bb03:
 
-    # "La faim finit par trancher à ma place. Je n'ai presque rien dans le ventre et rester seul ici à forcer sur un souvenir qui ne revient pas ne m'avance à rien."
-    "In the end, hunger makes the decision for me. I've barely eaten, and sitting here alone trying to force back a memory that won't come isn't getting me anywhere."
+    # julian sourire "Ah, Noam ! Je savais bien que tu finirais par sortir de ta chambre."
+    julian sourire ""
 
-# game/scenario/16_0_1_1_0.rpy:105
-translate english 812c5052:
+# game/scenario/16_0_1_1_0.rpy:107
+translate english KD_ROUTE_J16_JULIAN_WALK_aedf71e8:
 
-    # "Je quitte les dortoirs en marchant moins vite que d'habitude. Ma tête s'est un peu calmée, mais le vide est toujours là, lourd, impossible à ignorer. À chaque fois que j'essaie de penser à Kael, je reviens exactement au même point : je l'ai cherché, je l'ai trouvé... et après, plus rien."
-    "I leave the dormitory more slowly than usual. My headache has eased a little, but the blank is still there, heavy and impossible to ignore. Whenever I think about Kael, I end up in exactly the same place: I went looking for him, I found him... and then nothing."
-
-# game/scenario/16_0_1_1_0.rpy:110
-translate english da2ded98:
-
-    # "La cafétéria est déjà bien remplie quand j'arrive. Mara et Elias discutent près du buffet, Iris râle parce que quelqu'un a encore laissé une tasse vide sur la table et Elen essaie visiblement de convaincre Ryn de manger autre chose que du pain."
-    "The cafeteria is already busy when I arrive. Mara and Elias are talking near the buffet, Iris is complaining because someone left an empty cup on the table again, and Elen is apparently trying to convince Ryn to eat something other than bread."
+    # "Je retire ma main du mur. J'ai à peine le temps de faire un pas que je dois m'y appuyer de nouveau."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:111
-translate english e2d417e9:
+translate english KD_ROUTE_J16_JULIAN_WALK_9fa8b3e9:
 
-    # "Pendant quelques secondes, personne ne fait particulièrement attention à moi, et ça me va très bien."
-    "For a few seconds, nobody pays me much attention. That's fine by me."
+    # julian inquiet "Oh. Attends, t'as vraiment l'air mal. Tu veux que je t'emmène à l'infirmerie ?"
+    julian inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:123
-translate english 7c2c24ad:
+# game/scenario/16_0_1_1_0.rpy:112
+translate english KD_ROUTE_J16_JULIAN_WALK_ac1b9093:
 
-    # elen joie "Noam ! Il reste du café si tu veux. Enfin, je crois que c'est encore du café. Elias a dit qu'il était vraiment mauvais aujourd'hui."
-    elen joie "Noam! There's coffee left if you want some. Well, I think it's still coffee. Elias said it was really bad today."
+    # noam fatigue "Non, non. C'est juste ma tête."
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:125
-translate english e892bc58:
+# game/scenario/16_0_1_1_0.rpy:113
+translate english KD_ROUTE_J16_JULIAN_WALK_ea9d35e0:
 
-    # elias fatigue "J'ai dit qu'il avait goût de flotte. C'est différent."
-    elias fatigue "I said it tasted like water. There's a difference."
+    # julian sourire "Allons, je ne vais tout de même pas abandonner un homme en détresse au milieu d'un couloir. Allez, prends mon bras."
+    julian sourire ""
 
-# game/scenario/16_0_1_1_0.rpy:127
-translate english a5734609:
+# game/scenario/16_0_1_1_0.rpy:115
+translate english KD_ROUTE_J16_JULIAN_WALK_f92da1df:
 
-    # iris neutre "Non, pour une fois il a raison. Même moi j'arrive pas à finir le mien, et pourtant je suis prête à boire n'importe quoi le matin."
-    iris neutre "No, for once he's right. Even I can't finish mine, and I'll drink pretty much anything in the morning."
+    # noam agace "Julian, j'arrive à marcher."
+    noam agace ""
+
+# game/scenario/16_0_1_1_0.rpy:116
+translate english KD_ROUTE_J16_JULIAN_WALK_cb28a0cc:
+
+    # julian "Tu viens de te tenir au mur deux fois en dix secondes."
+    julian ""
+
+# game/scenario/16_0_1_1_0.rpy:118
+translate english KD_ROUTE_J16_JULIAN_WALK_28e19561:
+
+    # noam fatigue "Je vais à la cafétéria. Laisse-moi y aller, s'il te plaît."
+    noam fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:119
+translate english KD_ROUTE_J16_JULIAN_WALK_7ba9f8cf:
+
+    # julian hesitation "Bon... comme tu veux. Mais si tu tombes, je vais être obligé de te porter et franchement, ça m'arrange pas."
+    julian hesitation ""
+
+# game/scenario/16_0_1_1_0.rpy:122
+translate english KD_ROUTE_J16_JULIAN_WALK_950546a7:
+
+    # "Il me laisse passer. Je garde une main près du mur."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:129
-translate english b956d2bc:
+translate english KD_ROUTE_J16_JULIAN_WALK_e434a9ae:
 
-    # mara agace "Waouh. Iris qui abandonne avant la fin d'une plainte, ça par contre c'est inquiétant."
-    mara agace "Wow. Iris giving up on a complaint halfway through? Now that's worrying."
+    # "Je repère Elias près du buffet et plusieurs personnes autour d'une table. Je cherche Kael, mais je ne le vois nulle part."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:131
-translate english 5ecb2f9f:
+# game/scenario/16_0_1_1_0.rpy:138
+translate english KD_ROUTE_J16_JULIAN_WALK_a51cdf09:
 
-    # iris colere "Je peux reprendre si ça te manque."
-    iris colere "I can pick it back up if you miss it."
-
-# game/scenario/16_0_1_1_0.rpy:133
-translate english b8246d36:
-
-    # "Je prends une tasse sans vraiment suivre la conversation et m'assois au bout de la table. Le bruit autour de moi devrait aider, mais il me donne surtout l'impression d'avoir la tête encore plus pleine."
-    "I grab a cup without really following the conversation and sit at the end of the table. The noise around me should help, but mostly it makes my head feel even more crowded."
-
-# game/scenario/16_0_1_1_0.rpy:135
-translate english 9bd4ca8b:
-
-    # lysa blase "T'as une sale tête."
-    lysa blase "You look like hell."
-
-# game/scenario/16_0_1_1_0.rpy:137
-translate english cf88acff:
-
-    # noam desaccord "Merci."
-    noam desaccord "Thanks."
+    # iris agace "Mais goûte ! C'est dégueulasse, même en mettant du sucre."
+    iris agace ""
 
 # game/scenario/16_0_1_1_0.rpy:139
-translate english 194fd4a7:
+translate english KD_ROUTE_J16_JULIAN_WALK_a13b69b1:
 
-    # lysa taquin "De rien. J'essayais de trouver une formulation douce, mais j'ai abandonné."
-    lysa taquin "You're welcome. I tried to find a gentler way to put it, but I gave up."
+    # elias fatigue "Bah oui, ça a un goût de flotte."
+    elias fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:140
+translate english KD_ROUTE_J16_JULIAN_WALK_2dd017a1:
+
+    # "Elias tend pourtant la main vers la tasse d'Iris."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:141
-translate english c2344dfe:
+translate english KD_ROUTE_J16_JULIAN_WALK_08312c67:
 
-    # "Je porte la tasse à mes lèvres et réalise seulement à ce moment-là que je n'ai pas mis de sucre. Je la repose presque immédiatement."
-    "I bring the cup to my lips and only then realize I forgot the sugar. I put it straight back down."
+    # elias "Tu vas la finir ? Il ne faudrait pas le jeter."
+    elias ""
 
-# game/scenario/16_0_1_1_0.rpy:143
-translate english 0d49e40d:
+# game/scenario/16_0_1_1_0.rpy:142
+translate english KD_ROUTE_J16_JULIAN_WALK_21afa2de:
 
-    # iris inquiet "Attends... toi, tu bois jamais ton café comme ça."
-    iris inquiet "Wait... you never drink your coffee like that."
+    # iris surpris "T'es sérieux ? Tiens, prends-la."
+    iris surpris ""
+
+# game/scenario/16_0_1_1_0.rpy:144
+translate english KD_ROUTE_J16_JULIAN_WALK_a0d562ea:
+
+    # "Mara m'aperçoit. Elle se penche vers Ryn et lui dit quelque chose que j'entends à peine."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:145
-translate english eded0f17:
+translate english KD_ROUTE_J16_JULIAN_WALK_b24cb820:
 
-    # noam hesitation "J'ai oublié."
-    noam hesitation "I forgot."
+    # mara mefiant "{size=-10}Il a fini par sortir, lui.{/size}"
+    mara mefiant ""
 
-# game/scenario/16_0_1_1_0.rpy:147
-translate english fc92eabf:
+# game/scenario/16_0_1_1_0.rpy:146
+translate english KD_ROUTE_J16_JULIAN_WALK_780e7145:
 
-    # mara agace "Bon, là ça devient grave. Quelqu'un appelle Sael, Noam a oublié son sucre."
-    mara agace "Okay, now it's serious. Somebody call Sael. Noam forgot his sugar."
+    # ryn fatigue "{size=-10}Laisse tomber.{/size}"
+    ryn fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:148
+translate english KD_ROUTE_J16_JULIAN_WALK_a66ab2fa:
+
+    # elen joie "Salut Noam ! Tu veux du café ?"
+    elen joie ""
 
 # game/scenario/16_0_1_1_0.rpy:149
-translate english a7a9d7dd:
+translate english KD_ROUTE_J16_JULIAN_WALK_7ce4bfcb:
 
-    # elen inquiet "Non mais sérieusement, tu vas bien ?"
-    elen inquiet "No, seriously, are you okay?"
+    # noam fatigue "Ouais, merci. Kael est pas venu ?"
+    noam fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:151
-translate english 6cbe75a7:
+translate english KD_ROUTE_J16_JULIAN_WALK_9e02aa96:
 
-    # "Je relève les yeux. Cette fois, plusieurs personnes me regardent. Pas parce que j'ai fait une entrée dramatique ou parce que quelqu'un leur a raconté quoi que ce soit. Juste parce que je suis assis devant eux depuis deux minutes sans vraiment être là."
-    "I look up. This time, several people are watching me. Not because I made a dramatic entrance or because anyone told them anything. Just because I've been sitting in front of them for two minutes without really being here."
+    # "Ryn repousse sa chaise et va déposer son assiette. Mara continue de manger sans me répondre."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:153
-translate english 02d30914:
+translate english KD_ROUTE_J16_JULIAN_WALK_efc23901:
 
-    # noam desaccord "J'ai mal dormi. C'est tout."
-    noam desaccord "I didn't sleep well. That's all."
+    # "Je prends une tasse et m'assois au bout de la table. La place à côté de moi reste libre."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:155
-translate english c46b4543:
+translate english KD_ROUTE_J16_JULIAN_WALK_917b567b:
 
-    # iris inquiet "Tu trembles un peu."
-    iris inquiet "You're shaking a little."
+    # iris inquiet "Tu prends pas de sucre aujourd'hui ?"
+    iris inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:156
+translate english KD_ROUTE_J16_JULIAN_WALK_8026dfce:
+
+    # noam hesitation "Ah... Si. J'ai oublié."
+    noam hesitation ""
 
 # game/scenario/16_0_1_1_0.rpy:157
-translate english 4ba9c071:
+translate english KD_ROUTE_J16_JULIAN_WALK_82090afe:
 
-    # noam colere "J'ai dit que ça allait."
-    noam colere "I said I'm fine."
+    # iris inquiet "Tu veux que je regarde ?"
+    iris inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:159
-translate english 6090c268:
+# game/scenario/16_0_1_1_0.rpy:158
+translate english KD_ROUTE_J16_JULIAN_WALK_68df201f:
 
-    # "Ma réponse part beaucoup plus sèchement que prévu. Iris se fige et je m'en veux immédiatement."
-    "The words come out much more sharply than I intended. Iris freezes, and I immediately feel awful."
+    # noam fatigue "C'est bon, j'ai juste mal à la tête."
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:161
-translate english 1b3be338:
+# game/scenario/16_0_1_1_0.rpy:160
+translate english KD_ROUTE_J16_JULIAN_WALK_95f4c231:
 
-    # noam culpabilite "Désolé. C'était pas contre toi."
-    noam culpabilite "Sorry. I didn't mean to snap at you."
+    # lysa blase "Laisse-le, Iris."
+    lysa blase ""
+
+# game/scenario/16_0_1_1_0.rpy:162
+translate english KD_ROUTE_J16_JULIAN_WALK_e4b153c4:
+
+    # "Je cherche le sucre, mais il est devant Mara. Elle le pousse vers Elen sans me regarder."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:163
-translate english c37b8b98:
+translate english KD_ROUTE_J16_JULIAN_WALK_d55eda37:
 
-    # iris neutre "Ouais... j'avais compris."
-    iris neutre "Yeah... I figured."
+    # elen inquiet "Euh, tiens Noam."
+    elen inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:165
-translate english 6dcccab3:
+# game/scenario/16_0_1_1_0.rpy:164
+translate english KD_ROUTE_J16_JULIAN_WALK_0c521561:
 
-    # "Elle retourne à son assiette sans insister. Les autres aussi font semblant de reprendre leur conversation, mais l'ambiance vient clairement de perdre quelque chose."
-    "She goes back to her plate without pushing. The others pretend to resume their conversation, too, but something has clearly gone out of the room."
+    # noam "Merci."
+    noam ""
+
+# game/scenario/16_0_1_1_0.rpy:166
+translate english KD_ROUTE_J16_JULIAN_WALK_6774d693:
+
+    # "J'entends Ryn revenir derrière moi."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:167
-translate english 34f25539:
+translate english KD_ROUTE_J16_JULIAN_WALK_94e4fe6c:
 
-    # nyra reflexion "Kael n'est pas venu."
-    nyra reflexion "Kael hasn't shown up."
+    # ryn agace "{size=-10}Et après ça revient comme si de rien n'était...{/size}"
+    ryn agace ""
 
 # game/scenario/16_0_1_1_0.rpy:169
-translate english a10dc993:
+translate english KD_ROUTE_J16_JULIAN_WALK_06fd6b8b:
 
-    # "Je relève la tête avant même d'avoir le temps de faire semblant que ça ne m'intéresse pas."
-    "I look up before I can even pretend I don't care."
+    # noam agace "Tu parles de moi ?"
+    noam agace ""
 
 # game/scenario/16_0_1_1_0.rpy:171
-translate english d5d5f6a6:
+translate english KD_ROUTE_J16_JULIAN_WALK_77beffbe:
 
-    # noam inquiet "Il est où ?"
-    noam inquiet "Where is he?"
+    # mara agace "T'as décidé hier que t'avais mieux à faire que voter avec nous. Fais ce que tu veux, maintenant."
+    mara agace ""
 
 # game/scenario/16_0_1_1_0.rpy:173
-translate english 24a982bf:
+translate english KD_ROUTE_J16_JULIAN_WALK_5da6285f:
 
-    # nyra neutre "Dans les dortoirs, probablement. Je l'ai croisé tôt ce matin."
-    nyra neutre "Probably in the dormitory. I ran into him early this morning."
+    # iris colere "Mara, il vient d'arriver."
+    iris colere ""
 
-# game/scenario/16_0_1_1_0.rpy:175
-translate english e2dcb771:
+# game/scenario/16_0_1_1_0.rpy:174
+translate english KD_ROUTE_J16_JULIAN_WALK_ed613c89:
 
-    # mara mefiant "Et ? Vu ta tête, y'a un 'mais'."
-    mara mefiant "And? That look on your face says there's a 'but.'"
+    # mara "Bah oui, aujourd'hui il a trouvé le temps."
+    mara ""
+
+# game/scenario/16_0_1_1_0.rpy:176
+translate english KD_ROUTE_J16_JULIAN_WALK_a5d36901:
+
+    # "Je laisse ma tasse sur la table. J'ai envie de lui répondre, mais j'ai tellement mal au crâne que je renonce."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:177
-translate english 3e1cc6c4:
+translate english KD_ROUTE_J16_JULIAN_WALK_28a449d7:
 
-    # nyra "Il m'a demandé si quelqu'un était entré dans sa chambre cette nuit. Puis il m'a demandé si j'avais vu quelqu'un toucher à ses affaires, si les caméras fonctionnaient normalement et si je savais qui avait accès aux enregistrements."
-    nyra "He asked whether anyone had entered his room last night. Then whether I'd seen anyone touch his things, whether the cameras were working properly, and whether I knew who had access to the recordings."
+    # noam fatigue "Je cherche Kael. Quelqu'un l'a vu ?"
+    noam fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:179
-translate english 61ce61b5:
+translate english KD_ROUTE_J16_JULIAN_WALK_402b45ee:
 
-    # ryn fatigue "Ça lui ressemble pas."
-    ryn fatigue "That doesn't sound like him."
+    # nyra reflexion "Je l'ai croisé tôt dans les dortoirs. Il m'a demandé si les caméras fonctionnaient et qui pouvait consulter les enregistrements. Il ne voulait pas que je l'aide."
+    nyra reflexion ""
+
+# game/scenario/16_0_1_1_0.rpy:180
+translate english KD_ROUTE_J16_JULIAN_WALK_1916b4c3:
+
+    # noam inquiet "Il t'a dit pourquoi ?"
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:181
-translate english 0b9c209c:
+translate english KD_ROUTE_J16_JULIAN_WALK_adfa61d9:
 
-    # nyra reflexion "Non."
-    nyra reflexion "No."
-
-# game/scenario/16_0_1_1_0.rpy:183
-translate english 079c1871:
-
-    # elias inquiet "Il s'est fait voler autre chose ?"
-    elias inquiet "Did someone steal something else from him?"
+    # nyra "Non. Il a fermé sa porte. Je ne vais pas la forcer."
+    nyra ""
 
 # game/scenario/16_0_1_1_0.rpy:185
-translate english d91e54c4:
+translate english KD_ROUTE_J16_JULIAN_WALK_da892f4d:
 
-    # nyra "Je ne sais pas. Il n'a pas voulu me répondre. Quand j'ai essayé de continuer la discussion, il a vérifié deux fois derrière moi avant de refermer sa porte."
-    nyra "I don't know. He wouldn't answer. When I tried to keep talking, he checked behind me twice before shutting his door."
-
-# game/scenario/16_0_1_1_0.rpy:189
-translate english 12aff9b9:
-
-    # mara mefiant "Super. Donc maintenant on a Kael qui barricade sa chambre et regarde sous les lits. Je l'ai toujours trouvée chelou, mais là de plus en plus."
-    mara mefiant "Great. So now Kael's barricading his room and checking under the beds. I always thought he was weird, but he's getting weirder by the minute."
-
-# game/scenario/16_0_1_1_0.rpy:191
-translate english 46ceef6b:
-
-    # lysa blase "Je donne encore trois jours avant qu'on commence tous à dormir avec une chaise sous la poignée."
-    lysa blase "Give it three more days before we're all sleeping with chairs wedged under our door handles."
+    # "J'essaie de me rappeler ce que j'ai fait après avoir ouvert la porte de l'Observation. Une douleur remonte derrière mes yeux."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:193
-translate english 1df2f87e:
-
-    # ryn desaccord "Si quelque chose se passe dans les dortoirs, on devrait au moins savoir quoi."
-    ryn desaccord "If something's going on in the dormitory, we should at least know what."
-
-# game/scenario/16_0_1_1_0.rpy:195
-translate english eba54ff3:
-
-    # nyra raison "Je suis d'accord. Mais il est inutile d'aller le coincer à dix devant sa porte. Dans son état, ça ne fera que renforcer ce qu'il pense déjà."
-    nyra raison "I agree. But there's no point cornering him at his door with ten people. In his current state, that would only reinforce whatever he already believes."
-
-# game/scenario/16_0_1_1_0.rpy:197
-translate english 7609c6ae:
-
-    # "Je serre les doigts autour de ma tasse."
-    "I tighten my grip on my cup."
-
-# game/scenario/16_0_1_1_0.rpy:199
-translate english b7f74b56:
-
-    # think "Il pense quoi, exactement ?"
-    think "What exactly does he believe?"
-
-# game/scenario/16_0_1_1_0.rpy:201
-translate english d8621277:
-
-    # "Une nouvelle fois, j'essaie de me rappeler ce qu'il s'est passé après l'avoir retrouvé hier. Une pression se forme derrière mes yeux, mais rien ne vient."
-    "Once again, I try to remember what happened after I found him yesterday. Pressure builds behind my eyes, but nothing comes."
-
-# game/scenario/16_0_1_1_0.rpy:203
-translate english ca60637c_1:
+translate english KD_ROUTE_J16_JULIAN_WALK_ca60637c:
 
     # elen inquiet "Noam ?"
-    elen inquiet "Noam?"
+    elen inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:205
-translate english f6c2acbf:
+# game/scenario/16_0_1_1_0.rpy:195
+translate english KD_ROUTE_J16_JULIAN_WALK_2b13c570:
 
-    # noam colere "Quoi ?"
-    noam colere "What?"
+    # noam fatigue "Ça va... Désolé."
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:207
-translate english 519e765e:
+# game/scenario/16_0_1_1_0.rpy:196
+translate english KD_ROUTE_J16_JULIAN_WALK_6476ad1b:
 
-    # elen "Rien... Tu serres ta tasse super fort."
-    elen "Nothing... You're gripping that cup really hard."
+    # "Nyra regarde sa tablette et se lève."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:209
-translate english 29444154:
+# game/scenario/16_0_1_1_0.rpy:198
+translate english KD_ROUTE_J16_JULIAN_WALK_01202660:
 
-    # "Je desserre immédiatement les doigts."
-    "I immediately loosen my fingers."
+    # nyra raison "Je vais au stockage. Goumi me donne des quantités qui ne correspondent pas à mes relevés. Noam, si tu as deux minutes, viens. J'aimerais que quelqu'un vérifie les chiffres avec moi."
+    nyra raison ""
 
-# game/scenario/16_0_1_1_0.rpy:211
-translate english 8a777570:
+# game/scenario/16_0_1_1_0.rpy:199
+translate english KD_ROUTE_J16_JULIAN_WALK_0e92f4ea:
 
-    # noam hesitation "Je suis juste fatigué."
-    noam hesitation "I'm just tired."
+    # noam hesitation "Maintenant ?"
+    noam hesitation ""
 
-# game/scenario/16_0_1_1_0.rpy:213
-translate english 594bf0ac:
+# game/scenario/16_0_1_1_0.rpy:200
+translate english KD_ROUTE_J16_JULIAN_WALK_97476073:
 
-    # mara agace "Ouais, ça on avait compris."
-    mara agace "Yeah, we got that."
+    # nyra "Quand tu veux, mais avant midi. Je serai là-bas."
+    nyra ""
 
-# game/scenario/16_0_1_1_0.rpy:215
-translate english c20289c2:
+# game/scenario/16_0_1_1_0.rpy:203
+translate english KD_ROUTE_J16_JULIAN_WALK_4a1971f9:
 
-    # noam colere "Alors arrêtez de me demander toutes les trente secondes si ça va !"
-    noam colere "Then stop asking me if I'm okay every thirty seconds!"
+    # "Elle récupère sa tasse. Je bois une dernière gorgée et me lève à mon tour."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:217
-translate english 77c0609d:
+# game/scenario/16_0_1_1_0.rpy:212
+translate english KD_ROUTE_J16_JULIAN_WALK_f6cfe35e:
 
-    # "Cette fois, le silence tombe franchement. Même Mara ne trouve rien à répondre tout de suite."
-    "This time, an uncomfortable silence really settles over the table. Even Mara has nothing to say at first."
+    # "J'ai encore mal à la tête. Je vais rentrer dans ma chambre et m'allonger un peu. Je chercherai Kael plus tard."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:219
-translate english 34230080:
+# game/scenario/16_0_1_1_0.rpy:222
+translate english KD_ROUTE_J16_JULIAN_WALK_a10576df:
 
-    # noam culpabilite "... Pardon."
-    noam culpabilite "...Sorry."
+    # kael fatigue "Noam ?"
+    kael fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:221
-translate english 429d4fca:
+# game/scenario/16_0_1_1_0.rpy:226
+translate english KD_ROUTE_J16_JULIAN_WALK_b0bb4063:
 
-    # "Je pousse ma chaise en arrière avant que quelqu'un puisse reprendre. J'ai à peine touché à mon petit-déjeuner."
-    "I push back my chair before anyone can speak. I've barely touched my breakfast."
-
-# game/scenario/16_0_1_1_0.rpy:223
-translate english 45f1c21b_1:
-
-    # iris inquiet "Tu vas où ?"
-    iris inquiet "Where are you going?"
-
-# game/scenario/16_0_1_1_0.rpy:225
-translate english a0673bd4:
-
-    # noam desaccord "Prendre l'air."
-    noam desaccord "To get some air."
+    # noam inquiet "Ah putain, enfin ! Dis-moi, je suis rentré à quelle heure hier ?"
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:227
-translate english 24e089b1:
+translate english KD_ROUTE_J16_JULIAN_WALK_c49c5637:
 
-    # lysa blase "Dans une station spatiale. Excellent plan."
-    lysa blase "On a space station. Brilliant plan."
+    # kael inquietude "Comment je suis censé savoir ça ? T'es pas rentré avec moi."
+    kael inquietude ""
 
-# game/scenario/16_0_1_1_0.rpy:229
-translate english b60e48fc:
+# game/scenario/16_0_1_1_0.rpy:228
+translate english KD_ROUTE_J16_JULIAN_WALK_d7aecb60:
 
-    # "Malgré moi, un souffle m'échappe presque comme un rire. Ça ne dure pas."
-    "Despite myself, I let out something almost like a laugh. It doesn't last."
+    # noam inquiet "Je sais pas. J'espérais que tu m'avais accompagné ou que tu m'avais vu rentrer. Ça fait depuis ce matin que j'essaie de comprendre."
+    noam inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:230
+translate english KD_ROUTE_J16_JULIAN_WALK_21e341ea:
+
+    # kael fatigue "Attends, t'as bu quelque chose hier ? T'as fait un malaise ?"
+    kael fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:231
-translate english ef904045:
+translate english KD_ROUTE_J16_JULIAN_WALK_11134d26:
 
-    # noam "Je reviens plus tard."
-    noam "I'll be back later."
+    # noam agace "J'en sais rien, justement !"
+    noam agace ""
 
 # game/scenario/16_0_1_1_0.rpy:233
-translate english ba461e11:
+translate english KD_ROUTE_J16_JULIAN_WALK_f6044f9b:
 
-    # "Je quitte la cafétéria sans expliquer davantage. Je sens les regards dans mon dos jusqu'à ce que la porte se referme."
-    "I leave the cafeteria without another word. I can feel their eyes on my back until the door closes."
+    # noam fatigue "Je me suis réveillé ce matin et je te jure que j'ai aucun souvenir d'hier après-midi. Je me souviens d'avoir ouvert la porte de l'Observation et après... rien."
+    noam fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:234
+translate english KD_ROUTE_J16_JULIAN_WALK_f38d22d9:
+
+    # "Kael me dévisage. Il ouvre la bouche, puis regarde sa tablette."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:236
+translate english KD_ROUTE_J16_JULIAN_WALK_97824b15:
+
+    # kael reflexion "Attends... Ça aurait un rapport avec ça ?"
+    kael reflexion ""
+
+# game/scenario/16_0_1_1_0.rpy:237
+translate english KD_ROUTE_J16_JULIAN_WALK_8018a2f5:
+
+    # noam inquiet "Avec quoi ?"
+    noam inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:238
+translate english KD_ROUTE_J16_JULIAN_WALK_dcbadbae:
+
+    # kael fatigue "Non, attends. Quand tu dis rien, tu parles de notre discussion ou de toute l'après-midi ?"
+    kael fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:240
+translate english KD_ROUTE_J16_JULIAN_WALK_6e7805bd:
+
+    # noam inquiet "Je me rappelle la dispute devant la cafétéria. J'ai reçu ton message et je suis parti te rejoindre. Je me rappelle même avoir posé la main sur la porte. Après, je me réveille dans mon lit."
+    noam inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:241
+translate english KD_ROUTE_J16_JULIAN_WALK_ab14af1b:
+
+    # kael reflexion "Et tu n'as pas retrouvé un message de toi, une note, n'importe quoi sur ta tablette ?"
+    kael reflexion ""
+
+# game/scenario/16_0_1_1_0.rpy:242
+translate english KD_ROUTE_J16_JULIAN_WALK_b2457246:
+
+    # noam fatigue "J'ai tout relu. Le dernier truc que j'ai reçu, c'est toi qui me demandais pourquoi j'étais en retard."
+    noam fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:243
+translate english KD_ROUTE_J16_JULIAN_WALK_7de09bf1:
+
+    # "Kael regarde de nouveau sa tablette, puis la range."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:245
-translate english ae4fbaca:
+translate english KD_ROUTE_J16_JULIAN_WALK_4e1a3fc8:
 
-    # "Je n'ai même pas décidé où aller quand une voix m'arrête derrière moi."
-    "I haven't even decided where to go when a voice stops me from behind."
+    # kael inquietude "C'est vraiment pas normal, Noam."
+    kael inquietude ""
 
-# game/scenario/16_0_1_1_0.rpy:247
-translate english 5156da57:
+# game/scenario/16_0_1_1_0.rpy:246
+translate english KD_ROUTE_J16_JULIAN_WALK_3050bb6e:
 
-    # kael fatigue "Noam."
-    kael fatigue "Noam."
+    # noam agace "Merci, j'avais remarqué."
+    noam agace ""
 
-# game/scenario/16_0_1_1_0.rpy:249
-translate english 08caced9:
+# game/scenario/16_0_1_1_0.rpy:250
+translate english KD_ROUTE_J16_JULIAN_WALK_5ce26c4e:
 
-    # "Je me retourne. Kael est à quelques mètres, seul. Il a l'air encore plus fatigué que la veille et garde sa tablette serrée contre lui comme s'il craignait qu'on puisse la lui arracher."
-    "I turn around. Kael is standing a few yards away, alone. He looks even more exhausted than yesterday and clutches his tablet to his chest as if someone's about to snatch it away."
+    # noam colere "Mais oui ! Dis-moi ce qu'on a fait ! On a regardé les caméras ?"
+    noam colere ""
+
+# game/scenario/16_0_1_1_0.rpy:251
+translate english KD_ROUTE_J16_JULIAN_WALK_d2a9d3b9:
+
+    # kael inquietude "Les enregistrements ne sont plus accessibles. J'ai essayé de les rouvrir ce matin."
+    kael inquietude ""
+
+# game/scenario/16_0_1_1_0.rpy:252
+translate english KD_ROUTE_J16_JULIAN_WALK_304cbdaa:
+
+    # noam surpris "Et ce qu'il y avait dessus ?"
+    noam surpris ""
+
+# game/scenario/16_0_1_1_0.rpy:254
+translate english KD_ROUTE_J16_JULIAN_WALK_d92d5e34:
+
+    # kael fatigue "Je vais pas te raconter ça ici."
+    kael fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:255
+translate english KD_ROUTE_J16_JULIAN_WALK_6b16c6d2:
+
+    # noam agace "Alors on va dans ma chambre. La caméra est cachée. Enfin, tu sais très bien pourquoi."
+    noam agace ""
 
 # game/scenario/16_0_1_1_0.rpy:256
-translate english 23de0575:
+translate english KD_ROUTE_J16_JULIAN_WALK_6c162486:
 
-    # noam surpris "Kael..."
-    noam surpris "Kael..."
+    # kael "Non, et elle entend quand même. C'est pas ça, le problème."
+    kael ""
 
-# game/scenario/16_0_1_1_0.rpy:258
-translate english ea003f63:
+# game/scenario/16_0_1_1_0.rpy:257
+translate english KD_ROUTE_J16_JULIAN_WALK_a8a78aad:
 
-    # "Je cherche instinctivement ce qui devrait venir après son nom. Une accusation, une question, n'importe quoi. Rien n'arrive assez clairement pour sortir."
-    "I instinctively search for whatever ought to come after his name. An accusation, a question, anything. Nothing comes clearly enough to say aloud."
+    # noam colere "Mais quel est le problème, alors ? Je t'ai fait quelque chose hier ? On s'est engueulés ?"
+    noam colere ""
+
+# game/scenario/16_0_1_1_0.rpy:259
+translate english KD_ROUTE_J16_JULIAN_WALK_90dcfd01:
+
+    # kael inquietude "Non ! Pas quand j'étais avec toi, en tout cas. Je ne sais pas ce que t'as fait ensuite."
+    kael inquietude ""
 
 # game/scenario/16_0_1_1_0.rpy:260
-translate english eafc3c29:
+translate english KD_ROUTE_J16_JULIAN_WALK_3215cb15:
 
-    # kael fatigue "Qu'est-ce que tu veux encore ?"
-    kael fatigue "What do you want now?"
+    # noam "Bon, bah raconte-moi au moins ce moment-là. Même si c'est pas important."
+    noam ""
+
+# game/scenario/16_0_1_1_0.rpy:261
+translate english KD_ROUTE_J16_JULIAN_WALK_b7e6fe44:
+
+    # kael fatigue "Tu vas me demander de te le prouver, et j'ai plus rien à te montrer. J'ai besoin de vérifier un truc avant."
+    kael fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:262
-translate english 2a6ad959:
+translate english KD_ROUTE_J16_JULIAN_WALK_f1b450da:
 
-    # "Je le fixe quelques secondes, déstabilisé par la question."
-    "I stare at him, thrown by the question."
+    # noam inquiet "C'est à ce point-là ?"
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:264
-translate english 9bb63f16:
+translate english KD_ROUTE_J16_JULIAN_WALK_9a290380:
 
-    # noam hesitation "Hein ? Je veux te parler de la vidéo."
-    noam hesitation "Huh? I want to talk about the video."
+    # "Il ne répond pas. Il jette un coup d'œil vers le croisement."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:266
-translate english 363b6c18:
+# game/scenario/16_0_1_1_0.rpy:265
+translate english KD_ROUTE_J16_JULIAN_WALK_4bb6782f:
 
-    # kael inquietude "Encore ça ?! Tu veux que je..."
-    kael inquietude "That again?! You want me to..."
+    # noam agace "Kael, je te demande pas de me trouver une explication. Je te demande ce que j'ai vu."
+    noam agace ""
 
 # game/scenario/16_0_1_1_0.rpy:268
-translate english 716a3179:
+translate english KD_ROUTE_J16_JULIAN_WALK_b870d9cb:
 
-    # noam colere "Putain mais Kael, on te voit prendre ta propre photo. Celle dont tu jurais ne pas savoir où elle était passée."
-    noam colere "For fuck's sake, Kael, we can see you taking your own photo. The one you swore you had no idea where it went."
+    # noam colere "Tu me dis qu'on a vu quelque chose, que les images ont disparu et maintenant tu refuses de m'expliquer ? Tu te rends compte de ce que tu me demandes ?!"
+    noam colere ""
+
+# game/scenario/16_0_1_1_0.rpy:269
+translate english KD_ROUTE_J16_JULIAN_WALK_c6387ed7:
+
+    # kael fatigue "Arrête de crier, s'il te plaît."
+    kael fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:270
-translate english c2cc372d:
+translate english KD_ROUTE_J16_JULIAN_WALK_8089c76f:
 
-    # kael colere "Tu crois que je le sais pas ?! Tu crois que je ne m'en rappelle pas ?!"
-    kael colere "You think I don't know that?! You think I don't remember?!"
-
-# game/scenario/16_0_1_1_0.rpy:271
-translate english 275d6a54:
-
-    # kael fatigue "Hier, j'ai quitté la salle parce que je voulais retourner fouiller ma chambre. Tu es resté devant les écrans."
-    kael fatigue "Yesterday, I left the room because I wanted to search my bedroom again. You stayed at the monitors."
-
-# game/scenario/16_0_1_1_0.rpy:272
-translate english e451ef2e:
-
-    # kael colere "J'ai tout fouillé ! TOUT ! Je ne l'ai pas retrouvé ! Où j'aurais bien pû la mettre hein ?"
-    kael colere "I searched everywhere! EVERYWHERE! I didn't find it! Where the hell could I have put it, huh?"
-
-# game/scenario/16_0_1_1_0.rpy:273
-translate english 478b0f33:
-
-    # kael triste "J'y ai passé toute la soirée..."
-    kael triste "I spent the whole evening looking..."
-
-# game/scenario/16_0_1_1_0.rpy:275
-translate english fd4f4ce2:
-
-    # "Je secoue immédiatement la tête."
-    "I immediately shake my head."
+    # think "Il sait quelque chose. Pourquoi il veut pas me le dire ?"
+    think ""
 
 # game/scenario/16_0_1_1_0.rpy:277
-translate english 41085515:
+translate english KD_ROUTE_J16_JULIAN_WALK_5742cbbe:
 
-    # noam desaccord "Quoi ? Tu y as passé toute la soirée. Mais... On était ensemble hier soir !"
-    noam desaccord "What? You spent the whole evening there? But... we were together last night!"
+    # kael colere "Le vote d'hier a été adopté ! Tu n'étais pas là, mais les accès ont changé. J'ai trouvé des trucs dans les Archives que je pouvais pas consulter avant. Ça ne prouve pas ce qui t'est arrivé, mais arrête de dire qu'on n'a aucune piste."
+    kael colere ""
 
-# game/scenario/16_0_1_1_0.rpy:279
-translate english c4a915f6:
+# game/scenario/16_0_1_1_0.rpy:278
+translate english KD_ROUTE_J16_JULIAN_WALK_34e0a9a3:
 
-    # "Kael blanchit à vue d'oeil."
-    "Kael goes visibly pale."
+    # noam surpris "Quoi ?"
+    noam surpris ""
+
+# game/scenario/16_0_1_1_0.rpy:280
+translate english KD_ROUTE_J16_JULIAN_WALK_8f95fff1:
+
+    # kael fatigue "Ton dossier médical. Va le lire. Je suis allé voir le mien ce matin et il y a une référence bizarre. Je veux savoir si tu as la même."
+    kael fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:281
-translate english 1b45ad84:
+translate english KD_ROUTE_J16_JULIAN_WALK_fbdb5529:
 
-    # kael "Qu'est-ce que tu racconte ? J'ai fouillé ma chambre toute la soirée, je ne t'ai pas vu après avoir quitté la salle d'observation."
-    kael "What are you talking about? I searched my room all evening. I didn't see you after I left the observation room."
+    # noam inquiet "Pourquoi tu me parles d'un dossier médical ? Ça a un rapport avec ce qu'on a regardé hier ?"
+    noam inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:282
+translate english KD_ROUTE_J16_JULIAN_WALK_7339006f:
+
+    # kael reflexion "Je ne sais pas. J'ai cherché le code dans les archives informatiques et je tombe sur rien. C'est peut-être une vieille référence, mais si tu l'as aussi, ça vaut le coup de chercher."
+    kael reflexion ""
 
 # game/scenario/16_0_1_1_0.rpy:283
-translate english 3f875556:
+translate english KD_ROUTE_J16_JULIAN_WALK_ad55bb0d:
 
-    # noam colere "Pourquoi tu le nies ?!"
-    noam colere "Why are you denying it?!"
+    # noam fatigue "Tu pouvais pas commencer par ça ?"
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:285
-translate english be42555f:
+# game/scenario/16_0_1_1_0.rpy:284
+translate english KD_ROUTE_J16_JULIAN_WALK_1250f4b8:
 
-    # kael fatigue "Où ?"
-    kael fatigue "Where?"
+    # kael fatigue "Je pensais que tu te souvenais de la veille ! Je voulais justement te parler de ce que j'avais trouvé ce matin."
+    kael fatigue ""
+
+# game/scenario/16_0_1_1_0.rpy:286
+translate english KD_ROUTE_J16_JULIAN_WALK_aeec2bc8:
+
+    # noam inquiet "Et si j'ai rien ?"
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:287
-translate english 690f5f6a:
+translate english KD_ROUTE_J16_JULIAN_WALK_336b50b4:
 
-    # "La question me coupe net. Je sais que je l'ai trouvé. Je pourrais le jurer. Pourtant, dès que j'essaie de replacer un mur, une porte ou même sa position dans le couloir, tout se dérobe."
-    "The question stops me cold. I know I found him. I'd swear to it. But whenever I try to picture a wall, a door, even where he stood in the corridor, it all slips away."
+    # kael "Alors on cherchera autre chose. Mais regarde avant de revenir me voir. Je veux pas te mettre une idée en tête et que tu te mettes à chercher uniquement ce qui m'arrange."
+    kael ""
+
+# game/scenario/16_0_1_1_0.rpy:288
+translate english KD_ROUTE_J16_JULIAN_WALK_50e967a7:
+
+    # noam "Tu sais que ça me rassure absolument pas, ce que tu racontes."
+    noam ""
 
 # game/scenario/16_0_1_1_0.rpy:289
-translate english 4e9720d1:
+translate english KD_ROUTE_J16_JULIAN_WALK_4b54a64f:
 
-    # kael inquietude "Où est-ce que tu m'as vu, Noam ?"
-    kael inquietude "Where did you see me, Noam?"
+    # kael fatigue "Moi non plus."
+    kael fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:291
-translate english a234228f:
+translate english KD_ROUTE_J16_JULIAN_WALK_39ce5033:
 
-    # noam colere "J'en sais rien ! C'était... C'était dans le couloir je crois !"
-    noam colere "I don't know! It was... I think it was in the corridor!"
+    # noam fatigue "Kael... C'est toi qui m'as ramené dans ma chambre ?"
+    noam fatigue ""
 
 # game/scenario/16_0_1_1_0.rpy:293
-translate english 6df10b55:
+translate english KD_ROUTE_J16_JULIAN_WALK_2b144637:
 
-    # "Ma voix résonne dans le couloir. Kael jette immédiatement un regard vers les caméras au-dessus de nous, puis fait un pas plus près."
-    "My voice echoes down the corridor. Kael immediately glances at the cameras above us, then steps closer."
+    # kael "Non. Quand je suis parti de l'Observation, t'étais encore devant le terminal."
+    kael ""
+
+# game/scenario/16_0_1_1_0.rpy:294
+translate english KD_ROUTE_J16_JULIAN_WALK_fa7b1a20:
+
+    # noam inquiet "Et j'avais l'air normal quand tu m'as laissé ?"
+    noam inquiet ""
 
 # game/scenario/16_0_1_1_0.rpy:295
-translate english 2eacfcc3:
+translate english KD_ROUTE_J16_JULIAN_WALK_adacd53d:
 
-    # kael fatigue "Baisse d'un ton."
-    kael fatigue "Keep your voice down."
+    # kael reflexion "T'étais encore en train de chercher dans les archives. Tu m'as même pas demandé de t'attendre."
+    kael reflexion ""
 
 # game/scenario/16_0_1_1_0.rpy:297
-translate english f160e078:
+translate english KD_ROUTE_J16_JULIAN_WALK_abbab31e:
 
-    # noam colere "Me demande pas de baisser d'un ton alors que tu viens de me dire que tu ne m'as pas vu alors qu'on s'est reparlé hier soir !"
-    noam colere "Don't tell me to keep my voice down when you're saying you never saw me, even though we spoke again last night!"
+    # "J'essaie de me représenter la scène, mais je n'arrive pas à retrouver le moindre souvenir."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:298
-translate english 4a392733:
+translate english KD_ROUTE_J16_JULIAN_WALK_3b1bcd03:
 
-    # noam triste "Putain, ça colle pas !"
-    noam triste "Fuck, none of this adds up!"
+    # noam fatigue "D'accord. Je vais aller voir."
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:300
-translate english a7d826dd:
+# game/scenario/16_0_1_1_0.rpy:299
+translate english KD_ROUTE_J16_JULIAN_WALK_82350500:
 
-    # kael triste "Je te dis seulement ce dont je me rappelle."
-    kael triste "I'm only telling you what I remember."
+    # kael "Fais attention à toi, quand même."
+    kael ""
 
 # game/scenario/16_0_1_1_0.rpy:302
-translate english 23f6ddfe:
+translate english KD_ROUTE_J16_JULIAN_WALK_b469ce9f:
 
-    # noam colere "J'ai regardé l'enregistrement de ma chambre. Tu étais dessus Kael, c'est toi qui a pris le dessin de Juliette !"
-    noam colere "I watched the footage from my room. You were on it, Kael. You're the one who took Juliette's drawing!"
-
-# game/scenario/16_0_1_1_0.rpy:303
-translate english 41a98eca:
-
-    # noam reflechit "Je me rappelle être sorti pour te chercher. Je me rappelle t'avoir trouvé..."
-    noam reflechit "I remember leaving to look for you. I remember finding you..."
-
-# game/scenario/16_0_1_1_0.rpy:305
-translate english c702d6f1:
-
-    # "Je m'arrête. Les derniers mots ont plus de mal à sortir."
-    "I stop. The last words are harder to get out."
-
-# game/scenario/16_0_1_1_0.rpy:307
-translate english 129bc760:
-
-    # noam inquiet "Et après... Plus rien, je n'ai plus aucun souvenir de ce qu'il s'est passé après ça !"
-    noam inquiet "And after that... nothing. I can't remember a single thing that happened after that!"
-
-# game/scenario/16_0_1_1_0.rpy:309
-translate english 8ca30180:
-
-    # "Le silence change immédiatement entre nous. Kael ne semble pas soulagé. Au contraire, il recule légèrement et son regard devient plus méfiant."
-    "The silence between us changes immediately. Kael doesn't look relieved. Quite the opposite: he takes a small step back, growing more suspicious."
-
-# game/scenario/16_0_1_1_0.rpy:311
-translate english ecba813f:
-
-    # kael fatigue "Rien du tout ?"
-    kael fatigue "Nothing at all?"
-
-# game/scenario/16_0_1_1_0.rpy:313
-translate english 61d8a290:
-
-    # noam desaccord "Je me suis réveillé ce matin dans ma chambre. Je sais même pas comment je suis rentré."
-    noam desaccord "I woke up in my room this morning. I don't even know how I got back."
-
-# game/scenario/16_0_1_1_0.rpy:315
-translate english 50540f0d:
-
-    # kael fatigue "On ne sait même pas ce qui s'est passé. Et vu ce qu'on a découvert hier... Tu avais raison, vaut mieux pas en parler aux autres."
-    kael fatigue "We don't even know what happened. And after what we found yesterday... you were right. Better not tell the others."
-
-# game/scenario/16_0_1_1_0.rpy:317
-translate english e6411be8:
-
-    # noam desaccord "Quel rapport avec les autres ?"
-    noam desaccord "What does that have to do with the others?"
+    # "Il s'éloigne vers les chambres. Je le laisse partir, même si j'ai toujours envie de le rattraper."
+    ""
 
 # game/scenario/16_0_1_1_0.rpy:319
-translate english 7ee47e52:
-
-    # kael "Donc on me voit prendre la photo de ma sœur. Je m'en souviens pas. Et après, on me voit entrer chez toi pour prendre ton dessin. C'est ça ?"
-    kael "So the footage shows me taking my sister's picture. I don't remember doing it. And then it shows me going into your room to take your drawing. Is that right?"
-
-# game/scenario/16_0_1_1_0.rpy:320
-translate english 6d43482d:
-
-    # kael triste "Pour l'instant, je me méfie de tout."
-    kael triste "For now, I don't trust anything."
-
-# game/scenario/16_0_1_1_0.rpy:322
-translate english 16b42cd0:
-
-    # noam surpris "Hein ? De moi ?!"
-    noam surpris "What? You don't trust me?!"
-
-# game/scenario/16_0_1_1_0.rpy:324
-translate english b8f69e80:
-
-    # kael fatigue "Tu viens de m'apprendre que tu as passé une partie de la soirée à me chercher et que tu ne te rappelles plus de ce qui s'est passé après m'avoir trouvé. Tu veux vraiment que je fasse comme si ça ne me posait aucune question ?"
-    kael fatigue "You just told me you spent part of the evening looking for me and can't remember what happened after you found me. Do you really expect me to act like that doesn't raise questions?"
-
-# game/scenario/16_0_1_1_0.rpy:325
-translate english c5d0243d:
-
-    # kael reflexion "Ou du moins, de notre mémoire. Avec ce qu'on a vu hier, je ne fais plus confiance à mes souvenirs."
-    kael reflexion "Or at least, I don't trust our memories. After what we saw yesterday, I can't trust my own."
-
-# game/scenario/16_0_1_1_0.rpy:327
-translate english ce57bb59:
-
-    # "La remarque me met en colère, surtout parce que je n'arrive pas à lui répondre honnêtement."
-    "His remark makes me angry, mostly because I can't give him an honest answer."
-
-# game/scenario/16_0_1_1_0.rpy:329
-translate english 5f409ff5:
-
-    # kael fatigue "Je ne t'accuse pas. J'essaie de te faire comprendre le problème. Hier encore, moi non plus je ne pensais pas avoir fait quoi que ce soit."
-    kael fatigue "I'm not accusing you. I'm trying to make you understand the problem. Until yesterday, I didn't think I'd done anything either."
-
-# game/scenario/16_0_1_1_0.rpy:330
-translate english 6d7f0d32:
-
-    # kael "Et... Disons que j'ai mes raisons de croire qu'il y a un problème bien plus grave."
-    kael "And... let's just say I have reasons to believe there's a much bigger problem."
-
-# game/scenario/16_0_1_1_0.rpy:332
-translate english b944c3cc:
-
-    # noam "Quoi encore ?"
-    noam "What now?"
-
-# game/scenario/16_0_1_1_0.rpy:334
-translate english 21996c03:
-
-    # kael "Le vote d'hier a été validé, beaucoup plus d'informations sont accessibles. Pas tout, mais suffisamment pour consulter certaines données qui nous concernent directement."
-    kael "Yesterday's vote passed, so a lot more information is available. Not everything, but enough to access certain records about us."
-
-# game/scenario/16_0_1_1_0.rpy:336
-translate english e7ab9dad:
-
-    # "Je le regarde, je ne comprends pas où il veut en venir."
-    "I stare at him, unable to see where he's going with this."
-
-# game/scenario/16_0_1_1_0.rpy:338
-translate english a78bd1f1:
-
-    # kael fatigue "Je te conseille d'aller consulter ton dossier médical. Je..."
-    kael fatigue "You should look at your medical file. I..."
-
-# game/scenario/16_0_1_1_0.rpy:340
-translate english 1d0a47bd:
-
-    # noam surpris "Depuis quand j'ai un dossier médical ici ?!"
-    noam surpris "Since when do I have a medical file here?!"
-
-# game/scenario/16_0_1_1_0.rpy:342
-translate english c6b5c533:
-
-    # kael "Aucune idée, depuis qu'on est arrivés, j'imagine. J'ai vu qu'il était accessible en fouillant dans la salle des archives, alors... J'ai regardé."
-    kael "No idea. Since we arrived, I guess. I noticed it was accessible when I was looking through the archives, so... I checked."
-
-# game/scenario/16_0_1_1_0.rpy:344
-translate english dbde785a:
-
-    # "Il hésite à continuer. Son regard repart vers la caméra, puis revient sur moi."
-    "He hesitates. His gaze drifts to the camera again before returning to me."
-
-# game/scenario/16_0_1_1_0.rpy:346
-translate english bf7cd40a:
-
-    # kael fatigue "Il y a une mention que je ne comprends pas. Mais ça ne sert à rien de trop t'en dire. Va voir par toi-même."
-    kael fatigue "There's something in there I don't understand. But there's no point telling you too much. Go see it for yourself."
-
-# game/scenario/16_0_1_1_0.rpy:347
-translate english 200ba605:
-
-    # kael fatigue "Je suis sérieux. Je veux pas te souffler ce que j'ai lu avant que tu regardes toi-même. Si tu trouves rien, tant mieux. Si tu trouves la même chose... Alors c'est sans doute plus grave que ce qu'on imagine."
-    kael fatigue "I'm serious. I don't want to put ideas in your head before you've seen what I found. If you find nothing, great. If you find the same thing... then it's probably worse than we think."
-
-# game/scenario/16_0_1_1_0.rpy:349
-translate english 1b146dc4:
-
-    # "Je n'aime pas la manière dont il dit ça. Encore moins la peur qu'il essaie visiblement de cacher derrière son calme."
-    "I don't like the way he says that. I like the fear he's clearly trying to hide behind his calm even less."
-
-# game/scenario/16_0_1_1_0.rpy:351
-translate english d979615b:
-
-    # noam inquiet "Et tu comptes faire quoi, toi ?"
-    noam inquiet "And what are you going to do?"
-
-# game/scenario/16_0_1_1_0.rpy:353
-translate english c2688621:
-
-    # kael "Retourner dans ma chambre. J'ai vraiment envie de croiser personne."
-    kael "Go back to my room. I really don't want to see anyone."
-
-# game/scenario/16_0_1_1_0.rpy:355
-translate english 78c92443:
-
-    # noam desaccord "Nyra nous a dit que tu agissais bizarrement."
-    noam desaccord "Nyra said you've been acting strange."
-
-# game/scenario/16_0_1_1_0.rpy:357
-translate english f1486f6a:
-
-    # kael "Parce que tu crois que je peux faire comme si de rien n'était après avoir vu la vidéo d'hier ?!"
-    kael "You think I can just pretend nothing happened after watching yesterday's footage?!"
-
-# game/scenario/16_0_1_1_0.rpy:358
-translate english fd74f3e2:
-
-    # kael colere "C'est impossible. J'ai trop de questions en tête et aucune réponse !"
-    kael colere "I can't. I've got too many questions and not a single answer!"
-
-# game/scenario/16_0_1_1_0.rpy:360
-translate english e171db99:
-
-    # "Il me contourne sans attendre de réponse."
-    "He walks around me without waiting for a reply."
-
-# game/scenario/16_0_1_1_0.rpy:362
-translate english 3bc1bb05:
-
-    # noam "Kael. Attends."
-    noam "Kael. Wait."
-
-# game/scenario/16_0_1_1_0.rpy:364
-translate english e590d7c0:
-
-    # "Il s'arrête sans se retourner."
-    "He stops without turning around."
-
-# game/scenario/16_0_1_1_0.rpy:366
-translate english bd0d5f7b:
-
-    # noam hesitation "Hier... tu es sûr que je ne suis jamais venu te parler ?"
-    noam hesitation "Last night... are you sure I never came to talk to you?"
-
-# game/scenario/16_0_1_1_0.rpy:368
-translate english 6931646c:
-
-    # kael fatigue "Si j'en crois mes souvenirs, je suis sûr. Mais je ne les crois plus, alors je ne sais pas."
-    kael fatigue "According to my memories, yes. But I don't trust them anymore, so I don't know."
-
-# game/scenario/16_0_1_1_0.rpy:370
-translate english edebbc37:
-
-    # "Il repart vers les dortoirs. Je le regarde s'éloigner jusqu'à ce qu'il disparaisse au prochain croisement."
-    "He heads back toward the dormitory. I watch until he disappears around the next corner."
-
-# game/scenario/16_0_1_1_0.rpy:372
-translate english 809b13c5:
-
-    # think "Mon dossier médical, il est dans la salle des archives, c'est ça ?"
-    think "My medical file... that's in the archives, right?"
-
-# game/scenario/16_0_1_1_0.rpy:373
-translate english 2d983871:
-
-    # "Je n'ai aucune envie d'aller fouiller là-dedans. Ce qui suffit largement à me convaincre que je dois le faire."
-    "I have absolutely no desire to go digging through that. Which is reason enough to know I have to."
-
-# game/scenario/16_0_1_1_0.rpy:392
-translate english dea5f869:
+translate english KD_ROUTE_J16_JULIAN_WALK_dea5f869:
 
     # "Les Archives sont presque vides à cette heure-ci. Je croise seulement deux terminaux allumés au fond de la salle et personne devant les rayonnages principaux."
-    "The archives are nearly empty at this hour. There are just two terminals glowing at the far end of the room, and nobody by the main shelves."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:393
-translate english ca0a9f62:
+# game/scenario/16_0_1_1_0.rpy:321
+translate english KD_ROUTE_J16_JULIAN_WALK_ca0a9f62:
 
     # "Je m'installe devant un écran et passe mon badge."
-    "I sit down at a screen and scan my badge."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:397
-translate english 21bf3fc0:
+# game/scenario/16_0_1_1_0.rpy:325
+translate english KD_ROUTE_J16_JULIAN_WALK_21bf3fc0:
 
     # "Je dois fouiller quelques menus avant de trouver la partie médicale. Visiblement, l'accès semble récent."
-    "I have to dig through several menus to find the medical section. Apparently, access was granted only recently."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:399
-translate english 55ba986a:
+# game/scenario/16_0_1_1_0.rpy:327
+translate english KD_ROUTE_J16_JULIAN_WALK_55ba986a:
 
     # noam reflexion "Donc Kael disait vrai..."
-    noam reflexion "So Kael was telling the truth..."
+    noam reflexion ""
 
-# game/scenario/16_0_1_1_0.rpy:401
-translate english 69a49f2f:
+# game/scenario/16_0_1_1_0.rpy:329
+translate english KD_ROUTE_J16_JULIAN_WALK_69a49f2f:
 
     # "Je sélectionne mon nom."
-    "I select my name."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:402
-translate english bfaff45d:
+# game/scenario/16_0_1_1_0.rpy:330
+translate english KD_ROUTE_J16_JULIAN_WALK_bfaff45d:
 
     # "Le dossier est beaucoup plus banal que ce que j'imaginais. Groupe sanguin, allergies, examens à l'arrivée, anciennes blessures, passages à l'infirmerie... Je descends rapidement jusqu'aux dernières lignes."
-    "The file is far more ordinary than I expected. Blood type, allergies, admission examinations, old injuries, infirmary visits... I scroll quickly to the last few entries."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:403
-translate english 212b83b3:
+# game/scenario/16_0_1_1_0.rpy:331
+translate english KD_ROUTE_J16_JULIAN_WALK_212b83b3:
 
     # "Une référence que je ne connais pas apparaît entre deux entrées."
-    "An unfamiliar reference appears between two records."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:405
-translate english 87a654a2:
+# game/scenario/16_0_1_1_0.rpy:334
+translate english KD_ROUTE_J16_JULIAN_WALK_87a654a2:
 
     # noam inquiet "M16... ?"
-    noam inquiet "M16...?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:407
-translate english c4fbc563:
+# game/scenario/16_0_1_1_0.rpy:337
+translate english KD_ROUTE_J16_JULIAN_WALK_c86924ef:
 
-    # "Je clique dessus. Rien ne s'ouvre. Pas de description, pas de date détaillée, pas de compte rendu. Juste ce code posé là comme s'il était censé suffire."
-    "I click on it. Nothing opens. No description, no detailed date, no report. Just that code sitting there as if it ought to explain itself."
+    # "Je clique dessus. Rien ne s'ouvre. Pas de description ni de compte rendu. En revanche, deux dates figurent dans l'historique : jour dix et jour quinze."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:409
-translate english f4b898c0:
+# game/scenario/16_0_1_1_0.rpy:338
+translate english KD_ROUTE_J16_JULIAN_WALK_160cba05:
+
+    # "Je vérifie la première. C'est le jour où j'ai fait mon malaise. Je ne me souviens pas d'avoir passé d'examen ce jour-là."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:339
+translate english KD_ROUTE_J16_JULIAN_WALK_4340c875:
+
+    # "Je repense aux vitamines que Sael m'a données au douzième jour, avant le vote. J'ai commencé à perdre les pédales peu après, mais la première date du dossier est encore plus ancienne. Ça n'explique rien."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:341
+translate english KD_ROUTE_J16_JULIAN_WALK_f4b898c0:
 
     # noam desaccord "Évidemment."
-    noam desaccord "Of course."
+    noam desaccord ""
 
-# game/scenario/16_0_1_1_0.rpy:411
-translate english 00f3c1c9:
+# game/scenario/16_0_1_1_0.rpy:344
+translate english KD_ROUTE_J16_JULIAN_WALK_00f3c1c9:
 
     # "J'essaie une recherche interne. Aucun résultat. Une seconde. Toujours rien."
-    "I try an internal search. No results. I try again. Still nothing."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:412
-translate english 002b5a98:
+# game/scenario/16_0_1_1_0.rpy:346
+translate english KD_ROUTE_J16_JULIAN_WALK_002b5a98:
 
     # "Un bruit de pages qu'on tourne me fait lever la tête. Cette fois, ce n'est pas un terminal. Quelqu'un fouille réellement dans les rayonnages derrière moi."
-    "The sound of turning pages makes me look up. This time it's not a terminal. Someone is actually searching through the shelves behind me."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:414
-translate english 0cc8a6d5:
+# game/scenario/16_0_1_1_0.rpy:348
+translate english KD_ROUTE_J16_JULIAN_WALK_0cc8a6d5:
 
     # noam inquiet "Tomas ? C'est toi ?"
-    noam inquiet "Tomas? Is that you?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:416
-translate english 3d238ea3:
+# game/scenario/16_0_1_1_0.rpy:350
+translate english KD_ROUTE_J16_JULIAN_WALK_3d238ea3:
 
     # sael neutre "Non, désolée de te décevoir."
-    sael neutre "No, sorry to disappoint."
+    sael neutre ""
 
-# game/scenario/16_0_1_1_0.rpy:418
-translate english 0a3d691f:
+# game/scenario/16_0_1_1_0.rpy:353
+translate english KD_ROUTE_J16_JULIAN_WALK_0a3d691f:
 
     # "Sael apparaît au bout de l'allée avec trois ouvrages coincés sous le bras. Elle pose le premier sur une table, l'ouvre presque au milieu et recommence à parcourir l'index."
-    "Sael appears at the end of the aisle with three books tucked under one arm. She sets the first on a table, opens it halfway through, and starts scanning the index again."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:425
-translate english f9b1615f:
+# game/scenario/16_0_1_1_0.rpy:363
+translate english KD_ROUTE_J16_JULIAN_WALK_15e38786:
 
-    # noam surpris "Qu'est-ce que tu fais ici à cette heure-là ?"
-    noam surpris "What are you doing here at this hour?"
+    # noam surpris "Tu comptes lire tout ça aujourd'hui ?"
+    noam surpris ""
 
-# game/scenario/16_0_1_1_0.rpy:427
-translate english 86d2d2f6:
+# game/scenario/16_0_1_1_0.rpy:364
+translate english KD_ROUTE_J16_JULIAN_WALK_e5724857:
 
-    # sael reflechit "Je cherche une référence."
-    sael reflechit "Looking for a reference."
+    # sael reflechit "J'espère bien que non. J'en ai déjà parcouru deux autres et je commence à en avoir marre."
+    sael reflechit ""
 
-# game/scenario/16_0_1_1_0.rpy:431
-translate english 2f57367c:
+# game/scenario/16_0_1_1_0.rpy:365
+translate english KD_ROUTE_J16_JULIAN_WALK_7861d4ff:
 
-    # "Elle ne répond pas tout de suite. Son doigt descend le long d'une colonne, s'arrête, puis repart sur la page suivante."
-    "She doesn't answer immediately. Her finger moves down a column, stops, then moves on to the next page."
+    # noam "Tu cherches quoi ?"
+    noam ""
 
-# game/scenario/16_0_1_1_0.rpy:433
-translate english 48397fd0:
+# game/scenario/16_0_1_1_0.rpy:366
+translate english KD_ROUTE_J16_JULIAN_WALK_e4eff170:
 
-    # sael "M16."
-    sael "M16."
+    # "Elle garde un doigt entre deux pages."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:435
-translate english 79cf14d2:
+# game/scenario/16_0_1_1_0.rpy:368
+translate english KD_ROUTE_J16_JULIAN_WALK_0c6f71b6:
 
-    # "Je tourne immédiatement la tête vers mon écran."
-    "I whip my head toward my screen."
+    # sael "Une référence. M16."
+    sael ""
 
-# game/scenario/16_0_1_1_0.rpy:437
-translate english f9619be6:
+# game/scenario/16_0_1_1_0.rpy:369
+translate english KD_ROUTE_J16_JULIAN_WALK_edb5ee88:
 
-    # noam inquiet "Où as-tu entendu parler de ce truc ?"
-    noam inquiet "Where did you hear about that?"
+    # "Je tourne la tête vers le terminal."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:439
-translate english 703062b5:
+# game/scenario/16_0_1_1_0.rpy:371
+translate english KD_ROUTE_J16_JULIAN_WALK_24fe3273:
 
-    # "Sael relève enfin les yeux vers moi."
-    "Sael finally looks up at me."
+    # noam inquiet "Attends, M16 ?! C'est dans ton dossier aussi ?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:441
-translate english 53d77e03:
+# game/scenario/16_0_1_1_0.rpy:372
+translate english KD_ROUTE_J16_JULIAN_WALK_5820ed2f:
 
-    # sael mefiant "Pourquoi, tu sais ce que c'est ?"
-    sael mefiant "Why? Do you know what it is?"
+    # sael mefiant "Aussi ? Montre-moi."
+    sael mefiant ""
 
-# game/scenario/16_0_1_1_0.rpy:443
-translate english 947a7c97:
+# game/scenario/16_0_1_1_0.rpy:373
+translate english KD_ROUTE_J16_JULIAN_WALK_02dbef2e:
 
-    # noam "Non, je viens de le trouver dans mon dossier médical."
-    noam "No. I just found it in my medical file."
+    # "Je lui fais une place devant l'écran."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:445
-translate english f8246646:
+# game/scenario/16_0_1_1_0.rpy:375
+translate english KD_ROUTE_J16_JULIAN_WALK_71890414:
 
-    # "Son expression change à peine, mais elle referme lentement le livre qu'elle tenait."
-    "Her expression barely changes, but she slowly closes the book she was holding."
+    # sael reflechit "Ah oui, c'est exactement la même chose. Par contre, je n'ai pas deux dates dans le mien."
+    sael reflechit ""
 
-# game/scenario/16_0_1_1_0.rpy:447
-translate english eacdbd02:
+# game/scenario/16_0_1_1_0.rpy:376
+translate english KD_ROUTE_J16_JULIAN_WALK_ddee70ab:
 
-    # sael neutre "Moi aussi."
-    sael neutre "Me too."
+    # noam "Tu sais depuis quand on a accès à tout ça ?"
+    noam ""
 
-# game/scenario/16_0_1_1_0.rpy:449
-translate english 36883386:
+# game/scenario/16_0_1_1_0.rpy:377
+translate english KD_ROUTE_J16_JULIAN_WALK_0e7b28e6:
 
-    # noam "Hein ? Depuis quand tu sais qu'on peut les consulter ?"
-    noam "Huh? Since when did you know we could access them?"
+    # sael raison "Ce matin, j'ai cherché une ancienne fiche de soins. Le menu était nouveau, alors j'ai regardé mon dossier. J'ai essayé de retrouver cette référence sur les terminaux, puis j'ai demandé à Goumi s'il connaissait le code."
+    sael raison ""
 
-# game/scenario/16_0_1_1_0.rpy:451
-translate english f8f833e2:
+# game/scenario/16_0_1_1_0.rpy:378
+translate english KD_ROUTE_J16_JULIAN_WALK_fe3e6487:
 
-    # sael raison "Depuis ce matin. Je cherchais une ancienne fiche de soins dans le système. Le menu n'était pas là avant alors j'ai cliqué par curiosité."
-    sael raison "Since this morning. I was looking for an old treatment record in the system. That menu wasn't there before, so I clicked on it out of curiosity."
+    # noam "Et ?"
+    noam ""
 
-# game/scenario/16_0_1_1_0.rpy:452
-translate english 1e64d3e1:
+# game/scenario/16_0_1_1_0.rpy:379
+translate english KD_ROUTE_J16_JULIAN_WALK_99393be3:
 
-    # sael mefiant "J'essaye de trouver à quoi ça correspond depuis ce matin. Y'a rien sur internet, alors je regarde dans les archives papiers."
-    sael mefiant "I've been trying to figure out what it means all morning. There's nothing online, so I'm checking the paper archives."
+    # sael agace "Il m'a expliqué comment prendre rendez-vous à l'infirmerie. Je lui ai posé la question trois fois, de trois façons différentes."
+    sael agace ""
 
-# game/scenario/16_0_1_1_0.rpy:453
-translate english f9721304:
+# game/scenario/16_0_1_1_0.rpy:380
+translate english KD_ROUTE_J16_JULIAN_WALK_d3887b53:
 
-    # sael reflechit "Je me suis dis que ça devait avoir un lien avec le médical, alors j'ai été cherché quelques bouquants dans l'infirmerie directement."
-    sael reflechit "I figured it had to be medical, so I went and grabbed a few books straight from the infirmary."
+    # noam fatigue "Ah, super."
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:455
-translate english 1b92f7d2:
+# game/scenario/16_0_1_1_0.rpy:381
+translate english KD_ROUTE_J16_JULIAN_WALK_e1ec1017:
 
-    # "Elle prend le deuxième ouvrage, beaucoup plus épais, et l'ouvre à une série d'abréviations médicales."
-    "She picks up the second book, much thicker than the first, and opens it to a list of medical abbreviations."
+    # sael "Du coup j'ai pris quelques bouquins à l'infirmerie. Il y a des listes de protocoles à la fin, mais elles ne sont même pas classées dans le même ordre d'un livre à l'autre."
+    sael ""
 
-# game/scenario/16_0_1_1_0.rpy:457
-translate english 5ab72d3a:
+# game/scenario/16_0_1_1_0.rpy:383
+translate english KD_ROUTE_J16_JULIAN_WALK_bad5f841:
 
-    # sael "Les vieux protocoles ont parfois été archivés sur papier. Les systèmes changent. Les livres restent."
-    sael "Older protocols were sometimes archived on paper. Systems change. Books stay."
+    # "Elle me tend le plus épais des ouvrages."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:459
-translate english 7dff15e5:
+# game/scenario/16_0_1_1_0.rpy:384
+translate english KD_ROUTE_J16_JULIAN_WALK_237a0820:
 
-    # noam "Et tu penses que l'abréviation est là-dedans ?"
-    noam "And you think the abbreviation is in there?"
+    # sael neutre "Tiens, regarde dans celui-là. Moi je termine le mien."
+    sael neutre ""
 
-# game/scenario/16_0_1_1_0.rpy:461
-translate english f4fb6c37:
+# game/scenario/16_0_1_1_0.rpy:385
+translate english KD_ROUTE_J16_JULIAN_WALK_672917e5:
 
-    # sael "Elle doit bien être quelque part. On ne note pas un truc dans un dossier médical sans pouvoir retrouver ce que c'est."
-    sael "It has to be somewhere. You don't put something in a medical file without keeping a way to find out what it means."
+    # noam inquiet "Kael m'a envoyé ici. Il a trouvé un truc étrange dans son dossier ce matin."
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:463
-translate english 970d9023:
+# game/scenario/16_0_1_1_0.rpy:386
+translate english KD_ROUTE_J16_JULIAN_WALK_ad98fbb2:
 
-    # "Je m'approche de la table. Pour la première fois depuis mon réveil, ma frustration laisse place à quelque chose de plus froid."
-    "I move closer to the table. For the first time since I woke up, my frustration gives way to something colder."
+    # sael reflechit "M16 ?"
+    sael reflechit ""
 
-# game/scenario/16_0_1_1_0.rpy:465
-translate english 4c456ce7:
+# game/scenario/16_0_1_1_0.rpy:387
+translate english KD_ROUTE_J16_JULIAN_WALK_8db03253:
 
-    # noam inquiet "En tout cas on est plusieurs à l'avoir. Donc ça doit être un point commune. Kael aussi l'a sans doute."
-    noam inquiet "At least we're not the only ones who have it. There must be something we have in common. Kael probably has it too."
+    # noam "Il ne m'a pas donné la référence. Il voulait que je regarde par moi-même."
+    noam ""
 
-# game/scenario/16_0_1_1_0.rpy:467
-translate english 4953fdf4:
+# game/scenario/16_0_1_1_0.rpy:388
+translate english KD_ROUTE_J16_JULIAN_WALK_23a167fb:
 
-    # "Sael s'arrête une fraction de seconde."
-    "Sael pauses for a fraction of a second."
+    # sael mefiant "Donc on ne sait pas si c'est la même chose. Tu lui demanderas quand tu le reverras."
+    sael mefiant ""
 
-# game/scenario/16_0_1_1_0.rpy:469
-translate english e9f13036:
+# game/scenario/16_0_1_1_0.rpy:389
+translate english KD_ROUTE_J16_JULIAN_WALK_596f5ec4:
 
-    # sael mefiant "Tu as vu son dossier ? Comment tu as fais ? Ils sont bloqu..."
-    sael mefiant "You saw his file? How did you do that? They're restric—"
+    # noam "Ouais."
+    noam ""
 
-# game/scenario/16_0_1_1_0.rpy:471
-translate english ae463ef9:
+# game/scenario/16_0_1_1_0.rpy:391
+translate english KD_ROUTE_J16_JULIAN_WALK_05654831:
 
-    # noam "Non. C'est lui qui m'a dit de regarder mon dossier. J'ai pas tout compris mais il semblait avoir trouvé un truc bizarre dedans."
-    noam "No. He's the one who told me to check mine. I didn't really understand, but he seemed to have found something strange in his."
+    # "J'ouvre le livre. Les premières pages sont couvertes de codes qui ne me disent rien."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:472
-translate english 4d866a0f:
+# game/scenario/16_0_1_1_0.rpy:392
+translate english KD_ROUTE_J16_JULIAN_WALK_4fe3f6fb:
 
-    # noam reflechit "Alors ça doit être ça..."
-    noam reflechit "Then that must be it..."
+    # noam fatigue "Il y en a combien, là ?"
+    noam fatigue ""
 
-# game/scenario/16_0_1_1_0.rpy:474
-translate english 431bb38b:
+# game/scenario/16_0_1_1_0.rpy:393
+translate english KD_ROUTE_J16_JULIAN_WALK_7816e63b:
 
-    # sael "Donc ça fait trois. Raaah, faut vraiment trouver ce que ça veut dire !"
-    sael "That makes three of us. Argh, we really need to find out what this means!"
+    # sael "Beaucoup. Cherche les M, pas besoin de tout lire."
+    sael ""
 
-# game/scenario/16_0_1_1_0.rpy:476
-translate english 102dfeff:
+# game/scenario/16_0_1_1_0.rpy:394
+translate english KD_ROUTE_J16_JULIAN_WALK_3edc2977:
+
+    # noam "Je suis dans les M ! M04, M07... M52. Pourquoi ils passent de sept à cinquante-deux ?"
+    noam ""
+
+# game/scenario/16_0_1_1_0.rpy:396
+translate english KD_ROUTE_J16_JULIAN_WALK_10d7e958:
+
+    # sael reflechit "Parce qu'ils les ont classés par spécialité. Regarde le sommaire plutôt."
+    sael reflechit ""
+
+# game/scenario/16_0_1_1_0.rpy:397
+translate english KD_ROUTE_J16_JULIAN_WALK_d700c00b:
+
+    # "Je retourne au début du livre. Sael continue de feuilleter le sien."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:399
+translate english KD_ROUTE_J16_JULIAN_WALK_713111ee:
+
+    # noam inquiet "Ce qui me dérange, c'est la date. Le dix, j'ai fait un malaise. Et le quinze... J'ai un gros problème avec cette journée."
+    noam inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:400
+translate english KD_ROUTE_J16_JULIAN_WALK_bd8f3e35:
+
+    # sael mefiant "Tu veux dire quoi ?"
+    sael mefiant ""
+
+# game/scenario/16_0_1_1_0.rpy:401
+translate english KD_ROUTE_J16_JULIAN_WALK_a05b7364:
+
+    # noam hesitation "Je t'expliquerai. Déjà, j'aimerais savoir ce que c'est."
+    noam hesitation ""
+
+# game/scenario/16_0_1_1_0.rpy:402
+translate english KD_ROUTE_J16_JULIAN_WALK_36f86411:
+
+    # "Elle me regarde un instant, puis reprend sa recherche."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:405
+translate english KD_ROUTE_J16_JULIAN_WALK_102dfeff:
 
     # "Elle tourne encore quelques pages. Une première fois trop vite, puis elle revient en arrière."
-    "She flips through a few more pages, too quickly at first, then goes back."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:478
-translate english d8e7cad8:
+# game/scenario/16_0_1_1_0.rpy:409
+translate english KD_ROUTE_J16_JULIAN_WALK_d8e7cad8:
 
     # sael reflechit "Oh ! Attends."
-    sael reflechit "Oh! Wait."
+    sael reflechit ""
 
-# game/scenario/16_0_1_1_0.rpy:480
-translate english d76be0bb:
+# game/scenario/16_0_1_1_0.rpy:411
+translate english KD_ROUTE_J16_JULIAN_WALK_d76be0bb:
 
     # "Son doigt reste posé sur une ligne."
-    "Her finger comes to rest on a line."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:482
-translate english 7c2b1574:
+# game/scenario/16_0_1_1_0.rpy:413
+translate english KD_ROUTE_J16_JULIAN_WALK_7c2b1574:
 
     # noam inquiet "Tu as trouvé ?"
-    noam inquiet "Found something?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:484
-translate english c2b0fe46:
+# game/scenario/16_0_1_1_0.rpy:417
+translate english KD_ROUTE_J16_JULIAN_WALK_c2b0fe46:
 
     # "Sael ne répond pas immédiatement. Elle relit le passage une deuxième fois, puis pousse le livre vers moi."
-    "Sael doesn't answer right away. She reads the passage a second time, then pushes the book toward me."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:485
-translate english 1713a67b:
+# game/scenario/16_0_1_1_0.rpy:418
+translate english KD_ROUTE_J16_JULIAN_WALK_1713a67b:
 
     # "Au milieu d'une liste de procédures anciennes, une seule ligne correspond au code de mon dossier."
-    "In the middle of a list of old procedures, one line matches the code in my file."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:494
-translate english bf705228:
+# game/scenario/16_0_1_1_0.rpy:430
+translate english KD_ROUTE_J16_JULIAN_WALK_c9003b4f:
 
-    # "Je reste à la regarder quelques secondes sans comprendre ce que les mots viennent réellement de dire."
-    "I stare at it for several seconds, unable to grasp what the words are actually telling me."
+    # "Je regarde la ligne. J'arrive pas à comprendre ce que je lis."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:495
-translate english 27dd9b99:
+# game/scenario/16_0_1_1_0.rpy:431
+translate english KD_ROUTE_J16_JULIAN_WALK_0363a636:
 
-    # "Ma voix est plus basse que je ne le voudrais. Je relis la ligne, puis encore une fois, comme si elle pouvait finir par changer."
-    "My voice comes out quieter than I'd like. I read the line again, then once more, as though it might eventually change."
+    # "Je la relis à voix basse."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:497
-translate english e351eb14:
+# game/scenario/16_0_1_1_0.rpy:433
+translate english KD_ROUTE_J16_JULIAN_WALK_e351eb14:
 
     # noam inquiet "Qu'est-ce que ça veut dire ...?"
-    noam inquiet "What does that mean...?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:499
-translate english e2000f5d:
+# game/scenario/16_0_1_1_0.rpy:436
+translate english KD_ROUTE_J16_JULIAN_WALK_e2000f5d:
 
     # "Sael tourne la page. La suivante a été arrachée proprement au ras de la reliure."
-    "Sael turns the page. The next one has been neatly torn out right along the binding."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:501
-translate english a05da76e:
+# game/scenario/16_0_1_1_0.rpy:438
+translate english KD_ROUTE_J16_JULIAN_WALK_a05da76e:
 
     # noam inquiet "C'est une blague ?"
-    noam inquiet "You've got to be kidding me."
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:503
-translate english a4c846dc:
+# game/scenario/16_0_1_1_0.rpy:440
+translate english KD_ROUTE_J16_JULIAN_WALK_a4c846dc:
 
     # sael mefiant "Visiblement, on a le droit d'en savoir un peu, mais pas trop quand même..."
-    sael mefiant "Apparently we're allowed to know a little, but not too much..."
+    sael mefiant ""
 
-# game/scenario/16_0_1_1_0.rpy:505
-translate english 80c6b04a:
+# game/scenario/16_0_1_1_0.rpy:442
+translate english KD_ROUTE_J16_JULIAN_WALK_80c6b04a:
 
     # "Je reprends le livre et vérifie moi-même, comme si elle pouvait avoir raté quelque chose. Il ne reste qu'un morceau de papier au niveau de la couture."
-    "I take the book and check for myself, as if she might have missed something. All that's left is a scrap of paper along the seam."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:514
-translate english 35041b47_2:
+# game/scenario/16_0_1_1_0.rpy:454
+translate english KD_ROUTE_J16_JULIAN_WALK_d166db1d:
 
-    # noam colere "Putain..."
-    noam colere "Fuck..."
+    # noam inquiet "Accès mnésique... C'est la mémoire, non ?"
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:516
-translate english efbfaf4b:
+# game/scenario/16_0_1_1_0.rpy:456
+translate english KD_ROUTE_J16_JULIAN_WALK_53e66878:
 
-    # "Je repense à mon réveil. Au couloir. À Kael que je suis certain d'avoir retrouvé sans être capable de me rappeler un seul mot après ça."
-    "I think back to waking up. To the corridor. To Kael, whom I'm certain I found, though I can't remember a single word of what happened afterward."
+    # sael mefiant "Oui, mais le mot 'accès' ne dit pas ce qu'ils font. Il manque justement la partie qui devait l'expliquer."
+    sael mefiant ""
 
-# game/scenario/16_0_1_1_0.rpy:518
-translate english fdbdc0ce:
+# game/scenario/16_0_1_1_0.rpy:457
+translate english KD_ROUTE_J16_JULIAN_WALK_54cd431f:
 
-    # sael inquiet "Mais... Qu'est-ce que ça veut dire ?"
-    sael inquiet "But... what does it mean?"
+    # noam "Tu crois qu'ils ont arraché la page exprès ?"
+    noam ""
 
-# game/scenario/16_0_1_1_0.rpy:524
-translate english ef1320a0:
+# game/scenario/16_0_1_1_0.rpy:458
+translate english KD_ROUTE_J16_JULIAN_WALK_60d95727:
 
-    # "Le terminal derrière nous émet soudain un grésillement. Quand je me retourne, mon dossier est toujours ouvert, mais la ligne M16 n'est plus visible à l'écran."
-    "The terminal behind us suddenly crackles. When I turn around, my file is still open, but the M16 entry has vanished from the screen."
+    # sael "Je ne vais pas te dire que quelqu'un l'a fait exprès sans savoir depuis quand elle manque. Il faudrait trouver un autre exemplaire."
+    sael ""
 
-# game/scenario/16_0_1_1_0.rpy:526
-translate english 6eaad599:
+# game/scenario/16_0_1_1_0.rpy:459
+translate english KD_ROUTE_J16_JULIAN_WALK_81c01c9b:
 
-    # sael mefiant "Pourquoi diable il y a écrit Accès mnésique ?!"
-    sael mefiant "Why the hell does it say 'Mnemonic Access'?!"
+    # "Je retourne devant le terminal et lui montre les dates. La référence M16 est toujours affichée."
+    ""
 
-# game/scenario/16_0_1_1_0.rpy:527
-translate english e7be8c33:
+# game/scenario/16_0_1_1_0.rpy:461
+translate english KD_ROUTE_J16_JULIAN_WALK_841460d1:
 
-    # sael colere "Qu'est-ce que c'est sensé vouloir dire..."
-    sael colere "What the hell is that supposed to mean...?"
+    # noam inquiet "Le dix, c'est le jour de mon malaise. Et le quinze, c'était hier. Je me rappelle avoir ouvert la porte de l'Observation et... c'est tout. Après, je me suis réveillé ce matin dans mon lit."
+    noam inquiet ""
 
-# game/scenario/16_0_1_1_0.rpy:529
-translate english 060f5c52:
+# game/scenario/16_0_1_1_0.rpy:463
+translate english KD_ROUTE_J16_JULIAN_WALK_7e2b8f64:
 
-    # noam colere "Qu'on nous a trifouillé la mémoire !"
-    noam colere "That someone's been messing with our memories!"
+    # sael surpris "Attends. Tu as oublié toute l'après-midi ?"
+    sael surpris ""
 
+# game/scenario/16_0_1_1_0.rpy:464
+translate english KD_ROUTE_J16_JULIAN_WALK_2044396d:
 
-# game/scenario/16_0_1_1_0.rpy:429
-translate english 5ebe7f88:
+    # noam "Oui. Même le trajet pour rentrer. Kael me dit qu'on a parlé, mais je me souviens même pas de l'avoir vu."
+    noam ""
 
-    # noam "Laquelle ?"
-    noam "Which one?"
+# game/scenario/16_0_1_1_0.rpy:465
+translate english KD_ROUTE_J16_JULIAN_WALK_c2b08812:
 
-translate english strings:
+    # sael inquiet "Et tu avais bu ? Pris un médicament ?"
+    sael inquiet ""
 
-    old "Rejoindre les archives"
-    new "Go to the archives"
+# game/scenario/16_0_1_1_0.rpy:467
+translate english KD_ROUTE_J16_JULIAN_WALK_dcdcc1e8:
+
+    # noam agace "Non, pas avant d'y aller, en tout cas. C'est ça qui me fout la trouille : je peux même pas te dire ce que j'ai fait après."
+    noam agace ""
+
+# game/scenario/16_0_1_1_0.rpy:468
+translate english KD_ROUTE_J16_JULIAN_WALK_0616db36:
+
+    # "Sael regarde les deux dates, puis revient au livre."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:470
+translate english KD_ROUTE_J16_JULIAN_WALK_d0df6a8f:
+
+    # sael reflechit "Moi, je n'arrive pas à associer la date de mon dossier à quoi que ce soit. Mais si je l'ai oubliée..."
+    sael reflechit ""
+
+# game/scenario/16_0_1_1_0.rpy:471
+translate english KD_ROUTE_J16_JULIAN_WALK_839b1e2b:
+
+    # noam inquiet "Tu penses qu'il y a un rapport ?"
+    noam inquiet ""
+
+# game/scenario/16_0_1_1_0.rpy:474
+translate english KD_ROUTE_J16_JULIAN_WALK_2fe50373:
+
+    # "Elle relit le code à voix basse."
+    ""
+
+# game/scenario/16_0_1_1_0.rpy:475
+translate english KD_ROUTE_J16_JULIAN_WALK_5adfcdcd:
+
+    # sael peur "M16... Peut-être qu'on nous a trifouillé la mémoire ?!"
+    sael peur ""
+

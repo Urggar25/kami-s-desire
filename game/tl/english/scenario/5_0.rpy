@@ -1,1918 +1,3750 @@
-﻿# TODO: Translation updated at 2026-08-06 18:52
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/5_0.rpy:380
-translate english 45e3cbfd:
+# game/scenario/5_0.rpy:423
+translate english 1e406b01:
 
-    # think "J'ouvre les yeux sans avoir l'impression d'avoir vraiment dormi. Rien qui ne change des jours précédents au final."
-    think "I open my eyes without feeling like I ever really slept. No different from the past few days, in the end."
-
-# game/scenario/5_0.rpy:381
-translate english 96c12e81:
-
-    # think "La nuque raide, les épaules dures. Mon corps s'est couché ; ma tête, non."
-    think "Stiff neck, tense shoulders. My body went to bed; my mind didn't."
-
-# game/scenario/5_0.rpy:385
-translate english 8b3957b9:
-
-    # think "Il y a deux jours, on a échoué. Demain, on échouera aussi."
-    think "We failed two days ago. Tomorrow, we'll fail again."
-
-# game/scenario/5_0.rpy:389
-translate english 6cb5c04e:
-
-    # think "Ça ne passera pas. Personne n'y croit plus. Sael a déjà annoncé qu'elle votera contre..."
-    think "It won't pass. No one believes it will anymore. Sael already said she'd vote against it..."
-
-# game/scenario/5_0.rpy:393
-translate english 1eb3534d:
-
-    # think "Je pourrais aller à la cafétéria, mais à quoi ça servirait ?"
-    think "I could go to the cafeteria, but what would be the point?"
-
-# game/scenario/5_0.rpy:394
-translate english 7c4b07ec:
-
-    # think "J'y retrouverai les mêmes silences. Les mêmes regards qui fuient. Et la même certitude dans chaque tête : ce vote va échouer."
-    think "I'd find the same silences. The same averted eyes. And the same certainty in everyone's mind: this vote is going to fail."
-
-# game/scenario/5_0.rpy:396
-translate english b21e91fb:
-
-    # noam "Pfff, à quoi ça servirait ?."
-    noam "Ugh, what's the point?"
-
-# game/scenario/5_0.rpy:400
-translate english e5d8efb8:
-
-    # think "Le vote n'a aucune chance de passer."
-    think "The vote doesn't stand a chance."
-
-# game/scenario/5_0.rpy:401
-translate english a8a8e230:
-
-    # think "L'ambiance est glaciale. Sael était fermée à la discussion."
-    think "The atmosphere is ice-cold. Sael wouldn't even discuss it."
-
-# game/scenario/5_0.rpy:402
-translate english 0a0f0487:
-
-    # think "Julian se mure dans sa chambre."
-    think "Julian has shut himself away in his room."
-
-# game/scenario/5_0.rpy:403
-translate english e6d281c4:
-
-    # think "Et moi, je n'ai même pas de bonne réponse. Je ne suis même pas sûr de voter pour. Mais je n'abandonnerai pas."
-    think "And I don't even have a good answer myself. I'm not even sure I'll vote for it. But I'm not giving up."
-
-# game/scenario/5_0.rpy:405
-translate english add02ced:
-
-    # think "Le pire, c'est que chacun a une part de raison. Et demain, il faudra trancher comme si une décision acceptable existait."
-    think "The worst part is, everyone is partly right. And tomorrow, we'll have to choose as though there were an acceptable decision to make."
-
-# game/scenario/5_0.rpy:406
-translate english 34c6c893:
-
-    # think "Face, tu gagnes. Pile, je perds."
-    think "Heads, you win. Tails, I lose."
-
-# game/scenario/5_0.rpy:415
-translate english a363ac34:
-
-    # kami "Bonjour à tous, oh vous me semblez particulièrement éteint ce matin."
-    kami "Morning, everyone! My, you all look positively lifeless today."
-
-# game/scenario/5_0.rpy:416
-translate english c93da9bc:
-
-    # kami "Un simple petit échec, et vous voilà dans cet état ?!"
-    kami "One little setback and you're already falling apart?!"
-
-# game/scenario/5_0.rpy:417
-translate english 005452f0:
-
-    # kami "Ne vous inquiétez pas : votre prochaine chance de tout rater arrive dans vingt-quatre heures !"
-    kami "Don't worry! Your next chance to screw everything up is just twenty-four hours away!"
-
-# game/scenario/5_0.rpy:420
-translate english 49d5842b:
-
-    # kami "La cafétéria est ouverte. Vos rations sont prêtes. Ce sont les mêmes qu'hier."
-    kami "The cafeteria is open. Your rations are ready. They're the same as yesterday's."
-
-# game/scenario/5_0.rpy:421
-translate english 2eac1109:
-
-    # kami "Vous recevrez de nouvelles portions lors de la matinée du jour 7. En attendant, à la DIET ! Comme tout le monde !"
-    kami "Fresh rations arrive on the morning of Day 7. Until then, consider yourselves on a diet! Just like everybody else!"
-
-# game/scenario/5_0.rpy:422
-translate english 294ffbd7:
-
-    # kami "Et comme toujours, j'observerai avec beaucoup d'intérêt ce que vous allez faire de cette belle matinée ensoleillée."
-    kami "And as always, I'll be watching with great interest to see what you do with this lovely sunny morning."
+    # think "J'ai l'impression qu'on vient à peine de finir de se disputer pour le premier vote. Demain, on recommence."
+    think ""
 
 # game/scenario/5_0.rpy:425
-translate english ca8ba279:
+translate english 10794287:
 
-    # kami "Oups, j'oubliais : vous ne pouvez pas voir le soleil depuis le Conclave !"
-    kami "Oops! Silly me. You can't even see the sun from the Conclave!"
+    # "Je récupère ma tablette sur le bureau. Rien de neuf, à part le rappel du prochain scrutin."
+    ""
+
+# game/scenario/5_0.rpy:426
+translate english 7625d4f8:
+
+    # noam neutre "Déjà..."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:429
+translate english 1ece4072:
+
+    # noam surpris "Oui ?"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:430
+translate english 78d0fd32:
+
+    # elen "Noam ? T'es réveillé ?"
+    elen ""
 
 # game/scenario/5_0.rpy:431
-translate english 8eb7bbcf:
+translate english 43059293:
 
-    # think "L'écran s'éteint sur son rire."
-    think "The screen goes dark to the sound of her laughter."
+    # noam neutre "Techniquement."
+    noam neutre ""
 
 # game/scenario/5_0.rpy:432
-translate english 52d46b23:
+translate english a0c39706:
 
-    # think "La cafétéria. C'est vraiment le point de rendez-vous matinal."
-    think "The cafeteria. It really is our morning meeting spot."
+    # elen "Tu peux ouvrir ? Juste deux secondes."
+    elen ""
 
 # game/scenario/5_0.rpy:433
-translate english 0dba8ffd:
+translate english 3e6f1d09:
 
-    # think "J'imagine l'ambiance. Est-ce que j'ai vraiment envie de traverser ça ce matin ?"
-    think "I can already picture the mood. Do I really want to put myself through that this morning?"
+    # "J'ouvre la porte, encore à moitié endormi."
+    ""
 
-# game/scenario/5_0.rpy:435
-translate english 2f0620d4:
+# game/scenario/5_0.rpy:437
+translate english 2ea44c46:
 
-    # think "Le pain sur ma table est dur, sec et silencieux. Il fera bien l'affaire."
-    think "The bread on my table is hard, dry, and quiet. It'll do."
+    # elen sourire "Salut ! J'ai un service à te demander."
+    elen sourire ""
+
+# game/scenario/5_0.rpy:438
+translate english 5d9e380c:
+
+    # noam inquiet "Il est huit heures."
+    noam inquiet ""
 
 # game/scenario/5_0.rpy:439
-translate english 2501288f:
+translate english 6514b220:
 
-    # think "Je prends le pain. Il est vraiment sec. La nourriture typique qu'on devait avaler chaque jour depuis un an."
-    think "I pick up the bread. It really is dry. The kind of food we've had to choke down every day for the past year."
+    # elen sourire "Oui ! C'est pour ça que je viens maintenant."
+    elen sourire ""
 
 # game/scenario/5_0.rpy:440
-translate english 52287fa2:
+translate english dd678fd6:
 
-    # think "Je me demande si quelqu'un remarquera que je ne suis pas venu à la cafétéria."
-    think "I wonder if anyone will notice I didn't come to the cafeteria."
+    # noam reflechit "Ce n'est pas une explication."
+    noam reflechit ""
 
 # game/scenario/5_0.rpy:441
-translate english b49a3c6e:
+translate english 24af7c90:
 
-    # think "Je mords dedans. Ça craque sous les dents. Le goût précis de presque rien, si ce n'est de la farine."
-    think "I bite into it. It cracks between my teeth. It tastes of almost nothing, except flour."
+    # elen "Tu aurais de la cannelle ?"
+    elen ""
 
 # game/scenario/5_0.rpy:443
-translate english beea7009:
+translate english 839efba8:
 
-    # think "Je termine le morceau et m'essuie la main. Petit-déjeuner réussi, selon des critères très bas."
-    think "I finish it and wipe my hand. A successful breakfast, by very low standards."
+    # noam surpris "De la... cannelle ?"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:444
+translate english 297a73fd:
+
+    # elen "Même un tout petit peu. Un sachet oublié, un fond dans une boîte..."
+    elen ""
 
 # game/scenario/5_0.rpy:445
-translate english 80e2e77a:
+translate english 240538d7:
 
-    # "Des pas et des voix traversent le couloir. Des groupes semblent s'éloigner et remonter dans le Conclave."
-    "Footsteps and voices drift through the hallway. Groups seem to be splitting up and heading deeper into the Conclave."
+    # noam neutre "Pourquoi j'aurais de la cannelle dans ma chambre ?"
+    noam neutre ""
 
 # game/scenario/5_0.rpy:446
-translate english ea6f705e:
+translate english cb9733ef:
 
-    # think "Je ne peux pas les rejoindre. Pas avant de savoir ce que je peux encore faire."
-    think "I can't join them. Not until I know what I can still do."
+    # elen "Je sais pas ! Tu pourrais aimer cuisiner."
+    elen ""
+
+# game/scenario/5_0.rpy:447
+translate english 9e2c95b6:
+
+    # noam sourire "Tu as demandé à tout le dortoir ?"
+    noam sourire ""
 
 # game/scenario/5_0.rpy:448
-translate english b2c29c57:
+translate english d8f8a2b6:
 
-    # think "Sael. Si elle vote contre, c'est foutu quoi qu'il arrive. Il faut que je lui parle."
-    think "Sael. If she votes against it, it's over no matter what. I need to talk to her."
+    # elen "Pas encore."
+    elen ""
 
 # game/scenario/5_0.rpy:449
-translate english 48d935cb:
+translate english 9c29eb5a:
 
-    # think "Avant que ce soit trop tard. Je pense qu'elle essaye de rester seule, elle aussi."
-    think "Before it's too late. I think she's trying to be alone too."
+    # noam neutre "Elen."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:450
+translate english aeba25c7:
+
+    # elen "Quoi ?"
+    elen ""
+
+# game/scenario/5_0.rpy:451
+translate english f8b611b1:
+
+    # noam sourire "Tu fais du porte-à-porte pour une épice."
+    noam sourire ""
+
+# game/scenario/5_0.rpy:452
+translate english 5f96a3af:
+
+    # elen "C'est pas une épice quelconque."
+    elen ""
+
+# game/scenario/5_0.rpy:453
+translate english 03bdde15_1:
+
+    # noam "Ah."
+    noam ""
+
+# game/scenario/5_0.rpy:454
+translate english 82fe66f2:
+
+    # elen "Je voulais juste donner un peu de goût au petit-déjeuner. J'en ai marre que tout ait le même goût."
+    elen ""
+
+# game/scenario/5_0.rpy:455
+translate english ef5fc02a:
+
+    # noam "Tu comptes mettre de la cannelle sur quoi ?"
+    noam ""
+
+# game/scenario/5_0.rpy:456
+translate english b664afdc:
+
+    # elen "Je trouverai. C'est pas le problème."
+    elen ""
+
+# game/scenario/5_0.rpy:457
+translate english fcb8908f:
+
+    # noam sourire "Ça ressemble pourtant au principal problème."
+    noam sourire ""
+
+# game/scenario/5_0.rpy:458
+translate english 8a309725:
+
+    # elen "Tu m'aides ou tu fais ton intéressant ?"
+    elen ""
+
+# game/scenario/5_0.rpy:459
+translate english f5f6c19f:
+
+    # noam "Je n'ai pas de cannelle, Elen."
+    noam ""
+
+# game/scenario/5_0.rpy:460
+translate english c742e0be:
+
+    # elen "Bon. Au moins, c'est clair."
+    elen ""
+
+# game/scenario/5_0.rpy:461
+translate english 5b07ae33:
+
+    # elen "Bon, si tu trouves de la cannelle..."
+    elen ""
+
+# game/scenario/5_0.rpy:462
+translate english 068045c5:
+
+    # noam "Je te préviens immédiatement. Priorité absolue."
+    noam ""
 
 # game/scenario/5_0.rpy:463
-translate english c6e0b72f:
+translate english cc2d23db:
 
-    # think "Voyons voir, où se trouve la chambre de Sael ? Ah, ici. La porte avec le tissu noir sur la poignée. Signe ou habitude, je n'en sais rien."
-    think "Let's see, where's Sael's room? Ah, here. The door with the black cloth tied around the handle. A sign or a habit, I have no idea."
+    # elen "Tu te moques, mais je note."
+    elen ""
 
 # game/scenario/5_0.rpy:464
-translate english 494bba02_1:
+translate english e2d2957b:
 
-    # "Je m'arrête devant sa porte."
-    "I stop outside her door."
+    # "Elle s'éloigne déjà vers la porte suivante."
+    ""
 
 # game/scenario/5_0.rpy:465
-translate english f221461c:
+translate english 41064d42:
 
-    # think "A-t-elle envie de me parler ? Est-ce que quelqu'un en a envie ce matin ?"
-    think "Does she even want to talk to me? Does anyone this morning?"
+    # think "Huit heures. Elle est déjà en train de frapper à la porte d'à côté."
+    think ""
 
-# game/scenario/5_0.rpy:466
-translate english 802bc648:
+# game/scenario/5_0.rpy:474
+translate english d2c72cba:
 
-    # "Je frappe deux coups."
-    "I knock twice."
+    # kami "BOOOONJOUR ! Quel bonheur de vous savoir si actifs dès le matin !"
+    kami ""
 
-# game/scenario/5_0.rpy:471
-translate english c09788b4_2:
+# game/scenario/5_0.rpy:475
+translate english 630221c6:
 
-    # "Rien."
-    "Nothing."
+    # kami "Petit rappel : la prochaine livraison est prévue au jour 7. Jusque-là, inutile de marchander avec Goumi."
+    kami ""
 
-# game/scenario/5_0.rpy:472
-translate english bfb28fd4:
+# game/scenario/5_0.rpy:476
+translate english 42a4a0cb:
 
-    # "Je frappe encore, plus fort."
-    "I knock again, louder this time."
+    # kami "Et oui, Elen, je parle aussi de la cannelle."
+    kami ""
 
-# game/scenario/5_0.rpy:477
-translate english 44c58c17:
+# game/scenario/5_0.rpy:478
+translate english 8ddf07c3:
 
-    # "Un froissement, puis la porte s'entrouvre."
-    "A rustle, then the door opens a crack."
+    # elen "C'EST PAS DE LA MARCHANDISE !"
+    elen ""
+
+# game/scenario/5_0.rpy:480
+translate english e294846a:
+
+    # kami "Oh, je sais. Tu as demandé à quatre personnes et menacé un grille-pain. C'est une quête spirituelle."
+    kami ""
+
+# game/scenario/5_0.rpy:482
+translate english 63536847:
+
+    # kami "Demain, nouveau scrutin. Vous avez encore toute une journée pour changer d'avis. Ou pour vous persuader que vous aviez raison depuis le début."
+    kami ""
 
 # game/scenario/5_0.rpy:483
-translate english 5b691692:
+translate english b6db323c:
 
-    # sael "..."
-    sael "..."
-
-# game/scenario/5_0.rpy:484
-translate english 39b789e0:
-
-    # sael mefiant "Noam. C'est toi, évidemment."
-    sael mefiant "Noam. Of course it's you."
-
-# game/scenario/5_0.rpy:486
-translate english 2995d541:
-
-    # noam triste "Tu n'as pas mangé depuis quand ? Enfin… ce n'est pas pour ça que je suis là."
-    noam triste "When was the last time you ate? I mean... that's not why I'm here."
+    # kami "Personnellement, j'apprécie les deux spectacles."
+    kami ""
 
 # game/scenario/5_0.rpy:488
-translate english 8822d493:
+translate english 1e331eb9:
 
-    # sael triste "... Qu'est-ce que tu viens chercher, Noam ?"
-    sael triste "...What did you come looking for, Noam?"
+    # "Ma tablette vibre : rappel du vote de demain."
+    ""
+
+# game/scenario/5_0.rpy:489
+translate english 6e2298ea:
+
+    # think "Sael a dit non. Ryn n'a pas arrêté d'en parler. Et Julian... ça fait un moment que personne ne l'a vraiment vu."
+    think ""
 
 # game/scenario/5_0.rpy:490
-translate english d3ebd734:
+translate english b319f354:
 
-    # noam hesitation "Je pense qu'on devrait parler du vote. De demain."
-    noam hesitation "I think we should talk about the vote. About tomorrow."
+    # "Je retrouve mon dessin de Juliette sur le bureau et le glisse soigneusement sous la tablette."
+    ""
 
 # game/scenario/5_0.rpy:491
-translate english 5e4f8c97:
+translate english aeddb338:
 
-    # noam reflechit "Mais tu t'en doutais déjà, hein ?"
-    noam reflechit "But you already guessed that, didn't you?"
-
-# game/scenario/5_0.rpy:493
-translate english 0e75a4f4:
-
-    # "Elle s'écarte juste assez pour m'inviter à entrer dans sa chambre."
-    "She steps aside just far enough to invite me into her room."
-
-# game/scenario/5_0.rpy:495
-translate english 6ee3438e:
-
-    # sael sourire "Entre. Les seuils de porte ne sont pas faits pour les longues conversations."
-    sael sourire "Come in. Doorways aren't made for long conversations."
-
-# game/scenario/5_0.rpy:499
-translate english 6750a33a:
-
-    # think "Le lit a été démonté. Planches au sol, une couette, puis du vide."
-    think "The bed has been taken apart. Planks on the floor, a comforter, then empty space."
-
-# game/scenario/5_0.rpy:500
-translate english c441107d:
-
-    # think "Aux murs : ficelles, os, bois tressé. Des signes dans une langue que je ne sais pas lire."
-    think "On the walls: string, bones, woven wood. Symbols in a language I can't read."
+    # think "Je vais parler à Sael. Pas pour lui arracher un oui. J'aimerais au moins arrêter de deviner ce qu'elle pense."
+    think ""
 
 # game/scenario/5_0.rpy:501
-translate english b1deefd1:
+translate english dea450b8:
 
-    # think "Ça ne ressemble pas du tout à une chambre. Et je ne sais pas pourquoi, étrangement, ça ne me surprend pas tant que ça."
-    think "It doesn't look like a room at all. And for some reason, strangely, that doesn't surprise me much."
+    # think "Un morceau de tissu noir est noué à sa poignée. Je n'avais jamais remarqué."
+    think ""
 
-# game/scenario/5_0.rpy:503
-translate english 6fc92d3b:
+# game/scenario/5_0.rpy:504
+translate english 2d09a577:
 
-    # sael reflechit "Désolée, c'est assez... Rustique. Je préfère comme ça."
-    sael reflechit "Sorry. It's rather... rustic. I prefer it this way."
+    # sael "Une minute !"
+    sael ""
+
+# game/scenario/5_0.rpy:505
+translate english 94c3c19d:
+
+    # "Quelque chose cogne contre le sol, suivi d'un juron étouffé."
+    ""
+
+# game/scenario/5_0.rpy:506
+translate english eaf4989e_3:
+
+    # noam inquiet "Ça va ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:507
+translate english 5e61f539:
+
+    # sael "Oui."
+    sael ""
+
+# game/scenario/5_0.rpy:509
+translate english 7654829f:
+
+    # sael "Non. Attends."
+    sael ""
 
 # game/scenario/5_0.rpy:510
-translate english 66ce7fb8:
+translate english 597d1e31:
 
-    # noam surpris "Tu as vraiment tout enlevé…"
-    noam surpris "You really took everything apart..."
+    # "Le verrou tourne enfin."
+    ""
 
-# game/scenario/5_0.rpy:512
-translate english 37b9e23d:
+# game/scenario/5_0.rpy:513
+translate english 8c9426bf_1:
 
-    # sael reflechit "Ce qui ne sert pas prend de la place. Ces planches, elles peuvent peut-être me servir plus tard."
-    sael reflechit "Anything useless only takes up space. These planks may come in handy later."
+    # sael mefiant "Noam."
+    sael mefiant ""
 
 # game/scenario/5_0.rpy:514
-translate english 5d7d8df5:
+translate english ca4673e0:
 
-    # noam reflechit "Et tout ça… les os, les fils…"
-    noam reflechit "And all this... the bones, the strings..."
+    # noam sourire "Salut."
+    noam sourire ""
+
+# game/scenario/5_0.rpy:515
+translate english dd11003d:
+
+    # sael mefiant "Si tu viens me parler des frontières, je te préviens..."
+    sael mefiant ""
 
 # game/scenario/5_0.rpy:516
-translate english 37cd5902:
+translate english 903db554:
 
-    # think "Elle me regarde enfin. Ni vexée ni gênée."
-    think "She finally looks at me. Neither offended nor embarrassed."
+    # noam neutre "Je peux commencer par autre chose."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:517
+translate english 9379cd9f:
+
+    # sael "Comme quoi ?"
+    sael ""
 
 # game/scenario/5_0.rpy:518
-translate english dc118059:
+translate english ac534571:
 
-    # sael sourire "Dis ce que tu es venu dire. Le reste ne t'aidera pas."
-    sael sourire "Say what you came to say. The rest won't help you."
+    # "La porte d'à côté s'ouvre. Elias en ressort avec une longue planche sur l'épaule, qu'il manque de coincer contre l'encadrement."
+    ""
 
-# game/scenario/5_0.rpy:519
-translate english 40636ad7:
+# game/scenario/5_0.rpy:520
+translate english 8cea7fcd:
 
-    # sael triste "Je n'attends pas de toi que tu comprennes comment on vit en dehors des grandes villes."
-    sael triste "I don't expect you to understand how people live outside the big cities."
+    # noam surpris "Elias ? Qu'est-ce que tu fiches avec ça ?"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:522
+translate english f998df90:
+
+    # elias gene "Ah ! Salut, Noam. Je... je donne un coup de main."
+    elias gene ""
+
+# game/scenario/5_0.rpy:523
+translate english 8547468c:
+
+    # noam "En déménageant le lit ?"
+    noam ""
 
 # game/scenario/5_0.rpy:524
-translate english 7fedb46b:
+translate english a64fe05b:
 
-    # noam reflexion "Disons que la chambre te représente bien."
-    noam reflexion "Let's just say the room suits you."
+    # elias "Pas le lit entier ! Juste... cette partie."
+    elias ""
+
+# game/scenario/5_0.rpy:525
+translate english 744b8496:
+
+    # sael neutre "Elias, fais attention au mur."
+    sael neutre ""
 
 # game/scenario/5_0.rpy:526
-translate english 9354528f:
+translate english cf71ed81:
 
-    # noam triste "Tu as encore réfléchi aux frontières. Enfin— je ne viens pas te demander de changer de camp."
-    noam triste "You've thought more about the borders. I mean—I didn't come here to ask you to switch sides."
+    # elias "Oui ! Pardon. Je la pose où ?"
+    elias ""
 
 # game/scenario/5_0.rpy:527
-translate english 92c8cb59:
+translate english afad7ed0:
 
-    # noam reflexion "Je veux comprendre où tu en es."
-    noam reflexion "I want to understand where you stand."
+    # sael "À l'atelier. Comme prévu."
+    sael ""
+
+# game/scenario/5_0.rpy:528
+translate english 8116367b:
+
+    # elias "C'est vrai. Oui. Bon, à plus !"
+    elias ""
 
 # game/scenario/5_0.rpy:529
-translate english 6e506cdd:
+translate english 4975865c:
 
-    # sael mefiant "C'est ce que m'a dit Tomas, avant d'essayer de me convaincre."
-    sael mefiant "That's what Tomas said before he tried to convince me."
+    # "Il repart en tenant sa planche à deux mains. Sael s'écarte pour me laisser passer."
+    ""
 
 # game/scenario/5_0.rpy:531
-translate english 6a42e881:
+translate english 6f8e7682:
 
-    # noam reflechit "Ah, Tomas est venu ?"
-    noam reflechit "Oh, Tomas came by?"
+    # sael "Entre. Je t'expliquerai."
+    sael ""
 
-# game/scenario/5_0.rpy:533
-translate english a80bcc69:
+# game/scenario/5_0.rpy:534
+translate english abac659d:
 
-    # sael triste "Pour toi, ce sera la même chose."
-    sael triste "It will be the same with you."
-
-# game/scenario/5_0.rpy:535
-translate english 86fc8f5a:
-
-    # noam triste "Pour tout te dire, je suis perdu aussi. Je ne sais pas quoi voter."
-    noam triste "Honestly, I'm lost too. I don't know how I'm going to vote."
+    # "Son matelas est par terre. Les planches du sommier s'alignent contre le mur. À côté, des morceaux de bois, des cordes, de petits outils."
+    ""
 
 # game/scenario/5_0.rpy:536
-translate english fad3a339:
+translate english b1a1703f:
 
-    # noam sourire "Alors ne t'en fais pas, quoi que tu fasses, je ne te jugerai pas."
-    noam sourire "So don't worry. Whatever you decide, I won't judge you."
+    # noam surpris "Tu as démonté toute la chambre ?"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:537
+translate english 703f5001:
+
+    # sael sourire "Non. Les murs sont toujours là."
+    sael sourire ""
 
 # game/scenario/5_0.rpy:538
-translate english e32b4e6b:
+translate english 2b5597e1:
 
-    # think "Elle incline la tête. Vraisemblablement surprise."
-    think "She tilts her head. Apparently surprised."
+    # noam neutre "Très rassurant."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:539
+translate english 9986a830:
+
+    # sael neutre "Le lit était trop haut. Je dors mal dessus."
+    sael neutre ""
 
 # game/scenario/5_0.rpy:540
-translate english 654ade44:
+translate english 1a0429bd:
 
-    # sael reflechit "Peut-être. Mais ça ne change pas ma réponse."
-    sael reflechit "Perhaps. But it doesn't change my answer."
+    # noam inquiet "Attends... on a le droit de démonter des meubles ici ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:541
+translate english 5d34570d:
+
+    # sael reflechit "Pourquoi on n'aurait pas le droit ?"
+    sael reflechit ""
 
 # game/scenario/5_0.rpy:542
-translate english 637a85f1:
+translate english 8615b637:
 
-    # noam reflexion "Je me dis que la libre circulation, ce sont aussi des gens de Limen qui pourraient aller ailleurs."
-    noam reflexion "I keep thinking that freedom of movement would also let people from Limen go elsewhere."
+    # noam "Parce que dégrader volontairement les biens du Conclave, c'est interdit. Tu sais, le règlement ?"
+    noam ""
 
 # game/scenario/5_0.rpy:543
-translate english 42172a3a:
+translate english 149c821c:
 
-    # noam "Des familles séparées qui pourraient se retrouver. Enfin… ce n'est pas seulement une porte ouverte au danger."
-    noam "Separated families could be reunited. I mean... it isn't only a door opening onto danger."
+    # sael neutre "Je sais. J'ai demandé à Kami avant de toucher au lit."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:544
+translate english 85c434a8:
+
+    # noam surpris "Et elle a accepté ?"
+    noam surpris ""
 
 # game/scenario/5_0.rpy:545
-translate english 249607e8:
+translate english 4e8a7d4c:
 
-    # sael desaccord "On en a déjà discuté. C'est une mauvaise idée pour tout un tas de raison."
-    sael desaccord "We've already discussed this. It's a bad idea for all sorts of reasons."
+    # sael "Oui. Du moment que je garde tout et que je puisse le remonter."
+    sael ""
 
 # game/scenario/5_0.rpy:546
-translate english 51477390:
+translate english fa46e3cb:
 
-    # sael triste "Être libre d'aller où on veut, d'accord mais pour quoi faire ? Les gens se détestent."
-    sael triste "Being free to go wherever you want, fine—but for what? People hate one another."
+    # noam "C'est presque raisonnable, venant d'elle."
+    noam ""
 
 # game/scenario/5_0.rpy:547
-translate english dd666bdb:
+translate english b21adb6d:
 
-    # sael colere "Et tu ne me feras pas croire un instant que vous les Harmonistes, vous ne détestez pas les Limenois."
-    sael colere "And don't expect me to believe for one second that you Harmonists don't hate the Limenians."
+    # sael sourire "Elle m'a quand même demandé si je comptais construire une catapulte."
+    sael sourire ""
+
+# game/scenario/5_0.rpy:548
+translate english 49c905d8:
+
+    # noam "Tu lui as répondu quoi ?"
+    noam ""
 
 # game/scenario/5_0.rpy:549
-translate english 8f38c45e:
+translate english 9489844d:
 
-    # noam sourire "Moi je ne vous déteste pas."
-    noam sourire "I don't hate you."
+    # sael neutre "Que j'aurais demandé davantage de planches."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:550
+translate english 03bdde15_2:
+
+    # noam "Ah."
+    noam ""
 
 # game/scenario/5_0.rpy:551
-translate english f50e8a6e:
+translate english a0e6d829:
 
-    # sael colere "H-Hein ? Si Limen est aujourd'hui un tas de cendre c'est à cause de sa cupidité !"
-    sael colere "W-What? Limen is a pile of ashes today because of its own greed!"
+    # sael "Elias m'aide à porter celles qui m'encombrent. Il a insisté."
+    sael ""
 
 # game/scenario/5_0.rpy:552
-translate english 15ab912a:
+translate english f6ca70b8:
 
-    # sael triste "D'une certaine manière, si Kami existe, c'est peut-être même à cause des guerres Limenoises."
-    sael triste "In a way, the Limenian wars may even be the reason Kami exists."
+    # noam "Il avait surtout l'air de regretter."
+    noam ""
+
+# game/scenario/5_0.rpy:553
+translate english 46ac81a9:
+
+    # sael "Il a aussi insisté pour commencer par la plus lourde."
+    sael ""
 
 # game/scenario/5_0.rpy:554
-translate english 916726cb:
+translate english 7f4c856d:
 
-    # noam triste "Peut-être. Ou peut-être pas."
-    noam triste "Maybe. Maybe not."
+    # sael "Tu peux regarder, mais fais attention. Et ne touche pas aux objets accrochés au mur."
+    sael ""
 
 # game/scenario/5_0.rpy:555
-translate english 61d243c8:
+translate english b86fc467:
 
-    # noam reflechit "Arrêter les guerres et la violence n'était sans doute qu'un prétexte parfait pour que Kami prenne les pleins pouvoirs sans grande résistance."
-    noam reflechit "Ending war and violence was probably just the perfect excuse for Kami to seize absolute power without much resistance."
-
-# game/scenario/5_0.rpy:557
-translate english 8201ddfc:
-
-    # sael determine "Les Limenois doivent rester à Limen. Non seulement pour les protéger, mais aussi pour payer le prix du sang qu'on a fait couler."
-    sael determine "The Limenians must remain in Limen. Not only for their protection, but also to pay the price for all the blood that was spilled."
-
-# game/scenario/5_0.rpy:558
-translate english 58c20fd6:
-
-    # sael colere "Et je me fiche de savoir si mon peuple est de mon avis. Cette décision est celle de la responsabilité."
-    sael colere "And I don't care whether my people agree with me. This is the responsible choice."
-
-# game/scenario/5_0.rpy:560
-translate english 4e2d2709:
-
-    # noam inquiet "Donc tu voteras contre quoi qu'il arrive ?"
-    noam inquiet "So you'll vote against it no matter what?"
-
-# game/scenario/5_0.rpy:562
-translate english 633d4890:
-
-    # sael raison "Oui. Et rien ne me fera changer d'avis."
-    sael raison "Yes. Nothing will change my mind."
+    # noam "Compris."
+    noam ""
 
 # game/scenario/5_0.rpy:563
-translate english b3f2e6ac:
+translate english e7d31418:
 
-    # sael determine "Mara votera contre aussi. Nous en avons parlé hier soir."
-    sael determine "Mara will vote against it as well. We spoke last night."
+    # sael "Bon. Tu veux t'asseoir ?"
+    sael ""
 
 # game/scenario/5_0.rpy:564
-translate english c37e8e71:
+translate english 3817429f:
 
-    # sael fatigue "Tu n'étais pas obligé de venir. Cela n'a rien changer à mon avis."
-    sael fatigue "You didn't have to come. It hasn't changed my mind."
+    # noam "Sur quoi ?"
+    noam ""
 
 # game/scenario/5_0.rpy:565
-translate english bbff1f65:
+translate english 46b418f5:
 
-    # sael fatigue "Mais j'apprécie que tu aies essayé. Nous avons parlé sans ajouter une blessure aux autres."
-    sael fatigue "But I appreciate that you tried. We managed to talk without hurting each other any further."
+    # "Elle désigne un tabouret."
+    ""
+
+# game/scenario/5_0.rpy:566
+translate english f48a8f92:
+
+    # noam inquiet "Il est encore entier, celui-là ?"
+    noam inquiet ""
 
 # game/scenario/5_0.rpy:567
-translate english 880a3559:
+translate english 6ff6faff:
 
-    # noam raison "Nous sommes des gens civilisés, on est là pour se serrer les coudes."
-    noam raison "We're civilized people. We're supposed to stick together."
+    # sael sourire "Pour l'instant."
+    sael sourire ""
+
+# game/scenario/5_0.rpy:568
+translate english 252c0344:
+
+    # "Je m'assieds prudemment."
+    ""
+
+# game/scenario/5_0.rpy:570
+translate english b7f6cc51:
+
+    # sael mefiant "Tu n'as pas besoin de tout comprendre à ce que j'ai amené ici."
+    sael mefiant ""
+
+# game/scenario/5_0.rpy:571
+translate english f04c0344:
+
+    # noam inquiet "Oui. J'ai été maladroit."
+    noam inquiet ""
 
 # game/scenario/5_0.rpy:572
-translate english 05194e70:
+translate english 334a666d:
 
-    # "Sael me raccompagne et referme sa porte derrière moi."
-    "Sael walks me out and closes the door behind me."
+    # sael "Un peu."
+    sael ""
 
-# game/scenario/5_0.rpy:576
-translate english 6883500a:
+# game/scenario/5_0.rpy:574
+translate english b51a4a20:
 
-    # think "Sael contre. Mara contre."
-    think "Sael against. Mara against."
+    # sael neutre "Au moins, tu as attendu qu'on t'explique les choses avant de toucher."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:575
+translate english 07effb48:
+
+    # noam sourire "J'apprends vite. Surtout quand les objets sont pointus."
+    noam sourire ""
 
 # game/scenario/5_0.rpy:577
-translate english aa87abf9:
+translate english bdc19d95:
 
-    # think "Le vote n'a donc aucune chance de passer. C'est déjà perdu."
-    think "So the vote has no chance of passing. It's already over."
+    # sael neutre "Tu as parlé avec Ryn depuis hier ?"
+    sael neutre ""
 
 # game/scenario/5_0.rpy:578
-translate english 73e5a43b:
+translate english b0141d04:
 
-    # think "Je me demande si ce vote a encore un sens."
-    think "I wonder whether this vote still means anything."
+    # noam reflechit "Pas vraiment. Je crois qu'il est toujours en colère."
+    noam reflechit ""
 
 # game/scenario/5_0.rpy:579
-translate english 439c426d:
+translate english b9d7d671:
 
-    # think "Si quelque chose peut encore être rattrapé."
-    think "Whether anything can still be salvaged."
+    # sael "Ça lui arrive de ne pas l'être ?"
+    sael ""
 
 # game/scenario/5_0.rpy:580
-translate english f42f58b4:
+translate english bec12a57:
 
-    # think "Participer, est-ce cautionner ce système pourri ? Ou seulement le traverser pendant qu'il nous démonte ?"
-    think "Does taking part mean endorsing this rotten system? Or just surviving it while it tears us apart?"
+    # noam "Je ne voudrais pas lancer de rumeur."
+    noam ""
 
 # game/scenario/5_0.rpy:581
-translate english 3ac4644b:
+translate english 13bc51da:
 
-    # think "Puis recommencer. Encore. Encore."
-    think "Then doing it all over again. Again. Again."
+    # sael sourire "Hm."
+    sael sourire ""
+
+# game/scenario/5_0.rpy:583
+translate english cd05eac9:
+
+    # sael "Hier, tu as essayé de calmer tout le monde."
+    sael ""
+
+# game/scenario/5_0.rpy:584
+translate english 92009082:
+
+    # noam inquiet "C'était pas très réussi."
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:586
+translate english 6b56cf6d:
+
+    # sael reflechit "Non, mais tu nous as au moins fait nous écouter pendant quelques secondes. C'est déjà plus que d'habitude."
+    sael reflechit ""
+
+# game/scenario/5_0.rpy:588
+translate english 04ab9020:
+
+    # sael mefiant "Tu as parlé à ma place. Ça, je n'ai pas apprécié."
+    sael mefiant ""
+
+# game/scenario/5_0.rpy:589
+translate english 9f4ced96:
+
+    # noam inquiet "Je sais. J'aurais pas dû."
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:590
+translate english d6dd2fb5:
+
+    # sael "J'ai rien contre lui, tu sais."
+    sael ""
+
+# game/scenario/5_0.rpy:591
+translate english 1efbf152:
+
+    # noam "Ryn ?"
+    noam ""
+
+# game/scenario/5_0.rpy:592
+translate english ee468b1b:
+
+    # sael "Oui. Enfin, ça dépend des moments."
+    sael ""
+
+# game/scenario/5_0.rpy:593
+translate english fe7bd875:
+
+    # noam sourire "Là, par exemple ?"
+    noam sourire ""
+
+# game/scenario/5_0.rpy:594
+translate english 62201259:
+
+    # sael mefiant "Là, je préférerais qu'il ne soit pas dans ma chambre."
+    sael mefiant ""
+
+# game/scenario/5_0.rpy:595
+translate english 69c4ff6c:
+
+    # "Elle reprend un petit outil et en nettoie la pointe avec un chiffon."
+    ""
+
+# game/scenario/5_0.rpy:596
+translate english 989227d6:
+
+    # noam "C'est pour quoi, ça ?"
+    noam ""
+
+# game/scenario/5_0.rpy:597
+translate english 6a1d8f20:
+
+    # sael "Les clôtures. Chez moi, on les réparait tout le temps."
+    sael ""
+
+# game/scenario/5_0.rpy:598
+translate english 840c0157:
+
+    # noam reflechit "À cause des animaux ?"
+    noam reflechit ""
 
 # game/scenario/5_0.rpy:599
-translate english 75d5f8cb:
+translate english 23fff205:
 
-    # think "Ne sachant pas quoi faire, je marche sans réelle direction. Le Conclave parait désert."
-    think "With no idea what to do, I wander without any real direction. The Conclave seems deserted."
+    # sael neutre "Entre autres."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:600
+translate english 03aac147:
+
+    # "Elle continue de frotter."
+    ""
 
 # game/scenario/5_0.rpy:601
-translate english d61043e1:
+translate english 65305c0b:
 
-    # "La salle commune est vide : une chaise renversée, un plateau abandonné."
-    "The common room is empty: an overturned chair, an abandoned tray."
+    # noam "Tu sais, j'essayais pas de dire que Ryn avait raison hier."
+    noam ""
+
+# game/scenario/5_0.rpy:602
+translate english 7d6384fe:
+
+    # sael "Je sais."
+    sael ""
 
 # game/scenario/5_0.rpy:603
-translate english 5473d724:
+translate english 0eb37fa6:
 
-    # think "Je devrais faire quelque chose. Mais faire quoi ? Convaincre qui ? De quoi, exactement ?"
-    think "I should do something. But what? Convince whom? Of what, exactly?"
+    # noam "Il a parlé des gens morts près des frontières. Je..."
+    noam ""
+
+# game/scenario/5_0.rpy:604
+translate english 34fa668a:
+
+    # sael mefiant "Noam. Arrête."
+    sael mefiant ""
 
 # game/scenario/5_0.rpy:605
-translate english 0e005070:
+translate english 5e5e247d_1:
 
-    # think "Julian. Il doit encore être dans sa chambre."
-    think "Julian. He must still be in his room."
+    # "Je me tais."
+    ""
 
 # game/scenario/5_0.rpy:606
-translate english 306e3f71:
+translate english 67dd2401:
 
-    # think "Kael a dit qu'il avait tenté d'aller le voir hier soir."
-    think "Kael said he tried to see him last night."
+    # sael "Je ne t'ai pas demandé de venir m'expliquer ce qu'il ressent."
+    sael ""
 
 # game/scenario/5_0.rpy:607
-translate english fefb76eb:
+translate english 96a1d5a2:
 
-    # think "Qu'il lui avait répondu de le laisser tranquille."
-    think "That Julian told him to leave him alone."
+    # noam "Oui. Pardon."
+    noam ""
+
+# game/scenario/5_0.rpy:608
+translate english 0ba86455:
+
+    # sael "Chez nous aussi, des gens sont morts. Tu ne les connais pas. Tu ne peux pas les comparer."
+    sael ""
 
 # game/scenario/5_0.rpy:609
-translate english afc55ade:
+translate english c814c314:
 
-    # "Je m'arrête."
-    "I stop."
+    # noam inquiet "Je voulais pas les comparer."
+    noam inquiet ""
 
-# game/scenario/5_0.rpy:611
-translate english 830b14d8:
+# game/scenario/5_0.rpy:610
+translate english 2c43b9e2:
 
-    # think "Sinon, dans la salle d'observation, sur les ordinateurs, on peut voir l'état des districts."
-    think "Or I could check the observation room. The computers there show the state of the districts."
+    # sael "Alors ne le fais pas."
+    sael ""
 
 # game/scenario/5_0.rpy:612
-translate english 578c0187:
+translate english 3e8b2df2:
 
-    # think "Qu'espèrent les gens par rapport au vote de demain ? Je me le demande bien."
-    think "What are people hoping for from tomorrow's vote? I can't help wondering."
+    # "Elle dépose l'outil sur une étagère, puis se rassied, sans me regarder."
+    ""
+
+# game/scenario/5_0.rpy:613
+translate english 0a01b13d:
+
+    # sael neutre "La première fois qu'on nous a volé quelque chose, c'était des outils. Mon père s'est mis en colère parce qu'on en avait besoin pour réparer une porte."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:614
+translate english 911492c2_8:
+
+    # noam neutre "D'accord."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:615
+translate english 22ba0f06:
+
+    # sael "Après, ça a été du bétail. Et puis les gens ont commencé à ne plus rentrer."
+    sael ""
+
+# game/scenario/5_0.rpy:616
+translate english 3d9cb2ba:
+
+    # "Je cherche une réponse. Je n'en trouve pas."
+    ""
+
+# game/scenario/5_0.rpy:617
+translate english 4e075c5b:
+
+    # sael "Depuis la fermeture, les enfants peuvent sortir sans qu'on leur coure après. C'est tout ce que je te demande de comprendre."
+    sael ""
+
+# game/scenario/5_0.rpy:618
+translate english 8417e517:
+
+    # noam inquiet "Et les familles séparées par cette même fermeture ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:619
+translate english 0d282b8f:
+
+    # sael mefiant "Je sais qu'elles existent."
+    sael mefiant ""
+
+# game/scenario/5_0.rpy:620
+translate english b11ae2df_2:
+
+    # noam "Je sais."
+    noam ""
+
+# game/scenario/5_0.rpy:621
+translate english 0d6e1ab2:
+
+    # sael "Non, je crois pas. Tu as posé ta question comme si j'allais découvrir leur existence grâce à toi."
+    sael ""
+
+# game/scenario/5_0.rpy:622
+translate english 89a08a63:
+
+    # noam inquiet "Ouais. Vu comme ça..."
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:623
+translate english 60d0f00f:
+
+    # sael "Tu viens de Harmonie. Là-bas, ce n'est pas la même chose."
+    sael ""
+
+# game/scenario/5_0.rpy:624
+translate english 2430cdae:
+
+    # noam reflechit "Non. Clairement."
+    noam reflechit ""
+
+# game/scenario/5_0.rpy:626
+translate english 2707e358:
+
+    # "Sael se lève pour replacer le chiffon sur l'étagère."
+    ""
+
+# game/scenario/5_0.rpy:627
+translate english ae254667:
+
+    # sael neutre "Mara est venue hier soir. Elle a posé presque les mêmes questions que toi. Mais elle a surtout voulu savoir comment on protège les passages."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:628
+translate english 9db95eb2:
+
+    # noam "Elle serait contre aussi ?"
+    noam ""
+
+# game/scenario/5_0.rpy:629
+translate english 174d8bcb:
+
+    # sael "Demande-lui. C'est son vote."
+    sael ""
+
+# game/scenario/5_0.rpy:630
+translate english 3b954a8e:
+
+    # noam "Je demanderai."
+    noam ""
+
+# game/scenario/5_0.rpy:631
+translate english 64db6e30:
+
+    # sael reflechit "Si votre projet prévoyait une protection des villages, je le lirais. Mais ce n'est pas ce qui est écrit."
+    sael reflechit ""
+
+# game/scenario/5_0.rpy:632
+translate english c3f13d8d:
+
+    # sael determine "Demain, je voterai non."
+    sael determine ""
+
+# game/scenario/5_0.rpy:633
+translate english b959e396:
+
+    # noam triste "D'accord."
+    noam triste ""
 
 # game/scenario/5_0.rpy:634
-translate english 1bd81187:
+translate english 1227c200:
 
-    # think "Bon, Julian m'inquiète à ne plus se montrer du tout, ça ne lui ressemble pas."
-    think "Still, Julian worries me. He hasn't shown his face at all, and that's not like him."
+    # sael "Tu n'essaies même pas de discuter ?"
+    sael ""
+
+# game/scenario/5_0.rpy:635
+translate english 9672bd2d:
+
+    # noam neutre "Tu viens de me dire que tu voterais non."
+    noam neutre ""
 
 # game/scenario/5_0.rpy:636
-translate english 906fa59f:
+translate english 76182afa:
 
-    # "Je frappe."
-    "I knock."
+    # sael sourire "Pour une fois, on gagne du temps."
+    sael sourire ""
+
+# game/scenario/5_0.rpy:637
+translate english 3ba3f0ae:
+
+    # noam sourire "Tu vois ? On peut être d'accord sur quelque chose."
+    noam sourire ""
+
+# game/scenario/5_0.rpy:638
+translate english 8d51b50a:
+
+    # sael mefiant "Ne prends pas trop confiance."
+    sael mefiant ""
+
+# game/scenario/5_0.rpy:639
+translate english 250168e9:
+
+    # "À la porte, elle retient un instant la poignée."
+    ""
+
+# game/scenario/5_0.rpy:640
+translate english 71728503:
+
+    # sael neutre "Au fait. Si tu croises Kael..."
+    sael neutre ""
 
 # game/scenario/5_0.rpy:641
-translate english e0450218:
+translate english c1d43630:
 
-    # think "Rien."
-    think "Nothing."
+    # noam "Oui ?"
+    noam ""
 
 # game/scenario/5_0.rpy:642
-translate english 7c3656c3:
+translate english 7d1f0f8d:
 
-    # "Je frappe encore."
-    "I knock again."
+    # sael "Dis-lui que je n'ai pas perdu ses vis."
+    sael ""
 
-# game/scenario/5_0.rpy:647
-translate english e27c9166:
+# game/scenario/5_0.rpy:643
+translate english 924ae628:
 
-    # think "J'entends un mouvement derrière la porte."
-    think "I hear movement behind the door."
+    # noam "Tu pourrais lui rendre."
+    noam ""
 
-# game/scenario/5_0.rpy:649
-translate english 0ff8b0f6:
+# game/scenario/5_0.rpy:644
+translate english 795d0a72:
 
-    # noam "Julian. C'est moi."
-    noam "Julian. It's me."
+    # sael "Ce sont mes vis."
+    sael ""
 
-# game/scenario/5_0.rpy:657
-translate english e4478f60:
+# game/scenario/5_0.rpy:645
+translate english c924a7ac:
 
-    # "La porte s'ouvre."
-    "The door opens."
+    # noam "Je vais essayer de formuler ça diplomatiquement."
+    noam ""
 
-# game/scenario/5_0.rpy:659
-translate english 1a484bcf:
+# game/scenario/5_0.rpy:646
+translate english 084a1eb6:
 
-    # think "Julian n'a l'air ni détruit ni même vraiment atteint."
-    think "Julian doesn't look devastated, or even particularly affected."
+    # "Elle ouvre la porte avec un léger sourire."
+    ""
 
-# game/scenario/5_0.rpy:661
-translate english 73afef37:
+# game/scenario/5_0.rpy:650
+translate english 5bdf2d58:
 
-    # julian taquin "Noam. Tu viens constater les dégâts ?"
-    julian taquin "Noam. Here to survey the damage?"
+    # think "J'étais venu pour parler du vote. Je repars avec une dispute sur des vis à transmettre à Kael."
+    think ""
 
-# game/scenario/5_0.rpy:663
-translate english 7457e700:
+# game/scenario/5_0.rpy:651
+translate english c2ac6005:
 
-    # noam hesitation "Je venais surtout voir comment tu allais."
-    noam hesitation "I mainly came to see how you were doing."
+    # think "Et Sael n'a pas changé d'avis. Je crois que je m'y attendais."
+    think ""
 
 # game/scenario/5_0.rpy:665
-translate english d166184d:
+translate english 3bf250e1:
 
-    # julian sourire "Oh. C'est presque touchant."
-    julian sourire "Oh. That's almost touching."
+    # think "Il est déjà l'après-midi. Je n'ai toujours pas revu Julian."
+    think ""
+
+# game/scenario/5_0.rpy:666
+translate english d7e02b98:
+
+    # "Je consulte ma tablette. Pas de message de lui. Je pourrais aller voir s'il est vraiment enfermé dans sa chambre."
+    ""
 
 # game/scenario/5_0.rpy:667
-translate english 121b3b05:
+translate english b1591d73:
 
-    # "Il se pousse. Cette fois, l'invitation est réelle. Il m'invite à rentrer."
-    "He steps aside. This time, the invitation is genuine. He lets me in."
+    # "La salle d'observation est aussi ouverte. J'aimerais regarder les relevés sur Limen sans devoir interrompre Sael toutes les deux minutes."
+    ""
 
-# game/scenario/5_0.rpy:675
-translate english 03f83cf9:
+# game/scenario/5_0.rpy:668
+translate english 73337dad:
 
-    # think "La chambre est trop propre. Une pièce témoin où rien ne dépasse, rien ne vit."
-    think "The room is too clean. A showroom where nothing sticks out and nothing lives."
+    # think "Je ne ferai pas les deux aujourd'hui."
+    think ""
 
-# game/scenario/5_0.rpy:677
-translate english 334e5d87:
+# game/scenario/5_0.rpy:691
+translate english 4c45e69c:
 
-    # julian neutre "Alors ? Laisse moi deviner. Tu veux me dire de ne pas prendre les résultats comme quelque chose de personnel ?"
-    julian neutre "Well? Let me guess. You want to tell me not to take the result personally?"
+    # noam "Julian ? C'est Noam."
+    noam ""
 
-# game/scenario/5_0.rpy:678
-translate english d8721a40:
+# game/scenario/5_0.rpy:693
+translate english 93b7f0ce:
 
-    # julian taquin "Ou m'offrir une de tes phrases calmes, prudentes et miraculeusement sans conclusion ?"
-    julian taquin "Or offer me one of your calm, careful sentences that somehow never reaches a conclusion?"
-
-# game/scenario/5_0.rpy:680
-translate english 05711d9e:
-
-    # noam "Disons que je ne suis pas vraiment venu avec un dialogue préétabli."
-    noam "Let's just say I didn't come with a prepared script."
-
-# game/scenario/5_0.rpy:682
-translate english 4da8d729:
-
-    # julian rire "Oh, comme c'est surprenant."
-    julian rire "Oh, what a surprise."
-
-# game/scenario/5_0.rpy:684
-translate english c12cbf7d:
-
-    # noam reflexion "Tu n'as pas l'air aussi abattu qu'hier."
-    noam reflexion "You don't seem as crushed as you did yesterday."
-
-# game/scenario/5_0.rpy:686
-translate english 1d7e6040:
-
-    # julian sourire "Parce que je ne le suis pas, du moins pas vraiment."
-    julian sourire "Because I'm not. Not really."
-
-# game/scenario/5_0.rpy:688
-translate english 7123d144:
-
-    # "Julian pose la main sur le brouilleur."
-    "Julian places a hand on the jammer."
+    # noam "Je voulais juste..."
+    noam ""
 
 # game/scenario/5_0.rpy:694
-translate english f7cf74cc:
+translate english 63ed37c8:
 
-    # think "Le grésillement disparaît. La caméra pivote. Julian se met en scène."
-    think "The static vanishes. The camera swivels away. Julian takes the stage."
+    # julian "S'il s'agit de refaire le vote, c'est non."
+    julian ""
 
-# game/scenario/5_0.rpy:696
-translate english 5fcadd31:
+# game/scenario/5_0.rpy:695
+translate english 0c9080b5:
 
-    # julian triste "J'avoue que c'est difficile. Je croyait sincèrement que nous pouvions accomplir quelque chose de grand."
-    julian triste "I admit, it is difficult. I sincerely believed we could accomplish something great."
-
-# game/scenario/5_0.rpy:697
-translate english 8939b9b3:
-
-    # julian decu "Et, au moment décisif, VOUS avez choisi la peur."
-    julian decu "And when the decisive moment came, YOU chose fear."
+    # noam sourire "Ça tombe bien, j'ai oublié mon urne."
+    noam sourire ""
 
 # game/scenario/5_0.rpy:699
-translate english 331390d3:
+translate english a17cbfe1:
 
-    # noam reflexion "Sérieux ?! Arrête de..."
-    noam reflexion "Seriously?! Stop..."
+    # julian taquin "Voilà donc notre grand médiateur. Tu viens prendre des nouvelles du perdant ?"
+    julian taquin ""
+
+# game/scenario/5_0.rpy:700
+translate english 082aca23:
+
+    # noam inquiet "Je viens prendre des nouvelles de toi."
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:701
+translate english 2900ab73:
+
+    # julian sourire "Parfaitement vivant. Tu vois ?"
+    julian sourire ""
+
+# game/scenario/5_0.rpy:702
+translate english 1e89aff3:
+
+    # noam "Je vois."
+    noam ""
+
+# game/scenario/5_0.rpy:703
+translate english c1a6a5a6:
+
+    # julian "Tu peux maintenant rassurer tout le dortoir."
+    julian ""
+
+# game/scenario/5_0.rpy:704
+translate english 1a5f9ad9:
+
+    # noam "Je peux aussi entrer ?"
+    noam ""
 
 # game/scenario/5_0.rpy:705
-translate english 936e647f:
+translate english b802fb17:
 
-    # noam reflexion "...jouer la comédie."
-    noam reflexion "...putting on an act."
-
-# game/scenario/5_0.rpy:708
-translate english a0487ad5:
-
-    # julian rire "Évidemment que je joue. Quand Kami regarde, il faut lui donner quelque chose qu'elle ne puisse pas utiliser contre nous."
-    julian rire "Of course I'm acting. When Kami is watching, you have to give her something she can't use against us."
-
-# game/scenario/5_0.rpy:709
-translate english aaf192dd:
-
-    # julian sourire "L'opinion publique est bien plus dangereuse que tu ne le crois !"
-    julian sourire "Public opinion is far more dangerous than you think!"
+    # "Julian soupire puis s'écarte."
+    ""
 
 # game/scenario/5_0.rpy:711
-translate english f9408221:
+translate english 3f849265:
 
-    # noam desaccord "Donc tout ça, c'était pour l'image. Pour TON image ?!"
-    noam desaccord "So all of this was for appearances. For YOUR image?!"
+    # "Sa chambre est impeccablement rangée, sauf une tablette au milieu du bureau. La rediffusion du vote tourne en silence."
+    ""
+
+# game/scenario/5_0.rpy:712
+translate english e8c995b4:
+
+    # noam surpris "Tu regardes encore ça ?"
+    noam surpris ""
 
 # game/scenario/5_0.rpy:713
-translate english d3cb97f3:
+translate english 14214d51:
 
-    # julian taquin "L'image, c'est ce qui reste quand une idée échoue. Et ce qui permet à la suivante d'exister."
-    julian taquin "An image is what remains when an idea fails. And what allows the next one to exist."
+    # julian neutre "Je regarde ce que je pourrais faire différemment."
+    julian neutre ""
 
 # game/scenario/5_0.rpy:714
-translate english ef52b43b:
+translate english a4656e45:
 
-    # julian sourire "Et le plus beau c'est que, tu sais. Noam, il faut aussi se servir de ses échecs."
-    julian sourire "And the best part, Noam, is that you can make use of your failures too."
+    # noam "Le résultat est le même, tu sais."
+    noam ""
+
+# game/scenario/5_0.rpy:715
+translate english aba431c9:
+
+    # julian "Merci. Je n'avais pas remarqué."
+    julian ""
+
+# game/scenario/5_0.rpy:716
+translate english 69967815:
+
+    # "Il arrête la vidéo, la remet deux secondes en arrière et me fait signe d'approcher."
+    ""
+
+# game/scenario/5_0.rpy:717
+translate english 63483048:
+
+    # julian "Regarde mon visage, là."
+    julian ""
+
+# game/scenario/5_0.rpy:718
+translate english 86366e31:
+
+    # noam "Quoi, ton visage ?"
+    noam ""
+
+# game/scenario/5_0.rpy:719
+translate english b941db7a:
+
+    # julian "Est-ce que je parais convaincant ?"
+    julian ""
 
 # game/scenario/5_0.rpy:720
-translate english f64dbdc3:
+translate english f2fdd6f2:
 
-    # julian triste "Il faut accepter la défaite avec dignité. Mais j'ai porté ce vote jusqu'au bout."
-    julian triste "You have to accept defeat with dignity. But I carried this vote all the way to the end."
+    # noam "Julian..."
+    noam ""
 
 # game/scenario/5_0.rpy:721
-translate english 7bbd30c5:
+translate english deccd08e:
 
-    # julian decu "Alors c'est normal que je sois déçu !"
-    julian decu "So of course I'm disappointed!"
+    # julian "Je pose une question simple."
+    julian ""
 
-# game/scenario/5_0.rpy:727
-translate english 07e83f5b:
+# game/scenario/5_0.rpy:722
+translate english c3b3580e:
 
-    # noam reflexion "Et toi, dans tout ça ? Où s'arrête le masque que tu portes ?"
-    noam reflexion "And what about you beneath all that? Where does the mask end?"
+    # noam reflechit "Tu as l'air d'avoir mal dormi."
+    noam reflechit ""
+
+# game/scenario/5_0.rpy:723
+translate english 99d11ace:
+
+    # julian "C'est vrai. Mauvaise réponse."
+    julian ""
+
+# game/scenario/5_0.rpy:724
+translate english 109fd068:
+
+    # noam "Tu devrais peut-être dormir, alors."
+    noam ""
+
+# game/scenario/5_0.rpy:725
+translate english 1ab9a8a8:
+
+    # julian "Attends. Je vais te montrer."
+    julian ""
+
+# game/scenario/5_0.rpy:726
+translate english d9db33e6:
+
+    # "Il prend un petit brouilleur près de la tablette. Le voyant de la caméra au plafond s'éteint."
+    ""
+
+# game/scenario/5_0.rpy:728
+translate english b0451c7b:
+
+    # julian "Normalement, tout ce qu'on fait ici peut finir dans une diffusion."
+    julian ""
 
 # game/scenario/5_0.rpy:729
-translate english 9c1538ab:
+translate english cd479356:
 
-    # julian neutre "Moi ? je fait ce qu'il faut pour rester utile à la société."
-    julian neutre "Me? I do what I must to remain useful to society."
+    # noam "Tu m'avais déjà dit que tu détestais ça."
+    noam ""
+
+# game/scenario/5_0.rpy:730
+translate english f2715e74:
+
+    # julian "Je déteste ne pas savoir quel moment on va montrer."
+    julian ""
+
+# game/scenario/5_0.rpy:731
+translate english a24e2332:
+
+    # "Il éteint le brouilleur et se place face à la caméra."
+    ""
+
+# game/scenario/5_0.rpy:735
+translate english cb2fa863:
+
+    # julian triste "À tous ceux qui nous regardent : le résultat d'hier nous déçoit profondément..."
+    julian triste ""
 
 # game/scenario/5_0.rpy:736
-translate english 43a17540:
+translate english 12ce6d71:
 
-    # noam "Tu veux aider les gens."
-    noam "You want to help people."
+    # "Il marque une pause. Trois secondes. Quatre."
+    ""
 
 # game/scenario/5_0.rpy:737
-translate english 8a92a5ed:
+translate english 408f557c:
 
-    # julian sourire "C'est gentil de le remarquer."
-    julian sourire "How kind of you to notice."
+    # julian "Non. Trop long."
+    julian ""
 
-# game/scenario/5_0.rpy:741
-translate english cdb88327:
+# game/scenario/5_0.rpy:743
+translate english c6b433c2:
 
-    # noam "Tu veux qu'on te regarde aider les gens."
-    noam "You want people to see you helping them."
+    # noam surpris "Tu répètes un discours ?"
+    noam surpris ""
 
-# game/scenario/5_0.rpy:742
-translate english c9b6dc32:
+# game/scenario/5_0.rpy:744
+translate english a4fe6745:
 
-    # julian inquiet "..."
-    julian inquiet "..."
+    # julian neutre "Je travaille. Ne fais pas cette tête."
+    julian neutre ""
 
 # game/scenario/5_0.rpy:745
-translate english cefe4653:
+translate english 352f900c:
 
-    # noam "Tu t'en fiches complètement."
-    noam "You don't care at all."
+    # noam "Je suis venu te demander comment tu allais !"
+    noam ""
 
 # game/scenario/5_0.rpy:746
-translate english 92689cd4:
+translate english d3726821:
 
-    # julian taquin "Evidemment, tout est de la faute de ce connard de Julian."
-    julian taquin "Of course. Everything is that asshole Julian's fault."
+    # julian taquin "Et tu as découvert un homme occupé. C'est rassurant."
+    julian taquin ""
+
+# game/scenario/5_0.rpy:747
+translate english 1c1a8d11:
+
+    # noam colere "Tu veux que je sois sincère ?"
+    noam colere ""
 
 # game/scenario/5_0.rpy:748
-translate english 3eb720f2:
+translate english bbe65ff0:
 
-    # julian sourire "Que le vote passe ou qu'il tombe, ce vote laisse quelque chose, une marque indélébile, sur la société."
-    julian sourire "Whether it passes or fails, this vote will leave something behind—an indelible mark on society."
+    # julian "Je sens que tu vas l'être même si je dis non."
+    julian ""
 
 # game/scenario/5_0.rpy:749
-translate english 9314efb7:
+translate english 8f57b46d:
 
-    # julian idee "S'il passe, j'ai porté une idée décisive. S'il tombe, j'ai combattu votre peur du changement."
-    julian idee "If it passes, I championed a decisive idea. If it fails, I fought your fear of change."
+    # noam "Ton petit silence tragique, on dirait que tu attends que quelqu'un te remette une médaille."
+    noam ""
 
 # game/scenario/5_0.rpy:750
-translate english 8f0ecf30:
+translate english 79362ce1:
 
-    # julian rire "Dans les deux cas, l'histoire sait où me placer."
-    julian rire "Either way, history knows where to place me."
+    # julian colere "Ah. Charmant."
+    julian colere ""
+
+# game/scenario/5_0.rpy:751
+translate english b1053494:
+
+    # julian "Tu aurais dit quoi, toi ?"
+    julian ""
+
+# game/scenario/5_0.rpy:752
+translate english faa7c7a1:
+
+    # noam "Rien. J'aurais parlé normalement."
+    noam ""
+
+# game/scenario/5_0.rpy:753
+translate english 7b914e3f:
+
+    # julian taquin "Vraiment ? Montre."
+    julian taquin ""
+
+# game/scenario/5_0.rpy:754
+translate english d34ed396_1:
+
+    # noam surpris "Pardon ?"
+    noam surpris ""
 
 # game/scenario/5_0.rpy:755
-translate english adaeff24:
+translate english 09215c20:
 
-    # noam determine "Tu veux être indispensable."
-    noam determine "You want to be indispensable."
+    # julian "Là. À la caméra. Imagine que des millions de gens t'écoutent."
+    julian ""
 
 # game/scenario/5_0.rpy:756
-translate english 30b0e0e9:
+translate english 6b5b886c:
 
-    # julian inquiet "Ce n'est pas un défaut."
-    julian inquiet "That isn't a flaw."
+    # noam "Je refuse."
+    noam ""
+
+# game/scenario/5_0.rpy:757
+translate english ac17cc60:
+
+    # julian "Tu viens de dire que c'était simple."
+    julian ""
+
+# game/scenario/5_0.rpy:758
+translate english f6188f6e:
+
+    # noam "J'ai dit normalement, pas simplement."
+    noam ""
+
+# game/scenario/5_0.rpy:759
+translate english 4b9029dd:
+
+    # "Il me tend le brouilleur avec un sourire beaucoup trop satisfait."
+    ""
 
 # game/scenario/5_0.rpy:760
-translate english 1d35a5ab:
+translate english ac7cf909:
 
-    # noam "Tu veux prouver que les autres sont lâches."
-    noam "You want to prove everyone else is a coward."
+    # julian "Allez. Dix secondes."
+    julian ""
 
-# game/scenario/5_0.rpy:761
-translate english 6edc8dff:
+# game/scenario/5_0.rpy:766
+translate english cbed9c42:
 
-    # julian sourire "Je n'ai pas besoin de le prouver. Ils le font très bien tout seuls."
-    julian sourire "I don't need to prove it. They do an excellent job on their own."
+    # noam inquiet "Euh... bonjour. Alors, hier, ça s'est mal passé."
+    noam inquiet ""
 
-# game/scenario/5_0.rpy:764
-translate english e340202f:
+# game/scenario/5_0.rpy:767
+translate english 957b9a96:
 
-    # noam "Tu veux juste gagner."
-    noam "You just want to win."
+    # julian "Continue."
+    julian ""
 
-# game/scenario/5_0.rpy:765
-translate english a0f3d471:
+# game/scenario/5_0.rpy:768
+translate english 1cfe3cd1:
 
-    # julian neutre "Gagner quoi ? Tu vois, même toi tu ne sais pas."
-    julian neutre "Win what? See, even you don't know."
+    # noam "On a essayé. On a perdu. Et je... voilà."
+    noam ""
+
+# game/scenario/5_0.rpy:769
+translate english 3ef90e3d:
+
+    # julian "Tu viens de dire « voilà » à des millions de personnes."
+    julian ""
+
+# game/scenario/5_0.rpy:770
+translate english 71a5f4c5:
+
+    # noam "Je t'avais prévenu."
+    noam ""
 
 # game/scenario/5_0.rpy:771
-translate english da1de418:
+translate english 246a3b80:
 
-    # julian triste "Mais ce n'est pas fini, on a encore 9 votes à traverser. Je crois encore qu'ils peuvent dire quelque chose de nous."
-    julian triste "But this isn't over. We still have nine votes ahead of us. I still believe they can reveal something about who we are."
+    # julian "Au moins, tu ne leur as pas demandé de patienter pendant une minute de silence."
+    julian ""
+
+# game/scenario/5_0.rpy:774
+translate english 8f592ab1:
+
+    # noam neutre "Non. Je ne fais pas ton numéro."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:775
+translate english 8e3c4915:
+
+    # julian colere "Ce n'est pas un numéro."
+    julian colere ""
+
+# game/scenario/5_0.rpy:776
+translate english 587ee729:
+
+    # noam "Alors arrête de me demander de jouer dedans."
+    noam ""
+
+# game/scenario/5_0.rpy:777
+translate english c955c73e:
+
+    # "Julian reprend le brouilleur. Son sourire se crispe."
+    ""
 
 # game/scenario/5_0.rpy:780
-translate english 1b7e30da:
+translate english a34bbb99:
 
-    # noam determine "Tu veux qu'on ait besoin de toi pour y croire."
-    noam determine "You want us to need you before we can believe in it."
+    # noam neutre "Coupe-la. On essaie sans public."
+    noam neutre ""
 
-# game/scenario/5_0.rpy:784
-translate english 9c75b5d4:
+# game/scenario/5_0.rpy:781
+translate english 8d1e0ccf:
 
-    # noam desaccord "Tu es seulement cynique."
-    noam desaccord "You're just a cynic."
+    # julian "Et qui va juger ?"
+    julian ""
+
+# game/scenario/5_0.rpy:782
+translate english 8a92f17d:
+
+    # noam "Personne. C'est le principe."
+    noam ""
+
+# game/scenario/5_0.rpy:783
+translate english b51a737a:
+
+    # "Julian hésite avant d'éteindre la caméra."
+    ""
+
+# game/scenario/5_0.rpy:785
+translate english 64831275:
+
+    # julian neutre "Quand j'étais plus jeune, j'ai fait un discours dans une salle quasiment vide."
+    julian neutre ""
+
+# game/scenario/5_0.rpy:786
+translate english 03bdde15_3:
+
+    # noam "Ah."
+    noam ""
+
+# game/scenario/5_0.rpy:787
+translate english 4936ccf7:
+
+    # julian "Il y avait huit personnes. Neuf en me comptant. Et une qui s'était trompée de salle."
+    julian ""
 
 # game/scenario/5_0.rpy:788
-translate english c4467a64:
+translate english 9f24c906:
 
-    # noam reflexion "Tu as peur que le vote passe sans toi."
-    noam reflexion "You're afraid the vote might pass without you."
+    # noam sourire "Tu comptes encore celle-là ?"
+    noam sourire ""
+
+# game/scenario/5_0.rpy:789
+translate english 7bc9a445:
+
+    # julian taquin "Elle est restée jusqu'à la fin. C'est de la loyauté."
+    julian taquin ""
+
+# game/scenario/5_0.rpy:790
+translate english a8825e97:
+
+    # noam "Et tu avais convaincu qui ?"
+    noam ""
 
 # game/scenario/5_0.rpy:791
-translate english b55bdd44:
+translate english 5497d4c9:
 
-    # noam determine "Tu ne veux pas seulement que le vote passe."
-    noam determine "You don't just want the vote to pass."
+    # julian "Aucune idée. J'avais passé la moitié du temps à regarder la porte."
+    julian ""
 
 # game/scenario/5_0.rpy:792
-translate english 9ed171d1:
+translate english 06e71761_4:
 
-    # noam "Tu veux qu'il ait besoin de toi pour passer."
-    noam "You want it to need you in order to pass."
+    # noam "Pourquoi ?"
+    noam ""
 
 # game/scenario/5_0.rpy:794
-translate english c9b6dc32_1:
+translate english 4de25693:
 
-    # julian inquiet "..."
-    julian inquiet "..."
+    # julian neutre "J'attendais quelqu'un."
+    julian neutre ""
 
 # game/scenario/5_0.rpy:795
-translate english cf484edb:
+translate english 31459814:
 
-    # julian "C'est une façon remarquablement injuste de résumer une ambition sincère."
-    julian "That's a spectacularly unfair way to dismiss a genuine ambition."
+    # noam "Qui ?"
+    noam ""
+
+# game/scenario/5_0.rpy:796
+translate english ec0adb45:
+
+    # julian "Peu importe."
+    julian ""
 
 # game/scenario/5_0.rpy:797
-translate english 290dd969_4:
+translate english 98df6cbf:
 
-    # noam "Non."
-    noam "No."
+    # "Il relance la vidéo du vote, puis l'arrête presque aussitôt."
+    ""
 
 # game/scenario/5_0.rpy:798
-translate english dafc11c3:
+translate english c9bdf5fd:
 
-    # noam "C'est une façon très précise."
-    noam "It's an extremely accurate one."
+    # julian decu "J'avais vraiment cru que ça passerait."
+    julian decu ""
+
+# game/scenario/5_0.rpy:799
+translate english 0a62bcd9_3:
+
+    # noam neutre "Je sais."
+    noam neutre ""
 
 # game/scenario/5_0.rpy:800
-translate english a343410a:
+translate english 90a190c5:
 
-    # julian peur "Tu crois que c'est drôle ?"
-    julian peur "You think this is funny?"
-
-# game/scenario/5_0.rpy:801
-translate english e052a952:
-
-    # julian inquiet "Tu crois que je n'ai jamais pensé à ce qui reste quand personne n'a plus besoin de moi ?"
-    julian inquiet "Do you think I've never wondered what remains when no one needs me anymore?"
+    # julian "Non. Tu crois que tu sais. J'ai passé des jours à dire aux gens que ça pouvait marcher."
+    julian ""
 
 # game/scenario/5_0.rpy:804
-translate english 49567e9b:
+translate english a50dbd88:
 
-    # noam reflexion "Tu veux être celui autour de qui le vote s'organise."
-    noam reflexion "You want to be the person the whole vote revolves around."
+    # noam "Et Tomas ?"
+    noam ""
 
 # game/scenario/5_0.rpy:805
-translate english eb5b22c9:
+translate english 0990a798:
 
-    # noam "Pas seulement celui qui vote pour."
-    noam "Not merely someone who votes for it."
+    # julian neutre "Quoi, Tomas ?"
+    julian neutre ""
 
-# game/scenario/5_0.rpy:807
-translate english 48ff50e8:
+# game/scenario/5_0.rpy:806
+translate english 91cf4109:
 
-    # julian reflexion "Peut-être. Ou peut-être que tu es incapable de me comprendre."
-    julian reflexion "Perhaps. Or perhaps you're incapable of understanding me."
+    # noam "Tu l'as coincé dans la salle de repos."
+    noam ""
+
+# game/scenario/5_0.rpy:808
+translate english 22a2fa97:
+
+    # julian colere "Je voulais qu'il écoute !"
+    julian colere ""
+
+# game/scenario/5_0.rpy:809
+translate english 8c6932b0:
+
+    # noam "Il écoutait. Il voulait juste que tu le laisses sortir."
+    noam ""
 
 # game/scenario/5_0.rpy:810
-translate english 25bb634c:
+translate english 3b72cc75:
 
-    # noam desaccord "Tu joues avec tout le monde."
-    noam desaccord "You toy with everyone."
+    # "Julian ouvre la bouche, puis tourne les yeux vers la tablette."
+    ""
+
+# game/scenario/5_0.rpy:811
+translate english 0efcb7f0:
+
+    # julian decu "Oui. Bon."
+    julian decu ""
 
 # game/scenario/5_0.rpy:812
-translate english fcfed331:
+translate english f61ee499:
 
-    # julian sourire "Et toi, tu me donnes exactement la scène qu'il me fallait."
-    julian sourire "And you're giving me exactly the scene I needed."
+    # noam "Tu lui as parlé depuis ?"
+    noam ""
 
 # game/scenario/5_0.rpy:813
-translate english 02932566:
+translate english c6e07b86:
 
-    # julian taquin "Alors, je dois te le dire..."
-    julian taquin "So I have to say..."
+    # julian "Pas encore."
+    julian ""
+
+# game/scenario/5_0.rpy:814
+translate english c8b55d81:
+
+    # noam "Tu pourrais."
+    noam ""
+
+# game/scenario/5_0.rpy:815
+translate english 9c218429:
+
+    # julian neutre "Je sais."
+    julian neutre ""
+
+# game/scenario/5_0.rpy:816
+translate english 00ae19cf:
+
+    # noam "Tu veux que je..."
+    noam ""
+
+# game/scenario/5_0.rpy:817
+translate english 6e79dee8:
+
+    # julian "Non. Surtout pas."
+    julian ""
+
+# game/scenario/5_0.rpy:819
+translate english 0234d95c:
+
+    # julian "Il m'a dit qu'il ne voulait plus discuter avec moi pendant un moment."
+    julian ""
 
 # game/scenario/5_0.rpy:820
-translate english b6e71c2e:
+translate english 2b7bfdeb:
 
-    # julian sourire "Merci d'être venu, Noam."
-    julian sourire "Thank you for coming, Noam."
+    # noam "Alors laisse-lui un moment."
+    noam ""
 
 # game/scenario/5_0.rpy:821
-translate english ce4e9bdd:
+translate english 1c5fffcf:
 
-    # julian triste "Même nos désaccords prouvent que tout ça compte encore."
-    julian triste "Even our disagreements prove that this still matters."
+    # julian "C'est ce que je fais."
+    julian ""
 
-# game/scenario/5_0.rpy:827
-translate english 87c1fc3f:
+# game/scenario/5_0.rpy:822
+translate english 0850ab5d:
 
-    # noam "Pff, t'es incorrigible. Un putain de manipulateur."
-    noam "Ugh, you're hopeless. A fucking manipulator."
+    # "Il coupe la vidéo. Cette fois, il ne la remet pas."
+    ""
 
 # game/scenario/5_0.rpy:829
-translate english a08fde9b:
+translate english aa081c13:
 
-    # julian sourire "Oh pauvre chou. Pourquoi est-ce que j'arrêterais juste avant la fin ?"
-    julian sourire "Oh, poor thing. Why would I stop right before the end?"
+    # noam neutre "Tu sais, on peut avoir besoin de toi sans applaudir à chaque fois que tu entres quelque part."
+    noam neutre ""
 
 # game/scenario/5_0.rpy:830
-translate english 5cbf22b9:
+translate english 16a420c5:
 
-    # julian colere "Allez houste, tu ne me sers plus à rien maintenant."
-    julian colere "Now shoo. You're no use to me anymore."
+    # julian taquin "Tu proposes que je fasse mon entrée plus discrètement ?"
+    julian taquin ""
+
+# game/scenario/5_0.rpy:831
+translate english c9071a14:
+
+    # noam "Je propose que tu essaies une fois."
+    noam ""
 
 # game/scenario/5_0.rpy:832
-translate english 4a3fe215:
+translate english 0ad94c1a:
 
-    # "Il me pousse en direction de la sortie. Un sourire sur le visage."
-    "He pushes me toward the exit, a smile on his face."
+    # julian "Je vais étudier cette idée révolutionnaire."
+    julian ""
+
+# game/scenario/5_0.rpy:835
+translate english 65643669:
+
+    # noam colere "Tu prépares même tes réactions. Comment tu veux qu'on te fasse confiance ?"
+    noam colere ""
+
+# game/scenario/5_0.rpy:836
+translate english 03ddc21e:
+
+    # julian colere "Parce que les autres font toujours tout spontanément, peut-être ?"
+    julian colere ""
+
+# game/scenario/5_0.rpy:837
+translate english 111ceaf9:
+
+    # noam "Ils ne répètent pas leurs émotions devant un miroir."
+    noam ""
+
+# game/scenario/5_0.rpy:838
+translate english afb65777:
+
+    # julian "Tu n'en sais rien."
+    julian ""
+
+# game/scenario/5_0.rpy:841
+translate english f4edc495:
+
+    # noam sourire "Elen cherche de la cannelle. Tu pourrais utiliser tes talents pour la négociation."
+    noam sourire ""
+
+# game/scenario/5_0.rpy:842
+translate english 424eada1:
+
+    # julian surpris "De la cannelle ?"
+    julian surpris ""
+
+# game/scenario/5_0.rpy:843
+translate english ade43296:
+
+    # noam "C'est une crise majeure, apparemment."
+    noam ""
+
+# game/scenario/5_0.rpy:844
+translate english 9f362214:
+
+    # julian rire "Elle m'a envoyé trois messages. Je croyais qu'elle se moquait de moi."
+    julian rire ""
 
 # game/scenario/5_0.rpy:845
-translate english 0d2ada7b:
+translate english cf093e3d:
 
-    # think "j'ai besoin d'avoir des réponses, j'ai besoin de savoir où en est le monde. Ce qu'il attend, ce qu'il espère."
-    think "I need answers. I need to know where the world stands. What it expects. What it hopes for."
+    # noam "Non. Elle prend ça très au sérieux."
+    noam ""
+
+# game/scenario/5_0.rpy:846
+translate english 0d8d444d:
+
+    # julian "Bon. Pour une fois, je peux peut-être sauver quelque chose."
+    julian ""
+
+# game/scenario/5_0.rpy:848
+translate english ba574b7b:
+
+    # julian neutre "Demain, c'est le vote sur les frontières."
+    julian neutre ""
+
+# game/scenario/5_0.rpy:849
+translate english 46081631_2:
+
+    # noam "Oui."
+    noam ""
+
+# game/scenario/5_0.rpy:850
+translate english 34f6fe13:
+
+    # julian "Sael va dire non."
+    julian ""
 
 # game/scenario/5_0.rpy:851
-translate english 458155a8:
+translate english d94b4b82:
 
-    # think "Derrière les baies vitrées, un silence vieux de milliards d'années ignore nos votes et notre survie."
-    think "Beyond the glass panes, a silence billions of years old ignores our votes and our survival."
+    # noam "Je l'ai vue ce matin."
+    noam ""
+
+# game/scenario/5_0.rpy:852
+translate english c1fa3153:
+
+    # julian reflechit "Elle t'a ouvert ?"
+    julian reflechit ""
+
+# game/scenario/5_0.rpy:853
+translate english 7d729edb:
+
+    # noam "Après quelques minutes."
+    noam ""
+
+# game/scenario/5_0.rpy:854
+translate english 9ef2c230:
+
+    # julian "À moi, elle a dit qu'elle n'avait pas besoin d'un vendeur de porte à porte."
+    julian ""
 
 # game/scenario/5_0.rpy:855
-translate english 5382daa7:
+translate english 4490acdd:
 
-    # "Elias est assis à la console, une tasse à la main, les yeux sur les données des districts."
-    "Elias is sitting at the console, mug in hand, eyes fixed on the district data."
+    # noam sourire "Elle a peut-être raison."
+    noam sourire ""
 
 # game/scenario/5_0.rpy:857
-translate english d760e133:
+translate english 6ce6acd1:
 
-    # elias neutre "Noam ?"
-    elias neutre "Noam?"
+    # julian "Tu pourrais faire semblant d'être de mon côté cinq minutes."
+    julian ""
+
+# game/scenario/5_0.rpy:858
+translate english 5f0a14f4:
+
+    # noam "J'étais de ton côté quand je suis venu frapper."
+    noam ""
 
 # game/scenario/5_0.rpy:859
-translate english 47f84221:
+translate english 2171900b:
 
-    # think "Il ne s'est même pas retourné."
-    think "He didn't even turn around."
+    # "Il n'a rien à répondre à ça."
+    ""
 
 # game/scenario/5_0.rpy:861
-translate english 0d0796c6:
+translate english 8a539812:
 
-    # elias sourire "Qu'est-ce que tu fais là ?"
-    elias sourire "What are you doing here?"
+    # julian hesitation "Je vais essayer de sortir ce soir."
+    julian hesitation ""
+
+# game/scenario/5_0.rpy:862
+translate english ae48b8ab:
+
+    # noam sourire "Même sans annonce préalable ?"
+    noam sourire ""
 
 # game/scenario/5_0.rpy:863
-translate english cbd0a261:
+translate english cb944302:
 
-    # noam surpris "Hein ? Comment tu as su que c'était moi ?!"
-    noam surpris "Huh? How did you know it was me?!"
+    # julian "Ne pousse pas."
+    julian ""
 
 # game/scenario/5_0.rpy:865
-translate english 3fa7bf4a:
+translate english f44f2e08:
 
-    # elias sourire "Facile, au bruit de tes pas."
-    elias sourire "Easy. Your footsteps."
+    # julian neutre "Bon. Je crois que j'ai eu ma dose de conseils."
+    julian neutre ""
 
 # game/scenario/5_0.rpy:866
-translate english 0207d0b8:
+translate english 726b4387:
 
-    # elias rire "Je t'ai déjà dit, non ? Que j'avais une excellente ouïe."
-    elias rire "I've told you before, haven't I? I've got great hearing."
+    # noam "D'accord. Je te laisse."
+    noam ""
+
+# game/scenario/5_0.rpy:867
+translate english 0c1f6ddd:
+
+    # julian taquin "Et pas un mot sur mes répétitions."
+    julian taquin ""
 
 # game/scenario/5_0.rpy:868
-translate english 63cd05c6:
+translate english 635e4e75:
 
-    # noam triste "Ah ouais, c'est vrai. Tout est vraiment plus calme aujourd'hui."
-    noam triste "Oh yeah, that's right. Everything really is quieter today."
+    # noam "Je ne promets rien concernant le discours du siècle."
+    noam ""
+
+# game/scenario/5_0.rpy:869
+translate english 2165cb59:
+
+    # julian "Noam."
+    julian ""
 
 # game/scenario/5_0.rpy:870
-translate english 39b0ff20:
+translate english bff221d6_1:
 
-    # elias neutre "Ouais. Mais la cafétéria, c'était chaud. Genre vraiment chaud."
-    elias neutre "Yeah. But the cafeteria was brutal. Like, seriously brutal."
+    # noam sourire "Bonne journée."
+    noam sourire ""
 
-# game/scenario/5_0.rpy:872
-translate english 61ca242b:
+# game/scenario/5_0.rpy:890
+translate english ebb64c6a:
 
-    # think "Il boit sans quitter l'écran des yeux."
-    think "He drinks without taking his eyes off the screen."
+    # "Elias est penché sur une console. Devant lui, un gobelet de café et trois petits morceaux de papier."
+    ""
 
-# game/scenario/5_0.rpy:874
-translate english 42798b03:
+# game/scenario/5_0.rpy:891
+translate english 45f27f9f:
 
-    # elias neutre "Regarde ça."
-    elias neutre "Look at this."
-
-# game/scenario/5_0.rpy:876
-translate english 5ff43c6d:
-
-    # "Des chiffres, des courbes et des noms défilent sur le panneau droit."
-    "Numbers, graphs, and names scroll across the right-hand panel."
-
-# game/scenario/5_0.rpy:878
-translate english 8b377445:
-
-    # noam reflexion "Il va falloir m'expliquer. Enfin… ces chiffres ça correspond à quoi ?"
-    noam reflexion "You'll have to explain this to me. I mean... what do these numbers represent?"
-
-# game/scenario/5_0.rpy:880
-translate english 1d388632:
-
-    # elias reflechit "Là. Regarde."
-    elias reflechit "There. Look."
-
-# game/scenario/5_0.rpy:882
-translate english 2a1a486f:
-
-    # "Il pointe du doigt une liste de noms qui défile."
-    "He points to a scrolling list of names."
-
-# game/scenario/5_0.rpy:884
-translate english 54232111:
-
-    # elias inquiet "C'est les noms des gens qui ont merdé. Enfin, c'est ce que l'écran dit."
-    elias inquiet "Those are the names of people who screwed up. At least, that's what the screen says."
-
-# game/scenario/5_0.rpy:885
-translate english d36c9c3f:
-
-    # elias triste "À côté, t'as la règle qu'ils ont brisée."
-    elias triste "Next to each one, you've got the rule they broke."
-
-# game/scenario/5_0.rpy:887
-translate english bc13aa37:
-
-    # think "Vol. Bagarre. Menace. La liste est longue et chaque ligne revient aux rations."
-    think "Theft. Fighting. Threats. The list is long, and every entry traces back to rations."
-
-# game/scenario/5_0.rpy:888
-translate english 2b0f881d:
-
-    # think "Ils veulent manger. Le système, lui, il compte les infractions."
-    think "They want food. The system just counts violations."
+    # elias sourire "Noam ! Attends, ne bouge pas."
+    elias sourire ""
 
 # game/scenario/5_0.rpy:892
-translate english 65c778f2:
+translate english 34e0a9a3_4:
 
-    # elias inquiet "Attends, regarde ça—"
-    elias inquiet "Wait, look at—"
+    # noam surpris "Quoi ?"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:893
+translate english 92f7d813_2:
+
+    # "Il ferme les yeux."
+    ""
 
 # game/scenario/5_0.rpy:894
-translate english a41ffbd5:
+translate english 7803b79f:
 
-    # "Son coude accroche la tasse."
-    "His elbow catches the mug."
+    # elias reflechit "Quatre pas. Tu traînes un peu le pied gauche. Oui, c'est toi."
+    elias reflechit ""
+
+# game/scenario/5_0.rpy:895
+translate english 6569908b:
+
+    # noam reflechit "J'aurais pu te le dire."
+    noam reflechit ""
+
+# game/scenario/5_0.rpy:897
+translate english 83c0030a:
+
+    # elias rire "Mais c'est moins drôle !"
+    elias rire ""
+
+# game/scenario/5_0.rpy:898
+translate english 9ae3280a:
+
+    # noam "Tu fais ça pour t'amuser ?"
+    noam ""
 
 # game/scenario/5_0.rpy:900
-translate english 714825aa:
+translate english 51e45b14:
 
-    # "Le café se répand sur les touches et le panneau latéral."
-    "Coffee spills across the keys and the side panel."
+    # elias gene "J'essaie de reconnaître les gens au bruit. Ça sert parfois pour savoir qui arrive quand on travaille sous une console."
+    elias gene ""
+
+# game/scenario/5_0.rpy:901
+translate english bc3d5442:
+
+    # noam "Et les papiers ?"
+    noam ""
 
 # game/scenario/5_0.rpy:902
-translate english c4e0d1bc:
+translate english 2c11d8ed:
 
-    # elias "Et merde ! Oh, putain, c'est chaud, c'est chaud—"
-    elias "Oh, shit! Fuck, that's hot, that's hot—"
+    # elias "Un classement. Kael marche vite. Nyra marche presque sans bruit."
+    elias ""
+
+# game/scenario/5_0.rpy:903
+translate english c41021fc:
+
+    # noam "Et moi ?"
+    noam ""
+
+# game/scenario/5_0.rpy:904
+translate english b8d0e26f:
+
+    # elias sourire "Tu as l'air de chercher quelque chose."
+    elias sourire ""
+
+# game/scenario/5_0.rpy:905
+translate english a299c18d:
+
+    # noam "Là, tu triches. Tu me regardes."
+    noam ""
+
+# game/scenario/5_0.rpy:906
+translate english cdad69a6:
+
+    # elias gene "Ah. Oui."
+    elias gene ""
+
+# game/scenario/5_0.rpy:907
+translate english c58a4a40:
+
+    # "Il pousse le gobelet un peu plus loin du clavier, sans vraiment le quitter des yeux."
+    ""
 
 # game/scenario/5_0.rpy:908
-translate english 4a0e28ad:
+translate english 2c64879b:
 
-    # think "Mes doigts frôlent la porcelaine. Assez pour changer l'angle, pas pour la retenir."
-    think "My fingers brush the porcelain. Enough to change its course, not enough to catch it."
+    # noam "Tu fais quoi ?"
+    noam ""
+
+# game/scenario/5_0.rpy:909
+translate english 6a92e475:
+
+    # elias "Je vérifie les relevés. J'avais une comparaison à terminer avant de fermer."
+    elias ""
 
 # game/scenario/5_0.rpy:910
-translate english a77fbbb0:
+translate english cbf2f515:
 
-    # think "Trop tard. Ma main traverse l'endroit où la tasse n'est déjà plus."
-    think "Too late. My hand passes through the space where the mug no longer is."
+    # noam reflechit "Tu pourrais me montrer ceux de Limen ?"
+    noam reflechit ""
+
+# game/scenario/5_0.rpy:911
+translate english d59cd8fc:
+
+    # elias "Pourquoi pas. Tu cherches quoi ?"
+    elias ""
 
 # game/scenario/5_0.rpy:912
-translate english 86fdc8f7:
+translate english c2a5a85c:
 
-    # think "Trop vite. Mon poignet heurte la console et la tasse part plus loin en se brisant au sol."
-    think "Too fast. My wrist hits the console, sending the mug farther away before it shatters on the floor."
+    # noam "Je suis allé voir Sael. Je voudrais comprendre ce qui se passe aux frontières."
+    noam ""
+
+# game/scenario/5_0.rpy:913
+translate english 70d56429:
+
+    # elias reflechit "Ça dépend de ce que tu appelles « ce qui se passe »."
+    elias reflechit ""
 
 # game/scenario/5_0.rpy:914
-translate english 6f7d71ff:
+translate english f8e03a5b:
 
-    # "Elias récupère sa tasse vide. Le café ruisselle entre les touches."
-    "Elias grabs his empty mug. Coffee trickles between the keys."
+    # noam "Ce que les gens font. Ce qu'ils risquent. Les sanctions."
+    noam ""
 
 # game/scenario/5_0.rpy:915
-translate english 43971617:
+translate english ac165151:
 
-    # "Un voyant passe au rouge. La console siffle et de la fumée s'échape de la console."
-    "An indicator turns red. The console hisses, and smoke pours out of it."
+    # elias "Ah ! Ça, j'ai. Assieds-toi, ce sera plus simple."
+    elias ""
+
+# game/scenario/5_0.rpy:916
+translate english 9451c26e:
+
+    # "Je m'installe devant la console. Elias tire une chaise à côté de la mienne et s'assied."
+    ""
 
 # game/scenario/5_0.rpy:917
-translate english 6204d8fc:
+translate english ee93b7b6:
 
-    # noam "C'est moi qui— j'ai tendu le bras, enfin, j'ai dû te—"
-    noam "That was me—I reached out, I mean, I must've knocked you—"
+    # "Il ouvre un registre : vols près de dépôts, passages interdits, bagarres, distributions interrompues."
+    ""
+
+# game/scenario/5_0.rpy:918
+translate english 4caadde0:
+
+    # elias inquiet "Certains noms reviennent plusieurs fois."
+    elias inquiet ""
 
 # game/scenario/5_0.rpy:919
-translate english 0ca3be5c:
+translate english e524e4f0:
 
-    # elias inquiet "Non, c'était ma tasse. Mon coude. Ma connerie. T'inquiète, j'ai l'habitude..."
-    elias inquiet "No, it was my mug. My elbow. My fuckup. Don't worry, I'm used to it..."
+    # noam "Tout ça, c'est pour cette semaine ?"
+    noam ""
+
+# game/scenario/5_0.rpy:920
+translate english 9f2b8aed:
+
+    # elias "Oui. Enfin, tout ce que le système a enregistré. Pour le reste..."
+    elias ""
 
 # game/scenario/5_0.rpy:921
-translate english 0ceade99:
+translate english 6eddb7a7:
 
-    # "Un voyant orange s'allume. Une fumée grise monte de la grille latérale."
-    "An orange indicator lights up. Gray smoke rises from the side vent."
+    # noam "On ne sait pas."
+    noam ""
+
+# game/scenario/5_0.rpy:922
+translate english 1ee82025_3:
+
+    # elias "Voilà."
+    elias ""
 
 # game/scenario/5_0.rpy:923
-translate english fcab593d:
+translate english c5fc9f73:
 
-    # "Un claquement mécanique nous fait nous retourner. La porte s'est verrouillée."
-    "A mechanical clunk makes us turn around. The door has locked."
+    # "Un nom apparaît encore et encore à l'écran."
+    ""
 
 # game/scenario/5_0.rpy:924
-translate english 66e33209:
+translate english a39810b9:
 
-    # think "VERROUILLAGE SÉCURITÉ — ANOMALIE DÉTECTÉE. Pour une fois, l'écran résume bien la situation."
-    think "SAFETY LOCKDOWN — ANOMALY DETECTED. For once, the screen sums things up perfectly."
+    # noam "Tu sais ce qui lui est arrivé ?"
+    noam ""
+
+# game/scenario/5_0.rpy:925
+translate english 4d8b5867:
+
+    # elias "Pas personnellement. Je peux seulement te montrer les rapports."
+    elias ""
+
+# game/scenario/5_0.rpy:926
+translate english 2d03bc8c:
+
+    # noam "C'est étrange de voir un même nom autant de fois sans savoir qui est la personne."
+    noam ""
+
+# game/scenario/5_0.rpy:927
+translate english 03b931b4_1:
+
+    # elias "Oui."
+    elias ""
 
 # game/scenario/5_0.rpy:928
-translate english 1f95adb5:
+translate english 33d4956c:
 
-    # elias panique "Ah. Et merde, me dis pas qu'on est coincé ici !"
-    elias panique "Ah. Oh, fuck. Don't tell me we're trapped in here!"
+    # "Un bip résonne. Elias lève aussitôt la tête."
+    ""
+
+# game/scenario/5_0.rpy:929
+translate english 34e0a9a3_5:
+
+    # noam surpris "Quoi ?"
+    noam surpris ""
 
 # game/scenario/5_0.rpy:930
-translate english e9fcf85e:
+translate english 655453f5:
 
-    # noam peur "La porte est bloquée ?"
-    noam peur "The door's stuck?"
+    # elias "Rien. Mon minuteur pour le café."
+    elias ""
+
+# game/scenario/5_0.rpy:931
+translate english c74ff3ea:
+
+    # noam "Tu mets un minuteur pour ton café ?"
+    noam ""
 
 # game/scenario/5_0.rpy:932
-translate english 5e839373:
+translate english c4e7c33d:
 
-    # elias inquiet "La salle s'est verrouillée."
-    elias inquiet "The room locked itself down."
+    # elias "Sinon je l'oublie."
+    elias ""
 
 # game/scenario/5_0.rpy:933
-translate english e11dd924:
+translate english 7c22dea2:
 
-    # elias colere "Sûrement une sécurité à la con. Quand un truc fume, ça ferme tout pour éviter que le feu ne sorte."
-    elias colere "Probably some bullshit safety system. When something starts smoking, it seals everything so the fire can't spread."
+    # noam "Tu l'as déjà devant toi."
+    noam ""
+
+# game/scenario/5_0.rpy:934
+translate english b4788811:
+
+    # elias sourire "Et pourtant, ça marche."
+    elias sourire ""
 
 # game/scenario/5_0.rpy:935
-translate english 1eae19d5:
+translate english 42e3e392:
 
-    # noam "Heureusement rien n'a pris feu, le matériel a juste du en prendre un coup. Combien de temps avant que ça devienne vraiment dangereux ?"
-    noam "At least nothing caught fire. The equipment just took a hit. How long before this gets genuinely dangerous?"
+    # "Il porte le gobelet à ses lèvres, grimace, le repose."
+    ""
+
+# game/scenario/5_0.rpy:936
+translate english 6f3c76db:
+
+    # elias "Froid."
+    elias ""
 
 # game/scenario/5_0.rpy:937
-translate english 62aed413:
+translate english 121fe279:
 
-    # elias panique "Putain, putain, putain…"
-    elias panique "Fuck, fuck, fuck..."
+    # noam "Le minuteur ne fait pas de miracles."
+    noam ""
 
 # game/scenario/5_0.rpy:938
-translate english 0e5e5eb6:
+translate english 91cc38cd:
 
-    # elias inquiet "Noam, viens là. Tu vas relier les fils pendant que j'essaye de réparer ça."
-    elias inquiet "Noam, get over here. You connect the wires while I try to fix this."
+    # elias "Non, mais j'avais l'espoir. Et puis, ici, il fait vraiment froid."
+    elias ""
 
 # game/scenario/5_0.rpy:939
-translate english 4ebdc4a2:
+translate english 683c2f80:
 
-    # elias "Même couleur ensemble. Tu réfléchis pas. Tu relies."
-    elias "Same colors go together. Don't overthink it. Just connect them."
+    # noam "Tu trouves ?"
+    noam ""
+
+# game/scenario/5_0.rpy:940
+translate english 107ff3fc:
+
+    # elias "Comparé aux Forges d'Axiome ? Là-bas, on transpire rien qu'en entrant. Ici, j'ai toujours les mains gelées."
+    elias ""
 
 # game/scenario/5_0.rpy:941
-translate english 8aa6c2e7:
+translate english 87a8a521:
 
-    # "Elias arrache le panneau. Des grappes de fils pendent sous la console."
-    "Elias tears off the panel. Clusters of wires hang beneath the console."
+    # noam "Tu vas finir par demander une chaudière dans la salle d'observation."
+    noam ""
+
+# game/scenario/5_0.rpy:942
+translate english 1a7756a5:
+
+    # elias sourire "Non, non. Juste du café qui reste chaud deux minutes."
+    elias sourire ""
+
+# game/scenario/5_0.rpy:943
+translate english 54eed4db:
+
+    # "Elias veut attraper une fiche derrière la console. Son coude heurte le gobelet."
+    ""
+
+# game/scenario/5_0.rpy:944
+translate english 525c74ff:
+
+    # "Pendant une fraction de seconde, il reste debout sur le bord."
+    ""
+
+# game/scenario/5_0.rpy:946
+translate english d9f5d054:
+
+    # elias gene "Oh."
+    elias gene ""
+
+# game/scenario/5_0.rpy:947
+translate english 3fce6232:
+
+    # elias peur "Non... non, non, non ! PAS LUI !"
+    elias peur ""
+
+# game/scenario/5_0.rpy:948
+translate english 59e123b6:
+
+    # noam surpris "Elias ?!"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:953
+translate english 25a2eee7:
+
+    # elias peur "NON ! NON, RATTRAPE-LE !"
+    elias peur ""
+
+# game/scenario/5_0.rpy:954
+translate english f4ae2930:
+
+    # noam surpris "Moi ?!"
+    noam surpris ""
+
+# game/scenario/5_0.rpy:955
+translate english dd08124a:
+
+    # elias "Oui, toi ! J'ai les mains prises !"
+    elias ""
+
+# game/scenario/5_0.rpy:956
+translate english 98d8176e:
+
+    # noam "Mais il tombe de ton côté !"
+    noam ""
+
+# game/scenario/5_0.rpy:957
+translate english 54c753ba:
+
+    # elias "Je le vois bien !"
+    elias ""
+
+# game/scenario/5_0.rpy:958
+translate english 46e8cdca:
+
+    # "Le gobelet glisse sur le rebord de la console."
+    ""
 
 # game/scenario/5_0.rpy:959
+translate english 68dfdf3e:
+
+    # noam inquiet "Ne bouge pas, tu vas l'envoyer dans le panneau !"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:960
+translate english 7079e320:
+
+    # elias panique "Il va tomber dans le panneau !"
+    elias panique ""
+
+# game/scenario/5_0.rpy:961
+translate english 6fe4494f:
+
+    # noam "C'est ce que je viens de dire !"
+    noam ""
+
+# game/scenario/5_0.rpy:962
+translate english bd945299:
+
+    # elias "Alors fais quelque chose !"
+    elias ""
+
+# game/scenario/5_0.rpy:963
+translate english 3926b014:
+
+    # noam panique "J'essaie !"
+    noam panique ""
+
+# game/scenario/5_0.rpy:964
+translate english 6e5f9f84:
+
+    # "Je me jette en avant, sans savoir si je dois attraper le gobelet ou protéger la trappe."
+    ""
+
+# game/scenario/5_0.rpy:970
+translate english 1d844c2b:
+
+    # "Je rattrape le gobelet juste avant qu'il touche le sol."
+    ""
+
+# game/scenario/5_0.rpy:971
+translate english da3b6199:
+
+    # noam sourire "Je l'ai !"
+    noam sourire ""
+
+# game/scenario/5_0.rpy:972
+translate english 5246ac1d:
+
+    # "Du café coule entre mes doigts, directement dans la trappe."
+    ""
+
+# game/scenario/5_0.rpy:973
+translate english 11d1b00c:
+
+    # elias peur "MAIS PAS LE CAFÉ ! C'ÉTAIT MON DERNIER !"
+    elias peur ""
+
+# game/scenario/5_0.rpy:974
+translate english a1abe6dc:
+
+    # noam inquiet "On a un problème un peu plus gros, là !"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:976
+translate english ae2bf81e:
+
+    # "Mes doigts accrochent le gobelet. Il rebondit sur la console."
+    ""
+
+# game/scenario/5_0.rpy:977
+translate english ba8a2f80:
+
+    # "Une grande éclaboussure disparaît sous le capot."
+    ""
+
+# game/scenario/5_0.rpy:978
+translate english d9a097ed:
+
+    # elias panique "NON ! Mon café ! Putain, mon café !"
+    elias panique ""
+
+# game/scenario/5_0.rpy:979
+translate english 861c7996:
+
+    # noam inquiet "Elias, la console !"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:981
+translate english df79f897:
+
+    # "Je manque le gobelet. Il frappe la console et se vide sur les connecteurs."
+    ""
+
+# game/scenario/5_0.rpy:982
+translate english 13ae7fba:
+
+    # elias panique "MON CAFÉ ! NON, LES CONNECTEURS ! PUTAIN !"
+    elias panique ""
+
+# game/scenario/5_0.rpy:983
+translate english 89145f01:
+
+    # noam peur "Recule !"
+    noam peur ""
+
+# game/scenario/5_0.rpy:985
+translate english 99f9d35c:
+
+    # "Elias tire son chiffon de sa poche et reste pétrifié, sans oser l'approcher du circuit."
+    ""
+
+# game/scenario/5_0.rpy:986
+translate english 1516cf63:
+
+    # noam inquiet "Tu veux que j'essuie ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:987
+translate english a56ec2c6:
+
+    # elias "NON !"
+    elias ""
+
+# game/scenario/5_0.rpy:988
+translate english 06feb2cd:
+
+    # noam "D'accord !"
+    noam ""
+
+# game/scenario/5_0.rpy:989
+translate english 2535ca02:
+
+    # "Un grésillement sec. Une diode s'éteint."
+    ""
+
+# game/scenario/5_0.rpy:991
+translate english 481af440:
+
+    # elias inquiet "Recule."
+    elias inquiet ""
+
+# game/scenario/5_0.rpy:992
+translate english cabcffe2:
+
+    # noam "C'est grave ?"
+    noam ""
+
+# game/scenario/5_0.rpy:993
+translate english 2763140d:
+
+    # elias "Je... recule, s'il te plaît."
+    elias ""
+
+# game/scenario/5_0.rpy:999
+translate english d5d982ea:
+
+    # "CLAC."
+    ""
+
+# game/scenario/5_0.rpy:1000
+translate english 34060f6f:
+
+    # "La porte se verrouille derrière nous."
+    ""
+
+# game/scenario/5_0.rpy:1001
+translate english bc16d671:
+
+    # "Sur l'écran : « PANNE DU CONTRÔLE D'ACCÈS — SALLE ISOLÉE »."
+    ""
+
+# game/scenario/5_0.rpy:1003
+translate english 822d0fdc:
+
+    # noam peur "Elias ?"
+    noam peur ""
+
+# game/scenario/5_0.rpy:1004
+translate english 9b11ccb6:
+
+    # elias panique "Le contrôleur pense qu'il y a un défaut de pression. Il isole la salle !"
+    elias panique ""
+
+# game/scenario/5_0.rpy:1005
+translate english 824e58b1:
+
+    # noam "Mais il y a de la fumée !"
+    noam ""
+
+# game/scenario/5_0.rpy:1006
+translate english 3c29f75d:
+
+    # elias "La sécurité du panneau a coupé l'alimentation. La ventilation fonctionne encore."
+    elias ""
+
+# game/scenario/5_0.rpy:1007
+translate english 38a4604b:
+
+    # noam "Et la porte ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1008
+translate english 0005c085:
+
+    # elias "Elle est sur le même contrôleur local. Elle ne répond plus."
+    elias ""
+
+# game/scenario/5_0.rpy:1009
+translate english 1aae3afe:
+
+    # noam "Tu peux appeler quelqu'un ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1010
+translate english d1d6107c:
+
+    # elias "Oui. Enfin, on peut. Mais je peux essayer de relancer le secours d'abord."
+    elias ""
+
+# game/scenario/5_0.rpy:1011
+translate english 4c19178d:
+
+    # noam inquiet "D'abord ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:1012
+translate english dd5e1220:
+
+    # elias "Le circuit principal est coupé. Il reste un boîtier indépendant. Si on remet les liaisons, je peux tester la commande."
+    elias ""
+
+# game/scenario/5_0.rpy:1013
+translate english cec64f04:
+
+    # noam "Et si on ne les remet pas ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1014
+translate english 9811d211:
+
+    # elias "On contacte Kael. Tout de suite."
+    elias ""
+
+# game/scenario/5_0.rpy:1015
+translate english 464ffe2f:
+
+    # "Il soulève le capot du boîtier. Huit fils apparaissent, croisés, certains noircis."
+    ""
+
+# game/scenario/5_0.rpy:1016
+translate english 6edf348d:
+
+    # elias inquiet "Je vais isoler les prises abîmées. Tu raccordes les couleurs de gauche avec celles de droite."
+    elias inquiet ""
+
+# game/scenario/5_0.rpy:1017
+translate english fac856ec:
+
+    # noam "Elias, je ne sais pas faire."
+    noam ""
+
+# game/scenario/5_0.rpy:1018
+translate english f9302a7f:
+
+    # elias "Les couleurs, Noam. Tu sais reconnaître les couleurs !"
+    elias ""
+
+# game/scenario/5_0.rpy:1019
+translate english f600e8a1:
+
+    # noam "Tu me rassures très mal."
+    noam ""
+
+# game/scenario/5_0.rpy:1020
+translate english 2b6a1158:
+
+    # elias "Je sais ! Désolé. Fais attention aux deux rouges et aux deux bleus. Prends ceux qui restent libres."
+    elias ""
+
+# game/scenario/5_0.rpy:1021
+translate english e0212921:
+
+    # "L'écran affiche un décompte. Elias passe derrière la console pour couper les circuits endommagés."
+    ""
+
+# game/scenario/5_0.rpy:1032
 translate english 7eb2c8c0:
 
     # "Kamyz bonus obtenus : [j50_kamyz_bonus]"
-    "Bonus Kamyz earned: [j50_kamyz_bonus]"
+    ""
 
-# game/scenario/5_0.rpy:962
-translate english c49bccfe:
+# game/scenario/5_0.rpy:1038
+translate english 6ed11fd8:
 
-    # elias colere "On a perdu l'alimentation de secours. Là, ça va vraiment nous retomber dessus."
-    elias colere "We lost the backup power. Now this is really gonna bite us in the ass."
+    # "Les voyants passent au vert."
+    ""
 
-# game/scenario/5_0.rpy:964
-translate english 0d80d546:
+# game/scenario/5_0.rpy:1039
+translate english 221f2e88:
 
-    # elias fatigue "C'est mort pour le panneau… mais la sécurité principale tient encore. On peut continuer."
-    elias fatigue "The panel's done for... but the main safety system is still holding. We can keep going."
+    # elias rire "OUI ! Bien joué !"
+    elias rire ""
 
-# game/scenario/5_0.rpy:967
-translate english 1ee6b9bc:
+# game/scenario/5_0.rpy:1040
+translate english 24cd251c:
 
-    # elias colere "Non, pas celui-là !"
-    elias colere "No, not that one!"
+    # noam surpris "La porte ?"
+    noam surpris ""
 
-# game/scenario/5_0.rpy:968
-translate english 22bd64b1:
+# game/scenario/5_0.rpy:1041
+translate english 896c5fca_1:
 
-    # elias "Putain… Bon. Bah je sais plus quoi faire pour réparer ça..."
-    elias "Fuck... Okay. Well, I have no idea how to fix this anymore..."
+    # "Elle ne bouge pas."
+    ""
 
-# game/scenario/5_0.rpy:971
-translate english da16ea51:
+# game/scenario/5_0.rpy:1042
+translate english 03e160db:
 
-    # elias rire "Oh super, t'as géré !"
-    elias rire "Oh, awesome! You nailed it!"
+    # elias gene "Le secours répond. Pas la commande du verrou."
+    elias gene ""
 
-# game/scenario/5_0.rpy:973
-translate english 0567d770:
+# game/scenario/5_0.rpy:1043
+translate english c02d73e0:
 
-    # elias fatigue "C'est moche. Mais ça tient. C'est le principal."
-    elias fatigue "It's ugly, but it's holding. That's what matters."
-
-# game/scenario/5_0.rpy:975
-translate english 771c8f56:
-
-    # elias inquiet "C'est pété de partout. Mais ça fume moins. Franchement, on prend."
-    elias inquiet "It's busted all over, but there's less smoke. Honestly, I'll take it."
-
-# game/scenario/5_0.rpy:980
-translate english d0644695:
-
-    # elias "La ventilation tourne. Au moins on va pas étouffer."
-    elias "Ventilation's working. At least we won't choke in here."
-
-# game/scenario/5_0.rpy:981
-translate english 382e6598:
-
-    # elias fatigue "Mais ouais… on est bloqués pour un moment. C'est chaud, cette salle est censée observer les problèmes, pas en devenir un."
-    elias fatigue "But yeah... we're stuck for a while. This is messed up. This room's supposed to monitor problems, not become one."
-
-# game/scenario/5_0.rpy:983
-translate english 46d35ca8:
-
-    # "Elias s'assoit par terre, loin du panneau."
-    "Elias sits down on the floor, away from the panel."
-
-# game/scenario/5_0.rpy:985
-translate english 1e68e3f6:
-
-    # elias neutre "Tu voulais regarder les chiffres de Limen, non ?"
-    elias neutre "You wanted to look at Limen's numbers, right?"
-
-# game/scenario/5_0.rpy:987
-translate english 15f7b642:
-
-    # "Je m'assieds à côté de lui, dos au mur."
-    "I sit beside him with my back against the wall."
-
-# game/scenario/5_0.rpy:989
-translate english 73fa6be3:
-
-    # elias inquiet "Tu crois que ça va passer, le vote ?"
-    elias inquiet "You think the vote's gonna pass?"
-
-# game/scenario/5_0.rpy:991
-translate english 5dada10f:
-
-    # noam "Tu veux savoir si ça peut encore passer. Enfin… je ne vois pas ce qui changerait avant demain."
-    noam "You want to know whether it still has a chance. I mean... I don't see what could change before tomorrow."
-
-# game/scenario/5_0.rpy:995
-translate english 1308929b:
-
-    # elias inquiet "Sael votera contre."
-    elias inquiet "Sael will vote against it."
-
-# game/scenario/5_0.rpy:996
-translate english f212221e:
-
-    # elias triste "C'est sûr. Elle croit vraiment que ça ramènera la guerre."
-    elias triste "Definitely. She really thinks it'll bring the war back."
-
-# game/scenario/5_0.rpy:998
-translate english b8381e58:
-
-    # noam triste "Elle me l'a dit ce matin. Mara aussi d'ailleurs apparemment."
-    noam triste "She told me this morning. Apparently Mara will too."
-
-# game/scenario/5_0.rpy:1000
-translate english f4b5cac5:
-
-    # elias "… Ah."
-    elias "...Oh."
-
-# game/scenario/5_0.rpy:1002
-translate english 41a29430:
-
-    # elias fatigue "Alors c'est foutu. C'est chaud."
-    elias fatigue "Then we're screwed. That's rough."
-
-# game/scenario/5_0.rpy:1004
-translate english 6eaa4de9:
-
-    # noam "Ouais, on ne peut plus rien changer…"
-    noam "Yeah. There's nothing we can change anymore..."
-
-# game/scenario/5_0.rpy:1013
-translate english 33730476:
-
-    # "Les voyants passent à l'orange. Le panneau de la porte clignote."
-    "The indicators turn orange. The door panel starts blinking."
-
-# game/scenario/5_0.rpy:1017
-translate english 54f4caca:
-
-    # "La porte s'ouvre dans un déclic."
-    "The door clicks open."
-
-# game/scenario/5_0.rpy:1021
-translate english 5afe936f:
-
-    # elias fatigue "Ah. Libérés. C'était moins long que prévu."
-    elias fatigue "Oh. We're free. That didn't take as long as I expected."
-
-# game/scenario/5_0.rpy:1023
-translate english 98ba4d41:
-
-    # "Elias se relève en s'étirant."
-    "Elias gets to his feet and stretches."
-
-# game/scenario/5_0.rpy:1025
-translate english 56e7edf0:
-
-    # elias "Je vais voir si j'ai cramé un truc important. Enfin, je veux dire plus important que la porte."
-    elias "I'll go check if I fried anything important. Anything more important than the door, I mean."
-
-# game/scenario/5_0.rpy:1027
-translate english a00e45c0:
-
-    # think "Quelques touches collent. L'écran latéral est mort."
-    think "A few keys are sticky. The side screen is dead."
-
-# game/scenario/5_0.rpy:1029
-translate english 6078802b:
-
-    # elias neutre "Rien de trop grave. Enfin je crois."
-    elias neutre "Nothing too serious. I think."
-
-# game/scenario/5_0.rpy:1030
-translate english 8c041546:
-
-    # elias reflechit "Mais je comprends pas pourquoi ça a fumé autant..."
-    elias reflechit "But I don't get why it smoked that much..."
-
-# game/scenario/5_0.rpy:1032
-translate english 0676049e:
-
-    # think "Nous nous séparons dans le couloir, avec un vote condamné et une caméra en moins. Bilan mitigé."
-    think "We part ways in the hallway with a doomed vote and one less camera. Mixed results."
+    # noam "Donc on est toujours enfermés."
+    noam ""
 
 # game/scenario/5_0.rpy:1044
-translate english a722e3e2:
+translate english 5b008f46:
 
-    # think "Puis l'après-midi passe. Elle se termine comme elle a commencé : lourde, lente, sans discussion."
-    think "The afternoon passes. It ends the way it began: heavy, slow, and silent."
+    # elias "Oui. Mais on a sauvé l'alimentation."
+    elias ""
 
 # game/scenario/5_0.rpy:1045
-translate english 171eb44e:
+translate english 632874d7:
 
-    # "Puis je retourne dans ma chambre."
-    "Then I return to my room."
+    # noam "On prévient Kael."
+    noam ""
 
-# game/scenario/5_0.rpy:1049
-translate english 934a8c75:
+# game/scenario/5_0.rpy:1046
+translate english c3cb5172:
 
-    # think "Je m'assieds au bord du lit, pas encore prêt à m'allonger."
-    think "I sit on the edge of the bed, not quite ready to lie down."
+    # elias inquiet "Attends. Je pourrais relancer le contrôleur local en deux minutes."
+    elias inquiet ""
 
-# game/scenario/5_0.rpy:1050
-translate english 3cf0a4ef:
+# game/scenario/5_0.rpy:1047
+translate english 1078ffc5:
 
-    # think "Tout le monde a raison, d'une certaine façon. Et demain, le vote échouera."
-    think "In a way, everyone is right. And tomorrow, the vote will fail."
+    # noam "Tu en es sûr ?"
+    noam ""
 
-# game/scenario/5_0.rpy:1053
-translate english d8386799:
+# game/scenario/5_0.rpy:1048
+translate english 5934f19a:
 
-    # "Je m'allonge."
-    "I lie down."
+    # elias "Je... je veux vérifier un truc."
+    elias ""
+
+# game/scenario/5_0.rpy:1051
+translate english 203d6e20:
+
+    # noam neutre "Deux minutes. Et je garde ma tablette ouverte."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:1052
+translate english e02ccd9a:
+
+    # elias "Marché conclu."
+    elias ""
+
+# game/scenario/5_0.rpy:1055
+translate english c74e8e21:
+
+    # "Elias essaie un nouveau raccordement. Le contrôleur clignote puis s'éteint."
+    ""
+
+# game/scenario/5_0.rpy:1057
+translate english cd730ce0:
+
+    # elias fatigue "Bon. Appelle-le."
+    elias fatigue ""
 
 # game/scenario/5_0.rpy:1058
-translate english 9e5468f7:
+translate english f39137b5:
 
-    # think "Plus qu'une nuit. Un matin. Puis le vote."
-    think "One more night. One morning. Then the vote."
+    # noam "Tu me l'avais dit."
+    noam ""
 
-# game/scenario/5_0.rpy:1060
-translate english 158f471c:
+# game/scenario/5_0.rpy:1059
+translate english c6402792:
 
-    # think "Que peut-on encore faire ? Peut-être que « faire » n'est même plus le bon mot."
-    think "What can we still do? Maybe 'do' isn't even the right word anymore."
+    # elias "Je sais. Et tu peux me le rappeler quand on sera sortis."
+    elias ""
 
-# game/scenario/5_0.rpy:1061
-translate english 4e9e510d:
+# game/scenario/5_0.rpy:1062
+translate english 33fb9a8a:
 
-    # think "Peut-être qu'il faut seulement rester là, sans solution."
-    think "Maybe all we can do is stay here, without an answer."
+    # noam neutre "Non. Le circuit marche, mais la porte est verrouillée. On arrête là."
+    noam neutre ""
+
+# game/scenario/5_0.rpy:1063
+translate english 99045aa0:
+
+    # elias inquiet "Je peux encore..."
+    elias inquiet ""
+
+# game/scenario/5_0.rpy:1064
+translate english 5d5a650d:
+
+    # noam "Je te crois. Mais ce n'est pas le moment de le prouver."
+    noam ""
+
+# game/scenario/5_0.rpy:1065
+translate english 8c7872a2:
+
+    # "Elias regarde les fils, puis repose son outil."
+    ""
 
 # game/scenario/5_0.rpy:1067
-translate english 3dec8ec8:
+translate english 0f384836:
 
-    # "Une porte s'ouvre dans le couloir. Des pas discrets passent devant ma chambre."
-    "A door opens in the hallway. Quiet footsteps pass my room."
+    # elias fatigue "D'accord. Écris-lui."
+    elias fatigue ""
 
-# game/scenario/5_0.rpy:1068
-translate english d59ccf16:
+# game/scenario/5_0.rpy:1074
+translate english 13522fc3:
 
-    # think "Quelqu'un ne dort pas."
-    think "Someone isn't asleep."
+    # "Le dernier voyant s'éteint."
+    ""
 
-# game/scenario/5_0.rpy:1086
-translate english 97a9422e:
+# game/scenario/5_0.rpy:1075
+translate english aed260bd:
 
-    # think "Je ferme les yeux. Le corps tombe toujours avant la tête."
-    think "I close my eyes. The body always gives in before the mind."
+    # elias peur "Merde."
+    elias peur ""
+
+# game/scenario/5_0.rpy:1076
+translate english 61b255aa_3:
+
+    # noam inquiet "Quoi ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:1077
+translate english 80d4e8b3:
+
+    # elias fatigue "Le boîtier ne répond plus. C'est fini, on arrête."
+    elias fatigue ""
+
+# game/scenario/5_0.rpy:1078
+translate english 8e206f31:
+
+    # noam "Je contacte Kael."
+    noam ""
+
+# game/scenario/5_0.rpy:1079
+translate english 6934a297:
+
+    # elias "Oui. Et dis-lui que la ventilation tient. C'est important."
+    elias ""
+
+# game/scenario/5_0.rpy:1087
+translate english 39b25dcb:
+
+    # "Nous restons loin du panneau. La ventilation ronronne au-dessus de nos têtes."
+    ""
 
 # game/scenario/5_0.rpy:1088
-translate english 474ffedf:
+translate english a829c13d:
 
-    # think "Le vote est probablement perdu. Pourtant, m'être levé, avoir frappé aux portes, être resté là…"
-    think "The vote is probably lost. And yet, getting up, knocking on doors, staying here..."
+    # noam inquiet "Je crois qu'on va attendre un moment."
+    noam inquiet ""
 
 # game/scenario/5_0.rpy:1089
-translate english 1e0b08bc:
+translate english f89de029_1:
 
-    # think "Ça ne ressemble pas tout à fait à une défaite."
-    think "It doesn't quite feel like defeat."
+    # elias fatigue "Ouais."
+    elias fatigue ""
 
 # game/scenario/5_0.rpy:1090
-translate english 5935cec0:
+translate english 54200119:
 
-    # think "Je me suis battu quand même. Personne ne pourra me le reprocher."
-    think "I fought anyway. No one can hold that against me."
+    # noam "Tu veux t'asseoir ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1091
+translate english 9065e58e:
+
+    # elias "Pas près du panneau."
+    elias ""
+
+# game/scenario/5_0.rpy:1092
+translate english 41807b26:
+
+    # noam "Non, évidemment."
+    noam ""
+
+# game/scenario/5_0.rpy:1093
+translate english b70264cd:
+
+    # "On s'installe contre le mur, en gardant les yeux sur la porte."
+    ""
 
 # game/scenario/5_0.rpy:1094
-translate english 73c1935c:
+translate english 02acc327:
 
-    # think "Je ne sais pas encore ce que ça veut dire."
-    think "I still don't know what that means."
+    # elias fatigue "Tu crois que Kael va gueuler ?"
+    elias fatigue ""
 
-# game/scenario/5_0.rpy:1099
-translate english 63f9df78:
+# game/scenario/5_0.rpy:1095
+translate english 6e4bf3ad:
 
-    # think "Demain sera difficile. Mais j'y serai quand même."
-    think "Tomorrow will be hard. But I'll be there anyway."
+    # noam "Peut-être un peu."
+    noam ""
 
-# game/scenario/5_0.rpy:1100
-translate english b0a0c234:
+# game/scenario/5_0.rpy:1096
+translate english 9b13b081:
 
-    # "Puis le sommeil arrive rapidement."
-    "Then sleep comes quickly."
+    # elias "Je lui dirai que c'était ma faute."
+    elias ""
 
-# game/scenario/5_0.rpy:1123
-translate english f32f3a14:
+# game/scenario/5_0.rpy:1097
+translate english d4b0cd5a:
 
-    # think "Le lit n'est pas défait."
-    think "The bed is untouched."
+    # noam "Il va surtout vérifier qu'on respire encore."
+    noam ""
+
+# game/scenario/5_0.rpy:1098
+translate english 4a8c7fc5:
+
+    # elias "Ouais... t'as raison."
+    elias ""
+
+# game/scenario/5_0.rpy:1101
+translate english 54200119_1:
+
+    # noam "Tu veux t'asseoir ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1102
+translate english 5400f594:
+
+    # elias fatigue "Ouais... d'accord."
+    elias fatigue ""
+
+# game/scenario/5_0.rpy:1103
+translate english 7eafd737:
+
+    # "Il s'assied près de moi, les mains encore tremblantes."
+    ""
+
+# game/scenario/5_0.rpy:1104
+translate english cabd9539:
+
+    # noam "Ça va aller."
+    noam ""
+
+# game/scenario/5_0.rpy:1106
+translate english 4bc22877:
+
+    # elias "Je croyais que j'allais pouvoir arranger ça avant que Kael le sache."
+    elias ""
+
+# game/scenario/5_0.rpy:1107
+translate english e2d08b77:
+
+    # noam "Il allait bien finir par voir la porte bloquée."
+    noam ""
+
+# game/scenario/5_0.rpy:1108
+translate english f91f3c12:
+
+    # elias gene "Oui. Je sais."
+    elias gene ""
+
+# game/scenario/5_0.rpy:1109
+translate english 0101afb3:
+
+    # elias "À chaque fois que quelque chose ne va pas, il arrive et il trouve la solution en deux minutes."
+    elias ""
+
+# game/scenario/5_0.rpy:1110
+translate english ad9ff06a:
+
+    # noam "Ça doit être pratique de travailler avec lui."
+    noam ""
+
+# game/scenario/5_0.rpy:1111
+translate english a710d8da:
+
+    # elias "Ça l'est. C'est ça qui m'énerve."
+    elias ""
+
+# game/scenario/5_0.rpy:1112
+translate english e91aee1f_2:
+
+    # "Je ne réponds pas."
+    ""
+
+# game/scenario/5_0.rpy:1113
+translate english 44f230de:
+
+    # elias "J'aimerais juste qu'il me laisse finir une fois. Sans avoir à me montrer où mettre les mains."
+    elias ""
+
+# game/scenario/5_0.rpy:1114
+translate english c5824b68:
+
+    # noam "Tu as coupé le circuit avant qu'on se prenne une décharge."
+    noam ""
+
+# game/scenario/5_0.rpy:1115
+translate english f9adc9c8:
+
+    # elias "Et j'ai renversé le café."
+    elias ""
+
+# game/scenario/5_0.rpy:1116
+translate english 78a48558:
+
+    # noam "Oui. Ça aussi."
+    noam ""
+
+# game/scenario/5_0.rpy:1117
+translate english 66c40570:
+
+    # "Il sourit à peine."
+    ""
+
+# game/scenario/5_0.rpy:1118
+translate english 3d7f9489:
+
+    # elias "Je vais devoir lui expliquer pourquoi j'avais une tasse à côté d'une trappe ouverte."
+    elias ""
+
+# game/scenario/5_0.rpy:1119
+translate english 74916afb:
+
+    # noam "Je peux dire que je t'ai bousculé."
+    noam ""
+
+# game/scenario/5_0.rpy:1120
+translate english 2495cb9b:
+
+    # elias inquiet "Non ! Il va chercher une panne ailleurs !"
+    elias inquiet ""
+
+# game/scenario/5_0.rpy:1121
+translate english 3a24e720:
+
+    # noam "C'était une blague."
+    noam ""
+
+# game/scenario/5_0.rpy:1122
+translate english 0feece22:
+
+    # elias "Ah."
+    elias ""
 
 # game/scenario/5_0.rpy:1124
-translate english 9a4959f6:
+translate english 497c0e51:
 
-    # think "Il a été refusé."
-    think "Rejected."
+    # elias "Une mauvaise blague."
+    elias ""
 
 # game/scenario/5_0.rpy:1125
-translate english 120e0be4:
+translate english a3b79d53:
 
-    # sael neutre "Le lit était trop mou."
-    sael neutre "The bed was too soft."
+    # noam sourire "Oui, bon."
+    noam sourire ""
 
 # game/scenario/5_0.rpy:1126
-translate english c8b4fc23:
+translate english 9a2929a3:
 
-    # sael "On dort mal quand le corps oublie le sol."
-    sael "You sleep poorly when the body forgets the ground."
+    # "Deux coups métalliques résonnent derrière la porte."
+    ""
 
-# game/scenario/5_0.rpy:1133
-translate english 64f4bd27:
+# game/scenario/5_0.rpy:1127
+translate english fa4e50d5:
 
-    # think "Je ne sais pas si c'est un souvenir, un avertissement ou une prière."
-    think "I don't know whether it's a memory, a warning, or a prayer."
+    # kael "Elias ? Noam ? Vous m'entendez ?"
+    kael ""
 
-# game/scenario/5_0.rpy:1134
-translate english e5f43a5c:
+# game/scenario/5_0.rpy:1128
+translate english abe0ed2e:
 
-    # think "Chez elle, même les morts semblent avoir une fonction."
-    think "With her, even the dead seem to serve a purpose."
+    # elias sourire "OUI !"
+    elias sourire ""
 
-# game/scenario/5_0.rpy:1135
-translate english 411ac6b8:
+# game/scenario/5_0.rpy:1129
+translate english dbb9dac4:
 
-    # sael neutre "Ne touche pas."
-    sael neutre "Don't touch."
+    # nyra "On vous entend. Reculez tous les deux, on ouvre."
+    nyra ""
+
+# game/scenario/5_0.rpy:1130
+translate english fe573752:
+
+    # "Un cliquetis, puis le verrou cède."
+    ""
+
+# game/scenario/5_0.rpy:1137
+translate english fe786566:
+
+    # kael inquiet "Vous avez respiré de la fumée ? Quelqu'un est blessé ?"
+    kael inquiet ""
+
+# game/scenario/5_0.rpy:1138
+translate english e7d5047f:
+
+    # noam "Non. On va bien."
+    noam ""
+
+# game/scenario/5_0.rpy:1139
+translate english 903a2590:
+
+    # elias "La ventilation n'a pas lâché."
+    elias ""
+
+# game/scenario/5_0.rpy:1140
+translate english 2dc688b3:
+
+    # nyra reflechit "Kael, vérifie le contrôleur. Je vais reprendre les alertes, il y a forcément quelque chose à comprendre."
+    nyra reflechit ""
+
+# game/scenario/5_0.rpy:1141
+translate english 0da65def:
+
+    # kael reflechit "Et moi, pourquoi le contrôleur d'accès a pris une panne locale pour un problème de pression."
+    kael reflechit ""
 
 # game/scenario/5_0.rpy:1142
-translate english e4f2231b:
+translate english 18c9c933:
 
-    # think "Elle n'a pas décoré sa chambre."
-    think "She didn't decorate her room."
+    # elias gene "Je peux expliquer le début."
+    elias gene ""
 
 # game/scenario/5_0.rpy:1143
-translate english 34e5c014:
+translate english 154f3669:
 
-    # think "Elle l'a rendue habitable selon ses propres règles."
-    think "She made it livable by her own rules."
+    # kael "Je t'écoute."
+    kael ""
 
-# game/scenario/5_0.rpy:1144
-translate english a8398e5e:
+# game/scenario/5_0.rpy:1146
+translate english d49ad397:
 
-    # think "Pas confortable. Habitable."
-    think "Not comfortable. Livable."
+    # elias "J'ai renversé mon café."
+    elias ""
+
+# game/scenario/5_0.rpy:1150
+translate english 80bb0275:
+
+    # kael "Sur quoi ?"
+    kael ""
+
+# game/scenario/5_0.rpy:1152
+translate english 126a28eb:
+
+    # elias "La console."
+    elias ""
+
+# game/scenario/5_0.rpy:1153
+translate english 45c12ac0:
+
+    # kael "Avec le capot ouvert ?"
+    kael ""
+
+# game/scenario/5_0.rpy:1154
+translate english 03b931b4_2:
+
+    # elias "Oui."
+    elias ""
 
 # game/scenario/5_0.rpy:1156
-translate english f0461d4f:
+translate english ab6ffe66:
 
-    # "J'entrouvre la porte. Une silhouette disparaît au bout du couloir."
-    "I crack the door open. A figure disappears at the far end of the hallway."
+    # "Kael se passe une main sur le visage."
+    ""
 
-# game/scenario/5_0.rpy:1157
-translate english 373f11e7:
+# game/scenario/5_0.rpy:1158
+translate english 06aa3cb8:
 
-    # think "Trop vite pour un visage. Pas assez pour l'inventer."
-    think "Too fast to make out a face. Not fast enough for me to have imagined it."
+    # nyra neutre "D'accord. Elias, on parlera du café après. Ce qui m'intéresse maintenant, c'est pourquoi le système a verrouillé la salle."
+    nyra neutre ""
 
 # game/scenario/5_0.rpy:1159
-translate english 7ada339b:
+translate english 985f2d04:
 
-    # think "Le Conclave ne dort pas."
-    think "The Conclave doesn't sleep."
+    # noam "On peut dire ça."
+    noam ""
 
-# game/scenario/5_0.rpy:1160
-translate english 1d6dcb6e:
+# game/scenario/5_0.rpy:1161
+translate english 32db78f9:
 
-    # think "Il se déplace à voix basse."
-    think "It moves in whispers."
+    # kael reflechit "Le secours est rétabli. C'est déjà ça."
+    kael reflechit ""
+
+# game/scenario/5_0.rpy:1162
+translate english 21c0117f:
+
+    # elias "Noam a fait les raccordements."
+    elias ""
+
+# game/scenario/5_0.rpy:1163
+translate english 3f62b976:
+
+    # kael "Bien. Mais pourquoi vous avez attendu pour appeler ?"
+    kael ""
+
+# game/scenario/5_0.rpy:1165
+translate english b6340b59:
+
+    # noam "On n'a pas attendu une fois la porte restée verrouillée."
+    noam ""
+
+# game/scenario/5_0.rpy:1166
+translate english 1326f8dd:
+
+    # kael "C'est la bonne décision."
+    kael ""
 
 # game/scenario/5_0.rpy:1168
-translate english 7fe765b3:
+translate english c9f3a8fd:
 
-    # think "Je reste immobile. Les pas ralentissent derrière la porte."
-    think "I remain still. The footsteps slow down outside the door."
+    # elias fatigue "Parce que je pensais pouvoir réparer le contrôle local."
+    elias fatigue ""
+
+# game/scenario/5_0.rpy:1169
+translate english 1129b38a:
+
+    # kael "Tu n'as pas à faire tout ça seul, Elias."
+    kael ""
+
+# game/scenario/5_0.rpy:1170
+translate english 27d57b2d:
+
+    # elias colere "Je sais !"
+    elias colere ""
 
 # game/scenario/5_0.rpy:1171
-translate english f0ed04be:
+translate english d42748b1:
 
-    # julian "Je voulais aider."
-    julian "I wanted to help."
+    # "Nyra s'arrête de prendre des notes."
+    ""
 
-# game/scenario/5_0.rpy:1173
-translate english 2eda82dc:
+# game/scenario/5_0.rpy:1172
+translate english 10b29cd8:
 
-    # julian "Non. Trop faible."
-    julian "No. Too weak."
+    # elias gene "Désolé. Je sais."
+    elias gene ""
 
 # game/scenario/5_0.rpy:1174
-translate english 438ae7a4:
+translate english 52a74c27:
 
-    # julian "J'ai porté une idée que vous n'étiez pas prêts à comprendre."
-    julian "I championed an idea you weren't ready to understand."
+    # kael reflechit "L'alimentation de secours est morte. Il faudra changer le boîtier."
+    kael reflechit ""
+
+# game/scenario/5_0.rpy:1175
+translate english 82a58745:
+
+    # elias fatigue "Oui."
+    elias fatigue ""
 
 # game/scenario/5_0.rpy:1176
-translate english f62ab2f2:
+translate english dbd31731:
 
-    # elias fatigue "C'est moche."
-    elias fatigue "It's ugly."
+    # kael "Et vous n'avez pas insisté après ?"
+    kael ""
+
+# game/scenario/5_0.rpy:1177
+translate english 290dd969_5:
+
+    # noam "Non."
+    noam ""
 
 # game/scenario/5_0.rpy:1178
-translate english 9080d56f:
+translate english 43c9bd60:
 
-    # elias "Mais ça tient."
-    elias "But it's holding."
+    # kael "Tant mieux. Les connecteurs auraient pu chauffer davantage."
+    kael ""
 
 # game/scenario/5_0.rpy:1179
-translate english 579be592:
+translate english 69e54d1d:
 
-    # elias "Faut que ça tienne jusqu'à demain, c'est tout."
-    elias "Just needs to hold till tomorrow. That's all."
+    # nyra reflechit "Je note tout. Même si on règle la panne, je veux qu'on garde une trace de ce qui s'est passé."
+    nyra reflechit ""
+
+# game/scenario/5_0.rpy:1180
+translate english 4df9a60b:
+
+    # noam "Ça pourrait se reproduire ?"
+    noam ""
 
 # game/scenario/5_0.rpy:1181
-translate english 40acc4e3:
+translate english e390014b:
 
-    # think "Puis les pas s'éloignent."
-    think "Then the footsteps recede."
+    # nyra "Je ne sais pas. Pour l'instant, on ne laisse personne intervenir seul sur ce matériel."
+    nyra ""
+
+# game/scenario/5_0.rpy:1182
+translate english 56e90e5e:
+
+    # kael calme "Elias, tu restes avec moi pour regarder le contrôleur. Pas de réparation solitaire."
+    kael calme ""
+
+# game/scenario/5_0.rpy:1183
+translate english 0ef8cf6b:
+
+    # elias "D'accord."
+    elias ""
+
+# game/scenario/5_0.rpy:1184
+translate english 83745e9f:
+
+    # kael "Et tu poses ton prochain café dans le couloir."
+    kael ""
+
+# game/scenario/5_0.rpy:1185
+translate english aafdaab3:
+
+    # elias sourire "Je vais surtout prendre une tasse avec un couvercle."
+    elias sourire ""
+
+# game/scenario/5_0.rpy:1186
+translate english 5eec23d8:
+
+    # kael "Et la boire loin des consoles."
+    kael ""
 
 # game/scenario/5_0.rpy:1187
-translate english 4e398d34:
+translate english 47c9bef8:
 
-    # think "Je pourrais me lever."
-    think "I could get up."
+    # "Elias se penche déjà vers les relevés interrompus."
+    ""
 
 # game/scenario/5_0.rpy:1188
-translate english 20861aa9:
+translate english 2138f0d4:
 
-    # think "Je pourrais ouvrir."
-    think "I could open the door."
+    # nyra reflechit "Elias, attends. Laisse les données comme elles sont, je veux une copie avant qu'on les modifie."
+    nyra reflechit ""
 
 # game/scenario/5_0.rpy:1189
-translate english 6a679412:
+translate english 503b29c9:
 
-    # think "Mais ce soir, je n'ai plus la force de devenir utile."
-    think "But tonight, I don't have the strength to be useful anymore."
+    # elias inquiet "Oui. Pardon."
+    elias inquiet ""
+
+# game/scenario/5_0.rpy:1190
+translate english a65f14d5:
+
+    # "En quittant la pièce, je remarque que le dernier rapport affiché à l'écran ne correspond plus à celui que nous regardions avant l'accident."
+    ""
+
+# game/scenario/5_0.rpy:1191
+translate english e38146cb:
+
+    # think "Probablement à cause de la coupure. Il faudra que je demande à Elias."
+    think ""
+
+# game/scenario/5_0.rpy:1197
+translate english 25680b91:
+
+    # "J'ouvre la messagerie. Le réseau personnel répond encore."
+    ""
+
+# game/scenario/5_0.rpy:1202
+translate english 3d5d7180:
+
+    # noam "Ils arrivent."
+    noam ""
+
+# game/scenario/5_0.rpy:1203
+translate english 3aae5877:
+
+    # elias fatigue "Super."
+    elias fatigue ""
+
+# game/scenario/5_0.rpy:1204
+translate english 606b9512:
+
+    # noam "Tu n'as pas l'air heureux."
+    noam ""
+
+# game/scenario/5_0.rpy:1205
+translate english fc06d059:
+
+    # elias "Si. J'aurais juste préféré les accueillir autrement."
+    elias ""
+
+# game/scenario/5_0.rpy:1220
+translate english a0cd5e3a:
+
+    # think "Julian a essayé de me faire jouer dans son discours. Ça aurait presque été amusant s'il n'avait pas l'air si fatigué."
+    think ""
+
+# game/scenario/5_0.rpy:1222
+translate english 0b78fdde:
+
+    # think "J'ai encore le bruit du verrou dans les oreilles. Et cette odeur de café brûlé."
+    think ""
+
+# game/scenario/5_0.rpy:1225
+translate english c354c22b:
+
+    # "Je pose la tablette et retire mes chaussures."
+    ""
+
+# game/scenario/5_0.rpy:1226
+translate english ee80dd91:
+
+    # "J'éteins la lumière."
+    ""
+
+# game/scenario/5_0.rpy:1232
+translate english ada5b471:
+
+    # "Un verrou grince dans le dortoir."
+    ""
+
+# game/scenario/5_0.rpy:1233
+translate english 57ff9f74:
+
+    # "Puis des pas s'arrêtent devant ma porte."
+    ""
+
+# game/scenario/5_0.rpy:1234
+translate english 8c46c5b6:
+
+    # think "Il y a forcément quelqu'un qui a une bonne raison de passer ici. Forcément."
+    think ""
+
+# game/scenario/5_0.rpy:1246
+translate english 5937c83c:
+
+    # "Le couloir redevient silencieux."
+    ""
+
+# game/scenario/5_0.rpy:1248
+translate english b32be1a9:
+
+    # think "Je n'ai pas réussi à voir clairement qui c'était. Tant pis."
+    think ""
+
+# game/scenario/5_0.rpy:1250
+translate english 0a0e04eb:
+
+    # think "Je ne suis pas sûr qu'on apprécierait de savoir que j'écoutais derrière ma porte."
+    think ""
+
+# game/scenario/5_0.rpy:1252
+translate english 2edff927:
+
+    # think "Il y a des soirs où je préfère ne pas poser de questions."
+    think ""
+
+# game/scenario/5_0.rpy:1270
+translate english 444f47d8:
+
+    # narrator "Cette branche du récit n'est pas encore disponible. Pour poursuivre, chargez une sauvegarde antérieure au choix du jour 5 et choisissez la salle d'observation."
+    narrator ""
+
+# game/scenario/5_0.rpy:1284
+translate english 13414f28:
+
+    # think "Le matelas repose sur le sol, soigneusement plié au pied. Les planches ont été empilées contre le mur."
+    think ""
+
+# game/scenario/5_0.rpy:1285
+translate english 6a74d7fe:
+
+    # noam sourire "Tu crois que je pourrais dormir comme ça chez moi ?"
+    noam sourire ""
+
+# game/scenario/5_0.rpy:1286
+translate english 81235008:
+
+    # sael "Essaie."
+    sael ""
+
+# game/scenario/5_0.rpy:1287
+translate english 7272d829:
+
+    # noam "Je te demande un conseil, pas un défi."
+    noam ""
+
+# game/scenario/5_0.rpy:1288
+translate english 0c41a21e:
+
+    # sael "Je te conseille d'essayer."
+    sael ""
+
+# game/scenario/5_0.rpy:1289
+translate english b5e2441f:
+
+    # noam "Et pour me relever ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1290
+translate english f04cc0ef:
+
+    # sael sourire "Ça, c'est ton problème."
+    sael sourire ""
+
+# game/scenario/5_0.rpy:1291
+translate english fc0e1296:
+
+    # noam "Tu ne m'aides pas beaucoup."
+    noam ""
+
+# game/scenario/5_0.rpy:1292
+translate english 4ada5437:
+
+    # sael "Je ne t'ai rien vendu."
+    sael ""
+
+# game/scenario/5_0.rpy:1295
+translate english 96f71d11:
+
+    # think "Un petit crâne d'animal est décoré de ficelles. Je m'approche, sans le toucher."
+    think ""
+
+# game/scenario/5_0.rpy:1298
+translate english d2329942:
+
+    # noam inquiet "C'est un vrai ?"
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:1299
+translate english 5e61f539_1:
+
+    # sael "Oui."
+    sael ""
+
+# game/scenario/5_0.rpy:1300
+translate english 20c6997e:
+
+    # noam "Et tu l'as..."
+    noam ""
+
+# game/scenario/5_0.rpy:1301
+translate english 2f752ef1:
+
+    # sael mefiant "Quoi ?"
+    sael mefiant ""
+
+# game/scenario/5_0.rpy:1302
+translate english 5a23a647:
+
+    # noam "Je sais pas. J'allais demander si c'était une décoration."
+    noam ""
+
+# game/scenario/5_0.rpy:1303
+translate english 15646f86:
+
+    # sael "Chez moi, on ne jette pas ce qu'on peut conserver."
+    sael ""
+
+# game/scenario/5_0.rpy:1304
+translate english fa451ded_6:
+
+    # noam "D'accord."
+    noam ""
+
+# game/scenario/5_0.rpy:1305
+translate english cbdf66b3:
+
+    # sael "Tu le trouves bizarre."
+    sael ""
+
+# game/scenario/5_0.rpy:1306
+translate english 9999381d:
+
+    # noam inquiet "Je ne suis juste pas habitué."
+    noam inquiet ""
+
+# game/scenario/5_0.rpy:1307
+translate english af7b4685:
+
+    # sael "Ça, je peux l'entendre."
+    sael ""
+
+# game/scenario/5_0.rpy:1308
+translate english d1f5ec5f:
+
+    # noam "Je crois que j'ai fait une tête étrange."
+    noam ""
+
+# game/scenario/5_0.rpy:1309
+translate english a4c60b43:
+
+    # sael sourire "Oui."
+    sael sourire ""
+
+# game/scenario/5_0.rpy:1313
+translate english cf061ed4:
+
+    # think "Des sacs de toile débordent de petites réparations, d'outils et de bouts de tissu."
+    think ""
+
+# game/scenario/5_0.rpy:1315
+translate english 6b766ecc:
+
+    # noam "Tu as emporté toute ta boîte à outils ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1316
+translate english 631a4fb0:
+
+    # sael "Presque."
+    sael ""
+
+# game/scenario/5_0.rpy:1317
+translate english 3947a05f:
+
+    # noam "Moi, j'ai surtout emporté des vêtements."
+    noam ""
+
+# game/scenario/5_0.rpy:1318
+translate english ef179f6d:
+
+    # sael "Tu peux toujours en faire des chiffons."
+    sael ""
+
+# game/scenario/5_0.rpy:1319
+translate english 9b0e2fe5:
+
+    # noam "J'espère ne jamais en arriver là."
+    noam ""
+
+# game/scenario/5_0.rpy:1320
+translate english df52157f:
+
+    # sael "Tu m'as demandé."
+    sael ""
+
+# game/scenario/5_0.rpy:1321
+translate english f795b78a:
+
+    # noam "Tu as raison."
+    noam ""
+
+# game/scenario/5_0.rpy:1322
+translate english 64b7fdd7:
+
+    # sael "Et ne me demande pas mes vis pour Kael."
+    sael ""
+
+# game/scenario/5_0.rpy:1323
+translate english 44c7dd44:
+
+    # noam sourire "Je n'avais encore rien dit."
+    noam sourire ""
+
+# game/scenario/5_0.rpy:1326
+translate english 781a4235:
+
+    # sael neutre "Tu as fait le tour."
+    sael neutre ""
+
+# game/scenario/5_0.rpy:1327
+translate english c2a2a21a:
+
+    # noam "Tu m'as laissé regarder."
+    noam ""
+
+# game/scenario/5_0.rpy:1328
+translate english 6f3e528f:
+
+    # sael "Oui. Ça me change des gens qui ouvrent les tiroirs sans demander."
+    sael ""
+
+# game/scenario/5_0.rpy:1340
+translate english 52c27598:
+
+    # "J'entrouvre la porte. Quelqu'un s'éloigne déjà."
+    ""
+
+# game/scenario/5_0.rpy:1343
+translate english 34a9f7ab:
+
+    # noam "Julian ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1344
+translate english ec3b5f97:
+
+    # "La silhouette se fige une seconde."
+    ""
+
+# game/scenario/5_0.rpy:1345
+translate english c811e7e0:
+
+    # julian "Rentre te coucher, Noam."
+    julian ""
+
+# game/scenario/5_0.rpy:1346
+translate english 2c64879b_1:
+
+    # noam "Tu fais quoi ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1347
+translate english 15cd3ec7:
+
+    # julian "Je marche."
+    julian ""
+
+# game/scenario/5_0.rpy:1348
+translate english aa8c9add:
+
+    # noam "À cette heure-là ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1349
+translate english 26c9bcd5:
+
+    # julian "Apparemment."
+    julian ""
+
+# game/scenario/5_0.rpy:1351
+translate english df5facd8:
+
+    # "Il disparaît au coin du couloir, sans me laisser le temps d'ajouter quoi que ce soit."
+    ""
+
+# game/scenario/5_0.rpy:1354
+translate english 4176c186_1:
+
+    # noam "Elias ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1355
+translate english 17647cd6:
+
+    # elias "Oui !"
+    elias ""
+
+# game/scenario/5_0.rpy:1356
+translate english b7e75517:
+
+    # noam "Tu peux me dire pourquoi tu es debout ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1357
+translate english bd42ef6f:
+
+    # elias "Je vais chercher de l'eau."
+    elias ""
+
+# game/scenario/5_0.rpy:1358
+translate english cc11417c:
+
+    # noam "T'as soif ?"
+    noam ""
+
+# game/scenario/5_0.rpy:1359
+translate english 80fc9811:
+
+    # elias "Non. Enfin... oui."
+    elias ""
+
+# game/scenario/5_0.rpy:1360
+translate english b9ecd924:
+
+    # "Il serre sa tablette contre lui."
+    ""
+
+# game/scenario/5_0.rpy:1361
+translate english 4b646199:
+
+    # elias "Bonne nuit, Noam."
+    elias ""
+
+# game/scenario/5_0.rpy:1362
+translate english 791dfeee_1:
+
+    # noam "Bonne nuit."
+    noam ""
+
+# game/scenario/5_0.rpy:1371
+translate english 8161af6e:
+
+    # "Je retiens mon souffle. Une voix me parvient."
+    ""
+
+# game/scenario/5_0.rpy:1373
+translate english 7a04abdf:
+
+    # julian hesitation "Tomas, je voulais..."
+    julian hesitation ""
+
+# game/scenario/5_0.rpy:1375
+translate english 6f10a7ca:
+
+    # julian "Non. Pas comme ça."
+    julian ""
+
+# game/scenario/5_0.rpy:1377
+translate english 1638a61f:
+
+    # julian decu "Salut. T'as une minute ?"
+    julian decu ""
+
+# game/scenario/5_0.rpy:1378
+translate english 748e3c5b:
+
+    # "Il soupire et reprend sa marche."
+    ""
+
+# game/scenario/5_0.rpy:1380
+translate english 766160cf:
+
+    # "Les pas s'éloignent dans le couloir. Un peu plus loin, deux voix de femmes me parviennent, étouffées par la porte."
+    ""
+
+# game/scenario/5_0.rpy:1381
+translate english c29c08a4:
+
+    # nyra "Au fait, Iris, tu connaissais déjà Julian avant d'arriver ici ?"
+    nyra ""
+
+# game/scenario/5_0.rpy:1382
+translate english 1361dcab:
+
+    # iris "Qui, Julian ?"
+    iris ""
+
+# game/scenario/5_0.rpy:1384
+translate english 8c486f79:
+
+    # "Une porte coulisse quelque part. Je perds la réponse d'Iris."
+    ""
+
+# game/scenario/5_0.rpy:1385
+translate english ff8db2a5:
+
+    # nyra "Il parle beaucoup de Nexus. Je me demandais si vous aviez fréquenté les mêmes personnes."
+    nyra ""
+
+# game/scenario/5_0.rpy:1386
+translate english 2dd7def0:
+
+    # iris "Non, enfin... pas vraiment. Il était surtout..."
+    iris ""
+
+# game/scenario/5_0.rpy:1388
+translate english 401bcb02:
+
+    # "Un chariot passe en grinçant. La fin de sa phrase disparaît sous le bruit des roues."
+    ""
+
+# game/scenario/5_0.rpy:1389
+translate english fa7a8f81:
+
+    # nyra "Je vois. Il ne t'en a jamais parlé, alors."
+    nyra ""
+
+# game/scenario/5_0.rpy:1390
+translate english d7bd33d9:
+
+    # iris "Pourquoi ?"
+    iris ""
+
+# game/scenario/5_0.rpy:1391
+translate english c70a2c7f:
+
+    # nyra "Je voulais savoir si je pouvais lui demander un service. Laisse tomber, je verrai avec lui demain. Bonne nuit."
+    nyra ""
+
+# game/scenario/5_0.rpy:1392
+translate english 71901f86:
+
+    # "Je n'entends plus que des pas. Je n'ai même pas compris ce qui les intéressait tant chez Julian."
+    ""
+
+# game/scenario/5_0.rpy:1399
+translate english ab7262f0:
+
+    # "Je retourne mon oreiller. La fatigue gagne."
+    ""
+
+# game/scenario/5_0.rpy:1400
+translate english 0ba6864f:
+
+    # "Les pas s'éloignent et je m'endors sans savoir qui était dans le couloir."
+    ""
 
 translate english strings:
 
-    # game/scenario/5_0.rpy:614
-    old "Où devrais-je aller ?"
-    new "Where should I go?"
+    # game/scenario/5_0.rpy:673
+    old "Qu'est-ce qui compte le plus pour moi aujourd'hui ?"
+    new ""
 
-    # game/scenario/5_0.rpy:614
-    old "Aller frapper à la porte de Julian."
-    new "Knock on Julian's door."
+    # game/scenario/5_0.rpy:673
+    old "Vérifier que Julian va bien."
+    new ""
 
-    # game/scenario/5_0.rpy:614
-    old "Aller à la salle d'observation."
-    new "Go to the observation room."
+    # game/scenario/5_0.rpy:673
+    old "Chercher des réponses dans les relevés."
+    new ""
 
-    # game/scenario/5_0.rpy:733
-    old "Tu veux aider les gens."
-    new "You want to help people."
+    # game/scenario/5_0.rpy:762
+    old "Jouer le jeu et improviser."
+    new ""
 
-    # game/scenario/5_0.rpy:733
-    old "Tu veux qu'on te regarde aider les gens."
-    new "You want people to see you helping them."
+    # game/scenario/5_0.rpy:762
+    old "Refuser catégoriquement."
+    new ""
 
-    # game/scenario/5_0.rpy:733
-    old "Tu t'en fiches complètement."
-    new "You don't care at all."
+    # game/scenario/5_0.rpy:762
+    old "Lui proposer de parler sans caméra."
+    new ""
 
-    # game/scenario/5_0.rpy:752
-    old "Tu veux être indispensable."
-    new "You want to be indispensable."
+    # game/scenario/5_0.rpy:825
+    old "Lui dire qu'on peut avoir besoin de lui sans l'admirer."
+    new ""
 
-    # game/scenario/5_0.rpy:752
-    old "Tu veux prouver que les autres sont lâches."
-    new "You want to prove everyone else is a coward."
+    # game/scenario/5_0.rpy:825
+    old "Lui reprocher de manipuler les autres."
+    new ""
 
-    # game/scenario/5_0.rpy:752
-    old "Tu veux juste gagner."
-    new "You just want to win."
+    # game/scenario/5_0.rpy:825
+    old "Changer de sujet et lui proposer de manger."
+    new ""
 
-    # game/scenario/5_0.rpy:777
-    old "Tu veux qu'on ait besoin de toi pour y croire."
-    new "You want us to need you before we can believe in it."
+    # game/scenario/5_0.rpy:1049
+    old "Lui laisser un dernier essai, sous surveillance."
+    new ""
 
-    # game/scenario/5_0.rpy:777
-    old "Tu es seulement cynique."
-    new "You're just a cynic."
+    # game/scenario/5_0.rpy:1049
+    old "Appeler Kael immédiatement."
+    new ""
 
-    # game/scenario/5_0.rpy:777
-    old "Tu as peur que le vote passe sans toi."
-    new "You're afraid the vote might pass without you."
-
-    # game/scenario/5_0.rpy:1072
+    # game/scenario/5_0.rpy:1235
     old "Ouvrir la porte."
-    new "Open the door."
+    new ""
 
-    # game/scenario/5_0.rpy:1072
+    # game/scenario/5_0.rpy:1235
     old "Écouter sans bouger."
-    new "Listen without moving."
+    new ""
 
-    # game/scenario/5_0.rpy:1072
-    old "Ignorer les pas et rester allongé."
-    new "Ignore the footsteps and stay in bed."
-
-# TODO: Translation updated at 2026-08-15 11:35
-
-# game/scenario/5_0.rpy:398
-translate english 8bf5f6aa:
-
-    # noam "Pfff, à quoi ça servirait ?"
-    noam "Ugh, what's the point?"
-
-# game/scenario/5_0.rpy:417
-translate english 00ba0a51:
-
-    # kami "Bonjour à tous, oh vous me semblez particulièrement éteints ce matin."
-    kami "Good morning, everyone! Oh, you look especially lifeless today."
-
-# game/scenario/5_0.rpy:547
-translate english cdfa75a5:
-
-    # sael desaccord "On en a déjà discuté. C'est une mauvaise idée pour tout un tas de raisons."
-    sael desaccord "We've already discussed this. It's a bad idea for all sorts of reasons."
-
-# game/scenario/5_0.rpy:553
-translate english 042d5bc5:
-
-    # sael colere "H-Hein ? Si Limen est aujourd'hui un tas de cendres c'est à cause de sa cupidité !"
-    sael colere "W-What? Limen is a pile of ashes today because of its greed!"
-
-# game/scenario/5_0.rpy:566
-translate english cfe69292:
-
-    # sael fatigue "Tu n'étais pas obligé de venir. Cela n'a rien changé à mon avis."
-    sael fatigue "You didn't have to come. It hasn't changed my mind."
-
-# game/scenario/5_0.rpy:681
-translate english 02755e0c:
-
-    # julian neutre "Alors ? Laisse-moi deviner. Tu veux me dire de ne pas prendre les résultats comme quelque chose de personnel ?"
-    julian neutre "Well? Let me guess. You want to tell me not to take the results personally?"
-
-# game/scenario/5_0.rpy:700
-translate english 6bbf9cd6:
-
-    # julian triste "J'avoue que c'est difficile. Je croyais sincèrement que nous pouvions accomplir quelque chose de grand."
-    julian triste "I admit, it is difficult. I sincerely believed we could accomplish something great."
-
-# game/scenario/5_0.rpy:733
-translate english 6a0b277c:
-
-    # julian neutre "Moi ? je fais ce qu'il faut pour rester utile à la société."
-    julian neutre "Me? I do what I must to remain useful to society."
-
-# game/scenario/5_0.rpy:834
-translate english c0e43267:
-
-    # julian colere "Allez ouste, tu ne me sers plus à rien maintenant."
-    julian colere "Now shoo. You're no use to me anymore."
-
-# game/scenario/5_0.rpy:849
-translate english cd69191d:
-
-    # think "J'ai besoin d'avoir des réponses, j'ai besoin de savoir où en est le monde. Ce qu'il attend, ce qu'il espère."
-    think "I need answers. I need to know where the world stands. What it expects. What it hopes for."
-
-# game/scenario/5_0.rpy:939
-translate english a80f8d88:
-
-    # noam "Heureusement rien n'a pris feu, le matériel a juste dû en prendre un coup. Combien de temps avant que ça devienne vraiment dangereux ?"
-    noam "At least nothing caught fire. The equipment just took a hit. How long before this gets genuinely dangerous?"
-
-# TODO: Translation updated at 2026-09-04 18:15
-
-# game/scenario/5_0.rpy:478
-translate english c09788b4_3:
-
-    # "Rien."
-    "Nothing."
-
-# game/scenario/5_0.rpy:811
-translate english 290dd969_6:
-
-    # noam "Non."
-    noam "No."
-
-# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/5_0.rpy:476
-translate english c09788b4_7:
-
-    # "Rien."
-    "Nothing."
-
-# game/scenario/5_0.rpy:565
-translate english 8129fc03:
-
-    # sael determine "Je veux pas revoir les hommes armés débarquer chez nous. Ça recommencera, Noam. Je le sais."
-    sael determine ""
-
-# game/scenario/5_0.rpy:566
-translate english 0f68b6cc:
-
-    # sael colere "Alors oui, même si les miens m'en veulent, je voterai contre. Je peux pas leur faire courir ce risque."
-    sael colere ""
-
-# game/scenario/5_0.rpy:621
-translate english afc55ade_5:
-
-    # "Je m'arrête."
-    "I stop."
-
-# game/scenario/5_0.rpy:814
-translate english 290dd969_11:
-
-    # noam "Non."
-    noam "No."
+    # game/scenario/5_0.rpy:1235
+    old "Rester au lit."
+    new ""
 

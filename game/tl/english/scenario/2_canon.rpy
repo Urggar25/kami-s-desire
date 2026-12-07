@@ -1,2926 +1,2672 @@
-# TODO: Translation updated at 2026-08-06 18:52
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/2_canon.rpy:12
-translate english a5be50a3:
+# game/scenario/2_canon.rpy:51
+translate english ec9afa43:
 
-    # think "Je n'arrive pas vraiment à dormir. Je me retourne encore et encore."
-    think "I can't really sleep. I keep tossing and turning."
+    # think "J'ai dormi trois heures. Quatre, si je compte les moments où je fixais le plafond les yeux fermés."
+    think ""
 
-# game/scenario/2_canon.rpy:13
-translate english 149556df:
+# game/scenario/2_canon.rpy:52
+translate english 971d6785:
 
-    # think "Un coup sur le côté gauche. Non, ça ne va pas. Sur le dos, peut-être ? Raah c'est pire. Une jambe repliée... toujours pas."
-    think "I roll onto my left side. No, that's no good. Maybe onto my back? Ugh, that's even worse. One leg bent... still nothing."
+    # think "J'ai proposé un amendement hier. L'idée me paraissait brillante sur le papier. Maintenant, j'aimerais surtout récupérer ce papier."
+    think ""
 
-# game/scenario/2_canon.rpy:14
-translate english 2ddc6a81:
+# game/scenario/2_canon.rpy:56
+translate english 9f648a1f:
 
-    # think "Le matelas est confortable, même très confortable. Le problème, enfin... c'est moi. C'est tout ce qui nous arrive."
-    think "The mattress is comfortable. Really comfortable, even. The problem is... well, me. Everything that's happening to us."
+    # think "Je tends le bras vers l'horloge. Si elle indique encore six heures, je retourne sous la couette. Démocratie ou pas."
+    think ""
 
-# game/scenario/2_canon.rpy:20
-translate english 43c9a282:
+# game/scenario/2_canon.rpy:71
+translate english f062c7ca:
 
-    # think "J'ouvre les yeux. Encore une fois."
-    think "I open my eyes. Again."
+    # kami "Ooooh, mes petits représentants ! Debout ! À moins que vous ne préfériez voter depuis vos oreillers ?"
+    kami ""
 
-# game/scenario/2_canon.rpy:26
-translate english b0586849:
+# game/scenario/2_canon.rpy:73
+translate english 64500d7e:
 
-    # think "Je les referme. J'essaye de me reposer mais rien n'y fait."
-    think "I close them again. I try to rest, but nothing works."
-
-# game/scenario/2_canon.rpy:34
-translate english b4594fb4:
-
-    # think "Chaque fois que je commence à m'endormir, des images me reviennent."
-    think "Every time I start drifting off, the images come back."
-
-# game/scenario/2_canon.rpy:36
-translate english e4fc9362:
-
-    # think "La salle. Les sièges. Les onze autres personnes avec qui je serai bloqué pendant un mois. Un mois..."
-    think "The room. The seats. The eleven other people I'll be trapped with for a month. A whole month..."
-
-# game/scenario/2_canon.rpy:38
-translate english b976b08e:
-
-    # think "Et puis elle. Kami."
-    think "And then there's her. Kami."
-
-# game/scenario/2_canon.rpy:39
-translate english 2c8dacdc:
-
-    # think "Est-ce que j'ai déposé un bon amendement ? Putain qu'est-ce que j'en sais..."
-    think "Did I submit the right amendment? Fuck if I know..."
-
-# game/scenario/2_canon.rpy:58
-translate english e1b5a778:
-
-    # kami "Ooooh ? Vous êtes déjà en train de remuer dans vos petits lits ?"
-    kami "Ooooh? Are my little sleepyheads awake already?"
-
-# game/scenario/2_canon.rpy:61
-translate english 6061d67a:
-
-    # kami "Enfin, je ne peux que spéculer : vous n'êtes pas nombreux à avoir désactivé votre brouilleur !"
-    kami "Well, I can only guess. Hardly any of you switched off your jammers!"
-
-# game/scenario/2_canon.rpy:65
-translate english 42c47566:
-
-    # kami "C’est mignon. Vraiment. J'espère que certains d'entre vous ont pu passer une bonne nuit !"
-    kami "Aww. How precious. I hope at least some of you slept like babies!"
-
-# game/scenario/2_canon.rpy:66
-translate english 0f5f2bce:
-
-    # kami "Mes valeureux serviteurs ont eu bien du mal à vous fabriquer des lits d'aussi bonne qualité !"
-    kami "My loyal little minions worked their fingers to the bone making those lovely beds!"
-
-# game/scenario/2_canon.rpy:69
-translate english 6b4130b7:
-
-    # kami "Mais soit. Nous en sommes au deuxième jour."
-    kami "But anyway. Welcome to day two."
-
-# game/scenario/2_canon.rpy:70
-translate english a9a14f2d:
-
-    # kami "J'espère que vos vacances se passent pour le mieux ?!"
-    kami "How's your little getaway treating you?"
-
-# game/scenario/2_canon.rpy:74
-translate english 79efa34d:
-
-    # kami "Il est huit heures du matin."
-    kami "It is eight o'clock in the morning."
+    # kami "Ne répondez pas, vos brouilleurs sont encore allumés. J'adore vous parler quand je suis certaine d'avoir le dernier mot."
+    kami ""
 
 # game/scenario/2_canon.rpy:75
-translate english 8953494a:
+translate english 4aa52361:
 
-    # kami "Certains d’entre vous ont l'air d'avoir très mal dormi à en juger par les quelques têtes qui sont déjà sorties de leur chambre."
-    kami "Judging by the few faces already peeking out of their rooms, some of you slept terribly."
+    # kami "Saviez-vous que le stress libère du cortisol ? C'est la petite voix chimique qui vous souffle : Ne dors surtout pas, ton voisin a peut-être un couteau."
+    kami ""
 
 # game/scenario/2_canon.rpy:76
-translate english 74fc74c1:
+translate english ad374467:
 
-    # kami "Et je tiens à préciser que c'est tout à fait normal…"
-    kami "And I would like to point out that this is perfectly normal..."
+    # kami "Pratique face à un danger. Un peu moins quand on doit partager un couloir avec onze inconnus."
+    kami ""
+
+# game/scenario/2_canon.rpy:78
+translate english 2614121f:
+
+    # kami "Moi, je n'ai pas ce problème. Je ne dors jamais. Et je ne ronfle pas ! Avouez que je suis une colocataire parfaite."
+    kami ""
+
+# game/scenario/2_canon.rpy:79
+translate english 7483f989:
+
+    # kami "Huit heures ! Vous avez une heure pour vous rendre présentables, avaler quelque chose et vous demander lequel de vous a écrit la pire bêtise. Rendez-vous à neuf heures à la cafétéria."
+    kami ""
 
 # game/scenario/2_canon.rpy:81
-translate english 3be6600b:
+translate english 9fbcf71b:
 
-    # kami "Votre cerveau adore ce genre de choses. Vraiment."
-    kami "Your brain loves this sort of thing. It really does."
+    # kami "Et soyez à l'heure ! Je déteste qu'on fasse attendre une dame. Surtout moi."
+    kami ""
 
-# game/scenario/2_canon.rpy:82
-translate english e560e258:
+# game/scenario/2_canon.rpy:92
+translate english 940f2588:
 
-    # kami "Il appelle ça du stress. Et quand il est stressé…"
-    kami "It calls it stress. And when it gets stressed..."
+    # think "Juliette serait déjà debout. Elle se moquerait sûrement de mes cheveux avant de me demander ce qu'on mange."
+    think ""
 
-# game/scenario/2_canon.rpy:86
-translate english e2a28124:
+# game/scenario/2_canon.rpy:93
+translate english d7050e66:
 
-    # kami "Il libère du cortisol. Une petite hormone très pratique."
-    kami "It releases cortisol. A very handy little hormone."
-
-# game/scenario/2_canon.rpy:90
-translate english 3f771d95:
-
-    # kami "Elle vous garde éveillés. Alertes. Prêts à survivre."
-    kami "It keeps you awake. Alert. Ready to survive."
-
-# game/scenario/2_canon.rpy:91
-translate english 4fd4bf4b:
-
-    # kami "Le problème… C’est qu’elle déteste le sommeil."
-    kami "The problem is... it absolutely hates sleep."
+    # think "Est-ce qu'elle a vu l'annonce ? Est-ce qu'elle me regarde maintenant ?"
+    think ""
 
 # game/scenario/2_canon.rpy:94
-translate english 74975302:
+translate english 154c0ef1:
 
-    # kami "Votre cerveau a travaillé tard. Même quand vous faisiez semblant de dormir."
-    kami "Your brain worked late last night. Even while you were pretending to sleep."
+    # think "Je pourrais lui expliquer que tout va bien. Il suffirait de pouvoir l'appeler."
+    think ""
 
 # game/scenario/2_canon.rpy:95
-translate english 4d163d63:
+translate english 979a7a13:
 
-    # kami "D'ailleurs il ne s'endort jamais vraiment, lui. Un peu comme moi au final !"
-    kami "Actually, he never really sleeps. Hey, we've got that in common!"
+    # think "Mais je n'en ai pas le droit."
+    think ""
 
-# game/scenario/2_canon.rpy:98
-translate english 654a23b5:
+# game/scenario/2_canon.rpy:96
+translate english d833cfbe:
 
-    # kami "Mais ce n'est pas pour ça que vous êtes si alertes en m'écoutant, non ?!"
-    kami "But that's not why you're all listening so closely, is it?!"
+    # think "Alors je m'habille. C'est plus facile que de trouver une réponse."
+    think ""
 
-# game/scenario/2_canon.rpy:99
-translate english c57ad04c:
+# game/scenario/2_canon.rpy:97
+translate english 27c22e02:
 
-    # kami "Ah ! Vous voulez le savoir, hein ! Quelle sera la toute première proposition mise au vote !"
-    kami "Ooh, you want to know, don't you? Which lucky proposal gets the very first vote!"
+    # think "Neuf heures. Une heure avant de découvrir ce que nous avons offert à Kami. Je ferais bien de ne pas arriver en retard."
+    think ""
 
-# game/scenario/2_canon.rpy:100
-translate english 5a2ec9e7:
+# game/scenario/2_canon.rpy:122
+translate english d043f872:
 
-    # kami "Et bien, vous le saurez après un court instant publicitaire !"
-    kami "Find out right after these messages!"
-
-# game/scenario/2_canon.rpy:101
-translate english bc185a80:
-
-    # kami "En attendant, je vous attends nombreux dans la Salle du Conclave pour la première annonce majeure !"
-    kami "In the meantime, I'll see you all in the Conclave chamber for our first big reveal!"
-
-# game/scenario/2_canon.rpy:102
-translate english 840dbaf8:
-
-    # kami "Je vous conseille d’y assister. Ce serait dommage de rater un moment clé…"
-    kami "I strongly recommend attending. It would be such a shame to miss a key moment..."
-
-# game/scenario/2_canon.rpy:107
-translate english a29b588d:
-
-    # kami "…surtout quand il s’agit de votre avenir proche."
-    kami "...especially when it concerns your immediate future."
-
-# game/scenario/2_canon.rpy:117
-translate english 5bc77eb4:
-
-    # think "Cette fois, je suis complètement réveillé. Hier, tout s’est enchaîné trop vite pour vraiment réfléchir."
-    think "This time, I'm wide awake. Yesterday, everything happened too fast for me to really think."
-
-# game/scenario/2_canon.rpy:118
-translate english 0af21a57:
-
-    # think "Maintenant, le calme ramène tout ce que j'ai essayé de refouler jusque-là."
-    think "Now that it's quiet, everything I've been trying to suppress comes rushing back."
-
-# game/scenario/2_canon.rpy:119
-translate english 5e6a4862:
-
-    # think "Ma famille est à des milliers de kilomètres de là. Qu'est-ce qu'ils font ?"
-    think "My family is thousands of miles away. What are they doing right now?"
-
-# game/scenario/2_canon.rpy:120
-translate english 0316f117:
-
-    # think "Que fait Juliette, ma petite sœur, toujours debout trop tôt, toujours en train de poser une nouvelle question avant même d’avoir eu la réponse à la précédente."
-    think "What is Juliette doing? My little sister, always up too early, always asking another question before she's even heard the answer to the last one."
-
-# game/scenario/2_canon.rpy:121
-translate english 89f47448:
-
-    # think "Comment lui expliquer ce qu'il se passe ici, au Conclave ? Comment lui expliquer ce que nous fait Kami sans lui apprendre à avoir peur de chaque écran ?"
-    think "How could I explain what's happening here, in the Conclave? How could I explain what Kami is doing to us without teaching her to fear every screen she sees?"
+    # think "J'entends la cafétéria avant d'en voir les tables. Une voix proteste. Une autre soupire. Parfait, ils sont réveillés."
+    think ""
 
 # game/scenario/2_canon.rpy:125
-translate english 0a93c233:
+translate english e842c390:
 
-    # think "Elle me regarde peut-être en ce moment. Moi, je ne peux ni la voir ni l'aider."
-    think "She might be watching me right now. And I can't see her or help her."
+    # think "Je prends un plateau, trouve une place et tente l'exploit de manger sans me faire remarquer."
+    think ""
 
-# game/scenario/2_canon.rpy:126
-translate english 6ed1dd76:
+# game/scenario/2_canon.rpy:141
+translate english 57406ea1:
 
-    # think "Enfin... Rester allongé n'y changera rien."
-    think "Still... lying here won't change anything."
+    # tomas hesitation "E-Excusez-moi... J'ai juste une question. Enfin, si on peut encore poser des questions..."
+    tomas hesitation ""
 
-# game/scenario/2_canon.rpy:130
-translate english acba5c32:
+# game/scenario/2_canon.rpy:142
+translate english 9cf96017:
 
-    # think "Je me redresse et pose les pieds au sol. Il faut que j'aille à la cafétéria, c'est bien ça ?"
-    think "I sit up and plant my feet on the floor. I'm supposed to go to the cafeteria, right?"
+    # tomas inquiet "On est vraiment obligés d'être tous là à neuf heures précises ? Je veux dire... si quelqu'un dort encore ?"
+    tomas inquiet ""
 
-# game/scenario/2_canon.rpy:153
-translate english 94f7f426:
+# game/scenario/2_canon.rpy:144
+translate english 15b45d12:
 
-    # think "Je mets un pied dans la cafétéria, ils sont déjà nombreux à être là."
-    think "The moment I step into the cafeteria, I see that plenty of people are already here."
+    # iris desaccord "Bien sûr ! On va demander gentiment à l'IA qui nous séquestre de décaler son programme pour les gros dormeurs."
+    iris desaccord ""
 
-# game/scenario/2_canon.rpy:159
-translate english 8a07114e:
+# game/scenario/2_canon.rpy:146
+translate english 9b998fd8:
 
-    # think "Je tire une chaise sans bruit. D'ici, je vois presque toute la salle."
-    think "I quietly pull out a chair. From here, I can see almost the entire room."
+    # iris colere "Un volontaire pour lui expliquer ? Personne ? Alors on mange."
+    iris colere ""
 
-# game/scenario/2_canon.rpy:161
-translate english b9969b18:
-
-    # think "Je prends un plateau pour occuper mes mains. Les voix arrivent par morceaux."
-    think "I pick up a tray just to keep my hands busy. The voices reach me in fragments."
-
-# game/scenario/2_canon.rpy:163
-translate english b61da2e3:
-
-    # think "Je reste près de la porte. Au moins je pourrais voir facilement qui rentre et qui sort. Ce sera aussi plus simple pour repartir aussi."
-    think "I stay by the door. At least I'll be able to see who comes and goes. It'll make it easier to leave, too."
-
-# game/scenario/2_canon.rpy:177
-translate english 1e25524a:
-
-    # tomas hesitation "E-Excusez-moi mais… euh…"
-    tomas hesitation "E-Excuse me, but... um..."
-
-# game/scenario/2_canon.rpy:178
-translate english 5a4e71c6:
-
-    # tomas inquiet "On est vraiment obligés d’être tous là… enfin, là, tout de suite ? Je veux dire… maintenant ?"
-    tomas inquiet "Do we really all have to be here... I mean, right here, right now? Like... now?"
-
-# game/scenario/2_canon.rpy:180
-translate english 5074f130:
-
-    # iris desaccord "Excellente question. Peut-on ignorer une convocation de l'IA qui pourrait tous nous exécuter dans la seconde si ça lui plaisait ?"
-    iris desaccord "Excellent question. Can we ignore a summons from the AI that could execute every one of us in a second if it felt like it?"
-
-# game/scenario/2_canon.rpy:181
-translate english 7e0993a7:
-
-    # iris colere "Quelqu'un veut tester ? Non ? Question réglée."
-    iris colere "Anyone want to test it? No? Question answered."
-
-# game/scenario/2_canon.rpy:183
+# game/scenario/2_canon.rpy:148
 translate english f1703144:
 
     # tomas panne "Je—"
-    tomas panne "I—"
+    tomas panne ""
 
-# game/scenario/2_canon.rpy:185
-translate english 7f253d0e:
+# game/scenario/2_canon.rpy:151
+translate english 3f7fce75:
 
-    # ryn neutre "Moi aussi je préférerais aller autre part."
-    ryn neutre "Same. I'd rather be anywhere else."
+    # ryn neutre "Moi, je préférerais encore être dans mon lit. Ou dehors. Ou n'importe où, en fait."
+    ryn neutre ""
 
-# game/scenario/2_canon.rpy:186
-translate english 9593958a:
+# game/scenario/2_canon.rpy:152
+translate english 768c6e49:
 
-    # ryn reflechit "Je comprends même pas comment tout ça peut nous arriver..."
-    ryn reflechit "I don't even understand how any of this can be happening to us..."
+    # ryn reflechit "Ça fait deux jours que je cherche à comprendre ce que j'ai fait pour mériter ça."
+    ryn reflechit ""
 
-# game/scenario/2_canon.rpy:188
+# game/scenario/2_canon.rpy:155
 translate english 61dcfecb:
 
     # elen content "Oh !"
-    elen content "Oh!"
+    elen content ""
 
-# game/scenario/2_canon.rpy:189
-translate english 58937333:
+# game/scenario/2_canon.rpy:156
+translate english bff90f8a:
 
-    # elen joie "C'est vraiii que l'ambiance est un peu chelou..."
-    elen joie "Okaaay, the mood is kind of weird..."
+    # elen joie "C'est vraiii que l'ambiance est un peu... comment dire... funèbre ?"
+    elen joie ""
 
-# game/scenario/2_canon.rpy:190
+# game/scenario/2_canon.rpy:158
 translate english 55a18265:
 
     # elen surpris "Oh ! Mais faut voir le bon côté des choses !"
-    elen surpris "Oh! But we have to look on the bright side!"
+    elen surpris ""
 
-# game/scenario/2_canon.rpy:191
-translate english 4b56ea5e:
+# game/scenario/2_canon.rpy:159
+translate english c4990790:
 
-    # elen joie "On peut changer les choses en mieux ! Et ici tout est super ultra méga bon !"
-    elen joie "We can change things for the better! And everything here tastes, like, super-ultra-mega good!"
+    # elen joie "Alors j'ai décidé qu'on allait commencer par quelque chose d'important : vous avez goûté le petit-déjeuner ?"
+    elen joie ""
 
-# game/scenario/2_canon.rpy:193
-translate english d8deb038:
+# game/scenario/2_canon.rpy:161
+translate english 48b7bf8a:
 
-    # iris desaccord "Ravie de savoir que l'estomac sur patte est content."
-    iris desaccord "Thrilled to hear the bottomless stomach is happy."
+    # iris desaccord "Incroyable. On a une crise existentielle à table et toi, tu notes le buffet."
+    iris desaccord ""
 
-# game/scenario/2_canon.rpy:194
-translate english 6e9a397b:
+# game/scenario/2_canon.rpy:162
+translate english 442949b2:
 
-    # iris colere "Reste à savoir à quelle sauce NOUS allons être mangés."
-    iris colere "What I want to know is what sauce WE'LL be served in."
+    # iris colere "Tu comptes proposer une sauce pour accompagner notre exécution aussi ?"
+    iris colere ""
 
-# game/scenario/2_canon.rpy:196
-translate english 3103387d:
+# game/scenario/2_canon.rpy:164
+translate english 6817a92b:
 
-    # elen desaccord "Et bien, quitte à choisir, pas une sauce piquante ! Beurk !"
-    elen desaccord "Well, if I get to choose, nothing spicy! Yuck!"
+    # elen desaccord "Ah non ! Surtout pas piquante ! Je supporte pas ça !"
+    elen desaccord ""
 
-# game/scenario/2_canon.rpy:197
-translate english d413b023:
+# game/scenario/2_canon.rpy:165
+translate english 4dba7547:
 
-    # elen content "Soyez un peu plus positifs, je vous promets que ça ne tue pas !"
-    elen content "Could you all be a little more positive? I promise it won't kill you!"
+    # elen content "Allez, souriez un peu ! Ça ne va pas vous tuer !"
+    elen content ""
 
-# game/scenario/2_canon.rpy:199
-translate english a2929d0b:
+# game/scenario/2_canon.rpy:166
+translate english f5ed8269:
 
-    # ryn fatigue "Tu es effrayante parfois..."
-    ryn fatigue "You're kind of terrifying sometimes..."
+    # iris blase "Une affirmation dangereuse, ici."
+    iris blase ""
 
-# game/scenario/2_canon.rpy:203
+# game/scenario/2_canon.rpy:167
+translate english d8532b7e:
+
+    # elen peur "Oh... c'était une expression !"
+    elen peur ""
+
+# game/scenario/2_canon.rpy:168
+translate english dc72f15e:
+
+    # noam sourire "Pour une fois, je crois qu'Iris plaisantait."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:169
+translate english 70eca749:
+
+    # iris desaccord "J'ai dit ça, moi ?"
+    iris desaccord ""
+
+# game/scenario/2_canon.rpy:171
+translate english e9dd09fd:
+
+    # ryn fatigue "Je sais pas ce qui est le pire : cette station ou ton enthousiasme."
+    ryn fatigue ""
+
+# game/scenario/2_canon.rpy:176
 translate english ef78c384:
 
     # elias ecoute "… Façon on peut rien faire d'autre que d'attendre. Donc ça sert à rien de se prendre la tête avec ça."
-    elias ecoute "...Not like we can do anything except wait anyway. So there's no point stressing about it."
+    elias ecoute ""
 
-# game/scenario/2_canon.rpy:204
-translate english 386cd3b6:
+# game/scenario/2_canon.rpy:177
+translate english f04a359a:
 
-    # elias neutre "Ça se trouve la première proposition va être géniale."
-    elias neutre "For all we know, the first proposal could be awesome."
+    # elias neutre "Ça se trouve, on va tomber sur un texte génial. Un truc évident auquel personne n'avait pensé."
+    elias neutre ""
 
-# game/scenario/2_canon.rpy:206
-translate english 1cad2d56:
+# game/scenario/2_canon.rpy:179
+translate english d12cfe3f:
 
-    # sael raison "Elias a raison, en attendant, il faut profiter de ce bon repas."
-    sael raison "Elias is right. Until then, we should enjoy this good meal."
+    # sael raison "Il a raison sur un point : rien ne sert de discuter le ventre vide."
+    sael raison ""
 
-# game/scenario/2_canon.rpy:207
-translate english c334acbe:
+# game/scenario/2_canon.rpy:180
+translate english 123ad323:
 
-    # sael mefiant "Mangez. Nous aurons besoin de forces quand le signe viendra."
-    sael mefiant "Eat. We'll need our strength when the sign comes."
+    # sael mefiant "Quant au texte... on verra bien. Mais gardez les yeux ouverts."
+    sael mefiant ""
 
-# game/scenario/2_canon.rpy:212
+# game/scenario/2_canon.rpy:186
 translate english 2c747837:
 
     # think "La porte s'ouvre."
-    think "The door opens."
+    think ""
 
-# game/scenario/2_canon.rpy:225
-translate english 767ea972:
+# game/scenario/2_canon.rpy:201
+translate english 9ee4ac71:
 
-    # mara taquin "On vous entend depuis le couloir. Joli comité d'accueil."
-    mara taquin "We could hear you from the hallway. Nice little welcoming committee."
+    # mara taquin "Vous organisez une cérémonie d'enterrement ou un petit-déjeuner ? On vous entend depuis le couloir."
+    mara taquin ""
 
-# game/scenario/2_canon.rpy:226
-translate english 79312976:
+# game/scenario/2_canon.rpy:202
+translate english 91589c91:
 
-    # mara neutre "Et blablabla qu'il faut manger, et blablabla qu'il faut paniquer."
-    mara neutre "Blah blah, we need to eat. Blah blah, we need to panic."
+    # mara neutre "À droite, ceux qui veulent paniquer. À gauche, ceux qui veulent manger. Je peux m'asseoir avec les gens normaux ?"
+    mara neutre ""
 
-# game/scenario/2_canon.rpy:228
-translate english 7eb05421:
+# game/scenario/2_canon.rpy:204
+translate english 22a1eacb:
 
-    # nyra taquin "Tu n'as pas mieux à faire que d'écouter aux portes ?"
-    nyra taquin "Don't you have anything better to do than eavesdrop?"
+    # nyra taquin "Il reste une place là, Mara. Assieds-toi avant que quelqu'un te demande ton avis."
+    nyra taquin ""
 
-# game/scenario/2_canon.rpy:230
-translate english 4bd7d9a9:
+# game/scenario/2_canon.rpy:207
+translate english 0cb24484:
 
-    # elen joie "Oh Mara ! Viens t’asseoir avec nous, allez ! Ça serait trop cool."
-    elen joie "Oh, Mara! Come sit with us! Come on, it'd be so cool!"
+    # elen joie "Mara ! Viens ici ! Il reste de la place, et je te promets qu'on ne parle pas QUE de mourir !"
+    elen joie ""
 
-# game/scenario/2_canon.rpy:232
-translate english 501f7ade:
+# game/scenario/2_canon.rpy:209
+translate english 607d7718:
 
-    # mara taquin "Merci miss, mais je suis très bien là. Je vois tout le monde comme ça."
-    mara taquin "Thanks, miss, but I'm good right here. This way I can see everyone."
+    # mara taquin "Adorable invitation, mais d'ici je vois tout le monde. Et je préfère voir venir les mauvaises surprises."
+    mara taquin ""
 
-# game/scenario/2_canon.rpy:236
-translate english 6ac792ec:
+# game/scenario/2_canon.rpy:210
+translate english 1dc3a94f:
 
-    # ryn neutre "Pfff, à quoi ça va te servir de voir tout le monde, hein..."
-    ryn neutre "Ugh, and what exactly is seeing everyone supposed to do for you...?"
+    # elen joie "Moi je préfère voir les desserts !"
+    elen joie ""
 
-# game/scenario/2_canon.rpy:256
-translate english 326749d5:
+# game/scenario/2_canon.rpy:211
+translate english 15cc002a:
 
-    # lysa blase "Désolée pour le retard."
-    lysa blase "Sorry I'm late."
+    # mara sourire "Au moins, on est deux à avoir des priorités."
+    mara sourire ""
 
-# game/scenario/2_canon.rpy:258
+# game/scenario/2_canon.rpy:212
+translate english 2e1583fe:
+
+    # nyra neutre "Elle a déjà repéré les gens les plus susceptibles de se disputer."
+    nyra neutre ""
+
+# game/scenario/2_canon.rpy:213
+translate english dffcb9cb:
+
+    # mara taquin "C'est plus divertissant que le menu."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:218
+translate english 5c45d2d3:
+
+    # ryn neutre "Si tu pouvais regarder ton assiette à la place, ça nous ferait des vacances."
+    ryn neutre ""
+
+# game/scenario/2_canon.rpy:241
+translate english 8da14171:
+
+    # lysa blase "Quoi ? J'ai raté l'exécution collective ? Ah non. Bonjour."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:242
+translate english 4feb3497:
+
+    # noam sourire "On t'a gardé une place."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:243
+translate english 75443dab:
+
+    # lysa blase "Vraiment ? C'est presque gentil."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:244
+translate english 4428e891:
+
+    # noam taquin "Tu peux toujours me la rendre."
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:245
+translate english 6e118d5c:
+
+    # lysa sourire "J'y réfléchirai."
+    lysa sourire ""
+
+# game/scenario/2_canon.rpy:248
 translate english 3ac051f9:
 
     # tomas inquiet "N-Non non !"
-    tomas inquiet "N-No, no!"
+    tomas inquiet ""
 
-# game/scenario/2_canon.rpy:259
-translate english f31e3ac3:
+# game/scenario/2_canon.rpy:249
+translate english 5ee95418:
 
-    # tomas hesitation "Enfin… y a pas de problème. Vraiment. Aucun problème."
-    tomas hesitation "I mean... it's fine. Really. No problem at all."
+    # tomas hesitation "Enfin... je crois. Personne n'a annoncé de sanction pour cinq minutes, si ?"
+    tomas hesitation ""
 
-# game/scenario/2_canon.rpy:261
-translate english aac94ad0:
+# game/scenario/2_canon.rpy:251
+translate english 6251e71d:
 
-    # iris taquin "Ravie de voir que ton retard n'a pas causé ta mort."
-    iris taquin "Glad to see being late didn't get you killed."
+    # iris taquin "Félicitations, Lysa. Tu as survécu à ton entrée dans une pièce."
+    iris taquin ""
 
-# game/scenario/2_canon.rpy:262
-translate english e375779e:
+# game/scenario/2_canon.rpy:252
+translate english 5c31ca8d:
 
-    # iris taquin "Flemme de nettoyer les couloirs après ça."
-    iris taquin "I really couldn't be bothered cleaning that out of the hallway."
+    # iris taquin "Ça m'évite surtout d'avoir à ramasser quelqu'un avant le café."
+    iris taquin ""
 
-# game/scenario/2_canon.rpy:264
-translate english 7c92e333:
+# game/scenario/2_canon.rpy:255
+translate english 82c3ce50:
 
-    # lysa reflexion "À en juger par le monde dans la salle, il doit encore en manquer."
-    lysa reflexion "Judging by how many people are here, someone must still be missing."
+    # lysa reflexion "On dirait surtout qu'il manque encore notre vedette habituelle."
+    lysa reflexion ""
 
-# game/scenario/2_canon.rpy:266
+# game/scenario/2_canon.rpy:257
 translate english 8b6ce976:
 
     # noam reflexion "Espérons qu'ils se dépêchent."
-    noam reflexion "Let's hope they hurry up."
+    noam reflexion ""
 
-# game/scenario/2_canon.rpy:284
-translate english 48a5481f:
+# game/scenario/2_canon.rpy:278
+translate english 7e03ef6f:
 
-    # kael neutre "Pfiouu, pile à temps. Il manque encore quelqu'un ?"
-    kael neutre "Phew, just in time. Are we still missing someone?"
+    # kael neutre "J'ai couru pour rien ? Dites-moi que je suis pas le dernier."
+    kael neutre ""
 
-# game/scenario/2_canon.rpy:286
-translate english 349e88a3:
+# game/scenario/2_canon.rpy:280
+translate english 3aa14699:
 
-    # iris colere "Franchement, j’ai la flemme de compter."
-    iris colere "Honestly, I can't be bothered counting."
+    # iris colere "Ça suffit, les entrées dramatiques. Quelqu'un a un compteur de retardataires ?"
+    iris colere ""
 
-# game/scenario/2_canon.rpy:287
-translate english 950b5b84:
+# game/scenario/2_canon.rpy:281
+translate english 65679e71:
 
-    # iris desaccord "On va dire que non, point barre. Ça vous va ?"
-    iris desaccord "Let's just say no and leave it at that. Sound good?"
+    # iris desaccord "Non ? Alors on arrête de jouer à l'appel et on attend Kami."
+    iris desaccord ""
+
+# game/scenario/2_canon.rpy:295
+translate english 58ef2313:
+
+    # kami "Aaaah, mes petits survivants du petit-déjeuner ! Vous avez des mines superbes. Enfin... pour des gens qui pensent tous à leur testament."
+    kami ""
+
+# game/scenario/2_canon.rpy:297
+translate english 273eb56d:
+
+    # kami "Il est neuf heures ! Onze représentants à l'heure... Nous sommes presque au complet. Presque."
+    kami ""
 
 # game/scenario/2_canon.rpy:299
-translate english e3bf11c9:
+translate english 7450af48:
 
-    # kami "Oh. Quelle belle image."
-    kami "Oh. What a lovely sight."
+    # kami "Je pourrais attendre notre retardataire. Après tout, quel beau geste démocratique ! Mais non. Il n'avait qu'à se lever."
+    kami ""
 
-# game/scenario/2_canon.rpy:300
-translate english f477b665:
+# game/scenario/2_canon.rpy:302
+translate english c22f473d:
 
-    # kami "Des visages tendus, des regards méfiants… On dirait presque une réunion de famille ratée."
-    kami "Tense faces, suspicious looks... It's almost like a family reunion gone wrong."
-
-# game/scenario/2_canon.rpy:301
-translate english b481c61f:
-
-    # kami "Mais qui est l'abruti qui a osé parler de politique ou d'argent ?!"
-    kami "Okay, which moron brought up politics or money?!"
+    # kami "La petite urne a parlé ! Votre premier amendement est sorti. Et je dois dire... il a beaucoup de personnalité. Enfin, grammaticalement parlant."
+    kami ""
 
 # game/scenario/2_canon.rpy:304
-translate english c724a74a:
+translate english 9b980057:
 
-    # kami "Jour deux. Il est neuf heures."
-    kami "Day two. It is nine o'clock."
+    # ryn neutre "T'accouches, oui ?!"
+    ryn neutre ""
 
-# game/scenario/2_canon.rpy:305
-translate english c6b31a5b:
+# game/scenario/2_canon.rpy:307
+translate english 6ed5a4ff:
 
-    # kami "Et vous êtes tous... Ah non. Il manque quelqu'un."
-    kami "And you're all... Oh, no. Someone's missing."
-
-# game/scenario/2_canon.rpy:308
-translate english 6da0ad51:
-
-    # kami "Et bien, tant pis pour le retardataire !"
-    kami "Well, too bad for whoever's running late!"
+    # kami "Quelle délicatesse ! Une seconde, je déplie ce chef-d'œuvre."
+    kami ""
 
 # game/scenario/2_canon.rpy:313
-translate english d19cc11b:
-
-    # kami "J’adore quand vous essayez d'anticiper. Quand vous essayez de deviner."
-    kami "I love it when you try to anticipate things. When you try to guess."
-
-# game/scenario/2_canon.rpy:314
-translate english eb4c4b37:
-
-    # kami "Ça vous rend… délicieusement prévisible."
-    kami "It makes you... deliciously predictable."
-
-# game/scenario/2_canon.rpy:317
-translate english 5cdcd3f6:
-
-    # ryn neutre "Elle va y venir ou pas ?"
-    ryn neutre "Is she ever gonna get to the point?"
-
-# game/scenario/2_canon.rpy:320
-translate english 99007c52:
-
-    # kami "Oh. L’impatience. Un si joli défaut."
-    kami "Oh. Impatience. Such a pretty little flaw."
-
-# game/scenario/2_canon.rpy:323
-translate english bd1bb508:
-
-    # kami "Mais moi, contrairement à vous, j'ai tout mon temps ! Mais c'est vrai que si nous voulons profiter de notre mois ensemble, il faut accélérer !"
-    kami "But unlike you, I have all the time in the world! Though if we're going to make the most of our month together, I suppose we should speed things up!"
-
-# game/scenario/2_canon.rpy:324
-translate english a12735d4:
-
-    # kami "Le premier vote du Conclave a été tiré au sort."
-    kami "The Conclave's first vote has been selected at random."
-
-# game/scenario/2_canon.rpy:327
-translate english fb387a8c:
-
-    # tomas surpris "D-Déjà ?!"
-    tomas surpris "A-Already?!"
-
-# game/scenario/2_canon.rpy:330
-translate english 403f256c:
-
-    # kami "Oui. Déjà. Mais ça je l'avais annoncé dès hier. Essayez de suivre les enfants."
-    kami "Yes. Already. But I told you that yesterday. Try to keep up, children."
-
-# game/scenario/2_canon.rpy:333
-translate english 5ca7c230:
-
-    # kami "Je suis efficace. MOI."
-    kami "I am efficient. ME."
-
-# game/scenario/2_canon.rpy:336
-translate english 34e5d5dd:
-
-    # kami "J'avais peur que vous vous ennuyiez ici. Je vous donne donc un sujet de discussion."
-    kami "I was worried you might get bored in here, so I've given you something to discuss."
-
-# game/scenario/2_canon.rpy:341
-translate english db3e314b:
-
-    # kami "Et voici le résultat tant attendu. La proposition pour laquelle vous devrez voter..."
-    kami "And now, the moment you've all been waiting for. The proposal you'll be voting on..."
-
-# game/scenario/2_canon.rpy:342
-translate english c781ddf4:
-
-    # kami "Attention, roulement de tambour !"
-    kami "Drumroll, please!"
-
-# game/scenario/2_canon.rpy:347
 translate english 72ed0a35:
 
     # kami "Je cite : « ça serait bien qu'on réautorise le commerce comme avant. »"
-    kami "I quote: “it'd be nice if we could allow trade again, like before.”"
+    kami ""
 
-# game/scenario/2_canon.rpy:350
-translate english 3a0578c9:
+# game/scenario/2_canon.rpy:318
+translate english 43e38a2f:
 
-    # kami "Mais qui a écrit ça ?! C'est... Comment dire... Bon, je pouvais pas en attendre mieux après tout."
-    kami "Who on earth wrote this?! It's... how do I put this kindly? Oh, who am I kidding? I should've known better."
+    # kami "Alors. Je ne vais pas vous demander lequel d'entre vous a écrit ça. L'anonymat, c'est sacré ! Mais je recommande vivement un dictionnaire à l'auteur."
+    kami ""
 
-# game/scenario/2_canon.rpy:351
-translate english eb1cd723:
+# game/scenario/2_canon.rpy:319
+translate english 7b437b59:
 
-    # kami "Au moins tout le monde a compris l'idée de la proposition !"
-    kami "Well, at least you all managed to understand what the proposal was about. Gold star!"
+    # kami "Réautoriser le commerce, donc. Une phrase minuscule pour une pagaille potentiellement gigantesque !"
+    kami ""
 
-# game/scenario/2_canon.rpy:356
-translate english fc90295c:
+# game/scenario/2_canon.rpy:324
+translate english a5054cd8:
 
-    # sael triste "Le commerce ?!"
-    sael triste "Trade?!"
+    # sael triste "Le commerce... Comme avant ? Avant quoi, exactement ?"
+    sael triste ""
 
-# game/scenario/2_canon.rpy:359
-translate english 8d9d4ab0:
+# game/scenario/2_canon.rpy:328
+translate english 9840542d:
 
-    # nyra taquin "Intéressant, mais ça voudrait aussi dire changer complètement ce nouveau monde."
-    nyra taquin "Interesting. But that would also mean completely reshaping this new world."
+    # nyra taquin "Douze mots pour refaire tout le commerce mondial. Tomas, tu peux garder une copie du texte ? Il va falloir qu'on le relise."
+    nyra taquin ""
 
-# game/scenario/2_canon.rpy:362
-translate english eabfaf85:
+# game/scenario/2_canon.rpy:332
+translate english 91ad8757:
 
-    # iris colere "L'idée est mieux qu'attendue."
-    iris colere "The idea is better than I expected."
+    # iris colere "Pour une fois, je m'attendais à pire. Le problème, c'est qu'on n'a toujours aucune idée de ce qu'on vote."
+    iris colere ""
 
-# game/scenario/2_canon.rpy:368
-translate english 8117932c:
+# game/scenario/2_canon.rpy:340
+translate english fc43e2e3:
 
-    # kami "Mais ils vont me laisser parler ces petits cons ?!"
-    kami "Are these little shits going to let me speak or what?!"
+    # kami "JE PEUX TERMINER MA PHRASE, OU VOUS AVEZ DÉJÀ OUVERT VOTRE PROPRE PARLEMENT ?!"
+    kami ""
 
-# game/scenario/2_canon.rpy:369
-translate english ac3c2142:
+# game/scenario/2_canon.rpy:341
+translate english 60d31a24:
 
-    # think "Le silence tombe instantanément."
-    think "Silence falls instantly."
+    # think "Le silence s'abat sur la salle. Même le bruit des couverts s'arrête. C'est impressionnant, tout ce qu'on peut obtenir en hurlant depuis un écran."
+    think ""
 
-# game/scenario/2_canon.rpy:373
-translate english 1c378762:
+# game/scenario/2_canon.rpy:346
+translate english 25c955bb:
 
-    # kami "Bon. Habituellement vous auriez eu trois jours pour discuter de cette proposition."
-    kami "Right. Normally, you would have had three days to discuss this proposal."
+    # kami "Vote demain, quatorze heures ! Oui, c'est court. Vous avez perdu une journée à vous réveiller et à vous demander où étaient les toilettes."
+    kami ""
 
-# game/scenario/2_canon.rpy:374
-translate english 4db76205:
+# game/scenario/2_canon.rpy:347
+translate english 510b902c:
 
-    # kami "Pour discuter. Pour convaincre les autres. Ou pour égorger ceux qui s'apprêtent à voter contre."
-    kami "To debate. To persuade the others. Or to slit the throats of anyone planning to vote against it."
+    # kami "Et n'oubliez pas : un seul vote contre suffit à tout envoyer à la poubelle. L'unanimité, c'est tellement reposant."
+    kami ""
 
-# game/scenario/2_canon.rpy:375
-translate english ea26e647:
+# game/scenario/2_canon.rpy:349
+translate english fa12f3e5:
 
-    # kami "Ça, c'est de votre ressort."
-    kami "That part is entirely up to you."
+    # kami "Discutez ! Convainquez ! Pleurez ! Faites-vous de nouveaux amis ou perdez les anciens. Je prends tout !"
+    kami ""
 
-# game/scenario/2_canon.rpy:378
-translate english 6c5c6f44:
+# game/scenario/2_canon.rpy:352
+translate english 5da2a5ff:
 
-    # kami "Mais nous sommes déjà au jour 2. Or le premier vote a lieu à la fin du troisième jour !"
-    kami "But we're already on day two, and the first vote takes place at the end of day three!"
+    # kami "Moi, je vais devoir mettre ça en français correct. Je refuse d'inscrire « ça serait bien » dans mes merveilleux Commandements."
+    kami ""
 
-# game/scenario/2_canon.rpy:379
-translate english 3101ca6e:
+# game/scenario/2_canon.rpy:355
+translate english f830b438:
 
-    # kami "Vous n'avez donc qu'une journée pour vous décider. Mais zen. Vous allez y arriver."
-    kami "So you only have one day to make up your minds. But relax. You'll manage."
+    # kami "Amusez-vous bien, mes petits législateurs. Et souriez : le monde vous écoute."
+    kami ""
+
+# game/scenario/2_canon.rpy:380
+translate english cea02aa7:
+
+    # elen joie "Mais... c'est super, non ?! On pourrait enfin choisir ce qu'on achète ! Des fraises ! Des vraies fraises !"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:381
+translate english 6fa094f1:
+
+    # iris taquin "Et voilà. Elle a entendu commerce, elle a vu un rayon pâtisserie."
+    iris taquin ""
+
+# game/scenario/2_canon.rpy:382
+translate english 46bdea8d:
+
+    # elen content "Pas seulement ! Des légumes aussi ! Et des livres ! Et... attendez, ça veut dire qu'on pourrait faire des courses pour de vrai ?"
+    elen content ""
 
 # game/scenario/2_canon.rpy:384
-translate english 45e01990:
+translate english 51288166:
 
-    # kami "Je rappelle que pour que cette volonté soit faite, personne ne devra voter contre..."
-    kami "A reminder: for this wish to come true, no one may vote against it..."
+    # sael reflechit "Et avec quel argent, exactement ?"
+    sael reflechit ""
 
 # game/scenario/2_canon.rpy:385
-translate english 3090e29e:
+translate english d40670a6:
 
-    # kami "Si la moindre personne vote contre. La proposition tombe à l'eau."
-    kami "If even one person votes against it, the proposal is dead."
+    # elen inquiet "Bah... on pourrait inventer des tickets ?"
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:386
+translate english e1f33ffe:
+
+    # iris blase "Félicitations, tu viens de réinventer les bons de rationnement."
+    iris blase ""
+
+# game/scenario/2_canon.rpy:387
+translate english f4a016a2:
+
+    # elen desaccord "Non, mais des tickets jolis !"
+    elen desaccord ""
+
+# game/scenario/2_canon.rpy:388
+translate english 0dc35c7d:
+
+    # sael neutre "On ne résout pas une pénurie en décorant du papier."
+    sael neutre ""
+
+# game/scenario/2_canon.rpy:389
+translate english 11de0213:
+
+    # think "Elle a lâché ça avec un tel sérieux qu'Elen reste bouche bée."
+    think ""
 
 # game/scenario/2_canon.rpy:390
-translate english 5861de0b:
+translate english eef08a24:
 
-    # kami "Je vais devoir réécrire ça au propre. C'est impossible d'inclure une formulation aussi enfantine dans mes merveilleux commandements !"
-    kami "I'll have to clean this up. I can't put something this childish in my glorious Commandments!"
+    # elen surpris "Ah. Oui. C'est un détail assez important, ça."
+    elen surpris ""
 
-# game/scenario/2_canon.rpy:393
-translate english 7fb73447:
+# game/scenario/2_canon.rpy:391
+translate english 46b60b1e:
 
-    # kami "Amusez-vous bien. Le monde vous écoute."
-    kami "Have fun. The whole world's watching."
+    # "Elen baisse les yeux vers son plateau, puis se met à rire de sa propre remarque."
+    ""
+
+# game/scenario/2_canon.rpy:392
+translate english 106ee77a:
+
+    # "Elias revient du comptoir avec une tasse fumante. Il la pose à côté de deux gobelets déjà vides."
+    ""
+
+# game/scenario/2_canon.rpy:394
+translate english 43a1dd55:
+
+    # noam surpris "Attends. C'est ton troisième ?"
+    noam surpris ""
+
+# game/scenario/2_canon.rpy:395
+translate english 9776271d:
+
+    # elias sourire "Ouais. Pourquoi ?"
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:396
+translate english d566aece:
+
+    # noam "On est même pas à midi."
+    noam ""
+
+# game/scenario/2_canon.rpy:397
+translate english 7fe1fa66:
+
+    # elias reflechit "Et ?"
+    elias reflechit ""
+
+# game/scenario/2_canon.rpy:398
+translate english fdd9449d:
+
+    # mara taquin "Laisse, Noam. Si tu lui prends sa tasse, il va se mettre à réparer la cafetière pour se venger."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:399
+translate english 453db15e:
+
+    # elias inquiet "Pourquoi vous voulez me prendre ma tasse ?!"
+    elias inquiet ""
+
+# game/scenario/2_canon.rpy:400
+translate english fb1c740b:
+
+    # noam sourire "Personne touche à ton café, Elias."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:401
+translate english 858574e8:
+
+    # elias "Bon. Parce que j'ai pas fini."
+    elias ""
+
+# game/scenario/2_canon.rpy:402
+translate english 21a1de1a:
+
+    # "Il reprend une gorgée comme si la discussion était réglée."
+    ""
+
+# game/scenario/2_canon.rpy:404
+translate english 589747db:
+
+    # elias sourire "Moi, si je pouvais enfin acheter des pièces détachées sans remplir trois formulaires, je signerais avant même le petit-déjeuner."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:405
+translate english ca8f4496:
+
+    # mara neutre "Avec quel salaire ? Parce que j'ai raté le moment où on nous a rendu nos comptes en banque."
+    mara neutre ""
+
+# game/scenario/2_canon.rpy:406
+translate english 0ddcce4f:
+
+    # elias reflechit "Justement ! Je répare des machines toute la journée et je touche plus rien depuis Kami. Tu trouves ça normal ?"
+    elias reflechit ""
+
+# game/scenario/2_canon.rpy:407
+translate english f25ea243:
+
+    # noam surpris "Tu répares tout ça... sans être payé ?"
+    noam surpris ""
+
+# game/scenario/2_canon.rpy:408
+translate english 154b9616:
+
+    # elias neutre "Ouais. À la Forge, une machine cassée ne se remet pas à marcher parce qu'on a supprimé les salaires. Si je la laisse, plus personne n'a ce qu'il lui faut."
+    elias neutre ""
+
+# game/scenario/2_canon.rpy:409
+translate english 2a732ad8:
+
+    # mara reflechit "Tu veux pouvoir acheter les pièces... pour pouvoir continuer à travailler gratuitement. C'est une belle arnaque, ton truc."
+    mara reflechit ""
+
+# game/scenario/2_canon.rpy:410
+translate english 09dcf4a7:
+
+    # elias gene "Euh... dit comme ça..."
+    elias gene ""
+
+# game/scenario/2_canon.rpy:411
+translate english c5308f57:
+
+    # mara sourire "Tu vois ? Tu devrais presque voter contre."
+    mara sourire ""
+
+# game/scenario/2_canon.rpy:412
+translate english 233a0c7b:
+
+    # elias inquiet "Mais non ! Je..."
+    elias inquiet ""
+
+# game/scenario/2_canon.rpy:413
+translate english cbc0f0f9:
+
+    # noam sourire "Mara, laisse-le finir."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:414
+translate english 366cbe93:
+
+    # mara taquin "Je l'aide à réfléchir. C'est un service public."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:415
+translate english 9db7e702:
+
+    # elias taquin "Oui, mais des boulons neufs ! Ça change tout !"
+    elias taquin ""
 
 # game/scenario/2_canon.rpy:416
-translate english 934a9b1e:
+translate english 7017273b:
 
-    # tomas hesitation "… C’est… c’est sérieux, là. On peut vraiment genre revenir au système d'avant ?"
-    tomas hesitation "...This is... this is serious. We could actually, like, go back to the old system?"
+    # "Mara esquisse un sourire. De l'autre côté de la table, Tomas essaie d'ouvrir un emballage qui refuse obstinément de céder."
+    ""
 
-# game/scenario/2_canon.rpy:418
-translate english 1c659605:
+# game/scenario/2_canon.rpy:419
+translate english 5fa8d940:
 
-    # nyra sourire "A priori, oui. Enfin, si Kami respecte vraiment l'idée proposée."
-    nyra sourire "Apparently, yes. Assuming Kami actually respects the intent of the proposal."
+    # tomas inquiet "Euh... l'emballage... il y a une languette quelque part ? J'ai peur de tout renverser."
+    tomas inquiet ""
 
 # game/scenario/2_canon.rpy:420
-translate english 1cca45b4:
+translate english 228ae397:
 
-    # elen joie "Et si on essayait d'en parler calmement ? Tous ensemble ?"
-    elen joie "What if we tried talking it through calmly? All together?"
+    # iris blase "Tomas. On est censés débattre du commerce mondial. Tu peux gagner ton combat contre une brioche, non ?"
+    iris blase ""
 
 # game/scenario/2_canon.rpy:421
-translate english e5252eda:
+translate english 830ee63c:
 
-    # elen content "Moi je trouve que l'idée est vraiment cool !"
-    elen content "I think the idea is really cool!"
+    # "Iris lui prend le paquet et l'ouvre d'un geste. Elen éclate de rire lorsque quelques miettes tombent sur la table."
+    ""
 
 # game/scenario/2_canon.rpy:423
-translate english c8fec916:
+translate english 9d367597:
 
-    # ryn taquin "Ah ouais, tu trouves ça cool toi ?"
-    ryn taquin "Oh yeah? You think it's cool?"
+    # ryn reflechit "Vous avez fini avec les viennoiseries ? Parce qu'on ne sait même pas ce que cette règle nous autoriserait vraiment."
+    ryn reflechit ""
+
+# game/scenario/2_canon.rpy:424
+translate english 4518dd3d:
+
+    # nyra neutre "Relis la formulation, Ryn. Elle ne dit pas ce que les districts auront réellement le droit d'échanger."
+    nyra neutre ""
 
 # game/scenario/2_canon.rpy:425
-translate english 45a3ce51:
+translate english 81f2a58a:
 
-    # elen sourire "Bah ouais ! On pourra de nouveau acheter tout ce qu'on veut !"
-    elen sourire "Well, yeah! We'll be able to buy whatever we want again!"
+    # ryn colere "Donc on vote pour quoi ? Ce qu'elle décide ?!"
+    ryn colere ""
 
 # game/scenario/2_canon.rpy:426
-translate english f676566e:
+translate english daf83ff4:
 
-    # elen joie "On ne sera plus obligé de demander tout le temps des dérogations à nos districts !"
-    elen joie "We won't have to keep asking our districts for special exemptions all the time!"
+    # nyra reflexion "Je veux voir le texte final avant qu'on promette quoi que ce soit aux gens."
+    nyra reflexion ""
 
-# game/scenario/2_canon.rpy:428
-translate english 96e8508c:
+# game/scenario/2_canon.rpy:427
+translate english 2dc7b9a0:
 
-    # sael raison "Des dérogations ? De quoi est-ce que tu parles ?"
-    sael raison "Special exemptions? What are you talking about?"
+    # ryn colere "Et en attendant, ceux qui ont besoin de matériel font quoi ? Ils attendent aussi ?"
+    ryn colere ""
+
+# game/scenario/2_canon.rpy:429
+translate english 46f9db35:
+
+    # nyra sourire "Dis-moi ce qui manque à Limen en ce moment. Si on a un exemple précis, on pourra demander à Kami si le texte permet de régler le problème."
+    nyra sourire ""
 
 # game/scenario/2_canon.rpy:430
-translate english 93437984:
+translate english 5ef41718:
 
-    # elen surpris "Hein ? Bah de remplir tous ces papiers ultra loooongs pour avoir un peu de matériel !"
-    elen surpris "Huh? All those suuuuper-long forms you have to fill out just to get a little equipment!"
+    # ryn reflechit "Des pièces pour les pompes. Pourquoi ?"
+    ryn reflechit ""
 
 # game/scenario/2_canon.rpy:431
-translate english ecfe8269:
+translate english c7f7e349:
 
-    # elen triste "Vu qu'avec les bons de rationnement on ne pouvait avoir que de la nourriture pourrie, pour tout le reste il faut tout le temps demander !"
-    elen triste "Since ration vouchers only get us crappy food, we have to put in a request for literally everything else!"
+    # nyra reflexion "Très bien, les pompes. Elias, tu as déjà travaillé sur ce genre de matériel ?"
+    nyra reflexion ""
 
 # game/scenario/2_canon.rpy:433
-translate english 6b79a7b7:
+translate english 2a0fc6b7:
 
-    # sael reflechit "Des bons de rationnement ? Je connais pas."
-    sael reflechit "Ration vouchers? I don't know what those are."
+    # elias sourire "Ah, pour les pompes j'ai peut-être une solution !"
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:434
+translate english 4d74a36c:
+
+    # iris blase "Évidemment. On a enfin une conversation politique et il faut qu'on parle de plomberie."
+    iris blase ""
 
 # game/scenario/2_canon.rpy:435
-translate english 1f27ccfb:
+translate english 2a1d42d3:
 
-    # ryn colere "Hein ? Mais qu'est-ce que tu racontes ?"
-    ryn colere "What? What the hell are you talking about?"
+    # elias taquin "La plomberie, au moins, ça marche quand on l'entretient."
+    elias taquin ""
 
 # game/scenario/2_canon.rpy:436
-translate english 3f37056f:
+translate english 5e4421c1:
 
-    # ryn reflechit "Heureusement qu'il y a les bons de rationnement, sinon à Limen tout le monde crèverait la bouche en cœur !"
-    ryn reflechit "Thank God we have ration vouchers. Without them, everyone in Limen would starve to death with a smile on their face!"
+    # mara taquin "Ça fera un beau slogan : votons demain, comprenons après."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:437
+translate english f07b5ecf:
+
+    # noam reflexion "J'espère quand même qu'on aura le temps de le lire."
+    noam reflexion ""
 
 # game/scenario/2_canon.rpy:438
-translate english ef4472bc:
+translate english d647cdf7:
 
-    # mara taquin "Revenir au système de commerce ? MDR ! Qui a proposé ça ?"
-    mara taquin "Bring back trade? LOL! Who came up with that?"
+    # mara taquin "Oh, ça, j'ai entièrement confiance en elle. Pour nous la faire à l'envers, elle est excellente."
+    mara taquin ""
 
-# game/scenario/2_canon.rpy:439
-translate english 82a721b6:
+# game/scenario/2_canon.rpy:440
+translate english fe8ec72a:
 
-    # mara colere "Je dois vous rappeler ce que c'est que ce système de commerce ?"
-    mara colere "Do I seriously need to remind you what that system actually is?"
-
-# game/scenario/2_canon.rpy:441
-translate english fb1f9b2c:
-
-    # iris colere "Oh par pitié, tu ne vas quand même pas nous faire la leçon..."
-    iris colere "Oh, please. Don't tell me you're about to lecture us..."
+    # noam reflexion "Quand Elias et Sael disent « comme avant », ils pensent pas à la même chose. Kami va écrire quoi, du coup ?"
+    noam reflexion ""
 
 # game/scenario/2_canon.rpy:443
-translate english 38c3a454:
+translate english 983a79ba:
 
-    # mara colere "C'est un système où les riches peuvent tout acheter et où les pauvres doivent se démerder."
-    mara colere "It's a system where the rich can buy anything and the poor are left to fend for themselves."
-
-# game/scenario/2_canon.rpy:445
-translate english c19a8905:
-
-    # elias colere "Hein ? Pourquoi c'est toi qui t'attaque à ça ? T'es bien la fille Shiran, non ?!"
-    elias colere "What? Why are YOU attacking it? You're the Shiran girl, aren't you?!"
+    # "La discussion se calme pendant quelques instants. Je commence enfin mon petit-déjeuner, pendant qu'Elen demande à Goumi s'il serait capable de lui préparer un dessert avec les ingrédients disponibles."
+    ""
 
 # game/scenario/2_canon.rpy:447
-translate english 8d3bc6c8:
+translate english 5665fd09:
 
-    # mara colere "Je m'appelle Mara, c'est tout."
-    mara colere "My name is Mara. That's all."
+    # "La porte s'ouvre brusquement. Julian entre sans attendre la fin de la discussion."
+    ""
 
-# game/scenario/2_canon.rpy:449
-translate english b41c9804:
+# game/scenario/2_canon.rpy:464
+translate english f96918fd:
 
-    # noam calme "Oh oh ! Stop, on se calme tout le monde ! On peut..."
-    noam calme "Whoa, whoa! Stop. Everyone calm down! We can..."
+    # julian rire "Bonjour, mes chers collègues ! Je vois que le débat a eu la courtoisie de commencer sans moi."
+    julian rire ""
 
-# game/scenario/2_canon.rpy:454
-translate english 8c5932d8:
+# game/scenario/2_canon.rpy:466
+translate english 64536977:
 
-    # "La porte claque. Tous les regards convergent vers Julian."
-    "The door slams shut. Every eye turns to Julian."
+    # iris colere "Tu es en retard. Et ton entrée ne te donne pas droit à une deuxième séance d'ouverture."
+    iris colere ""
+
+# game/scenario/2_canon.rpy:467
+translate english 78807514:
+
+    # julian sourire "Laisse-moi deviner. Un projet de réouverture du commerce ?"
+    julian sourire ""
+
+# game/scenario/2_canon.rpy:468
+translate english 3dc72b8a:
+
+    # elen surpris "Oh ! T'es devin ?!"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:469
+translate english 81ea796e:
+
+    # julian taquin "Disons que certains sujets trouvent naturellement les grands esprits."
+    julian taquin ""
 
 # game/scenario/2_canon.rpy:471
-translate english eefc8c4d:
+translate english cd9ad994:
 
-    # julian rire "Bonjour à tous. Julian est enfin parmi vous."
-    julian rire "Good morning, everyone. Julian has finally joined you."
+    # elias taquin "Ou alors t'as juste entendu Kami depuis le couloir."
+    elias taquin ""
 
 # game/scenario/2_canon.rpy:472
-translate english 47038f55:
+translate english 7e29e8f5:
 
-    # julian surpris "Qu'ai-je manqué ? C'était quoi tous ces cris ?"
-    julian surpris "What did I miss? What was all that shouting about?"
+    # julian panne "Elias ! Deux secondes. Je demandais deux secondes de mystère !"
+    julian panne ""
 
-# game/scenario/2_canon.rpy:474
-translate english 5579c31f:
+# game/scenario/2_canon.rpy:473
+translate english 69cba7bd:
 
-    # nyra raison "Pouah ! Quelle entrée ! Tu ne vas pas me faire croire que tout ça n'était pas préparé !"
-    nyra raison "Wow! What an entrance! Don't even try to tell me you didn't plan that!"
+    # lysa blase "Deux secondes, ça passe. À la troisième, on te fait payer l'entrée."
+    lysa blase ""
 
-# game/scenario/2_canon.rpy:478
-translate english 30039091:
+# game/scenario/2_canon.rpy:479
+translate english 563c5bb0:
 
-    # julian sourire "Reprenons clairement. Où en sommes-nous ?"
-    julian sourire "Let's start from the top. Where are we?"
-
-# game/scenario/2_canon.rpy:480
-translate english 5445c9dd:
-
-    # iris colere "Tu arrives en retard et tu demandes un récapitulatif personnalisé. Pourquoi ça ne m'étonne pas ?"
-    iris colere "You show up late and demand a personal recap. Why am I not surprised?"
-
-# game/scenario/2_canon.rpy:482
-translate english 830e52ae:
-
-    # julian decu "Tu pourrais résumer pour ton plus ancien allié ici."
-    julian decu "You could summarize it for your oldest ally in here."
-
-# game/scenario/2_canon.rpy:484
-translate english 2129175f:
-
-    # iris sourire "Mon allié ? Tu as tenté de me séduire pendant six mois. En étant assez lourd, je dois bien l'avouer."
-    iris sourire "My ally? You spent six months trying to seduce me. Pretty obnoxiously, I might add."
-
-# game/scenario/2_canon.rpy:486
-translate english b16f2ac2:
-
-    # julian sourire "Très bien. JE reconstituerai seul la situation."
-    julian sourire "Fine. I will piece the situation together MYSELF."
-
-# game/scenario/2_canon.rpy:487
-translate english 25da10bc:
-
-    # julian reflexion "Kami a annoncé un vote. À voir vos visages..."
-    julian reflexion "Kami announced a vote. Judging by your faces..."
-
-# game/scenario/2_canon.rpy:489
-translate english dd05b643:
-
-    # think "Il regarde patiemment chaque visage, tout en gardant son meilleur angle pour la caméra."
-    think "He studies each face patiently, all while keeping his best angle toward the camera."
+    # think "Ma tablette vibre. « Nouveau dossier de vote ». Parfait. La conversation s'annonce encore plus légère."
+    think ""
 
 # game/scenario/2_canon.rpy:491
-translate english 3f36691d:
+translate english 8c9fcf39:
 
-    # julian reflexion "La proposition n'est pas manifestement hostile. Vous êtes plusieurs à être convaincus."
-    julian reflexion "The proposal clearly isn't hostile. Several of you already seem convinced."
+    # "Les tablettes des autres se mettent à sonner à leur tour."
+    ""
 
 # game/scenario/2_canon.rpy:492
-translate english 334a250c:
+translate english d9fe5976:
 
-    # julian sourire "Laissez-moi deviner... Oui c'est ça ! Une réouverture du commerce !"
-    julian sourire "Let me guess... Yes, that's it! Reopening trade!"
+    # think "J'ouvre le dossier de vote reçu à l'instant. Pour l'instant, il reprend surtout la courte proposition que Kami vient de nous lire."
+    think ""
 
-# game/scenario/2_canon.rpy:494
-translate english 81beb29f:
+# game/scenario/2_canon.rpy:495
+translate english a10c98b5:
 
-    # iris intervention "Comment tu as—"
-    iris intervention "How did you—"
+    # elias inquiet "Merde ! Ma tablette... Elle est restée dans ma chambre. Kael, je peux voir la tienne ?"
+    elias inquiet ""
 
 # game/scenario/2_canon.rpy:496
-translate english 15687a51:
+translate english 23a814b9:
 
-    # julian taquin "Julian a une très bonne intuition. Mes prédictions tombent juste 30%% du temps !"
-    julian taquin "Julian has excellent intuition. My predictions are right 30%% of the time!"
+    # kael reflechit "Y a presque rien. Juste la proposition, sans les précisions. Un devoir rendu sans les annexes."
+    kael reflechit ""
 
 # game/scenario/2_canon.rpy:498
-translate english 51692644:
+translate english 115ae95b:
 
-    # lysa blase "Pourquoi il me semble avoir déjà entendu ça quelque part...?"
-    lysa blase "Why do I feel like I've heard that somewhere before...?"
+    # julian sourire "Justement ! On pourrait profiter du déjeuner pour comparer nos idées. Une discussion structurée, chacun son tour..."
+    julian sourire ""
+
+# game/scenario/2_canon.rpy:499
+translate english eedf5ea4:
+
+    # elias taquin "Attends, tu veux vraiment qu'on lève la main pour parler ?"
+    elias taquin ""
 
 # game/scenario/2_canon.rpy:500
-translate english 14d0c539:
+translate english f9d584a7:
 
-    # elias taquin "C'est pas compliqué à comprendre."
-    elias taquin "It's not exactly hard to figure out."
+    # julian sourire "Je parlais d'une méthode, Elias. Pas de te renvoyer à l'école."
+    julian sourire ""
 
 # game/scenario/2_canon.rpy:501
-translate english bbc69d36:
+translate english 3db9fec6:
 
-    # elias ecoute "Y a des écrans partout. La diffusion tournait dans le couloir. C'est chaud de faire genre t'as deviné."
-    elias ecoute "There are screens everywhere. The broadcast was playing in the hallway. Pretending you guessed it is kind of embarrassing."
+    # elen joie "Moi j'ai une idée ! On vote pour savoir qui commence !"
+    elen joie ""
 
-# game/scenario/2_canon.rpy:503
-translate english c064a32f:
+# game/scenario/2_canon.rpy:502
+translate english 0b14ce90:
 
-    # julian panne "… T'aurais pas pu te taire, hein ?!"
-    julian panne "...You really couldn't keep your mouth shut, could you?!"
+    # iris blase "Oh non. Un vote pour organiser un débat sur un vote. On y est."
+    iris blase ""
 
-# game/scenario/2_canon.rpy:507
-translate english 570d7a72:
+# game/scenario/2_canon.rpy:504
+translate english ab5a9df4:
 
-    # think "La tablette vibre dans ma poche. Je la sors. Une notification est notée dessus : Nouveau dossier de vote."
-    think "The tablet vibrates in my pocket. I pull it out. A notification is displayed on the screen: New Vote File."
+    # tomas inquiet "Techniquement, il faudrait d'abord définir si ce vote préparatoire est soumis à l'unanimité..."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:505
+translate english b64bbd8b:
+
+    # mara taquin "Tomas, si tu termines cette phrase, je vote contre toi personnellement."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:506
+translate english a510c1b9:
+
+    # tomas inquiet "Mais je... non, d'accord. J'arrête."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:513
+translate english 248a4b19:
+
+    # "Julian se sert un verre d'eau pendant que les conversations reprennent, beaucoup moins sérieusement qu'avant."
+    ""
+
+# game/scenario/2_canon.rpy:515
+translate english d2c41e49:
+
+    # elen surpris "Sael ! Chez toi, vous faites comment si vous voulez quelque chose que vous n'avez pas ? Du troc ?"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:516
+translate english ec9f421b:
+
+    # sael neutre "On produit ce qu'on peut. On partage ce qui manque. Ce n'est pas toujours facile, mais personne n'a besoin de faire une offre pour mériter son repas."
+    sael neutre ""
+
+# game/scenario/2_canon.rpy:517
+translate english fb22c557:
+
+    # elen joie "C'est comme une immense colocation ! Avec des champs !"
+    elen joie ""
 
 # game/scenario/2_canon.rpy:518
-translate english 9f4df47f:
+translate english 8575c4f8:
 
-    # think "Tout le monde sort sa tablette."
-    think "Everyone takes out their tablet."
+    # sael sourire "On appelle ça un village, oui. Au pied du mont Kensen."
+    sael sourire ""
 
 # game/scenario/2_canon.rpy:520
-translate english dbd9e0d4:
+translate english 86c60a57:
 
-    # kael reflechit "Ah, la formulation est là."
-    kael reflechit "Ah. The wording is here."
+    # ryn reflechit "Kensen ? Je connais ce nom. Tu viens vraiment de là-bas ?"
+    ryn reflechit ""
+
+# game/scenario/2_canon.rpy:521
+translate english 3f8144ec:
+
+    # sael neutre "J'y ai grandi. Aujourd'hui, j'en suis responsable."
+    sael neutre ""
 
 # game/scenario/2_canon.rpy:522
-translate english fd2215d2:
+translate english 59a7db78:
 
-    # elias triste "hein ? Attendez, montrez-moi, j'ai pas ma tablette !"
-    elias triste "Huh? Wait, show me! I don't have my tablet!"
+    # elen surpris "Attends... c'est toi la cheffe ?! Mais tu travailles dans les champs !"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:523
+translate english 7b9cf762:
+
+    # sael sourire "La terre ne se cultive pas depuis une chaise. Et les autres n'auraient aucune raison de m'écouter si je ne faisais rien."
+    sael sourire ""
 
 # game/scenario/2_canon.rpy:524
-translate english 4eda1cf0:
+translate english ce387235:
 
-    # kael reflechit "« Ça serait bien qu'on réautorise le commerce comme avant. »"
-    kael reflechit "“It'd be nice if we could allow trade again, like before.”"
+    # noam sourire "Ça explique pourquoi tu as toujours l'air d'attendre que quelqu'un fasse une bêtise."
+    noam sourire ""
 
 # game/scenario/2_canon.rpy:525
-translate english 5b2b8264:
+translate english d6b710b3:
 
-    # kael neutre "La formulation est soumise à changement."
-    kael neutre "The wording is subject to change."
+    # sael reflechit "On s'est longtemps débrouillés seuls. Depuis la fermeture des passages, les bandes armées ne viennent plus jusqu'à nous. Ça, au moins, on ne peut pas le nier."
+    sael reflechit ""
 
-# game/scenario/2_canon.rpy:527
-translate english 79b1760c:
+# game/scenario/2_canon.rpy:531
+translate english 40c9dae8:
 
-    # noam inquiet "Hein ? Soumise à changement ? Qu'est-ce qu'elle veut dire exactement ?"
-    noam inquiet "Huh? Subject to change? What exactly does that mean?"
+    # ryn colere "Ah ouais ? Chez nous, il y a des gens qui meurent en essayant de franchir ces foutues frontières. Tu veux qu'on les remercie, aussi ?"
+    ryn colere ""
 
-# game/scenario/2_canon.rpy:528
-translate english 8f779641:
+# game/scenario/2_canon.rpy:533
+translate english 5f22a375:
 
-    # noam reflechit "Elle va modifier la formulation et on devra voter dessus demain ?"
-    noam reflechit "She's going to rewrite it, and we'll have to vote on her version tomorrow?"
-
-# game/scenario/2_canon.rpy:530
-translate english 29a03e1a:
-
-    # lysa colere "Ça veut surtout dire que c'est un piège évidemment."
-    lysa colere "What it means is that this is obviously a trap."
-
-# game/scenario/2_canon.rpy:532
-translate english 5d45c81d:
-
-    # sael raison "C'est peut-être trop beau pour être vrai. Il faut se méfier de nos certitudes."
-    sael raison "It may be too good to be true. We should be wary of our own certainty."
-
-# game/scenario/2_canon.rpy:534
-translate english 283f2767:
-
-    # kael neutre "L'amendement vient en théorie de l'un de nous. La volonté est claire en tout cas."
-    kael neutre "In theory, the amendment came from one of us. At least the intent is clear."
-
-# game/scenario/2_canon.rpy:535
-translate english 4dfe32c9:
-
-    # kael inquiet "Ce qui est risqué, ce n’est pas l’intention, mais les conséquences de la manière dont ce sera formulé."
-    kael inquiet "The dangerous part isn't the intent. It's the consequences of however she chooses to word it."
+    # sael mefiant "Je n'ai pas dit que la fermeture était juste pour tout le monde. J'ai dit que les attaques avaient cessé chez nous. Ce n'est pas la même chose."
+    sael mefiant ""
 
 # game/scenario/2_canon.rpy:537
-translate english b064742f:
+translate english d2a442c2:
 
-    # mara neutre "Ce qui est risqué c'est de retomber dans le capitalisme qui a causé toutes ces guerres."
-    mara neutre "The dangerous part is falling back into the capitalism that caused all those wars."
+    # ryn colere "C'est pratique, de pouvoir parler de paix quand on est du bon côté de la barrière !"
+    ryn colere ""
 
 # game/scenario/2_canon.rpy:539
-translate english 1f4d5f54:
+translate english d0d8aa54:
 
-    # nyra raison "Qu'est-ce que tu veux dire, Mara ?"
-    nyra raison "What do you mean, Mara?"
+    # sael colere "Et tu crois que je ne sais pas ce que c'est, de perdre des gens ?"
+    sael colere ""
 
-# game/scenario/2_canon.rpy:541
-translate english 0d18ad63:
+# game/scenario/2_canon.rpy:540
+translate english a5b3b430:
 
-    # mara triste "Pff. Vous ne voyez pas où ça nous mène ?"
-    mara triste "Ugh. Can't you see where this leads?"
-
-# game/scenario/2_canon.rpy:542
-translate english a7d7f622:
-
-    # mara triste "Si on réautorise le commerce, il faudra une valeur à échanger. De l'argent en gros."
-    mara triste "If we legalize trade again, we'll need something to exchange. Money, basically."
+    # ryn colere "Alors ne me parle pas comme si cette frontière nous avait tous sauvés !"
+    ryn colere ""
 
 # game/scenario/2_canon.rpy:543
-translate english 05de8703:
+translate english 8ef484f0:
 
-    # mara peur "Ce sera le retour au travail, à l'argent et aux inégalités."
-    mara peur "That means a return to work, money, and inequality."
+    # elen peur "Hé... On peut se calmer ?"
+    elen peur ""
 
-# game/scenario/2_canon.rpy:545
-translate english 7c607019:
+# game/scenario/2_canon.rpy:544
+translate english cd4b5c6d:
 
-    # iris colere "Et en quoi c'est problématique, hein ?!"
-    iris colere "And how is that a problem, exactly?!"
+    # sael mefiant "Je ne t'ai pas demandé d'être d'accord. Je te demande d'écouter."
+    sael mefiant ""
 
 # game/scenario/2_canon.rpy:546
-translate english 6f02ae0d:
+translate english 10b07b8b:
 
-    # iris colere "Si travailler est le prix pour être libre, où est le problème ?"
-    iris colere "If work is the price of freedom, what's wrong with that?"
-
-# game/scenario/2_canon.rpy:548
-translate english fa09c7b3:
-
-    # elen triste "Tu vas quand même pas me dire que t'es contente du système actuel, Mara ?"
-    elen triste "You're not seriously going to tell me you're happy with the current system, Mara?"
+    # think "Personne n'élève plus la voix. Le silence n'a rien réglé."
+    think ""
 
 # game/scenario/2_canon.rpy:550
-translate english 1072fd3f:
+translate english 08d2cb4f:
 
-    # mara colere "..."
-    mara colere "..."
-
-# game/scenario/2_canon.rpy:551
-translate english 5391047c:
-
-    # mara triste "Tu travaillais à la Forge, Elias, non ?"
-    mara triste "You used to work at the Forge, right, Elias?"
+    # "Ryn repousse légèrement sa chaise. Je crois qu'il va partir, mais il reprend sa tasse et reste assis."
+    ""
 
 # game/scenario/2_canon.rpy:553
-translate english 0d743e55:
+translate english 7e723ef9:
 
-    # elias reflechit "Hein ? Oui, pourquoi ? Qu'est-ce que j'ai à voir avec ça ?"
-    elias reflechit "Huh? Yeah. Why? What's that got to do with anything?"
+    # elias reflechit "Et moi je parlais de boulons, il y a cinq minutes... J'ai l'air malin."
+    elias reflechit ""
 
-# game/scenario/2_canon.rpy:555
-translate english 208d5687:
+# game/scenario/2_canon.rpy:554
+translate english 4ff75511:
 
-    # mara reflechit "Tu étais content de travailler là-bas ? Te faire exploiter pour pas grand-chose."
-    mara reflechit "Did you enjoy working there? Getting exploited for next to nothing?"
+    # mara neutre "Voilà pourquoi je me méfie des propositions qui tiennent sur une serviette. Chacun entend ce qui l'arrange."
+    mara neutre ""
+
+# game/scenario/2_canon.rpy:556
+translate english 278240d8:
+
+    # nyra neutre "Quand Kami nous donnera le texte, on reprend la liste des problèmes qu'on vient de soulever. Si le texte n'en règle aucun, on le dit."
+    nyra neutre ""
 
 # game/scenario/2_canon.rpy:557
-translate english 887aba79:
+translate english f49297dd:
 
-    # elias reflechit "Ça change pas vraiment d’aujourd’hui, à vrai dire."
-    elias reflechit "Honestly, it isn't that different now."
+    # iris fatigue "Formidable. Maintenant que vous avez fini de régler les problèmes du monde, je peux réchauffer mon repas ?"
+    iris fatigue ""
+
+# game/scenario/2_canon.rpy:558
+translate english af243ee6:
+
+    # elen content "Moi, j'aimerais bien visiter ton village ! Enfin... quand on aura le droit de quitter cette boîte."
+    elen content ""
 
 # game/scenario/2_canon.rpy:559
-translate english 52ce9d2d:
+translate english 07ee0a34:
 
-    # mara surpris "Hein ? Tu continues à travailler ? Pourquoi ? Tu y es obligé ?"
-    mara surpris "What? You're still working? Why? Are you being forced to?"
+    # sael sourire "Si tu veux."
+    sael sourire ""
 
 # game/scenario/2_canon.rpy:561
-translate english 99b6d113:
+translate english b6150485:
 
-    # elias sourire "C'est la seule chose que je sais faire. Et même si on est plus payé, je me dis que ce que je fabrique servira toujours à quelqu'un d'autre."
-    elias sourire "It's the only thing I know how to do. And even if we don't get paid anymore, I figure whatever I make will still help someone."
+    # "La conversation part sur les montagnes de Limen, puis sur les réparations qu'Elias a déjà dû faire avec du matériel de récupération. Ryn parle peu, mais il écoute."
+    ""
 
 # game/scenario/2_canon.rpy:562
-translate english 2dbd7428:
+translate english a1d1e694:
 
-    # elias sourire "Alors oui, c'est pas facile. Ça c'est clair. Mais si je peux être utile..."
-    elias sourire "So yeah, it's hard. No question. But if I can be useful..."
+    # "Je finis tranquillement mon repas. On n'est pas d'accord sur grand-chose pour le moment, mais j'ai au moins appris des choses sur les autres."
+    ""
 
-# game/scenario/2_canon.rpy:564
-translate english e694ac91:
+# game/scenario/2_canon.rpy:572
+translate english 2039e7bd:
 
-    # mara colere "Me dis pas que tu préférais le système d'avant ?"
-    mara colere "Don't tell me you actually preferred the old system."
-
-# game/scenario/2_canon.rpy:566
-translate english 67744dca:
-
-    # elias reflechit "Sur le commerce ? Si, c'était bien mieux quand chacun pouvait acheter ce dont il avait besoin."
-    elias reflechit "When it comes to trade? Yeah. It was way better when people could buy what they needed."
-
-# game/scenario/2_canon.rpy:568
-translate english ef47f88f:
-
-    # nyra taquin "Factuellement, quelqu'un a quelque chose à perdre si les échanges reprennent ?"
-    nyra taquin "Objectively speaking, does anyone stand to lose anything if trade resumes?"
-
-# game/scenario/2_canon.rpy:569
-translate english 308aee69:
-
-    # nyra raison "Il faut qu'on en parle pour savoir quels sont les points de blocage."
-    nyra raison "We need to talk this through and figure out where the sticking points are."
-
-# game/scenario/2_canon.rpy:571
-translate english cb295050:
-
-    # iris colere "Actuellement, plus flou tu meurs. Faudrait avoir plus de précisions sur ce qui serait mis en place si on venait à voter pour."
-    iris colere "Right now, it couldn't be any vaguer. We need more details on what would actually be put in place if we voted yes."
-
-# game/scenario/2_canon.rpy:573
-translate english 362e946b:
-
-    # mara taquin "Tu sais que t'es sexy quand tu deviens sérieuse ?"
-    mara taquin "You know, you're sexy when you get serious."
-
-# game/scenario/2_canon.rpy:575
-translate english c1fc38df:
-
-    # iris surpris "Hein ?! Je— Ce n'est pas le sujet !"
-    iris surpris "What?! I— That's not the point!"
-
-# game/scenario/2_canon.rpy:577
-translate english dc4d5398:
-
-    # mara sourire "Dommage. Continue quand même."
-    mara sourire "Shame. Keep going anyway."
+    # think "Je termine mon repas au milieu des reproches et des bruits de couverts. Ryn est parti, mais la dispute a laissé une place vide à table."
+    think ""
 
 # game/scenario/2_canon.rpy:579
-translate english 5eeec289:
+translate english 8f3ab7bf:
 
-    # iris colere "Sérieusement… Et ça veut dire qu’on va devoir causer de tout le reste ensemble. L'enfer."
-    iris colere "Seriously... So now we're going to have to talk through everything else together. Hell on earth."
+    # think "Je quitte la cafétéria. Si je veux comprendre ce texte avant demain, il va falloir écouter les autres autrement qu'au milieu d'une bagarre de table."
+    think ""
 
-# game/scenario/2_canon.rpy:581
-translate english 3e2a5776:
+# game/scenario/2_canon.rpy:604
+translate english 477b40d3:
 
-    # kael reflechit "On ne peut pas vraiment esquiver cette question, demain, il va falloir faire le bon choix et voter."
-    kael reflechit "We can't really avoid the issue. Tomorrow, we'll have to make the right choice and vote."
-
-# game/scenario/2_canon.rpy:583
-translate english bbaf69dd:
-
-    # elen joie "On peut essayer d’être d’accord, non ? Juste une fois. Rien qu’une."
-    elen joie "We can try to agree, can't we? Just once. One single time."
-
-# game/scenario/2_canon.rpy:584
-translate english f97e3f07:
-
-    # elen joie "Pour pas leur filer exactement ce qu’ils attendent de nous. Puis si on peut de nouveau avoir accès à tout ce qu'on veut ! Moi je vote pour !"
-    elen joie "So we don't give them exactly what they expect from us. And if we can get access to whatever we want again, I'm voting yes!"
-
-# game/scenario/2_canon.rpy:586
-translate english d536479f:
-
-    # iris colere "Ils veulent du spectacle. Du vrai drama de téléréalité."
-    iris colere "They want a show. Full-blown reality-TV drama."
-
-# game/scenario/2_canon.rpy:588
-translate english 2d9fcd58:
-
-    # elen content "Franchement… la proposition a pas l’air si pourrie que ça, si ?"
-    elen content "Honestly... the proposal doesn't sound that terrible, does it?"
-
-# game/scenario/2_canon.rpy:589
-translate english ba38d47e:
-
-    # elen joie "Je veux dire… y a claiiirement pire, non ?"
-    elen joie "I mean... there are cleaaarly worse things, right?"
-
-# game/scenario/2_canon.rpy:591
-translate english 8d6985d8:
-
-    # think "Personne ne répond. Personne ne proteste non plus."
-    think "No one answers. No one objects, either."
-
-# game/scenario/2_canon.rpy:593
-translate english 5e6f816a:
-
-    # sael raison "Souhaiter l'accord est une bonne chose. Prendre cette formulation pour acquise en est une autre."
-    sael raison "Hoping for an agreement is one thing. Taking this wording for granted is another."
-
-# game/scenario/2_canon.rpy:595
-translate english 2ab0caaa:
-
-    # tomas hesitation "Je… Je pense que c’est important. Parce que ça concerne nos districts. Directement."
-    tomas hesitation "I... I think it matters. Because it directly affects our districts."
-
-# game/scenario/2_canon.rpy:596
-translate english 26ac5d69:
-
-    # tomas inquiet "Et si on peut faire circuler des choses entre nous… Ben… on peut aussi s’entraider, non ?"
-    tomas inquiet "And if we can move goods between them... then we can help each other too, right?"
-
-# game/scenario/2_canon.rpy:598
-translate english bedce746:
-
-    # kael surpris "C'est-à-dire ?"
-    kael surpris "What do you mean?"
-
-# game/scenario/2_canon.rpy:600
-translate english 70aa4716:
-
-    # tomas hesitation "S-Si on autorise le commerce, alors il pourra y avoir du transport de médicaments, de matériaux, ou… ce genre de choses..."
-    tomas hesitation "I-If trade is allowed, then medicine, materials, or... things like that could be transported..."
-
-# game/scenario/2_canon.rpy:601
-translate english 437f4ce4:
-
-    # tomas surpris "Et pourquoi pas des gens, aussi. À un moment donné."
-    tomas surpris "And maybe people too. Eventually."
-
-# game/scenario/2_canon.rpy:603
-translate english f93bb0c8:
-
-    # noam inquiet "Les gens, c’est autre chose. La proposition ne parle que du commerce."
-    noam inquiet "People are a different matter. The proposal only mentions trade."
+    # think "J'ai besoin de marcher. Et, surtout, d'arrêter d'entendre « comme avant » dans ma tête."
+    think ""
 
 # game/scenario/2_canon.rpy:605
-translate english 92084ada:
+translate english 4dd91509:
 
-    # tomas hesitation "O-Ouais. Je sais… M-Mais si les échanges deviennent autorisés… alors peut-être que…"
-    tomas hesitation "Y-Yeah. I know... B-But if exchanges are allowed... then maybe..."
-
-# game/scenario/2_canon.rpy:607
-translate english 9ce5b637:
-
-    # mara taquin "C’est mignon tout ça, mais qui va surveiller ces petits échanges ?"
-    mara taquin "That's all very sweet, but who's going to oversee these little exchanges?"
-
-# game/scenario/2_canon.rpy:608
-translate english 21d6ed8e:
-
-    # mara reflechit "Qui va faire en sorte que TOUT LE MONDE soit livré ? Qu'il n'y ait pas tout dans un district et rien dans un autre ?"
-    mara reflechit "Who's going to make sure EVERYONE gets supplied? That one district doesn't get everything while another gets nothing?"
-
-# game/scenario/2_canon.rpy:610
-translate english 8eec88af:
-
-    # tomas hesitation "On n’a pas les détails."
-    tomas hesitation "We don't have the details."
-
-# game/scenario/2_canon.rpy:612
-translate english 20feeca6:
-
-    # kael reflechit "Justement. On devra décider sans."
-    kael reflechit "Exactly. We'll have to decide without them."
-
-# game/scenario/2_canon.rpy:614
-translate english b732e019:
-
-    # mara neutre "Décider à l’aveugle, ou presque. J’adore quand on improvise avec nos vies."
-    mara neutre "Deciding blind, or close enough. I love it when we improvise with our own lives."
-
-# game/scenario/2_canon.rpy:616
-translate english 16fc3c26:
-
-    # tomas colere "Du coup… on doit se faire confiance. Voilà."
-    tomas colere "Then... we have to trust each other. That's it."
-
-# game/scenario/2_canon.rpy:618
-translate english dc39fc26:
-
-    # nyra taquin "Qu'est-ce qu'on sait ? Qu'est-ce qu'on ignore ?"
-    nyra taquin "What do we know? What don't we know?"
-
-# game/scenario/2_canon.rpy:619
-translate english 19d1382e:
-
-    # nyra raison "Commençons par là. Chacun pourra ajouter ce qui concerne son district."
-    nyra raison "Let's start there. Everyone can add whatever concerns their own district."
-
-# game/scenario/2_canon.rpy:621
-translate english dcf841db:
-
-    # mara taquin "T’as de quoi pondre un roman sur tout ce qu’on sait pas ?"
-    mara taquin "Think you've got enough material to write a whole novel about everything we don't know?"
+    # think "La salle d'observation est à l'autre bout de la station. Ça me laisse le temps d'écouter les autres... ou de fuir les conversations, pour une fois."
+    think ""
 
 # game/scenario/2_canon.rpy:623
-translate english 55002572:
+translate english 0c347208:
 
-    # nyra taquin "Je veux une base."
-    nyra taquin "I want a foundation to work from."
+    # mara mefiant "Franchement, toi, tu comptes vraiment voter et rentrer gentiment te coucher ?"
+    mara mefiant ""
+
+# game/scenario/2_canon.rpy:624
+translate english 53ca283d:
+
+    # sael mefiant "Oui. Si je n'ai aucune raison de rester debout."
+    sael mefiant ""
 
 # game/scenario/2_canon.rpy:625
-translate english 727523dc:
+translate english be27f2e1:
 
-    # kael reflechit "Elle a raison. Sinon on va se bouffer entre nous."
-    kael reflechit "She's right. Otherwise, we're just going to tear each other apart."
+    # mara sourire "Oh, putain. C'est presque mignon."
+    mara sourire ""
+
+# game/scenario/2_canon.rpy:626
+translate english dd8c5c6a:
+
+    # sael neutre "Qu'est-ce qui t'amuse ?"
+    sael neutre ""
 
 # game/scenario/2_canon.rpy:627
-translate english f17d9a13:
+translate english f0ef8a68:
 
-    # elen joie "Oh ! Je peux prendre des notes ! J'écris super vite quand je panique."
-    elen joie "Oh! I can take notes! I write super fast when I'm panicking."
+    # mara taquin "Tu vas vraiment voter et aller dormir comme si on savait ce qu'elle préparait ?"
+    mara taquin ""
 
 # game/scenario/2_canon.rpy:628
-translate english ce433e48:
+translate english 4e7569d7:
 
-    # elen content "Et après je peux faire des catégories. Avec des couleurs ! J'ai toujours aimé ça !"
-    elen content "And then I can sort everything into categories. With colors! I've always loved doing that!"
+    # sael mefiant "Non. Je vais voter avant de décider que tout est perdu."
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:629
+translate english 43c436a9:
+
+    # noam taquin "Je peux me mettre entre vous ou je risque d'y rester ?"
+    noam taquin ""
 
 # game/scenario/2_canon.rpy:630
-translate english 31973e44:
+translate english 38e9c045:
 
-    # julian surpris "Adjugé, vendu ! Elen, tu seras ma secrétaire préférée !"
-    julian surpris "Going once, going twice—sold! Elen, you'll be my favorite secretary!"
+    # mara taquin "T'inquiète, Noam. Pour le moment, elle me fait juste la morale."
+    mara taquin ""
 
-# game/scenario/2_canon.rpy:632
-translate english 0334a9ed:
+# game/scenario/2_canon.rpy:631
+translate english cbe79279:
 
-    # elen joie "O-Ouais trop bien !"
-    elen joie "Y-Yeah, awesome!"
+    # sael raison "Je préférerais que tu me dises ce que tu ferais, toi."
+    sael raison ""
 
 # game/scenario/2_canon.rpy:634
-translate english 28c6970a:
+translate english 50633ec0:
 
-    # julian joie "Il nous faut une méthode. On ne peut pas tourner en rond jusqu'au vote."
-    julian joie "We need a method. We can't keep going in circles until the vote."
+    # "Mara ouvre la bouche pour répondre, puis se ravise."
+    ""
 
-# game/scenario/2_canon.rpy:636
-translate english afca46d3:
+# game/scenario/2_canon.rpy:635
+translate english ff32d593:
 
-    # iris surpris "Tu proposes quoi, là, concrètement ? Vas-y, je t’écoute."
-    iris surpris "What are you actually suggesting? Go on, I'm listening."
+    # mara mefiant "Ce qui me fait peur, c'est qu'on croie pouvoir battre Kami avec un bout de papier."
+    mara mefiant ""
+
+# game/scenario/2_canon.rpy:637
+translate english bda47be2:
+
+    # sael mefiant "Moi aussi. Mais si on commence à se soupçonner avant le premier vote, elle n'aura même pas besoin d'intervenir."
+    sael mefiant ""
 
 # game/scenario/2_canon.rpy:638
-translate english 3289a368:
+translate english 4e8e3fe3:
 
-    # julian sourire "Il faut que chacun note les besoins de ses districts. Demain, nous mettons tout en commun."
-    julian sourire "Everyone should write down what their district needs. Tomorrow, we pool everything together."
+    # mara stress "..."
+    mara stress ""
 
 # game/scenario/2_canon.rpy:639
-translate english 18533a72:
+translate english f4cb9896:
 
-    # julian taquin "Il faut nous coordonner pour le débat de demain."
-    julian taquin "We need to coordinate for tomorrow's debate."
+    # mara taquin "Bon. J'vais voir si Elias a une meilleure théorie du complot. Avec des boulons, si possible."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:640
+translate english 3b5dd642:
+
+    # sael neutre "Essaie de ne pas lui faire peur."
+    sael neutre ""
 
 # game/scenario/2_canon.rpy:641
-translate english cf1a358b:
+translate english 64cb539b:
 
-    # iris colere "Dire qu’on réfléchit, c’est super facile à balancer."
-    iris colere "Saying we're going to think it through is easy."
+    # mara sourire "Promis rien du tout."
+    mara sourire ""
 
-# game/scenario/2_canon.rpy:642
-translate english d80b9d0a:
-
-    # iris desaccord "Le faire vraiment, par contre… c’est une autre paire de manches."
-    iris desaccord "Actually doing it, though... that's a whole different story."
-
-# game/scenario/2_canon.rpy:644
-translate english 9e1e9f70:
-
-    # nyra peur "Moi j'ai une question avant ça. C'est par rapport aux règles."
-    nyra peur "I have a question before that. About the rules."
-
-# game/scenario/2_canon.rpy:645
-translate english f95009cc:
-
-    # nyra reflechit "Est-ce que quelqu'un votera contre quoi qu'il arrive ? Qu'on ne perde pas du temps pour rien."
-    nyra reflechit "Is anyone going to vote against it no matter what? So we don't waste our time for nothing."
-
-# game/scenario/2_canon.rpy:647
-translate english fa86fd9f:
-
-    # think "Tout le monde se regarde, personne ne parle."
-    think "Everyone looks at one another. No one speaks."
-
-# game/scenario/2_canon.rpy:649
-translate english ad1c0d33:
-
-    # nyra taquin "Donc, tu pourrais ne pas voter contre, Mara ?"
-    nyra taquin "So you might not vote against it, Mara?"
-
-# game/scenario/2_canon.rpy:651
-translate english 241245f8:
-
-    # mara taquin "Je verrai... Si vous le voulez tant ce changement, au pire je ne voterai pas."
-    mara taquin "We'll see... If you all want this change that badly, I can always abstain."
-
-# game/scenario/2_canon.rpy:652
-translate english 7fdf15e0:
-
-    # mara taquin "Je suis pas une salope non plus."
-    mara taquin "I'm not a complete bitch."
-
-# game/scenario/2_canon.rpy:654
-translate english 7da1dc1b:
-
-    # sael desaccord "Une voix contre suffit. Ceux qui ne veulent pas se livrer doivent pouvoir garder le silence."
-    sael desaccord "One dissenting vote is enough. Anyone who does not wish to reveal their position should be free to remain silent."
-
-# game/scenario/2_canon.rpy:656
-translate english 6c6058ef:
-
-    # noam reflechit "Tu pourrais voter contre Sael ?"
-    noam reflechit "Could you vote against it, Sael?"
-
-# game/scenario/2_canon.rpy:658
-translate english 3df7aa5a:
-
-    # sael reflechit "Je ne sais pas. Là où j'habite, on ne commerçait déjà pas avant Kami. Quel que soit le résultat du vote, ça ne changera rien pour nous."
-    sael reflechit "I don't know. Where I live, we didn't trade even before Kami. Whatever the result, it won't change anything for us."
-
-# game/scenario/2_canon.rpy:659
-translate english 777ee527:
-
-    # sael inquiet "Si vous avez besoin qu'on vote pour, alors je suivrai ce que décide le groupe."
-    sael inquiet "If you need me to vote yes, I'll follow the group's decision."
-
-# game/scenario/2_canon.rpy:661
-translate english acf291a9:
-
-    # ryn colere "Mais tu viens d'où en fait ? Déjà tout à l'heure tu disais ne pas savoir ce que sont les bons de ravitaillement ?"
-    ryn colere "Where are you even from? Earlier, you said you didn't know what supply vouchers were either."
-
-# game/scenario/2_canon.rpy:663
-translate english 1499e26e:
-
-    # sael reflechit "Je viens d'une tribu située au pied du Mont Kensen."
-    sael reflechit "I come from a tribe at the foot of Mount Kensen."
-
-# game/scenario/2_canon.rpy:664
-translate english 069197a7:
-
-    # sael sourire "Chez nous, pour tout vous dire, l'arrivée de Kami n'a rien changé."
-    sael sourire "To be completely honest, Kami's arrival changed nothing for us."
-
-# game/scenario/2_canon.rpy:665
-translate english cac71fce:
-
-    # sael sourire "Nous ne faisions pas de commerce, nous ne demandions rien. Tout le monde travaillait constamment."
-    sael sourire "We did not trade, and we asked for nothing. Everyone worked constantly."
-
-# game/scenario/2_canon.rpy:666
-translate english 70eb7248:
-
-    # sael joie "Alors quand la divine Ka-"
-    sael joie "So when the divine Ka—"
-
-# game/scenario/2_canon.rpy:668
-translate english ffd48e9c:
-
-    # ryn colere "DIVINE ?! Mais t'as pété un plomb ou quoi !"
-    ryn colere "DIVINE?! Have you completely lost your mind?!"
-
-# game/scenario/2_canon.rpy:670
-translate english b893c678:
-
-    # noam colere "Laisse-la parler au lieu de crier."
-    noam colere "Let her speak instead of shouting."
-
-# game/scenario/2_canon.rpy:672
-translate english e761657e:
-
-    # sael sourire "Merci mais j'ai l'habitude de ce genre de réaction. C'est ce à quoi on est habituée quand on est cheffe de tribu."
-    sael sourire "Thank you, but I'm used to that kind of reaction. It comes with being a tribal chief."
-
-# game/scenario/2_canon.rpy:674
-translate english a4f9051b:
-
-    # elen joie "Ouaah t'étais la cheffe de ton village ?! Mais t'es toute jeune pourtant !"
-    elen joie "Wooow, you were the chief of your village?! But you're so young!"
-
-# game/scenario/2_canon.rpy:676
-translate english 230bf502:
-
-    # sael sourire "Bref, l'arrivée de Kami n'a absolument rien changé à notre quotidien."
-    sael sourire "In any case, Kami's arrival changed absolutely nothing about our daily lives."
-
-# game/scenario/2_canon.rpy:677
-translate english 17692526:
-
-    # sael reflechit "Enfin si, elle se chargeait d'éliminer les plus violents et dangereux d'entre nous."
-    sael reflechit "Well, except that she eliminated the most violent and dangerous among us."
-
-# game/scenario/2_canon.rpy:679
-translate english dc1b517b:
-
-    # elias sourire "Wow, sacrée histoire. Je vois ce que tu veux dire."
-    elias sourire "Wow. That's quite a story. I get what you mean."
-
-# game/scenario/2_canon.rpy:680
-translate english 8228cb10:
-
-    # elias triste "Au moins, Kami a mis fin à la violence. Alors c'est pas parfait, hein, mais c'est déjà ça."
-    elias triste "At least Kami put an end to the violence. So it's not perfect, sure, but that's something."
-
-# game/scenario/2_canon.rpy:682
-translate english cc66eb7f:
-
-    # mara doute "Bref, pendant que vous perdez votre temps à papoter… Kami nous mate."
-    mara doute "Anyway, while you're all wasting time chatting... Kami's watching us."
-
-# game/scenario/2_canon.rpy:683
-translate english 9f47b7fc:
-
-    # mara taquin "Elle grave tout : qui parle, qui propose quoi, qui va péter les plombs en premier."
-    mara taquin "She's recording everything: who speaks, who suggests what, who's going to snap first."
-
-# game/scenario/2_canon.rpy:685
-translate english e352b9da:
-
-    # iris desaccord "Alors on craque pas. Personne ne craquera. OK ?"
-    iris desaccord "Then we don't snap. No one is going to. Got it?"
-
-# game/scenario/2_canon.rpy:687
-translate english 142e86f5:
-
-    # mara neutre "C'est facile à dire. T'as déjà l'air d'être la première à craquer."
-    mara neutre "Easy to say. You already look like the first one about to crack."
-
-# game/scenario/2_canon.rpy:689
-translate english 79617796:
-
-    # tomas hesitation "Et si quelqu’un vote contre ?"
-    tomas hesitation "What happens if someone votes against it?"
-
-# game/scenario/2_canon.rpy:691
-translate english 8e959136:
-
-    # noam reflechit "Alors c'est la démocratie. On ne va forcer personne à voter pour. Personne."
-    noam reflechit "Then that's democracy. We're not going to force anyone to vote yes. No one."
-
-# game/scenario/2_canon.rpy:693
-translate english 537f820e:
-
-    # think "Les chaises raclent. Les plateaux s'éloignent. La réunion se dissout sans véritable conclusion."
-    think "Chairs scrape against the floor. Trays are carried away. The meeting dissolves without any real conclusion."
-
-# game/scenario/2_canon.rpy:698
-translate english d17086c5:
-
-    # think "La matinée finit. La tension reste accrochée aux épaules, aux gestes, aux sourires trop appliqués."
-    think "The morning comes to an end. The tension clings to our shoulders, our movements, our overly deliberate smiles."
-
-# game/scenario/2_canon.rpy:699
-translate english ee824b0b:
-
-    # think "Mes mains se crispent. Je marche avant de recommencer à chercher une réponse qui n'existe pas."
-    think "My hands tense up. I start walking before I can go back to searching for an answer that doesn't exist."
-
-# game/scenario/2_canon.rpy:706
-translate english 5c191361:
-
-    # think "Je traverse des couloirs pour changer d'air. Je ne sais pas qui craquera. Je ne sais pas si ce sera moi."
-    think "I walk the halls to clear my head. I don't know who will crack. I don't know if it'll be me."
-
-# game/scenario/2_canon.rpy:731
-translate english f3a0309d:
-
-    # think "J'ai besoin de changer d'air. La salle d'observation est de l'autre côté du Conclave."
-    think "I need to clear my head. The observation room is on the other side of the Conclave."
-
-# game/scenario/2_canon.rpy:732
-translate english eccfbe84:
-
-    # think "Je peux prendre le temps de parler aux autres en chemin. Ou continuer directement."
-    think "I can take the time to talk to the others along the way. Or head straight there."
-
-# game/scenario/2_canon.rpy:748
-translate english 789af125:
-
-    # mara mefiant "Tu penses vraiment qu’ils vont nous laisser voter tranquilles ? Tout va évidemment être manipulé."
-    mara mefiant "Do you really think they'll let us vote in peace? The whole thing is obviously going to be rigged."
-
-# game/scenario/2_canon.rpy:750
-translate english 33e408ef:
-
-    # sael mefiant "Kami n'a pas besoin de nous orienter. Elle attendra que nos peurs le fassent."
-    sael mefiant "Kami doesn't need to steer us. She'll simply wait for our fears to do it for her."
-
-# game/scenario/2_canon.rpy:752
-translate english d2a97905:
-
-    # mara taquin "T'es toujours aussi rassurante."
-    mara taquin "You're always so reassuring."
-
-# game/scenario/2_canon.rpy:753
-translate english c0b528cb:
-
-    # sael neutre "Je ne cherche pas à te rassurer."
-    sael neutre "I'm not trying to reassure you."
-
-# game/scenario/2_canon.rpy:755
-translate english ca019192:
-
-    # think "Le silence tranche la conversation."
-    think "The silence cuts the conversation short."
-
-# game/scenario/2_canon.rpy:757
-translate english 6ed5fde0:
-
-    # mara stress "À plus tard."
-    mara stress "See you later."
-
-# game/scenario/2_canon.rpy:758
-translate english b414392b:
-
-    # mara doute "… si tout a pas déjà explosé d’ici là."
-    mara doute "...assuming everything hasn't blown up by then."
-
-# game/scenario/2_canon.rpy:770
+# game/scenario/2_canon.rpy:653
 translate english 907099c3:
 
     # think "Lysa est adossée au mur, Elias face à elle."
-    think "Lysa is leaning against the wall, with Elias standing in front of her."
+    think ""
+
+# game/scenario/2_canon.rpy:664
+translate english a33f2ef6:
+
+    # elias ecoute "T'étais bizarrement silencieuse ce matin. Hier, tu arrivais à me répondre avant même que je finisse une phrase."
+    elias ecoute ""
+
+# game/scenario/2_canon.rpy:665
+translate english b6a89f88:
+
+    # lysa blase "J'ai écouté. Expérience nouvelle. Je recommande une fois par trimestre."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:666
+translate english f8303973:
+
+    # elias sourire "T'as dû être très malade."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:667
+translate english 0ac822a6:
+
+    # lysa neutre "Merci, docteur. Ton diagnostic me touche."
+    lysa neutre ""
+
+# game/scenario/2_canon.rpy:668
+translate english 21ce1770:
+
+    # think "Je les rejoins. Lysa me laisse une place près du mur."
+    think ""
+
+# game/scenario/2_canon.rpy:679
+translate english 810e1178:
+
+    # noam taquin "Vous avez fini de vous disputer ?"
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:680
+translate english 214c22b8:
+
+    # lysa blase "On n'a pas commencé. Elias a encore toutes ses dents."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:681
+translate english c3d3523a:
+
+    # elias sourire "Je préfère qu'on garde cette méthode."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:682
+translate english ab78d97b:
+
+    # noam inquiet "Lysa, t'as presque rien dit pendant le repas."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:683
+translate english 49067c74:
+
+    # lysa blase "J'essayais de voir combien de temps tu mettrais à le remarquer."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:684
+translate english 25680e86:
+
+    # noam inquiet "D'accord. Mauvaise question."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:685
+translate english 7a99eb29:
+
+    # elias ecoute "Elle m'a demandé combien de temps il fallait pour recevoir une pièce à Harmonie."
+    elias ecoute ""
+
+# game/scenario/2_canon.rpy:688
+translate english 2ed88f7e:
+
+    # lysa blase "ELIAS."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:690
+translate english e24c611c:
+
+    # elias gene "Quoi ? C'était pas un secret, si ?"
+    elias gene ""
+
+# game/scenario/2_canon.rpy:691
+translate english 84f7fbf9:
+
+    # lysa blase "Non. Laisse tomber."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:692
+translate english bde41213:
+
+    # noam reflexion "Tu penses qu'on passera encore en dernier si tout se vend ?"
+    noam reflexion ""
+
+# game/scenario/2_canon.rpy:695
+translate english 5be38709:
+
+    # lysa reflexion "On n'a pas de quoi payer le premier prix. Et on a déjà des pénuries. Tu vois le calcul."
+    lysa reflexion ""
+
+# game/scenario/2_canon.rpy:696
+translate english 1f7a2c19_3:
+
+    # noam inquiet "Ouais."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:697
+translate english 2d1cd263:
+
+    # elias reflechit "Je pensais surtout aux pièces détachées. Mais si vous pouvez même pas en acheter..."
+    elias reflechit ""
+
+# game/scenario/2_canon.rpy:698
+translate english e5ad359e:
+
+    # lysa taquin "Félicitations, tu viens de découvrir une économie."
+    lysa taquin ""
+
+# game/scenario/2_canon.rpy:700
+translate english 0f126111:
+
+    # elias rire "Je peux la redécouvrir demain avec des schémas si ça t'arrange."
+    elias rire ""
+
+# game/scenario/2_canon.rpy:701
+translate english 0e85f5e3:
+
+    # "Lysa a un petit sourire. Elle essaie aussitôt de le cacher."
+    ""
+
+# game/scenario/2_canon.rpy:702
+translate english 96639d8d:
+
+    # noam raison "Tu le diras pendant le débat ?"
+    noam raison ""
+
+# game/scenario/2_canon.rpy:703
+translate english 5a753cd2:
+
+    # lysa blase "Évidemment. Mais je vais essayer de pas commencer par « vous êtes tous des idiots »."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:704
+translate english 197a3b50:
+
+    # elias sourire "Ça te laisse pas beaucoup d'options."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:705
+translate english c97ecbe4:
+
+    # noam taquin "On va les noter avant qu'elle change d'avis."
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:706
+translate english cb547e1a:
+
+    # "Elias sort déjà sa tablette. Lysa soupire, mais elle ne lui demande pas de la ranger."
+    ""
+
+# game/scenario/2_canon.rpy:711
+translate english 63d481e5:
+
+    # think "Je note l'inquiétude de Lysa dans mon dossier de vote."
+    think ""
+
+# game/scenario/2_canon.rpy:728
+translate english cb4f3dee:
+
+    # noam surpris "Attends... tu prépares un amendement ou tu déclares tes revenus ?"
+    noam surpris ""
+
+# game/scenario/2_canon.rpy:729
+translate english 19c0dadd:
+
+    # elen content "Je voulais des fraises ! Ils en ont ! J'ai vu la liste, je te jure !"
+    elen content ""
+
+# game/scenario/2_canon.rpy:730
+translate english fb843276:
+
+    # noam neutre "Et ces quatre feuilles, c'est pour... un bol de fraises ?"
+    noam neutre ""
+
+# game/scenario/2_canon.rpy:734
+translate english fdfa805b:
+
+    # elen inquiet "Oui ! Il faut dire pourquoi j'en veux, combien, quand je vais les manger et si quelqu'un d'autre va en profiter !"
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:735
+translate english 8762fce3:
+
+    # noam taquin "À ce rythme-là, elles auront fini leur carrière de fraises avant la réponse."
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:736
+translate english 1a1a858f:
+
+    # elen desaccord "Mais c'est ça ! Et c'est pareil pour un outil ! Si je casse une lampe, je dois presque raconter toute ma vie pour demander un tournevis."
+    elen desaccord ""
+
+# game/scenario/2_canon.rpy:737
+translate english 1dde05f5:
+
+    # noam raison "Même si l'objet est juste là, sous tes yeux ?"
+    noam raison ""
+
+# game/scenario/2_canon.rpy:738
+translate english c97ee719:
+
+    # elen joie "OUI ! Tu comprends enfin ! Tu veux être mon témoin ? Je promets de partager !"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:739
+translate english bcb002f0:
+
+    # noam taquin "Je n'ai pas encore accepté !"
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:740
+translate english e3555f5f:
+
+    # elen inquiet "Mais je peux mettre ton prénom au crayon, si tu veux."
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:741
+translate english 3f57197d:
+
+    # noam sourire "Surtout pas."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:744
+translate english bad1f43c:
+
+    # elen content "Bon... je vais écrire « témoin potentiel »."
+    elen content ""
+
+# game/scenario/2_canon.rpy:745
+translate english 4cdd71f9:
+
+    # think "J'aurais dû partir avant qu'elle sorte son stylo."
+    think ""
+
+# game/scenario/2_canon.rpy:746
+translate english 72657c12:
+
+    # noam sourire "J'ai comme l'impression que je vais finir accusé de trafic de fruits."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:768
+translate english 0212223a:
+
+    # "Sael transporte une caisse de linge vers l'infirmerie. Je lui tends les bras."
+    ""
+
+# game/scenario/2_canon.rpy:769
+translate english d21bf60a:
+
+    # noam sourire "Je peux t'aider ?"
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:770
+translate english 12eb030f:
+
+    # sael neutre "Si tu as envie de les utiliser, oui."
+    sael neutre ""
+
+# game/scenario/2_canon.rpy:773
+translate english 32f51da6:
+
+    # "Elle me confie la caisse. Elle pèse beaucoup plus lourd que prévu."
+    ""
+
+# game/scenario/2_canon.rpy:774
+translate english 23f52ebd:
+
+    # noam inquiet "Et chez toi, c'est comme ça que tu recrutes les gens ?"
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:775
+translate english 3c64be7a:
+
+    # sael sourire "Chez moi, personne n'attend qu'on lui promette un salaire pour porter une caisse."
+    sael sourire ""
+
+# game/scenario/2_canon.rpy:776
+translate english 6c757ed6:
+
+    # noam reflexion "Même depuis qu'il n'y a plus vraiment de commerce ?"
+    noam reflexion ""
 
 # game/scenario/2_canon.rpy:777
-translate english 444a5968:
+translate english 0979c186:
 
-    # elias ecoute "Tu devrais parler avec nous. Si tu veux. C'est chaud de rester seule ici."
-    elias ecoute "You should talk to us. If you want. Being alone in here is rough."
+    # sael raison "On fait ce qu'on peut avec ce qu'on a. Celui qui répare les machines mange. Celui qui travaille aux champs aussi."
+    sael raison ""
 
-# game/scenario/2_canon.rpy:779
-translate english aea5be0c:
+# game/scenario/2_canon.rpy:778
+translate english f65244e5:
 
-    # lysa neutre "Tu sais je préfère... Ouais, fin- Je sais..."
-    lysa neutre "You know, I'd rather... Yeah, I mean— I know..."
+    # noam inquiet "Et celui qui peut pas travailler ?"
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:781
+translate english eaf8279c:
+
+    # "Sael s'arrête. Je manque de lui rentrer dedans."
+    ""
+
+# game/scenario/2_canon.rpy:782
+translate english 303a0083:
+
+    # sael mefiant "Tu crois qu'on le laisse mourir de faim ?"
+    sael mefiant ""
 
 # game/scenario/2_canon.rpy:783
-translate english 6e98d85a:
+translate english cdf19c5b:
 
-    # elias fatigue "T'as pas beaucoup parlé aujourd'hui. Hier, t'arrêtais pas."
-    elias fatigue "You haven't said much today. Yesterday, you wouldn't stop talking."
+    # noam surpris "Non ! J'ai juste demandé."
+    noam surpris ""
+
+# game/scenario/2_canon.rpy:784
+translate english e37ac2d9:
+
+    # sael raison "On s'occupe de lui. C'est la première chose qu'on apprend aux enfants."
+    sael raison ""
 
 # game/scenario/2_canon.rpy:785
-translate english 4d4d5a4f:
+translate english 85a07dfc:
 
-    # lysa reflexion "Ouais. J’ai écouté."
-    lysa reflexion "Yeah. I was listening."
+    # noam taquin "Ça et comment porter des caisses de dix tonnes ?"
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:786
+translate english a71a9151:
+
+    # sael sourire "Ça vient beaucoup plus tard."
+    sael sourire ""
 
 # game/scenario/2_canon.rpy:787
-translate english 514b1cc0:
+translate english bba7a111:
 
-    # elias neutre "Ce n’est pas très reposant."
-    elias neutre "That's not very restful."
+    # "Elle me reprend la caisse sans me demander mon avis."
+    ""
 
 # game/scenario/2_canon.rpy:789
-translate english c1e555bb:
+translate english e10f3a96:
 
-    # lysa taquin "Je pense qu'on aura pas beaucoup l'occasion de se reposer ici..."
-    lysa taquin "I don't think we'll get many chances to rest in here..."
+    # sael mefiant "Ce qui m'inquiète, c'est qu'ici on puisse décider qu'un travail vaut plus qu'un autre parce qu'il rapporte davantage."
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:790
+translate english cb21a729:
+
+    # noam reflexion "Donc tu voterais contre le commerce ?"
+    noam reflexion ""
 
 # game/scenario/2_canon.rpy:791
-translate english 2ae55920:
+translate english dd466a76:
 
-    # elias ecoute "Non. Mais il va bien falloir qu'on survive."
-    elias ecoute "No. But we're still going to have to survive."
+    # sael neutre "J'ai pas dit ça. Mais je ne laisserai pas quelqu'un nous expliquer depuis cette station que nos vies valent moins parce qu'on n'a pas de monnaie."
+    sael neutre ""
+
+# game/scenario/2_canon.rpy:792
+translate english 92d59c8c:
+
+    # noam inquiet "D'accord. C'est plus clair."
+    noam inquiet ""
 
 # game/scenario/2_canon.rpy:793
+translate english e622c2e3:
+
+    # sael sourire "Bien. Maintenant, ouvre la porte."
+    sael sourire ""
+
+# game/scenario/2_canon.rpy:812
+translate english 49399f0c:
+
+    # think "Je vois la Terre derrière la vitre. Kael, lui, a les yeux sur les consoles."
+    think ""
+
+# game/scenario/2_canon.rpy:821
+translate english a04b72db:
+
+    # noam neutre "Tu as reconnu la station ? Ou tu viens ici pour être tranquille ?"
+    noam neutre ""
+
+# game/scenario/2_canon.rpy:822
+translate english c026a3b4:
+
+    # kael neutre "Je reconnais les équipements. Pas la station. Et crois-moi, ça fait une sacrée différence."
+    kael neutre ""
+
+# game/scenario/2_canon.rpy:823
+translate english 069ed4f4:
+
+    # noam raison "Ça doit quand même te rassurer, non ?"
+    noam raison ""
+
+# game/scenario/2_canon.rpy:825
+translate english afa7318e:
+
+    # kael doute "Pas tellement. Construire un endroit pareil sans qu'aucune équipe d'Orbite n'en entende parler... c'est loin d'être rassurant."
+    kael doute ""
+
+# game/scenario/2_canon.rpy:826
+translate english ea6ed386:
+
+    # noam inquiet "Tu crois que Kami savait d'avance ce qu'on allait écrire ?"
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:827
+translate english a4e37c73:
+
+    # kael reflechit "Les textes ? Je sais pas. Mais nos réactions... On est peut-être moins originaux qu'on l'imagine."
+    kael reflechit ""
+
+# game/scenario/2_canon.rpy:828
+translate english d4c2bb55:
+
+    # noam taquin "Merci. J'étais venu pour me détendre."
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:829
+translate english e9f42b3f:
+
+    # kael calme "Désolé. C'est mon problème : quand je ne comprends pas une machine, je suppose d'abord qu'elle cache quelque chose."
+    kael calme ""
+
+# game/scenario/2_canon.rpy:843
+translate english b23fda53:
+
+    # kami "Petite annonce ! Puisque quelqu'un a réussi l'exploit de me demander trois fois la même heure, je répète pour les distraaaaits !"
+    kami ""
+
+# game/scenario/2_canon.rpy:844
+translate english 947adff2:
+
+    # kami "Le vote aura lieu demain à quatorze heures. Quatorze ! Deux heures après midi ! Et non, je ne fais pas de calendrier personnalisé."
+    kami ""
+
+# game/scenario/2_canon.rpy:847
+translate english 407af4ff:
+
+    # kami "Profitez de votre adorable soirée de réflexion. Je sais que vous allez dormir comme des bébés... des bébés très inquiets."
+    kami ""
+
+# game/scenario/2_canon.rpy:864
+translate english 724736d2:
+
+    # noam inquiet "Demain, quatorze heures. On aura jamais le temps de tout vérifier."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:866
+translate english d93c6e6e:
+
+    # kael fatigue "Même avec un mois, on pourrait pas."
+    kael fatigue ""
+
+# game/scenario/2_canon.rpy:867
+translate english 488d232e:
+
+    # noam reflexion "T'es contre le texte ?"
+    noam reflexion ""
+
+# game/scenario/2_canon.rpy:868
+translate english 2f4b015f:
+
+    # kael calme "J'en sais rien. On a besoin de pièces, de livraisons... Mais chaque nouveau trajet, c'est un risque."
+    kael calme ""
+
+# game/scenario/2_canon.rpy:869
+translate english 7797f0d5:
+
+    # noam surpris "Un risque de transport ?"
+    noam surpris ""
+
+# game/scenario/2_canon.rpy:871
+translate english c52c4a4f:
+
+    # kael triste "Sur Orbite, si Kami décide de sanctionner quelqu'un, le tir peut traverser la coque."
+    kael triste ""
+
+# game/scenario/2_canon.rpy:876
+translate english b3d3e86d:
+
+    # noam peur "Elle ferait ça ? Avec des gens derrière ?"
+    noam peur ""
+
+# game/scenario/2_canon.rpy:879
+translate english ab66148c:
+
+    # kael fatigue "Elle l'a déjà fait."
+    kael fatigue ""
+
+# game/scenario/2_canon.rpy:881
+translate english 7efba283:
+
+    # "Il tourne le dos à la vitre."
+    ""
+
+# game/scenario/2_canon.rpy:882
+translate english 90a1a555:
+
+    # noam inquiet "Kael..."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:884
+translate english 3d831e1f:
+
+    # kael triste "Une fois, on a dû fermer une cloison. Il restait deux personnes de l'autre côté."
+    kael triste ""
+
+# game/scenario/2_canon.rpy:886
+translate english a9f6dea4:
+
+    # noam peur "Vous avez pu les sortir ?"
+    noam peur ""
+
+# game/scenario/2_canon.rpy:887
+translate english c3930fbb:
+
+    # kael triste "Non."
+    kael triste ""
+
+# game/scenario/2_canon.rpy:889
+translate english 927d9084:
+
+    # "Il se remet à examiner les consoles. Je le laisse faire, mais la question me brûle encore les lèvres."
+    ""
+
+# game/scenario/2_canon.rpy:890
+translate english 3cb0ef7b:
+
+    # noam hesitation "T'as dû appuyer sur le bouton ?"
+    noam hesitation ""
+
+# game/scenario/2_canon.rpy:892
+translate english 02c908f5:
+
+    # kael fatigue "J'étais avec ceux qui l'ont fait."
+    kael fatigue ""
+
+# game/scenario/2_canon.rpy:893
+translate english 0d810438:
+
+    # noam triste "Désolé. Je..."
+    noam triste ""
+
+# game/scenario/2_canon.rpy:895
+translate english b3493680:
+
+    # kael mefiant "Fais juste attention quand tu parleras de commerce demain. Une cargaison, c'est pas seulement des marchandises, pour nous."
+    kael mefiant ""
+
+# game/scenario/2_canon.rpy:898
+translate english d91bcddb:
+
+    # "Je regarde la Terre derrière la vitre. Cette fois, je n'ai pas envie de poser une autre question."
+    ""
+
+# game/scenario/2_canon.rpy:903
+translate english 4bccdd4b:
+
+    # kael fatigue "Je dois aller vérifier les relevés des consoles. À plus tard."
+    kael fatigue ""
+
+# game/scenario/2_canon.rpy:910
+translate english 41f6e0ac:
+
+    # think "Je repense aux deux personnes derrière la cloison. Kael était avec ceux qui l'ont fermée."
+    think ""
+
+# game/scenario/2_canon.rpy:911
+translate english f89eac0b:
+
+    # think "Au détour du couloir, j'entends Elias compter, puis Iris lui aboyer dessus. Pour une fois, une dispute serait presque rassurante."
+    think ""
+
+# game/scenario/2_canon.rpy:930
+translate english 6456b3b2:
+
+    # mara neutre "Bon, et toi ? T'as réussi à dormir dans ta chambre de ministre ?"
+    mara neutre ""
+
+# game/scenario/2_canon.rpy:931
+translate english f7ed2d0b:
+
+    # tomas reflechit "Pas vraiment. Je me suis surtout demandé pourquoi la mienne ne ressemblait pas du tout à celle d'Elias."
+    tomas reflechit ""
+
+# game/scenario/2_canon.rpy:932
+translate english 5557f4f4:
+
+    # mara taquin "Ah ouais ? T'es allé faire le tour des chambres ? Petit curieux !"
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:933
+translate english 4065ce9e:
+
+    # tomas inquiet "Non ! Il m'a montré la sienne hier. Et puis j'ai aperçu celle d'Elen quand elle a laissé sa porte ouverte."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:935
+translate english 176ce969:
+
+    # tomas raison "Les superficies, les meubles, même les couleurs... Il n'y en a pas deux pareilles. C'est étrange pour une station conçue pour nous accueillir tous en même temps."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:937
+translate english 3e072456:
+
+    # mara rire "Moi, j'ai un lit immense. Si Kami veut acheter mon vote avec ça, elle s'y prend plutôt bien."
+    mara rire ""
+
+# game/scenario/2_canon.rpy:939
+translate english bc87987f:
+
+    # tomas raison "Je me demande si les aménagements correspondent aux préférences de chacun. Mais comment aurait-elle pu les connaître ?"
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:940
+translate english 01623d94:
+
+    # mara taquin "Tomas, je te demandais si t'avais bien dormi. Pas de rédiger une thèse sur les oreillers."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:941
+translate english 2e411d92:
+
+    # tomas hesitation "Ah. Non. J'ai mal dormi."
+    tomas hesitation ""
+
+# game/scenario/2_canon.rpy:942
+translate english 09a571e1:
+
+    # mara rire "Bah voilà ! C'était pas si compliqué !"
+    mara rire ""
+
+# game/scenario/2_canon.rpy:943
+translate english 41129c79:
+
+    # think "Ils reprennent leur chemin sans m'avoir remarqué. Tomas a déjà recommencé à parler du mobilier."
+    think ""
+
+# game/scenario/2_canon.rpy:957
+translate english 6afb04f3:
+
+    # elen joie "Attends, Sael ! Et le village, il est grand ? Vous êtes combien ?"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:958
+translate english 2f6faa72:
+
+    # sael neutre "Assez pour que tout le monde se connaisse. Pas assez pour qu'on puisse se cacher longtemps."
+    sael neutre ""
+
+# game/scenario/2_canon.rpy:960
+translate english f0dfb294:
+
+    # elen surpris "Oh ! Et vous avez des fêtes ? Des marchés ? Des animaux ?!"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:962
+translate english e181cc59:
+
+    # sael fatigue "Des fêtes, oui. Des animaux, aussi. Les marchés, moins."
+    sael fatigue ""
+
+# game/scenario/2_canon.rpy:963
+translate english a5dcbc63:
+
+    # elen content "Et tu vis dans une maison ? Elle ressemble à quoi ? Il y a des fleurs ?"
+    elen content ""
+
+# game/scenario/2_canon.rpy:964
+translate english 398ef64c:
+
+    # sael mefiant "Elen... Tu comptes me poser toutes les questions du monde aujourd'hui ?"
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:965
+translate english cd9e14b1:
+
+    # elen inquiet "Désolée ! C'est juste que j'arrive pas à imaginer ton village. Tu parles toujours de la terre et des montagnes..."
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:967
+translate english 4063efee:
+
+    # sael reflechit "Les maisons sont serrées contre la pente. Le matin, quand le brouillard descend, on ne voit parfois même plus le champ d'à côté."
+    sael reflechit ""
+
+# game/scenario/2_canon.rpy:968
+translate english 5c2d45f7:
+
+    # elen joie "C'est magnifique ! Et quand il neige ?!"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:969
+translate english e0a615fd:
+
+    # sael fatigue "Quand il neige, on a froid."
+    sael fatigue ""
+
+# game/scenario/2_canon.rpy:970
+translate english 1760ece2:
+
+    # elen surpris "Oui, mais... beaucoup ?!"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:971
+translate english 66d3c2ba:
+
+    # sael mefiant "Énormément."
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:972
+translate english 75aea22d:
+
+    # elen joie "Et vous faites des bonshommes de neige ?"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:973
+translate english d1618e6b:
+
+    # sael fatigue "On essaie surtout de dégager les chemins."
+    sael fatigue ""
+
+# game/scenario/2_canon.rpy:974
+translate english db3659a0:
+
+    # elen content "Ah ! Et les enfants, ils t'appellent comment ? Cheffe ? Madame Sael ?"
+    elen content ""
+
+# game/scenario/2_canon.rpy:975
+translate english a52e6de4:
+
+    # sael mefiant "Ils m'appellent Sael. Comme toi. Maintenant, je dois vraiment aller à l'infirmerie."
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:976
+translate english a14067df:
+
+    # elen joie "D'accord ! Juste une dernière question : vous avez des chiens ?"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:977
+translate english c8c53f36_2:
+
+    # sael fatigue "Oui."
+    sael fatigue ""
+
+# game/scenario/2_canon.rpy:978
+translate english a26d275b:
+
+    # elen surpris "Combien ?!"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:981
+translate english 935e4505:
+
+    # sael desaccord "ELEN !"
+    sael desaccord ""
+
+# game/scenario/2_canon.rpy:982
+translate english 66aa4a90:
+
+    # elen inquiet "D'accord, d'accord ! Je te laisse tranquille !"
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:983
+translate english 1baceddc:
+
+    # think "Sael accélère le pas. Elen tient exactement trois secondes avant de lui emboîter le pas."
+    think ""
+
+# game/scenario/2_canon.rpy:984
+translate english f046f448:
+
+    # elen content "Mais ils ont des noms, au moins ?"
+    elen content ""
+
+# game/scenario/2_canon.rpy:999
+translate english 5671114c:
+
+    # think "Le gymnase sent le métal et la sueur. Iris pousse une charge comme si elle voulait la punir. Elias compte avec le sérieux d'un contrôleur d'ascenseur."
+    think ""
+
+# game/scenario/2_canon.rpy:1008
+translate english 6d216e1c:
+
+    # iris determine "Encore ! Tant que ça brûle, au moins mon cerveau arrête de me refaire la journée."
+    iris determine ""
+
+# game/scenario/2_canon.rpy:1010
+translate english 1ae0c12c:
+
+    # elias ecoute "Doucement ! Respire ! Tes muscles n'ont rien fait pour mériter ça."
+    elias ecoute ""
+
+# game/scenario/2_canon.rpy:1012
 translate english 4afd2437:
 
     # think "Je m'approche."
-    think "I walk over."
+    think ""
 
-# game/scenario/2_canon.rpy:801
-translate english 35f40dac:
+# game/scenario/2_canon.rpy:1023
+translate english cdc55e5d:
 
-    # noam hesitation "Ça va ?"
-    noam hesitation "You okay?"
-
-# game/scenario/2_canon.rpy:803
-translate english 84713fff:
-
-    # lysa determine "Ça va comme ça peut."
-    lysa determine "About as okay as I can be."
-
-# game/scenario/2_canon.rpy:805
-translate english 9022c33d:
-
-    # elias ecoute "On va avoir besoin de toi pour le débat."
-    elias ecoute "We're going to need you for the debate."
-
-# game/scenario/2_canon.rpy:807
-translate english 0ee7d7ec:
-
-    # lysa opposition "Vous allez surtout parler. Moi, on m’écoutera à moitié."
-    lysa opposition "You'll be the ones doing most of the talking. They'll only half-listen to me."
-
-# game/scenario/2_canon.rpy:809
-translate english 1882ae7c:
-
-    # noam inquiet "Pourquoi tu penses ça ?"
-    noam inquiet "Why do you think that?"
-
-# game/scenario/2_canon.rpy:811
-translate english d2825763:
-
-    # lysa reflexion "Tu crois qu'ils nous prennent au sérieux ? On vient d'[codex_dialogue_link('harmonie', 'Harmonie')], je te rappelle !"
-    lysa reflexion "Do you really think they take us seriously? We're from [codex_dialogue_link('harmonie', 'Harmony')], remember?"
-
-# game/scenario/2_canon.rpy:812
-translate english 30ee1c2e:
-
-    # lysa neutre "C'est notre district qui les fait tous chier avec l'administratif !"
-    lysa neutre "Our district is the one that pisses everyone off with all the red tape!"
-
-# game/scenario/2_canon.rpy:813
-translate english 161301d9:
-
-    # lysa colere "Comment tu veux qu'ils nous écoutent ?"
-    lysa colere "How do you expect them to listen to us?"
-
-# game/scenario/2_canon.rpy:815
-translate english f1f9ad77:
-
-    # noam surpris "Je suis pas d'accord avec toi."
-    noam surpris "I don't agree with you."
-
-# game/scenario/2_canon.rpy:816
-translate english a1a0ee01:
-
-    # noam surpris "S'il y a deux représentants de chaque district, c'est qu'il y a une raison."
-    noam surpris "There are two representatives from every district for a reason."
-
-# game/scenario/2_canon.rpy:818
-translate english 9758b5df:
-
-    # lysa triste "Tu veux leur dire quoi ? Qu’on manque déjà de tout ?"
-    lysa triste "What do you want to tell them? That we're already short on everything?"
-
-# game/scenario/2_canon.rpy:819
-translate english f6763f64:
-
-    # lysa blase "Ils le savent."
-    lysa blase "They know."
-
-# game/scenario/2_canon.rpy:821
-translate english a5955a7a:
-
-    # noam culpabilite "Tous les districts ont des problèmes, enfin... je crois que—"
-    noam culpabilite "Every district has problems. I mean... I think—"
-
-# game/scenario/2_canon.rpy:823
-translate english b91b70f0:
-
-    # lysa opposition "Justement."
-    lysa opposition "Exactly."
-
-# game/scenario/2_canon.rpy:825
-translate english 4ac3dbda:
-
-    # think "Lysa regarde le sol."
-    think "Lysa looks down at the floor."
-
-# game/scenario/2_canon.rpy:827
-translate english 651602e6:
-
-    # elias fatigue "T'es pas obligée de parler à la réunion."
-    elias fatigue "You don't have to speak at the meeting."
-
-# game/scenario/2_canon.rpy:829
-translate english c35001d4:
-
-    # lysa determine "Bof. J'ai pas envie, mais si je ne parle pas… On parlera pour moi."
-    lysa determine "Eh. I don't want to, but if I stay quiet... someone else will speak for me."
-
-# game/scenario/2_canon.rpy:831
-translate english 428fc2e4:
-
-    # noam hesitation "Tu as peur ?"
-    noam hesitation "Are you scared?"
-
-# game/scenario/2_canon.rpy:833
-translate english 87ace367:
-
-    # lysa peur "Ouais. Mais toi aussi."
-    lysa peur "Yeah. But so are you."
-
-# game/scenario/2_canon.rpy:835
-translate english 36afe061:
-
-    # noam panne "Ouais. C'est peut-être un signe montrant qu'on est sain d'esprit ?"
-    noam panne "Yeah. Maybe that means we're still sane?"
-
-# game/scenario/2_canon.rpy:837
-translate english 5b70c7d6:
-
-    # lysa blase "Alors n’essaie pas de faire le gars solide. Ça se voit quand ça sonne faux."
-    lysa blase "Then stop trying to act tough. It's obvious when you're faking it."
-
-# game/scenario/2_canon.rpy:839
-translate english b70cb96d:
-
-    # noam culpabilite "Je fais ce que je peux."
-    noam culpabilite "I'm doing what I can."
-
-# game/scenario/2_canon.rpy:841
-translate english 86715a03:
-
-    # lysa determine "Je viendrai. On tirera ça au clair."
-    lysa determine "I'll come. We'll sort this out."
-
-# game/scenario/2_canon.rpy:842
-translate english 0fe5ce37:
-
-    # lysa blase "Mais j’ai des réserves sur ce vote…"
-    lysa blase "But I have serious reservations about this vote..."
-
-# game/scenario/2_canon.rpy:843
-translate english 46ff32df:
-
-    # lysa reflexion "Si on manque déjà de tout là-bas… autoriser les échanges, le commerce…"
-    lysa reflexion "If we're already short on everything back home... allowing trade, exchanges..."
-
-# game/scenario/2_canon.rpy:844
-translate english 8e766d90:
-
-    # lysa fatigue "Ça risque pas d’empirer les choses ?"
-    lysa fatigue "Couldn't that make things worse?"
-
-# game/scenario/2_canon.rpy:846
-translate english d30578c6:
-
-    # noam raison "C'est possible. Pour tout te dire, je ne sais pas. Enfin, pas encore."
-    noam raison "Maybe. Honestly, I don't know. Not yet, anyway."
-
-# game/scenario/2_canon.rpy:848
-translate english c585c76e:
-
-    # lysa blase "J’ai pas envie de briser leurs espoirs… mais tu as compris."
-    lysa blase "I don't want to crush their hopes... but you get it."
-
-# game/scenario/2_canon.rpy:852
-translate english e149c95c:
-
-    # tuto "Vous venez de gagner un argument. Une information majeure qui pourra être utilisée au cours du débat."
-    tuto "You have gained an Argument: a key piece of information that can be used during the debate."
-
-# game/scenario/2_canon.rpy:853
-translate english 235b1774:
-
-    # tuto "Vous pouvez consulter vos arguments sur votre tablette dans l'onglet Dossier de vote."
-    tuto "You can review your Arguments on your tablet under the Vote File tab."
-
-# game/scenario/2_canon.rpy:869
-translate english e2ea5424:
-
-    # noam "Tu fais quoi avec toute cette paperasse ?"
-    noam "What are you doing with all this paperwork?"
-
-# game/scenario/2_canon.rpy:871
-translate english aefbd126:
-
-    # elen content "J'essaie de demander une dérogation au distributeur."
-    elen content "I'm trying to request an exemption from the dispenser."
-
-# game/scenario/2_canon.rpy:872
-translate english d9051f6b:
-
-    # elen joie "J'ai trouvé une liste de nourriture originale ! Des vrais fruits, des épices, même des trucs qui croustillent !"
-    elen joie "I found a list of special food items! Real fruit, spices, even things that crunch!"
-
-# game/scenario/2_canon.rpy:873
-translate english b187e92e:
-
-    # elen reflexion "Et il y a aussi des objets utiles. Des outils, du matériel de couture, des pièces pour réparer ce qu'on casse."
-    elen reflexion "And there are useful items too. Tools, sewing supplies, parts to repair whatever we break."
-
-# game/scenario/2_canon.rpy:875
-translate english 67a18d1a:
-
-    # noam surpris "Tu plaisantes."
-    noam surpris "You're kidding."
-
-# game/scenario/2_canon.rpy:877
-translate english 1a3e30d9:
-
-    # elen joie "J'aimerais ! Pour obtenir un seul truc, il y a des formulaires beaucoup trop loooongs !"
-    elen joie "I wish! Just to get one thing, you have to fill out forms that are waaaay too long!"
-
-# game/scenario/2_canon.rpy:878
-translate english f7d08c4a:
-
-    # elen inquiet "Il faut expliquer pourquoi la ration normale ne suffit pas, à quoi servira l'objet, pendant combien de temps et qui va le garder."
-    elen inquiet "You have to explain why the standard ration isn't enough, what the item will be used for, for how long, and who will keep it."
-
-# game/scenario/2_canon.rpy:879
-translate english 56985ecd:
-
-    # elen reflexion "Même pour un ingrédient un peu original ou un outil tout bête, la dérogation est plus compliquée que la demande."
-    elen reflexion "Even for a slightly unusual ingredient or the simplest tool, the exemption process is more complicated than the request itself."
-
-# game/scenario/2_canon.rpy:881
-translate english 6b02f6a1:
-
-    # noam reflexion "Donc le système prévoit des exceptions que presque personne ne peut obtenir."
-    noam reflexion "So the system allows exceptions that almost no one can actually obtain."
-
-# game/scenario/2_canon.rpy:883
-translate english c23b8540:
-
-    # elen content "Voilà ! Tu comprends vite quand tu n'as pas le formulaire sous les yeux."
-    elen content "Exactly! You catch on fast when the form isn't right in front of you."
-
-# game/scenario/2_canon.rpy:901
-translate english a68987de:
-
-    # noam "Ce que tu disais ce matin… l'arrivée de Kami n'a vraiment rien changé dans ton village ?"
-    noam "What you said this morning... Kami's arrival really didn't change anything in your village?"
-
-# game/scenario/2_canon.rpy:903
-translate english 1d1fcc8f:
-
-    # sael raison "Presque rien. Nous travaillions déjà tous avant elle."
-    sael raison "Almost nothing. We all worked even before she arrived."
-
-# game/scenario/2_canon.rpy:904
-translate english a00c1f46:
-
-    # sael neutre "Les uns cultivent. Les autres réparent, chassent, soignent ou gardent les plus jeunes."
-    sael neutre "Some farm. Others repair things, hunt, heal the sick, or look after the youngest."
-
-# game/scenario/2_canon.rpy:905
-translate english 5836896e:
-
-    # sael sourire "Et quand quelqu'un ne peut plus tenir, le village l'aide. Personne n'est abandonné."
-    sael sourire "And when someone can no longer manage, the village supports them. No one is abandoned."
-
-# game/scenario/2_canon.rpy:907
-translate english 46a932fe:
-
-    # noam reflexion "Ça ressemble à une solidarité totale."
-    noam reflexion "That sounds like complete solidarity."
-
-# game/scenario/2_canon.rpy:909
-translate english b8f92a22:
-
-    # sael determine "Une solidarité exigeante. Chacun donne ce qu'il peut."
-    sael determine "Demanding solidarity. Everyone gives what they can."
-
-# game/scenario/2_canon.rpy:910
-translate english 0b84d742:
-
-    # sael colere "Mais il n'y a pas de place pour les fainéants. Refuser d'aider alors qu'on en est capable, c'est faire porter son poids aux autres."
-    sael colere "But there is no room for idlers. Refusing to help when you are capable means forcing everyone else to carry your weight."
-
-# game/scenario/2_canon.rpy:912
-translate english b2243a45:
-
-    # noam raison "Donc pour toi, travailler donne aussi le droit de recevoir."
-    noam raison "So to you, working also earns you the right to receive."
-
-# game/scenario/2_canon.rpy:914
-translate english aed466ff:
-
-    # sael raison "Le travail prouve surtout qu'on appartient au groupe. La récompense vient après."
-    sael raison "Work mainly proves that you belong to the group. The reward comes afterward."
-
-# game/scenario/2_canon.rpy:927
-translate english af298fe6:
-
-    # think "Derrière la baie vitrée : le vide, immense et calme. Kael est déjà là."
-    think "Beyond the observation window lies the void, vast and still. Kael is already here."
-
-# game/scenario/2_canon.rpy:934
-translate english dbd26527:
-
-    # noam neutre "Kael. Tu sais où on est ? Enfin... précisément."
-    noam neutre "Kael. Do you know where we are? I mean... exactly?"
-
-# game/scenario/2_canon.rpy:936
-translate english ce707b11:
-
-    # kael neutre "Non."
-    kael neutre "No."
-
-# game/scenario/2_canon.rpy:937
-translate english 41b44338:
-
-    # kael reflechit "Si ce n'est que c'est du matériel d'Orbite."
-    kael reflechit "Only that this is Orbite technology."
-
-# game/scenario/2_canon.rpy:939
-translate english 0960e006:
-
-    # noam raison "Donc on est bien proches de chez toi."
-    noam raison "So we really are close to your home."
-
-# game/scenario/2_canon.rpy:941
-translate english 729df692:
-
-    # kael doute "Orbite est immense. Proche ne veut rien dire ici."
-    kael doute "Orbite is enormous. 'Close' means nothing here."
-
-# game/scenario/2_canon.rpy:942
-translate english 4b8a3b7c:
-
-    # kael jaloux "Mais oui. Nous sommes probablement dans mon district."
-    kael jaloux "But yes. We are probably somewhere in my district."
-
-# game/scenario/2_canon.rpy:944
-translate english 35893bd4:
-
-    # noam inquiet "Ça te rassure ?"
-    noam inquiet "Does that reassure you?"
-
-# game/scenario/2_canon.rpy:946
-translate english b83fd51b:
-
-    # kael colere "Non. Ce lieu prouve que tout était prévu."
-    kael colere "No. This place proves that everything was planned."
-
-# game/scenario/2_canon.rpy:948
-translate english 7a7371a8:
-
-    # noam inquiet "Tu crois qu’ils ont prévu l'issue du vote aussi ?"
-    noam inquiet "Do you think they planned the outcome of the vote too?"
-
-# game/scenario/2_canon.rpy:950
-translate english 65c21ab1:
-
-    # kael mefiant "Le texte, peut-être pas. Nos réactions, oui."
-    kael mefiant "Maybe not the wording. But our reactions? Yes."
-
-# game/scenario/2_canon.rpy:952
-translate english 8d0ce5a4:
-
-    # noam raison "Il me semble qu’on n’est pas encore divisés."
-    noam raison "It doesn't seem like we're divided yet."
-
-# game/scenario/2_canon.rpy:954
-translate english 333c26bc:
-
-    # kael colere "Nous le sommes. Sinon, on aurait tous discuté hier avant de déposer nos amendements."
-    kael colere "We are. Otherwise, we would all have discussed our amendments before submitting them yesterday."
-
-# game/scenario/2_canon.rpy:967
-translate english cbf48d2d:
-
-    # kami "Petite annonce, l'un d'entre vous m'a demandé l'heure du vote demain."
-    kami "A little announcement: one of you asked me what time tomorrow's vote will take place."
-
-# game/scenario/2_canon.rpy:968
-translate english e983102a:
-
-    # kami "Le vote aura lieu demain à quatorze heures. Soyez ponctuels."
-    kami "The vote will take place tomorrow at two p.m. Be punctual."
-
-# game/scenario/2_canon.rpy:971
-translate english d52772d0:
-
-    # kami "Profitez bien de votre douce nuit de réflexion."
-    kami "Enjoy your lovely night of reflection."
-
-# game/scenario/2_canon.rpy:985
-translate english 9416dfc9:
-
-    # noam inquiet "Quatorze heures. On y sera vite."
-    noam inquiet "Two p.m. That'll be here before we know it."
-
-# game/scenario/2_canon.rpy:987
-translate english 33b6c5bd:
-
-    # kael mefiant "C’est clair."
-    kael mefiant "Definitely."
-
-# game/scenario/2_canon.rpy:989
-translate english 59562475:
-
-    # noam inquiet "Tu penses qu'on peut réussir à valider ça ?"
-    noam inquiet "Do you think we can actually get this passed?"
-
-# game/scenario/2_canon.rpy:991
-translate english 9351edd3:
-
-    # kael raison "Personne n'est ouvertement contre. Donc je ne sais pas."
-    kael raison "No one is openly against it. So I don't know."
-
-# game/scenario/2_canon.rpy:992
-translate english 082e6569:
-
-    # kael inquiet "Moi-même, je ne sais pas quoi faire..."
-    kael inquiet "I don't even know what I should do..."
-
-# game/scenario/2_canon.rpy:994
-translate english 52dc1a11:
-
-    # noam reflexion "Pourquoi ça ? Chez toi, sur Orbite, comment vous gérez les approvisionnements ?"
-    noam reflexion "Why not? How do you handle supplies back in Orbite?"
-
-# game/scenario/2_canon.rpy:996
-translate english f4b3b1b6:
-
-    # kael doute "On reçoit suffisamment de stocks pour assurer les rations quotidiennes. C'est un peu comme ici, on a une dizaine de jours d'attente entre chaque livraison."
-    kael doute "We receive enough stock to cover our daily rations. It's a little like here: there are about ten days between deliveries."
-
-# game/scenario/2_canon.rpy:997
-translate english 4ee3e25c:
-
-    # kael sourire "Puis on a quelques serres qui produisent quelques aliments, mais on dépend beaucoup de l'extérieur."
-    kael sourire "We also have a few greenhouses that produce some food, but we depend heavily on outside supplies."
-
-# game/scenario/2_canon.rpy:999
-translate english 23a27399:
-
-    # noam reflexion "Comme partout, alors. Enfin, je crois."
-    noam reflexion "Like everywhere else, then. I think."
-
-# game/scenario/2_canon.rpy:1003
-translate english ab0aebe6:
-
-    # noam neutre "Le commerce pourrait améliorer ça. Des magasins, du libre accès... peut-être."
-    noam neutre "Trade could improve that. Stores, open access... maybe."
-
-# game/scenario/2_canon.rpy:1005
-translate english f1822acb:
-
-    # kael raison "Peut-être, mais-"
-    kael raison "Maybe, but—"
-
-# game/scenario/2_canon.rpy:1006
-translate english a197b22e:
-
-    # kael doute "Chaque commandement supplémentaire augmente le risque d'un tir."
-    kael doute "Every additional Commandment increases the risk of a shot being fired."
-
-# game/scenario/2_canon.rpy:1008
-translate english 59a96b56:
-
-    # noam neutre "Il suffit de respecter les règles, non ? Enfin... en théorie."
-    noam neutre "You just have to follow the rules, right? I mean... in theory."
-
-# game/scenario/2_canon.rpy:1010
-translate english 613c2af9:
-
-    # kael colere "Pas sur Orbite. On vit dans des modules pressurisés."
-    kael colere "Not in Orbite. We live in pressurized modules."
-
-# game/scenario/2_canon.rpy:1011
-translate english 24e17d16:
-
-    # kael inquiet "Si une personne commet une infraction, le laser l'élimine, et il perce la coque du vaisseau."
-    kael inquiet "If someone breaks a rule, the laser kills them and punches a hole through the ship's hull."
-
-# game/scenario/2_canon.rpy:1012
-translate english c377e903:
-
-    # kael inquiet "Tout le module perd son oxygène."
-    kael inquiet "The entire module loses its oxygen."
-
-# game/scenario/2_canon.rpy:1014
-translate english 5668a0e5:
-
-    # noam triste "Hein ?! Comment vous faites alors ?!"
-    noam triste "What?! Then how do you survive?!"
-
-# game/scenario/2_canon.rpy:1016
-translate english f5a50d8a:
-
-    # kael inquiet "La justice n'entre pas dans le calcul. Nous avons des masques à oxygène partout. Ils ne sauvent pas tout le monde."
-    kael inquiet "Justice doesn't factor into it. We keep oxygen masks everywhere. They don't save everyone."
-
-# game/scenario/2_canon.rpy:1020
-translate english 08fb07eb:
-
-    # kael triste "Excuse-moi. J'ai besoin de vérifier quelque chose."
-    kael triste "Excuse me. I need to check something."
-
-# game/scenario/2_canon.rpy:1024
-translate english 0b78d83c:
-
-    # think "Je reste face au vide et compte mes respirations."
-    think "I stay facing the void and count my breaths."
+    # noam hesitation "Je dérange une séance de torture ou je peux entrer ?"
+    noam hesitation ""
 
 # game/scenario/2_canon.rpy:1025
-translate english 14dd0a8c:
+translate english 0ac844d4:
 
-    # think "Juliette chantait faux pour chasser les cauchemars. Là, même ses chansons niaises me manquent."
-    think "Juliette used to sing off-key to chase away nightmares. Right now, I even miss her silly songs."
+    # iris taquin "Tu dérangeras quand tu te seras blessé en essayant de nous impressionner. Pour l'instant, entre."
+    iris taquin ""
 
-# game/scenario/2_canon.rpy:1038
-translate english 204ea618:
+# game/scenario/2_canon.rpy:1027
+translate english ed939e1c:
 
-    # think "Le bruit régulier des machines couvre presque les pensées. Iris enchaîne les répétitions ; Elias, lui, les compte."
-    think "The steady hum of the machines almost drowns out my thoughts. Iris powers through her reps while Elias counts them."
+    # elias ecoute "Oh ! Tu tombes très bien, justement."
+    elias ecoute ""
 
-# game/scenario/2_canon.rpy:1045
-translate english 2b406f2a:
+# game/scenario/2_canon.rpy:1028
+translate english 4103751c:
 
-    # iris determine "Encore. Tant que mes muscles brûlent, mon cerveau ferme enfin sa gueule."
-    iris determine "Again. As long as my muscles are burning, my brain finally shuts the fuck up."
+    # elias joie "Tu veux essayer ? Allez, je te montre ! Promis, je commence facile."
+    elias joie ""
 
-# game/scenario/2_canon.rpy:1047
-translate english e674aad4:
+# game/scenario/2_canon.rpy:1030
+translate english f86a8733:
 
-    # elias ecoute "Respire. Sinon tu vas te fatiguer pour rien."
-    elias ecoute "Breathe. Otherwise, you're just tiring yourself out for nothing."
+    # noam surpris "Attends, j'ai dit ça, moi ?"
+    noam surpris ""
 
-# game/scenario/2_canon.rpy:1049
-translate english 4afd2437_1:
+# game/scenario/2_canon.rpy:1032
+translate english 9342f5bb:
 
-    # think "Je m'approche."
-    think "I walk over."
+    # iris determine "Alors arrête de nous regarder comme une attraction touristique et choisis un banc."
+    iris determine ""
 
-# game/scenario/2_canon.rpy:1057
-translate english 5eaa20e5:
+# game/scenario/2_canon.rpy:1035
+translate english 67c13c04:
 
-    # noam hesitation "Je dérange ?"
-    noam hesitation "Am I interrupting?"
+    # elias joie "Celui-là ! Assieds-toi. On va commencer avec quelque chose de simple. Enfin... simple pour commencer."
+    elias joie ""
 
-# game/scenario/2_canon.rpy:1059
-translate english b68d4578:
-
-    # iris taquin "Pas tant que tu ne prends pas ma place et que tu ne te blesses pas de façon stupide. J'ai déjà assez de travail."
-    iris taquin "Not unless you take my spot or hurt yourself doing something stupid. I already have enough work."
-
-# game/scenario/2_canon.rpy:1061
-translate english 8694d6ea:
-
-    # elias ecoute "Non. Tu tombes bien."
-    elias ecoute "No. Good timing."
-
-# game/scenario/2_canon.rpy:1062
-translate english 7d93fe9c:
-
-    # elias joie "Tu veux apprendre ? J'peux te montrer."
-    elias joie "You wanna learn? I can show you."
-
-# game/scenario/2_canon.rpy:1064
-translate english e824027b:
-
-    # noam surpris "Euh… Je crois ?"
-    noam surpris "Uh... I think so?"
-
-# game/scenario/2_canon.rpy:1066
-translate english 719bdb19:
-
-    # iris determine "Alors bouge au lieu de me mater. Il y a des bancs libres."
-    iris determine "Then move instead of staring at me. There are open benches."
-
-# game/scenario/2_canon.rpy:1068
-translate english cde50cf2:
-
-    # elias "Celui-là. Assieds-toi."
-    elias "That one. Sit down."
-
-# game/scenario/2_canon.rpy:1069
-translate english 19339d8a:
-
-    # elias joie "On commence simple."
-    elias joie "We'll start simple."
-
-# game/scenario/2_canon.rpy:1071
+# game/scenario/2_canon.rpy:1039
 translate english afaa58b1:
 
     # think "Le métal est froid sous mon dos."
-    think "The metal is cold against my back."
+    think ""
 
-# game/scenario/2_canon.rpy:1073
-translate english 057ed4e2:
+# game/scenario/2_canon.rpy:1041
+translate english e379a045:
 
-    # elias raison "Stop. Ton dos. Expire en poussant, inspire en descendant."
-    elias raison "Stop. Your back. Breathe out as you push, in as you lower it."
+    # elias raison "Stop ! Si tu cambres comme ça, demain tu me demanderas de réparer ta colonne vertébrale. Respire et pousse doucement."
+    elias raison ""
 
-# game/scenario/2_canon.rpy:1074
-translate english 64adb7c1:
+# game/scenario/2_canon.rpy:1043
+translate english 19056885:
 
-    # elias detendu "Tu bloques, t'es mort à la troisième rep. Enfin pas mort, mais c'est chaud."
-    elias detendu "Hold your breath and you'll be dead by the third rep. Not literally dead, but it'll be rough."
+    # iris taquin "Du développé couché pour sa première séance ? Excellent. Elias, t'es sûr que tu veux pas directement lui faire soulever le gymnase ?"
+    iris taquin ""
 
-# game/scenario/2_canon.rpy:1076
-translate english a6a6f94e:
+# game/scenario/2_canon.rpy:1045
+translate english fed56cf1:
 
-    # iris taquin "Tu lui fais commencer par du développé couché dès la première séance ? Excellent. Le spectacle sera amusant !"
-    iris taquin "You're starting him on the bench press for his first workout? Excellent. This should be entertaining!"
-
-# game/scenario/2_canon.rpy:1078
-translate english 1e18171b:
-
-    # noam inquiet "Je tremble déjà rien que d'y penser."
-    noam inquiet "I'm already shaking just thinking about it."
-
-# game/scenario/2_canon.rpy:1080
-translate english 03229d3d:
-
-    # elias ecoute "C'est pas si difficile. Ne lutte pas. Accompagne le mouvement."
-    elias ecoute "It's not that hard. Don't fight it. Move with it."
-
-# game/scenario/2_canon.rpy:1082
-translate english 1f66ba9a:
-
-    # think "Je soulève. Ouh ! C'est beaucoup plus lourd que prévu."
-    think "I lift the bar. Oof! It's a lot heavier than I expected."
-
-# game/scenario/2_canon.rpy:1084
-translate english 2ff68338:
-
-    # elias ecoute "Pas comme ça. Va moins vite. Contrôle la descente."
-    elias ecoute "Not like that. Slow down. Control it on the way down."
-
-# game/scenario/2_canon.rpy:1086
-translate english d79a322b:
-
-    # think "Je recommence. Oh putain ça brûle."
-    think "I try again. Fuck, that burns."
-
-# game/scenario/2_canon.rpy:1088
-translate english e1a5fa86_1:
-
-    # iris fatigue "Voilà."
-    iris fatigue "There."
-
-# game/scenario/2_canon.rpy:1090
-translate english 0fcc01e9:
-
-    # elias ecoute "Encore deux séries. Après tu t’arrêtes."
-    elias ecoute "Two more sets. Then you stop."
-
-# game/scenario/2_canon.rpy:1092
-translate english b21b7773:
-
-    # tuto "Durant vos temps libres, il sera possible de faire certaines actions qui augmenteront vos statistiques personnelles."
-    tuto "During your free time, certain activities can increase your personal stats."
-
-# game/scenario/2_canon.rpy:1093
-translate english 8258b9b7:
-
-    # tuto "Faire du sport est l'une d'entre elles."
-    tuto "Working out is one of them."
-
-# game/scenario/2_canon.rpy:1094
-translate english d4637b54:
-
-    # tuto "En faisant du sport, vous lancerez un minijeu qui, s’il est réussi, aura une chance d'augmenter votre statistique Physique."
-    tuto "Working out launches a minigame. If you succeed, you will have a chance to increase your Physical stat."
-
-# game/scenario/2_canon.rpy:1095
-translate english b9999dd5:
-
-    # tuto "Certaines actions ou certains choix seront bloqués ou débloqués selon ces statistiques secondaires."
-    tuto "Certain actions or choices will be locked or unlocked depending on these secondary stats."
-
-# game/scenario/2_canon.rpy:1096
-translate english 9b431b42:
-
-    # tuto "De plus, pratiquer ce genre d'activité permet parfois de charger des évènements, seuls ou avec d'autres personnages."
-    tuto "These activities may also trigger events, either alone or with other characters."
-
-# game/scenario/2_canon.rpy:1098
-translate english c2db9d4e:
-
-    # noam reflexion "Un… Deux… Allez Noam !"
-    noam reflexion "One... Two... Come on, Noam!"
-
-# game/scenario/2_canon.rpy:1103
-translate english db7aa516:
-
-    # think "Je repose et récupère l'usage de mes poumons."
-    think "I put the bar down and recover the use of my lungs."
-
-# game/scenario/2_canon.rpy:1108
-translate english 2f0fcb8b:
-
-    # elias joie "Tu sens tes muscles ? C'est ça qu'on aime. La sensation de toujours faire mieux ! Mais le sport, ça se perd vite, alors refais-en souvent !"
-    elias joie "You feel those muscles? That's what we like. Always pushing a little further! But you lose progress fast, so make sure you work out regularly!"
-
-# game/scenario/2_canon.rpy:1109
-translate english e29008aa:
-
-    # elias raison "Tu viens souvent. Force, endurance, concentration. Le corps comprend le concret."
-    elias raison "Come here often. Strength, endurance, focus. The body understands concrete things."
-
-# game/scenario/2_canon.rpy:1111
-translate english 8d11c3e0:
-
-    # iris determine "Et parfois, c'est juste pour ne pas rentrer et tout casser."
-    iris determine "And sometimes, it's just a way to keep yourself from going back and smashing everything."
-
-# game/scenario/2_canon.rpy:1112
-translate english 62fbccd4:
-
-    # iris taquin "La fonte, ça coûte moins cher qu'un psy et pose moins de questions idiotes."
-    iris taquin "Weightlifting is cheaper than therapy and asks fewer stupid questions."
-
-# game/scenario/2_canon.rpy:1116
-translate english fef1ba61:
-
-    # noam reflexion "Donc… Si je ne fais rien…"
-    noam reflexion "So... if I don't do anything..."
-
-# game/scenario/2_canon.rpy:1118
-translate english cc9793f5:
-
-    # elias neutre "Tu stagnes. Et plus tard, ton corps te le fait payer."
-    elias neutre "You stagnate. And sooner or later, your body makes you pay for it."
-
-# game/scenario/2_canon.rpy:1120
-translate english c668b0b1:
-
-    # think "Mes mains tremblent encore."
-    think "My hands are still shaking."
-
-# game/scenario/2_canon.rpy:1122
-translate english fdf133e4:
-
-    # noam neutre "Je reviendrai."
-    noam neutre "I'll come back."
-
-# game/scenario/2_canon.rpy:1124
-translate english 0f610749:
-
-    # iris sourire "Bonne idée."
-    iris sourire "Good idea."
-
-# game/scenario/2_canon.rpy:1126
-translate english ef30f1dc:
-
-    # elias ecoute "Je serai là."
-    elias ecoute "I'll be here."
-
-# game/scenario/2_canon.rpy:1127
-translate english f11f764b:
-
-    # elias raison "Mais la prochaine fois, on commence sans que tu trembles avant même de toucher la barre, hein ?"
-    elias raison "But next time, we start without you shaking before you've even touched the bar, all right?"
-
-# game/scenario/2_canon.rpy:1131
-translate english 85f22575:
-
-    # think "Je quitte la salle. Les machines continuent, régulières et implacables."
-    think "I leave the room. The machines keep moving, steady and relentless."
-
-# game/scenario/2_canon.rpy:1134
-translate english f679d9d2:
-
-    # think "L'heure tourne. Mon estomac me ramène à la cafétéria."
-    think "Time passes. My stomach draws me back to the cafeteria."
-
-# game/scenario/2_canon.rpy:1154
-translate english a02a7ccc:
-
-    # think "Lorsque j'arrive à la cafétéria, Nyra est en pleine discussion sur sa vie à Orbite."
-    think "When I reach the cafeteria, Nyra is in the middle of talking about life in Orbite."
-
-# game/scenario/2_canon.rpy:1156
-translate english 23b475c8:
-
-    # nyra sourire "À Orbite, on mangeait en décalé. Quel rythme vous aviez, à [codex_dialogue_link('harmonie', 'Harmonie')] ?"
-    nyra sourire "In Orbite, we ate in shifts. What kind of schedule did you have in [codex_dialogue_link('harmonie', 'Harmony')]?"
-
-# game/scenario/2_canon.rpy:1157
-translate english aad9c768:
-
-    # nyra sourire "Là-haut, le silence faisait partie du travail. Ici, j'ai l'impression qu'il faut le mériter."
-    nyra sourire "Up there, silence was part of the job. Here, it feels like something you have to earn."
-
-# game/scenario/2_canon.rpy:1159
-translate english aa20151d:
-
-    # noam hesitation "Tu regrettes ?"
-    noam hesitation "Do you miss it?"
-
-# game/scenario/2_canon.rpy:1161
-translate english ef5bb3ff:
-
-    # kael neutre "La routine me manque. Pas l'endroit."
-    kael neutre "I miss the routine. Not the place."
-
-# game/scenario/2_canon.rpy:1162
-translate english 74a0d262:
-
-    # kael neutre "Disons que c'est plus mes proches qui me manquent."
-    kael neutre "Let's just say it's my loved ones I miss."
-
-# game/scenario/2_canon.rpy:1164
-translate english 50b07330:
-
-    # elen taquin "Orbite, c'était comment ? On entend vraiiiment n'importe quoi dessus !"
-    elen taquin "What was Orbite like? You hear all kiiinds of crazy stuff about it!"
-
-# game/scenario/2_canon.rpy:1165
-translate english 6643bd26:
-
-    # elen content "Vous dormez en flottant ? Et les repas, ils se baladent ? Imagine une soupe en apesanteur !"
-    elen content "Do you sleep while floating? Do your meals drift around? Imagine soup in zero gravity!"
-
-# game/scenario/2_canon.rpy:1167
-translate english 89d46270:
-
-    # kael neutre "On flotte dans certaines sections. La vaisselle reste attachée."
-    kael neutre "We float in certain sections. The dishes are secured."
-
-# game/scenario/2_canon.rpy:1169
-translate english 010dc0c7:
-
-    # tomas hesitation "Et… euh… vous aviez aussi des médiateurs, chez vous ?"
-    tomas hesitation "And... um... did you have mediators where you lived too?"
-
-# game/scenario/2_canon.rpy:1170
-translate english a048128d:
-
-    # tomas inquiet "Des… assemblées, ou un truc comme ça ? C-Comment vous faisiez pour prendre les décisions ?"
-    tomas inquiet "Assemblies, or something like that? H-How did you make decisions?"
-
-# game/scenario/2_canon.rpy:1172
-translate english 065bf823:
-
-    # kael calme "Il n'y a pas vraiment de décisions à prendre. On a des protocoles, on les respecte. Sinon on meurt."
-    kael calme "There aren't really any decisions to make. We have protocols. We follow them, or we die."
-
-# game/scenario/2_canon.rpy:1174
-translate english 8bbd364c:
-
-    # tomas inquiet "Et si on fait une erreur ...?"
-    tomas inquiet "And if someone makes a mistake...?"
-
-# game/scenario/2_canon.rpy:1176
-translate english 9665a06d:
-
-    # kael triste "Une erreur sur Orbite tue. Alors on évite d'en faire au maximum."
-    kael triste "A mistake in Orbite can kill. So we do everything we can not to make one."
-
-# game/scenario/2_canon.rpy:1178
-translate english 4eeb2a6b:
-
-    # elen triste "Je me demande si nos familles nous regardent en ce—"
-    elen triste "I wonder if our families are watching us ri—"
-
-# game/scenario/2_canon.rpy:1179
-translate english 589c413e:
-
-    # elen surpris "Oh ! Vous avez goûté la purée ? Elle a un goût différent ce soir, non ? Plus salé, ou moins jaune, ou—"
-    elen surpris "Oh! Have you tried the mashed potatoes? They taste different tonight, don't they? Saltier, or less yellow, or—"
-
-# game/scenario/2_canon.rpy:1181
-translate english 93d43b1c:
-
-    # kael reflechit "On ne vote pas uniquement pour eux. Mais quand même..."
-    kael reflechit "We're not voting only for them. But still..."
-
-# game/scenario/2_canon.rpy:1183
-translate english 25834049:
-
-    # elen triste "Je déteste ça."
-    elen triste "I hate this."
-
-# game/scenario/2_canon.rpy:1184
-translate english 4168e562:
-
-    # elen surpris "Enfin, c'est peut-être la purée. Vous trouvez pas qu'elle est bizarre ?"
-    elen surpris "Though maybe it's the mashed potatoes. Don't you think they taste weird?"
-
-# game/scenario/2_canon.rpy:1186
-translate english f64fdf8c:
-
-    # think "D'autres se joignent à nous. Questions, souvenirs, comparaisons puis la fatigue finit par dissoudre le débat."
-    think "Others join us. Questions, memories, comparisons—until exhaustion finally dissolves the conversation."
-
-# game/scenario/2_canon.rpy:1199
-translate english 1bec2a01:
-
-    # think "Je passe par les douches."
-    think "I stop by the showers."
-
-# game/scenario/2_canon.rpy:1203
-translate english bbff808e:
-
-    # think "L'eau chaude efface le bruit de mes pensées."
-    think "The hot water washes away the noise in my head."
-
-# game/scenario/2_canon.rpy:1208
-translate english 6d3925b6:
-
-    # think "Je me sèche et tombe sur le lit."
-    think "I dry off and collapse onto the bed."
-
-# game/scenario/2_canon.rpy:1211
-translate english ede43c13:
-
-    # think "Demain sera dense. À quatorze heures, on saura si changer les choses est réellement possible."
-    think "Tomorrow will be intense. At two p.m., we'll find out whether changing things is actually possible."
-
-# game/scenario/2_canon.rpy:1215
-translate english 7332f2ed:
-
-    # think "Je ferme les yeux."
-    think "I close my eyes."
-
-# game/scenario/2_canon.rpy:1216
-translate english beb9f618:
-
-    # think "Et j’essaie de dormir."
-    think "And I try to sleep."
-
-# game/scenario/2_canon.rpy:1632
-translate english day2_collect_vote_argument_2e604055:
-
-    # "Note ajoutée au Prochain vote."
-    "Note added to the upcoming vote."
-
-translate english strings:
-
-    # game/scenario/2_canon.rpy:156
-    old "Choisir où se placer."
-    new "Choose where to sit."
-
-    # game/scenario/2_canon.rpy:156
-    old "Je m'assois près d'une table encore libre."
-    new "I sit at an empty table."
-
-    # game/scenario/2_canon.rpy:156
-    old "Rester près du buffet."
-    new "Stay near the buffet."
-
-    # game/scenario/2_canon.rpy:156
-    old "Me tenir près de l'entrée."
-    new "Stand near the entrance."
-
-# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/2_canon.rpy:159
-translate english 79e4878b:
-
-    # think "Je prends un plateau et m'installe sans faire de bruit. La discussion a déjà commencé."
-    think "I grab a tray and sit down quietly. The conversation's already underway."
-
-# game/scenario/2_canon.rpy:187
-translate english a97953cf:
-
-    # elen joie "On peut peut-être arranger les choses ! Et franchement, vous avez goûté ce qu'ils servent ici ?"
-    elen joie ""
-
-# game/scenario/2_canon.rpy:202
-translate english c07e0857:
-
-    # sael raison "Elias a raison. Mangez tant que vous pouvez."
-    sael raison ""
-
-# game/scenario/2_canon.rpy:203
-translate english 5c40ec8e:
-
-    # sael mefiant "On ne sait pas ce qui nous attend après."
-    sael mefiant ""
-
-# game/scenario/2_canon.rpy:355
-translate english cc01484c:
-
-    # nyra taquin "Le commerce ? Ça pourrait changer pas mal de choses, quand même."
-    nyra taquin ""
-
-# game/scenario/2_canon.rpy:412
-translate english 7685b53f:
-
-    # tomas hesitation "A-Attendez... On pourrait vraiment recommencer à acheter des choses ? Comme avant ?"
-    tomas hesitation ""
-
-# game/scenario/2_canon.rpy:440
-translate english d335cb2b:
-
-    # mara colere "Les riches se servent et les autres ramassent ce qui reste. Vous avez déjà oublié ?"
-    mara colere ""
-
-# game/scenario/2_canon.rpy:497
-translate english 6f95213e:
-
-    # elias taquin "Bah, c'est pas trop compliqué à comprendre !"
-    elias taquin ""
-
-# game/scenario/2_canon.rpy:498
-translate english 43e120a0:
-
-    # elias ecoute "La télé dans les couloirs elle redit aussi ce que Kami dit. C'est chaud de faire genre t'as deviné."
-    elias ecoute ""
-
-# game/scenario/2_canon.rpy:523
-translate english 72165dbd:
-
-    # kael neutre "Kami peut encore modifier la façon dont c'est écrit."
-    kael neutre ""
-
-# game/scenario/2_canon.rpy:525
-translate english e828ef57:
-
-    # noam inquiet "Attends, elle peut changer le texte ?"
+    # noam inquiet "J'ai encore rien fait et mes bras veulent déjà rentrer se coucher."
     noam inquiet ""
 
-# game/scenario/2_canon.rpy:526
-translate english e4b4d755:
+# game/scenario/2_canon.rpy:1047
+translate english 73c0c4cf:
 
-    # noam reflechit "Et demain on devra voter sur sa version ?"
-    noam reflechit ""
-
-# game/scenario/2_canon.rpy:533
-translate english a1ecfbb0:
-
-    # kael inquiet "Ça dépend surtout de ce qu'elle va écrire. Un mot peut tout changer."
-    kael inquiet ""
-
-# game/scenario/2_canon.rpy:540
-translate english d115cb52:
-
-    # mara triste "Si on remet le commerce, on remet l'argent avec. Forcément."
-    mara triste ""
-
-# game/scenario/2_canon.rpy:541
-translate english 7bd504a6:
-
-    # mara peur "Et les gens qui ont déjà tout auront encore une longueur d'avance."
-    mara peur ""
-
-# game/scenario/2_canon.rpy:564
-translate english 74a5f2c8:
-
-    # elias reflechit "Bah ouais ! Avant, quand il me manquait une pièce, j'allais l'acheter."
-    elias reflechit ""
-
-# game/scenario/2_canon.rpy:565
-translate english 04d2494f:
-
-    # elias colere "Maintenant, faut remplir trois formulaires et attendre qu'un type décide si j'en ai vraiment besoin. C'est complètement con !"
-    elias colere ""
-
-# game/scenario/2_canon.rpy:567
-translate english 968aa97f:
-
-    # nyra taquin "Et vous, qu'est-ce qui vous ferait vraiment peur si les échanges reprenaient ?"
-    nyra taquin ""
-
-# game/scenario/2_canon.rpy:570
-translate english bc232fcc:
-
-    # iris colere "Là, on sait même pas ce qu'on vote ! On pourrait avoir le texte exact, déjà ?"
-    iris colere ""
-
-# game/scenario/2_canon.rpy:580
-translate english 7c2bc981:
-
-    # kael reflechit "Faudra trancher demain. Qu'on le veuille ou non."
-    kael reflechit ""
-
-# game/scenario/2_canon.rpy:592
-translate english 030be399:
-
-    # sael raison "Ce serait bien qu'on s'entende. Mais on n'a pas encore le vrai texte."
-    sael raison ""
-
-# game/scenario/2_canon.rpy:599
-translate english 4f2ab249:
-
-    # tomas hesitation "On pourrait déjà faire venir des médicaments. Ou des pièces pour réparer les machines..."
-    tomas hesitation ""
-
-# game/scenario/2_canon.rpy:607
-translate english 1d1c7fc2:
-
-    # mara reflechit "Et qui empêchera que tout parte à Nexus ? Les autres, on leur laissera quoi ?"
-    mara reflechit ""
-
-# game/scenario/2_canon.rpy:617
-translate english 5ca6098a:
-
-    # nyra taquin "On se pose deux minutes ? Qu'est-ce qu'on sait, au juste ?"
-    nyra taquin ""
-
-# game/scenario/2_canon.rpy:618
-translate english 0fc19653:
-
-    # nyra raison "Dites-moi ce qui vous inquiète chez vous. On verra ensuite."
-    nyra raison ""
-
-# game/scenario/2_canon.rpy:663
-translate english c59b996e:
-
-    # sael sourire "Chez nous, les habitudes ont peu changé depuis l'arrivée de Kami."
-    sael sourire ""
-
-# game/scenario/2_canon.rpy:675
-translate english 3ed84cf7:
-
-    # sael sourire "On cultive toujours nos champs. Et depuis Kami, les attaques ont cessé."
-    sael sourire ""
-
-# game/scenario/2_canon.rpy:676
-translate english bcc9bfb3:
-
-    # sael reflechit "Avant, on craignait les groupes armés. Depuis Kami, ils ne viennent plus. Pour moi, ça compte."
-    sael reflechit ""
-
-# game/scenario/2_canon.rpy:678
-translate english 20872450:
-
-    # elias sourire "Ah ouais... C'est quand même un sacré bordel, votre histoire."
-    elias sourire ""
-
-# game/scenario/2_canon.rpy:777
-translate english 34320389:
-
-    # elias ecoute "Tu devrais parler avec nous. Si tu veux. Faut pas rester seule ici."
+    # elias ecoute "Concentre-toi sur la barre. Et surtout, ne la lâche pas. Je tiens à garder mes doigts."
     elias ecoute ""
 
-# game/scenario/2_canon.rpy:787
-translate english 76c588f6:
+# game/scenario/2_canon.rpy:1052
+translate english f59dd694:
 
-    # elias neutre "Et ça va, tu as trouvé ça reposant ?"
-    elias neutre ""
+    # think "Je pousse. La barre monte de quelques centimètres."
+    think ""
 
-# game/scenario/2_canon.rpy:791
-translate english fe360e9d:
+# game/scenario/2_canon.rpy:1054
+translate english 09f10a91:
 
-    # elias ecoute "Non. Mais il va bien falloir survivre."
+    # elias ecoute "Moins vite ! Pas besoin de battre un record. On essaie juste de survivre à une série."
     elias ecoute ""
 
-# game/scenario/2_canon.rpy:805
-translate english 1e520ffb:
+# game/scenario/2_canon.rpy:1057
+translate english d473daca:
 
-    # elias ecoute "On va CLAIREMENT avoir besoin de toi pour le débat."
-    elias ecoute ""
+    # think "Je recommence. Mes bras tremblent déjà."
+    think ""
 
-# game/scenario/2_canon.rpy:827
-translate english b5a093b6:
+# game/scenario/2_canon.rpy:1060
+translate english e1a5fa86:
 
-    # elias fatigue "T'es pas obligée de parler à la réunion. Mais... On s'en sortirait mieux si tu nous aidais."
-    elias fatigue ""
+    # iris fatigue "Voilà."
+    iris fatigue ""
 
-# game/scenario/2_canon.rpy:915
-translate english 6ca3c52d:
+# game/scenario/2_canon.rpy:1062
+translate english 10f9ffdb:
 
-    # sael raison "Chez nous, tout le monde aide. On ne se demande pas combien ça rapporte."
-    sael raison ""
-
-# game/scenario/2_canon.rpy:1007
-translate english 20bebaf4:
-
-    # kael doute "Plus il y a de règles, plus quelqu'un risque de se faire tirer dessus."
-    kael doute ""
-
-# game/scenario/2_canon.rpy:1017
-translate english 50015bc7:
-
-    # kael inquiet "On a des masques partout. Mais quand la coque est percée, on n'a pas toujours le temps de les attraper."
-    kael inquiet ""
-
-# game/scenario/2_canon.rpy:1049
-translate english 6b84803d:
-
-    # elias ecoute "Attends. Respire. Sinon tu vas te fatiguer pour rien."
+    # elias ecoute "Encore deux séries et tu auras mérité une vraie pause !"
     elias ecoute ""
 
 # game/scenario/2_canon.rpy:1064
-translate english 47e03fab:
+translate english bfa8e659:
 
-    # elias joie "Tu veux apprendre ? Ouais ! J'peux te montrer."
-    elias joie ""
-
-# game/scenario/2_canon.rpy:1070
-translate english debf26a0:
-
-    # elias joie "Celui-là. Regarde, assieds-toi. On va faire un truc simple pour le début."
-    elias joie ""
-
-# game/scenario/2_canon.rpy:1074
-translate english 511f2f8f:
-
-    # elias raison "Stop, tu vas te bousiller le dos ! Souffle quand tu pousses. Voilà, doucement."
-    elias raison ""
-
-# game/scenario/2_canon.rpy:1080
-translate english 46e456a2:
-
-    # elias ecoute "Regarde. Vas-y doucement et laisse pas tomber la barre."
+    # elias ecoute "Allez ! Encore deux répétitions, et je te laisse respirer. Je suis là si tu flanches."
     elias ecoute ""
 
-# game/scenario/2_canon.rpy:1084
-translate english f5daf8d5:
+# game/scenario/2_canon.rpy:1066
+translate english f82755db:
 
-    # elias ecoute "Pas comme ça. Va moins vite. Descends pas trop vite."
-    elias ecoute ""
+    # noam inquiet "Tu m'avais promis une initiation ! Pas une tentative de meurtre !"
+    noam inquiet ""
 
-# game/scenario/2_canon.rpy:1090
-translate english 4994e34a:
+# game/scenario/2_canon.rpy:1067
+translate english b373b65e:
 
-    # elias ecoute "Encore deux séries. Après tu peux t'arrêter."
-    elias ecoute ""
-
-# game/scenario/2_canon.rpy:1109
-translate english 7a57a93b:
-
-    # elias raison "Si tu reviens de temps en temps, tu verras, ça ira mieux."
-    elias raison ""
-
-# game/scenario/2_canon.rpy:1112
-translate english ee4effe4:
-
-    # iris taquin "La fonte, ça coûte moins cher qu'un psy et ça pose moins de questions idiotes."
+    # iris taquin "Oh, le pauvre. Je peux te chercher les haltères roses, si tu veux. Il y a des petits cœurs dessus."
     iris taquin ""
 
-# game/scenario/2_canon.rpy:1118
-translate english 37c060b4:
+# game/scenario/2_canon.rpy:1069
+translate english d9c9ab0c:
 
-    # elias neutre "Tu vas stagner. Et plus tard, ton corps te le fait payer."
-    elias neutre ""
+    # elias gene "Ils sont pas là pour décorer, les petits haltères..."
+    elias gene ""
+
+# game/scenario/2_canon.rpy:1070
+translate english 51ef3a12:
+
+    # iris blase "Je sais. C'était une plaisanterie."
+    iris blase ""
+
+# game/scenario/2_canon.rpy:1071
+translate english b871ae0d:
+
+    # noam inquiet "Merci, Elias. Je commençais à croire que tu étais de son côté."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1072
+translate english 7fc7594c:
+
+    # elias sourire "Je suis du côté de ta colonne vertébrale."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:1074
+translate english f0ff3a9a:
+
+    # noam reflexion "Un... deux... Je refuse de me faire humilier par un morceau de fer !"
+    noam reflexion ""
+
+# game/scenario/2_canon.rpy:1083
+translate english d95da5bb:
+
+    # think "Je repose la barre. Il me faut quelques secondes pour retrouver l'existence de mes bras... et de mes poumons."
+    think ""
+
+# game/scenario/2_canon.rpy:1093
+translate english 3400e868:
+
+    # elias joie "Ah ouais, Noam ! Je pensais pas que t'en ferais autant."
+    elias joie ""
+
+# game/scenario/2_canon.rpy:1095
+translate english a3691f4a:
+
+    # iris surpris "Attends, t'en avais déjà fait avant ?"
+    iris surpris ""
+
+# game/scenario/2_canon.rpy:1096
+translate english 758dca2a:
+
+    # noam sourire "Pas avec quelqu'un qui me crie dessus toutes les dix secondes."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:1097
+translate english 3bba1c20:
+
+    # iris sourire "Bon, c'était pas mal. Mais repose-toi avant de vouloir recommencer."
+    iris sourire ""
+
+# game/scenario/2_canon.rpy:1098
+translate english cc6ed96c:
+
+    # elias joie "Tu reviens quand tu veux !"
+    elias joie ""
+
+# game/scenario/2_canon.rpy:1100
+translate english a4481258:
+
+    # elias sourire "Ça va, t'as tenu ! La prochaine fois, essaie de garder le même rythme jusqu'au bout."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:1102
+translate english f7b910e6:
+
+    # iris reflexion "Et respire, surtout. Je t'ai vu bloquer ta respiration."
+    iris reflexion ""
+
+# game/scenario/2_canon.rpy:1103
+translate english f54cb49c:
+
+    # noam inquiet "J'essayais déjà de pas lâcher la barre..."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1104
+translate english a2512a10:
+
+    # elias raison "C'est normal. On reprendra plus doucement la prochaine fois."
+    elias raison ""
+
+# game/scenario/2_canon.rpy:1107
+translate english b4f600e6:
+
+    # elias inquiet "Attends, attends, je la prends. Relâche tes mains."
+    elias inquiet ""
+
+# game/scenario/2_canon.rpy:1110
+translate english ab9879c0:
+
+    # iris inquiet "Noam, t'as mal quelque part ? Aux épaules, au dos ?"
+    iris inquiet ""
+
+# game/scenario/2_canon.rpy:1111
+translate english ad51ff23:
+
+    # noam inquiet "Non, c'est juste que mes bras tremblent."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1112
+translate english a28ab574:
+
+    # iris reflexion "D'accord. Assieds-toi un peu et bois. On va pas continuer comme ça."
+    iris reflexion ""
+
+# game/scenario/2_canon.rpy:1113
+translate english 4dee6cf7:
+
+    # elias gene "Désolé, j'aurais dû te faire commencer avec moins de poids."
+    elias gene ""
+
+# game/scenario/2_canon.rpy:1114
+translate english 78e98068:
+
+    # noam neutre "Ça va, Elias. On réessaiera une autre fois."
+    noam neutre ""
+
+# game/scenario/2_canon.rpy:1117
+translate english 9938607a:
+
+    # iris determine "Ou tu viens ici simplement parce que tu as envie de casser quelque chose et qu'on préfère te laisser une barre."
+    iris determine ""
+
+# game/scenario/2_canon.rpy:1118
+translate english 6c7a2ff6:
+
+    # iris taquin "La fonte ne te demande pas comment tu te sens. C'est son principal avantage."
+    iris taquin ""
+
+# game/scenario/2_canon.rpy:1123
+translate english 4e7487b4:
+
+    # noam neutre "J'ai des bras en coton. On peut les échanger contre des neufs ?"
+    noam neutre ""
+
+# game/scenario/2_canon.rpy:1125
+translate english a885d989:
+
+    # elias joie "Demain, tu vas découvrir des muscles dont tu ignorais l'existence !"
+    elias joie ""
 
 # game/scenario/2_canon.rpy:1126
-translate english 27e01502:
+translate english 7fce952e:
 
-    # elias ecoute "Je serai là. Mais la prochaine fois, on commence sans que tu trembles avant même de toucher la barre, hein ?"
-    elias ecoute ""
+    # iris sourire "Et pas de plainte ce soir. Tu es entré de ton plein gré."
+    iris sourire ""
 
-# game/scenario/2_canon.rpy:1158
-translate english 988a66cc:
+# game/scenario/2_canon.rpy:1127
+translate english baebfbc8:
 
-    # nyra sourire "Là-haut, on mangeait souvent sans parler. Ici, c'est presque impossible."
-    nyra sourire ""
+    # noam sourire "Tu m'as déjà condamné aux haltères avant que j'aie dit oui !"
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:1128
+translate english d1b1a232:
+
+    # elias rire "Regarde le positif : tu peux toujours marcher !"
+    elias rire ""
+
+# game/scenario/2_canon.rpy:1130
+translate english 4569e70e:
+
+    # elias gene "Tu veux que je te rapporte une bouteille ?"
+    elias gene ""
+
+# game/scenario/2_canon.rpy:1131
+translate english f51704dc:
+
+    # iris raison "Oui, fais ça. Et Noam, si t'as encore mal demain, tu passes me voir à l'infirmerie."
+    iris raison ""
+
+# game/scenario/2_canon.rpy:1132
+translate english 2c1ab233:
+
+    # noam sourire "D'accord. Mais plus de sport aujourd'hui."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:1133
+translate english 6844cbb1:
+
+    # elias sourire "Promis."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:1134
+translate english bda99978:
+
+    # noam taquin "On en reparle quand j'essaierai de porter ma fourchette."
+    noam taquin ""
+
+# game/scenario/2_canon.rpy:1140
+translate english e1553c2e:
+
+    # think "Je sors du gymnase avec les bras d'une marionnette mal assemblée. Derrière moi, Iris a déjà recommencé une série."
+    think ""
+
+# game/scenario/2_canon.rpy:1144
+translate english d075f3b8:
+
+    # think "Mon estomac me rappelle qu'il existe encore une activité physique à ma portée : manger."
+    think ""
+
+# game/scenario/2_canon.rpy:1160
+translate english 8c28f1ef:
+
+    # lysa surpris "Mais... qu'est-ce qui t'est arrivé ? T'as couru depuis la Terre ?"
+    lysa surpris ""
+
+# game/scenario/2_canon.rpy:1161
+translate english c6072223:
+
+    # noam inquiet "Pire. J'ai fait du sport avec Elias."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1162
+translate english 1ab71fe2:
+
+    # lysa blase "Ah. Mes condoléances."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:1163
+translate english 9ca02046:
+
+    # noam inquiet "Il a dit qu'on commençait doucement. J'ai eu du mal à ouvrir la porte en sortant."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1165
+translate english db945927:
+
+    # noam desaccord "Ne fais jamais de sport avec lui. Je te le dis en ami."
+    noam desaccord ""
+
+# game/scenario/2_canon.rpy:1167
+translate english e18114e5:
+
+    # lysa reflexion "Il t'a forcé ?"
+    lysa reflexion ""
+
+# game/scenario/2_canon.rpy:1168
+translate english 9b7cc914:
+
+    # noam hesitation "Non. Enfin... Iris était là aussi."
+    noam hesitation ""
+
+# game/scenario/2_canon.rpy:1169
+translate english 1daadea9:
+
+    # lysa blase "Ah. C'est Iris que t'as pas osé contredire."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:1170
+translate english b5efa523:
+
+    # noam inquiet "C'est possible."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1172
+translate english 8d9cd24d:
+
+    # lysa rire "Si tu tombes avant la cafétéria, je te promets de prévenir quelqu'un."
+    lysa rire ""
 
 # game/scenario/2_canon.rpy:1173
-translate english f91b9d03:
+translate english 32a70565:
 
-    # kael calme "On suit les consignes. Si on improvise, ça peut très mal finir."
+    # noam sourire "Tu pourrais m'aider à me relever, non ?"
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:1174
+translate english 6aef6c27:
+
+    # lysa taquin "J'ai dit prévenir."
+    lysa taquin ""
+
+# game/scenario/2_canon.rpy:1175
+translate english 470a35b7:
+
+    # think "Elle repart en ricanant. J'essaie de lui répondre, mais même hausser les épaules me paraît ambitieux."
+    think ""
+
+# game/scenario/2_canon.rpy:1198
+translate english 3e7310bd:
+
+    # think "Je reviens à la cafétéria. Mes bras protestent dès que j'essaie de tenir le plateau. À une table, Nyra raconte quelque chose qui a l'air de passionner Elen."
+    think ""
+
+# game/scenario/2_canon.rpy:1200
+translate english 79284ee1:
+
+    # nyra sourire "J'avais l'habitude de manger avec des gens qui parlaient beaucoup, mais vous êtes assez forts. J'ai même pas fini mon assiette."
+    nyra sourire ""
+
+# game/scenario/2_canon.rpy:1201
+translate english 5b72b01f:
+
+    # noam sourire "Non. C'est un effet secondaire de trente jours d'enfermement avec des inconnus."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:1202
+translate english 2b10acf4:
+
+    # elen joie "Moi j'adore ! Enfin, sauf quand quelqu'un crie ou menace de partir. Ou quand on parle de cadavres."
+    elen joie ""
+
+# game/scenario/2_canon.rpy:1203
+translate english 440ba64e:
+
+    # kael neutre "Chez nous, il fallait surtout se dépêcher. Une équipe finissait, la suivante prenait la place. Pas de place pour les grands discours."
+    kael neutre ""
+
+# game/scenario/2_canon.rpy:1207
+translate english 77dd7c65:
+
+    # elen surpris "Attendez. Vous mangez en flottant ?! Ça veut dire que vos soupes font des petites bulles ?"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:1209
+translate english 55a6f802:
+
+    # kael sourire "On a une gravité artificielle, Elen. Et on fixe les plateaux quand c'est nécessaire. Sinon, je te garantis qu'on mangerait moins de soupe."
+    kael sourire ""
+
+# game/scenario/2_canon.rpy:1210
+translate english 9e161929:
+
+    # elen content "C'est nul ! Je voulais voir une purée faire un looping !"
+    elen content ""
+
+# game/scenario/2_canon.rpy:1211
+translate english 27ccdb44:
+
+    # kael sourire "Je peux te garantir que ce serait surtout un cauchemar à nettoyer."
+    kael sourire ""
+
+# game/scenario/2_canon.rpy:1213
+translate english a41996a7:
+
+    # nyra taquin "Kael, ne lui explique pas comment on nettoie le plafond, s'il te plaît. On en a pour une heure."
+    nyra taquin ""
+
+# game/scenario/2_canon.rpy:1214
+translate english dd2b39fb:
+
+    # noam sourire "Je crois que j'ai raté le début de cette réunion scientifique."
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:1215
+translate english e67e3cda:
+
+    # tomas hesitation "On est en train de décider de ce que vous pourrez acheter, mais... je sais même pas comment vous mangez. Ça me paraît un peu inquiétant."
+    tomas hesitation ""
+
+# game/scenario/2_canon.rpy:1216
+translate english b964c852:
+
+    # nyra neutre "Je peux te raconter comment on faisait pour les repas. Kael pourra compléter si tu veux les détails techniques."
+    nyra neutre ""
+
+# game/scenario/2_canon.rpy:1220
+translate english 6cf6d6ac:
+
+    # noam inquiet "Kael m'a raconté ce qui arrive quand une sanction perce la coque. J'arrive pas à me sortir ça de la tête."
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1223
+translate english 432872c7:
+
+    # kael fatigue "J'espérais ne pas remettre ça sur la table ce soir."
+    kael fatigue ""
+
+# game/scenario/2_canon.rpy:1224
+translate english 8bdd8243:
+
+    # noam neutre "T'as rien gâché. C'est moi qui ai posé la question."
+    noam neutre ""
+
+# game/scenario/2_canon.rpy:1225
+translate english 9e7dc9f6:
+
+    # elen inquiet "Vous pensez que nos familles nous voient, en ce moment ? Parce que si oui, j'espère qu'elles ne croient pas qu'on s'amuse vraiment."
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:1229
+translate english 43d323cf:
+
+    # elen joie "Oh ! Attendez, vous avez goûté la purée ? Je suis sûre qu'ils ont changé la recette !"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:1230
+translate english 09445daa:
+
+    # nyra taquin "Elen, je veux bien goûter la tienne. La mienne est complètement froide."
+    nyra taquin ""
+
+# game/scenario/2_canon.rpy:1231
+translate english e5e6888b:
+
+    # tomas sourire "Il paraît qu'on cherche une raison de voter à l'unanimité. On pourrait commencer par la purée."
+    tomas sourire ""
+
+# game/scenario/2_canon.rpy:1232
+translate english 8de7de75:
+
+    # elen joie "Moi je vote pour !"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:1233
+translate english 1ef59198:
+
+    # kael calme "Je m'abstiens. Je n'ai pas encore lu la recette."
     kael calme ""
+
+# game/scenario/2_canon.rpy:1234
+translate english f49fca0e:
+
+    # nyra sourire "D'accord, je vous laisse finir le scrutin. Je vais chercher du pain."
+    nyra sourire ""
+
+# game/scenario/2_canon.rpy:1236
+translate english 559f8266:
+
+    # think "Je ris avec eux. Ça ne dure pas longtemps, mais ça fait du bien."
+    think ""
+
+# game/scenario/2_canon.rpy:1237
+translate english e4c4f55b:
+
+    # think "Elen examine les assiettes comme un jury gastronomique. Kael essaie de lui expliquer la préparation des repas sur Orbite sans qu'elle lui demande si les pommes de terre flottent."
+    think ""
+
+# game/scenario/2_canon.rpy:1239
+translate english 735386c0:
+
+    # think "Les conversations se mélangent. Un souvenir de la Terre, une question sur Orbite, une plaisanterie. Pendant quelques minutes, personne ne parle du vote."
+    think ""
+
+# game/scenario/2_canon.rpy:1263
+translate english 2f7927dd:
+
+    # think "Je file sous la douche avant que mes bras ne refusent définitivement de bouger."
+    think ""
+
+# game/scenario/2_canon.rpy:1269
+translate english e8523416:
+
+    # think "L'eau chaude calme mes épaules. Mais l'histoire de Kael revient. Une porte qu'on ferme. Deux personnes de l'autre côté."
+    think ""
+
+# game/scenario/2_canon.rpy:1275
+translate english d818eb5b:
+
+    # think "Je m'écroule sur le lit avec l'élégance d'un meuble qu'on renverse."
+    think ""
+
+# game/scenario/2_canon.rpy:1278
+translate english 0b1286b7:
+
+    # think "Demain, quatorze heures. Je repense aux pompes de Ryn, puis à ce que Kael m'a dit sur la coque."
+    think ""
+
+# game/scenario/2_canon.rpy:1281
+translate english d280f888:
+
+    # think "C'est le même texte. Pourquoi j'ai l'impression qu'on vote pas pour la même chose ?"
+    think ""
+
+# game/scenario/2_canon.rpy:1286
+translate english 479338f1:
+
+    # think "Je ferme les yeux pour essayer de dormir."
+    think ""
 

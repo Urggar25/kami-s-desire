@@ -1,1042 +1,1468 @@
-﻿# TODO: Translation updated at 2026-08-28 09:48
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/8_0_1.rpy:19
-translate english 3d4a6f91:
+# game/scenario/8_0_1.rpy:27
+translate english 9d559ca7:
 
-    # "Une ligne de lumière traverse le sol sous le rideau. Je reste allongé quelques secondes, surpris de m'être réveillé sans annonce ni voix dans les murs."
-    "A line of light cuts across the floor beneath the curtain. I lie there for a few seconds, surprised to have woken up without an announcement or a voice in the walls."
-
-# game/scenario/8_0_1.rpy:21
-translate english 4771d97d:
-
-    # think "Deux jours sans Kami. Je devrais peut-être arrêter de compter, mais le silence est encore trop inhabituel pour devenir normal."
-    think "Two days without Kami. Maybe I should stop counting, but the silence is still too unfamiliar to feel normal."
-
-# game/scenario/8_0_1.rpy:24
-translate english c397dd0a:
-
-    # think "Pour une fois, personne ne me force à sortir du lit. Je peux rester là uniquement parce que j'en ai envie."
-    think "For once, no one is forcing me out of bed. I can stay here simply because I want to."
-
-# game/scenario/8_0_1.rpy:26
-translate english eb21b083:
-
-    # "Je m'étire, puis mon regard se pose sur la table près du lit. L'espace vide me rappelle immédiatement ce que je voulais vérifier."
-    "I stretch, then look toward the table beside the bed. The empty space immediately reminds me what I wanted to check."
+    # "Je me réveille avant d'avoir entendu quoi que ce soit. Depuis mon arrivée, j'ai pris l'habitude de regarder l'écran de Kami avant même de me lever."
+    ""
 
 # game/scenario/8_0_1.rpy:28
-translate english 79bd0b94:
+translate english ce02afb4:
 
-    # think "Le dessin de Juliette. Je l'avais encore hier soir, j'en suis certain."
-    think "Juliette's drawing. I still had it last night. I'm sure of it."
+    # think "Elle ne nous a toujours pas parlé. Je devrais en profiter pour dormir un peu plus."
+    think ""
+
+# game/scenario/8_0_1.rpy:29
+translate english 1b61b4da:
+
+    # "Je tends la main vers ma tablette, et je repense immédiatement au dessin. Je l'ai cherché jusqu'à une heure ridicule hier soir, mais une partie de moi s'attend encore à le voir sur le bureau."
+    ""
+
+# game/scenario/8_0_1.rpy:31
+translate english a598d9dc:
+
+    # noam fatigue "Je suis quand même pas capable de perdre une feuille dans une pièce aussi petite..."
+    noam fatigue ""
 
 # game/scenario/8_0_1.rpy:32
-translate english 81adb690:
+translate english 246e3399:
 
-    # "Je me redresse et cherche autour de moi. Rien sur la table, rien sur le lit, rien au sol."
-    "I sit up and look around. Nothing on the table, nothing on the bed, nothing on the floor."
+    # "Juliette m'avait fait promettre de ne pas regarder le dessin avant qu'elle ait terminé. J'avais essayé de lui apporter un goûter pendant qu'elle s'occupait de mon nez et elle m'avait littéralement chassé de sa chambre. Quand elle me l'a enfin donné, j'ai découvert qu'elle m'avait dessiné avec le pull que je portais tout le temps à la maison. Elle avait aussi dessiné sa peluche et elle-même au dos de la feuille."
+    ""
 
-# game/scenario/8_0_1.rpy:34
-translate english e1fef13b:
+# game/scenario/8_0_1.rpy:33
+translate english 77429f8f:
 
-    # think "Elle avait passé trois semaines dessus en recommençant chaque fois qu'un détail lui déplaisait. À la fin, elle trouvait toujours que mon nez était raté."
-    think "She spent three weeks on it, starting over whenever a detail bothered her. In the end, she still thought she'd drawn my nose wrong."
+    # "Je me souviens très bien de l'avoir regardé hier matin. C'est après que j'ai du mal à me rappeler ce que j'ai fait."
+    ""
 
-# game/scenario/8_0_1.rpy:35
-translate english 60024077:
+# game/scenario/8_0_1.rpy:36
+translate english 9e0c24f5:
 
-    # think "Je lui avais répondu que le dessin était parfait. Elle croyait que je voulais seulement lui faire plaisir, mais je le pensais vraiment."
-    think "I told her the drawing was perfect. She thought I was only trying to make her happy, but I truly meant it."
+    # lysa "Noam ? C'est moi. J'ai pris du café, ouvre avant que je fasse tomber quelque chose."
+    lysa ""
 
 # game/scenario/8_0_1.rpy:37
-translate english 5ce23311:
+translate english 31bbd946:
 
-    # "Je me lève et inspecte une nouvelle fois les abords du lit. Le dessin n'a pas pu disparaître. Je l'ai forcément rangé quelque part sans m'en souvenir."
-    "I get up and search around the bed again. The drawing can't have vanished. I must have put it somewhere and forgotten."
+    # "J'ouvre la porte et récupère un des gobelets. Lysa regarde par-dessus mon épaule."
+    ""
+
+# game/scenario/8_0_1.rpy:38
+translate english 7a7b3350:
+
+    # lysa "Tu as fait tout ça hier soir ? Je pensais que tu avais juste vidé quelques tiroirs."
+    lysa ""
 
 # game/scenario/8_0_1.rpy:39
-translate english b2bf8d02:
+translate english 54b532f4:
 
-    # tuto "(Fouille la chambre. Le dessin est peut-être encore là.)"
-    tuto "(Search the room. The drawing may still be here.)"
+    # noam hesitation "J'ai commencé à ranger, puis je me suis dit que j'avais peut-être remis le dessin quelque part sans faire attention. Du coup, j'ai ressorti tout ce que je venais de ranger."
+    noam hesitation ""
 
-# game/scenario/8_0_1.rpy:111
-translate english 6f75ec83:
+# game/scenario/8_0_1.rpy:40
+translate english 782c63c2:
 
-    # think "J'ai déjà vérifié les lamelles. Une feuille n'aurait pas pu passer sans être déchirée."
-    think "I've already checked the slats. A sheet of paper couldn't have slipped through without tearing."
+    # lysa "Je peux entrer ou tu préfères qu'on reste dans le couloir ?"
+    lysa ""
 
-# game/scenario/8_0_1.rpy:116
-translate english 22de0460:
+# game/scenario/8_0_1.rpy:41
+translate english 7b4565a1:
 
-    # "Je passe les doigts le long de la bouche d'aération, puis j'écarte prudemment deux lamelles."
-    "I run my fingers along the vent, then carefully pry two slats apart."
+    # noam "Vas-y. Fais gaffe à la tablette."
+    noam ""
 
-# game/scenario/8_0_1.rpy:117
-translate english 4b19e5a0:
+# game/scenario/8_0_1.rpy:45
+translate english 0b893c73:
 
-    # "Le souffle froid soulève la poussière accumulée derrière la grille. Aucun morceau de papier, seulement l'obscurité du conduit."
-    "The cold airflow stirs the dust behind the grille. No scraps of paper—only darkness inside the duct."
+    # "Elle déplace un vêtement qui traîne sur le bureau pour poser son café."
+    ""
 
-# game/scenario/8_0_1.rpy:118
-translate english dc8c0461:
+# game/scenario/8_0_1.rpy:46
+translate english cafbea46:
 
-    # think "Le dessin n'a pas pu finir là-dedans tout seul."
-    think "The drawing couldn't have ended up in there by itself."
+    # lysa "Bon, explique-moi ce que tu cherches. Je n'ai pas vu le dessin, moi."
+    lysa ""
 
-# game/scenario/8_0_1.rpy:123
-translate english 79615d56:
+# game/scenario/8_0_1.rpy:47
+translate english 2bfa947b:
 
-    # think "J'ai déjà retourné le lit. Il ne reste rien à vérifier de ce côté."
-    think "I've already torn the bed apart. There's nothing left to check over here."
+    # noam hesitation "C'est une feuille que ma petite sœur m'a donnée avant que je parte. Il y a un portrait de moi dessus, elle a même écrit son nom en bas. Je la laisse à côté de la lampe d'habitude."
+    noam hesitation ""
 
-# game/scenario/8_0_1.rpy:128
-translate english 3e4c8858:
+# game/scenario/8_0_1.rpy:48
+translate english 66898db5:
 
-    # "Je retire l'oreiller, secoue la couverture et passe la main entre le matelas et le sommier."
-    "I remove the pillow, shake out the blanket, and slide my hand between the mattress and the bed frame."
+    # lysa "Et tu t'en es aperçu en rentrant hier soir ?"
+    lysa ""
 
-# game/scenario/8_0_1.rpy:129
-translate english b7f59a1f:
+# game/scenario/8_0_1.rpy:50
+translate english f4015452:
 
-    # "Je m'agenouille ensuite pour regarder dessous. Une chaussette oubliée, un peu de poussière... mais aucune trace du dessin."
-    "Then I kneel down to look underneath. A forgotten sock, a little dust... but no sign of the drawing."
+    # noam "Ouais. J'ai déjà vérifié les tiroirs et les poches de mes vêtements. Je crois que je vais essayer de refaire ce que j'ai fait hier matin, parce qu'à force de tout déplacer, je ne sais même plus comment j'avais laissé la chambre."
+    noam ""
 
-# game/scenario/8_0_1.rpy:130
-translate english b0bf4dc8:
+# game/scenario/8_0_1.rpy:51
+translate english 4221c947:
 
-    # think "Je l'aurais vu tomber. J'étais juste là, hier soir."
-    think "I would've seen it fall. I was right here last night."
+    # lysa "Ça me paraît plus utile que de recommencer la fouille. Si tu veux, je peux regarder avec toi, mais j'ai promis à Elen de passer la voir et je suis déjà en retard."
+    lysa ""
 
-# game/scenario/8_0_1.rpy:135
-translate english 20f7098c:
+# game/scenario/8_0_1.rpy:52
+translate english f08fca5d:
 
-    # think "L'écran est toujours noir. Rien n'est coincé autour du cadre."
-    think "The screen is still black. Nothing is caught around the frame."
+    # noam "T'inquiète, je t'avais surtout demandé de venir parce que je commençais à m'énerver tout seul hier. Je vais reprendre tranquillement."
+    noam ""
+
+# game/scenario/8_0_1.rpy:53
+translate english 40ab9116:
+
+    # lysa "D'accord. Tu me retrouves à la cafétéria ? Et bois ton café avant qu'il refroidisse."
+    lysa ""
+
+# game/scenario/8_0_1.rpy:55
+translate english b15b1e4c:
+
+    # "Elle finit le sien debout près de la porte, puis repart."
+    ""
+
+# game/scenario/8_0_1.rpy:59
+translate english fd01d599:
+
+    # "J'ouvre la messagerie de Lysa. J'ai presque envie de lui demander de venir, mais je ne saurais même pas lui dire quoi chercher en priorité."
+    ""
+
+# game/scenario/8_0_1.rpy:60
+translate english 97543b61:
+
+    # think "Je vais d'abord essayer de me souvenir de ce que j'ai fait avant de sortir hier."
+    think ""
+
+# game/scenario/8_0_1.rpy:61
+translate english bc90885b:
+
+    # tuto "(Examine les objets et la porte pour reconstituer la matinée d'hier. Les preuves seront enregistrées dans ta tablette.)"
+    tuto ""
 
 # game/scenario/8_0_1.rpy:140
-translate english b1916c8d:
+translate english 89b6bd57:
 
-    # "L'écran mural reste entièrement noir. Je vérifie malgré moi le rebord inférieur et l'espace étroit entre le cadre et le mur."
-    "The wall screen remains completely black. Despite myself, I check the lower edge and the narrow gap between the frame and the wall."
+    # think "Il n'y a rien derrière la grille, je viens de vérifier."
+    think ""
 
-# game/scenario/8_0_1.rpy:141
-translate english bfa244b2:
+# game/scenario/8_0_1.rpy:145
+translate english 9ab0b421:
 
-    # think "Rien. Et toujours aucun signe de Kami."
-    think "Nothing. And still no sign of Kami."
+    # "J'approche une main de la bouche d'aération. Il faudrait vraiment que la feuille soit pliée pour passer entre les lamelles."
+    ""
 
-# game/scenario/8_0_1.rpy:142
-translate english 75ece340:
+# game/scenario/8_0_1.rpy:146
+translate english 98fd84f8:
 
-    # think "Ce silence devrait me rassurer, mais il donne l'impression que la chambre retient son souffle."
-    think "This silence should reassure me, but it feels like the room is holding its breath."
+    # think "Je l'aurais quand même entendue bouger si le courant d'air était assez fort pour l'emporter. Et puis, elle était à l'autre bout de la pièce."
+    think ""
 
-# game/scenario/8_0_1.rpy:147
-translate english fbbde1da:
+# game/scenario/8_0_1.rpy:151
+translate english efe44b8e:
 
-    # think "Le tiroir est vide. Je l'ai même retiré de ses rails."
-    think "The drawer is empty. I even took it off its rails."
+    # think "Je n'avais pas le dessin avec moi quand je suis revenu vers le lit."
+    think ""
 
-# game/scenario/8_0_1.rpy:152
-translate english 0bfb3a22:
+# game/scenario/8_0_1.rpy:156
+translate english f4a943f3:
 
-    # "J'ouvre le tiroir jusqu'à la butée. Quelques formulaires du Conclave, mon badge de réserve et un stylo roulent vers l'avant."
-    "I pull the drawer out as far as it will go. A few Conclave forms, my spare badge, and a pen roll forward."
+    # "Je m'assieds sur le lit, à peu près à la même place qu'hier matin."
+    ""
 
-# game/scenario/8_0_1.rpy:153
-translate english 20c910d1:
+# game/scenario/8_0_1.rpy:157
+translate english 763141a0:
 
-    # "Je sors tout, inspecte chaque feuille, puis retire complètement le tiroir pour regarder derrière."
-    "I take everything out, inspect every sheet, then remove the drawer completely to look behind it."
+    # think "J'avais laissé la feuille sur le bureau avant de revenir chercher ma chaussette. Je me souviens que je l'ai retrouvée par terre et que j'ai dû me baisser pour la ramasser."
+    think ""
 
-# game/scenario/8_0_1.rpy:154
-translate english b04c2101:
+# game/scenario/8_0_1.rpy:158
+translate english 8eb0cefd:
 
-    # think "Ce ne sont que des papiers administratifs. Le dessin n'est pas là."
-    think "Just administrative paperwork. The drawing isn't here."
+    # "Je vérifie sous le lit une dernière fois, plus par habitude que parce que je m'attends à y trouver quelque chose."
+    ""
 
-# game/scenario/8_0_1.rpy:159
-translate english c3799c5d:
+# game/scenario/8_0_1.rpy:163
+translate english f8ecf532:
 
-    # think "J'ai fouillé chaque poche et chaque étagère de l'armoire. Rien."
-    think "I've searched every pocket and every shelf in the wardrobe. Nothing."
+    # think "Kami n'a toujours pas rallumé l'écran."
+    think ""
 
-# game/scenario/8_0_1.rpy:164
-translate english 135c0386:
+# game/scenario/8_0_1.rpy:168
+translate english 876218ab:
 
-    # "J'ouvre l'armoire et décroche mes vêtements un par un. Je palpe les poches, déplie le pull de l'étagère et vérifie derrière les cintres."
-    "I open the wardrobe and take down my clothes one by one. I feel through the pockets, unfold the sweater on the shelf, and check behind the hangers."
+    # noam hesitation "Kami ? Si jamais tu m'entends, tu pourrais me dire si quelqu'un est venu dans ma chambre hier ?"
+    noam hesitation ""
 
-# game/scenario/8_0_1.rpy:165
-translate english 88fdcad6:
+# game/scenario/8_0_1.rpy:169
+translate english 9c7702a1:
 
-    # "Le fond métallique apparaît entièrement nu."
-    "The bare metal back is completely exposed."
-
-# game/scenario/8_0_1.rpy:166
-translate english c9ca1044:
-
-    # think "Même plié, le dessin aurait laissé une trace. Il n'est pas ici."
-    think "Even folded up, the drawing would have left some sign. It isn't here."
+    # "J'attends quelques secondes, sans vraiment savoir où regarder pour m'adresser à elle."
+    ""
 
 # game/scenario/8_0_1.rpy:171
-translate english e068cdd5:
+translate english 7c1e3f35:
 
-    # think "La salle de bain est trop petite pour cacher quoi que ce soit d'autre."
-    think "The bathroom is too small for anything else to be hiding in it."
+    # noam fatigue "Ça m'arrangerait même si tu me répondais juste que t'en as rien à faire."
+    noam fatigue ""
 
-# game/scenario/8_0_1.rpy:176
-translate english 3c306651:
+# game/scenario/8_0_1.rpy:172
+translate english af09ae97:
 
-    # "Je pousse la porte de la salle de bain et vérifie le meuble sous le lavabo, le panier à linge et même l'arrière des serviettes."
-    "I open the bathroom door and check the cabinet under the sink, the laundry hamper, and even behind the towels."
+    # "L'écran reste noir. J'aurais préféré ne pas avoir à lui demander quoi que ce soit, mais je commence à manquer d'idées."
+    ""
 
 # game/scenario/8_0_1.rpy:177
-translate english d5e35c3b:
+translate english 01e658fd:
 
-    # "L'humidité aurait gondolé le papier. Tout est sec, parfaitement rangé et vide."
-    "The humidity would have warped the paper. Everything is dry, perfectly tidy, and empty."
-
-# game/scenario/8_0_1.rpy:178
-translate english ecda749c:
-
-    # think "Je n'aurais jamais apporté le dessin ici."
-    think "I never would've brought the drawing in here."
+    # think "J'ai déjà vidé le tiroir et je sais à peu près quand je l'ai ouvert hier."
+    think ""
 
 # game/scenario/8_0_1.rpy:183
-translate english d3ef092b:
+translate english 267cff06:
 
-    # think "Le boîtier du brouilleur est fermé. Le dessin n'est pas derrière."
-    think "The jammer casing is closed. The drawing isn't behind it."
+    # "Je tire sur le tiroir qui coince. J'avais rangé ma chaussette dedans hier en rentrant, et c'est à ce moment-là que j'ai commencé à chercher la feuille."
+    ""
 
-# game/scenario/8_0_1.rpy:188
-translate english 2347cc65:
+# game/scenario/8_0_1.rpy:184
+translate english 364ccbce:
 
-    # "Je longe le boîtier du brouilleur du bout des doigts et regarde entre l'appareil et le mur."
-    "I trace the jammer casing with my fingertips and look between the device and the wall."
+    # think "J'étais déjà inquiet de ne plus la voir. Je ne l'ai donc pas rangée ici en même temps que mes affaires."
+    think ""
 
-# game/scenario/8_0_1.rpy:189
-translate english d6771e9e:
+# game/scenario/8_0_1.rpy:185
+translate english b766752f:
 
-    # "Aucun papier n'y est coincé. La diode pulse avec une régularité presque organique."
-    "No paper is wedged there. The light pulses with an almost organic rhythm."
+    # "Je referme le tiroir. Cette fois, je suis sûr de ce souvenir."
+    ""
 
 # game/scenario/8_0_1.rpy:190
-translate english 291730b5:
+translate english 88fb97f8:
 
-    # think "Ce truc est censé nous protéger. Alors pourquoi est-ce que je me sens observé ?"
-    think "This thing is supposed to protect us. So why do I feel like I'm being watched?"
+    # think "J'ai vérifié la veste et le reste de mes vêtements."
+    think ""
 
 # game/scenario/8_0_1.rpy:195
-translate english 4731a928:
+translate english ae22f210:
 
-    # think "J'ai déjà déplacé la tablette et vérifié toute la table. Le dessin n'y est plus."
-    think "I've already moved the tablet and checked the entire table. The drawing isn't here anymore."
+    # "Je décroche ma veste et l'enfile pour refaire les mêmes gestes qu'hier. J'avais déjà reposé la feuille sur le bureau quand je suis venu la prendre."
+    ""
 
-# game/scenario/8_0_1.rpy:200
-translate english 39a905e5:
+# game/scenario/8_0_1.rpy:196
+translate english 74dce501:
 
-    # "Je soulève la tablette, inspecte sa station d'accueil, puis passe la main derrière la table et sous son plateau."
-    "I lift the tablet, inspect its docking station, then reach behind the table and underneath its surface."
+    # "Je passe la main dans les poches. J'aurais dû plier le dessin pour le faire rentrer, et je ne me souviens absolument pas l'avoir fait."
+    ""
 
-# game/scenario/8_0_1.rpy:201
-translate english 6bad3cc5:
+# game/scenario/8_0_1.rpy:197
+translate english 37a8d1cb:
 
-    # "La surface où j'avais posé le dessin est nue. Pas de feuille tombée, pas même un coin de papier coincé contre le mur."
-    "The spot where I left the drawing is bare. No fallen sheet, not even a corner of paper trapped against the wall."
+    # noam inquiet "Pourquoi je l'aurais emmené avec moi, de toute façon ?"
+    noam inquiet ""
 
 # game/scenario/8_0_1.rpy:202
-translate english 81e486d0:
+translate english f2b528f1:
 
-    # think "C'est ici que je l'ai vu pour la dernière fois. J'en suis certain."
-    think "This is where I saw it last. I'm certain."
+    # think "J'ai déjà vérifié la salle de bain."
+    think ""
 
-# game/scenario/8_0_1.rpy:210
+# game/scenario/8_0_1.rpy:207
+translate english c384a93f:
+
+    # "Je jette un coup d'œil sous le lavabo et entre les serviettes. Hier matin, j'avais fini de me laver avant de regarder le dessin."
+    ""
+
+# game/scenario/8_0_1.rpy:208
+translate english f4dc4a69:
+
+    # think "Je n'aurais pas risqué de le mouiller. Je perds un peu mon temps ici."
+    think ""
+
+# game/scenario/8_0_1.rpy:213
+translate english a881f586:
+
+    # think "Le boîtier est toujours en place."
+    think ""
+
+# game/scenario/8_0_1.rpy:218
+translate english b9e857e7:
+
+    # "Je regarde derrière le brouilleur. Le voyant est toujours allumé et je ne vois aucun papier coincé contre le mur."
+    ""
+
+# game/scenario/8_0_1.rpy:219
+translate english 83cb18f6:
+
+    # think "Même sans Kami, le brouilleur fonctionne encore. En tout cas, il a exactement le même aspect qu'avant."
+    think ""
+
+# game/scenario/8_0_1.rpy:224
+translate english b44da68e:
+
+    # think "J'avais vu le dessin près de la lampe hier matin et j'avais ma tablette sur moi en sortant."
+    think ""
+
+# game/scenario/8_0_1.rpy:230
+translate english f08908f4:
+
+    # "Je pose ma tablette sur sa station d'accueil et me rappelle avoir fait la même chose hier. J'étais revenu vers le bureau pour la reprendre avant de sortir."
+    ""
+
+# game/scenario/8_0_1.rpy:231
+translate english ca72fdf2:
+
+    # think "J'avais parlé au dessin un peu plus tôt. Je l'avais même soulevé pour voir si ma chaussette était en dessous, mais je ne me souviens pas de l'avoir regardé au moment de partir."
+    think ""
+
+# game/scenario/8_0_1.rpy:232
+translate english 9bb5e4a1:
+
+    # "Je note l'heure approximative à laquelle j'ai quitté la chambre. Je suis sûr d'avoir gardé ma tablette sur moi toute la journée. Je l'avais encore dans la main en rentrant."
+    ""
+
+# game/scenario/8_0_1.rpy:238
+translate english c4d7e964:
+
+    # "Je regarde la serrure. Les portes des chambres se verrouillent automatiquement dès qu'on les ferme. Depuis le couloir, il faut l'empreinte biométrique du résident ou sa tablette pour les ouvrir."
+    ""
+
+# game/scenario/8_0_1.rpy:239
+translate english f2c0f32f:
+
+    # think "Je me souviens d'avoir entendu le verrou hier en sortant. Et j'ai gardé ma tablette sur moi toute la journée. La porte était bien verrouillée."
+    think ""
+
+# game/scenario/8_0_1.rpy:240
+translate english a8e269c8:
+
+    # "Je vérifie la poignée et le lecteur. Rien ne paraît abîmé. Je note tout ça sur ma tablette."
+    ""
+
+# game/scenario/8_0_1.rpy:246
 translate english 0f1abdc6:
 
     # "Ma main se pose sur la poignée, mais je m'arrête avant d'ouvrir."
-    "My hand settles on the handle, but I stop before opening the door."
+    ""
 
-# game/scenario/8_0_1.rpy:212
+# game/scenario/8_0_1.rpy:248
 translate english 8eda1a12:
 
     # think "Il reste encore un endroit évident à vérifier. Je ne peux pas partir maintenant."
-    think "There's still one obvious place left to check. I can't leave yet."
+    think ""
 
-# game/scenario/8_0_1.rpy:214
+# game/scenario/8_0_1.rpy:250
 translate english c013d115:
 
     # think "Il reste encore [j8_remaining] endroits évidents à vérifier. Je ne peux pas partir maintenant."
-    think "There are still [j8_remaining] obvious places left to check. I can't leave yet."
+    think ""
 
-# game/scenario/8_0_1.rpy:227
-translate english 6f92acb4:
+# game/scenario/8_0_1.rpy:264
+translate english 234187f9:
 
-    # "Je m'assieds au milieu du désordre créé par ma recherche. Le lit est défait, le tiroir repose encore hors de ses rails et mes vêtements débordent de l'armoire."
-    "I sit amid the mess my search has created. The bed is unmade, the drawer is still off its rails, and my clothes are spilling out of the wardrobe."
+    # "Je relis les notes que j'ai prises. J'ai bien vu le dessin hier matin, mais je ne suis pas capable de dire s'il était encore là quand j'ai quitté la chambre."
+    ""
 
-# game/scenario/8_0_1.rpy:229
-translate english 6dc45c2a:
+# game/scenario/8_0_1.rpy:265
+translate english 9d2ed55e:
 
-    # think "Le dessin n'est pas là. Pourquoi je l'aurais perdu ? Je n'y ai pas touché."
-    think "The drawing isn't here. Why would I have lost it? I didn't touch it."
+    # noam fatigue "Bon, j'ai fait tout ce que je pouvais pour l'instant."
+    noam fatigue ""
 
-# game/scenario/8_0_1.rpy:230
-translate english 05cf6fc8:
+# game/scenario/8_0_1.rpy:266
+translate english aa58ba96:
 
-    # think "J'ai envie de me convaincre que je l'ai rangé ailleurs, mais il n'existe pas beaucoup d'« ailleurs » possibles dans cette chambre."
-    think "I want to convince myself I put it somewhere else, but there aren't many other places in this room."
+    # "Il est déjà tard et j'ai faim. Je vais manger avant de décider à qui je pourrais demander de l'aide."
+    ""
 
-# game/scenario/8_0_1.rpy:232
-translate english c5eaa983:
+# game/scenario/8_0_1.rpy:269
+translate english d78e6d93:
 
-    # "Je me relève malgré l'impression d'abandonner quelque chose d'important."
-    "I get up despite feeling like I'm abandoning something important."
+    # "Je photographie le bureau pour garder une trace de l'endroit où sont mes affaires."
+    ""
 
-# game/scenario/8_0_1.rpy:234
-translate english 89e3d51e:
+# game/scenario/8_0_1.rpy:272
+translate english 20f49ba0:
 
-    # "Mon estomac se rappelle brusquement à moi. Je n'ai rien mangé depuis hier soir et continuer à retourner la chambre ne fera pas réapparaître le dessin."
-    "My stomach suddenly makes itself known. I haven't eaten since last night, and turning the room upside down again won't make the drawing reappear."
-
-# game/scenario/8_0_1.rpy:236
-translate english 3a73cfca:
-
-    # think "Je vais déjeuner, puis je reprendrai les recherches calmement. Les objets ne disparaissent pas sans raison."
-    think "I'll have lunch, then continue searching with a clear head. Things don't disappear for no reason."
-
-# game/scenario/8_0_1.rpy:238
-translate english 1ffbf96a:
-
-    # "Je récupère une veste parmi les vêtements sortis de l'armoire."
-    "I grab a jacket from the clothes I pulled out of the wardrobe."
-
-# game/scenario/8_0_1.rpy:242
-translate english 2580d7c6:
-
-    # think "Je rangerai en rentrant. Pour le moment, je n'ai plus envie de regarder cette pièce."
-    think "I'll clean up when I get back. Right now, I don't want to look at this room anymore."
-
-# game/scenario/8_0_1.rpy:246
-translate english 88126530:
-
-    # "Je remets le tiroir sur ses rails, repousse mes vêtements dans l'armoire et referme sa porte."
-    "I put the drawer back on its rails, shove my clothes into the wardrobe, and close the door."
-
-# game/scenario/8_0_1.rpy:247
-translate english 91cfd05c:
-
-    # think "Je ne sais pas pourquoi j'en ressens le besoin. Peut-être simplement pour être certain de voir si quelque chose bouge encore."
-    think "I don't know why I feel the need to do this. Maybe just so I'll know for sure if anything else moves."
-
-# game/scenario/8_0_1.rpy:251
-translate english cd0820f6:
-
-    # "Je quitte la chambre en refermant la porte derrière moi."
-    "I leave the room and close the door behind me."
-
-# game/scenario/8_0_1.rpy:271
-translate english 5536c402:
-
-    # "La cafétéria est plus bruyante que d'habitude. Les conversations se croisent, les rires viennent sans effort et personne ne surveille les écrans entre deux phrases."
-    "The cafeteria is louder than usual. Conversations overlap, laughter comes easily, and no one keeps checking the screens between sentences."
-
-# game/scenario/8_0_1.rpy:273
-translate english 39417235:
-
-    # think "Deux jours sans Kami, d'une certaine manière, nous nous y sommes faits."
-    think "Two days without Kami, and somehow, we've gotten used to it."
+    # "Je range les vêtements que j'ai sortis et remets le tiroir en place. Je n'ai pas envie de retrouver la chambre dans cet état ce soir."
+    ""
 
 # game/scenario/8_0_1.rpy:275
-translate english 8a7c9a30:
+translate english 52487843:
 
-    # iris sourire "Je commence à croire qu'on est officiellement en vacances. Encore une journée sans annonce et je réclame une grasse matinée collective."
-    iris sourire "I'm starting to think we're officially on vacation. One more day without an announcement, and I'm demanding a group lie-in."
+    # "Je termine le café que Lysa m'a apporté. Il est complètement froid."
+    ""
 
-# game/scenario/8_0_1.rpy:277
-translate english a8ce2317:
+# game/scenario/8_0_1.rpy:276
+translate english e2841f45:
 
-    # julian decontracte "C'est clair ! C'est un vrai soulagement de ne plus être réveillés par Kami."
-    julian decontracte "Seriously! It's such a relief not to have Kami waking us up anymore."
+    # "Je récupère ma veste et ma tablette."
+    ""
 
 # game/scenario/8_0_1.rpy:279
-translate english 91e168fb:
+translate english c4c6c855:
 
-    # mara rire "Tu parles surtout de dormir. Même si j'aimerais comprendre ce qu'il se passe, c'est vrai que c'est reposant."
-    mara rire "You're mostly talking about sleeping. Though I'd like to understand what's going on, I have to admit it's relaxing."
+    # "Je ferme la porte. Le verrou automatique s'enclenche comme hier. Je tire une fois sur la poignée pour vérifier."
+    ""
 
-# game/scenario/8_0_1.rpy:281
-translate english 8ee3b1a2:
+# game/scenario/8_0_1.rpy:300
+translate english fb8f31fa:
 
-    # julian sourire "Le confort est une valeur fondamentale de l'humanité. Encore une cause JUSTE sur laquelle JE peux m'engager."
-    julian sourire "Comfort is a fundamental human value. Another RIGHTEOUS cause that I can dedicate MYSELF to."
-
-# game/scenario/8_0_1.rpy:283
-translate english fa5bd09c:
-
-    # elias detendu "Ça explique beaucoup de choses sur toi, et aucune n'est rassurante."
-    elias detendu "That explains a lot about you, and none of it is reassuring."
-
-# game/scenario/8_0_1.rpy:285
-translate english 0454ed44:
-
-    # "Je m'installe avec mon plateau à côté de Lysa. Elle m'observe à peine une seconde avant de reprendre son repas."
-    "I sit down beside Lysa with my tray. She watches me for barely a second before returning to her meal."
-
-# game/scenario/8_0_1.rpy:287
-translate english 229ddd03:
-
-    # lysa neutre "Tu as une sale tête. Je suppose que le silence de Kami n'a pas amélioré ton sommeil."
-    lysa neutre "You look awful. I guess Kami's silence hasn't helped you sleep."
-
-# game/scenario/8_0_1.rpy:289
-translate english d00351cc:
-
-    # noam fatigue "Rien à voir avec Kami mais... J'ai simplement passé une partie de la matinée à chercher quelque chose."
-    noam fatigue "It's not about Kami, but... I spent part of the morning looking for something."
-
-# game/scenario/8_0_1.rpy:291
-translate english e92a2dc7:
-
-    # lysa taquin "Pas étonnant que tu aies perdu quelque chose quand on voit l'état de ta chambre !"
-    lysa taquin "Looking at the state of your room, I'm not surprised you lost something!"
-
-# game/scenario/8_0_1.rpy:293
-translate english 529982b3:
-
-    # noam colere "Eh ! Mais elle est tout le temps rangée ma chambre !"
-    noam colere "Hey! My room is always tidy!"
-
-# game/scenario/8_0_1.rpy:295
-translate english 20f9109d:
-
-    # lysa taquin "Ouais, c'est ce que tu dis ça !"
-    lysa taquin "Yeah, that's what you say!"
-
-# game/scenario/8_0_1.rpy:296
-translate english 6135438c:
-
-    # lysa reflexion "Sinon, tu veux de l'aide pour t'aider à chercher ?"
-    lysa reflexion "Anyway, want some help looking for it?"
-
-# game/scenario/8_0_1.rpy:299
-translate english e6005d44:
-
-    # think "Ma chambre est clairement en bordel. Il ne faut pas que Lysa voit ça."
-    think "My room is clearly a disaster. Lysa cannot see it like this."
+    # julian sourire "Puisque personne n'a prévu de nous faire travailler aujourd'hui, j'ai proposé à Elen qu'on organise une petite fête ce soir. On a même décidé d'une règle : pendant la fête, personne ne prononce le nom de Kami."
+    julian sourire ""
 
 # game/scenario/8_0_1.rpy:301
-translate english f01f5e49:
+translate english 23ac8708:
 
-    # think "Je pourrais lui parler du dessin. Pourtant, au milieu de cette ambiance presque normale, je n'ai aucune envie de ramener la conversation dans ma chambre."
-    think "I could tell her about the drawing. But with everything feeling almost normal, I don't want to drag the conversation back into my room."
+    # iris reflechit "Je n'ai pas accepté cette règle, moi."
+    iris reflechit ""
 
 # game/scenario/8_0_1.rpy:303
-translate english a65e8694:
+translate english db5d4f2c:
 
-    # noam neutre "C'est gentil mais je vais bien finir par le retrouver."
-    noam neutre "That's nice of you, but I'm sure I'll find it eventually."
+    # elen sourire "Il vient juste de me la proposer. Pour le repas, je pensais qu'on pourrait rapprocher les tables et sortir les vrais verres. Tomas, tu crois qu'il en reste dans la cuisine ?"
+    elen sourire ""
+
+# game/scenario/8_0_1.rpy:304
+translate english 6cafe939:
+
+    # tomas fatigue "Je peux vérifier après manger. J'en avais mis quelques-uns de côté parce qu'il y en a déjà deux de cassés."
+    tomas fatigue ""
 
 # game/scenario/8_0_1.rpy:305
-translate english 55d61b14:
+translate english 36a5b360:
 
-    # "Tomas reste penché sur son écran portable. Son doigt remonte lentement une colonne de chiffres pendant que les autres parlent."
-    "Tomas remains hunched over his portable screen. His finger slowly scrolls up a column of numbers while the others talk."
+    # "Elen se lève avec son assiette pour mesurer l'espace entre les tables. Mara ramène sa chaise vers elle avant qu'Elen ait le temps de la toucher."
+    ""
 
 # game/scenario/8_0_1.rpy:307
-translate english 5b8d61fe:
+translate english 60f1fb2e:
 
-    # iris taquin "Oh non, je commence à savoir ce qu'il se passe quand Tomas tire cette tête-là. Dans quelques secondes, il va nous annoncer une catastrophe."
-    iris taquin "Oh no. I'm starting to recognize that look on Tomas's face. In a few seconds, he's going to announce a disaster."
+    # mara neutre "Tu fais ça après que j'ai mangé. Il y a plein de chaises vides là-bas, je vois pas pourquoi il faut absolument que tu prennes la mienne."
+    mara neutre ""
+
+# game/scenario/8_0_1.rpy:308
+translate english c2e1b811:
+
+    # elen "Je voulais juste voir si on pouvait tous s'asseoir du même côté. Attends, Elias, tu peux pousser un peu celle de derrière ?"
+    elen ""
 
 # game/scenario/8_0_1.rpy:309
-translate english 0d8cbfab:
+translate english df268569:
 
-    # tomas gene "N-Non. Ce n'est pas vraiment une catastrophe. J'ai seulement consulté les statistiques publiques cette nuit."
-    tomas gene "N-No. It's not really a disaster. I just checked the public statistics last night."
+    # elias detendu "Oui, mais le pied est coincé sous la table."
+    elias detendu ""
 
-# game/scenario/8_0_1.rpy:311
-translate english be2b9f3b:
+# game/scenario/8_0_1.rpy:310
+translate english 7b7e3ae8:
 
-    # mara neutre "Pourquoi est-ce que tu consultes des statistiques pendant ton temps libre ? T'as rien de mieux à foutre ?"
-    mara neutre "Why are you looking at statistics in your free time? Don't you have anything better to do?"
+    # "Elias tire sur la chaise. Elen finit par soulever la table pendant que Mara continue de manger."
+    ""
 
 # game/scenario/8_0_1.rpy:312
-translate english 25039fd4:
+translate english 0335e57f:
 
-    # mara taquin "Un beau gars comme toi, je peux l'occuper de plusieurs manières moi..."
-    mara taquin "A handsome guy like you... I could keep you busy in plenty of ways."
-
-# game/scenario/8_0_1.rpy:314
-translate english 6838e75a:
-
-    # tomas gene "... J'aime bien fouiller dans les données. C'est toujours très enrichissant."
-    tomas gene "...I like digging through data. It's always very informative."
-
-# game/scenario/8_0_1.rpy:316
-translate english 75c48c55:
-
-    # iris rire "Je ne sais pas qui j'ai le plus envie de détester. Mara avec ses phrases louches ou Tomas avec ses tableaux à la noix."
-    iris rire "I don't know which of you I want to hate more. Mara and her creepy lines, or Tomas and his stupid spreadsheets."
-
-# game/scenario/8_0_1.rpy:318
-translate english 646edc27:
-
-    # tomas reflechit "C'est important... Depuis le vote du sixième jour, je n'ai trouvé aucune nouvelle exécution enregistrée."
-    tomas reflechit "This is important... Since the vote on Day 6, I haven't found a single newly recorded execution."
-
-# game/scenario/8_0_1.rpy:320
-translate english 16dea030:
-
-    # "Autour de la table, les sourires s'effacent sans que personne ait besoin de réclamer le silence."
-    "Around the table, the smiles disappear without anyone needing to call for silence."
-
-# game/scenario/8_0_1.rpy:322
-translate english 57e68543:
-
-    # noam surpris "Ah c'est ce dont on parlait hier ?"
-    noam surpris "Oh, is this what we were talking about yesterday?"
-
-# game/scenario/8_0_1.rpy:324
-translate english 5549bda1:
-
-    # tomas reflechit "Ouais... Dans tous les districts. Le compteur mondial est resté à zéro pendant deux journées complètes."
-    tomas reflechit "Yeah... In every district. The global counter has stayed at zero for two full days."
-
-# game/scenario/8_0_1.rpy:325
-translate english 0a32d7d1:
-
-    # tomas inquiet "C'est juste tellement improbable que c'est presque impossible."
-    tomas inquiet "It's so unlikely that it's practically impossible."
-
-# game/scenario/8_0_1.rpy:327
-translate english f0d7088c:
-
-    # elen surpris "Attends... Mais c'est TROOOP BIEN ! Plus aucune exécution !"
-    elen surpris "Wait... But that's AMAZING! No more executions!"
-
-# game/scenario/8_0_1.rpy:329
-translate english 18735105:
-
-    # mara surpris "T'es vraiment sûr que c'est impossible ?"
-    mara surpris "Are you really sure it's impossible?"
-
-# game/scenario/8_0_1.rpy:331
-translate english 17d6b094:
-
-    # tomas inquiet "Techniquement, c'est toujours possible. Statistiquement, compte tenu des chiffres précédents, c'est extrêmement improbable."
-    tomas inquiet "Technically, it's still possible. Statistically, given the previous figures, it's extremely unlikely."
-
-# game/scenario/8_0_1.rpy:333
-translate english 0b8ff816:
-
-    # noam reflechit "Depuis que Kami a commencé à buguer il n'y a plus aucune exécution ?"
-    noam reflechit "So there haven't been any executions since Kami started glitching?"
-
-# game/scenario/8_0_1.rpy:335
-translate english dc00ab39:
-
-    # julian decontracte "Moi j'ai compris ce qu'il se passe. Elias renverse une tasse de café sur une machine, Kami disparaît et plus personne n'est exécuté dans le monde."
-    julian decontracte "I know what happened. Elias spills a cup of coffee on a machine, Kami disappears, and no one else in the world gets executed."
-
-# game/scenario/8_0_1.rpy:336
-translate english 139462b6:
-
-    # julian sourire "Nous avons devant nous le héros de l'humanité. Il est armé de son imparable tasse de café ! J'annonce, le grand Elias !"
-    julian sourire "Behold humanity's hero, armed with his unstoppable cup of coffee! Ladies and gentlemen: the great Elias!"
-
-# game/scenario/8_0_1.rpy:338
-translate english fe337cca:
-
-    # elias detendu "J'ai rien fait. J'ai même pas fait exprès de renverser ce foutu café."
-    elias detendu "I didn't do anything. I didn't even spill that damn coffee on purpose."
-
-# game/scenario/8_0_1.rpy:340
-translate english d337dc16:
-
-    # iris sourire "On rigole, mais c'est pas impossible. Tu as peut-être bien sauvé le monde par maladresse. Ça te ressemble bien."
-    iris sourire "We're joking, but it's possible. You might really have saved the world by being clumsy. That does sound like you."
-
-# game/scenario/8_0_1.rpy:342
-translate english ffe2abb5:
-
-    # mara rire "C'est complètement ridicule présenté comme ça, mais je préfère cette version à toutes les autres."
-    mara rire "It sounds completely ridiculous when you put it like that, but I prefer that version to all the others."
-
-# game/scenario/8_0_1.rpy:344
-translate english 86d049fd:
-
-    # elias fatigue "Vous êtes vraiment cons..."
-    elias fatigue "You guys are such idiots..."
-
-# game/scenario/8_0_1.rpy:346
-translate english 46c88d6d:
-
-    # "Il sourit malgré lui. Je ne me rappelle plus la dernière fois où je l'ai vu se détendre assez longtemps pour oublier de se méfier."
-    "He smiles despite himself. I can't remember the last time I saw him relax long enough to stop being wary."
-
-# game/scenario/8_0_1.rpy:350
-translate english b8779fe8:
-
-    # noam taquin "Franchement, Elias, je suis impressionné. Très peu de gens peuvent prétendre avoir neutralisé Kami avec un café."
-    noam taquin "Honestly, Elias, I'm impressed. Very few people can claim to have neutralized Kami with a cup of coffee."
-
-# game/scenario/8_0_1.rpy:352
-translate english 9a20eccf:
-
-    # julian sourire "Enfin quelqu'un de lucide. Je commençais à désespérer de ce groupe."
-    julian sourire "Finally, someone with some sense. I was starting to lose hope in this group."
-
-# game/scenario/8_0_1.rpy:354
-translate english 8d7b05bc:
-
-    # elias rire "Je vous déteste tous, sans exception."
-    elias rire "I hate every single one of you."
-
-# game/scenario/8_0_1.rpy:357
-translate english 6670a725:
-
-    # noam inquiet "Ou alors quelque chose dysfonctionne réellement. Et si l'absence d'exécutions est liée à la panne, rien ne garantit que ça durera longtemps."
-    noam inquiet "Or something really is malfunctioning. And if the lack of executions is tied to the outage, there's no guarantee it'll last."
-
-# game/scenario/8_0_1.rpy:359
-translate english beda630f:
-
-    # mara fatigue "Oui... Il y a aussi cette possibilité. Mais je préfère la version du café héroïque, ça claque mieux."
-    mara fatigue "Yeah... That's also possible. But I prefer the heroic coffee story. It sounds better."
-
-# game/scenario/8_0_1.rpy:361
-translate english 977cf5a6:
-
-    # tomas inquiet "C'est pourtant celle que je considère comme la plus probable."
-    tomas inquiet "And yet, that's the explanation I consider most likely."
-
-# game/scenario/8_0_1.rpy:363
-translate english b5c29a90:
-
-    # iris taquin "En attendant de savoir, je compte bien profiter du calme."
-    iris taquin "Until we know for sure, I fully intend to enjoy the peace and quiet."
-
-# game/scenario/8_0_1.rpy:365
-translate english 23599b93:
-
-    # lysa blase "Parce que tu as peur que Kami revienne demain ?"
-    lysa blase "Because you're afraid Kami will come back tomorrow?"
-
-# game/scenario/8_0_1.rpy:367
-translate english eded11d7:
-
-    # iris fatigue "J'ai peur qu'elle revienne dans cinq minutes et qu'elle nous fasse payer chaque seconde de répit."
-    iris fatigue "I'm afraid she'll come back in five minutes and make us pay for every second of peace we got."
-
-# game/scenario/8_0_1.rpy:369
-translate english f2524bf9:
-
-    # "Un silence bref traverse la table. Il ne dure pas assez longtemps pour briser l'ambiance, seulement pour rappeler que personne n'a réellement oublié où nous sommes."
-    "A brief silence passes over the table. It doesn't last long enough to ruin the mood—only long enough to remind us that no one has truly forgotten where we are."
-
-# game/scenario/8_0_1.rpy:371
-translate english b298de27:
-
-    # julian sourire "Alors profitons-en tant que c'est encore possible. Je refuse de laisser une menace hypothétique gâcher un déjeuner bien réel."
-    julian sourire "Then let's enjoy it while we still can. I refuse to let a hypothetical threat ruin a very real lunch."
-
-# game/scenario/8_0_1.rpy:373
-translate english c142e50d:
-
-    # elias detendu "Pour une fois, je suis d'accord avec lui."
-    elias detendu "For once, I agree with him."
-
-# game/scenario/8_0_1.rpy:375
-translate english 0d94c05b:
-
-    # mara rire "Quelqu'un devrait noter la date. Ça risque de ne jamais se reproduire."
-    mara rire "Someone should write down the date. It may never happen again."
-
-# game/scenario/8_0_1.rpy:377
-translate english 1415fb3f:
-
-    # "Les discussions reprennent autour de sujets sans importance : la nourriture, le sommeil et les souvenirs du monde d'avant. Pendant quelques minutes, nous ressemblons presque à des gens ordinaires."
-    "The conversation moves on to things that don't matter: food, sleep, and memories of the old world. For a few minutes, we almost look like ordinary people."
-
-# game/scenario/8_0_1.rpy:379
-translate english 962fcaa5:
-
-    # think "Presque. Le dessin n'était pas dans ma chambre et, même entouré par leurs voix, je n'arrive pas à l'oublier complètement."
-    think "Almost. The drawing wasn't in my room, and even surrounded by their voices, I can't completely forget about it."
-
-# game/scenario/8_0_1.rpy:416
-translate english ba00f914:
-
-    # "L'après-midi s'écoule dans un calme presque suspect. Je retrouve Lysa, Ryn et Elias à la cafétéria, mais personne ne semble réellement concentré sur ce qu'il fait."
-    "The afternoon passes in an almost suspicious calm. I meet Lysa, Ryn, and Elias in the cafeteria, but no one seems truly focused on what they're doing."
-
-# game/scenario/8_0_1.rpy:418
-translate english 1dcf4c38:
-
-    # lysa neutre "Tu as vu Kael depuis ce matin ? Il est parti juste après le déjeuner et il avait l'air... différent."
-    lysa neutre "Have you seen Kael since this morning? He left right after lunch, and he seemed... different."
-
-# game/scenario/8_0_1.rpy:420
-translate english d9e691a3:
-
-    # noam hesitation "Non. Qu'est-ce que tu veux dire par « différent » ?"
-    noam hesitation "No. What do you mean by 'different'?"
-
-# game/scenario/8_0_1.rpy:422
-translate english d037bceb:
-
-    # ryn desaccord "Il tournait en rond dans les couloirs. Je l'ai croisé deux fois et, la seconde, il ne m'a même pas remarqué."
-    ryn desaccord "He was pacing through the corridors. I passed him twice, and the second time, he didn't even notice me."
-
-# game/scenario/8_0_1.rpy:424
-translate english 6632b541:
-
-    # elias fatigue "J'ai essayé de lui parler près des chambres. Il a marmonné quelque chose avant de repartir dans l'autre sens."
-    elias fatigue "I tried talking to him near the bedrooms. He muttered something, then walked off in the other direction."
-
-# game/scenario/8_0_1.rpy:426
-translate english aca5d5e0:
-
-    # "Je repose mon verre. Kael n'est pas du genre à ignorer quelqu'un sans même s'en rendre compte."
-    "I set my glass down. Kael isn't the kind of person to ignore someone without even realizing it."
-
-# game/scenario/8_0_1.rpy:430
-translate english cc9901da:
-
-    # noam inquiet "Quelque chose cloche. Je vais le chercher avant qu'il continue à tourner seul dans les couloirs."
-    noam inquiet "Something's wrong. I'll look for him before he keeps wandering the corridors alone."
-
-# game/scenario/8_0_1.rpy:431
-translate english bf7b1ff1:
-
-    # noam neutre "Au moins pour savoir ce qui lui arrive exactement."
-    noam neutre "If nothing else, I want to find out exactly what's going on with him."
-
-# game/scenario/8_0_1.rpy:434
-translate english 1f3c76f8:
-
-    # noam hesitation "On a tous besoin de rester seuls parfois. Il sait où nous trouver s'il veut parler... Enfin, je suppose."
-    noam hesitation "We all need to be alone sometimes. He knows where to find us if he wants to talk... I guess."
-
-# game/scenario/8_0_1.rpy:435
-translate english ce5c53e7:
-
-    # ryn hesitation "Peut-être, mais je n'aimais vraiment pas la tête qu'il faisait."
-    ryn hesitation "Maybe, but I really didn't like the look on his face."
-
-# game/scenario/8_0_1.rpy:448
-translate english b6d84495:
-
-    # "La porte claque contre le mur. Kael entre d'un pas brutal, s'arrête au milieu de la pièce et nous dévisage comme s'il cherchait un visage précis parmi nous."
-    "The door slams against the wall. Kael storms in, stops in the middle of the room, and stares at us as if searching for a specific face."
-
-# game/scenario/8_0_1.rpy:450
-translate english 3699a2f2:
-
-    # kael colere "C'est qui ?!"
-    kael colere "Who was it?!"
-
-# game/scenario/8_0_1.rpy:452
-translate english 57e7f98c:
-
-    # elias choc "Kael... Qu'est-ce qui se passe ?"
-    elias choc "Kael... What's going on?"
-
-# game/scenario/8_0_1.rpy:454
-translate english d94f3178:
-
-    # kael colere "Qui est entré dans ma chambre ? Quelqu'un y est allé et a pris quelque chose."
-    kael colere "Who went into my room? Someone was in there and took something."
-
-# game/scenario/8_0_1.rpy:456
-translate english e8d9635e:
-
-    # ryn inquiet "Attends, comment tu peux être sûr que quelqu'un est entré dans ta chambre ?"
-    ryn inquiet "Wait, how can you be sure someone entered your room?"
-
-# game/scenario/8_0_1.rpy:458
-translate english d19f6d50:
-
-    # kael colere "Parce que je cherche depuis ce matin ! Elle était sous mon oreiller et elle n'est plus nulle part."
-    kael colere "Because I've been looking since this morning! It was under my pillow, and now it's nowhere!"
-
-# game/scenario/8_0_1.rpy:460
-translate english bfb8e0b6:
-
-    # noam triste "Attends, calme-toi..."
-    noam triste "Wait, calm down..."
-
-# game/scenario/8_0_1.rpy:462
-translate english a3e98a6e:
-
-    # lysa choc "Qu'est-ce qui a disparu ?"
-    lysa choc "What went missing?"
-
-# game/scenario/8_0_1.rpy:464
-translate english 54f6a3b9:
-
-    # kael inquiet "La photo de ma sœur. Celle de Léa."
-    kael inquiet "The photo of my sister. The one of Léa."
-
-# game/scenario/8_0_1.rpy:466
-translate english 9d2e7fb6:
-
-    # "Personne ne répond. Lysa ferme brièvement les yeux, Elias recule d'un demi-pas et Ryn baisse le regard."
-    "No one answers. Lysa briefly closes her eyes, Elias takes half a step back, and Ryn lowers his gaze."
-
-# game/scenario/8_0_1.rpy:467
-translate english 1a9610fe:
-
-    # "Les mains de Kael tremblent de colère."
-    "Kael's hands are shaking with anger."
-
-# game/scenario/8_0_1.rpy:469
-translate english 19e857d4:
-
-    # kael colere "Alors je vous le demande une dernière fois : qui a pris la photo ?!"
-    kael colere "So I'm asking you one last time: who took the photo?!"
-
-# game/scenario/8_0_1.rpy:493
-translate english 10420a3d:
-
-    # "Le calme revient progressivement. Kael reste assis, les coudes sur les genoux, encore essoufflé mais enfin capable de nous entendre."
-    "Calm gradually returns. Kael remains seated, his elbows on his knees, still out of breath but finally able to hear us."
-
-# game/scenario/8_0_1.rpy:494
-translate english 8ecf6c98:
-
-    # "Lysa approche une chaise et pose une main sur l'accoudoir, près de lui, sans essayer de le toucher."
-    "Lysa pulls over a chair and rests one hand on the armrest near him without trying to touch him."
-
-# game/scenario/8_0_1.rpy:496
-translate english a0baf04f:
-
-    # noam reflechit "On devrait vérifier les autres chambres. Si quelqu'un est entré chez toi, il a peut-être fouillé ailleurs."
-    noam reflechit "We should check the other rooms. If someone got into yours, they may have searched somewhere else too."
-
-# game/scenario/8_0_1.rpy:498
-translate english 55cdef86:
-
-    # kael effondre "Ça ne ramènera pas la photo. Elle n'est plus là, c'est tout."
-    kael effondre "That won't bring the photo back. It's gone. That's all there is to it."
-
-# game/scenario/8_0_1.rpy:500
-translate english 12ffc09f:
-
-    # elias choc "Qui pourrait faire un truc pareil ? Il fallait savoir ce que tu cachais et exactement où chercher."
-    elias choc "Who would do something like that? They'd have to know what you were hiding and exactly where to look."
-
-# game/scenario/8_0_1.rpy:501
-translate english 3ffd7d52:
-
-    # elias reflechit "Et pourquoi quelqu'un te piquerait une photo ? Faut dire que ça n'a pas de sens..."
-    elias reflechit "And why would anyone steal a photo from you? It doesn't make any sense..."
-
-# game/scenario/8_0_1.rpy:503
-translate english 01eaa643:
-
-    # "Je regarde les quatre personnes autour de moi. Nous avons mangé, voté et vécu ensemble pendant plus d'une semaine. Pourtant, les chambres sont verrouillées et les couloirs surveillés."
-    "I look at the four people around me. We've eaten, voted, and lived together for over a week. Yet the rooms are locked and the corridors are monitored."
-
-# game/scenario/8_0_1.rpy:505
-translate english 8b9d168c:
-
-    # think "Kami se tait depuis deux jours, est-ce que c'est pour ça que quelqu'un se permettrait de nous voler nos affaires ?!"
-    think "Kami has been silent for two days. Is that why someone suddenly thinks they can steal our things?!"
-
-# game/scenario/8_0_1.rpy:506
-translate english ffef3ef0:
-
-    # think "Non, Elias vient de le dire, ça n'a pas de sens..."
-    think "No. Elias just said it—it doesn't make sense..."
-
-# game/scenario/8_0_1.rpy:508
-translate english d6cfea0c:
-
-    # noam inquiet "Il faut que je vous dise quelque chose. Moi aussi, j'ai perdu un objet ce matin."
-    noam inquiet "I need to tell you something. I lost something this morning too."
-
-# game/scenario/8_0_1.rpy:510
-translate english 8d2475d5:
-
-    # "Tous les regards se tournent vers moi. Kael relève lentement la tête."
-    "Everyone turns toward me. Kael slowly raises his head."
-
-# game/scenario/8_0_1.rpy:512
-translate english fd8ba887:
-
-    # noam inquiet "C'est un dessin que Juliette, ma petite sœur, m'avait fait. Je l'avais encore hier soir."
-    noam inquiet "It's a drawing Juliette, my little sister, made for me. I still had it last night."
-
-# game/scenario/8_0_1.rpy:513
-translate english d0924291:
-
-    # noam inquiet "J'ai fouillé toute ma chambre au réveil, mais il a disparu et j'arrive pas à le retrouver."
-    noam inquiet "I searched my entire room when I woke up, but it's gone, and I can't find it anywhere."
-
-# game/scenario/8_0_1.rpy:515
-translate english ad6f58b6:
-
-    # lysa choc "Toi aussi ? Pourquoi tu ne nous en as pas parlé ce matin ?"
-    lysa choc "You too? Why didn't you tell us this morning?"
-
-# game/scenario/8_0_1.rpy:517
-translate english 0f597330:
-
-    # noam hesitation "Je pensais l'avoir mal rangé. Je préférais croire ça plutôt que d'imaginer quelqu'un entrer dans ma chambre sans permission."
-    noam hesitation "I thought I'd misplaced it. I preferred believing that to imagining someone entering my room without permission."
-
-# game/scenario/8_0_1.rpy:519
-translate english fcf08a29:
-
-    # elias inquiet "Donc Kael ne s'est pas trompé, et toi non plus. Quelqu'un a fouillé au moins deux chambres. Vous savez de quand ça date ?"
-    elias inquiet "So Kael wasn't mistaken, and neither were you. Someone searched at least two rooms. Do you know when it happened?"
-
-# game/scenario/8_0_1.rpy:521
-translate english 224b058a:
-
-    # noam triste "Je suis persuadé qu'il était encore là hier."
-    noam triste "I'm certain it was still there yesterday."
-
-# game/scenario/8_0_1.rpy:523
-translate english c16c5233:
-
-    # kael effondre "... Mais pourquoi...? Je ne comprends pas..."
-    kael effondre "...But why...? I don't understand..."
-
-# game/scenario/8_0_1.rpy:525
-translate english f8ffa1e9:
-
-    # noam reflechit "Quelqu'un a peut-être choisi précisément ce qui avait le plus de valeur pour nous ?"
-    noam reflechit "Maybe someone deliberately took the things that meant the most to us?"
-
-# game/scenario/8_0_1.rpy:529
-translate english 01152309:
-
-    # "Les minutes passent. Les autres finissent par se lever, non pour partir, mais parce que rester immobiles autour de Kael devient insupportable."
-    "The minutes pass. Eventually, the others stand—not to leave, but because remaining still around Kael becomes unbearable."
-
-# game/scenario/8_0_1.rpy:531
-translate english 384e6492:
-
-    # think "Je reste encore un moment. Il faut découvrir qui a fait ça avant qu'un autre objet disparaisse, ou que quelqu'un décide de chercher un coupable au hasard."
-    think "I stay a little longer. We need to find out who did this before something else disappears, or someone decides to blame a random suspect."
-
-# game/scenario/8_0_1.rpy:532
-translate english 357d4934:
-
-    # think "Pour le moment, je n'ai que deux certitudes : quelqu'un est entré dans nos chambres et a pris exactement ce qui comptait le plus pour nous."
-    think "For now, I only know two things for certain: someone entered our rooms and took exactly what mattered most to us."
-
-# game/scenario/8_0_1.rpy:533
-translate english f1fc3cb4:
-
-    # think "Je ne sais pas encore qui. Pas encore."
-    think "I don't know who yet. Not yet."
-
-# game/scenario/8_0_1.rpy:546
-translate english b5bc1e4b:
-
-    # "Après avoir erré dans les couloirs sans savoir quoi chercher, je retourne dans ma chambre et referme soigneusement la porte."
-    "After wandering the corridors without knowing what to look for, I return to my room and carefully close the door."
-
-# game/scenario/8_0_1.rpy:547
-translate english 50f1735f:
-
-    # "Le désordre du matin n'a pas bougé. Le sac reste ouvert sur le lit, le placard ferme mal et aucun dessin n'est miraculeusement réapparu pendant mon absence."
-    "The mess from this morning hasn't moved. The bag is still open on the bed, the wardrobe won't close properly, and no drawing has miraculously reappeared while I was gone."
-
-# game/scenario/8_0_1.rpy:549
-translate english c93613a6:
-
-    # think "Deux jours sans Kami ont suffi pour nous faire croire que nous étions libres. Maintenant, quelqu'un rôde et nous pique nos affaires..."
-    think "Two days without Kami were enough to make us believe we were free. Now someone's prowling around and stealing our things..."
-
-# game/scenario/8_0_1.rpy:551
-translate english 9e4044cd:
-
-    # "Je m'assieds sur le bord du lit et regarde chaque meuble comme si la personne qui était entrée avait pu laisser une trace évidente."
-    "I sit on the edge of the bed and study every piece of furniture, as if whoever came in might have left an obvious clue."
-
-# game/scenario/8_0_1.rpy:553
-translate english d776094f:
-
-    # think "Quelqu'un est venu ici. C'est sûr. Cette personne savait ce qui comptait pour moi et elle l'a emporté sans toucher au reste."
-    think "Someone was here. I'm sure of it. They knew what mattered to me and took it without touching anything else."
-
-# game/scenario/8_0_1.rpy:555
-translate english c6bd9fb7:
-
-    # "L'écran mural demeure noir. Son silence ne me rassure plus du tout."
-    "The wall screen remains black. Its silence doesn't reassure me at all anymore."
-
-# game/scenario/8_0_1.rpy:557
-translate english 5d4aef8c:
-
-    # think "Peut-être que tout ça n'a rien à voir avec Kami. Ou peut-être que cette peur est exactement ce qu'elle attendait de son absence."
-    think "Maybe none of this has anything to do with Kami. Or maybe this fear is exactly what she wanted her absence to create."
-
-# game/scenario/8_0_1.rpy:559
-translate english 0dd0906f:
-
-    # "Je tire la chaise jusqu'à la porte et la bloque sous la poignée. Ce n'est pas une vraie protection, mais je saurai au moins si quelqu'un essaie d'entrer pendant mon sommeil."
-    "I drag the chair over to the door and wedge it under the handle. It isn't real protection, but at least I'll know if someone tries to come in while I'm asleep."
-
-# game/scenario/8_0_1.rpy:561
-translate english 0e1e0fba:
-
-    # think "Demain, je trouverai qui a pris le dessin et la photo. Même si la réponse me conduit vers l'un d'entre nous."
-    think "Tomorrow, I'll find out who took the drawing and the photo. Even if the answer leads me to one of us."
-
-translate english strings:
-
-    # game/scenario/8_0_1.rpy:240
-    old "Laisser la chambre telle quelle."
-    new "Leave the room as it is."
-
-    # game/scenario/8_0_1.rpy:240
-    old "Remettre l'essentiel en place avant de sortir."
-    new "Put the essentials back before leaving."
-
-    # game/scenario/8_0_1.rpy:348
-    old "Rentrer dans la blague."
-    new "Play along with the joke."
-
-    # game/scenario/8_0_1.rpy:348
-    old "Rester prudent."
-    new "Stay cautious."
-
-    # game/scenario/8_0_1.rpy:428
-    old "Aller voir s'il va bien."
-    new "Go check on him."
-
-    # game/scenario/8_0_1.rpy:428
-    old "Attendre, il est peut-être juste fatigué."
-    new "Wait. Maybe he's just tired."
-
-# TODO: Translation updated at 2026-11-06 17:50
-
-# game/scenario/8_0_1.rpy:343
-translate english e55ba307:
-
-    # julian decontracte "Vous imaginez ? Elias renverse un café et sauve le monde. Même moi, j'aurais pas osé inventer ça !"
+    # julian decontracte "Je m'occuperai du programme. Ryn, je me suis dit que tu pourrais ouvrir la soirée en nous racontant quelque chose sur toi."
     julian decontracte ""
 
-# game/scenario/8_0_1.rpy:562
-translate english d44efeed:
+# game/scenario/8_0_1.rpy:313
+translate english 808b48b5:
 
-    # think "Je devrais garder ces faits séparés du Codex. Pas du lore : une trace de ce qui nous arrive."
-    think "I should keep these facts separate from the Codex. This isn't lore—it's a record of what's happening to us."
+    # ryn neutre "Je mangerai avec vous si tu me laisses tranquille. C'est déjà pas mal."
+    ryn neutre ""
+
+# game/scenario/8_0_1.rpy:314
+translate english 9a2620a4:
+
+    # noam taquin "Vous avez commencé à organiser ça à quelle heure ?"
+    noam taquin ""
+
+# game/scenario/8_0_1.rpy:315
+translate english 41bf8f22:
+
+    # elen joie "Il y a dix minutes ! Il y a encore rien de prévu, mais viens t'asseoir, je te montrerai où on pensait mettre les tables."
+    elen joie ""
+
+# game/scenario/8_0_1.rpy:316
+translate english e8a2357a:
+
+    # noam fatigue "Je vais déjà manger, sinon je vais finir par vous aider sans avoir touché à mon assiette."
+    noam fatigue ""
+
+# game/scenario/8_0_1.rpy:317
+translate english 244e896d:
+
+    # "Je m'installe près de Lysa. Elle décale son gobelet pour me faire de la place."
+    ""
+
+# game/scenario/8_0_1.rpy:320
+translate english 449ec1b0:
+
+    # lysa neutre "Alors, tu as avancé depuis que je suis partie ?"
+    lysa neutre ""
+
+# game/scenario/8_0_1.rpy:321
+translate english 0a1f60bd:
+
+    # noam hesitation "Un peu. Je me souviens mieux de ce que j'ai fait hier matin, mais je sais toujours pas quand il a disparu. J'ai noté les heures sur ma tablette."
+    noam hesitation ""
+
+# game/scenario/8_0_1.rpy:322
+translate english 50ce6ff7:
+
+    # lysa "On pourra revoir ça tous les deux, après. Là, mange un peu, je te vois hésiter depuis que tu t'es assis."
+    lysa ""
+
+# game/scenario/8_0_1.rpy:323
+translate english b16959e8:
+
+    # noam "C'est surtout que j'ai pas envie d'en parler devant tout le monde."
+    noam ""
+
+# game/scenario/8_0_1.rpy:324
+translate english 933be241:
+
+    # "Elle acquiesce et me passe le pain."
+    ""
+
+# game/scenario/8_0_1.rpy:326
+translate english 344612fa:
+
+    # lysa neutre "Tu as l'air crevé. T'as mal dormi ?"
+    lysa neutre ""
+
+# game/scenario/8_0_1.rpy:327
+translate english 6993d719:
+
+    # noam fatigue "J'ai passé une bonne partie de la nuit à chercher un truc dans ma chambre. J'ai recommencé ce matin, mais j'ai pas eu beaucoup plus de chance."
+    noam fatigue ""
+
+# game/scenario/8_0_1.rpy:328
+translate english 47f0279e:
+
+    # lysa "Si tu veux un deuxième avis, je peux passer. Je te promets de ne pas ouvrir les tiroirs sans ton autorisation."
+    lysa ""
+
+# game/scenario/8_0_1.rpy:330
+translate english eb52801b:
+
+    # think "Heureusement que j'ai rangé un peu avant de sortir."
+    think ""
+
+# game/scenario/8_0_1.rpy:331
+translate english b0712d2d:
+
+    # noam hesitation "Merci, je te dirai si j'ai besoin. Pour l'instant, je voudrais essayer de comprendre tout seul."
+    noam hesitation ""
+
+# game/scenario/8_0_1.rpy:332
+translate english 873fe69b:
+
+    # "Elle me laisse terminer mon repas sans poser d'autre question."
+    ""
+
+# game/scenario/8_0_1.rpy:334
+translate english 5016a5bb:
+
+    # elen sourire "On pourrait demander à chacun de préparer quelque chose. Pas forcément de la nourriture, même une activité. Elias, tu connais des jeux auxquels on peut jouer à douze ?"
+    elen sourire ""
+
+# game/scenario/8_0_1.rpy:335
+translate english ea8d5010:
+
+    # elias sourire "Il y en a un avec des bouts de papier. Chacun écrit des noms de personnages connus, on les mélange, et après il faut les faire deviner. Par contre, si on vient tous de districts différents, je sais pas si on aura les mêmes références."
+    elias sourire ""
+
+# game/scenario/8_0_1.rpy:336
+translate english ce1fc72a:
+
+    # julian "On peut mettre nos propres noms. Je veux voir quelqu'un essayer de faire deviner Mara sans dire un mot."
+    julian ""
+
+# game/scenario/8_0_1.rpy:337
+translate english f2ffe39c:
+
+    # mara neutre "Et moi, je veux pouvoir finir mes œufs."
+    mara neutre ""
+
+# game/scenario/8_0_1.rpy:338
+translate english cbee073a:
+
+    # "Elen essaie le jeu quand même. Elle mime quelque chose avec ses bras, puis attend qu'Elias devine. Il propose Goumi. Ce n'était manifestement pas ce qu'elle avait en tête."
+    ""
+
+# game/scenario/8_0_1.rpy:341
+translate english affe5057:
+
+    # iris reflechit "Au fait, pourquoi attendre ce soir pour essayer de joindre Kami ? Kael, tu m'avais dit qu'il restait des commandes auxquelles le système répondait."
+    iris reflechit ""
+
+# game/scenario/8_0_1.rpy:342
+translate english d084f574:
+
+    # kael reflechit "Oui, la station continue de recevoir les commandes habituelles. Mais ce sont des fonctions qui peuvent tourner sans elle. Je n'ai rien trouvé qui me permette de savoir si elle nous entend encore."
+    kael reflechit ""
+
+# game/scenario/8_0_1.rpy:343
+translate english 9715c37c:
+
+    # iris "Je voudrais quand même essayer. Il y a des choses qu'on n'a pas testées, et je peux m'en occuper si tu n'as pas le temps."
+    iris ""
+
+# game/scenario/8_0_1.rpy:344
+translate english a92a24e7:
+
+    # ryn desaccord "Faites ce que vous voulez, mais prévenez-nous avant de couper quelque chose. Hier, j'ai dû attendre dans le couloir pendant qu'on vérifiait le matériel."
+    ryn desaccord ""
+
+# game/scenario/8_0_1.rpy:345
+translate english 63f29d8c:
+
+    # elias gene "J'y suis pour rien, hein. Je suis juste venu aider."
+    elias gene ""
+
+# game/scenario/8_0_1.rpy:348
+translate english 0acfca73:
+
+    # "Kael pose sa fourchette et se tourne vers Tomas."
+    ""
+
+# game/scenario/8_0_1.rpy:349
+translate english 8f34c2aa:
+
+    # kael reflechit "J'ai commencé à regarder les relevés que tu m'as envoyés hier soir. Pour ce que j'ai pu vérifier, j'arrive au même résultat que toi. Je n'ai pas encore fini, il faudrait que je récupère le reste des données."
+    kael reflechit ""
+
+# game/scenario/8_0_1.rpy:350
+translate english 933f4f69:
+
+    # tomas inquiet "Je comptais justement venir te voir après manger."
+    tomas inquiet ""
+
+# game/scenario/8_0_1.rpy:351
+translate english 144ace92:
+
+    # iris reflechit "Vous parlez de quoi ? Si c'est lié à Kami, ça m'intéresse."
+    iris reflechit ""
+
+# game/scenario/8_0_1.rpy:353
+translate english 657798ca:
+
+    # "Tomas sort sa tablette et la garde un moment sur ses genoux."
+    ""
+
+# game/scenario/8_0_1.rpy:354
+translate english 3451072e:
+
+    # tomas inquiet "Kael, j'aurais besoin que tu regardes un truc avec moi aujourd'hui. J'ai refait les vérifications cette nuit et ce matin, mais je ne suis pas sûr de ce que je lis."
+    tomas inquiet ""
+
+# game/scenario/8_0_1.rpy:355
+translate english b6a67c0c:
+
+    # noam hesitation "Tu as toujours les mêmes chiffres ?"
+    noam hesitation ""
+
+# game/scenario/8_0_1.rpy:356
+translate english 1ea2bbbc:
+
+    # tomas "Oui. J'aurais préféré qu'ils aient changé depuis hier."
+    tomas ""
+
+# game/scenario/8_0_1.rpy:357
+translate english 0aac1f04:
+
+    # iris reflechit "Quels chiffres ?"
+    iris reflechit ""
+
+# game/scenario/8_0_1.rpy:358
+translate english b4ae1fc5:
+
+    # "Tomas pose sa tablette sur la table et ouvre les relevés."
+    ""
+
+# game/scenario/8_0_1.rpy:361
+translate english c5de09d4:
+
+    # tomas inquiet "J'ai regardé le nombre d'exécutions enregistrées dans les données auxquelles on a accès. Depuis le jour six, le total n'a pas changé, et c'est pareil sur les quatre flux. J'ai attendu de voir si ça se remettrait à jour, mais pour le moment, rien."
+    tomas inquiet ""
+
+# game/scenario/8_0_1.rpy:362
+translate english 999a89cb:
+
+    # elen surpris "Tu veux dire que Kami a arrêté de sanctionner les gens ?"
+    elen surpris ""
+
+# game/scenario/8_0_1.rpy:363
+translate english 2dc13392:
+
+    # tomas "Non, attends, j'en sais rien. Si les données ne nous parviennent plus, on aurait exactement le même résultat. Je voulais justement que Kael m'aide à faire la différence."
+    tomas ""
+
+# game/scenario/8_0_1.rpy:364
+translate english bf910cdd:
+
+    # iris "Montre-moi la dernière synchronisation. Tu as les données des jours précédents sur la même tablette ?"
+    iris ""
+
+# game/scenario/8_0_1.rpy:365
+translate english 26e67d69:
+
+    # "Tomas fait défiler les relevés pendant qu'Iris se rapproche de lui. Elen essaie aussi de voir l'écran, mais Julian déplace son verre pour éviter qu'elle ne le renverse."
+    ""
+
+# game/scenario/8_0_1.rpy:367
+translate english e351eadd:
+
+    # mara agace "Ça fait depuis hier que tu as vu ça ? Et tu n'en as parlé à personne pendant le repas ?"
+    mara agace ""
+
+# game/scenario/8_0_1.rpy:369
+translate english 9f960def:
+
+    # tomas "J'en ai parlé à Noam. Je lui ai demandé de ne rien dire tant que je n'aurais pas refait les calculs, parce que je savais très bien ce qui allait se passer si je l'annonçais comme ça."
+    tomas ""
+
+# game/scenario/8_0_1.rpy:370
+translate english 55bed033:
+
+    # noam hesitation "Il voulait d'abord être sûr de lui. Hier, on ne savait même pas si le compteur allait reprendre pendant la nuit."
+    noam hesitation ""
+
+# game/scenario/8_0_1.rpy:372
+translate english a312e6a4:
+
+    # tomas "J'en ai parlé à Kael pour qu'il vérifie de son côté. Je ne savais pas quoi vous annoncer, et j'avais peur que certains en concluent que les Commandements ne fonctionnaient plus."
+    tomas ""
+
+# game/scenario/8_0_1.rpy:373
+translate english 63fe03b0:
+
+    # noam "On s'était dit qu'on attendrait d'avoir une deuxième lecture avant d'en tirer quoi que ce soit."
+    noam ""
+
+# game/scenario/8_0_1.rpy:375
+translate english ae96e083:
+
+    # julian surpris "Tu aurais pu nous le présenter comme un problème de transmission, sans nous dire que les sanctions étaient terminées."
+    julian surpris ""
+
+# game/scenario/8_0_1.rpy:376
+translate english 7e6d78d8:
+
+    # tomas inquiet "Mais je viens de le faire, Julian ! Et la première question d'Elen, c'était justement de savoir si elles s'étaient arrêtées."
+    tomas inquiet ""
+
+# game/scenario/8_0_1.rpy:379
+translate english 0633517f:
+
+    # elen inquiet "Excuse-moi, je voulais juste savoir. Si jamais des gens sur Terre ont remarqué la même chose que nous, ils peuvent croire qu'ils ont le droit de faire ce qu'ils veulent."
+    elen inquiet ""
+
+# game/scenario/8_0_1.rpy:380
+translate english 8b21238d:
+
+    # iris reflechit "On ne sait même pas ce qu'ils voient, eux. Tomas, il manque plusieurs lignes dans tes données. Pour l'instant, je ne peux pas te dire si elles ont été supprimées ou si on ne les a jamais reçues."
+    iris reflechit ""
+
+# game/scenario/8_0_1.rpy:381
+translate english 379ce361:
+
+    # kael "Je vais essayer de récupérer les copies locales après manger. Ne comptez pas sur moi pour vous donner une réponse à une heure précise, par contre."
+    kael ""
+
+# game/scenario/8_0_1.rpy:383
+translate english c4f7cc1f:
+
+    # ryn neutre "D'accord. Et en attendant, on continue de respecter les Commandements comme si rien n'avait changé. On ne va pas demander à quelqu'un de vérifier pour nous."
+    ryn neutre ""
+
+# game/scenario/8_0_1.rpy:384
+translate english 45b44ba1:
+
+    # mara neutre "Ça me paraît évident. Je voudrais surtout qu'on évite de raconter aux absents que les sanctions ont cessé, parce qu'après on va passer la journée à corriger ce qu'ils ont compris."
+    mara neutre ""
+
+# game/scenario/8_0_1.rpy:385
+translate english 2968816c:
+
+    # "Tomas récupère sa tablette. Il n'a presque pas touché à son repas."
+    ""
+
+# game/scenario/8_0_1.rpy:389
+translate english 02e00d55:
+
+    # noam neutre "Tomas a bien fait de vérifier avant de nous en parler. S'il nous avait dit ça hier soir, on aurait passé la nuit à se demander si c'était vrai."
+    noam neutre ""
+
+# game/scenario/8_0_1.rpy:390
+translate english 30af290f:
+
+    # tomas gene "Merci. Je voulais pas vous cacher quelque chose d'important."
+    tomas gene ""
+
+# game/scenario/8_0_1.rpy:391
+translate english 32037613:
+
+    # mara "Je sais. J'aurais juste préféré qu'on soit au courant plus tôt, même si c'était incertain."
+    mara ""
+
+# game/scenario/8_0_1.rpy:393
+translate english 42bedc09:
+
+    # noam reflechit "Kael, on peut vérifier ça sans prendre de risques ? Avec les données qu'on a à bord, je veux dire. Pas en demandant à quelqu'un d'enfreindre une règle."
+    noam reflechit ""
+
+# game/scenario/8_0_1.rpy:394
+translate english 86ad2d52:
+
+    # kael "C'est ce que je vais essayer de déterminer. Il faut déjà que je voie ce qui a été conservé à bord."
+    kael ""
+
+# game/scenario/8_0_1.rpy:395
+translate english 0862eef2:
+
+    # iris "Viens me chercher si tu veux de l'aide. Je vais arrêter de te demander toutes les cinq minutes où tu en es."
+    iris ""
+
+# game/scenario/8_0_1.rpy:396
+translate english 2a0faf42:
+
+    # kael "Merci, ça m'arrangerait."
+    kael ""
+
+# game/scenario/8_0_1.rpy:399
+translate english 7ca18cda:
+
+    # "Elen reprend les quelques objets qu'elle avait mis de côté pour la soirée."
+    ""
+
+# game/scenario/8_0_1.rpy:400
+translate english 9de8c385:
+
+    # elen inquiet "Je les range ou vous voulez toujours qu'on fasse quelque chose ce soir ?"
+    elen inquiet ""
+
+# game/scenario/8_0_1.rpy:401
+translate english d025a043:
+
+    # julian decontracte "Moi, je veux toujours. On n'est pas obligés de fêter l'absence de Kami, on peut juste passer la soirée ensemble."
+    julian decontracte ""
+
+# game/scenario/8_0_1.rpy:402
+translate english 4b2a9119:
+
+    # ryn "Tant que je ne dois pas faire de discours, ça me va."
+    ryn ""
+
+# game/scenario/8_0_1.rpy:403
+translate english 16f3c770:
+
+    # "Elen remet ses affaires sur la chaise. Julian lui tend un morceau de son dessert."
+    ""
+
+# game/scenario/8_0_1.rpy:404
+translate english f16a2312:
+
+    # elen sourire "Ah, tu me le rends enfin ! Tu sais que j'ai cherché celui d'hier pendant tout le repas ?"
+    elen sourire ""
+
+# game/scenario/8_0_1.rpy:405
+translate english 170f76b0:
+
+    # julian "Je l'ai mangé avant de comprendre qu'il était à toi. J'avais même demandé à Elias si quelqu'un l'avait laissé là."
+    julian ""
+
+# game/scenario/8_0_1.rpy:406
+translate english 105421f2:
+
+    # elias gene "Je t'avais répondu que je savais pas..."
+    elias gene ""
+
+# game/scenario/8_0_1.rpy:407
+translate english 641cc9d0:
+
+    # "Elen prend le dessert, puis demande à Julian de garder sa place pendant qu'elle va chercher une assiette."
+    ""
+
+# game/scenario/8_0_1.rpy:408
+translate english b585d831:
+
+    # "J'aurais bien aimé parler du dessin à Lysa, mais je préfère attendre qu'on soit seuls."
+    ""
+
+# game/scenario/8_0_1.rpy:439
+translate english 7be99cd5:
+
+    # ryn desaccord "Je maintiens que cette étagère était mal conçue. On a passé une demi-heure à essayer de faire rentrer les vis dans les trous et, quand Elias a posé sa boîte dessus, tout est parti d'un coup."
+    ryn desaccord ""
+
+# game/scenario/8_0_1.rpy:440
+translate english d029c95f:
+
+    # lysa blase "Ryn, tu avais monté les deux côtés à l'envers. Je t'ai même montré le dessin de la notice avant que tu me dises que tu savais faire."
+    lysa blase ""
+
+# game/scenario/8_0_1.rpy:441
+translate english 5fb0b5ff:
+
+    # ryn "J'ai cru que le dessin était vu de derrière ! Et arrêtez de raconter que j'ai détruit toute l'étagère, il y a seulement une planche qui est tombée."
+    ryn ""
+
+# game/scenario/8_0_1.rpy:443
+translate english ad0c65f9:
+
+    # elias fatigue "Elle est tombée sur mon pied. J'ai passé dix minutes à essayer de défaire ce que tu avais vissé, et après tu m'as dit que je n'aurais pas dû toucher à la planche."
+    elias fatigue ""
+
+# game/scenario/8_0_1.rpy:444
+translate english cc21a6c6:
+
+    # "Ryn se penche pour regarder la chaussure d'Elias."
+    ""
+
+# game/scenario/8_0_1.rpy:445
+translate english 066ccadf:
+
+    # ryn inquiet "Ça t'a vraiment fait mal ? T'aurais pu me le dire sur le coup, j'aurais enlevé la boîte."
+    ryn inquiet ""
+
+# game/scenario/8_0_1.rpy:446
+translate english b855536a:
+
+    # elias "Ça va mieux. Ce qui m'embête surtout, c'est qu'il nous manque des vis pour la remonter."
+    elias ""
+
+# game/scenario/8_0_1.rpy:447
+translate english b63850d4:
+
+    # lysa "Celles que Ryn a mises dans la boîte en carton, à côté de la poubelle ?"
+    lysa ""
+
+# game/scenario/8_0_1.rpy:449
+translate english 5a90f1c9:
+
+    # "Ryn cesse de manger."
+    ""
+
+# game/scenario/8_0_1.rpy:450
+translate english 3222ad6a:
+
+    # ryn desaccord "Attendez, me dites pas que quelqu'un a jeté cette boîte. Je l'avais gardée exprès pour les petites pièces."
+    ryn desaccord ""
+
+# game/scenario/8_0_1.rpy:451
+translate english 7289f40e:
+
+    # noam "Je l'ai vue quand je suis passé tout à l'heure. Elle était encore là, mais je ne sais pas si Goumi est venu depuis."
+    noam ""
+
+# game/scenario/8_0_1.rpy:452
+translate english aa19980d:
+
+    # "Elias se lève pour aller regarder. Ryn lui demande de rapporter la boîte entière, puis se ravise et lui demande de ne pas déplacer les affaires des autres."
+    ""
+
+# game/scenario/8_0_1.rpy:453
+translate english 2f6afb97:
+
+    # lysa taquin "Tu veux pas y aller toi-même ? Tu auras peut-être le temps de retrouver la notice en même temps."
+    lysa taquin ""
+
+# game/scenario/8_0_1.rpy:454
+translate english 423cc99b:
+
+    # ryn "Je la lirai, ta notice. T'es contente ?"
+    ryn ""
+
+# game/scenario/8_0_1.rpy:455
+translate english 06cacec3:
+
+    # "Elias revient les mains vides. Ryn lui fait une place à côté de lui sans reparler des vis."
+    ""
+
+# game/scenario/8_0_1.rpy:458
+translate english 8fadb1bd:
+
+    # elias inquiet "Au fait, vous avez vu Kael cet après-midi ? Je l'ai croisé devant les chambres. Je voulais lui demander un truc pour l'étagère, mais il m'a à peine regardé. Il a fait demi-tour deux fois pendant que j'étais là."
+    elias inquiet ""
+
+# game/scenario/8_0_1.rpy:459
+translate english 87e1b9c8:
+
+    # lysa reflechit "Ça lui ressemble pas trop. Il était déjà fatigué ce matin, mais il avait surtout l'air préoccupé par les relevés de Tomas."
+    lysa reflechit ""
+
+# game/scenario/8_0_1.rpy:460
+translate english bdffbd7f:
+
+    # noam neutre "Il t'a dit où il allait ?"
+    noam neutre ""
+
+# game/scenario/8_0_1.rpy:461
+translate english f5f0d679:
+
+    # elias "Non, il m'a juste dit que c'était pas le moment. J'ai préféré le laisser, il avait vraiment pas l'air de vouloir discuter."
+    elias ""
+
+# game/scenario/8_0_1.rpy:462
+translate english d0e5d116:
+
+    # ryn reflechit "Il est peut-être encore en train de chercher les batteries."
+    ryn reflechit ""
+
+# game/scenario/8_0_1.rpy:463
+translate english 0302a6f8:
+
+    # elias colere "Je vous en prie, arrêtez avec ces batteries. J'ai vérifié les livraisons et je ne les ai pas déplacées. Si on veut refaire le compte, je veux bien, mais je vais pas m'excuser chaque fois que quelqu'un cherche du matériel."
+    elias colere ""
+
+# game/scenario/8_0_1.rpy:464
+translate english cc7ccceb:
+
+    # "Je repense à la matinée que j'ai passée dans ma chambre."
+    ""
+
+# game/scenario/8_0_1.rpy:468
+translate english 662b228f:
+
+    # noam inquiet "Je peux aller voir comment il va. S'il tourne en rond depuis ce matin, il a peut-être besoin d'aide et il ose pas nous le demander."
+    noam inquiet ""
+
+# game/scenario/8_0_1.rpy:469
+translate english fbe98d10:
+
+    # ryn neutre "Je viens avec toi. Je voulais justement lui parler."
+    ryn neutre ""
+
+# game/scenario/8_0_1.rpy:471
+translate english dcbb80a5:
+
+    # noam hesitation "On devrait peut-être le laisser tranquille un moment. J'ai pas envie qu'on débarque tous devant sa porte alors qu'il a juste besoin d'être seul."
+    noam hesitation ""
+
+# game/scenario/8_0_1.rpy:472
+translate english 3790d860:
+
+    # lysa reflechit "Oui, on peut lui demander quand il reviendra."
+    lysa reflechit ""
+
+# game/scenario/8_0_1.rpy:487
+translate english 105d604c:
+
+    # kael colere "Est-ce que l'un de vous est entré dans ma chambre hier soir ou ce matin ? J'ai déjà demandé aux autres, personne ne sait me répondre."
+    kael colere ""
+
+# game/scenario/8_0_1.rpy:488
+translate english cb80789f:
+
+    # "Il s'arrête devant nous. Elias se redresse sur sa chaise."
+    ""
+
+# game/scenario/8_0_1.rpy:489
+translate english ce589d7e:
+
+    # ryn inquiet "Non, je suis pas entré chez toi. Qu'est-ce qui se passe ?"
+    ryn inquiet ""
+
+# game/scenario/8_0_1.rpy:491
+translate english 8c858c6a:
+
+    # kael reflechit "Elias, t'es passé dans le couloir des chambres hier soir ? T'as vu quelqu'un près de ma porte ?"
+    kael reflechit ""
+
+# game/scenario/8_0_1.rpy:492
+translate english 3743d9f9:
+
+    # elias inquiet "J'ai croisé du monde, ouais, mais je serais incapable de te dire devant quelle chambre."
+    elias inquiet ""
+
+# game/scenario/8_0_1.rpy:493
+translate english c9c50db3:
+
+    # "Kael commence à repartir. Je me lève avant qu'il atteigne la porte."
+    ""
+
+# game/scenario/8_0_1.rpy:495
+translate english fe6a06bc:
+
+    # noam inquiet "Attends, Kael. On pourra peut-être t'aider si tu nous dis ce que tu cherches."
+    noam inquiet ""
+
+# game/scenario/8_0_1.rpy:496
+translate english 48fd4ccf:
+
+    # kael inquiet "C'est une photo. Je l'ai laissée sous mon oreiller hier soir, comme je le fais tous les soirs depuis que je suis arrivé. Quand j'ai voulu la reprendre ce matin, elle n'était plus là."
+    kael inquiet ""
+
+# game/scenario/8_0_1.rpy:497
+translate english 0160b9fb:
+
+    # lysa "Tu as regardé autour du lit ? Je peux venir t'aider à déplacer ce que tu n'as pas pu bouger tout seul."
+    lysa ""
+
+# game/scenario/8_0_1.rpy:498
+translate english 49812847:
+
+    # kael "J'ai déjà tout déplacé, Lysa. J'ai enlevé les draps, sorti le matelas, et j'ai même démonté une partie de la tête de lit parce que je pensais qu'elle avait pu glisser derrière."
+    kael ""
+
+# game/scenario/8_0_1.rpy:501
+translate english e3117fb3:
+
+    # "Il attrape le dossier d'une chaise. Il a les doigts qui tremblent."
+    ""
+
+# game/scenario/8_0_1.rpy:502
+translate english 10b99620:
+
+    # kael inquiet "C'est la photo de Léa. Je ne l'ai pas prise avec moi en sortant, je ne la laisse jamais dans mes poches parce que j'ai peur de l'abîmer. Hier soir, je l'avais encore dans les mains juste avant de dormir."
+    kael inquiet ""
+
+# game/scenario/8_0_1.rpy:504
+translate english e3aabd61:
+
+    # elias inquiet "Peut-être que quelqu'un l'a trouvée et l'a mise de côté sans savoir que c'était à toi. On pourrait demander à Goumi, ou..."
+    elias inquiet ""
+
+# game/scenario/8_0_1.rpy:506
+translate english 29d1d41e:
+
+    # kael colere "Trouvée où, Elias ? Dans mon lit ? Elle ne pouvait pas se retrouver ailleurs toute seule !"
+    kael colere ""
+
+# game/scenario/8_0_1.rpy:507
+translate english 5d97e66a:
+
+    # elias gene "Je sais pas, je voulais proposer quelque chose."
+    elias gene ""
+
+# game/scenario/8_0_1.rpy:509
+translate english 73a65471:
+
+    # ryn "On te croit quand tu dis qu'elle a disparu. Mais laisse-le finir, il essaye de t'aider."
+    ryn ""
+
+# game/scenario/8_0_1.rpy:510
+translate english d0b9f5b6:
+
+    # kael colere "Ça fait trois heures que j'entends les mêmes choses ! On me demande si j'ai vérifié mes poches, si j'ai regardé sous le lit, si j'ai pas confondu avec un autre jour. J'ai beau expliquer où je la range, personne ne m'écoute."
+    kael colere ""
+
+# game/scenario/8_0_1.rpy:512
+translate english bec55622:
+
+    # lysa neutre "Je t'écoute. Tu veux retrouver ta photo, et on va essayer de t'aider. Assieds-toi un peu, tu es essoufflé."
+    lysa neutre ""
+
+# game/scenario/8_0_1.rpy:515
+translate english 8b4c6a30:
+
+    # "Kael repousse la chaise sans s'asseoir."
+    ""
+
+# game/scenario/8_0_1.rpy:516
+translate english 29c601c6:
+
+    # kael "Je ne veux pas m'asseoir, je veux qu'on me dise ce qui s'est passé dans ma chambre. Si quelqu'un y est entré, j'ai besoin de savoir qui c'est."
+    kael ""
+
+# game/scenario/8_0_1.rpy:517
+translate english 011346ad:
+
+    # noam inquiet "On n'a rien vu, Kael. On peut demander aux autres, mais là je peux pas te donner un nom."
+    noam inquiet ""
+
+# game/scenario/8_0_1.rpy:519
+translate english 7695f889:
+
+    # kael colere "Mais vous ne comprenez pas ! Je suis certain de l'avoir laissée là !"
+    kael colere ""
+
+# game/scenario/8_0_1.rpy:523
+translate english 6cb7dbd5:
+
+    # kael colere "Si quelqu'un ici l'a prise, qu'il me la rende ! Je m'en fiche de savoir pourquoi, je veux juste récupérer ma photo !"
+    kael colere ""
+
+# game/scenario/8_0_1.rpy:547
+translate english ff28779e:
+
+    # noam inquiet "Attends, Kael. Il m'est arrivé la même chose. Hier matin, j'avais encore le dessin que ma sœur m'a fait. Quand je suis rentré, il avait disparu. J'ai fouillé toute ma chambre, et j'ai noté ce que j'ai trouvé sur ma tablette."
+    noam inquiet ""
+
+# game/scenario/8_0_1.rpy:548
+translate english c8439943:
+
+    # kael inquiet "Toi aussi ? Attends, tu veux dire que t'as cherché toute la matinée ?"
+    kael inquiet ""
+
+# game/scenario/8_0_1.rpy:549
+translate english 55b9b81f:
+
+    # noam "Oui. Je ne sais pas ce qui s'est passé, mais tu n'es pas le seul à avoir perdu quelque chose."
+    noam ""
+
+# game/scenario/8_0_1.rpy:550
+translate english 517bc686:
+
+    # "Kael regarde les notes que je lui montre. Il lâche enfin le dossier de la chaise."
+    ""
+
+# game/scenario/8_0_1.rpy:554
+translate english c1590d19:
+
+    # "J'essaie de lui expliquer ce que j'ai découvert, mais Kael me coupe avant que je puisse lui montrer mes notes."
+    ""
+
+# game/scenario/8_0_1.rpy:556
+translate english 768bd1d3:
+
+    # lysa neutre "Kael, attends. Laisse Noam finir, s'il te plaît."
+    lysa neutre ""
+
+# game/scenario/8_0_1.rpy:557
+translate english 0534bf63:
+
+    # noam inquiet "Le dessin de ma sœur a disparu. Je l'avais hier matin, il n'était plus là quand je suis rentré. J'ai passé la matinée à le chercher."
+    noam inquiet ""
+
+# game/scenario/8_0_1.rpy:558
+translate english d81cb582:
+
+    # kael inquiet "Pourquoi tu l'as pas dit plus tôt ?"
+    kael inquiet ""
+
+# game/scenario/8_0_1.rpy:559
+translate english 5c657a8d:
+
+    # noam "Parce que je pensais l'avoir perdu. Maintenant que tu me parles de ta photo, je commence à en douter."
+    noam ""
+
+# game/scenario/8_0_1.rpy:560
+translate english b1d93306:
+
+    # "Je lui montre mes notes. Kael les lit sans rien dire."
+    ""
+
+# game/scenario/8_0_1.rpy:563
+translate english 75e7c4fd:
+
+    # "Kael accepte finalement de s'asseoir. Lysa pose un verre d'eau devant lui et recule pour lui laisser un peu de place."
+    ""
+
+# game/scenario/8_0_1.rpy:565
+translate english dbcc302e:
+
+    # elias inquiet "Désolé pour ce que j'ai dit tout à l'heure. Je voulais pas te donner l'impression que je te prenais pas au sérieux. J'ai juste pensé que quelqu'un avait pu la retrouver sans faire exprès."
+    elias inquiet ""
+
+# game/scenario/8_0_1.rpy:566
+translate english c19ea429:
+
+    # kael effondre "C'est pas contre toi. J'ai passé la matinée à chercher et j'en ai marre de ne rien trouver."
+    kael effondre ""
+
+# game/scenario/8_0_1.rpy:567
+translate english ec349a71:
+
+    # "Elias tire une chaise vers lui, puis décide finalement de rester debout."
+    ""
+
+# game/scenario/8_0_1.rpy:568
+translate english 479e253e:
+
+    # ryn desaccord "Il doit bien y avoir un historique des accès aux chambres. Je peux demander à Goumi si on a moyen de le consulter sans passer par Kami."
+    ryn desaccord ""
+
+# game/scenario/8_0_1.rpy:569
+translate english 60a05753:
+
+    # lysa "Essaie, oui. Mais tant qu'on ne l'a pas, on ne pourra pas savoir si quelqu'un est entré chez lui."
+    lysa ""
+
+# game/scenario/8_0_1.rpy:570
+translate english 81a7a14d:
+
+    # "Kael rapproche le verre et regarde de nouveau mes notes."
+    ""
+
+# game/scenario/8_0_1.rpy:572
+translate english 646584ee:
+
+    # kael effondre "Ta porte était fermée quand t'es sorti ?"
+    kael effondre ""
+
+# game/scenario/8_0_1.rpy:573
+translate english acada8c9:
+
+    # noam "Oui. Elle se verrouille automatiquement, comme les autres. Il faut mon empreinte ou ma tablette pour l'ouvrir de l'extérieur. Et j'avais ma tablette sur moi tout le temps."
+    noam ""
+
+# game/scenario/8_0_1.rpy:575
+translate english 0fbfe34b:
+
+    # kael inquiet "Alors comment quelqu'un aurait pu entrer ?"
+    kael inquiet ""
+
+# game/scenario/8_0_1.rpy:576
+translate english 47f79ec3:
+
+    # noam "C'est ce que je comprends pas. Le verrou n'a pas l'air abîmé. Mais on sait pas encore si quelqu'un est réellement entré."
+    noam ""
+
+# game/scenario/8_0_1.rpy:577
+translate english 41c92087:
+
+    # kael inquiet "Moi, je l'avais avec moi hier soir. Je me rappelle même l'avoir remise sous l'oreiller quand j'ai éteint la lampe. C'est ça que je comprends pas."
+    kael inquiet ""
+
+# game/scenario/8_0_1.rpy:578
+translate english 6c07b32e:
+
+    # "Il prend une gorgée d'eau."
+    ""
+
+# game/scenario/8_0_1.rpy:580
+translate english 5e002e84:
+
+    # ryn reflechit "Attendez, on a déjà du matériel qui manque depuis hier, et maintenant deux personnes ne retrouvent plus des affaires dans leurs chambres. Vous trouvez pas ça bizarre ?"
+    ryn reflechit ""
+
+# game/scenario/8_0_1.rpy:581
+translate english 95547d56:
+
+    # lysa desaccord "Si, mais on n'a aucune raison de penser que les batteries ont disparu de la même manière que la photo. On peut vérifier ce qui manque sans décider tout de suite qu'une personne ici vole les affaires des autres."
+    lysa desaccord ""
+
+# game/scenario/8_0_1.rpy:582
+translate english 90682168:
+
+    # ryn "Je dis pas que c'est forcément la même personne. Je voudrais juste savoir si d'autres ont perdu quelque chose. Si c'est le cas, j'aimerais autant l'apprendre avant de rentrer chez moi ce soir."
+    ryn ""
+
+# game/scenario/8_0_1.rpy:583
+translate english 6af220ab:
+
+    # elias "Je peux ressortir les registres de livraison et refaire le compte. Pour les chambres, je sais pas comment on s'y prend, mais je peux au moins vérifier ça."
+    elias ""
+
+# game/scenario/8_0_1.rpy:589
+translate english a5eaa004:
+
+    # kael triste "Faites comme vous voulez. Je vais retourner dans ma chambre, je n'ai même pas remis le matelas en place."
+    kael triste ""
+
+# game/scenario/8_0_1.rpy:590
+translate english b1a98980:
+
+    # noam inquiet "Je peux venir t'aider à le remettre si tu veux. Je toucherai pas au reste."
+    noam inquiet ""
+
+# game/scenario/8_0_1.rpy:591
+translate english dcc342a1:
+
+    # kael "Merci, mais je préfère être seul un moment. Je suis désolé de vous avoir crié dessus."
+    kael ""
+
+# game/scenario/8_0_1.rpy:592
+translate english 03100b7e:
+
+    # "Il finit son verre avant de repartir. Ryn se lève à son tour, mais Lysa lui demande d'attendre un peu."
+    ""
+
+# game/scenario/8_0_1.rpy:594
+translate english 5a34708a:
+
+    # "Je reste avec eux. J'ai envie de retourner vérifier ma propre chambre, même si je sais très bien que je l'ai déjà fait ce matin."
+    ""
+
+# game/scenario/8_0_1.rpy:614
+translate english 269ee652:
+
+    # "De retour dans ma chambre, je rouvre les notes de ce matin et j'ajoute ce que Kael nous a raconté. Je précise qu'il avait encore la photo hier soir, alors que je n'ai pas vu mon dessin depuis hier matin."
+    ""
+
+# game/scenario/8_0_1.rpy:615
+translate english c5af33ee:
+
+    # think "Il faudrait savoir si d'autres personnes sont dans le même cas. J'espère que Kael a réussi à se reposer un peu depuis tout à l'heure."
+    think ""
+
+# game/scenario/8_0_1.rpy:617
+translate english bd82828f:
+
+    # "Je vérifie le verrou de la porte. Je ne vois rien d'abîmé autour de la poignée, mais je ne sais pas vraiment ce qu'il faudrait chercher."
+    ""
+
+# game/scenario/8_0_1.rpy:619
+translate english a28636f0:
+
+    # "Ma tablette vibre. Lysa m'a écrit : « On pourra reprendre les recherches demain. Pour ce soir, essaie de dormir, d'accord ? »"
+    ""
+
+# game/scenario/8_0_1.rpy:620
+translate english 7937beec:
+
+    # "Je lui réponds : « Oui, merci pour ce matin. Tu me diras si tu as des nouvelles de Kael. »"
+    ""
+
+# game/scenario/8_0_1.rpy:621
+translate english be782e5a:
+
+    # "Elle me répond qu'elle passera le voir demain s'il ne vient pas déjeuner."
+    ""
+
+# game/scenario/8_0_1.rpy:623
+translate english e3a7a567:
+
+    # "J'ouvre la conversation avec Lysa. Je lui ai dit ce midi que je lui demanderais de l'aide si je n'arrivais pas à m'en sortir, mais il est tard et je ne sais pas si elle est encore réveillée. Je lui parlerai demain."
+    ""
+
+# game/scenario/8_0_1.rpy:625
+translate english bd1c523c:
+
+    # "Je tire une dernière fois sur la poignée sans actionner l'ouverture. Le verrou est bien engagé. Je laisse ma tablette sur la table de chevet."
+    ""
+
+# game/scenario/8_0_1.rpy:628
+translate english e3de9261:
+
+    # "Je me glisse sous les draps et tends la main pour éteindre la lampe. L'espace à côté du pied de la lampe est toujours vide."
+    ""
+
+# game/scenario/8_0_1.rpy:629
+translate english ee971138:
+
+    # "Je laisse ma tablette à portée de main et essaie de dormir."
+    ""
 
 translate english strings:
 
-    # game/scenario/8_0_1.rpy:397
-    old "Discuter un instant avec Julian."
-    new "Talk to Julian for a moment."
+    # game/scenario/8_0_1.rpy:267
+    old "Je laisse tout comme ça pour l'instant."
+    new ""
 
-    # game/scenario/8_0_1.rpy:397
-    old "Passer directement au temps libre."
-    new "Go straight to free time."
+    # game/scenario/8_0_1.rpy:267
+    old "Je vais ranger un peu avant de sortir."
+    new ""
+
+    # game/scenario/8_0_1.rpy:387
+    old "Tomas a bien fait de vérifier avant de nous en parler."
+    new ""
+
+    # game/scenario/8_0_1.rpy:387
+    old "Kael, on peut vérifier ça sans prendre de risques ?"
+    new ""
+
+    # game/scenario/8_0_1.rpy:466
+    old "Je peux aller voir comment il va."
+    new ""
+
+    # game/scenario/8_0_1.rpy:466
+    old "On devrait peut-être le laisser tranquille un moment."
+    new ""
 

@@ -1,378 +1,438 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:6
-translate english KD_ROUTE_J9_ELEN_edca3aad:
+# game/scenario/optional_route_encounters_j9_j12.rpy:9
+translate english KD_ROUTE_J9_ELEN_3145fcf5:
 
-    # "Elen sort de sa chambre en ajustant sa veste. Elle ralentit en me voyant."
-    "Elen comes out of her room, adjusting her jacket. She slows down when she sees me."
+    # "Elen arrive en trottinant derrière moi. Elle me prend par le poignet."
+    ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:10
-translate english KD_ROUTE_J9_ELEN_7bc841e7:
+translate english KD_ROUTE_J9_ELEN_79e6419f:
 
-    # elen inquiet "Tu crois que maintenant que Kami est revenue, tout va recommencer comme avant ?"
-    elen inquiet "Do you think things will go back to the way they were now that Kami's back?"
+    # elen "Noam ! Viens, vite ! J'ai FAIM !"
+    elen ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:11
-translate english KD_ROUTE_J9_ELEN_88362704:
+translate english KD_ROUTE_J9_ELEN_35cd43e8:
 
-    # noam reflexion "Avant quoi ?"
-    noam reflexion "Before what?"
+    # noam surpris "Attends, je vais aussi au Conclave !"
+    noam surpris ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:12
-translate english KD_ROUTE_J9_ELEN_00df9252:
+translate english KD_ROUTE_J9_ELEN_8744f8e1:
 
-    # elen "Avant sa panne. Les annonces, les votes, les journées qui se ressemblent..."
-    elen "Before she broke down. The announcements, the votes, the days that all looked alike..."
+    # elen "J'ai demandé à Goumi un bout de pain, même ça il a refusé. Il m'a répété l'annonce de Kami trois fois !"
+    elen ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:13
-translate english KD_ROUTE_J9_ELEN_a616600f:
+translate english KD_ROUTE_J9_ELEN_2aacb1de:
 
-    # noam "Elle a déjà repris ses habitudes, non ?"
-    noam "She's already back to her old habits, isn't she?"
+    # noam "Tu comptais manger pendant la réunion ?"
+    noam ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:14
-translate english KD_ROUTE_J9_ELEN_a9344fc2:
+translate english KD_ROUTE_J9_ELEN_eb139413:
 
-    # elen triste "Oui, mais pendant deux jours j'ai cru qu'on allait enfin pouvoir souffler."
-    elen triste "Yeah, but for two days I really thought we might finally catch a break."
+    # elen "Bah oui ! Si elle voulait pas perdre de temps, elle avait qu'à nous laisser manger !"
+    elen ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:15
-translate english KD_ROUTE_J9_ELEN_9236b12f:
+# game/scenario/optional_route_encounters_j9_j12.rpy:18
+translate english KD_ROUTE_J9_ELEN_f73ffe43:
 
-    # noam "Moi aussi."
-    noam "Me too."
+    # "Elle me tire en avant. Je dois accélérer pour ne pas trébucher."
+    ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:16
-translate english KD_ROUTE_J9_ELEN_1725bc9f:
+# game/scenario/optional_route_encounters_j9_j12.rpy:19
+translate english KD_ROUTE_J9_ELEN_a64b209f:
 
-    # elen sourire "Bon. On ferait mieux d'y aller avant qu'elle nous reproche d'être en retard."
-    elen sourire "Well, we'd better go before she starts complaining we're late."
+    # elen triste "J'aimais bien ces deux journées, moi. On pouvait se lever tranquillement, faire des trucs ensemble..."
+    elen triste ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:17
-translate english KD_ROUTE_J9_ELEN_228e2806:
+# game/scenario/optional_route_encounters_j9_j12.rpy:20
+translate english KD_ROUTE_J9_ELEN_96378340:
 
-    # noam sourire "Ce serait bien son genre."
-    noam sourire "Sounds like her."
+    # noam "Moi aussi. On aurait pu en avoir une troisième."
+    noam ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:25
+# game/scenario/optional_route_encounters_j9_j12.rpy:21
+translate english KD_ROUTE_J9_ELEN_a766a6d7:
+
+    # elen "Bon, on entre et on règle ça vite. Après, je prends deux petits-déjeuners."
+    elen ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:27
 translate english KD_ROUTE_J9_TOMAS_253c5c48:
 
     # "Tomas consulte sa tablette près d'un croisement. Il relève les yeux quand j'approche."
-    "Tomas is checking his tablet near an intersection. He looks up as I approach."
+    ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:29
+# game/scenario/optional_route_encounters_j9_j12.rpy:31
 translate english KD_ROUTE_J9_TOMAS_7b29f83d:
 
     # tomas reflexion "Noam, tu peux me dire si cette formulation est claire ?"
-    tomas reflexion "Noam, can you tell me if this wording makes sense?"
+    tomas reflexion ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:30
+# game/scenario/optional_route_encounters_j9_j12.rpy:32
 translate english KD_ROUTE_J9_TOMAS_cda182ef:
 
     # noam "Tu travailles encore sur le texte ?"
-    noam "Still working on the wording?"
+    noam ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:31
+# game/scenario/optional_route_encounters_j9_j12.rpy:33
 translate english KD_ROUTE_J9_TOMAS_1853a2cb:
 
     # tomas "Je vérifie qu'on parle bien de la même chose quand on dit « rétablir les échanges »."
-    tomas "I'm making sure we mean the same thing by 'restoring trade.'"
+    tomas ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:32
+# game/scenario/optional_route_encounters_j9_j12.rpy:34
 translate english KD_ROUTE_J9_TOMAS_effff413:
 
     # noam "Tu devrais peut-être poser la question pendant le débat."
-    noam "Maybe you should bring that up during the debate."
+    noam ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:33
+# game/scenario/optional_route_encounters_j9_j12.rpy:35
 translate english KD_ROUTE_J9_TOMAS_aa93d33f:
 
     # tomas inquiet "Justement. J'aimerais éviter qu'on découvre après le vote que chacun avait compris autre chose."
-    tomas inquiet "Exactly. I'd rather not find out after the vote that everyone understood it differently."
+    tomas inquiet ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:34
+# game/scenario/optional_route_encounters_j9_j12.rpy:36
 translate english KD_ROUTE_J9_TOMAS_338f5c3c:
 
     # noam reflexion "Alors dis-le comme ça. Tout le monde comprendra."
-    noam reflexion "Then say it that way. Everyone will understand."
+    noam reflexion ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:35
+# game/scenario/optional_route_encounters_j9_j12.rpy:37
 translate english KD_ROUTE_J9_TOMAS_77d91ff4:
 
     # tomas sourire "C'est probablement plus simple que les trois phrases que j'avais préparées."
-    tomas sourire "That's probably simpler than the three sentences I had prepared."
+    tomas sourire ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:36
+# game/scenario/optional_route_encounters_j9_j12.rpy:38
 translate english KD_ROUTE_J9_TOMAS_727f395a:
 
     # noam taquin "Tu vois, je suis utile."
-    noam taquin "See? I do have my uses."
-
-# game/scenario/optional_route_encounters_j9_j12.rpy:44
-translate english KD_ROUTE_J10_LYSA_7d6ad236:
-
-    # "Lysa apparaît au bout du couloir. Son regard s'arrête immédiatement sur mon visage."
-    "Lysa appears at the end of the corridor. Her eyes go straight to my face."
+    noam taquin ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:48
-translate english KD_ROUTE_J10_LYSA_f0314977:
+translate english KD_ROUTE_J10_LYSA_6abbc15b:
 
-    # lysa blase "Tu as dormi ou tu as passé la nuit à te battre avec ton oreiller ?"
-    lysa blase "Did you sleep, or spend the whole night fighting your pillow?"
+    # "Lysa est arrêtée près d'une bouche d'aération. Elle a relevé ses cheveux d'une main et tend l'autre sous la grille."
+    ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:49
-translate english KD_ROUTE_J10_LYSA_d3f56390:
+translate english KD_ROUTE_J10_LYSA_8e46b693:
 
-    # noam "J'ai connu de meilleures nuits."
-    noam "I've had better nights."
+    # noam neutre "Salut. Tu sens quelque chose ?"
+    noam neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:50
-translate english KD_ROUTE_J10_LYSA_6388fee3:
+translate english KD_ROUTE_J10_LYSA_342e0720:
 
-    # lysa "Ça se voit. T'as une tête à faire peur à Goumi."
-    lysa "Yeah, I can tell. You look like you could scare Goumi."
+    # lysa blase "Non. Je pensais qu'il y aurait au moins un peu d'air dans le couloir, mais c'est pareil partout."
+    lysa blase ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:51
-translate english KD_ROUTE_J10_LYSA_8028a065:
+translate english KD_ROUTE_J10_LYSA_06aa0706:
 
-    # noam taquin "Merci, ça m'aide beaucoup."
-    noam taquin "Thanks. That's a huge help."
+    # noam fatigue "Dans ma chambre c'est horrible. J'ai dormi sans couverture et j'ai quand même réussi à tremper mon oreiller."
+    noam fatigue ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:52
-translate english KD_ROUTE_J10_LYSA_a2da7cb9:
+translate english KD_ROUTE_J10_LYSA_b5217472:
 
-    # lysa neutre "Je plaisante, mais t'as vraiment l'air mal. Il s'est passé quelque chose ?"
-    lysa neutre "I'm joking, but you really look rough. Something happen?"
+    # lysa fatigue "Ah, toi aussi ? Ça me rassure. Je commençais à me demander si c'était moi qui faisais de la fièvre."
+    lysa fatigue ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:53
-translate english KD_ROUTE_J10_LYSA_6ac70416:
+translate english KD_ROUTE_J10_LYSA_fec41928:
 
-    # noam hesitation "J'essaie encore de comprendre."
-    noam hesitation "I'm still trying to figure it out."
+    # "Elle lâche ses cheveux et s'essuie le front du revers de la main."
+    ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:54
-translate english KD_ROUTE_J10_LYSA_2a999567:
+translate english KD_ROUTE_J10_LYSA_8bb42440:
 
-    # lysa "D'accord. Mange quelque chose au moins, avant de t'écrouler."
-    lysa "Okay. At least get some food before you collapse."
+    # lysa blase "J'ai même fini par retourner sous la douche trois fois cette nuit. À l'eau tiède, parce que j'arrivais pas à supporter l'eau froide en sortant du lit. Ça faisait du bien sur le moment, mais dix minutes après j'étais de nouveau en sueur. C'est étouffant."
+    lysa blase ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:55
-translate english KD_ROUTE_J10_LYSA_fc0bc656:
+translate english KD_ROUTE_J10_LYSA_b5df0ca6:
 
-    # noam "C'est ce que je comptais faire."
-    noam "That's what I was planning."
+    # noam fatigue "T'as dû passer plus de temps dans ta salle de bain que dans ton lit."
+    noam fatigue ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:56
+translate english KD_ROUTE_J10_LYSA_1fff2d1e:
+
+    # lysa neutre "À peu près, oui. Vers cinq heures j'ai arrêté d'essayer de dormir. J'ai ouvert ma porte pour faire un courant d'air, sauf que l'air du couloir était aussi chaud que celui de la chambre."
+    lysa neutre ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:57
+translate english KD_ROUTE_J10_LYSA_2366a4ff:
+
+    # noam reflexion "Tu crois qu'on peut régler la clim quelque part ? J'ai cherché sur l'écran de ma chambre, j'ai rien trouvé."
+    noam reflexion ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:58
+translate english KD_ROUTE_J10_LYSA_b48cd677:
+
+    # lysa blase "J'ai regardé aussi. J'aurais au moins aimé pouvoir baisser la température de deux ou trois degrés. Même ma bouteille d'eau était tiède quand je me suis levée."
+    lysa blase ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:59
+translate english KD_ROUTE_J10_LYSA_a47b8275:
+
+    # noam fatigue "Ça va être sympa, le petit-déjeuner."
+    noam fatigue ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:60
+translate english KD_ROUTE_J10_LYSA_792957e2:
+
+    # lysa neutre "Si tu trouves des bouteilles fraîches, préviens-moi. J'ai pas très faim pour l'instant, j'ai surtout soif."
+    lysa neutre ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:61
+translate english KD_ROUTE_J10_LYSA_d100ac4f:
+
+    # "Elle essaie d'attacher ses cheveux, puis abandonne faute d'élastique."
+    ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:62
+translate english KD_ROUTE_J10_LYSA_f0d0f6f9:
+
+    # lysa fatigue "Je vais retourner en chercher un dans ma chambre. J'en ai forcément un quelque part."
+    lysa fatigue ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:63
-translate english KD_ROUTE_J10_JULIAN_c89fa6ac:
+translate english KD_ROUTE_J10_LYSA_a93b4f3a:
 
-    # "Julian est près de l'entrée de la salle commune. Il lève une main pour m'arrêter."
-    "Julian is by the lounge entrance. He raises a hand to stop me."
+    # noam neutre "Je passe à la cafétéria. Je te garde une bouteille si j'en trouve."
+    noam neutre ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:67
-translate english KD_ROUTE_J10_JULIAN_8367724c:
+# game/scenario/optional_route_encounters_j9_j12.rpy:64
+translate english KD_ROUTE_J10_LYSA_cc74db27:
 
-    # julian sourire "Avant de rentrer, tu es plutôt pour ou contre ?"
-    julian sourire "Before we go in, are you leaning yes or no?"
-
-# game/scenario/optional_route_encounters_j9_j12.rpy:68
-translate english KD_ROUTE_J10_JULIAN_91e69bcd:
-
-    # noam "Pour ou contre quoi, exactement ?"
-    noam "Voting for or against what, exactly?"
-
-# game/scenario/optional_route_encounters_j9_j12.rpy:69
-translate english KD_ROUTE_J10_JULIAN_522dde66:
-
-    # julian "Le prochain vote. J'essaie de prendre la température avant que Tomas sorte ses dossiers."
-    julian "The next vote. I'm trying to read the room before Tomas breaks out his files."
-
-# game/scenario/optional_route_encounters_j9_j12.rpy:70
-translate english KD_ROUTE_J10_JULIAN_3dc94f22:
-
-    # noam reflexion "J'aimerais surtout entendre les arguments."
-    noam reflexion "I'd rather hear the arguments first."
-
-# game/scenario/optional_route_encounters_j9_j12.rpy:71
-translate english KD_ROUTE_J10_JULIAN_dde42780:
-
-    # julian taquin "La réponse préférée des gens qui ne veulent pas se mouiller."
-    julian taquin "The favorite answer of people who don't want to stick their neck out."
+    # lysa sourire "Merci. Et bois aussi, hein. T'as vraiment pas une bonne tête."
+    lysa sourire ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:72
-translate english KD_ROUTE_J10_JULIAN_1c51739c:
+translate english KD_ROUTE_J10_JULIAN_f721fcbd:
 
-    # noam "Et toi, t'as choisi ?"
-    noam "And you? Made up your mind?"
+    # julian sourire "Noam ! Tu as vu le communiqué de ce matin ? La majorité des campements a été dispersée. Je pense qu'on peut dire que mon intervention d'hier a été utile."
+    julian sourire ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:73
-translate english KD_ROUTE_J10_JULIAN_8695854e:
+translate english KD_ROUTE_J10_JULIAN_c6dd121f:
 
-    # julian hesitation "Pas vraiment. Mais j'avais envie de savoir si j'étais le seul."
-    julian hesitation "Not really. I just wanted to know whether I was the only one."
+    # noam neutre "On n'a pas de chiffres."
+    noam neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:74
-translate english KD_ROUTE_J10_JULIAN_c7b8eede:
+translate english KD_ROUTE_J10_JULIAN_170ea32d:
 
-    # noam sourire "On est au moins deux."
-    noam sourire "Then there's at least two of us."
+    # julian "Certes, mais si je n'avais pas pris la parole, combien de personnes seraient restées sur place ? Il fallait bien que quelqu'un leur dise de partir. Je ne regrette absolument pas ce que j'ai fait."
+    julian ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:75
-translate english KD_ROUTE_J10_JULIAN_9e8efae0:
+translate english KD_ROUTE_J10_JULIAN_900b6528:
 
-    # julian sourire "Parfait. Une coalition historique."
-    julian sourire "Perfect. A historic coalition."
+    # noam fatigue "Je ne dis pas le contraire. Mais on ne sait pas combien ont réussi à partir."
+    noam fatigue ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:83
-translate english KD_ROUTE_J11_NYRA_ec69c085:
+# game/scenario/optional_route_encounters_j9_j12.rpy:76
+translate english KD_ROUTE_J10_JULIAN_cccdc4a6:
 
-    # "Nyra sort d'un couloir latéral et s'arrête en remarquant ma démarche."
-    "Nyra comes out of a side corridor and stops when she notices the way I'm walking."
+    # julian hesitation "Non, je sais. J'ai demandé à Nyra de me prévenir dès qu'elle aurait les chiffres. Enfin... j'espère qu'elle en aura."
+    julian hesitation ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:87
-translate english KD_ROUTE_J11_NYRA_5ad7bb90:
+# game/scenario/optional_route_encounters_j9_j12.rpy:77
+translate english KD_ROUTE_J10_JULIAN_4055bbe3:
 
-    # nyra "Tu es sûr de pouvoir marcher jusque-là ?"
-    nyra "Are you sure you're up to walking that far?"
+    # "Julian regarde sa tablette, puis relève la tête."
+    ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:78
+translate english KD_ROUTE_J10_JULIAN_80b70492:
+
+    # julian sourire "En attendant, si quelqu'un veut me remercier, je ne m'y opposerai pas."
+    julian sourire ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:79
+translate english KD_ROUTE_J10_JULIAN_2ab54c55:
+
+    # noam "J'y penserai. Je vais voir Elias, il essaie de réparer la ventilation."
+    noam ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:80
+translate english KD_ROUTE_J10_JULIAN_21b589dd:
+
+    # julian "Ah, excellent. Dis-lui qu'il a tout mon soutien."
+    julian ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:88
-translate english KD_ROUTE_J11_NYRA_a4454ded:
+translate english KD_ROUTE_J11_NYRA_d4cb3860:
 
-    # noam "Oui. Pourquoi ?"
-    noam "Yeah. Why?"
+    # nyra raison "Noam, attends. Comment tu te sens depuis ce matin ?"
+    nyra raison ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:89
-translate english KD_ROUTE_J11_NYRA_9e86033f:
+translate english KD_ROUTE_J11_NYRA_dbbbd6a3:
 
-    # nyra raison "Tu tiens à peine debout. Tu as dormi combien d'heures ?"
-    nyra raison "You can barely stand. How many hours did you sleep?"
+    # noam fatigue "Mieux. J'ai plus de vertiges."
+    noam fatigue ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:90
-translate english KD_ROUTE_J11_NYRA_81a069ff:
+translate english KD_ROUTE_J11_NYRA_a4b9d3d7:
 
-    # noam "J'en sais rien. Pas assez."
-    noam "I don't know. Not enough."
+    # nyra reflechit "Tu vas où ?"
+    nyra reflechit ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:91
-translate english KD_ROUTE_J11_NYRA_3181ecb7:
+translate english KD_ROUTE_J11_NYRA_75e7f35d:
 
-    # nyra "Alors évite de prendre une décision importante dans cet état."
-    nyra "Then don't make any major decisions in this state."
+    # noam neutre "À l'Observation. Je voudrais vérifier un enregistrement."
+    noam neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:92
-translate english KD_ROUTE_J11_NYRA_fdffe582:
+translate english KD_ROUTE_J11_NYRA_9d8fd8c0:
 
-    # noam desaccord "Je vais simplement vérifier quelque chose."
-    noam desaccord "I'm just going to check something."
+    # nyra raison "Non. Tu retournes dans ta chambre et tu t'allonges. Si tu as besoin d'un enregistrement, donne-moi le secteur, je m'en occupe."
+    nyra raison ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:93
-translate english KD_ROUTE_J11_NYRA_63d86e73:
+translate english KD_ROUTE_J11_NYRA_c923a5df:
 
-    # nyra reflexion "Dans ce cas, note ce que tu sais avant de commencer. Avec la fatigue, on mélange vite ce qu'on a vu et ce qu'on suppose."
-    nyra reflexion "Then write down what you know before you start. When you're tired, it's easy to mix up what you saw with what you're assuming."
+    # noam desaccord "Nyra, je suis resté allongé pendant des heures. Je peux quand même aller jusqu'à une salle et m'asseoir devant un écran."
+    noam desaccord ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:94
-translate english KD_ROUTE_J11_NYRA_a84be97b:
+translate english KD_ROUTE_J11_NYRA_dfb8c226:
 
-    # noam fatigue "Je vais essayer."
-    noam fatigue "I'll try."
+    # nyra raison "Tu t'es évanoui hier et tu as encore eu un vertige ce matin. Je ne vais pas te laisser te balader seul comme si de rien n'était."
+    nyra raison ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:95
-translate english KD_ROUTE_J11_NYRA_087eb7ed:
+translate english KD_ROUTE_J11_NYRA_4e4a6a92:
 
-    # nyra "Et demande de l'aide si tu te sens mal."
-    nyra "And ask for help if you're not feeling well."
+    # noam determine "Je comprends, mais j'ai pas besoin que tout le monde décide à ma place de ce que je peux faire. Je vais bien, et je veux chercher moi-même."
+    noam determine ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:103
-translate english KD_ROUTE_J12_JULIAN_bf2f65dc:
+# game/scenario/optional_route_encounters_j9_j12.rpy:96
+translate english KD_ROUTE_J11_NYRA_9f6e3ee8:
 
-    # "Julian rejoint le croisement au même moment que moi, une tablette serrée sous le bras."
-    "Julian reaches the intersection at the same time as me, a tablet tucked under his arm."
+    # "Elle reste devant moi un instant."
+    ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:97
+translate english KD_ROUTE_J11_NYRA_475a791b:
+
+    # nyra raison "Très bien. Tu t'assieds en arrivant. Si ça recommence, tu m'appelles immédiatement, pas quand tu auras fini tes recherches."
+    nyra raison ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:98
+translate english KD_ROUTE_J11_NYRA_4c3c59bb:
+
+    # noam neutre "D'accord. Je te le promets."
+    noam neutre ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:99
+translate english KD_ROUTE_J11_NYRA_9f047f42:
+
+    # nyra neutre "Je compte sur toi."
+    nyra neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:107
-translate english KD_ROUTE_J12_JULIAN_e3666528:
+translate english KD_ROUTE_J12_SAEL_cfa11b24:
 
-    # julian "Alors, tu sais ce que tu vas voter ?"
-    julian "So, do you know how you're voting?"
+    # sael neutre "Bonjour, Noam. Comment tu te sens aujourd'hui ?"
+    sael neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:108
-translate english KD_ROUTE_J12_JULIAN_b126ab1f:
+translate english KD_ROUTE_J12_SAEL_6798e0b3:
 
-    # noam reflexion "Pas complètement."
-    noam reflexion "Not completely."
+    # noam sourire "Beaucoup mieux. J'ai encore un peu la tête lourde, mais je tiens debout sans problème."
+    noam sourire ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:109
-translate english KD_ROUTE_J12_JULIAN_3ad9518d:
+translate english KD_ROUTE_J12_SAEL_879fec95:
 
-    # julian "Ça me rassure presque. J'ai l'impression que tout le monde a déjà choisi son camp."
-    julian "That's almost reassuring. Feels like everyone else has already picked a side."
+    # "Elle s'approche et pose rapidement sa main sur mon front."
+    ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:110
-translate english KD_ROUTE_J12_JULIAN_722170c8:
+translate english KD_ROUTE_J12_SAEL_3ba09e48:
 
-    # noam "Toi aussi ?"
-    noam "Even you?"
+    # sael reflechit "Tu n'as plus l'air d'avoir de fièvre. Tant mieux. Tu vas manger ?"
+    sael reflechit ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:111
-translate english KD_ROUTE_J12_JULIAN_8c130a33:
+translate english KD_ROUTE_J12_SAEL_46ec2e88:
 
-    # julian hesitation "Je croyais. Plus on approche de la salle, moins j'en suis sûr."
-    julian hesitation "I thought I was. The closer we get, the less sure I am."
+    # noam neutre "Oui, je vais à la cafétéria."
+    noam neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:112
-translate english KD_ROUTE_J12_JULIAN_45911ed3:
+translate english KD_ROUTE_J12_SAEL_603068c5:
 
-    # noam "Au moins, on pourra écouter le débat."
-    noam "At least we can hear the debate."
+    # sael neutre "Très bien. Pense à boire régulièrement, et ne force pas si tu te sens fatigué."
+    sael neutre ""
 
 # game/scenario/optional_route_encounters_j9_j12.rpy:113
-translate english KD_ROUTE_J12_JULIAN_cdee1e55:
+translate english KD_ROUTE_J12_SAEL_a3c5e06a:
 
-    # julian sourire "Ouais. Pour une fois, je vais peut-être me taire et écouter."
-    julian sourire "Yeah. For once, maybe I'll shut up and listen."
+    # noam sourire "Promis. Merci, Sael."
+    noam sourire ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:114
-translate english KD_ROUTE_J12_JULIAN_ab3824e7:
+# game/scenario/optional_route_encounters_j9_j12.rpy:121
+translate english KD_ROUTE_J12_JULIAN_2bc05c51:
 
-    # noam taquin "Je demande à voir."
-    noam taquin "I'll believe that when I see it."
+    # julian sourire "Ah, Noam ! Tu tombes bien. J'ai réfléchi à ce qu'on pourrait dire pour que le vote se passe un peu mieux cette fois. Si ça commence à dégénérer, je pense que je devrais prendre la parole assez tôt."
+    julian sourire ""
 
-# game/scenario/optional_route_encounters_j9_j12.rpy:115
-translate english KD_ROUTE_J12_JULIAN_e06523fe:
+# game/scenario/optional_route_encounters_j9_j12.rpy:122
+translate english KD_ROUTE_J12_JULIAN_77efd441:
 
-    # julian "Profite de cette occasion historique."
-    julian "Make the most of this historic occasion."
+    # noam taquin "Tu te vois encore en sauveur du vote, toi ? Ton talent pour les tirades va pas nous sauver à chaque fois, tu sais."
+    noam taquin ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:123
+translate english KD_ROUTE_J12_JULIAN_5534576e:
+
+    # julian agace "Je ne parle pas de faire une tirade ! Enfin... Ça dépendra de ce que les autres auront à dire."
+    julian agace ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:124
+translate english KD_ROUTE_J12_JULIAN_20c715f3:
+
+    # noam sourire "C'est bien ce que je dis."
+    noam sourire ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:125
+translate english KD_ROUTE_J12_JULIAN_fccdd9ee:
+
+    # julian hesitation "Bon, plus sérieusement, tu crois qu'on va réussir à se mettre d'accord aujourd'hui ? J'ai pas envie que ça finisse comme la dernière fois."
+    julian hesitation ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:126
+translate english KD_ROUTE_J12_JULIAN_fc78720b:
+
+    # noam reflexion "J'en sais rien. On verra ce qu'ils en pensent."
+    noam reflexion ""
+
+# game/scenario/optional_route_encounters_j9_j12.rpy:127
+translate english KD_ROUTE_J12_JULIAN_9646fbc7:
+
+    # julian neutre "Oui. Allez, viens, on va être en retard."
+    julian neutre ""
 
 translate english strings:
 
-    # game/scenario/optional_route_encounters_j9_j12.rpy:7
-    old "Discuter avec Elen."
-    new "Talk to Elen."
-
-    # game/scenario/optional_route_encounters_j9_j12.rpy:7
-    old "Rejoindre le Conclave sans s'arrêter."
-    new "Head to the Conclave without stopping."
-
-    # game/scenario/optional_route_encounters_j9_j12.rpy:26
+    # game/scenario/optional_route_encounters_j9_j12.rpy:28
     old "Écouter Tomas."
-    new "Listen to Tomas."
+    new ""
 
-    # game/scenario/optional_route_encounters_j9_j12.rpy:26
+    # game/scenario/optional_route_encounters_j9_j12.rpy:28
     old "Continuer vers la salle du Conclave."
-    new "Continue to the Conclave chamber."
-
-    # game/scenario/optional_route_encounters_j9_j12.rpy:64
-    old "Entrer dans la salle commune."
-    new "Enter the lounge."
-
-    # game/scenario/optional_route_encounters_j9_j12.rpy:84
-    old "Parler à Nyra."
-    new "Talk to Nyra."
-
-    # game/scenario/optional_route_encounters_j9_j12.rpy:84
-    old "Continuer jusqu'à l'Observation."
-    new "Continue to the observation room."
-
-    # game/scenario/optional_route_encounters_j9_j12.rpy:104
-    old "Rejoindre directement le vote."
-    new "Go straight to the vote."
+    new ""
 

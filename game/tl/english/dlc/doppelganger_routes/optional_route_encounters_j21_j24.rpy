@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:4
 translate english KD_ROUTE_J22_NYRA_14736454:
@@ -7,9 +7,9 @@ translate english KD_ROUTE_J22_NYRA_14736454:
     ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:8
-translate english KD_ROUTE_J22_NYRA_3ed0de47:
+translate english KD_ROUTE_J22_NYRA_c7134175:
 
-    # nyra "Tu as déjà refait ton sac ?"
+    # nyra "Tu as défait ton sac, finalement ? Je vois que la moitié des gens ont laissé leurs affaires emballées."
     nyra ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:9
@@ -19,9 +19,9 @@ translate english KD_ROUTE_J22_NYRA_d6370950:
     noam ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:10
-translate english KD_ROUTE_J22_NYRA_e790656f:
+translate english KD_ROUTE_J22_NYRA_bb1b72e0:
 
-    # nyra "Tu n'es pas le seul. Les livraisons et le départ repoussé ont compliqué l'inventaire."
+    # nyra "Je comprends. On a de nouveau du matériel à ranger, alors j'essaie de ne pas mélanger ce qu'on emporte avec ce qui appartient au Conclave."
     nyra ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:11
@@ -31,9 +31,9 @@ translate english KD_ROUTE_J22_NYRA_becb15ec:
     noam taquin ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:12
-translate english KD_ROUTE_J22_NYRA_32106989:
+translate english KD_ROUTE_J22_NYRA_e89c7852:
 
-    # nyra "Seulement du matériel commun. Tes chaussettes ne m'intéressent pas."
+    # nyra "Non, rassure-toi. Je n'ai aucune envie de compter tes chaussettes."
     nyra ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:13
@@ -43,9 +43,9 @@ translate english KD_ROUTE_J22_NYRA_be3d16cc:
     noam sourire ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:14
-translate english KD_ROUTE_J22_NYRA_49eb42d0:
+translate english KD_ROUTE_J22_NYRA_508b95a2:
 
-    # nyra reflexion "Vérifie quand même ton badge avant le dernier jour. Ce serait dommage de tout retrouver sauf ça."
+    # nyra reflexion "Pense juste à vérifier que tu as encore ton badge avant de partir. Avec tous ces sacs, on va bien finir par en perdre un."
     nyra reflexion ""
 
 # game/dlc/doppelganger_routes/optional_route_encounters_j21_j24.rpy:15

@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-11-06 17:50
+﻿# TODO: Translation updated at 2026-12-07 19:17
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:18
 translate english e46b2017:
@@ -43,9 +43,9 @@ translate english d02dc464:
     ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:26
-translate english 0b6af027:
+translate english d10b955c:
 
-    # nyra neutre "Bon, t'es debout. On a décidé comment on fait."
+    # nyra neutre "Noam, tu es réveillé. Viens t'asseoir, on doit te dire ce qu'on a décidé."
     nyra neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:27
@@ -67,9 +67,9 @@ translate english 6d8f1781:
     noam surpris ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:30
-translate english cde62c81:
+translate english 6d419846:
 
-    # nyra raison "Oui. Et il faut qu'il parte avant qu'on arrive."
+    # nyra raison "Oui. Ils sont ensemble, pour l'instant."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:31
@@ -79,9 +79,9 @@ translate english 43bfac13:
     noam inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:32
-translate english d70e37ba:
+translate english dda5fa73:
 
-    # nyra neutre "Non. Toi, tu restes là."
+    # nyra neutre "Non, je préfère que tu restes ici."
     nyra neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:33
@@ -91,9 +91,9 @@ translate english 6df82064:
     noam colere ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:34
-translate english 9bb7a55b:
+translate english 01fdd3a2:
 
-    # nyra raison "Justement. Depuis tout à l'heure, t'arrêtes pas de trembler."
+    # nyra raison "Justement. Tu trembles depuis que tu t'es levé, et hier tu ne voulais même pas qu'on prononce son nom."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:35
@@ -103,9 +103,9 @@ translate english 2d85d1be:
     noam desaccord ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:36
-translate english 0e2a1f63:
+translate english 3d2783df:
 
-    # nyra raison "Non, ça va pas. Si tu te retrouves devant elle, tu vas paniquer. Et là, on est foutus."
+    # nyra raison "Noam, je ne te demande pas de prétendre que ça ne te fait rien. Mais je ne veux pas que tu sois là quand ça arrivera."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:37
@@ -115,9 +115,9 @@ translate english 88e8fc48:
     noam inquiet ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:38
-translate english b171e43d:
+translate english 78ae529c:
 
-    # nyra neutre "On s'en occupera. Pas toi."
+    # nyra neutre "Mara et Tomas sont déjà au courant. Ils reviendront te parler quand ce sera terminé."
     nyra neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:39
@@ -133,9 +133,9 @@ translate english bf3fab43:
     noam colere ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:41
-translate english 823c608d:
+translate english a5add2a6:
 
-    # nyra raison "Tu ne viens pas. C'est non. Et si tu comptes sortir derrière notre dos, dis-le maintenant."
+    # nyra raison "Oui, c'est ce que je te demande. Je sais que tu ne veux pas l'entendre, mais j'ai pris cette décision avec Kael. Dis-moi maintenant si tu comptes partir sans nous prévenir."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:42
@@ -151,9 +151,9 @@ translate english 54389523:
     noam fatigue ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:44
-translate english 30370a27:
+translate english c12336ca:
 
-    # nyra neutre "D'accord."
+    # nyra neutre "Merci. Je préfère que tu ne sois pas obligé de voir ça."
     nyra neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:45
@@ -937,9 +937,9 @@ translate english f346f97b:
     ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:218
-translate english d770a77e:
+translate english 48d5f1cd:
 
-    # nyra raison "Noam, regarde ailleurs. Ils vont lancer la machine."
+    # nyra raison "Noam, viens. Tu n'es pas obligé de rester devant eux."
     nyra raison ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:219
@@ -949,9 +949,9 @@ translate english 46f2bb83:
     noam colere ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:220
-translate english ab1e6360:
+translate english 6f9e0d5c:
 
-    # nyra neutre "Tu peux t'énerver après. Là, laisse-les travailler."
+    # nyra neutre "D'accord. Je ne vais pas te forcer à partir. Kael, laisse-lui une minute."
     nyra neutre ""
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_2.rpy:221
