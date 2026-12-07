@@ -288,39 +288,39 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:130
     old "BROUILLEURS — VIE PRIVÉE"
-    new ""
+    new "JAMMERS — PRIVACY"
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Sans surveillance, [[on ne pourra plus prévenir les crimes]]."
-    new ""
+    new "Without surveillance, [[we won't be able to prevent crimes]]."
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Protéger une conversation ne signifie pas [[supprimer toutes les caméras]]."
-    new ""
+    new "Protecting one conversation doesn't mean [[taking down every camera]]."
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Avec un brouilleur, [[on peut cacher n'importe quoi]]."
-    new ""
+    new "With a jammer, [[you can hide anything]]."
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Tu veux vraiment [[une caméra dans chaque chambre]] ?"
-    new ""
+    new "Do you really want [[a camera in every bedroom]]?"
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Alors vous proposez [[une station sans aucun contrôle]] ?"
-    new ""
+    new "So you want [[a station with no oversight at all]]?"
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Brouillage ponctuel, pas suppression"
-    new ""
+    new "Limited jamming, not removal"
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Les caméras protègent parfois"
-    new ""
+    new "Cameras do protect people sometimes"
 
     # game/minijeu/refutation_scenes.rpy:130
     old "Appareils enregistrés et encadrés"
-    new ""
+    new "Registered and regulated devices"
 
     # game/minijeu/refutation_scenes.rpy:143
     old "KAEL — L'ENREGISTREMENT"
