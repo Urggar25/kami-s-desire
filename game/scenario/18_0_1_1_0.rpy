@@ -16,7 +16,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
     # Mara est encore dans la chambre, hors du champ de vision.
 
     "Le bruit résonne encore quelque part dans le conduit."
-    "Je reste figé, une main posée contre la paroi métallique, comme si le simple fait de bouger pouvait prévenir ce qui se trouve plus loin de ma présence."
+    "Je garde ma main contre la paroi. J'ose plus bouger."
 
     noam peur "..."
 
@@ -485,7 +485,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
     noam "Tu veux prendre ma place ?"
 
-    mara "J'aimerais bien, mais j'ai malheureusement une morphologie beaucoup trop avantageuse pour cet espace."
+    mara "J'veux bien, mais avec ma poitrine, je passerai jamais là."
 
     noam taquin "Évidemment."
 
@@ -555,7 +555,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
     noam hesitation "J'aime pas ça. J'aime vraiment pas ça."
 
-    mara taquin "Ça, c'est un diagnostic particulièrement précis."
+    mara taquin "Ça m'aide, tiens."
 
     noam colere "Mara."
 
@@ -759,7 +759,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
     noam "Pourquoi à moi ?"
 
     $ kd_direct.shot("medium", "mara", hold=0)
-    mara "Parce que si tu vas dire maintenant à Ryn qu'on peut ramper derrière sa chambre, il va passer les quatre prochains jours avec un meuble devant sa ventilation et une crise de nerfs dès que quelqu'un tousse dans le couloir."
+    mara "Parce que Ryn va coller un meuble devant sa grille. Et il va pas dormir de la nuit."
 
     noam "C'est pas complètement faux."
 

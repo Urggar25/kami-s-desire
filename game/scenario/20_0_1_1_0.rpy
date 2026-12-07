@@ -378,7 +378,7 @@ label _20_0_1_1_SALLE_GOUMI:
 
     $ kd_direct.profile("confrontation")
     $ kd_direct.shot("close", "noam", hold=0)
-    noam colere "Arrêtez tous avec ça ! J'étais fatigué, oui. J'avais peur, oui. Ça ne transforme pas une table vide en cadavre !"
+    noam colere "Arrêtez tous avec ça ! J'étais fatigué, oui. Mais je l'ai touchée, putain ! J'ai pas inventé ça !"
 
     kael inquietude "Maintenant, elle est vide."
 
@@ -712,7 +712,7 @@ label _20_0_1_1_LACHER_COUTEAU:
 
     "Nous ressortons enfin du conduit dans ma chambre."
 
-    "Je m'assois un instant sur le bord du lit, surtout parce que mes jambes en ont marre de me porter."
+    "Je m'assois au bord du lit. Mes jambes tremblent encore."
 
     $ showGroup([
         ("noam", "fatigue", 0.22),
@@ -1289,7 +1289,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
 
     play sound "audio/sfx_tinnitus.wav" volume 0.48
 
-    "Mes jambes disparaissent."
+    "Je sens plus mes jambes."
 
     noam panne "..."
 
@@ -1378,7 +1378,7 @@ label _20_0_1_1_INFIRMERIE:
 
     noam colere "Détachez-moi !"
 
-    "Ma voix traverse la pièce et s'écrase contre la porte fermée. Personne ne vient."
+    "J'attends. Personne n'ouvre."
 
     show bg_infirmerie at adaptive_fullscreen, kd_sensory_pain
     "Je me débats encore quelques secondes avant que la douleur dans ma tête m'oblige à arrêter."
@@ -1454,7 +1454,7 @@ label _20_0_1_1_OBSERVER_INFIRMERIE:
             play sound "audio/sfx_door.mp3" volume .12
             "Sous la porte, une ombre coupe brièvement la lumière du couloir. Elle s'arrête lorsque je retiens ma respiration, puis repart sans entrer."
             noam inquiet "Je sais que vous êtes là."
-            "Les pas ne répondent pas."
+            "Je n'entends plus les pas."
             jump _20_0_1_1_OBSERVER_INFIRMERIE
 
         "Arrêter d'observer" if len(_j20_infirmerie_points) >= 1:
@@ -1548,7 +1548,7 @@ label _20_0_1_1_LYSA_SAEL:
     noam colere "Parce que je suis attaché !"
 
     $ kd_direct.shot("medium", "lysa", hold=0)
-    lysa blase "C'est vrai que le concept tourne un peu en rond."
+    lysa blase "C'est sûr qu'attaché comme ça, il va être très détendu."
 
     noam colere "Ça t'amuse ?!"
 
@@ -1632,11 +1632,11 @@ label _20_0_1_1_LYSA_SAEL:
 
     "Elle garde tout de même la seringue à portée de main."
 
-    lysa taquin "Incroyable. Vingt jours pour découvrir le bouton pause de Noam."
 
-    noam colere "Profite."
 
-    lysa taquin "Je compte bien."
+
+
+
 
     "Je respire plus lentement. Cette fois, je fais réellement l'effort de ne pas crier."
 
@@ -1652,7 +1652,7 @@ label _20_0_1_1_LYSA_SAEL:
 
     noam determine "Oui."
 
-    "Le mot reste un instant dans la pièce."
+
 
     noam determine "Il y a un traître parmi nous."
 
