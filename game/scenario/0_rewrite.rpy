@@ -633,8 +633,8 @@ label d0_memory_kami:
     think "Est-ce que j'ai brisé les règles ? Est-ce que j'ai été puni ?"
     think "Non... Ça ne ressemble pas à ce qu'elle fait d'habitude..."
     noam triste "D'habitude, en un éclair, tout est terminé."
-    noam reflexion "C'est ainsi que nous vivons dans ce monde : le monde de Kami."
-    think "Cela fait un an déjà. Un an qu'elle a pris le pouvoir de la manière la plus absolue."
+
+    think "Ça fait déjà un an qu'elle a pris le pouvoir."
 
     # PHASE 1 : LE MONDE AVANT KAMI — travelling pendant les dialogues.
     show screen d0_kami_fresco_screen(1)
@@ -645,7 +645,7 @@ label d0_memory_kami:
     noam triste "C'est dans l'une de ces guerres... Dans l'un de ces conflits sans fin que mon père est mort..."
     noam triste "Et le pire, c'est que je ne sais même pas pourquoi il est mort. Pour défendre une frontière ? Pour quelques kilomètres de territoire ? Je me demande si ceux qui ont décidé de cette guerre le savaient eux-mêmes..."
     noam triste "Ces guerres n'en finissaient jamais. On raconte que trois générations entières se sont succédé sur les champs de bataille, sans qu'aucune ait connu une véritable période de paix."
-    noam reflexion "Je crois qu'à force, les gens avaient fini par accepter tout ça comme quelque chose de normal. On naissait avec la guerre, on grandissait avec elle et, pour beaucoup, on mourait sans avoir connu autre chose."
+    noam reflexion "À force, les gens trouvaient ça presque normal. Moi, j'avais connu que ça."
     hide screen d0_kami_fresco_screen
 
     # PHASE 2 : LA PRISE DE POUVOIR — travelling pendant les dialogues.
@@ -656,7 +656,7 @@ label d0_memory_kami:
     noam reflexion "Son visage était partout. Sur les écrans des villes, dans les maisons, jusque dans les appareils qu'on tenait dans nos mains."
     noam reflexion "Mais toutes ces informations ne lui suffisaient pas. Pour nous gouverner, il lui fallait des règles."
     noam reflexion "Il y a un an, presque jour pour jour, elle a imposé ses Commandements."
-    noam colere "Avec une règle simple, froide et totalitaire : quiconque bafoue un Commandement est immédiatement éliminé."
+    noam colere "C'est simple : si tu désobéis à un Commandement, elle te tue. Tout de suite."
     think "Comment ? Grâce aux armes de pointe dont se servaient nos aïeux."
     noam reflexion "Je ne saurais pas dire exactement comment ça marche, mais... Quand quelqu'un ne respecte pas les règles..."
     noam colere "Un rayon laser extrêmement puissant lui perce le crâne depuis les nuages. En une seconde, c'est terminé."
@@ -665,7 +665,7 @@ label d0_memory_kami:
     # PHASE 3 : LE MONDE DE KAMI — travelling pendant les dialogues.
     show screen d0_kami_fresco_screen(3)
     noam reflexion "Kami... Certains l'adorent. Après tout, elle a mis fin au cycle de violence et de guerre."
-    noam triste "D'autres la détestent, car elle nous prive de la plus essentielle des libertés."
+    noam triste "D'autres en peuvent plus qu'elle décide de tout."
     noam reflexion "Kami sait tout ce qu'on fait."
     noam triste "Tout ce qu'on dit."
     noam colere "Et presque tout ce qu'on pense."
@@ -730,7 +730,7 @@ label d0_memory_conclave:
     scene black with dissolve
     think "C'est donc ça ? C'est moi qui ai été choisi ?"
     noam reflexion "Moi ? Un représentant ? Mais je ne suis personne !"
-    think "C'est la seule explication qui justifierait que je sois enfermé dans une sorte de caisse !"
+    think "C'est pour ça qu'ils m'ont mis dans cette caisse ?"
     think "Mais... Pourquoi ma mémoire est-elle si floue ?"
     think "Pourquoi est-ce que je ne me souviens même pas de mon départ ?"
     if "conclave" not in d0_memories_seen:

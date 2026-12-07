@@ -273,7 +273,7 @@ label _7_1_0_1_TRANSPORT_INFIRMERIE:
     ])
 
     think "Le silence retombe dans le sas. Pour la première fois depuis notre arrivée, nous venons de forcer Kami à reculer."
-    think "La jeune femme, elle, ne sait même pas que sa vie vient de faire l'objet d'un débat."
+    think "Elle a même pas ouvert les yeux. Elle a rien entendu de tout ça."
 
     iris determine "Tomas, prends-la sous les épaules. Noam, les jambes."
 
@@ -300,7 +300,7 @@ label _7_1_0_1_TRANSPORT_INFIRMERIE:
     scene bg_dortoir at adaptive_fullscreen with dissolve
 
     think "Nous traversons le couloir sans avoir à courir ni à éviter les caméras."
-    think "Tous leurs voyants suivent notre progression. Pour une fois, être observés nous protège davantage que cela ne nous menace."
+    think "Les voyants restent allumés. J'ai envie de baisser la tête, même si on nous a laissés passer."
 
     iris determine "Ralentissez au virage. Gardez son bassin au même niveau que ses épaules."
 
@@ -419,7 +419,7 @@ label _7_1_0_1_INFIRMERIE_MATIN:
     $ hideGroup()
 
     think "Sael se détourne déjà de nous. Elias ouvre un compartiment de matériel et Iris remonte les couvertures jusqu'au menton de la jeune femme."
-    think "Nous quittons l'infirmerie avec le sentiment d'avoir fait le seul choix possible, sans savoir s'il était le bon."
+    think "Je passe la porte. J'attends encore une seconde, au cas où Iris nous rappellerait."
 
     stop music fadeout 0.8
 
@@ -600,7 +600,7 @@ label _7_1_0_1_ANNONCE_INVITEE:
     $ hideGroup()
 
     think "Les conversations reprennent lentement, mais personne ne parvient à revenir à la routine."
-    think "Une treizième place n'a même pas été ajoutée à la table. Pourtant, son absence occupe déjà toute la pièce."
+    think "Il y a encore douze places. J'essaie de reprendre mon repas, mais je me demande toujours si elle respire."
 
     stop music fadeout 0.8
 
@@ -719,7 +719,7 @@ label _7_1_0_1_INFIRMERIE_APRES_MIDI_ARRIVEE:
 
     sael neutre "Nous préviendrons tout le monde. Sa présence n'est plus un secret."
 
-    think "Je hoche la tête. Cette évidence devrait me rassurer. Pourtant, je continue d'avoir l'impression que chaque caméra braquée sur elle attend une faute."
+    think "Je hoche la tête. Je sais que c'est plus un secret. J'arrive quand même pas à oublier les caméras."
 
     play sound sfx_announce
 

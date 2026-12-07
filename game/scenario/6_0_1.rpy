@@ -109,7 +109,7 @@ label _6_0_1_CAFETERIA:
         goumi "Je vais faire au mieux avec le stock restant."
         elen content "Héhé, merci !"
         noam fatigue "Elen, je peux commander moi-même..."
-        elen "Oui, oui. Mais là, je l'ai déjà fait pour toi ! Alors garde le sourire pour réussir !"
+        elen "Oui, oui. Mais là, je l'ai déjà fait pour toi !"
         "Elle récupère nos plateaux et m'accompagne jusqu'à la table."
     else:
         "Je prends ma ration auprès de Goumi et commence à manger. Quelques minutes plus tard, Elen arrive au comptoir."
@@ -144,7 +144,7 @@ label _6_0_1_CAFETERIA:
     elen "Mais si ! Mais si ! Sois positive un peu !!"
     "Elias approche timidement son gobelet."
     elias "Et si ça bloque l'ouverture ? Je pourrai plus boire."
-    mara taquin "Tu découvriras une autre forme d'hydratation : la prudence."
+    mara taquin "Bah, tu survivras dix minutes sans café."
     elias "C'est pas drôle."
     mara "Un peu."
     noam "Pour une fois, je suis de son côté. Si on fabrique un gobelet qui empêche de boire, on a raté quelque chose."
@@ -153,7 +153,7 @@ label _6_0_1_CAFETERIA:
     $ kd_queue_character_motion("elias", "shock")
     elias peur "ELEN !"
     elen surpris "Ah."
-    noam neutre "C'était l'étape de résistance des matériaux ?"
+
     elen "Bon. D'accord. Nouveau plan."
     "Elle récupère la boîte, s'assied et se met à déplier un autre morceau de carton."
     $ kd_queue_character_motion("iris", "sigh")
@@ -1010,7 +1010,7 @@ label _6_0_1_APRES_COUPURE:
     "Sael s'apprête à répondre. Ryn la regarde."
     ryn "Toi, je sais que t'es contre. Ça me plaît pas, mais au moins tu me l'as dit en face."
     sael neutre "Ryn..."
-    ryn "Non. Je peux discuter avec toi. Je peux pas discuter avec une peur qui change d'avis à notre place."
+    ryn "Toi, je sais pourquoi tu votes non. Là, on nous demande de lâcher parce que personne sait ce qui vient de se passer."
     iris colere "C'est pas juste une panne, Ryn ! Tu n'as pas vu..."
     ryn "Si ! J'étais là ! J'ai vu exactement comme toi !"
     iris "Alors arrête de dire que c'était rien !"

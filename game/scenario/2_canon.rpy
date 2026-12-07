@@ -89,7 +89,7 @@ label _2_CANON:
     play day2_polish_ambience "audio/sfx_clim.mp3" loop volume .09 fadein .6
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
 
-    think "Juliette serait déjà debout. Ma petite sœur ferait sûrement un commentaire désobligeant sur mes cheveux, puis me demanderait ce qu'on mange."
+    think "Juliette serait déjà debout. Elle se moquerait sûrement de mes cheveux avant de me demander ce qu'on mange."
     think "Est-ce qu'elle a vu l'annonce ? Est-ce qu'elle me regarde maintenant ?"
     think "Je pourrais lui expliquer que tout va bien. Il suffirait de pouvoir l'appeler."
     think "Mais je n'en ai pas le droit."
@@ -437,7 +437,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
     noam reflexion "J'espère quand même qu'on aura le temps de le lire."
     mara taquin "Oh, ça, j'ai entièrement confiance en elle. Pour nous la faire à l'envers, elle est excellente."
     $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
-    noam reflexion "La question, c'est ce qu'elle va écrire à la place. « Comme avant », ça veut dire quoi pour douze personnes qui n'ont pas connu le même avant ?"
+    noam reflexion "Quand Elias et Sael disent « comme avant », ils pensent pas à la même chose. Kami va écrire quoi, du coup ?"
     $ kd_direct.shot("wide", duration=.45, hold=0)
     $ kd_direct.end()
     "La discussion se calme pendant quelques instants. Je commence enfin mon petit-déjeuner, pendant qu'Elen demande à Goumi s'il serait capable de lui préparer un dessert avec les ingrédients disponibles."
@@ -504,12 +504,12 @@ label _2_CAFETERIA_POST_ANNONCE:
     tomas inquiet "Techniquement, il faudrait d'abord définir si ce vote préparatoire est soumis à l'unanimité..."
     mara taquin "Tomas, si tu termines cette phrase, je vote contre toi personnellement."
     tomas inquiet "Mais je... non, d'accord. J'arrête."
-    noam taquin "Julian, ta réunion a déjà perdu le contrôle. Tu veux qu'on élise un responsable ?"
+
     $ kd_queue_character_motion("julian", "sigh")
-    julian panne "Vous êtes épuisants. Et je n'ai même pas encore commencé."
+
     $ kd_direct.two_shot("lysa", "julian", duration=.40)
-    lysa blase "Tu viens d'entrer et tu veux déjà diriger les débats ? Laisse-moi finir ma tartine avant d'élire un président."
-    julian taquin "Je proposais seulement qu'on soit efficaces. Mais si ça vous effraie autant que ça..."
+
+
     "Julian se sert un verre d'eau pendant que les conversations reprennent, beaucoup moins sérieusement qu'avant."
     $ kd_direct.two_shot("elen", "sael", duration=.40)
     elen surpris "Sael ! Chez toi, vous faites comment si vous voulez quelque chose que vous n'avez pas ? Du troc ?"
@@ -624,11 +624,11 @@ label _2_APRES_MIDI_MARA_SAEL:
     sael mefiant "Oui. Si je n'ai aucune raison de rester debout."
     mara sourire "Oh, putain. C'est presque mignon."
     sael neutre "Qu'est-ce qui t'amuse ?"
-    mara taquin "Rien. Tu me fais penser à quelqu'un qui ferme sa porte à clé pendant que la maison brûle."
-    sael mefiant "Et toi, à quelqu'un qui préfère raconter l'incendie plutôt que d'aller chercher de l'eau."
+    mara taquin "Tu vas vraiment voter et aller dormir comme si on savait ce qu'elle préparait ?"
+    sael mefiant "Non. Je vais voter avant de décider que tout est perdu."
     noam taquin "Je peux me mettre entre vous ou je risque d'y rester ?"
     mara taquin "T'inquiète, Noam. Pour le moment, elle me fait juste la morale."
-    sael raison "Parce que tu essaies de rire au lieu de dire ce qui t'effraie."
+    sael raison "Je préférerais que tu me dises ce que tu ferais, toi."
     $ kd_direct.shot("reaction", "mara", duration=.4, hold=2)
     pause .3
     "Mara ouvre la bouche pour répondre, puis se ravise."
@@ -809,7 +809,7 @@ label _2_SALLE_OBSERVATION:
     pause .75
     window auto
 
-    think "La Terre flotte derrière la vitre, impassible. Kael contemple les consoles. Il a l'air d'attendre qu'une machine lui explique pourquoi nous sommes ici."
+    think "Je vois la Terre derrière la vitre. Kael, lui, a les yeux sur les consoles."
 
     $ showGroup([
         ("noam", "neutre", 0.13),
@@ -907,7 +907,7 @@ label _2_SALLE_OBSERVATION:
     pause 1.0
     window auto
     play music "music/bgm_quiet_routine.mp3" fadein 2.0
-    think "La Terre semble si tranquille derrière la vitre. Je revois Kael fermer une cloison, deux personnes de l'autre côté. Il n'a pas raconté leurs visages. Je les imagine quand même."
+    think "Je repense aux deux personnes derrière la cloison. Kael était avec ceux qui l'ont fermée."
     think "Au détour du couloir, j'entends Elias compter, puis Iris lui aboyer dessus. Pour une fois, une dispute serait presque rassurante."
 
     stop day2_polish_ambience fadeout .45
@@ -1049,12 +1049,12 @@ label _2_GYMNASE:
     play sound "audio/sfx_breath.mp3" volume .4
     $ kd_queue_character_motion("noam", "recoil")
     with vpunch
-    think "Je pousse. La barre bouge. Mon âme, elle, reste coincée sur le banc."
+    think "Je pousse. La barre monte de quelques centimètres."
 
     elias ecoute "Moins vite ! Pas besoin de battre un record. On essaie juste de survivre à une série."
 
     play sound "audio/sfx_metal_clank.mp3" volume .3
-    think "Je recommence. Les muscles qui me servaient à ouvrir une porte viennent de déclarer leur indépendance."
+    think "Je recommence. Mes bras tremblent déjà."
 
     $ kd_direct.shot("reaction", "iris", duration=.4, hold=2)
     iris fatigue "Voilà."
@@ -1160,18 +1160,18 @@ label _2_ROUTE_CAFETERIA_SOIR_LYSA:
     lysa surpris "Mais... qu'est-ce qui t'est arrivé ? T'as couru depuis la Terre ?"
     noam inquiet "Pire. J'ai fait du sport avec Elias."
     lysa blase "Ah. Mes condoléances."
-    noam inquiet "Il m'a dit qu'on allait commencer doucement. Dix minutes plus tard, je négociais avec mes propres bras pour qu'ils continuent à fonctionner."
-    lysa taquin "Et t'as perdu la négociation, vu ta tête."
+    noam inquiet "Il a dit qu'on commençait doucement. J'ai eu du mal à ouvrir la porte en sortant."
+
     noam desaccord "Ne fais jamais de sport avec lui. Je te le dis en ami."
     $ kd_direct.shot("medium", "lysa", duration=.4, hold=2)
     lysa reflexion "Il t'a forcé ?"
     noam hesitation "Non. Enfin... Iris était là aussi."
-    lysa blase "Donc tu t'es laissé convaincre par Elias, avec Iris pour t'encourager. C'était courageux. Ou complètement idiot."
-    noam inquiet "Les deux, probablement. Je transpire encore, et je crois que mes jambes vont porter plainte."
+    lysa blase "Ah. C'est Iris que t'as pas osé contredire."
+    noam inquiet "C'est possible."
     $ kd_queue_character_motion("lysa", "laugh")
     lysa rire "Si tu tombes avant la cafétéria, je te promets de prévenir quelqu'un."
     noam sourire "Tu pourrais m'aider à me relever, non ?"
-    lysa taquin "Faut pas abuser. Je viens de t'offrir un soutien moral exceptionnel."
+    lysa taquin "J'ai dit prévenir."
     think "Elle repart en ricanant. J'essaie de lui répondre, mais même hausser les épaules me paraît ambitieux."
     $ kd_direct.end()
     $ hideGroup()
@@ -1275,16 +1275,16 @@ label _2_CHAMBRE_SOIR:
     think "Je m'écroule sur le lit avec l'élégance d'un meuble qu'on renverse."
     
     scene bg_cg012 at adaptive_fullscreen, day2_polish_bed with Dissolve(.45)
-    think "Demain, quatorze heures. Une phrase mal écrite va peut-être changer la vie de millions de gens."
-    think "Ryn voit une frontière. Sael voit son village. Elias voit des pièces détachées. Kael voit une coque percée."
-    think "Et moi ?"
-    think "Moi, je ne sais même pas si on parle tous de la même chose."
+    think "Demain, quatorze heures. Je repense aux pompes de Ryn, puis à ce que Kael m'a dit sur la coque."
+
+
+    think "C'est le même texte. Pourquoi j'ai l'impression qu'on vote pas pour la même chose ?"
 
     pause .45
     $ blink()
 
-    think "Je ferme les yeux. Cette fois, ce n'est pas la voix de Kami qui m'empêche de dormir."
-    think "C'est la question que personne n'a encore posée : à qui profitera vraiment notre vote ?"
+    think "Je ferme les yeux pour essayer de dormir."
+
 
     # jump patreon_ending
 

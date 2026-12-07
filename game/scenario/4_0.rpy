@@ -125,7 +125,7 @@ label _4_0_NAVIGATION_CAFETERIA:
     $ current_scene_active = "_4_0_ROUTE_CAFETERIA"
     $ corridor_current = "dortoir"
     scene expression Image(corridor_background(corridor_current)) at adaptive_fullscreen with dissolve
-    "Dans le couloir, Elias est à genoux devant un casier entrouvert. Autour de lui, trois outils, une vis et quelque chose qui ressemble à un ressort forment un petit périmètre de catastrophe. Une tasse de café tient en équilibre sur le bord du casier."
+    "Dans le couloir, Elias est à genoux devant un casier entrouvert. Il a étalé ses outils par terre. Sa tasse de café tient en équilibre au bord du casier."
     call kd_vn_entrance("elias", "neutre", "right")
     $ showGroup([
         ("noam", "neutre", 0.30),
@@ -135,7 +135,7 @@ label _4_0_NAVIGATION_CAFETERIA:
     $ kd_direct.two_shot("noam","elias", duration=.18)
     noam sourire "C'est toi, le bruit de tout à l'heure ?"
     elias gene "Quel bruit ?"
-    noam neutre "Un bruit métallique. Un juron. Quelqu'un qui a brièvement perdu confiance en l'univers."
+    noam neutre "Du métal qui tombe. Et toi qui jures."
     $ kd_direct.shot("reaction","elias",duration=.18,hold=1)
     elias inquiet "Ah. Celui-là."
     "Il essaie de repousser le ressort du bout du doigt. Le ressort roule jusqu'à ma chaussure."
@@ -239,7 +239,7 @@ label _4_0_CAFETERIA_ELEN:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_193
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     play music "music/bgm_soft_neon_morning.mp3" fadein 1.8
-    "Elen est penchée sur le comptoir. Goumi lui fait face avec la tranquillité d'une machine qui ignore jusqu'au concept de mauvaise humeur."
+    "Elen est penchée sur le comptoir. Goumi n'a pas bougé."
     think "Je crois qu'elle a trouvé quelqu'un de plus têtu qu'elle. Ce qui est franchement ambitieux."
     jump _4_0_CAFETERIA_ECRANS
 
@@ -266,7 +266,7 @@ label _4_0_CAFETERIA_ECRANS:
     elen triste "Comment je vais faire pour manger mes pancakes sans cannelle, moi !"
     noam sourire "Tu veux que je te trouve un panneau de réclamation ?"
     elen colere "Ne commence pas, Noam. Tu ne peux pas comprendre."
-    noam neutre "J'ai déjà perdu une chaussette dans une machine. C'est un peu le même niveau d'indignation, non ?."
+    noam neutre "D'accord. Tu voulais vraiment cette cannelle."
     elen desaccord "Je parle sérieusement !"
 
     play sound sfx_announce
@@ -307,7 +307,7 @@ label _4_0_CAFETERIA_ECRANS:
     $ kd_direct.react("elias", "embarrassed")
     elias inquiet "Oui. Rien."
     $ kd_direct.end()
-    "Elen emporte son plateau vide comme une personne qui vient de perdre un procès et quitte la cafétéria."
+    "Elen prend son plateau vide et sort."
     "À peine la porte refermée, quelqu'un déplace sa tasse pour l'empêcher de tomber du comptoir."
 
     $ showGroup([
@@ -1052,7 +1052,7 @@ label _4_0_DEBAT_ROMPU:
     sael colere "Vous voulez que je promette quoi ? Que les hommes qui nous ont attaqués ne reviendront pas ?!"
     $ kd_direct.shot("field","ryn",duration=.16,hold=1)
     ryn colere "Je veux que tu regardes les gens qu'on tue en prétendant protéger les autres !"
-    sael colere "Et moi, je refuse de te donner mon village comme preuve de bonne volonté !"
+    sael colere "Et s'ils reviennent chez nous, c'est toi qui iras l'expliquer à mon village ?!"
     $ kd_direct.shot("reaction","elen",duration=.22,hold=1)
     $ kd_direct.react("tomas","step_back")
     "Tomas recule sa chaise. Le bruit fait sursauter Elen."
@@ -1245,8 +1245,8 @@ label _4_0_SOIREE_SANS_VOTE:
     $ kd_direct.shot("medium","iris",duration=.19,hold=1)
     iris taquin "Oui. Après avoir rattrapé le dé au vol et retourné la face qui ne t'arrangeait pas."
     elias colere "Je l'ai rattrapé parce qu'il allait tomber !"
-    noam sourire "Tu pourrais demander au dé son témoignage."
-    elias neutre "Ah ah. Très drôle."
+
+
     elen joie "On recommence. Cette fois, tout le monde garde les mains sur ses genoux avant de lancer."
     $ kd_direct.shot("close","lysa",duration=.16,hold=1)
     lysa neutre "Comment on lance, du coup ?"

@@ -134,7 +134,7 @@ label _4_1_CAFETERIA_ECRANS:
     lysa reflechit "Ce n'est pas toi qui voulais qu'on se batte pour changer les choses ?"
     lysa sourire "Au moins, là, on a réussi."
 
-    noam hesitation "Je ne sais pas encore. J'aimerais seulement que notre victoire ne condamne pas ceux qu'on voulait aider."
+    noam hesitation "Je sais pas. T'as vu le monsieur, là ? Il est reparti sans rien. Je pensais pas que ça arriverait si vite."
 
     think "Personne ne célèbre plus vraiment le résultat d'hier. Nous continuons seulement de regarder ce qu'il produit."
 
@@ -329,8 +329,8 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.fixed_close("sael", duration=.30)
     sael determine "Mon peuple vit près du Mont Kensen. Avant Kami, les groupes armés de Limen traversaient régulièrement nos terres."
-    sael triste "J'ai vu ce que ces déplacements transportaient avec eux. Des armes, de la colère et des morts."
-    sael mefiant "Pour vous, cette proposition ouvre des routes. Pour moi, elle rouvre celles que la guerre empruntait."
+    sael triste "Ils traversaient les villages avec leurs armes. J'ai vu des gens mourir."
+    sael mefiant "Quand tu me dis que tu veux rouvrir ces routes, c'est à eux que je pense."
 
     think "Sael croise les bras. Elle ne regarde déjà plus Ryn."
     $ kd_direct.end()
@@ -405,7 +405,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     tomas hesitation "On pourrait peut-être parler de contrôles aux frontières, ou d'une ouverture progressive... Enfin, si le texte nous le permet."
     $ unlock_dossier_arg("p2_controles")
 
-    iris desaccord "Bravo. Vous avez transformé un débat politique en concours pour savoir qui blesserait Sael le plus vite. Très efficace."
+    iris desaccord "Bravo. Vous l'avez tous poussée à bout et on n'a même pas parlé du texte."
 
     "Iris se lève à son tour et quitte la pièce."
 
@@ -767,8 +767,8 @@ label _4_1_JEU_BOUTEILLE:
     "Mara la relance. Cette fois, le goulot désigne Lysa."
 
     $ kd_direct.shot("reaction", "lysa", duration=.24, hold=0)
-    lysa blase "Évidemment. Le hasard a un sens de l'humour particulièrement médiocre."
-    lysa reflechit "Tu es d'accord, Noam ?"
+    lysa blase "Évidemment. Enfin..."
+    lysa reflechit "Ça te va, Noam ?"
 
     $ kd_direct.two_shot("lysa", "noam", duration=.35)
     noam hesitation "Oui. Enfin... oui, je suis d'accord."
@@ -812,9 +812,9 @@ label _4_1_JEU_BOUTEILLE:
 
     $ kd_queue_character_motion("lysa", "embarrassed")
     lysa gene "C'est l'alcool. Pas lui."
-    lysa taquin "Cela dit, il embrasse mieux qu'il ne termine ses phrases. La barre était assez basse."
 
-    noam taquin "Je vais choisir de prendre ça pour un compliment."
+
+    noam taquin "Ouais, bien sûr."
 
     mara ivre "Deuxième tour ! La bouteille exige visiblement davantage de chaos."
 
@@ -956,7 +956,7 @@ label _4_1_FIN_SOIREE:
 
     $ showGroup([("noam", "fatigue", 0.50)])
 
-    think "Je retire ma veste puis m'assieds sur le lit. Mes chaussures me demandent déjà plus d'efforts que je ne peux leur en donner."
+    think "J'enlève ma veste et je m'assieds. Je dois encore retirer mes chaussures. Rien que ça, j'ai la flemme."
 
     $ blink()
     think "Je repense au débat, au départ de Sael, puis à son retour dans la salle de repos, alors que rien n'est vraiment réglé."
