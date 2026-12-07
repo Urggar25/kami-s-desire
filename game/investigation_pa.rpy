@@ -254,7 +254,7 @@ screen investigation_pa_room(room_id, rooms, actions):
         vbox:
             spacing 3
             text room["title"] color "#E1F6FF" size 27
-            text ("PA : %d / %d" % (investigation_pa_remaining, investigation_pa_max)) color "#78DFF5" size 22
+            text (kd_tr("PA : %d / %d") % (investigation_pa_remaining, investigation_pa_max)) color "#78DFF5" size 22
             if hovered_action and hovered_action in actions:
                 text actions[hovered_action]["title"] color "#FFFFFF" size 20
             elif investigation_pa_remaining <= 0:
