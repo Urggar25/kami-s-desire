@@ -106,49 +106,49 @@ translate english sd_j13_calmer_45ec2dd1:
 translate english sd_j14_donnees_435cda2b:
 
     # nyra raison "Exactement. Je veux qu'on demande une liste précise des données concernées avant le vote."
-    nyra raison ""
+    nyra raison "Exactly. I want a list of the records this would affect before we vote."
 
 # game/stat_dialogues_11_20.rpy:132
 translate english sd_j14_respect_a6f4fc8e:
 
     # nyra neutre "Moi non plus. Je vais le dire demain, et j'aimerais que tu me soutiennes là-dessus."
-    nyra neutre ""
+    nyra neutre "Me neither. I'll say that tomorrow. I'd like you to back me up."
 
 # game/stat_dialogues_11_20.rpy:137
 translate english sd_j14_soulever_5dc6153f:
 
     # nyra raison "Oui. Je comptais soulever la question. Si tu as d'autres objections, garde-les pour demain."
-    nyra raison ""
+    nyra raison "Yes. I was planning to raise it. If you've got other objections, bring them tomorrow."
 
 # game/stat_dialogues_11_20.rpy:143
 translate english sd_j14_precision_e4f7b388:
 
     # nyra reflexion "Il faut qu'on sache qui pourra consulter les données personnelles et si on pourra demander leur retrait."
-    nyra reflexion ""
+    nyra reflexion "We need to know who could see the personal data and whether people can ask for it to be removed."
 
 # game/stat_dialogues_11_20.rpy:144
 translate english sd_j14_precision_7dc25248:
 
     # noam "Et si une information est fausse ?"
-    noam ""
+    noam "What if the information's wrong?"
 
 # game/stat_dialogues_11_20.rpy:145
 translate english sd_j14_precision_72d27631:
 
     # nyra "Pour l'instant, rien ne garantit qu'on pourra faire corriger une information fausse. Ça m'inquiète aussi."
-    nyra ""
+    nyra "Right now, there's no guarantee you can get it corrected. That worries me too."
 
 # game/stat_dialogues_11_20.rpy:146
 translate english sd_j14_precision_29a66171:
 
     # noam "Alors il faut le demander avant de voter."
-    noam ""
+    noam "Then let's ask before we vote."
 
 # game/stat_dialogues_11_20.rpy:147
 translate english sd_j14_precision_2e4b9ae3:
 
     # nyra raison "Oui. Note cette question, je risque d'en oublier une au milieu du débat."
-    nyra raison ""
+    nyra raison "Yes. Write that down. I'm liable to forget one of these in the middle of the debate."
 
 # game/stat_dialogues_11_20.rpy:151
 translate english sd_j15_horaires_d207275b:
