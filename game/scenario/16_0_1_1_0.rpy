@@ -427,8 +427,8 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
     $ cam_move(fx=0.50, fy=0.70, z=1.10, t=5.5)
     $ horror_music_slow(fadeout=0.35, fadein=0.75)
 
-    "Je reste à la regarder quelques secondes sans comprendre ce que les mots viennent réellement de dire."
-    "Ma voix est plus basse que je ne le voudrais. Je relis la ligne, puis encore une fois, comme si elle pouvait finir par changer."
+    "Je regarde la ligne. J'arrive pas à comprendre ce que je lis."
+    "Je la relis à voix basse."
 
     noam inquiet "Qu'est-ce que ça veut dire ...?"
 

@@ -191,7 +191,7 @@ label _19_0_1_1_RESEAU_PUBLIC:
     play music "audio/music/bgm_tense_meeting.mp3" fadein 2.0
 
     "Dix minutes plus tard, toute la cafétéria est au courant."
-    "Je suis debout près d'une table, avec onze paires d'yeux braquées sur moi et la très désagréable impression d'être en train de plaider ma cause devant un tribunal improvisé."
+    "Je suis debout près d'une table. Tout le monde me regarde. Je sais même pas par où commencer."
 
     $ showGroup([
         ("noam", "inquiet", -0.10),
@@ -249,7 +249,7 @@ label _19_0_1_1_RESEAU_PUBLIC:
     noam "Oui."
 
     $ kd_direct.shot("reaction", "elias", hold=0)
-    "Elias croise les bras et regarde la ventilation au-dessus de la cafétéria comme s'il découvrait soudain qu'elle pouvait l'observer."
+    "Elias croise les bras et lève les yeux vers la ventilation."
 
     $ kd_direct.shot("medium", "tomas", hold=0)
     tomas reflechit "Tu disais que le réseau ne passait pas seulement derrière les chambres. Est-ce que tu pourrais nous dire jusqu'où tu es allé ?"
@@ -448,14 +448,14 @@ label _19_0_1_1_SECURISATION:
 
     $ kd_direct.end()
     $ hideGroup()
-    "Je reste seul dans le couloir, avec une réponse qui ne répond à rien."
+    "Je reste seul dans le couloir. J'aurais voulu qu'il me dise qu'il l'avait vue."
 
     $ hideGroup()
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
 
     "Quand je repasse par la cafétéria un peu plus tard, l'ambiance est étrange."
-    "Plus personne ne parle des votes. Ils sont annulés, et avec eux une partie de la raison même pour laquelle nous sommes ici."
+    "Plus personne ne parle des votes. Deux jours avant la navette. J'arrive pas à penser plus loin."
 
     $ showGroup([
         ("lysa", "blase", 0.18),
@@ -672,7 +672,7 @@ label _19_0_1_1_SOIREE:
 
     "Un nouveau frottement résonne plus loin."
 
-    "Quelque chose en moi cède."
+    "Je me lève. Cette fois, je peux pas rester là à attendre."
 
     noam determine "Non." id j19_chasse_noam_non
 

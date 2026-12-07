@@ -195,7 +195,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     sael "C'est un nom de procédure. Pas une explication."
 
     $ kd_direct.shot("medium", "lysa", hold=0)
-    lysa blase "Magnifique. On a donc le choix entre 'quelqu'un a joué avec notre mémoire' et 'quelqu'un a nommé une procédure comme ça juste pour le plaisir'. Je me sens beaucoup mieux."
+    lysa blase "Donc c'est peut-être rien. Ou alors quelqu'un a touché à nos souvenirs. Ça me rassure vachement."
 
 
     $ kd_direct.shot("close", "elen", hold=0)
@@ -893,7 +893,7 @@ label _17_0_1_1_MARA_MAINTENANCE:
 
     noam desaccord "Je sais utiliser un tournevis."
 
-    mara taquin "C'est exactement ce que disent les gens juste avant de se planter un tournevis dans la main."
+
 
     noam "Mara..."
 
@@ -997,7 +997,7 @@ label _17_0_1_1_MARA_MAINTENANCE:
     noam reflexion "Tu viens de dire qu'il rangeait mieux que ça."
 
     $ kd_direct.shot("medium", "mara", hold=0)
-    mara taquin "Je refuse que mes propres arguments soient utilisés contre moi."
+    mara taquin "Ouais, bon. Il a peut-être rangé à l'arrache, cette fois."
 
     "Je remarque quand même une clé absente de son emplacement. Impossible de savoir depuis quand."
 
