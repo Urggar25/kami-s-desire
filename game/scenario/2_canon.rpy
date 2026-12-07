@@ -1524,8 +1524,8 @@ screen day2_current_vote_codex():
                 vbox:
                     spacing 4
                     text "Codex" size 22 color "#3a9fca"
-                    text "Prochain vote" size 48 color "#daeaf5" font "fonts/Rajdhani-SemiBold.ttf"
-                textbutton "Retour":
+                    text _("Prochain vote") size 48 color "#daeaf5" font "fonts/Rajdhani-SemiBold.ttf"
+                textbutton _("Retour"):
                     xalign 1.0
                     yalign 0.5
                     xsize 150
@@ -1544,13 +1544,13 @@ screen day2_current_vote_codex():
                     background Solid("#0d2230")
                     vbox:
                         spacing 12
-                        text "Vote en cours" size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-                        text "Ça serait bien qu'on réautorise le commerce comme avant." size 22 color "#dff8ff"
-                        text "Moment prévu : Jour 3, 14h00" size 19 color "#9ed8ff"
-                        text "Résumé neutre" size 21 color "#70c6e8"
-                        text "Le texte promet une circulation plus libre des biens. Ses effets restent incertains selon les districts, les procédures et les risques locaux." size 20 color "#b8d8e4"
+                        text _("Vote en cours") size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+                        text _("Ça serait bien qu'on réautorise le commerce comme avant.") size 22 color "#dff8ff"
+                        text _("Moment prévu : Jour 3, 14h00") size 19 color "#9ed8ff"
+                        text _("Résumé neutre") size 21 color "#70c6e8"
+                        text _("Le texte promet une circulation plus libre des biens. Ses effets restent incertains selon les districts, les procédures et les risques locaux.") size 20 color "#b8d8e4"
                         null height 8
-                        text "Arguments découverts" size 24 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+                        text _("Arguments découverts") size 24 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
                         for arg_id in ["approvisionnement", "rationnement", "orbite", "derogations_complexes", "valeur_travail"]:
                             if arg_id in j2_vote_arguments:
                                 $ arg = DAY2_VOTE_ARGUMENTS[arg_id]
@@ -1568,7 +1568,7 @@ screen day2_current_vote_codex():
                                     xfill True
                                     padding (12, 12)
                                     background Solid("#111820")
-                                    text "Argument non découvert" size 18 color "#526d79"
+                                    text _("Argument non découvert") size 18 color "#526d79"
 
                 fixed:
                     xfill True
@@ -1594,7 +1594,7 @@ screen day2_current_vote_codex():
                                     vbox:
                                         spacing 8
                                         text kd_tr(col_label) xalign 0.5 size 28 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-                                        text "Glisse les portraits ici." xalign 0.5 size 16 color "#6797aa"
+                                        text _("Glisse les portraits ici.") xalign 0.5 size 16 color "#6797aa"
 
                         for cid in DAY2_VOTE_CHARACTER_ORDER:
                             $ card_x, card_y = day2_vote_card_xy(cid)
@@ -1623,7 +1623,7 @@ screen day2_argument_briefcase(arg_id):
     use vote_argument_briefcase(arg_id, arg, "day2_argument_card", "day2_briefcase_drop", day2_argument_drop)
 
 label day2_play_wakeup_trace:
-    call trace_qte_run(mg_id="trace_day2_wakeup", title="RÉVEIL — JOUR 2", path_type="curve_right", time_limit=6.0, wait_time=1.2, tolerance=55, max_errors=4, anchor_x=960, anchor_y=620, required=True) from _call_trace_qte_run_2
+    call trace_qte_run(mg_id="trace_day2_wakeup", title=_("RÉVEIL — JOUR 2"), path_type="curve_right", time_limit=6.0, wait_time=1.2, tolerance=55, max_errors=4, anchor_x=960, anchor_y=620, required=True) from _call_trace_qte_run_2
     return True
 
 label day2_collect_vote_argument(arg_id):

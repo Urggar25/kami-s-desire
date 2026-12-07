@@ -12,7 +12,7 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:116
     old "POUR"
-    new ""
+    new "FOR"
 
     # game/trailer/tiktok_promo_trailer.rpy:123
     old "ABSTENTION"
@@ -20,7 +20,7 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:130
     old "CONTRE"
-    new ""
+    new "AGAINST"
 
     # game/trailer/tiktok_promo_trailer.rpy:145
     old "PAS SEULEMENT LIRE."
