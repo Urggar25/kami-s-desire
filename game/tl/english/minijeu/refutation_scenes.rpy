@@ -616,43 +616,43 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:293
     old "KAMI — ACCÈS REFUSÉ"
-    new ""
+    new "KAMI — ACCESS DENIED"
 
     # game/minijeu/refutation_scenes.rpy:293
     old "La demande d'effacement a été faite depuis un accès autorisé."
-    new ""
+    new "The request to delete it came from an authorized account."
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Les autres créneaux sont toujours disponibles."
-    new ""
+    new "The other time slots are still available."
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Je ne peux pas te révéler l'identité de la personne qui a demandé la suppression."
-    new ""
+    new "I can't tell you who requested the deletion."
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Tu peux vérifier qui avait accès à la console."
-    new ""
+    new "You can check who had access to the console."
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Je ne te donnerai pas le nom de la personne qui a fait la demande."
-    new ""
+    new "I'm not giving you the name of the person who made the request."
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Tu as le droit de chercher toi-même, Noam."
-    new ""
+    new "You're free to look for yourself, Noam."
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Tu ne peux pas me cacher ça. [[Tu dois me le dire]] !"
-    new ""
+    new "You can't keep this from me. [[You have to tell me]]!"
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Segment vidéo supprimé"
-    new ""
+    new "Deleted video segment"
 
     # game/minijeu/refutation_scenes.rpy:293
     old "Accès autorisé à bord"
-    new ""
+    new "Authorized access on the station"
 
     # game/minijeu/refutation_scenes.rpy:312
     old "KAEL — LE TROU DE MÉMOIRE"

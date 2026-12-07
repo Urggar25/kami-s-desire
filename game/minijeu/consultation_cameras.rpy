@@ -95,9 +95,9 @@ init python:
 
         if image_name and camera_asset_exists(image_name):
             store.camera_current_active = True
-            store.camera_current_message = "Archive chargee. Lecture du segment %s - %s." % (
-                time_id,
-                CAMERA_ROOM_LABELS.get(room_id, "Salle inconnue"),
+            store.camera_current_message = kd_tr("Archive chargee. Lecture du segment %s - %s.") % (
+                kd_tr(time_id),
+                kd_tr(CAMERA_ROOM_LABELS.get(room_id, "Salle inconnue")),
             )
         else:
             store.camera_current_active = False
