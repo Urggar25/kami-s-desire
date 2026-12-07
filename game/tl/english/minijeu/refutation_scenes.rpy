@@ -212,79 +212,79 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:86
     old "REGROUPEMENTS — LE TEXTE"
-    new ""
+    new "GATHERINGS — THE WORDING"
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Si on vote tous pour, [[les campements seront forcément sauvés]] !"
-    new ""
+    new "If we all vote yes, [[the camps are safe]]!"
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Il faut [[voter tout de suite]], ils n'ont pas le temps d'attendre !"
-    new ""
+    new "We have to [[vote now]]. They can't wait!"
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Je préfère qu'on vote plutôt que de [[perdre du temps sur un mot]]."
-    new ""
+    new "I'd rather vote than [[waste time on one word]]."
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Relisez le texte : [[rien ne garantit que les campements non déclarés seront épargnés]]."
-    new ""
+    new "Read the wording. [[Nothing guarantees the undeclared camps will be spared]]."
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Dans mes données, je n'ai trouvé [[aucune déclaration enregistrée]]."
-    new ""
+    new "I haven't found [[any notice on record]] in the data."
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Intitulé de l'amendement"
-    new ""
+    new "Amendment wording"
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Campements non déclarés"
-    new ""
+    new "Undeclared camps"
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Suspension des sanctions"
-    new ""
+    new "Suspension of sanctions"
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Il faut montrer le texte lui-même, pas seulement l'état des campements."
-    new ""
+    new "Show what the amendment actually says, not just what's happening at the camps."
 
     # game/minijeu/refutation_scenes.rpy:86
     old "Ce constat est déjà établi. Il faut montrer pourquoi le vote ne garantit pas leur sécurité."
-    new ""
+    new "We already know that. Show why the vote doesn't guarantee their safety."
 
     # game/minijeu/refutation_scenes.rpy:86
     old "L'urgence ne suffit pas à prouver ce que l'amendement garantit. Écoute Nyra."
-    new ""
+    new "Being in a hurry doesn't tell us what the amendment guarantees. Listen to Nyra."
 
     # game/minijeu/refutation_scenes.rpy:110
     old "REGROUPEMENTS — GAGNER DU TEMPS"
-    new ""
+    new "GATHERINGS — BUYING TIME"
 
     # game/minijeu/refutation_scenes.rpy:110
     old "Je demande simplement [[une réponse sur l'application du texte]]."
-    new ""
+    new "I'm simply asking [[how the amendment will be enforced]]."
 
     # game/minijeu/refutation_scenes.rpy:110
     old "Vous avez [[déjà toutes les informations nécessaires]] !"
-    new ""
+    new "You [[already have all the information you need]]!"
 
     # game/minijeu/refutation_scenes.rpy:110
     old "Des gens [[sont encore en train de se disperser]]."
-    new ""
+    new "People [[are still leaving the camps]]."
 
     # game/minijeu/refutation_scenes.rpy:110
     old "Quelques minutes de discussion [[ne changeront rien au sort de ces campements]] !"
-    new ""
+    new "A few more minutes of discussion [[won't change what happens to the camps]]!"
 
     # game/minijeu/refutation_scenes.rpy:110
     old "On peut au moins [[la faire répondre une dernière fois]]."
-    new ""
+    new "We can at least [[get her to answer one last time]]."
 
     # game/minijeu/refutation_scenes.rpy:110
     old "Il faut montrer que tant que le résultat n'est pas proclamé, les campements peuvent encore agir."
-    new ""
+    new "Show that people in the camps can still act as long as the result hasn't been announced."
 
     # game/minijeu/refutation_scenes.rpy:130
     old "BROUILLEURS — VIE PRIVÉE"
