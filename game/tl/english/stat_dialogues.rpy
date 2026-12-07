@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 # game/stat_dialogues.rpy:220
 translate english play_stat_dialogue_f1ac84cc:
@@ -484,31 +484,31 @@ translate english sd_d6_1_0_hesitation_74fdf861:
 translate english sd_d7_0_1_verifier_6afefaec:
 
     # tomas "C'est aussi ce qui me gêne. Si les données sont incomplètes, notre calcul peut être correct et le résultat complètement faux."
-    tomas ""
+    tomas "That's what bothers me too. If the data's incomplete, the math can be right and the result can still be completely wrong."
 
 # game/stat_dialogues.rpy:452
 translate english sd_d7_0_1_espoir_e662feb2:
 
     # tomas "J'espère que oui. Ça fait un moment que je regarde ce tableau, et je n'arrive même plus à me réjouir de ce chiffre."
-    tomas ""
+    tomas "I hope so. I've been staring at this table for so long I don't even know how to feel good about that number anymore."
 
 # game/stat_dialogues.rpy:458
 translate english sd_d7_0_1_motif_7181e3bc:
 
     # tomas "Je me suis posé la même question. Si les deux événements sont liés, ça voudrait dire que l'interruption des sanctions n'est peut-être pas volontaire."
-    tomas ""
+    tomas "I wondered the same thing. If they're connected, the sanctions might not have stopped on purpose."
 
 # game/stat_dialogues.rpy:459
 translate english sd_d7_0_1_motif_034f9553:
 
     # noam "On pourrait comparer l'heure du dernier enregistrement avec les anomalies d'hier. Ça nous donnerait au moins quelque chose à vérifier."
-    noam ""
+    noam "We could compare the time of the last entry with the glitches yesterday. At least that gives us something to check."
 
 # game/stat_dialogues.rpy:460
 translate english sd_d7_0_1_motif_433ecc8f:
 
     # tomas "Je vais joindre les horaires exacts au rapport. Mais je préfère qu'on ne présente pas ça comme une preuve que les sanctions ont cessé."
-    tomas ""
+    tomas "I'll put the exact times in the report. I'd rather not present it as proof the sanctions stopped, though."
 
 # game/stat_dialogues.rpy:466
 translate english sd_d7_1_0_soins_97d76ea9:
@@ -850,7 +850,7 @@ translate english sd_d6_1_0_oser_52062d5d:
 translate english sd_d7_0_1_se_risquer_b00e356c:
 
     # tomas "Je veux bien refaire les vérifications avec toi. Mais si les données reçues sont incomplètes, on risque d'obtenir exactement le même résultat."
-    tomas ""
+    tomas "We can check it again together. But if we're missing readings, we might get exactly the same result."
 
 # game/stat_dialogues.rpy:636
 translate english sd_d7_1_0_porter_fc2a3c87:

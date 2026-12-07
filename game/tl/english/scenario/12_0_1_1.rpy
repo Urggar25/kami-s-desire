@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 # game/scenario/12_0_1_1.rpy:30
 translate english f346c987:
@@ -3008,7 +3008,7 @@ translate english strings:
 
     # game/scenario/12_0_1_1.rpy:259
     old "Rejoindre la cafétéria"
-    new ""
+    new "Head to the cafeteria"
 
     # game/scenario/12_0_1_1.rpy:481
     old "Rejoindre le vote"
