@@ -1,46 +1,46 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 # game/stat_dialogues_11_20.rpy:66
 translate english sd_j11_pause_66c7c50f:
 
     # kael triste "Ouais. J'ai la tête en vrac."
-    kael triste ""
+    kael triste "Yeah. My head's a mess."
 
 # game/stat_dialogues_11_20.rpy:71
 translate english sd_j11_relire_96e8b164:
 
     # kael calme "Oui. Je veux être sûr de pas avoir mal compris."
-    kael calme ""
+    kael calme "Yes. I want to make sure I heard her right."
 
 # game/stat_dialogues_11_20.rpy:76
 translate english sd_j11_aider_28eb44f1:
 
     # kael calme "Merci. Mais repose-toi, Noam. T'as vraiment pas l'air bien."
-    kael calme ""
+    kael calme "Thanks. But get some rest, Noam. You really don't look well."
 
 # game/stat_dialogues_11_20.rpy:82
 translate english sd_j11_detail_12cee37a:
 
     # kael triste "J'avais vu passer un truc dessus. Je pensais avoir mal compris."
-    kael triste ""
+    kael triste "I saw something about it before. I thought I'd misunderstood."
 
 # game/stat_dialogues_11_20.rpy:83
 translate english sd_j11_detail_ab7d332f:
 
     # noam "Tu peux me montrer ?"
-    noam ""
+    noam "Can you show me?"
 
 # game/stat_dialogues_11_20.rpy:84
 translate english sd_j11_detail_ff98281b:
 
     # kael "Ouais. Si je retrouve le fichier."
-    kael ""
+    kael "Yeah. If I can find the file."
 
 # game/stat_dialogues_11_20.rpy:85
 translate english sd_j11_detail_72b9c57a:
 
     # noam "D'accord. On vérifiera ça ensemble."
-    noam ""
+    noam "Okay. We'll check it together."
 
 # game/stat_dialogues_11_20.rpy:89
 translate english sd_j12_risque_f178c291:

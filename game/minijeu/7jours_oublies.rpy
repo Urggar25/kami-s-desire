@@ -265,7 +265,7 @@ screen j11012_7jours_mind_map():
                     size 24
                     color "#7df9ff"
                     bold True
-                text "[j11012_mind_feedback]":
+                text "[j11012_mind_feedback!t]":
                     xmaximum 880
                     size 26
                     color "#ffffff"
