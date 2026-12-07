@@ -76,7 +76,7 @@ init python:
         if not store.j50_wire_failed and idx not in store.j50_wire_done:
             store.j50_wire_selected = idx
             color_name = J50_WIRE_COLORS[idx][0]
-            store.j50_wire_feedback = "Câble {} sélectionné — trouve son connecteur.".format(color_name.upper())
+            store.j50_wire_feedback = renpy.translate_string("Câble {} sélectionné — trouve son connecteur.").format(renpy.translate_string(color_name).upper())
             renpy.sound.play("audio/sfx_beep.mp3")
             renpy.restart_interaction()
 
@@ -161,7 +161,7 @@ screen j50_sael_room_pnc():
     add Solid("#000")
     add "images/background/scene/bg_chambre_sael.png" at cover_screen
 
-    textbutton "Terminer la visite":
+    textbutton _("Terminer la visite"):
         xpos 1480
         ypos 925
         text_size 28
@@ -189,14 +189,14 @@ screen j50_julian_surveillance_overlay(room_name="CHAMBRE 04"):
         hbox:
             spacing 18
             text "REC" size 34 color "#ff3b3b" font "fonts/Rajdhani-SemiBold.ttf"
-            text "[room_name]" size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+            text renpy.translate_string(room_name) size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
             text "●" size 30 color "#9ed8ff" font "fonts/Rajdhani-SemiBold.ttf"
     frame:
         xpos 1450
         ypos 34
         padding (18, 10)
         background Solid("#05090acc")
-        text "KAMI OBSERVE" size 28 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+        text _("KAMI OBSERVE") size 28 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
     for y in range(0, 1080, 54):
         add Solid("#ffffff08") xpos 0 ypos y xsize 1920 ysize 2
 
@@ -216,14 +216,14 @@ screen j50_wire_minigame(failure_has_consequences=False):
 
     add Solid("#03101a44")
 
-    text "▮▮  MINI-JEU : CONNEXION":
+    text _("▮▮  MINI-JEU : CONNEXION"):
         xpos 54
         ypos 22
         size 30
         color "#55adff"
         font "fonts/Rajdhani-SemiBold.ttf"
 
-    text "Raccordez les 8 fils par couleur avant que la batterie de contrôle s'épuise.":
+    text _("Raccordez les 8 fils par couleur avant que la batterie de contrôle s'épuise."):
         xpos 690
         ypos 25
         xsize 1180
@@ -302,7 +302,7 @@ screen j50_wire_minigame(failure_has_consequences=False):
         background Solid("#020a12aa")
         vbox:
             spacing 8
-            text "TEMPS RESTANT" size 25 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
+            text _("TEMPS RESTANT") size 25 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
             $ _wire_time_text = "{:.1f}".format(j50_wire_time_left)
             text "[_wire_time_text]":
                 size 76
@@ -316,7 +316,7 @@ screen j50_wire_minigame(failure_has_consequences=False):
                     ysize 14
                     left_bar Solid("#428fda")
                     right_bar Solid("#152536")
-                text " SEC" size 20 color "#a9b6c2"
+                text _(" SEC") size 20 color "#a9b6c2"
 
     frame:
         xpos 58
@@ -327,7 +327,7 @@ screen j50_wire_minigame(failure_has_consequences=False):
         background Solid("#020a12aa")
         vbox:
             spacing 13
-            text "PROGRESSION" size 25 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
+            text _("PROGRESSION") size 25 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
             text "[j50_wire_success] / [len(J50_WIRE_COLORS)]" size 54 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
             hbox:
                 spacing 7
@@ -343,13 +343,13 @@ screen j50_wire_minigame(failure_has_consequences=False):
         background Solid("#020a12aa")
         vbox:
             spacing 13
-            text "INTÉGRITÉ" size 25 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
+            text _("INTÉGRITÉ") size 25 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
             hbox:
                 spacing 18
                 for life_idx in range(3):
                     text "◆" size 42 color ("#ff6574" if life_idx < j50_wire_lives else "#3a4652") outlines [(2, "#40141c", 0, 0)]
-            text "3 tentatives avant panne du boîtier" size 19 color "#9fb0bf"
-            text "Chaque liaison remet le délai à 11 s." size 18 color "#73899c" xsize 310
+            text _("3 tentatives avant panne du boîtier") size 19 color "#9fb0bf"
+            text _("Chaque liaison remet le délai à 11 s.") size 18 color "#73899c" xsize 310
 
     # Colonne de droite : cible et retour système.
     frame:
@@ -361,15 +361,15 @@ screen j50_wire_minigame(failure_has_consequences=False):
         background Solid("#020a12aa")
         vbox:
             spacing 19
-            text "COMBINAISON ACTIVE" size 24 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
+            text _("COMBINAISON ACTIVE") size 24 color "#62b5ff" font "fonts/Rajdhani-SemiBold.ttf"
             if j50_wire_selected is None:
-                text "EN ATTENTE" size 34 color "#65798c" font "fonts/Rajdhani-SemiBold.ttf"
-                text "Choisis un câble dans la rangée de gauche." size 21 color "#aab8c4" xsize 300
+                text _("EN ATTENTE") size 34 color "#65798c" font "fonts/Rajdhani-SemiBold.ttf"
+                text _("Choisis un câble dans la rangée de gauche.") size 21 color "#aab8c4" xsize 300
             else:
                 $ _selected_name, _selected_color = J50_WIRE_COLORS[j50_wire_selected]
                 text "●" size 82 color _selected_color xalign 0.5 outlines [(5, "#08121d", 0, 0), (2, "#dff8ff", 0, 0)]
-                text _selected_name.upper() size 34 color "#dff8ff" xalign 0.5 font "fonts/Rajdhani-SemiBold.ttf"
-                text "Trouve le connecteur identique à droite." size 20 color "#aab8c4" xsize 300 text_align 0.5
+                text renpy.translate_string(_selected_name).upper() size 34 color "#dff8ff" xalign 0.5 font "fonts/Rajdhani-SemiBold.ttf"
+                text _("Trouve le connecteur identique à droite.") size 20 color "#aab8c4" xsize 300 text_align 0.5
 
     frame:
         xpos 1497
@@ -380,11 +380,11 @@ screen j50_wire_minigame(failure_has_consequences=False):
         background Solid("#070b12cc")
         vbox:
             spacing 18
-            text ("ÉCHEC" if j50_wire_failed else "ATTENTION") size 28 color ("#ff6574" if j50_wire_failed or j50_wire_time_left <= 1.0 else "#ffb55f") font "fonts/Rajdhani-SemiBold.ttf"
-            text "[j50_wire_feedback]" size 22 color "#d2dce5" xsize 305
-            text "Erreurs : [j50_wire_errors]" size 20 color "#8296aa"
+            text (_("ÉCHEC") if j50_wire_failed else _("ATTENTION")) size 28 color ("#ff6574" if j50_wire_failed or j50_wire_time_left <= 1.0 else "#ffb55f") font "fonts/Rajdhani-SemiBold.ttf"
+            text renpy.translate_string(j50_wire_feedback) size 22 color "#d2dce5" xsize 305
+            text _("Erreurs : [j50_wire_errors]") size 20 color "#8296aa"
 
-    textbutton "ESC  ABANDONNER":
+    textbutton _("ESC  ABANDONNER"):
         xpos 60
         ypos 1010
         text_size 20

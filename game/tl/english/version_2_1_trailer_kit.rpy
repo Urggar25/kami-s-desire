@@ -220,7 +220,7 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1239
     old "TEMPS RESTANT"
-    new ""
+    new "TIME LEFT"
 
     # game/version_2_1_trailer_kit.rpy:1279
     old "FRACTURE"
@@ -232,7 +232,7 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1312
     old "INTÉGRITÉ"
-    new ""
+    new "INTEGRITY"
 
     # game/version_2_1_trailer_kit.rpy:1317
     old "TRANSMISSION CORROMPUE — SÉQUENCE 4 / 6"
