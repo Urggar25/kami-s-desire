@@ -1388,7 +1388,7 @@ screen fk_fx_layer(st):
                 add Tile(FK_DIR + "fk_hazard.png", size=(2304, 40)) at fk_hazard_scroll:
                     ypos 120
                 text _("COMMANDE PIRATE EXÉCUTÉE") style "fk_label" size 22 color FK_RED xalign 0.5 ypos 34
-                text f["text"] style "fk_title" size 60 color "#ffffff" xalign 0.5 ypos 58 kerning 4 substitute False
+                text fk_tr(f["text"]) style "fk_title" size 60 color "#ffffff" xalign 0.5 ypos 58 kerning 4 substitute False
         elif f["kind"] == "slash":
             $ a = fk_fade(age, f["dur"], 0.03, 0.25)
             add Transform(FK_DIR + "fk_slash_red.png", zoom=0.5, rotate=-18, xzoom=fk_ease_out(age / 0.1)):
@@ -1822,7 +1822,7 @@ screen fk_phase3_screen():
                         add Transform(FK_DIR + "fk_arrow.png", rotate=FK_GLYPH_ROT[c.glyph], zoom=0.56, matrixcolor=TintMatrix(ccol if not c.in_zone() else "#ffffff")) xalign 0.5 yalign 0.40
                     else:
                         text "?" style "fk_title" size 70 color FK_VIOLET xalign 0.5 yalign 0.40
-                    text c.label style "fk_label" size 14 color ccol xalign 0.5 ypos 92 substitute False
+                    text fk_tr(c.label) style "fk_label" size 14 color ccol xalign 0.5 ypos 92 substitute False
 
         # --- Kami, au-dessus du noyau.
         $ k3 = st.kami_expr()
@@ -2162,7 +2162,7 @@ label .finish:
         }
     if fk_success:
         call mk_show_results(
-            FK_TITLE,
+            fk_tr(FK_TITLE),
             fk_score_final,
             1000,
             stats=[
