@@ -304,7 +304,7 @@ screen day_counter_transition(old_day, new_day):
         add Solid("#5CD3FF66") xpos 0 ypos 147 xsize 430 ysize 3
         add Solid("#5CD3FF88") xpos 0 ypos 0 xsize 3 ysize 150
 
-        text "JOUR":
+        text _("JOUR"):
             xpos 28 ypos 24
             size 20 color "#5CD3FF"
             font "fonts/Rajdhani-SemiBold.ttf" kerning 6
@@ -321,7 +321,7 @@ screen day_counter_transition(old_day, new_day):
             font "fonts/day_font.ttf"
             outlines [(2, "#5CD3FFAA", 0, 0)]
 
-        text "MISE À JOUR DU CYCLE":
+        text _("MISE À JOUR DU CYCLE"):
             xpos 30 ypos 120
             size 18 color "#F0A835"
             font "fonts/Rajdhani-SemiBold.ttf" kerning 2
@@ -347,7 +347,7 @@ screen day_period_transition(old_period, new_period):
         add Solid(_new_acc + "66") xpos 0 ypos 147 xsize 430 ysize 3
         add Solid("#5CD3FF88") xpos 0 ypos 0 xsize 3 ysize 150
 
-        text "CYCLE HORAIRE":
+        text _("CYCLE HORAIRE"):
             xpos 28 ypos 18
             size 18 color "#7A98A8"
             font "fonts/Rajdhani-SemiBold.ttf" kerning 4
@@ -363,7 +363,7 @@ screen day_period_transition(old_period, new_period):
             font "fonts/Rajdhani-SemiBold.ttf" kerning 2
             outlines [(2, _new_acc + "AA", 0, 0)]
 
-        text "JOUR %03d" % current_day:
+        text _("JOUR %03d") % current_day:
             xpos 30 ypos 112
             size 18 color _new_acc
             font "fonts/day_font.ttf" kerning 2
@@ -419,7 +419,7 @@ screen day_period_hud_content():
             add Solid("#5CD3FF") xpos 306 ypos 113 xsize 24 ysize 5
 
             # Number block: fixed width, no period text can intrude.
-            text "JOUR":
+            text _("JOUR"):
                 xpos 18 ypos 11
                 size 13 color "#82DFFF"
                 font "fonts/Rajdhani-SemiBold.ttf" kerning 3
@@ -690,7 +690,7 @@ screen day1_tablet_interaction():
             add Solid("#5CD3FF44") xpos 0 ypos 0 xsize 2 ysize 500
 
             # Header
-            text "INTERFACE PUPITRE — CONCLAVE":
+            text _("INTERFACE PUPITRE — CONCLAVE"):
                 xpos 22 ypos 14
                 size 16
                 color "#5CD3FF"
@@ -698,7 +698,7 @@ screen day1_tablet_interaction():
                 kerning 3
 
             # Statut badge
-            text "SESSION : EN ATTENTE  ▸  VERROUILLÉ" at d1_blink:
+            text _("SESSION : EN ATTENTE  ▸  VERROUILLÉ") at d1_blink:
                 xpos 580 ypos 16
                 size 11
                 color "#E03850"
@@ -716,7 +716,7 @@ screen day1_tablet_interaction():
                 # Ligne utilisateur
                 hbox:
                     spacing 14
-                    text "UTILISATEUR":
+                    text _("UTILISATEUR"):
                         size 13
                         color "#7A98A8"
                         font "fonts/Rajdhani-SemiBold.ttf"
@@ -728,11 +728,11 @@ screen day1_tablet_interaction():
                 # Ligne statut
                 hbox:
                     spacing 14
-                    text "STATUT":
+                    text _("STATUT"):
                         size 13
                         color "#7A98A8"
                         font "fonts/Rajdhani-SemiBold.ttf"
-                    text "REPRÉSENTANT — CONCLAVE JOUR 1":
+                    text _("REPRÉSENTANT — CONCLAVE JOUR 1"):
                         size 13
                         color "#F0A835"
                         font "fonts/Rajdhani-SemiBold.ttf"
@@ -747,23 +747,23 @@ screen day1_tablet_interaction():
                     padding (16, 14)
                     vbox:
                         spacing 10
-                        text "ACCÈS TABLETTE":
+                        text _("ACCÈS TABLETTE"):
                             size 12
                             color "#7A98A8"
                             font "fonts/Rajdhani-SemiBold.ttf"
                             kerning 2
 
-                        text "▸  AMENDEMENTS  —  VERROUILLÉ JUSQU'AU DÉPÔT":
+                        text _("▸  AMENDEMENTS  —  VERROUILLÉ JUSQU'AU DÉPÔT"):
                             size 14
                             color "#E03850"
                             font "fonts/Rajdhani-SemiBold.ttf"
 
-                        text "▸  CODEX  —  ACCÈS PARTIEL":
+                        text _("▸  CODEX  —  ACCÈS PARTIEL"):
                             size 14
                             color "#F0A835"
                             font "fonts/Rajdhani-SemiBold.ttf"
 
-                        text "▸  COMMUNICATIONS  —  BLOQUÉES":
+                        text _("▸  COMMUNICATIONS  —  BLOQUÉES"):
                             size 14
                             color "#E03850"
                             font "fonts/Rajdhani-SemiBold.ttf"
@@ -778,7 +778,7 @@ screen day1_tablet_interaction():
                         text "!" at d1_blink_fast:
                             size 20
                             color "#E03850"
-                        text "INTERACTION ENREGISTRÉE — KAMI MONITORING ACTIF":
+                        text _("INTERACTION ENREGISTRÉE — KAMI MONITORING ACTIF"):
                             size 13
                             color "#E0385099"
                             font "fonts/Rajdhani-SemiBold.ttf"
@@ -801,7 +801,7 @@ screen day1_tablet_interaction():
                         ysize 46
                         add Solid("#5CD3FF") xpos 0 ypos 0 xsize 260 ysize 1
                         add Solid("#5CD3FF") xpos 0 ypos 45 xsize 260 ysize 1
-                        text "RETIRER LA MAIN":
+                        text _("RETIRER LA MAIN"):
                             xalign 0.5 yalign 0.5
                             size 14
                             color "#5CD3FF"
@@ -832,7 +832,7 @@ screen day1_codex_unlock_panel(entry_title):
             add Solid("#3BCC82") xpos 0 ypos 0 xsize 600 ysize 2
             add Solid("#3BCC8233") xpos 0 ypos 2 xsize 600 ysize 50
 
-            text "✦  CODEX  —  NOUVELLE ENTRÉE  :":
+            text _("✦  CODEX  —  NOUVELLE ENTRÉE  :"):
                 xpos 16 ypos 8
                 size 12
                 color "#3BCC82"
@@ -962,7 +962,7 @@ screen day1_amendment_timer():
         add Solid(_accent) xpos 354 ypos 0 xsize 34 ysize 2
         add Solid(_accent + "35") xpos 5 ypos 2 xsize 378 ysize 1
 
-        text "FERMETURE DE L'URNE":
+        text _("FERMETURE DE L'URNE"):
             xpos 20 ypos 11
             font "fonts/Rajdhani-SemiBold.ttf"
             size 17
@@ -970,7 +970,7 @@ screen day1_amendment_timer():
             color "#B9D9E7"
 
         if _closed:
-            text "DÉPÔT CLOS" at day1_timer_alert_pulse:
+            text _("DÉPÔT CLOS") at day1_timer_alert_pulse:
                 xpos 18 ypos 31
                 font "fonts/Rajdhani-SemiBold.ttf"
                 size 48
@@ -1077,7 +1077,7 @@ screen day1_tuto_amendment():
             add Solid("#0A111C") xpos 0 ypos 0 xsize 820 ysize 52
             add Solid("#F0A83522") xpos 0 ypos 2 xsize 820 ysize 50
 
-            text "TUTORIEL — PROPOSITION D'AMENDEMENT":
+            text _("TUTORIEL — PROPOSITION D'AMENDEMENT"):
                 xpos 22 ypos 14
                 size 16
                 color "#F0A835"
@@ -1090,30 +1090,30 @@ screen day1_tuto_amendment():
                 xpos 22 ypos 70
                 spacing 18
 
-                text "Comment proposer un amendement :":
+                text _("Comment proposer un amendement :"):
                     size 20
                     color "#D6E8F0"
                     font "fonts/Rajdhani-SemiBold.ttf"
 
-                text "① Lisez attentivement les deux propositions de modification de Commandement.":
+                text _("① Lisez attentivement les deux propositions de modification de Commandement."):
                     size 15
                     color "#7A98A8"
 
-                text "② Sélectionnez la proposition qui vous semble la plus juste ou la plus utile.":
+                text _("② Sélectionnez la proposition qui vous semble la plus juste ou la plus utile."):
                     size 15
                     color "#7A98A8"
 
-                text "③ La formulation officielle sera automatiquement retenue.":
+                text _("③ La formulation officielle sera automatiquement retenue."):
                     size 15
                     color "#7A98A8"
 
-                text "④ Une fois validé, l'amendement est anonymement déposé dans l'urne — sans retour possible.":
+                text _("④ Une fois validé, l'amendement est anonymement déposé dans l'urne — sans retour possible."):
                     size 15
                     color "#F0A83599"
 
                 add Solid("#1A2D3E") xsize 776 ysize 1
 
-                text "⚠  Ce choix est définitif. Il engage Noam pour l'ensemble du Conclave.":
+                text _("⚠  Ce choix est définitif. Il engage Noam pour l'ensemble du Conclave."):
                     size 14
                     color "#E03850"
                     font "fonts/Rajdhani-SemiBold.ttf"
@@ -1132,7 +1132,7 @@ screen day1_tuto_amendment():
                     xsize 280
                     ysize 46
                     add Solid("#F0A835") xpos 0 ypos 0 xsize 280 ysize 1
-                    text "COMPRIS — CONTINUER":
+                    text _("COMPRIS — CONTINUER"):
                         xalign 0.5 yalign 0.5
                         size 14
                         color "#F0A835"
@@ -1194,14 +1194,14 @@ screen day1_amendment_form():
                 add Solid("#5CD3FF") xpos 0 ypos 0 xsize 1200 ysize 2
                 add Solid("#0A111C") xpos 0 ypos 0 xsize 1200 ysize 58
 
-                text "TERMINAL CONSTITUTIONNEL — PROPOSITION D'AMENDEMENT":
+                text _("TERMINAL CONSTITUTIONNEL — PROPOSITION D'AMENDEMENT"):
                     xpos 22 ypos 10
                     size 17
                     color "#5CD3FF"
                     font "fonts/Rajdhani-SemiBold.ttf"
                     kerning 3
 
-                text "REPRÉSENTANT : NOAM  ▸  STATUT : BROUILLON  ▸  ANONYMAT : GARANTI":
+                text _("REPRÉSENTANT : NOAM  ▸  STATUT : BROUILLON  ▸  ANONYMAT : GARANTI"):
                     xpos 22 ypos 34
                     size 11
                     color "#7A98A8"
@@ -1244,7 +1244,7 @@ screen day1_amendment_form():
                                 xpos 504 ypos 10
                                 background Frame(Solid("#5CD3FF22"), 0, 0)
                                 padding (8, 4)
-                                text "SÉLECTIONNÉ":
+                                text _("SÉLECTIONNÉ"):
                                     size 10
                                     color "#5CD3FF"
                                     font "fonts/Rajdhani-SemiBold.ttf"
@@ -1277,7 +1277,7 @@ screen day1_amendment_form():
                                 padding (12, 10)
                                 vbox:
                                     spacing 4
-                                    text "INTENTION":
+                                    text _("INTENTION"):
                                         size 11
                                         color "#F0A835"
                                         font "fonts/Rajdhani-SemiBold.ttf"
@@ -1293,7 +1293,7 @@ screen day1_amendment_form():
                                 padding (12, 10)
                                 vbox:
                                     spacing 4
-                                    text "FORMULATION":
+                                    text _("FORMULATION"):
                                         size 11
                                         color "#3BCC82"
                                         font "fonts/Rajdhani-SemiBold.ttf"
@@ -1309,7 +1309,7 @@ screen day1_amendment_form():
                                 padding (12, 10)
                                 vbox:
                                     spacing 4
-                                    text "RISQUE IDENTIFIÉ":
+                                    text _("RISQUE IDENTIFIÉ"):
                                         size 11
                                         color "#E03850"
                                         font "fonts/Rajdhani-SemiBold.ttf"
@@ -1335,7 +1335,7 @@ screen day1_amendment_form():
                 add Solid("#5CD3FF22") xpos 0 ypos 0 xsize 1168 ysize 68
                 add Solid("#5CD3FF") xpos 0 ypos 0 xsize 1168 ysize 1
 
-                text "FORMULATION OFFICIELLE RETENUE :":
+                text _("FORMULATION OFFICIELLE RETENUE :"):
                     xpos 16 ypos 8
                     size 11
                     color "#5CD3FF"
@@ -1363,7 +1363,7 @@ screen day1_amendment_form():
                 ysize 56
                 add Solid("#3BCC82") xpos 0 ypos 0 xsize 380 ysize 2
                 add Solid("#3BCC82") xpos 0 ypos 54 xsize 380 ysize 2
-                text "VALIDER LA PROPOSITION":
+                text _("VALIDER LA PROPOSITION"):
                     xalign 0.5 yalign 0.5
                     size 17
                     color "#3BCC82"
@@ -1392,7 +1392,7 @@ screen day1_amendment_form():
                 add Solid("#3BCC82") xpos 0 ypos 0 xsize 780 ysize 2
                 add Solid("#0A111C") xpos 0 ypos 0 xsize 780 ysize 56
 
-                text "CONFIRMATION — DÉPÔT DÉFINITIF":
+                text _("CONFIRMATION — DÉPÔT DÉFINITIF"):
                     xpos 22 ypos 16
                     size 17
                     color "#3BCC82"
@@ -1436,7 +1436,7 @@ screen day1_amendment_form():
                             text "!" at d1_blink_fast:
                                 size 18
                                 color "#E03850"
-                            text "Ce dépôt est IRRÉVERSIBLE. L'amendement sera traité de façon anonyme.":
+                            text _("Ce dépôt est IRRÉVERSIBLE. L'amendement sera traité de façon anonyme."):
                                 size 13
                                 color "#E0385099"
                                 font "fonts/Rajdhani-SemiBold.ttf"
@@ -1457,7 +1457,7 @@ screen day1_amendment_form():
                             xsize 200
                             ysize 46
                             add Solid("#F0A835") xpos 0 ypos 0 xsize 200 ysize 1
-                            text "← MODIFIER":
+                            text _("← MODIFIER"):
                                 xalign 0.5 yalign 0.5
                                 size 14
                                 color "#F0A835"
@@ -1474,7 +1474,7 @@ screen day1_amendment_form():
                             ysize 46
                             add Solid("#3BCC82") xpos 0 ypos 0 xsize 280 ysize 1
                             add Solid("#3BCC82") xpos 0 ypos 45 xsize 280 ysize 1
-                            text "DÉPOSER DANS L'URNE →":
+                            text _("DÉPOSER DANS L'URNE →"):
                                 xalign 0.5 yalign 0.5
                                 size 14
                                 color "#3BCC82"
@@ -1506,7 +1506,7 @@ screen day1_tuto_trace():
             add Solid("#5CD3FF") xpos 0 ypos 0 xsize 780 ysize 2
             add Solid("#0A111C") xpos 0 ypos 0 xsize 780 ysize 52
 
-            text "TUTORIEL — SYNCHRONISATION MOTRICE":
+            text _("TUTORIEL — SYNCHRONISATION MOTRICE"):
                 xpos 22 ypos 14
                 size 16
                 color "#5CD3FF"
@@ -1519,30 +1519,30 @@ screen day1_tuto_trace():
                 xpos 22 ypos 72
                 spacing 16
 
-                text "Comment répondre à un QTE de trace :":
+                text _("Comment répondre à un QTE de trace :"):
                     size 19
                     color "#D6E8F0"
                     font "fonts/Rajdhani-SemiBold.ttf"
 
-                text "① Une courbe ou un chemin s'affiche à l'écran.":
+                text _("① Une courbe ou un chemin s'affiche à l'écran."):
                     size 14
                     color "#7A98A8"
 
-                text "② Suivez ce tracé avec votre souris le plus précisément possible.":
+                text _("② Suivez ce tracé avec votre souris le plus précisément possible."):
                     size 14
                     color "#7A98A8"
 
-                text "③ Restez dans la tolérance indiquée (zone colorée) pour valider.":
+                text _("③ Restez dans la tolérance indiquée (zone colorée) pour valider."):
                     size 14
                     color "#7A98A8"
 
-                text "④ Trop d'erreurs = échec. Restez concentré et allez à un rythme régulier.":
+                text _("④ Trop d'erreurs = échec. Restez concentré et allez à un rythme régulier."):
                     size 14
                     color "#7A98A8"
 
                 add Solid("#1A2D3E") xsize 736 ysize 1
 
-                text "Ce QTE simule la perte de contrôle moteur de Noam au réveil.":
+                text _("Ce QTE simule la perte de contrôle moteur de Noam au réveil."):
                     size 13
                     color "#5CD3FF88"
                     font "fonts/Rajdhani-SemiBold.ttf"
@@ -1560,7 +1560,7 @@ screen day1_tuto_trace():
                     xsize 280
                     ysize 44
                     add Solid("#5CD3FF") xpos 0 ypos 0 xsize 280 ysize 1
-                    text "COMPRIS — LANCER LE QTE":
+                    text _("COMPRIS — LANCER LE QTE"):
                         xalign 0.5 yalign 0.5
                         size 14
                         color "#5CD3FF"

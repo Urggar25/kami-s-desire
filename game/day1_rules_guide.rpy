@@ -40,9 +40,31 @@ screen day1_rules_guided_reading():
     if day1_rules_stage in (0, 1, 2):
         # Panneau illustré : un seul visible à la fois.
         $ _step = day1_rules_stage + 1
-        add "images/ui/tutorial_conclave/guide_step_%d.png" % _step:
-            xpos 30 ypos 798 xysize (654, 175)
-            at conclave_guide_panel_arrive
+        if preferences.language == "english":
+            # Use text rather than the French baked into the guide artwork.
+            fixed:
+                xpos 30 ypos 798 xysize (654, 175)
+                at conclave_guide_panel_arrive
+
+                add Solid("#64D7EB") xysize (654, 175)
+                add Solid("#0A202A") xpos 2 ypos 2 xysize (650, 171)
+                add Solid("#64D7EB50") xpos 24 ypos 53 xysize (606, 1)
+
+                vbox:
+                    xpos 26 ypos 15
+                    spacing 12
+                    text "GUIDE  [_step] / 3" font "fonts/Barlow-SemiBold.ttf" size 23 color "#88E8F7"
+                    if _step == 1:
+                        text "Open your tablet." font "fonts/Barlow-SemiBold.ttf" size 30 color "#F5FCFF"
+                        text "Select the tablet icon or press T." font "fonts/Barlow-Regular.ttf" size 23 color "#D9EBF3"
+                    elif _step == 2:
+                        text "Open the Codex." font "fonts/Barlow-SemiBold.ttf" size 30 color "#F5FCFF"
+                    else:
+                        text "Select Conclave Rules." font "fonts/Barlow-SemiBold.ttf" size 30 color "#F5FCFF"
+        else:
+            add "images/ui/tutorial_conclave/guide_step_%d.png" % _step:
+                xpos 30 ypos 798 xysize (654, 175)
+                at conclave_guide_panel_arrive
 
     if day1_rules_stage == 0:
         # Vrai bouton tablette du HUD (1920x1080) : ~1754, 157.

@@ -148,7 +148,7 @@ translate english strings:
 
     # game/minijeu/paradox_j12.rpy:303
     old "REJETÉ"
-    new ""
+    new "REJECTED"
 
     # game/minijeu/paradox_j12.rpy:361
     old "CAMÉRAS DE SURVEILLANCE"

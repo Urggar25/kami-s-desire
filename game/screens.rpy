@@ -755,7 +755,7 @@ screen navigation():
         textbutton _("Roadmap") action ShowMenu("roadmap_menu")
 
         if main_menu:
-            textbutton "Content Previews / Aperçus" action ShowMenu("content_preview_hub")
+            textbutton _("Content Previews / Aperçus") action ShowMenu("content_preview_hub")
 
         if _in_replay:
             textbutton _("Fin de la rediffusion") action EndReplay(confirm=True)
@@ -855,7 +855,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     add Solid("#080d12cc")
     add Solid("#5cd3ff22", ysize=2) ypos 118
     add Solid("#ffffff10", ysize=1) ypos 176
-    text "KAMI.CORE // ARCHIVES DU CONCLAVE":
+    text _("KAMI.CORE // ARCHIVES DU CONCLAVE"):
         style "game_menu_meta"
         xpos 74
         ypos 126
