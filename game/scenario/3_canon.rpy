@@ -1233,7 +1233,7 @@ label _3_DEBAT1_PHASE1:
     $ kd_direct.end()
     $ hideGroup()
     hide screen kami_broadcast_ui
-    call debat_phase1_run(mg_id="fatal_assembly", title="FATAL ASSEMBLY") from _call_debat_phase1_run
+    call debat_phase1_run(mg_id="fatal_assembly", title="FATAL ASSEMBLY", target=("Allow the transport, sale, and exchange of goods. The current system for the distribution of food is abolished." .split() if preferences.language == "english" else None)) from _call_debat_phase1_run
 
     $ phase1_ok = debat_phase1_last_result.get("success", False)
     $ phase1_time_left = debat_phase1_last_result.get("time_left", 0)

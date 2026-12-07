@@ -4,83 +4,83 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:5
     old "JULIAN — PRENDRE LA PAROLE"
-    new ""
+    new "JULIAN — SPEAKING UP"
 
     # game/minijeu/refutation_scenes.rpy:5
     old "On veut tous que ça passe. [[Je ne fais que les aider]] à se décider."
-    new ""
+    new "We all want this to pass. [[I'm just helping them]] make up their minds."
 
     # game/minijeu/refutation_scenes.rpy:5
     old "Julian, je t'ai demandé de [[me laisser réfléchir]]."
-    new ""
+    new "Julian, I asked you to [[give me time to think]]."
 
     # game/minijeu/refutation_scenes.rpy:5
     old "Je force personne. Je leur donne juste [[un peu d'élan]]."
-    new ""
+    new "I'm not forcing anyone. I'm giving them [[a little push]]."
 
     # game/minijeu/refutation_scenes.rpy:5
     old "Les indécis [[m'ont choisi pour les représenter]]."
-    new ""
+    new "The undecided representatives [[chose me to speak for them]]."
 
     # game/minijeu/refutation_scenes.rpy:5
     old "Tu devrais surtout arrêter de [[parler à leur place]]."
-    new ""
+    new "You need to stop [[speaking for them]]."
 
     # game/minijeu/refutation_scenes.rpy:5
     old "Personne ne t'a mandaté"
-    new ""
+    new "Nobody Asked You to Speak for Them"
 
     # game/minijeu/refutation_scenes.rpy:5
     old "La demande de Tomas"
-    new ""
+    new "Tomas Asked for Time"
 
     # game/minijeu/refutation_scenes.rpy:5
     old "Le contenu du vote"
-    new ""
+    new "What's on the Ballot"
 
     # game/minijeu/refutation_scenes.rpy:18
     old "ASSEMBLÉE — LES RATIONS"
-    new ""
+    new "ASSEMBLY — RATIONS"
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Le commerce va [[récompenser ceux qui travaillent]]."
-    new ""
+    new "Trade will [[reward people who work]]."
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Et si tu ne peux pas travailler, [[tu manges comment]] ?"
-    new ""
+    new "And if you can't work, [[how do you eat]]?"
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Au moins avec ce texte [[tout le monde aura sa chance]]."
-    new ""
+    new "At least this proposal [[gives everyone a fair shot]]."
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Avec les échanges, [[il n'y aura plus de pénuries]]."
-    new ""
+    new "Once we can trade, [[there won't be any more shortages]]."
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Le problème, c'est qu'on ne sait pas [[qui assurera la transition]]."
-    new ""
+    new "The problem is, we don't know [[who's handling the transition]]."
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Vous parlez de chiffres. Chez moi, [[les gens ont faim maintenant]] !"
-    new ""
+    new "You're talking about numbers. Back home, [[people are hungry right now]]!"
 
     # game/minijeu/refutation_scenes.rpy:18
     old "Le texte permet des échanges, pas [[une distribution garantie]]."
-    new ""
+    new "The proposal allows trade. It doesn't [[guarantee distribution]]."
 
     # game/minijeu/refutation_scenes.rpy:18
     old "La réalité des pénuries"
-    new ""
+    new "Current Shortages"
 
     # game/minijeu/refutation_scenes.rpy:18
     old "L’énoncé précis du vote"
-    new ""
+    new "The Exact Wording"
 
     # game/minijeu/refutation_scenes.rpy:18
     old "La liberté de commercer"
-    new ""
+    new "The Freedom to Trade"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "FRONTIÈRES — DEUX PEURS"
