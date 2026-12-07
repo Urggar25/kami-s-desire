@@ -791,7 +791,7 @@ init python:
         store.hack_time_left = max(0.0, store.hack_time_left - 4.0)
         store.hack_player = store.hack_player_previous
         store.hack_player_stun = 0.6
-        hack_status_set(message + " // -4 SECONDES", HK_RED, True)
+        hack_status_set(kd_tr(message) + renpy.translate_string(" // -4 SECONDES"), HK_RED, True)
         store.hack_flash = 0.30
         store.hack_flash_color = "#FF173C"
 
@@ -947,7 +947,7 @@ init python:
         if store.hack_done or store.hack_paused or store.hack_password_active or store.hack_player_stun > 0.0:
             return
         if store.hack_dash_cooldown > 0.0:
-            hack_blocked("PROPULSION EN RECHARGE // {:.1f} S".format(store.hack_dash_cooldown))
+            hack_blocked(kd_tr("PROPULSION EN RECHARGE // {:.1f} S").format(store.hack_dash_cooldown))
             return
 
         if dx is None or dy is None:
@@ -975,7 +975,7 @@ init python:
             store.hack_dash_cooldown = store.hack_dash_cooldown_max
             hack_play("hk_dash.wav", 0.6)
             if not store.hack_done and not store.hack_password_active:
-                hack_status_set("PROPULSION PHASEE // {} CASE{}".format(moved, "S" if moved > 1 else ""),
+                hack_status_set(kd_tr("PROPULSION PHASEE // {} CASE{}").format(moved, "S" if moved > 1 else ""),
                                 "#72EAFF", True)
         else:
             hack_blocked("AUCUN VECTEUR DE PROPULSION")
@@ -1672,7 +1672,7 @@ screen j901_hack_screen():
             xfill True spacing 3
             text hack_status style "hk_h2" xalign 0.5 size 23 color hack_status_color
             for _stamp, _entry, _color in reversed(hack_logbook[-2:]):
-                text "[_stamp]  ·  [_entry]" style "hk_label" size 14 color _color xalign 0.5
+                text "[_stamp]  ·  [_entry!t]" style "hk_label" size 14 color _color xalign 0.5
 
     frame:
         xpos 1374 ypos 926 xsize 396 ysize 88
@@ -1708,7 +1708,7 @@ screen j901_hack_screen():
             xalign 0.5 ypos 200
             background Frame("minijeu/hack/assets/hk_panel.png", 34, 34)
             padding (28, 12)
-            text ("SENTINELLES PERTURBEES" if hack_enemy2_active else "SENTINELLE HORS LIGNE  //  %.1f S" % hack_enemy_stun) style "hk_h2" size 23 color "#FFA53D"
+            text ("SENTINELLES PERTURBEES" if hack_enemy2_active else kd_tr("SENTINELLE HORS LIGNE  //  %.1f S") % hack_enemy_stun) style "hk_h2" size 23 color "#FFA53D"
 
     if hack_sign_time > 0.0 and hack_sign_message:
         frame:

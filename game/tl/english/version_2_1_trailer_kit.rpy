@@ -132,7 +132,7 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:989
     old "ESPACE"
-    new ""
+    new "SPACE"
 
     # game/version_2_1_trailer_kit.rpy:1012
     old "GRIS"
