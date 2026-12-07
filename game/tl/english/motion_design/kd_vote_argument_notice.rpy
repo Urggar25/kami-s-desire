@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 translate english strings:
 
@@ -8,7 +8,7 @@ translate english strings:
 
     # game/motion_design/kd_vote_argument_notice.rpy:163
     old "DOSSIER D'ENQUÊTE"
-    new ""
+    new "CASE FILE"
 
     # game/motion_design/kd_vote_argument_notice.rpy:163
     old "DOSSIER DE VOTE"
