@@ -4618,2581 +4618,2581 @@ translate english kael_link_3_ef53997b:
 translate english elias_link_1_72d6a4af:
 
     # "Elias remplit un sac avec plusieurs poids de tailles différentes."
-    ""
+    "Elias is stuffing a bag with weights of different sizes."
 
 # game/scenario/temps_libres.rpy:1260
 translate english elias_link_1_caf09ef2:
 
     # noam reflexion "Tu fabriques quoi ?"
-    noam reflexion ""
+    noam reflexion "What are you making?"
 
 # game/scenario/temps_libres.rpy:1261
 translate english elias_link_1_85595d0c:
 
     # elias neutre "Un poids."
-    elias neutre ""
+    elias neutre "A weight."
 
 # game/scenario/temps_libres.rpy:1262
 translate english elias_link_1_f6053af0:
 
     # noam surpris "Il y en a déjà plein derrière toi."
-    noam surpris ""
+    noam surpris "There are plenty behind you."
 
 # game/scenario/temps_libres.rpy:1263
 translate english elias_link_1_0f0f3791:
 
     # elias fatigue "Ouais, mais il en manque un pour faire une paire."
-    elias fatigue ""
+    elias fatigue "Yeah, but one's missing from a pair."
 
 # game/scenario/temps_libres.rpy:1264
 translate english elias_link_1_c49801f3:
 
     # "Il soulève le sac, grimace, puis ajoute un petit haltère."
-    ""
+    "He lifts the bag, makes a face, and adds a small dumbbell."
 
 # game/scenario/temps_libres.rpy:1265
 translate english elias_link_1_48824388:
 
     # noam inquiet "Tu sais combien il pèse ?"
-    noam inquiet ""
+    noam inquiet "Do you know how much it weighs?"
 
 # game/scenario/temps_libres.rpy:1266
 translate english elias_link_1_5dd755bd:
 
     # elias neutre "Assez lourd."
-    elias neutre ""
+    elias neutre "Enough."
 
 # game/scenario/temps_libres.rpy:1267
 translate english elias_link_1_0df17026:
 
     # noam reflexion "C'est pas vraiment une mesure."
-    noam reflexion ""
+    noam reflexion "That's not much of a measurement."
 
 # game/scenario/temps_libres.rpy:1268
 translate english elias_link_1_6453394c:
 
     # elias colere "Tu veux t'entraîner ou remplir un rapport ?"
-    elias colere ""
+    elias colere "You want to work out or fill out a report?"
 
 # game/scenario/temps_libres.rpy:1269
 translate english elias_link_1_a9539f29:
 
     # noam sourire "D'accord. Montre-moi ton programme."
-    noam sourire ""
+    noam sourire "All right. Show me what you've got."
 
 # game/scenario/temps_libres.rpy:1270
 translate english elias_link_1_66cfb293:
 
     # elias content "Enfin une bonne décision. Prends la caisse."
-    elias content ""
+    elias content "Finally, a good decision. Grab the crate."
 
 # game/scenario/temps_libres.rpy:1271
 translate english elias_link_1_ec593d74:
 
     # noam surpris "La caisse de rangement ?"
-    noam surpris ""
+    noam surpris "The storage crate?"
 
 # game/scenario/temps_libres.rpy:1272
 translate english elias_link_1_702f3ffd:
 
     # elias neutre "Elle a des poignées et elle est lourde. Ça suffit."
-    elias neutre ""
+    elias neutre "It's got handles and it's heavy. Good enough."
 
 # game/scenario/temps_libres.rpy:1273
 translate english elias_link_1_668d058d:
 
     # "Je soulève la caisse pendant qu'Elias place le sac sur son épaule."
-    ""
+    "I lift the crate while Elias gets the bag onto his shoulder."
 
 # game/scenario/temps_libres.rpy:1274
 translate english elias_link_1_99a00db2:
 
     # noam inquiet "Tu faisais vraiment du sport comme ça avant ?"
-    noam inquiet ""
+    noam inquiet "Is this really how you used to work out?"
 
 # game/scenario/temps_libres.rpy:1275
 translate english elias_link_1_8b69f513:
 
     # elias neutre "J'avais pas de salle. Je portais déjà des sacs et des caisses toute la journée."
-    elias neutre ""
+    elias neutre "I didn't have a gym. I spent all day carrying bags and crates anyway."
 
 # game/scenario/temps_libres.rpy:1276
 translate english elias_link_1_84349b84:
 
     # noam reflexion "Pour ton travail ?"
-    noam reflexion ""
+    noam reflexion "For work?"
 
 # game/scenario/temps_libres.rpy:1277
 translate english elias_link_1_40cb9478:
 
     # elias fatigue "Ouais. J'ai toujours voulu continuer à travailler."
-    elias fatigue ""
+    elias fatigue "Yeah. I always wanted to keep doing it."
 
 # game/scenario/temps_libres.rpy:1278
 translate english elias_link_1_ad9815c4:
 
     # noam sourire "Et après ça, tu t'entraînais encore ?"
-    noam sourire ""
+    noam sourire "And then you'd work out after that?"
 
 # game/scenario/temps_libres.rpy:1279
 translate english elias_link_1_0b8dae07:
 
     # elias content "Quand t'as pas de matos, tu fais avec ce que t'as."
-    elias content ""
+    elias content "If you don't have gear, you use what you've got."
 
 # game/scenario/temps_libres.rpy:1280
 translate english elias_link_1_6719d523:
 
     # "Elias tire sur une sangle fixée au sac. Elle cède brusquement et il tombe en arrière."
-    ""
+    "Elias pulls on a strap attached to the bag. It snaps and he falls backward."
 
 # game/scenario/temps_libres.rpy:1281
 translate english elias_link_1_aaabcf6e:
 
     # elias panique "Putain !"
-    elias panique ""
+    elias panique "Fuck!"
 
 # game/scenario/temps_libres.rpy:1282
 translate english elias_link_1_eaf4989e:
 
     # noam inquiet "Ça va ?"
-    noam inquiet ""
+    noam inquiet "You okay?"
 
 # game/scenario/temps_libres.rpy:1283
 translate english elias_link_1_d6c67be5:
 
     # elias colere "Ouais. Cette merde était usée."
-    elias colere ""
+    elias colere "Yeah. This piece of shit was worn out."
 
 # game/scenario/temps_libres.rpy:1284
 translate english elias_link_1_282bfa77:
 
     # noam taquin "Ou ton poids était mal conçu."
-    noam taquin ""
+    noam taquin "Or you made a bad weight."
 
 # game/scenario/temps_libres.rpy:1285
 translate english elias_link_1_4e04dbe1:
 
     # elias colere "Il était très bien avant de se casser."
-    elias colere ""
+    elias colere "It was fine right up until it broke."
 
 # game/scenario/temps_libres.rpy:1286
 translate english elias_link_1_5c3ac875:
 
     # "Il récupère la sangle et commence immédiatement à la réparer."
-    ""
+    "He picks up the strap and starts fixing it right away."
 
 # game/scenario/temps_libres.rpy:1287
 translate english elias_link_1_fa434ff2:
 
     # noam reflexion "Tu pourrais en prendre une autre."
-    noam reflexion ""
+    noam reflexion "You could grab a different one."
 
 # game/scenario/temps_libres.rpy:1288
 translate english elias_link_1_acc3eaa0:
 
     # elias neutre "Et laisser celle-là pétée ? Non."
-    elias neutre ""
+    elias neutre "And leave this one broken? No."
 
 # game/scenario/temps_libres.rpy:1289
 translate english elias_link_1_b737f9bd:
 
     # noam sourire "Tu répares même ton matériel de sport pendant ta séance."
-    noam sourire ""
+    noam sourire "You even fix your gym equipment in the middle of a workout."
 
 # game/scenario/temps_libres.rpy:1290
 translate english elias_link_1_636fd469:
 
     # elias fatigue "Ça fait travailler les bras."
-    elias fatigue ""
+    elias fatigue "It's good for your arms."
 
 # game/scenario/temps_libres.rpy:1291
 translate english elias_link_1_5e485de8:
 
     # noam rire "Bien sûr."
-    noam rire ""
+    noam rire "Of course."
 
 # game/scenario/temps_libres.rpy:1292
 translate english elias_link_1_7c321e57:
 
     # elias content "Rigole pas. Après, c'est toi qui porteras le sac."
-    elias content ""
+    elias content "Don't laugh. You're carrying the bag next."
 
 # game/scenario/temps_libres.rpy:1296
 translate english elias_link_1_0e9d36fc:
 
     # noam neutre "Je prends le sac, mais tu me dois une revanche."
-    noam neutre ""
+    noam neutre "I'll take the bag, but you owe me a rematch."
 
 # game/scenario/temps_libres.rpy:1297
 translate english elias_link_1_0c10a68c:
 
     # elias rire "Marché conclu ! Mais viens pas pleurer demain."
-    elias rire ""
+    elias rire "Deal! Just don't come crying to me tomorrow."
 
 # game/scenario/temps_libres.rpy:1301
 translate english elias_link_1_5ffc54d1:
 
     # noam reflexion "Tu peux pas t'empêcher de réparer des trucs, hein ?"
-    noam reflexion ""
+    noam reflexion "You can't help fixing things, can you?"
 
 # game/scenario/temps_libres.rpy:1302
 translate english elias_link_1_762a1250:
 
     # elias fatigue "Si je le fais pas, ça finit toujours par lâcher."
-    elias fatigue ""
+    elias fatigue "If I don't, they just end up breaking."
 
 # game/scenario/temps_libres.rpy:1314
 translate english elias_link_2_48b1c634:
 
     # "Elias est allongé sous la machine à boissons. Une petite flaque s'étend près de son épaule."
-    ""
+    "Elias is lying under the drinks machine. A puddle is spreading next to his shoulder."
 
 # game/scenario/temps_libres.rpy:1319
 translate english elias_link_2_8664cedd:
 
     # noam inquiet "Pourquoi tu es sous Goumi ?"
-    noam inquiet ""
+    noam inquiet "Why are you under Goumi?"
 
 # game/scenario/temps_libres.rpy:1320
 translate english elias_link_2_8a03d5b7:
 
     # elias neutre "Y'a une fuite d'eau."
-    elias neutre ""
+    elias neutre "It's leaking."
 
 # game/scenario/temps_libres.rpy:1321
 translate english elias_link_2_83843808:
 
     # noam reflexion "Tu veux que j'appelle quelqu'un ?"
-    noam reflexion ""
+    noam reflexion "Want me to get someone?"
 
 # game/scenario/temps_libres.rpy:1322
 translate english elias_link_2_deedbce6:
 
     # elias colere "T'inquiète, je gère. Par contre si tu peux me passer la pince, ça serait pas de refus."
-    elias colere ""
+    elias colere "Nah, I've got it. Could you pass me the pliers, though?"
 
 # game/scenario/temps_libres.rpy:1323
 translate english elias_link_2_74f50cdc:
 
     # "Je lui tends l'outil. Elias resserre une pièce cachée sous la machine."
-    ""
+    "I hand them over. Elias tightens something under the machine."
 
 # game/scenario/temps_libres.rpy:1324
 translate english elias_link_2_81675442:
 
     # elias neutre "Voilà. Ça devrait..."
-    elias neutre ""
+    elias neutre "There. That should..."
 
 # game/scenario/temps_libres.rpy:1325
 translate english elias_link_2_f02ac06a:
 
     # "Un craquement retentit. Un jet d'eau frappe Elias en plein visage."
-    ""
+    "Something cracks. A jet of water hits Elias right in the face."
 
 # game/scenario/temps_libres.rpy:1326
 translate english elias_link_2_7c0c75cc:
 
     # elias panique "Putain de merde ! Coupe l'arrivée !"
-    elias panique ""
+    elias panique "Fucking hell! Shut the water off!"
 
 # game/scenario/temps_libres.rpy:1327
 translate english elias_link_2_2d8aa83f:
 
     # noam panique "Elle est où ?"
-    noam panique ""
+    noam panique "Where?!"
 
 # game/scenario/temps_libres.rpy:1328
 translate english elias_link_2_86f3661d:
 
     # elias colere "Derrière le tuyau ! Non, l'autre derrière !"
-    elias colere ""
+    elias colere "Behind the pipe! No, the other one!"
 
 # game/scenario/temps_libres.rpy:1329
 translate english elias_link_2_a1b897b7:
 
     # "Je tourne une vanne pendant qu'Elias retient la conduite à deux mains."
-    ""
+    "I turn a valve while Elias holds the pipe with both hands."
 
 # game/scenario/temps_libres.rpy:1330
 translate english elias_link_2_f0ff4edb:
 
     # noam inquiet "C'est bon ?"
-    noam inquiet ""
+    noam inquiet "Did that do it?"
 
 # game/scenario/temps_libres.rpy:1331
 translate english elias_link_2_385cfc30:
 
     # elias colere "T'as ouvert encore plus ! Dans l'autre sens !"
-    elias colere ""
+    elias colere "You opened it more! Other way!"
 
 # game/scenario/temps_libres.rpy:1332
 translate english elias_link_2_d3238c37:
 
     # "Le jet s'arrête enfin. Elias reste assis au milieu de la flaque, complètement trempé."
-    ""
+    "The water finally stops. Elias sits in the middle of the puddle, soaked."
 
 # game/scenario/temps_libres.rpy:1333
 translate english elias_link_2_8bf68684:
 
     # noam hesitation "Je vais éviter de demander si c'était prévu."
-    noam hesitation ""
+    noam hesitation "I'm not going to ask if that was supposed to happen."
 
 # game/scenario/temps_libres.rpy:1334
 translate english elias_link_2_b81408f2:
 
     # elias fatigue "Fais chier ! La fixation a pété."
-    elias fatigue ""
+    elias fatigue "Shit! The bracket broke."
 
 # game/scenario/temps_libres.rpy:1335
 translate english elias_link_2_87b9db43:
 
     # "Elias examine la pièce cassée, puis récupère une attache métallique."
-    ""
+    "Elias looks at the broken part, then picks up a metal clamp."
 
 # game/scenario/temps_libres.rpy:1336
 translate english elias_link_2_815d2a96:
 
     # noam inquiet "Tu comptes remplacer la fixation avec ça ?"
-    noam inquiet ""
+    noam inquiet "You're replacing the bracket with that?"
 
 # game/scenario/temps_libres.rpy:1337
 translate english elias_link_2_b3a4e30a:
 
     # elias neutre "Ouais."
-    elias neutre ""
+    elias neutre "Yeah."
 
 # game/scenario/temps_libres.rpy:1338
 translate english elias_link_2_f52f7e53:
 
     # noam reflexion "C'est fiable ?"
-    noam reflexion ""
+    noam reflexion "Will it hold?"
 
 # game/scenario/temps_libres.rpy:1339
 translate english elias_link_2_34259031:
 
     # elias fatigue "J'en sais rien. Tiens-moi le tuyau."
-    elias fatigue ""
+    elias fatigue "No idea. Hold the pipe for me."
 
 # game/scenario/temps_libres.rpy:1340
 translate english elias_link_2_1b2e424a:
 
     # "Je maintiens la conduite pendant qu'il fixe l'attache autour de la pièce."
-    ""
+    "I hold the pipe while he fastens the clamp around it."
 
 # game/scenario/temps_libres.rpy:1341
 translate english elias_link_2_72465216:
 
     # elias neutre "Rouvre doucement."
-    elias neutre ""
+    elias neutre "Open it slowly."
 
 # game/scenario/temps_libres.rpy:1342
 translate english elias_link_2_40a38b58:
 
     # noam inquiet "Et si ça recommence ?"
-    noam inquiet ""
+    noam inquiet "What if it goes again?"
 
 # game/scenario/temps_libres.rpy:1343
 translate english elias_link_2_81410c22:
 
     # elias colere "On sera encore plus mouillés. Vas-y."
-    elias colere ""
+    elias colere "Then we'll get wetter. Go on."
 
 # game/scenario/temps_libres.rpy:1344
 translate english elias_link_2_b5a99b37:
 
     # "Je tourne la vanne. La conduite tremble légèrement, mais aucune goutte ne tombe."
-    ""
+    "I turn the valve. The pipe shakes a little, but not a drop comes out."
 
 # game/scenario/temps_libres.rpy:1345
 translate english elias_link_2_bec75213:
 
     # noam sourire "Ça marche."
-    noam sourire ""
+    noam sourire "It worked."
 
 # game/scenario/temps_libres.rpy:1346
 translate english elias_link_2_22548bfe:
 
     # elias content "C'est pas joli joli, mais au moins ça fuit plus."
-    elias content ""
+    elias content "Doesn't look great, but at least it's not leaking."
 
 # game/scenario/temps_libres.rpy:1347
 translate english elias_link_2_c5ad4ae2:
 
     # noam sourire "T'es quand même doué."
-    noam sourire ""
+    noam sourire "You're pretty good at this."
 
 # game/scenario/temps_libres.rpy:1348
 translate english elias_link_2_84f03b17:
 
     # elias fatigue "J'ai surtout réparé le truc que je venais de casser."
-    elias fatigue ""
+    elias fatigue "Mostly I fixed the thing I just broke."
 
 # game/scenario/temps_libres.rpy:1349
 translate english elias_link_2_41c6b2f1:
 
     # noam desaccord "La fuite était déjà là avant que tu bidouilles, non ?"
-    noam desaccord ""
+    noam desaccord "It was leaking before you touched it, right?"
 
 # game/scenario/temps_libres.rpy:1350
 translate english elias_link_2_2b94c809:
 
     # elias neutre "Ouais. Mais pas la grosse, non."
-    elias neutre ""
+    elias neutre "Yeah. Not like that, though."
 
 # game/scenario/temps_libres.rpy:1351
 translate english elias_link_2_d0b05250:
 
     # noam sourire "Sans toi, elle serait restée."
-    noam sourire ""
+    noam sourire "Without you it'd still be leaking."
 
 # game/scenario/temps_libres.rpy:1352
 translate english elias_link_2_fc20e50b:
 
     # elias fatigue "Tout le monde sait faire quand ça marche. Moi, je suis là quand ça pète."
-    elias fatigue ""
+    elias fatigue "Anybody can use a machine that works. I'm here for when it breaks."
 
 # game/scenario/temps_libres.rpy:1353
 translate english elias_link_2_b5e13c05:
 
     # noam taquin "Même quand c'est toi qui le fais péter."
-    noam taquin ""
+    noam taquin "Even when you're the one who breaks it."
 
 # game/scenario/temps_libres.rpy:1354
 translate english elias_link_2_44d83eef:
 
     # elias rire "Surtout dans ce cas-là."
-    elias rire ""
+    elias rire "Especially then."
 
 # game/scenario/temps_libres.rpy:1358
 translate english elias_link_2_ea1cb5b3:
 
     # noam neutre "Tu t'en es bien sorti, arrête de râler."
-    noam neutre ""
+    noam neutre "You did fine. Quit complaining."
 
 # game/scenario/temps_libres.rpy:1359
 translate english elias_link_2_6334ef0f:
 
     # elias content "Ouais... Bon. Merci, hein."
-    elias content ""
+    elias content "Yeah... Okay. Thanks."
 
 # game/scenario/temps_libres.rpy:1363
 translate english elias_link_2_03114a70:
 
     # noam reflexion "La prochaine fois, on vérifie avant de démarrer."
-    noam reflexion ""
+    noam reflexion "Next time, we check before we start."
 
 # game/scenario/temps_libres.rpy:1364
 translate english elias_link_2_8fa9a6d3:
 
     # elias rire "Ah ça, tu peux le dire deux fois !"
-    elias rire ""
+    elias rire "Damn right we do!"
 
 # game/scenario/temps_libres.rpy:1376
 translate english elias_link_3_c044a208:
 
     # "Elias assemble plusieurs morceaux de métal sur un établi. Il recouvre aussitôt son travail lorsque j'approche."
-    ""
+    "Elias is fitting pieces of metal together at a workbench. He covers them as soon as I come over."
 
 # game/scenario/temps_libres.rpy:1381
 translate english elias_link_3_f5efc79b:
 
     # noam reflexion "Tu caches quoi ?"
-    noam reflexion ""
+    noam reflexion "What are you hiding?"
 
 # game/scenario/temps_libres.rpy:1382
 translate english elias_link_3_d2e131a8:
 
     # elias neutre "Rien."
-    elias neutre ""
+    elias neutre "Nothing."
 
 # game/scenario/temps_libres.rpy:1383
 translate english elias_link_3_4bc60951:
 
     # noam taquin "T'as littéralement posé un chiffon dessus."
-    noam taquin ""
+    noam taquin "You just put a rag over it."
 
 # game/scenario/temps_libres.rpy:1384
 translate english elias_link_3_7594130b:
 
     # elias colere "Je teste juste un truc."
-    elias colere ""
+    elias colere "I'm just testing something."
 
 # game/scenario/temps_libres.rpy:1385
 translate english elias_link_3_b95ab335:
 
     # noam reflexion "Quel genre de truc ?"
-    noam reflexion ""
+    noam reflexion "What kind of something?"
 
 # game/scenario/temps_libres.rpy:1386
 translate english elias_link_3_8904b1ac:
 
     # "Je soulève un coin du chiffon. Une petite maquette de vaisseau apparaît."
-    ""
+    "I lift a corner of the rag. There's a tiny model ship underneath."
 
 # game/scenario/temps_libres.rpy:1387
 translate english elias_link_3_610b920c:
 
     # noam surpris "C'est toi qui as fait ça ?"
-    noam surpris ""
+    noam surpris "You made that?"
 
 # game/scenario/temps_libres.rpy:1388
 translate english elias_link_3_712ae567:
 
     # elias inquiet "Touche pas, c'est pas fini."
-    elias inquiet ""
+    elias inquiet "Don't touch it. It's not done."
 
 # game/scenario/temps_libres.rpy:1389
 translate english elias_link_3_1fd296ee:
 
     # noam sourire "Je croyais que c'était juste un test."
-    noam sourire ""
+    noam sourire "I thought it was just a test."
 
 # game/scenario/temps_libres.rpy:1390
 translate english elias_link_3_0393ae98:
 
     # elias fatigue "Je testais les outils."
-    elias fatigue ""
+    elias fatigue "I was testing the tools."
 
 # game/scenario/temps_libres.rpy:1391
 translate english elias_link_3_071a4c80:
 
     # noam taquin "En fabriquant un petit vaisseau métallique ?"
-    noam taquin ""
+    noam taquin "By making a little metal ship?"
 
 # game/scenario/temps_libres.rpy:1392
 translate english elias_link_3_b7986de2:
 
     # elias colere "Fallait bien souder les morceaux sur quelque chose."
-    elias colere ""
+    elias colere "I needed something to weld the pieces onto."
 
 # game/scenario/temps_libres.rpy:1393
 translate english elias_link_3_446c9f94:
 
     # noam reflexion "Les détails sont vraiment précis."
-    noam reflexion ""
+    noam reflexion "The detail's really good."
 
 # game/scenario/temps_libres.rpy:1394
 translate english elias_link_3_2d4ebaea:
 
     # elias neutre "J'en faisais parfois avec les chutes qu'on me laissait."
-    elias neutre ""
+    elias neutre "I used to make them with scraps people let me keep."
 
 # game/scenario/temps_libres.rpy:1395
 translate english elias_link_3_bacfec39:
 
     # noam surpris "Tu fabriquais des maquettes ?"
-    noam surpris ""
+    noam surpris "You built models?"
 
 # game/scenario/temps_libres.rpy:1396
 translate english elias_link_3_510af915:
 
     # elias fatigue "Quand j'avais le temps. Mais c'était pas souvent."
-    elias fatigue ""
+    elias fatigue "When I had time. Wasn't often."
 
 # game/scenario/temps_libres.rpy:1397
 translate english elias_link_3_ab067064:
 
     # noam sourire "Pourquoi t'as arrêté ?"
-    noam sourire ""
+    noam sourire "Why'd you stop?"
 
 # game/scenario/temps_libres.rpy:1398
 translate english elias_link_3_ab4b1715:
 
     # elias neutre "Parce que ça sert à rien."
-    elias neutre ""
+    elias neutre "Doesn't do anybody any good."
 
 # game/scenario/temps_libres.rpy:1399
 translate english elias_link_3_2f6a4c81:
 
     # noam desaccord "Ça te plaît."
-    noam desaccord ""
+    noam desaccord "You like doing it."
 
 # game/scenario/temps_libres.rpy:1400
 translate english elias_link_3_9239778c:
 
     # elias colere "Ça répare rien, ça nourrit personne et ça prend de la place."
-    elias colere ""
+    elias colere "Doesn't fix anything, doesn't feed anyone, and it takes up space."
 
 # game/scenario/temps_libres.rpy:1401
 translate english elias_link_3_83b08756:
 
     # noam reflexion "Tout ce que tu fais doit forcément être utile ?"
-    noam reflexion ""
+    noam reflexion "Does everything you do have to be useful?"
 
 # game/scenario/temps_libres.rpy:1402
 translate english elias_link_3_2f68fbd7:
 
     # elias fatigue "Sinon, autant rien faire."
-    elias fatigue ""
+    elias fatigue "Otherwise, why bother?"
 
 # game/scenario/temps_libres.rpy:1403
 translate english elias_link_3_c3cd1725:
 
     # noam neutre "Tu viens quand même de recommencer."
-    noam neutre ""
+    noam neutre "You just started up again, though."
 
 # game/scenario/temps_libres.rpy:1404
 translate english elias_link_3_cfd0522c:
 
     # "Elias garde le silence, puis retire le chiffon et reprend son travail."
-    ""
+    "Elias doesn't answer. Then he takes the rag off and gets back to work."
 
 # game/scenario/temps_libres.rpy:1405
 translate english elias_link_3_636c12df:
 
     # elias neutre "Maintenant que c'est commencé, je vais pas le laisser comme ça."
-    elias neutre ""
+    elias neutre "I've started it now. I'm not leaving it like this."
 
 # game/scenario/temps_libres.rpy:1406
 translate english elias_link_3_57984016:
 
     # "Il redresse une aile, polit rapidement la coque et me tend la maquette."
-    ""
+    "He straightens a wing, gives the hull a quick polish, and hands me the model."
 
 # game/scenario/temps_libres.rpy:1407
 translate english elias_link_3_6b059993:
 
     # noam surpris "Tu me la donnes ?"
-    noam surpris ""
+    noam surpris "You're giving it to me?"
 
 # game/scenario/temps_libres.rpy:1408
 translate english elias_link_3_4674c81c:
 
     # elias fatigue "Elle m'encombre."
-    elias fatigue ""
+    elias fatigue "It's in my way."
 
 # game/scenario/temps_libres.rpy:1409
 translate english elias_link_3_604a5f1e:
 
     # noam taquin "Tu viens de passer tout ce temps dessus."
-    noam taquin ""
+    noam taquin "You just spent all that time on it."
 
 # game/scenario/temps_libres.rpy:1410
 translate english elias_link_3_63c4b59b:
 
     # elias colere "Justement. Prends-la avant que je la balance."
-    elias colere ""
+    elias colere "Exactly. Take it before I chuck it."
 
 # game/scenario/temps_libres.rpy:1411
 translate english elias_link_3_2db7f587:
 
     # noam sourire "Merci, Elias."
-    noam sourire ""
+    noam sourire "Thanks, Elias."
 
 # game/scenario/temps_libres.rpy:1412
 translate english elias_link_3_b2c0d1e5:
 
     # elias inquiet "C'est pas un cadeau."
-    elias inquiet ""
+    elias inquiet "It's not a gift."
 
 # game/scenario/temps_libres.rpy:1413
 translate english elias_link_3_fc426165:
 
     # noam taquin "Bien sûr."
-    noam taquin ""
+    noam taquin "Of course not."
 
 # game/scenario/temps_libres.rpy:1414
 translate english elias_link_3_556aeabc:
 
     # elias fatigue "Et si tu casses une aile, tu te démerdes."
-    elias fatigue ""
+    elias fatigue "And if you break a wing, that's your problem."
 
 # game/scenario/temps_libres.rpy:1415
 translate english elias_link_3_4a9e78ad:
 
     # noam sourire "Tu dis ça, mais tu sauterais dessus pour pouvoir la réparer."
-    noam sourire ""
+    noam sourire "You say that now. You'd jump at the chance to fix it."
 
 # game/scenario/temps_libres.rpy:1416
 translate english elias_link_3_fa11abd2:
 
     # elias rire "Ouais, pas faux. Comme d'hab."
-    elias rire ""
+    elias rire "Yeah. Probably would."
 
 # game/scenario/temps_libres.rpy:1420
 translate english elias_link_3_aaa390c5:
 
     # noam neutre "Je te passe les outils si tu veux."
-    noam neutre ""
+    noam neutre "I can hand you the tools if you want."
 
 # game/scenario/temps_libres.rpy:1421
 translate english elias_link_3_bb9dab2d:
 
     # elias sourire "Là, tu commences à parler ma langue."
-    elias sourire ""
+    elias sourire "Now you're speaking my language."
 
 # game/scenario/temps_libres.rpy:1425
 translate english elias_link_3_5d7d0da8:
 
     # noam reflexion "Et si tu laissais quelqu'un d'autre réparer ?"
-    noam reflexion ""
+    noam reflexion "What if you let somebody else fix it?"
 
 # game/scenario/temps_libres.rpy:1426
 translate english elias_link_3_00f8b711:
 
     # elias fatigue "Ouais... J'sais pas faire ça, moi."
-    elias fatigue ""
+    elias fatigue "Yeah... I don't really know how to do that."
 
 # game/scenario/temps_libres.rpy:1440
 translate english mara_link_1_b0af0b4f:
 
     # "Mara me regarde tenir en position de gainage avec un sourire beaucoup trop satisfait."
-    ""
+    "Mara watches me hold a plank. She looks a little too pleased with herself."
 
 # game/scenario/temps_libres.rpy:1445
 translate english mara_link_1_3be4c219:
 
     # mara rire "Putain, t'as vu ta tronche ? On dirait que tu vas accoucher."
-    mara rire ""
+    mara rire "Fuck, have you seen your face? You look like you're giving birth."
 
 # game/scenario/temps_libres.rpy:1446
 translate english mara_link_1_6344bfa6:
 
     # noam inquiet "Tu veux essayer au lieu de commenter ?"
-    noam inquiet ""
+    noam inquiet "Want to try it instead of talking?"
 
 # game/scenario/temps_libres.rpy:1447
 translate english mara_link_1_930d2fbe:
 
     # mara content "Je peux tenir deux fois plus longtemps que toi. EASY !"
-    mara content ""
+    mara content "I could go twice as long as you. EASY."
 
 # game/scenario/temps_libres.rpy:1448
 translate english mara_link_1_227670c2:
 
     # noam taquin "Alors vas-y."
-    noam taquin ""
+    noam taquin "Go on, then."
 
 # game/scenario/temps_libres.rpy:1449
 translate english mara_link_1_60d38706:
 
     # mara mefiant "On parie quoi ?"
-    mara mefiant ""
+    mara mefiant "What are we betting?"
 
 # game/scenario/temps_libres.rpy:1450
 translate english mara_link_1_4a1f69e4:
 
     # noam reflexion "Le perdant va chercher les boissons."
-    noam reflexion ""
+    noam reflexion "Loser gets the drinks."
 
 # game/scenario/temps_libres.rpy:1451
 translate english mara_link_1_ad9faed5:
 
     # mara rire "Seulement ça ? T'es vraiment pas joueur. T'aurais pu choisir quelque chose de beaucoup plus... Intéressant."
-    mara rire ""
+    mara rire "That's it? Where's your sense of adventure? You could've made it a lot more... interesting."
 
 # game/scenario/temps_libres.rpy:1452
 translate english mara_link_1_f3b4cea2:
 
     # noam neutre "T'as peur de perdre ?"
-    noam neutre ""
+    noam neutre "Scared you're gonna lose?"
 
 # game/scenario/temps_libres.rpy:1453
 translate english mara_link_1_d619f003:
 
     # mara agace "Oh tu vas voir ! Mets-toi en place."
-    mara agace ""
+    mara agace "Oh, you're about to find out! Get down here."
 
 # game/scenario/temps_libres.rpy:1454
 translate english mara_link_1_4f38e69b:
 
     # "Mara s'installe à côté de moi. Nous reprenons la position en même temps."
-    ""
+    "Mara gets down next to me. We get into position together."
 
 # game/scenario/temps_libres.rpy:1455
 translate english mara_link_1_d97a6037:
 
     # mara content "J'te préviens, je peux tenir comme ça toute la journée."
-    mara content ""
+    mara content "Just so you know, I can do this all day."
 
 # game/scenario/temps_libres.rpy:1456
 translate english mara_link_1_6cf99e30:
 
     # noam inquiet "Ça ne fait que dix secondes."
-    noam inquiet ""
+    noam inquiet "It's been ten seconds."
 
 # game/scenario/temps_libres.rpy:1457
 translate english mara_link_1_b10961f6:
 
     # mara rire "Et t'as déjà les bras qui tremblent."
-    mara rire ""
+    mara rire "And your arms are already shaking."
 
 # game/scenario/temps_libres.rpy:1458
 translate english mara_link_1_443d5c53:
 
     # noam taquin "Toi aussi."
-    noam taquin ""
+    noam taquin "So are yours."
 
 # game/scenario/temps_libres.rpy:1459
 translate english mara_link_1_ec9f2e95:
 
     # mara neutre "C'est le sol qui bouge ! On est dans l'espace, je te rappelle !"
-    mara neutre ""
+    mara neutre "That's the floor moving. We're in space, remember?"
 
 # game/scenario/temps_libres.rpy:1460
 translate english mara_link_1_65d85147:
 
     # noam sourire "Bien sûr."
-    noam sourire ""
+    noam sourire "Of course."
 
 # game/scenario/temps_libres.rpy:1461
 translate english mara_link_1_d3fd2a4f:
 
     # "Nous tenons encore quelques secondes en silence."
-    ""
+    "We hold for a few more seconds without saying anything."
 
 # game/scenario/temps_libres.rpy:1462
 translate english mara_link_1_625bf32a:
 
     # mara rire "T'as quand même un joli cul vu d'ici."
-    mara rire ""
+    mara rire "Nice ass from this angle, though."
 
 # game/scenario/temps_libres.rpy:1463
 translate english mara_link_1_41b5a90b:
 
     # noam inquiet "On regarde dans la même direction."
-    noam inquiet ""
+    noam inquiet "We're looking the same way."
 
 # game/scenario/temps_libres.rpy:1464
 translate english mara_link_1_19880330:
 
     # mara content "Ha ! J'ai une imagination très développée."
-    mara content ""
+    mara content "Ha! I've got a good imagination."
 
 # game/scenario/temps_libres.rpy:1465
 translate english mara_link_1_42747fe6:
 
     # noam reflexion "C'est sympa de passer du temps avec toi."
-    noam reflexion ""
+    noam reflexion "I like hanging out with you."
 
 # game/scenario/temps_libres.rpy:1466
 translate english mara_link_1_9c48c877:
 
     # mara stress "Hein ?"
-    mara stress ""
+    mara stress "What?"
 
 # game/scenario/temps_libres.rpy:1467
 translate english mara_link_1_422104cf:
 
     # noam sourire "Je disais juste que je m'amusais bien."
-    noam sourire ""
+    noam sourire "I just said I was having fun."
 
 # game/scenario/temps_libres.rpy:1468
 translate english mara_link_1_421c965b:
 
     # mara agace "C'est quoi cette attaque sournoise ?"
-    mara agace ""
+    mara agace "The hell kind of cheap shot was that?"
 
 # game/scenario/temps_libres.rpy:1469
 translate english mara_link_1_c62863ff:
 
     # noam taquin "Bah alors, t'es déjà déconcentrée ?"
-    noam taquin ""
+    noam taquin "What's wrong? Losing focus already?"
 
 # game/scenario/temps_libres.rpy:1470
 translate english mara_link_1_4da6ed91:
 
     # "Le bras de Mara cède. Elle s'effondre au moment où je tombe à mon tour."
-    ""
+    "Mara's arm gives out. She hits the floor at the same time I do."
 
 # game/scenario/temps_libres.rpy:1471
 translate english mara_link_1_acb041dd:
 
     # mara colere "Putain ! T'as triché !"
-    mara colere ""
+    mara colere "Fuck! You cheated!"
 
 # game/scenario/temps_libres.rpy:1472
 translate english mara_link_1_3f15dc78:
 
     # noam rire "En étant gentil avec toi ?"
-    noam rire ""
+    noam rire "By being nice to you?"
 
 # game/scenario/temps_libres.rpy:1473
 translate english mara_link_1_4acb975f:
 
     # mara stress "Ouais. C'est bas, même pour toi."
-    mara stress ""
+    mara stress "Yeah. Low blow, even for you."
 
 # game/scenario/temps_libres.rpy:1474
 translate english mara_link_1_b7c6b5a6:
 
     # noam sourire "On est tombés en même temps."
-    noam sourire ""
+    noam sourire "We went down at the same time."
 
 # game/scenario/temps_libres.rpy:1475
 translate english mara_link_1_ce420e18:
 
     # mara mefiant "Donc personne va chercher les boissons."
-    mara mefiant ""
+    mara mefiant "So nobody has to get the drinks."
 
 # game/scenario/temps_libres.rpy:1476
 translate english mara_link_1_9fc97527:
 
     # noam desaccord "Ou on y va tous les deux."
-    noam desaccord ""
+    noam desaccord "Or we both go."
 
 # game/scenario/temps_libres.rpy:1477
 translate english mara_link_1_a92e2a18:
 
     # mara rire "Tu veux encore traîner avec moi ? Fais gaffe, j'vais croire que j'te plais."
-    mara rire ""
+    mara rire "You want to hang out some more? Careful. I'll start thinking you like me."
 
 # game/scenario/temps_libres.rpy:1478
 translate english mara_link_1_93301ad4:
 
     # noam taquin "On fait une revanche après ?"
-    noam taquin ""
+    noam taquin "Rematch later?"
 
 # game/scenario/temps_libres.rpy:1479
 translate english mara_link_1_c59b1345:
 
     # mara content "Mmmhh, ça dépend, le gage est plus intéressant ou pas ?"
-    mara content ""
+    mara content "Hmm, are the stakes any better this time?"
 
 # game/scenario/temps_libres.rpy:1483
 translate english mara_link_1_909ce571:
 
     # noam neutre "On remet ça, mais sans gage débile."
-    noam neutre ""
+    noam neutre "Let's go again, but no stupid forfeit."
 
 # game/scenario/temps_libres.rpy:1484
 translate english mara_link_1_0b196e3b:
 
     # mara rire "T'es vraiment pas drôle quand tu veux."
-    mara rire ""
+    mara rire "You really can be boring when you want to be."
 
 # game/scenario/temps_libres.rpy:1488
 translate english mara_link_1_572de8ee:
 
     # noam reflexion "Tu proposes quoi comme gage, cette fois ?"
-    noam reflexion ""
+    noam reflexion "What are the stakes this time?"
 
 # game/scenario/temps_libres.rpy:1489
 translate english mara_link_1_f4e32609:
 
     # mara taquin "Ah ! Voilà le Noam que je préfère !"
-    mara taquin ""
+    mara taquin "Ha! That's the Noam I like!"
 
 # game/scenario/temps_libres.rpy:1501
 translate english mara_link_2_578c7075:
 
     # "Mara fixe ma main pendant que je coupe mon repas."
-    ""
+    "Mara watches my hand as I cut my food."
 
 # game/scenario/temps_libres.rpy:1506
 translate english mara_link_2_1f9b0fc3:
 
     # mara agace "Tu peux arrêter de tenir ton couteau comme un sauvage ?"
-    mara agace ""
+    mara agace "Can you stop holding your knife like a caveman?"
 
 # game/scenario/temps_libres.rpy:1507
 translate english mara_link_2_223673d4:
 
     # noam surpris "Je le tiens normalement."
-    noam surpris ""
+    noam surpris "I'm holding it normally."
 
 # game/scenario/temps_libres.rpy:1508
 translate english mara_link_2_62db9b4c:
 
     # mara neutre "Non. L'index reste sur le manche, pas sur la lame."
-    mara neutre ""
+    mara neutre "No. Finger on the handle, not the blade."
 
 # game/scenario/temps_libres.rpy:1509
 translate english mara_link_2_7f5e6b1b:
 
     # "Elle replace mes couverts, déplace mon verre et replie machinalement ma serviette."
-    ""
+    "She rearranges my silverware, moves my glass, and folds my napkin without thinking."
 
 # game/scenario/temps_libres.rpy:1510
 translate english mara_link_2_6c799694:
 
     # noam reflexion "Depuis quand tu connais toutes ces règles ?"
-    noam reflexion ""
+    noam reflexion "Since when do you know all these rules?"
 
 # game/scenario/temps_libres.rpy:1511
 translate english mara_link_2_2334900e:
 
     # mara stress "C'est juste du bon sens."
-    mara stress ""
+    mara stress "It's common sense."
 
 # game/scenario/temps_libres.rpy:1512
 translate english mara_link_2_9f1a6ce7:
 
     # noam taquin "Tu viens de plier ma serviette en trois."
-    noam taquin ""
+    noam taquin "You just folded my napkin into thirds."
 
 # game/scenario/temps_libres.rpy:1513
 translate english mara_link_2_6968fc5c:
 
     # mara agace "Elle dépassait."
-    mara agace ""
+    mara agace "It was sticking out."
 
 # game/scenario/temps_libres.rpy:1514
 translate english mara_link_2_63fee58b:
 
     # noam reflexion "Et mon verre était vraiment deux centimètres trop près ?"
-    noam reflexion ""
+    noam reflexion "And my glass was really an inch too close?"
 
 # game/scenario/temps_libres.rpy:1515
 translate english mara_link_2_e4c35887:
 
     # mara colere "Oui. Ça m'énervait."
-    mara colere ""
+    mara colere "Yes. It was getting on my nerves."
 
 # game/scenario/temps_libres.rpy:1516
 translate english mara_link_2_6a9f17b4:
 
     # noam sourire "T'as appris ça où ?"
-    noam sourire ""
+    noam sourire "Where'd you learn all this?"
 
 # game/scenario/temps_libres.rpy:1517
 translate english mara_link_2_0de9e222:
 
     # mara neutre "Chez moi."
-    mara neutre ""
+    mara neutre "At home."
 
 # game/scenario/temps_libres.rpy:1518
 translate english mara_link_2_e3634b7f:
 
     # noam surpris "Ta famille organisait beaucoup de repas ?"
-    noam surpris ""
+    noam surpris "Did your family throw a lot of dinners?"
 
 # game/scenario/temps_libres.rpy:1519
 translate english mara_link_2_2eecfbb9:
 
     # mara agace "On peut dire ça, repas, réceptions, invités importants et tout le cirque."
-    mara agace ""
+    mara agace "You could say that. Dinners, receptions, important guests, the whole circus."
 
 # game/scenario/temps_libres.rpy:1520
 translate english mara_link_2_e540d630:
 
     # noam reflexion "Attends... Tu viens d'une famille bourgeoise ?"
-    noam reflexion ""
+    noam reflexion "Wait... You come from money?"
 
 # game/scenario/temps_libres.rpy:1521
 translate english mara_link_2_80c0f022:
 
     # mara rire "C'est pas vraiment une fierté, mais pourquoi t'es aussi surpris ?"
-    mara rire ""
+    mara rire "I'm not exactly proud of it, but why are you so surprised?"
 
 # game/scenario/temps_libres.rpy:1522
 translate english mara_link_2_3b4d2f66:
 
     # noam taquin "Ça n'explique pas tes mauvaises manières."
-    noam taquin ""
+    noam taquin "Doesn't explain your terrible manners."
 
 # game/scenario/temps_libres.rpy:1523
 translate english mara_link_2_9bd38198:
 
     # mara colere "MAIS ! J'ai d'excellentes manières."
-    mara colere ""
+    mara colere "EXCUSE ME. I have excellent manners."
 
 # game/scenario/temps_libres.rpy:1524
 translate english mara_link_2_e1e491b9:
 
     # noam sourire "Surtout quand tu proposes de chevaucher les gens pour les consoler."
-    noam sourire ""
+    noam sourire "Especially when you offer to ride somebody to make them feel better."
 
 # game/scenario/temps_libres.rpy:1525
 translate english mara_link_2_a7f7db1e:
 
     # mara content "C'est un service de très haute qualité."
-    mara content ""
+    mara content "It's a premium service."
 
 # game/scenario/temps_libres.rpy:1526
 translate english mara_link_2_0e4f46a4:
 
     # noam reflexion "Tu parlais déjà comme ça avec ta famille ?"
-    noam reflexion ""
+    noam reflexion "Did you talk like that around your family?"
 
 # game/scenario/temps_libres.rpy:1527
 translate english mara_link_2_dbe53579:
 
     # mara rire "Et finir enfermée pendant des semaines ? Non merci."
-    mara rire ""
+    mara rire "And get grounded for weeks? No, thanks."
 
 # game/scenario/temps_libres.rpy:1528
 translate english mara_link_2_e2386be3:
 
     # mara taquin "Kami m'a bien aidée en rendant mes géniteurs aussi pauvres et impuissants que n'importe qui."
-    mara taquin ""
+    mara taquin "Kami did me a favor when she made my parents as broke and powerless as everybody else."
 
 # game/scenario/temps_libres.rpy:1529
 translate english mara_link_2_e413497b:
 
     # noam taquin "Et depuis, comme Julian, tu t'es construit un personnage."
-    noam taquin ""
+    noam taquin "And since then you've been putting on an act, just like Julian."
 
 # game/scenario/temps_libres.rpy:1530
 translate english mara_link_2_5180c82d:
 
     # mara colere_noire "Retire immédiatement cette comparaison."
-    mara colere_noire ""
+    mara colere_noire "Take that back. Right now."
 
 # game/scenario/temps_libres.rpy:1531
 translate english mara_link_2_00276be5:
 
     # noam rire "Elle t'énerve parce qu'elle est vraie."
-    noam rire ""
+    noam rire "You're mad because it's true."
 
 # game/scenario/temps_libres.rpy:1532
 translate english mara_link_2_512f6b53:
 
     # mara colere "Lui, il veut impressionner les gens. Moi, j'en ai rien à foutre des autres."
-    mara colere ""
+    mara colere "He wants to impress people. I don't give a shit what anyone thinks."
 
 # game/scenario/temps_libres.rpy:1533
 translate english mara_link_2_06f8dfa9:
 
     # noam reflexion "Ah ouais ? Je suis pas tout à fait sûr."
-    noam reflexion ""
+    noam reflexion "Yeah? I'm not so sure."
 
 # game/scenario/temps_libres.rpy:1534
 translate english mara_link_2_f766a551:
 
     # mara rire_profond "Ferme-la et tiens correctement ton couteau."
-    mara rire_profond ""
+    mara rire_profond "Shut up and hold your knife properly."
 
 # game/scenario/temps_libres.rpy:1538
 translate english mara_link_2_b37b994b:
 
     # noam neutre "Arrête. Ça se voit que ça te touche."
-    noam neutre ""
+    noam neutre "Come on. I can tell it got to you."
 
 # game/scenario/temps_libres.rpy:1539
 translate english mara_link_2_666387cb:
 
     # mara colere "Oh, ça va ! Tu vas pas t'y mettre toi aussi !"
-    mara colere ""
+    mara colere "Oh, enough. Not you too!"
 
 # game/scenario/temps_libres.rpy:1543
 translate english mara_link_2_4b7934b7:
 
     # noam reflexion "D'accord, je te laisse tranquille."
-    noam reflexion ""
+    noam reflexion "Okay. I'll leave you alone."
 
 # game/scenario/temps_libres.rpy:1544
 translate english mara_link_2_4e85215a:
 
     # mara neutre "...Merci. Pour une fois."
-    mara neutre ""
+    mara neutre "...Thank you. For once."
 
 # game/scenario/temps_libres.rpy:1556
 translate english mara_link_3_9dd43193:
 
     # "Je reste assis sur le canapé, encore préoccupé par la dernière discussion du groupe."
-    ""
+    "I stay on the couch, still thinking about the last group discussion."
 
 # game/scenario/temps_libres.rpy:1561
 translate english mara_link_3_b33478f3:
 
     # mara neutre "Bah alors ? Fais pas cette tête de chien battu."
-    mara neutre ""
+    mara neutre "What is it now? You look like a kicked puppy."
 
 # game/scenario/temps_libres.rpy:1562
 translate english mara_link_3_4d3c99b1:
 
     # noam neutre "Je réfléchis."
-    noam neutre ""
+    noam neutre "I'm thinking."
 
 # game/scenario/temps_libres.rpy:1563
 translate english mara_link_3_778f0393:
 
     # mara content "Mauvaise idée. Ça te réussit pas, ça te fait des rides."
-    mara content ""
+    mara content "Bad idea. Doesn't suit you. Gives you wrinkles."
 
 # game/scenario/temps_libres.rpy:1564
 translate english mara_link_3_aeb613b0:
 
     # noam reflexion "J'ai juste besoin d'un moment."
-    noam reflexion ""
+    noam reflexion "I just need a minute."
 
 # game/scenario/temps_libres.rpy:1565
 translate english mara_link_3_2c238df8:
 
     # mara rire "Tu veux un câlin ? Je peux même m'asseoir sur toi si ça aide."
-    mara rire ""
+    mara rire "Want a hug? I can even sit on you if that helps."
 
 # game/scenario/temps_libres.rpy:1566
 translate english mara_link_3_bc47546a:
 
     # noam neutre "Pas maintenant, Mara."
-    noam neutre ""
+    noam neutre "Not now, Mara."
 
 # game/scenario/temps_libres.rpy:1567
 translate english mara_link_3_4f294971:
 
     # mara agace "Oh, ça va. J'essaie de te détendre."
-    mara agace ""
+    mara agace "Oh, come on. I'm trying to cheer you up."
 
 # game/scenario/temps_libres.rpy:1568
 translate english mara_link_3_ea30a0fc:
 
     # noam triste "J'ai compris."
-    noam triste ""
+    noam triste "I know."
 
 # game/scenario/temps_libres.rpy:1569
 translate english mara_link_3_c98f5b06:
 
     # mara rire "On dirait surtout que t'aimes bien jouer au héros torturé."
-    mara rire ""
+    mara rire "Looks like you just like playing the tortured hero."
 
 # game/scenario/temps_libres.rpy:1570
 translate english mara_link_3_e33a7523:
 
     # mara content "Comme ça, tout le monde peut admirer à quel point tu souffres pour nous."
-    mara content ""
+    mara content "So we can all see how much you're suffering for us."
 
 # game/scenario/temps_libres.rpy:1571
 translate english mara_link_3_8660ca07:
 
     # "Je la regarde sans répondre. Son sourire disparaît légèrement."
-    ""
+    "I look at her without answering. Her smile fades a little."
 
 # game/scenario/temps_libres.rpy:1572
 translate english mara_link_3_bac5128b:
 
     # mara stress "Quoi ?"
-    mara stress ""
+    mara stress "What?"
 
 # game/scenario/temps_libres.rpy:1573
 translate english mara_link_3_e3865646:
 
     # noam neutre "Rien."
-    noam neutre ""
+    noam neutre "Nothing."
 
 # game/scenario/temps_libres.rpy:1574
 translate english mara_link_3_3920fca4:
 
     # mara rire "Allez, fais pas ta victime. C'était une blague."
-    mara rire ""
+    mara rire "Come on, don't be a victim. It's a joke."
 
 # game/scenario/temps_libres.rpy:1575
 translate english mara_link_3_94c4281f:
 
     # noam triste "Elle était pas très drôle."
-    noam triste ""
+    noam triste "It wasn't that funny."
 
 # game/scenario/temps_libres.rpy:1576
 translate english mara_link_3_3b43707f:
 
     # mara agace "D'habitude, t'arrives à survivre à mes conneries."
-    mara agace ""
+    mara agace "You can usually take my bullshit."
 
 # game/scenario/temps_libres.rpy:1577
 translate english mara_link_3_f6b89922:
 
     # mara stress "Allez, réponds ! Tu vas bouder combien de temps ?"
-    mara stress ""
+    mara stress "Come on, say something. How long are you gonna sulk?"
 
 # game/scenario/temps_libres.rpy:1578
 translate english mara_link_3_283fff28:
 
     # noam reflexion "Tu voulais me faire rire ou me faire taire ?"
-    noam reflexion ""
+    noam reflexion "Were you trying to make me laugh or shut me up?"
 
 # game/scenario/temps_libres.rpy:1579
 translate english mara_link_3_3e66bbad:
 
     # mara colere "Je voudrais pas te regarder tirer cette tronche pendant une heure !"
-    mara colere ""
+    mara colere "I didn't want to look at you pulling that face for an hour!"
 
 # game/scenario/temps_libres.rpy:1580
 translate english mara_link_3_64e7fc4d:
 
     # noam triste "Laisse tomber."
-    noam triste ""
+    noam triste "Forget it."
 
 # game/scenario/temps_libres.rpy:1581
 translate english mara_link_3_d2408727:
 
     # "Je me lève. Mara attrape brièvement ma manche."
-    ""
+    "I get up. Mara catches my sleeve for a second."
 
 # game/scenario/temps_libres.rpy:1582
 translate english mara_link_3_d6790af1:
 
     # mara doute "Attends."
-    mara doute ""
+    mara doute "Wait."
 
 # game/scenario/temps_libres.rpy:1583
 translate english mara_link_3_56cbc4ca:
 
     # noam neutre "Quoi ?"
-    noam neutre ""
+    noam neutre "What?"
 
 # game/scenario/temps_libres.rpy:1584
 translate english mara_link_3_e8dc4778:
 
     # mara stress "J'ai... été trop loin."
-    mara stress ""
+    mara stress "I... took it too far."
 
 # game/scenario/temps_libres.rpy:1585
 translate english mara_link_3_78526352:
 
     # noam reflexion "C'est une excuse ?"
-    noam reflexion ""
+    noam reflexion "Is that an apology?"
 
 # game/scenario/temps_libres.rpy:1586
 translate english mara_link_3_9c22f288:
 
     # mara agace "Me fais pas répéter, ça me donne déjà envie de crever."
-    mara agace ""
+    mara agace "Don't make me say it again. I'd rather die."
 
 # game/scenario/temps_libres.rpy:1587
 translate english mara_link_3_bac77453:
 
     # noam neutre "D'accord. J'accepte."
-    noam neutre ""
+    noam neutre "Okay. I accept."
 
 # game/scenario/temps_libres.rpy:1588
 translate english mara_link_3_8c915e7a:
 
     # mara mefiant "C'est tout ?"
-    mara mefiant ""
+    mara mefiant "That's it?"
 
 # game/scenario/temps_libres.rpy:1589
 translate english mara_link_3_f4ae1c29:
 
     # noam reflexion "Tu veux remplir un formulaire ?"
-    noam reflexion ""
+    noam reflexion "Want me to fill out a form?"
 
 # game/scenario/temps_libres.rpy:1590
 translate english mara_link_3_dc04847a:
 
     # mara rire "Non. Mais je peux t'offrir un verre si tu veux."
-    mara rire ""
+    mara rire "No. But I can get you a drink if you want."
 
 # game/scenario/temps_libres.rpy:1591
 translate english mara_link_3_65a0876e:
 
     # noam sourire "Tu pourrais aussi rester un peu."
-    noam sourire ""
+    noam sourire "Or you could just stay a bit."
 
 # game/scenario/temps_libres.rpy:1592
 translate english mara_link_3_bbdf447e:
 
     # mara stress "T'abuses vraiment de ma faiblesse."
-    mara stress ""
+    mara stress "You're really taking advantage of my weakness here."
 
 # game/scenario/temps_libres.rpy:1593
 translate english mara_link_3_44abe5bd:
 
     # noam taquin "Je croyais que t'en avais aucune."
-    noam taquin ""
+    noam taquin "I thought you didn't have any."
 
 # game/scenario/temps_libres.rpy:1594
 translate english mara_link_3_6da91001:
 
     # mara content "Décale-toi avant que je change d'avis."
-    mara content ""
+    mara content "Move over before I change my mind."
 
 # game/scenario/temps_libres.rpy:1595
 translate english mara_link_3_3dcef27c:
 
     # "Mara s'assoit près de moi. Cette fois, elle ne cherche pas immédiatement une nouvelle blague."
-    ""
+    "Mara sits down next to me. This time she doesn't go straight for another joke."
 
 # game/scenario/temps_libres.rpy:1599
 translate english mara_link_3_01aa952f:
 
     # noam neutre "Je peux rester sans poser de questions."
-    noam neutre ""
+    noam neutre "I can stay without asking questions."
 
 # game/scenario/temps_libres.rpy:1600
 translate english mara_link_3_2469b844:
 
     # mara sourire "C'est peut-être ce qu'il y a de mieux à faire."
-    mara sourire ""
+    mara sourire "Might be for the best."
 
 # game/scenario/temps_libres.rpy:1604
 translate english mara_link_3_2bcf3498:
 
     # noam reflexion "Tu sais que t'as le droit de dire ce que tu penses ?"
-    noam reflexion ""
+    noam reflexion "You know you can say what you think, right?"
 
 # game/scenario/temps_libres.rpy:1605
 translate english mara_link_3_5350fc9d:
 
     # mara stress "Ouais, bah laisse-moi deux minutes avant, d'accord ?"
-    mara stress ""
+    mara stress "Yeah. Just give me a minute first, okay?"
 
 # game/scenario/temps_libres.rpy:1609
 translate english mara_link_3_c0358d44:
 
     # noam reflexion "Dès que ça te touche, tu fais une blague."
-    noam reflexion ""
+    noam reflexion "The second something gets to you, you make a joke."
 
 # game/scenario/temps_libres.rpy:1610
 translate english mara_link_3_fdd443ad:
 
     # mara hesitation "...Ferme-la, Noam. Mais bouge pas."
-    mara hesitation ""
+    mara hesitation "...Shut up, Noam. But don't go anywhere."
 
 # game/scenario/temps_libres.rpy:1624
 translate english ryn_link_1_12ae3b0b:
 
     # "Lorsque Ryn entre dans la salle de repos, je suis installé dans le fauteuil placé face à la porte."
-    ""
+    "When Ryn walks into the Lounge, I'm sitting in the chair facing the door."
 
 # game/scenario/temps_libres.rpy:1629
 translate english ryn_link_1_172ed8f1:
 
     # noam neutre "Tu veux t'asseoir ?"
-    noam neutre ""
+    noam neutre "Want to sit down?"
 
 # game/scenario/temps_libres.rpy:1630
 translate english ryn_link_1_38ac1892:
 
     # ryn neutre "Non."
-    ryn neutre ""
+    ryn neutre "No."
 
 # game/scenario/temps_libres.rpy:1631
 translate english ryn_link_1_1b350e1e:
 
     # noam reflexion "Il reste trois places."
-    noam reflexion ""
+    noam reflexion "There are three seats left."
 
 # game/scenario/temps_libres.rpy:1632
 translate english ryn_link_1_ffb320a0:
 
     # ryn neutre "Je préfère rester debout."
-    ryn neutre ""
+    ryn neutre "I'd rather stand."
 
 # game/scenario/temps_libres.rpy:1633
 translate english ryn_link_1_83df843b:
 
     # noam taquin "Tu voulais ce fauteuil en particulier ?"
-    noam taquin ""
+    noam taquin "Did you want this one?"
 
 # game/scenario/temps_libres.rpy:1634
 translate english ryn_link_1_af37f8bf:
 
     # ryn desaccord "Il est face à la porte."
-    ryn desaccord ""
+    ryn desaccord "It faces the door."
 
 # game/scenario/temps_libres.rpy:1635
 translate english ryn_link_1_74b0545a:
 
     # noam surpris "Et alors ?"
-    noam surpris ""
+    noam surpris "And?"
 
 # game/scenario/temps_libres.rpy:1636
 translate english ryn_link_1_b20152a6:
 
     # ryn reflexion "Il permet de voir les gens entrer."
-    ryn reflexion ""
+    ryn reflexion "You can see who's coming in."
 
 # game/scenario/temps_libres.rpy:1637
 translate english ryn_link_1_6dd7a750:
 
     # ryn neutre "C'est une habitude."
-    ryn neutre ""
+    ryn neutre "Force of habit."
 
 # game/scenario/temps_libres.rpy:1638
 translate english ryn_link_1_3c5ce9ac:
 
     # noam reflexion "Tu faisais pareil à Limen ?"
-    noam reflexion ""
+    noam reflexion "Did you do that back in Limen?"
 
 # game/scenario/temps_libres.rpy:1639
 translate english ryn_link_1_8b803461:
 
     # ryn neutre "À Limen, tourner le dos au mauvais passage pouvait te tuer."
-    ryn neutre ""
+    ryn neutre "In Limen, turn your back in the wrong place and you might die."
 
 # game/scenario/temps_libres.rpy:1640
 translate english ryn_link_1_a33f4157:
 
     # noam taquin "Ici, le pire qui puisse entrer, c'est probablement Julian."
-    noam taquin ""
+    noam taquin "Worst person likely to walk in here is Julian."
 
 # game/scenario/temps_libres.rpy:1641
 translate english ryn_link_1_c9decf1d:
 
     # ryn rire "Ah ! Raison de plus."
-    ryn rire ""
+    ryn rire "Ha! All the more reason."
 
 # game/scenario/temps_libres.rpy:1642
 translate english ryn_link_1_c56b7761:
 
     # "Je me lève et lui désigne le fauteuil."
-    ""
+    "I get up and point at the chair."
 
 # game/scenario/temps_libres.rpy:1643
 translate english ryn_link_1_a79f3b3d:
 
     # noam neutre "Prends-le."
-    noam neutre ""
+    noam neutre "Take it."
 
 # game/scenario/temps_libres.rpy:1644
 translate english ryn_link_1_803ece3a:
 
     # ryn surpris "Tu vas où ?"
-    ryn surpris ""
+    ryn surpris "Where are you going?"
 
 # game/scenario/temps_libres.rpy:1645
 translate english ryn_link_1_7689dfe9:
 
     # noam reflexion "Sur celui d'à côté."
-    noam reflexion ""
+    noam reflexion "The one next to it."
 
 # game/scenario/temps_libres.rpy:1646
 translate english ryn_link_1_fd8f06e4:
 
     # ryn neutre "Il tourne le dos à la porte."
-    ryn neutre ""
+    ryn neutre "Your back'll be to the door."
 
 # game/scenario/temps_libres.rpy:1647
 translate english ryn_link_1_baf16452:
 
     # noam sourire "Je peux la surveiller pour toi."
-    noam sourire ""
+    noam sourire "I can keep an eye on it for you."
 
 # game/scenario/temps_libres.rpy:1648
 translate english ryn_link_1_fe199919:
 
     # ryn desaccord "J'ai pas besoin que tu montes la garde."
-    ryn desaccord ""
+    ryn desaccord "I don't need you on guard."
 
 # game/scenario/temps_libres.rpy:1649
 translate english ryn_link_1_e4900638:
 
     # noam taquin "Alors assieds-toi sans vérifier."
-    noam taquin ""
+    noam taquin "Then sit down without checking."
 
 # game/scenario/temps_libres.rpy:1650
 translate english ryn_link_1_cc62b86c:
 
     # ryn colere "Me donne pas d'ordres. Tu te prends pour qui ?!"
-    ryn colere ""
+    ryn colere "Don't tell me what to do. Who the hell are you?!"
 
 # game/scenario/temps_libres.rpy:1651
 translate english ryn_link_1_9cfe124a:
 
     # noam sourire "Tu peux aussi rester debout."
-    noam sourire ""
+    noam sourire "You can stay standing too."
 
 # game/scenario/temps_libres.rpy:1652
 translate english ryn_link_1_621e0dfa:
 
     # "Ryn finit par s'asseoir dos à l'entrée. Quelques secondes plus tard, il regarde derrière lui."
-    ""
+    "Ryn finally sits with his back to the door. A few seconds later, he looks over his shoulder."
 
 # game/scenario/temps_libres.rpy:1653
 translate english ryn_link_1_9aa06e12:
 
     # noam taquin "Ça fait même pas dix secondes."
-    noam taquin ""
+    noam taquin "It hasn't even been ten seconds."
 
 # game/scenario/temps_libres.rpy:1654
 translate english ryn_link_1_637953e4:
 
     # ryn fatigue "J'ai entendu un bruit."
-    ryn fatigue ""
+    ryn fatigue "I heard something."
 
 # game/scenario/temps_libres.rpy:1655
 translate english ryn_link_1_d335eb5c:
 
     # noam neutre "Y'avait rien. T'inquiète je regarde."
-    noam neutre ""
+    noam neutre "It was nothing. I'm watching, don't worry."
 
 # game/scenario/temps_libres.rpy:1656
 translate english ryn_link_1_740c3d8d:
 
     # "Ryn se replace lentement dans le fauteuil."
-    ""
+    "Ryn slowly settles back into the chair."
 
 # game/scenario/temps_libres.rpy:1657
 translate english ryn_link_1_90d81c25:
 
     # ryn neutre "Je te fais pas confiance."
-    ryn neutre ""
+    ryn neutre "I don't trust you."
 
 # game/scenario/temps_libres.rpy:1658
 translate english ryn_link_1_4274647b:
 
     # noam taquin "Pourtant, tu restes assis."
-    noam taquin ""
+    noam taquin "You're still sitting, though."
 
 # game/scenario/temps_libres.rpy:1662
 translate english ryn_link_1_d548c196:
 
     # noam neutre "Je surveille l'entrée, repose-toi."
-    noam neutre ""
+    noam neutre "I'll watch the door. Get some rest."
 
 # game/scenario/temps_libres.rpy:1663
 translate english ryn_link_1_88f4c81b:
 
     # ryn neutre "D'accord. Mais au moindre bruit, tu m'appelles."
-    ryn neutre ""
+    ryn neutre "Fine. But if you hear anything, call me."
 
 # game/scenario/temps_libres.rpy:1667
 translate english ryn_link_1_22466ed9:
 
     # noam reflexion "Si tu me fais pas confiance, viens vérifier toi-même."
-    noam reflexion ""
+    noam reflexion "If you don't trust me, come see for yourself."
 
 # game/scenario/temps_libres.rpy:1668
 translate english ryn_link_1_ff3159d8:
 
     # ryn rire "Ça, c'est une réponse qui me plaît davantage."
-    ryn rire ""
+    ryn rire "Now there's an answer I like."
 
 # game/scenario/temps_libres.rpy:1680
 translate english ryn_link_2_a8b8cccb:
 
     # "Ryn m'observe frapper maladroitement dans le vide depuis plusieurs secondes."
-    ""
+    "Ryn's been watching me throw bad punches at thin air for a few seconds."
 
 # game/scenario/temps_libres.rpy:1685
 translate english ryn_link_2_960c3143:
 
     # ryn desaccord "Ta garde est merdique."
-    ryn desaccord ""
+    ryn desaccord "Your guard's shit."
 
 # game/scenario/temps_libres.rpy:1686
 translate english ryn_link_2_150001bc:
 
     # noam reflexion "Merci pour ce conseil très précis."
-    noam reflexion ""
+    noam reflexion "Thanks for being so specific."
 
 # game/scenario/temps_libres.rpy:1687
 translate english ryn_link_2_14e5115b:
 
     # ryn neutre "Tes mains sont trop basses. Remonte-les."
-    ryn neutre ""
+    ryn neutre "Fix your stance."
 
 # game/scenario/temps_libres.rpy:1688
 translate english ryn_link_2_48ef4dd1:
 
     # noam determine "Comme ça ?"
-    noam determine ""
+    noam determine "Like this?"
 
 # game/scenario/temps_libres.rpy:1689
 translate english ryn_link_2_62d72c7e:
 
     # ryn colere "Non. Là, tu protèges rien."
-    ryn colere ""
+    ryn colere "No. You're not protecting anything."
 
 # game/scenario/temps_libres.rpy:1690
 translate english ryn_link_2_f3b1ec23:
 
     # "Ryn replace brutalement mes bras, puis frappe légèrement contre ma garde."
-    ""
+    "Ryn yanks my arms into place and gives my guard a light tap."
 
 # game/scenario/temps_libres.rpy:1691
 translate english ryn_link_2_b8445da6:
 
     # noam inquiet "Tu pourrais prévenir."
-    noam inquiet ""
+    noam inquiet "You could warn me."
 
 # game/scenario/temps_libres.rpy:1692
 translate english ryn_link_2_fb1db112:
 
     # ryn neutre "Un type qui veut te casser la gueule préviendra pas."
-    ryn neutre ""
+    ryn neutre "Someone who wants to beat the shit out of you isn't gonna warn you."
 
 # game/scenario/temps_libres.rpy:1693
 translate english ryn_link_2_a24b5b90:
 
     # noam reflexion "Tu peux m'apprendre sans essayer de me tuer."
-    noam reflexion ""
+    noam reflexion "You can teach me without trying to kill me."
 
 # game/scenario/temps_libres.rpy:1694
 translate english ryn_link_2_60268c04:
 
     # ryn taquin "Si ça, c'est essayer de te tuer, on part de très loin."
-    ryn taquin ""
+    ryn taquin "If you think this is me trying to kill you, we've got a long way to go."
 
 # game/scenario/temps_libres.rpy:1695
 translate english ryn_link_2_edacd720:
 
     # "Il attrape mon poignet et me montre comment me dégager."
-    ""
+    "He grabs my wrist to show me how to get free."
 
 # game/scenario/temps_libres.rpy:1696
 translate english ryn_link_2_cd65d4fe:
 
     # ryn neutre "Tourne, baisse-toi et frappe."
-    ryn neutre ""
+    ryn neutre "Don't fight the whole hold at once."
 
 # game/scenario/temps_libres.rpy:1697
 translate english ryn_link_2_6538ef29:
 
     # noam inquiet "Attends, moins vite."
-    noam inquiet ""
+    noam inquiet "Wait. Slower."
 
 # game/scenario/temps_libres.rpy:1698
 translate english ryn_link_2_1c9992e8:
 
     # ryn colere "T'auras pas le temps d'attendre."
-    ryn colere ""
+    ryn colere "Nobody's going to wait for you."
 
 # game/scenario/temps_libres.rpy:1699
 translate english ryn_link_2_c17b1487:
 
     # noam desaccord "Lâche-moi."
-    noam desaccord ""
+    noam desaccord "Let go."
 
 # game/scenario/temps_libres.rpy:1700
 translate english ryn_link_2_90917b72:
 
     # ryn neutre "Dégage-toi."
-    ryn neutre ""
+    ryn neutre "Get out of it."
 
 # game/scenario/temps_libres.rpy:1701
 translate english ryn_link_2_1b8a5236:
 
     # noam colere "Ryn, lâche-moi."
-    noam colere ""
+    noam colere "Ryn. Let go."
 
 # game/scenario/temps_libres.rpy:1702
 translate english ryn_link_2_343a4bcf:
 
     # "Il relâche immédiatement mon bras."
-    ""
+    "He lets go of my arm immediately."
 
 # game/scenario/temps_libres.rpy:1703
 translate english ryn_link_2_e3620f59:
 
     # ryn fatigue "T'es pas prêt."
-    ryn fatigue ""
+    ryn fatigue "You're not ready."
 
 # game/scenario/temps_libres.rpy:1704
 translate english ryn_link_2_59b195fb:
 
     # noam desaccord "Parce que tu fais tout à ma place."
-    noam desaccord ""
+    noam desaccord "Because you're doing everything for me."
 
 # game/scenario/temps_libres.rpy:1705
 translate english ryn_link_2_45e75257:
 
     # ryn colere "J'essaie de t'éviter de te défoncer l'épaule."
-    ryn colere ""
+    ryn colere "I'm trying to stop you wrecking your shoulder."
 
 # game/scenario/temps_libres.rpy:1706
 translate english ryn_link_2_f183d1fc:
 
     # noam neutre "Je voulais apprendre à me défendre, pas être défendu contre l'entraîneur."
-    noam neutre ""
+    noam neutre "I wanted to learn to defend myself, not be protected from the instructor."
 
 # game/scenario/temps_libres.rpy:1707
 translate english ryn_link_2_90e5086b:
 
     # ryn desaccord "Je vais pas te laisser faire n'importe quoi."
-    ryn desaccord ""
+    ryn desaccord "I'm not letting you get hurt doing something stupid."
 
 # game/scenario/temps_libres.rpy:1708
 translate english ryn_link_2_f5bf7518:
 
     # noam reflexion "Alors montre-moi et laisse-moi essayer."
-    noam reflexion ""
+    noam reflexion "Then show me and let me try."
 
 # game/scenario/temps_libres.rpy:1709
 translate english ryn_link_2_cd9a253c:
 
     # ryn fatigue "Si tu te blesses, viens pas te plaindre."
-    ryn fatigue ""
+    ryn fatigue "If you get hurt, don't come complaining."
 
 # game/scenario/temps_libres.rpy:1710
 translate english ryn_link_2_455f8dbb:
 
     # noam sourire "D'accord."
-    noam sourire ""
+    noam sourire "Okay."
 
 # game/scenario/temps_libres.rpy:1711
 translate english ryn_link_2_86c0bf79:
 
     # "Ryn reprend lentement la prise. Cette fois, il me laisse chercher le mouvement."
-    ""
+    "Ryn takes hold again, slowly. This time he lets me work it out."
 
 # game/scenario/temps_libres.rpy:1712
 translate english ryn_link_2_46315278:
 
     # ryn neutre "Tourne ton poignet... Maintenant."
-    ryn neutre ""
+    ryn neutre "Wait for it... Now."
 
 # game/scenario/temps_libres.rpy:1713
 translate english ryn_link_2_3da24c3e:
 
     # "Je pivote, me baisse et parviens à lui échapper."
-    ""
+    "I move and manage to slip free."
 
 # game/scenario/temps_libres.rpy:1714
 translate english ryn_link_2_bec75213:
 
     # noam sourire "Ça marche."
-    noam sourire ""
+    noam sourire "It worked."
 
 # game/scenario/temps_libres.rpy:1715
 translate english ryn_link_2_13d3c29f:
 
     # ryn taquin "Parce que je t'ai laissé faire."
-    ryn taquin ""
+    ryn taquin "Because I let you."
 
 # game/scenario/temps_libres.rpy:1716
 translate english ryn_link_2_2df72b7d:
 
     # noam reflexion "On recommence ?"
-    noam reflexion ""
+    noam reflexion "Again?"
 
 # game/scenario/temps_libres.rpy:1717
 translate english ryn_link_2_57cb76dc:
 
     # ryn surpris "Tu veux vraiment continuer ?"
-    ryn surpris ""
+    ryn surpris "You actually want to keep going?"
 
 # game/scenario/temps_libres.rpy:1718
 translate english ryn_link_2_9fb22f48:
 
     # noam taquin "T'as peur que je te surprenne encore ?"
-    noam taquin ""
+    noam taquin "Scared I'll surprise you again?"
 
 # game/scenario/temps_libres.rpy:1719
 translate english ryn_link_2_192d9e8b:
 
     # ryn determine "Remets-toi en garde."
-    ryn determine ""
+    ryn determine "Hands up."
 
 # game/scenario/temps_libres.rpy:1720
 translate english ryn_link_2_6e881eef:
 
     # noam sourire "Essaie seulement de pas décider tous mes mouvements."
-    noam sourire ""
+    noam sourire "Just try not to decide every move for me."
 
 # game/scenario/temps_libres.rpy:1721
 translate english ryn_link_2_682378f7:
 
     # ryn sourire "Alors fais-en un qui soit pas complètement con."
-    ryn sourire ""
+    ryn sourire "Then make one that isn't completely stupid."
 
 # game/scenario/temps_libres.rpy:1725
 translate english ryn_link_2_641e2a19:
 
     # noam neutre "Attends, je vais essayer autrement."
-    noam neutre ""
+    noam neutre "Hang on. I'll try it a different way."
 
 # game/scenario/temps_libres.rpy:1726
 translate english ryn_link_2_d13c93fa:
 
     # ryn sourire "Là ! C'est déjà moins ridicule !"
-    ryn sourire ""
+    ryn sourire "There! Already less ridiculous!"
 
 # game/scenario/temps_libres.rpy:1730
 translate english ryn_link_2_22e93e90:
 
     # noam reflexion "Laisse-moi le temps de comprendre."
-    noam reflexion ""
+    noam reflexion "Give me a second to figure it out."
 
 # game/scenario/temps_libres.rpy:1731
 translate english ryn_link_2_94c43c42:
 
     # ryn desaccord "En face, personne te laissera ce temps-là."
-    ryn desaccord ""
+    ryn desaccord "Nobody on the other side's gonna give you that second."
 
 # game/scenario/temps_libres.rpy:1743
 translate english ryn_link_3_e6e25d7a:
 
     # "Ryn examine une pelle pliable trouvée parmi le matériel de maintenance."
-    ""
+    "Ryn's looking at a folding shovel he found in Maintenance."
 
 # game/scenario/temps_libres.rpy:1748
 translate english ryn_link_3_7f582e6e:
 
     # noam reflexion "Tu comptes creuser un tunnel pour partir ?"
-    noam reflexion ""
+    noam reflexion "Planning to dig your way out?"
 
 # game/scenario/temps_libres.rpy:1749
 translate english ryn_link_3_76290742:
 
     # ryn fatigue "Avec cette merde ? Le manche casserait avant de frapper le sol."
-    ryn fatigue ""
+    ryn fatigue "With this piece of shit? The handle would break before it hit dirt."
 
 # game/scenario/temps_libres.rpy:1750
 translate english ryn_link_3_e07b1911:
 
     # noam taquin "Tu as l'air de bien connaître les pelles."
-    noam taquin ""
+    noam taquin "You know your shovels."
 
 # game/scenario/temps_libres.rpy:1751
 translate english ryn_link_3_45f2d454:
 
     # ryn neutre "J'ai creusé assez de tranchées."
-    ryn neutre ""
+    ryn neutre "I've dug enough trenches."
 
 # game/scenario/temps_libres.rpy:1752
 translate english ryn_link_3_c8c4e07c:
 
     # noam surpris "À Limen ?"
-    noam surpris ""
+    noam surpris "In Limen?"
 
 # game/scenario/temps_libres.rpy:1753
 translate english ryn_link_3_57724f2d:
 
     # ryn desaccord "J'étais gardien. On surveillait les gens avant qu'ils atteignent la frontière."
-    ryn desaccord ""
+    ryn desaccord "I was a guard. We watched people before they reached the border."
 
 # game/scenario/temps_libres.rpy:1754
 translate english ryn_link_3_22e6f3e2:
 
     # noam inquiet "Pour les empêcher de partir ?"
-    noam inquiet ""
+    noam inquiet "To stop them leaving?"
 
 # game/scenario/temps_libres.rpy:1755
 translate english ryn_link_3_f34e7b30:
 
     # ryn colere "Pour les empêcher de crever, surtout."
-    ryn colere ""
+    ryn colere "Mostly to stop them dying."
 
 # game/scenario/temps_libres.rpy:1756
 translate english ryn_link_3_811fe04c:
 
     # ryn triste "Kami exécutait tous ceux qui franchissaient la frontière."
-    ryn triste ""
+    ryn triste "Kami executed anybody who crossed the border."
 
 # game/scenario/temps_libres.rpy:1757
 translate english ryn_link_3_76b7a1f8:
 
     # noam reflexion "La frontière était pas clairement indiquée ?"
-    noam reflexion ""
+    noam reflexion "Wasn't the border marked?"
 
 # game/scenario/temps_libres.rpy:1758
 translate english ryn_link_3_62d979df:
 
     # ryn triste "Non. Les premiers gardiens ont dû la chercher."
-    ryn triste ""
+    ryn triste "No. The first guards had to find it."
 
 # game/scenario/temps_libres.rpy:1759
 translate english ryn_link_3_3fa27d0b:
 
     # noam inquiet "Comment ?"
-    noam inquiet ""
+    noam inquiet "How?"
 
 # game/scenario/temps_libres.rpy:1760
 translate english ryn_link_3_c48dfe33:
 
     # ryn colere "Ils avançaient. Jusqu'à ce que Kami tire."
-    ryn colere ""
+    ryn colere "They kept going. Some of them didn't come back."
 
 # game/scenario/temps_libres.rpy:1761
 translate english ryn_link_3_c21456e8:
 
     # ryn triste "On marquait le dernier endroit sûr. Puis un autre avançait un peu plus loin."
-    ryn triste ""
+    ryn triste "We found out where it was one person at a time."
 
 # game/scenario/temps_libres.rpy:1762
 translate english ryn_link_3_62681d54:
 
     # noam inquiet "Combien sont morts comme ça ?"
-    noam inquiet ""
+    noam inquiet "How many died like that?"
 
 # game/scenario/temps_libres.rpy:1763
 translate english ryn_link_3_d29ae1fd:
 
     # ryn fatigue "Beaucoup trop."
-    ryn fatigue ""
+    ryn fatigue "Too many."
 
 # game/scenario/temps_libres.rpy:1764
 translate english ryn_link_3_841354ef:
 
     # ryn neutre "Quand on a trouvé la limite, on a creusé les tranchées quelques mètres avant."
-    ryn neutre ""
+    ryn neutre "Once we knew where the line was, we dug trenches on our side of it."
 
 # game/scenario/temps_libres.rpy:1765
 translate english ryn_link_3_12ecef99:
 
     # ryn neutre "Pour avoir le temps de rattraper ceux qui couraient. Les empêcher de crever bêtement."
-    ryn neutre ""
+    ryn neutre "We needed time to catch up with people who ran. Stop them getting themselves killed."
 
 # game/scenario/temps_libres.rpy:1766
 translate english ryn_link_3_48b64531:
 
     # noam triste "Ils comprenaient pourquoi vous les arrêtiez ?"
-    noam triste ""
+    noam triste "Did they understand why you were stopping them?"
 
 # game/scenario/temps_libres.rpy:1767
 translate english ryn_link_3_0ca091be:
 
     # ryn colere "Certains pensaient qu'on bossait pour Kami."
-    ryn colere ""
+    ryn colere "Some thought we worked for Kami."
 
 # game/scenario/temps_libres.rpy:1768
 translate english ryn_link_3_3a35ad3c:
 
     # ryn colere2 "Ils nous frappaient, nous crachaient dessus... et retournaient courir vers la frontière."
-    ryn colere2 ""
+    ryn colere2 "They'd hit us, spit on us... then run right back toward the border."
 
 # game/scenario/temps_libres.rpy:1769
 translate english ryn_link_3_7f1c1c97:
 
     # noam inquiet "Vous deviez les retenir de force."
-    noam inquiet ""
+    noam inquiet "You had to hold them back by force."
 
 # game/scenario/temps_libres.rpy:1770
 translate english ryn_link_3_c9ea08ee:
 
     # ryn determine "Je préférais leur casser un bras que les regarder se faire exécuter."
-    ryn determine ""
+    ryn determine "I'd rather break somebody's arm than watch them get executed."
 
 # game/scenario/temps_libres.rpy:1771
 translate english ryn_link_3_920ee1f9:
 
     # noam reflexion "Tu sais combien de personnes tu as sauvées ?"
-    noam reflexion ""
+    noam reflexion "Do you know how many people you saved?"
 
 # game/scenario/temps_libres.rpy:1772
 translate english ryn_link_3_00ea7349:
 
     # ryn colere "Non. Mais beaucoup sont quand même passées..."
-    ryn colere ""
+    ryn colere "No. Plenty still got through..."
 
 # game/scenario/temps_libres.rpy:1773
 translate english ryn_link_3_e77df8f7:
 
     # "Ryn replie la pelle et la remet brusquement sur l'étagère."
-    ""
+    "Ryn folds the shovel and shoves it back onto the shelf."
 
 # game/scenario/temps_libres.rpy:1774
 translate english ryn_link_3_4e0ce96c:
 
     # noam neutre "Tu continues à faire pareil avec nous."
-    noam neutre ""
+    noam neutre "You still do the same thing with us."
 
 # game/scenario/temps_libres.rpy:1775
 translate english ryn_link_3_03dbf2be:
 
     # ryn desaccord "Ici aussi, y'a des limites qui tuent."
-    ryn desaccord ""
+    ryn desaccord "There are lines here that'll kill you too."
 
 # game/scenario/temps_libres.rpy:1776
 translate english ryn_link_3_5fa02f58:
 
     # noam reflexion "Et tu préfères qu'on te déteste plutôt que nous laisser les franchir."
-    noam reflexion ""
+    noam reflexion "And you'd rather we hated you than let us cross them."
 
 # game/scenario/temps_libres.rpy:1777
 translate english ryn_link_3_9a877b09:
 
     # ryn neutre "Je préfère qu'ils me détestent et qu'ils soient en vie."
-    ryn neutre ""
+    ryn neutre "I'd rather people hate me and stay alive."
 
 # game/scenario/temps_libres.rpy:1778
 translate english ryn_link_3_72c57859:
 
     # ryn triste "Un mort, il revient pas."
-    ryn triste ""
+    ryn triste "Nobody comes back from dead."
 
 # game/scenario/temps_libres.rpy:1782
 translate english ryn_link_3_e8938a2a:
 
     # noam neutre "Tu peux aussi les laisser décider, de temps en temps."
-    noam neutre ""
+    noam neutre "You can let them decide sometimes, too."
 
 # game/scenario/temps_libres.rpy:1783
 translate english ryn_link_3_8073af2e:
 
     # ryn neutre "C'est facile à dire quand c'est pas toi qui risques de perdre quelqu'un."
-    ryn neutre ""
+    ryn neutre "Easy to say when you're not the one who might lose somebody."
 
 # game/scenario/temps_libres.rpy:1787
 translate english ryn_link_3_f068c567:
 
     # noam reflexion "Et qui te protège, toi ?"
-    noam reflexion ""
+    noam reflexion "And who's looking out for you?"
 
 # game/scenario/temps_libres.rpy:1788
 translate english ryn_link_3_ff9761d7:
 
     # ryn surpris "...Quoi ? De quoi tu parles ?"
-    ryn surpris ""
+    ryn surpris "...What? What's that supposed to mean?"
 
 # game/scenario/temps_libres.rpy:1803
 translate english sael_link_1_8a9a4fe4:
 
     # "Quand j'entre dans l'infirmerie, Sael remplit méthodiquement une petite trousse posée sur le lit d'examen."
-    ""
+    "When I walk into the Infirmary, Sael is carefully packing a small kit on the exam bed."
 
 # game/scenario/temps_libres.rpy:1809
 translate english sael_link_1_9d0ab9be:
 
     # noam taquin "Des bandages, de l'antiseptique, des médicaments... Tu pars en expédition ou tu vas simplement marcher dans les couloirs ?"
-    noam taquin ""
+    noam taquin "Bandages, antiseptic, medicine... Are you going on an expedition or just walking down the hall?"
 
 # game/scenario/temps_libres.rpy:1810
 translate english sael_link_1_89b149db:
 
     # sael neutre "Je vais marcher dehors. Un accident ne devient pas moins grave sous prétexte que la promenade devait être courte."
-    sael neutre ""
+    sael neutre "I'm going for a walk. An accident doesn't get any less serious because you weren't going far."
 
 # game/scenario/temps_libres.rpy:1811
 translate english sael_link_1_a448adbd:
 
     # noam reflexion "On ne peut même pas quitter le Conclave. Il suffirait de revenir ici en cas de problème."
-    noam reflexion ""
+    noam reflexion "We can't even leave the Conclave. If something happened, we could come back here."
 
 # game/scenario/temps_libres.rpy:1812
 translate english sael_link_1_478817c0:
 
     # sael desaccord "Si quelqu'un se blesse loin d'ici, il faudra le soigner sur place."
-    sael desaccord ""
+    sael desaccord "If somebody gets hurt far from here, they'll need help where they are."
 
 # game/scenario/temps_libres.rpy:1813
 translate english sael_link_1_0ebe9fe0:
 
     # noam sourire "Tu as vraiment prévu toutes les catastrophes possibles avant même d'avoir quitté la pièce."
-    noam sourire ""
+    noam sourire "You've planned for every disaster before you've even left the room."
 
 # game/scenario/temps_libres.rpy:1814
 translate english sael_link_1_ab8d047b:
 
     # sael raison "Non. Seulement les plus probables. Prévoir toutes les autres rendrait cette trousse trop lourde pour être utile."
-    sael raison ""
+    sael raison "No. Just the likely ones. Any more and the kit would be too heavy to be useful."
 
 # game/scenario/temps_libres.rpy:1816
 translate english sael_link_1_73890b41:
 
     # "Sael retire un appareil électronique de la trousse et le replace sur une étagère."
-    ""
+    "Sael takes an electronic device out of the kit and puts it back on the shelf."
 
 # game/scenario/temps_libres.rpy:1817
 translate english sael_link_1_cb1b3188:
 
     # noam surpris "Tu ne prends pas ce scanner ? Il peut détecter une fracture bien plus vite que toi."
-    noam surpris ""
+    noam surpris "You're not taking the scanner? It'll spot a fracture faster than you can."
 
 # game/scenario/temps_libres.rpy:1818
 translate english sael_link_1_01d74a24:
 
     # sael mefiant "Il faut le recharger, et il peut casser. Une attelle, non."
-    sael mefiant ""
+    sael mefiant "It needs charging, and it can break. A splint doesn't have that problem."
 
 # game/scenario/temps_libres.rpy:1819
 translate english sael_link_1_e10a6182:
 
     # noam taquin "Pour quelqu'un qui se méfie du progrès, tu emportes quand même beaucoup de médicaments fabriqués par des machines."
-    noam taquin ""
+    noam taquin "For someone who doesn't trust progress, you're taking a lot of medicine made by machines."
 
 # game/scenario/temps_libres.rpy:1820
 translate english sael_link_1_2e83ceea:
 
     # sael neutre "J'ai rien contre les outils utiles. J'ai un problème avec ceux dont on ne sait plus se passer."
-    sael neutre ""
+    sael neutre "I don't mind a useful tool. I mind not knowing what to do without it."
 
 # game/scenario/temps_libres.rpy:1822
 translate english sael_link_1_e4835d65:
 
     # "En refermant une poche, elle laisse apparaître une petite fiole sombre."
-    ""
+    "As she closes a pocket, I catch sight of a small dark vial."
 
 # game/scenario/temps_libres.rpy:1823
 translate english sael_link_1_c8402086:
 
     # noam inquiet "Attends... Ce symbole sur la fiole, c'est bien celui qu'on utilise pour identifier un poison ?"
-    noam inquiet ""
+    noam inquiet "Wait... Isn't that the symbol for poison?"
 
 # game/scenario/temps_libres.rpy:1824
 translate english sael_link_1_601378bb:
 
     # sael neutre "Oui. La dose est suffisante pour arrêter un cœur rapidement et sans provoquer davantage de douleur."
-    sael neutre ""
+    sael neutre "Yes. It's not meant for first aid."
 
 # game/scenario/temps_libres.rpy:1825
 translate english sael_link_1_1615e534:
 
     # noam desaccord "Je croyais que le but d'une trousse de secours était précisément d'empêcher les gens de mourir."
-    noam desaccord ""
+    noam desaccord "I thought the whole point of a first-aid kit was to keep people from dying."
 
 # game/scenario/temps_libres.rpy:1826
 translate english sael_link_1_de6824a1:
 
     # sael culpabilite "Certains remèdes échouent. Certaines souffrances ne peuvent plus être arrêtées autrement."
-    sael culpabilite ""
+    sael culpabilite "Sometimes treatment fails. Sometimes there's no other way to end someone's suffering."
 
 # game/scenario/temps_libres.rpy:1827
 translate english sael_link_1_4e05ef19:
 
     # noam inquiet "Et tu serais réellement capable de décider que quelqu'un a atteint ce point-là ?"
-    noam inquiet ""
+    noam inquiet "And you could really decide somebody had reached that point?"
 
 # game/scenario/temps_libres.rpy:1828
 translate english sael_link_1_0155cb12:
 
     # sael reflechit "Je l'ai déjà décidé autrefois. J'espère ne jamais avoir à le refaire."
-    sael reflechit ""
+    sael reflechit "I've had to before. I hope I never have to again."
 
 # game/scenario/temps_libres.rpy:1829
 translate english sael_link_1_a3abafdb:
 
     # noam triste "Tu aurais pu laisser cette fiole ici, si tu espères vraiment ne pas avoir à t'en servir."
-    noam triste ""
+    noam triste "If you really don't want to use it, you could leave it here."
 
 # game/scenario/temps_libres.rpy:1830
 translate english sael_link_1_d83af9d0:
 
     # sael determine "Espérer ne protège personne. Être prête peut encore le faire."
-    sael determine ""
+    sael determine "Hoping doesn't protect anyone. Being ready still might."
 
 # game/scenario/temps_libres.rpy:1835
 translate english sael_link_1_f61c40e6:
 
     # noam neutre "Je comprends pourquoi tu gardes cette fiole."
-    noam neutre ""
+    noam neutre "I get why you keep that vial."
 
 # game/scenario/temps_libres.rpy:1836
 translate english sael_link_1_f605b714:
 
     # sael neutre "Bien. Alors ne me demande pas de la jeter."
-    sael neutre ""
+    sael neutre "Good. Then don't ask me to throw it out."
 
 # game/scenario/temps_libres.rpy:1840
 translate english sael_link_1_6dc2c92f:
 
     # noam reflexion "Je préférerais qu'on trouve une autre solution."
-    noam reflexion ""
+    noam reflexion "I'd rather we found another way."
 
 # game/scenario/temps_libres.rpy:1841
 translate english sael_link_1_dbf20e49:
 
     # sael reflechit "Moi aussi. Mais on ne choisit pas toujours."
-    sael reflechit ""
+    sael reflechit "So would I. But we don't always get to choose."
 
 # game/scenario/temps_libres.rpy:1854
 translate english sael_link_2_f4269b91:
 
     # "Dans la salle d'observation, Sael fixe la console tandis que les lumières changent de couleur au-dessus d'elle."
-    ""
+    "In the Observation Room, Sael stares at the console while the lights above her change color."
 
 # game/scenario/temps_libres.rpy:1860
 translate english sael_link_2_fc78b928:
 
     # noam taquin "Je ne savais pas que tu appréciais les éclairages violets. Ça donne un côté étonnamment chaleureux à la pièce."
-    noam taquin ""
+    noam taquin "Didn't know you liked purple lights. Makes the room look surprisingly cozy."
 
 # game/scenario/temps_libres.rpy:1861
 translate english sael_link_2_2d712874:
 
     # sael desaccord "Je cherche à tout éteindre. Cette machine semble avoir décidé de me proposer toutes les autres possibilités avant."
-    sael desaccord ""
+    sael desaccord "I'm trying to turn everything off. This machine is giving me every other option first."
 
 # game/scenario/temps_libres.rpy:1862
 translate english sael_link_2_b6596fd5:
 
     # noam sourire "Le bouton est pourtant juste devant toi. Celui avec le symbole qui ressemble vaguement à une ampoule."
-    noam sourire ""
+    noam sourire "The button's right in front of you. The one that looks a bit like a light bulb."
 
 # game/scenario/temps_libres.rpy:1863
 translate english sael_link_2_b1399184:
 
     # sael mefiant "Je l'ai essayé. Il a fermé les protections extérieures et augmenté le chauffage de trois degrés."
-    sael mefiant ""
+    sael mefiant "I tried it. It shut the outer shades and turned the heat up three degrees."
 
 # game/scenario/temps_libres.rpy:1864
 translate english sael_link_2_bbaba007:
 
     # noam taquin "Donc, pour résumer, tu as réussi à supprimer les étoiles et à rendre la pièce plus confortable."
-    noam taquin ""
+    noam taquin "So you got rid of the stars and made the room more comfortable."
 
 # game/scenario/temps_libres.rpy:1865
 translate english sael_link_2_97b0a10b:
 
     # sael neutre "C'est pour cette raison que je t'ai demandé de venir. Éteins tout avant que je casse quelque chose."
-    sael neutre ""
+    sael neutre "That's why I asked you to come. Turn it all off before I break something."
 
 # game/scenario/temps_libres.rpy:1867
 translate english sael_link_2_42521547:
 
     # "J'annule ses dernières commandes, puis je coupe l'éclairage. La pièce plonge aussitôt dans l'obscurité."
-    ""
+    "I undo her last few changes and switch the lights off. The room goes dark."
 
 # game/scenario/temps_libres.rpy:1868
 translate english sael_link_2_ce5ca69f:
 
     # noam surpris "Je ne pensais pas qu'on pouvait voir autant d'étoiles depuis la station. Certaines étaient complètement invisibles avant."
-    noam surpris ""
+    noam surpris "I didn't know you could see this many stars from the station. Some of those weren't visible at all a second ago."
 
 # game/scenario/temps_libres.rpy:1869
 translate english sael_link_2_4e989c90:
 
     # sael joie "Avec toutes ces lumières, on ne voit même plus les étoiles. Je préfère quand elles sont éteintes."
-    sael joie ""
+    sael joie "With all the lights on, you can hardly see the stars. I prefer it this way."
 
 # game/scenario/temps_libres.rpy:1870
 translate english sael_link_2_ef7d7b57:
 
     # noam reflexion "Elles nous évitent aussi de trébucher, de geler et de chercher nos affaires pendant une heure."
-    noam reflexion ""
+    noam reflexion "They also stop us tripping, freezing, and spending an hour looking for our stuff."
 
 # game/scenario/temps_libres.rpy:1871
 translate english sael_link_2_30e846b6:
 
     # sael raison "Je dis pas qu'il faut s'en passer. Je dis qu'il faut savoir faire sans."
-    sael raison ""
+    sael raison "I'm not saying we should get rid of them. I'm saying we should know how to do without them."
 
 # game/scenario/temps_libres.rpy:1872
 translate english sael_link_2_1cd26c60:
 
     # noam neutre "Tu penses vraiment qu'un peu de lumière peut rendre quelqu'un dépendant à ce point ?"
-    noam neutre ""
+    noam neutre "You really think a little light makes people that dependent?"
 
 # game/scenario/temps_libres.rpy:1873
 translate english sael_link_2_f7eaecbf:
 
     # sael reflechit "La lumière, le chauffage, le bruit permanent... À force de remplir chaque vide, les gens finissent par en avoir peur."
-    sael reflechit ""
+    sael reflechit "Lights, heat, noise all the time... Fill every quiet moment and people start to be afraid of it."
 
 # game/scenario/temps_libres.rpy:1874
 translate english sael_link_2_eddf508c:
 
     # noam sourire "Tu as quand même eu besoin d'une machine moderne et de mon aide pour retrouver cette fameuse nuit."
-    noam sourire ""
+    noam sourire "You still needed a modern machine and my help to get the lights off."
 
 # game/scenario/temps_libres.rpy:1875
 translate english sael_link_2_e6c45c2a:
 
     # sael taquin "J'ai eu besoin de toi pour réparer les erreurs de la machine. Ne t'accorde pas davantage de mérite."
-    sael taquin ""
+    sael taquin "I needed you to undo what the machine did. Don't give yourself more credit than that."
 
 # game/scenario/temps_libres.rpy:1876
 translate english sael_link_2_13141c89:
 
     # noam rire "Je vais quand même retenir que Sael m'a demandé de l'aide. L'événement mérite probablement d'être archivé."
-    noam rire ""
+    noam rire "I'm still going to remember that Sael asked me for help. We should probably put it in the Archive."
 
 # game/scenario/temps_libres.rpy:1877
 translate english sael_link_2_47267441:
 
     # sael sourire "Profite plutôt du silence avant que je décide de te laisser retrouver la sortie dans le noir."
-    sael sourire ""
+    sael sourire "Enjoy the quiet before I make you find the door in the dark."
 
 # game/scenario/temps_libres.rpy:1879
 translate english sael_link_2_633ac524:
 
     # "Nous restons quelque temps face aux étoiles. Avant de partir, Sael réactive finalement une lumière très faible."
-    ""
+    "We watch the stars for a while. Before we leave, Sael turns a very dim light back on."
 
 # game/scenario/temps_libres.rpy:1880
 translate english sael_link_2_be5f97fd:
 
     # noam taquin "Tu abandonnes déjà ton grand principe sur la nécessité de savoir marcher dans l'obscurité ?"
-    noam taquin ""
+    noam taquin "Giving up on your principles already? I thought we all needed to learn to walk in the dark."
 
 # game/scenario/temps_libres.rpy:1881
 translate english sael_link_2_3ca87e98:
 
     # sael neutre "Iris vient souvent ici. Je préfère éviter qu'elle se casse le nez contre une chaise."
-    sael neutre ""
+    sael neutre "Iris comes here a lot. I'd rather she didn't break her nose on a chair."
 
 # game/scenario/temps_libres.rpy:1886
 translate english sael_link_2_5dcdd73a:
 
     # noam neutre "Je peux t'aider à remettre les chaises."
-    noam neutre ""
+    noam neutre "I can help you put the chairs back."
 
 # game/scenario/temps_libres.rpy:1887
 translate english sael_link_2_1562900a:
 
     # sael sourire "Fais ça. Et regarde où tu mets les pieds."
-    sael sourire ""
+    sael sourire "Do that. Watch where you step."
 
 # game/scenario/temps_libres.rpy:1891
 translate english sael_link_2_4eedd912:
 
     # noam reflexion "Tu vérifies toujours tout comme ça ?"
-    noam reflexion ""
+    noam reflexion "Do you always check everything like that?"
 
 # game/scenario/temps_libres.rpy:1892
 translate english sael_link_2_9cd56f16:
 
     # sael neutre "Seulement ce qui peut blesser quelqu'un."
-    sael neutre ""
+    sael neutre "Only things that could hurt somebody."
 
 # game/scenario/temps_libres.rpy:1905
 translate english sael_link_3_53833d9b:
 
     # "Avant de commencer son repas, Sael rompt un morceau de pain et le dépose seul sur une assiette vide."
-    ""
+    "Before she starts eating, Sael breaks off a piece of bread and sets it on an empty plate."
 
 # game/scenario/temps_libres.rpy:1911
 translate english sael_link_3_3b85b103:
 
     # noam reflexion "Si tu n'en veux pas, je peux le prendre. J'ai terminé le mien beaucoup plus vite que prévu."
-    noam reflexion ""
+    noam reflexion "If you don't want that, I'll have it. I finished mine faster than I thought I would."
 
 # game/scenario/temps_libres.rpy:1912
 translate english sael_link_3_e7a02181:
 
     # sael mefiant "N'y touche pas. Ce morceau n'est pas destiné à quelqu'un qui peut encore se servir lui-même."
-    sael mefiant ""
+    sael mefiant "Don't touch it. It isn't for anyone who can still serve themselves."
 
 # game/scenario/temps_libres.rpy:1913
 translate english sael_link_3_45a104b0:
 
     # noam surpris "D'accord... Je pensais seulement que tu avais décidé de ne pas finir ton repas."
-    noam surpris ""
+    noam surpris "Okay... I just thought you weren't finishing your meal."
 
 # game/scenario/temps_libres.rpy:1914
 translate english sael_link_3_0f8679fb:
 
     # sael neutre "C'est une offrande. Chez moi, le premier morceau revenait à la terre et aux morts de la famille."
-    sael neutre ""
+    sael neutre "It's an offering. Back home, the first piece went to the land and to our dead."
 
 # game/scenario/temps_libres.rpy:1915
 translate english sael_link_3_5ac82ba5:
 
     # noam taquin "On est dans l'espace, Sael. Tu vas pas pouvoir le poser par terre."
-    noam taquin ""
+    noam taquin "We're in space, Sael. You can't exactly put it on the ground."
 
 # game/scenario/temps_libres.rpy:1916
 translate english sael_link_3_d3e90b3c:
 
     # sael sourire "La terre sait attendre. Elle le fait depuis bien plus longtemps que nous."
-    sael sourire ""
+    sael sourire "The land can wait. It's been waiting a lot longer than we have."
 
 # game/scenario/temps_libres.rpy:1917
 translate english sael_link_3_6ae62c05:
 
     # noam reflexion "Et tu crois vraiment que les morts peuvent recevoir ce que tu poses dans cette assiette ?"
-    noam reflexion ""
+    noam reflexion "Do you really think the dead can take what you leave on that plate?"
 
 # game/scenario/temps_libres.rpy:1918
 translate english sael_link_3_5d27f0ce:
 
     # sael raison "Ce qu'ils reçoivent n'a aucune importance. Ce geste sert surtout à rappeler quelque chose aux vivants."
-    sael raison ""
+    sael raison "What they get doesn't matter. It's a reminder for the living."
 
 # game/scenario/temps_libres.rpy:1919
 translate english sael_link_3_6dac2fbc:
 
     # noam neutre "Que c'est pas bien de prendre le pain des autres ?"
-    noam neutre ""
+    noam neutre "Not to take somebody else's bread?"
 
 # game/scenario/temps_libres.rpy:1920
 translate english sael_link_3_af47cc0e:
 
     # sael desaccord "Que nous mangeons encore parce que d'autres ne le peuvent plus. Ce n'est pas un privilège à oublier."
-    sael desaccord ""
+    sael desaccord "That we're still here to eat and they're not. Don't take that for granted."
 
 # game/scenario/temps_libres.rpy:1922
 translate english sael_link_3_0fd1b6d3:
 
     # "Sael observe le morceau de pain quelques secondes avant de reprendre."
-    ""
+    "Sael looks at the bread for a few seconds before she goes on."
 
 # game/scenario/temps_libres.rpy:1923
 translate english sael_link_3_269cbe58:
 
     # sael triste "Depuis l'arrivée de Kami, j'en laisse aussi pour les exécutés et les disparus qui n'ont jamais reçu de tombe."
-    sael triste ""
+    sael triste "Since Kami came, I leave some for the people she executed, and the missing ones who never got a grave."
 
 # game/scenario/temps_libres.rpy:1924
 translate english sael_link_3_ecb0c979:
 
     # noam inquiet "Tu connais beaucoup de personnes qui ont disparu de cette manière à Limen ?"
-    noam inquiet ""
+    noam inquiet "Did you know a lot of people who disappeared like that in Limen?"
 
 # game/scenario/temps_libres.rpy:1925
 translate english sael_link_3_bc09d393:
 
     # sael culpabilite "Assez pour que l'assiette ne puisse pas toutes les représenter. Un seul morceau doit donc suffire."
-    sael culpabilite ""
+    sael culpabilite "Too many for one plate. One piece will have to do."
 
 # game/scenario/temps_libres.rpy:1927
 translate english sael_link_3_5a26c39b:
 
     # goumi vide "Votre repas semble terminé. Je vais débarrasser cette assiette afin de libérer la place."
-    goumi vide ""
+    goumi vide "You appear to have finished your meal. I will clear this plate to make room."
 
 # game/scenario/temps_libres.rpy:1928
 translate english sael_link_3_760a5185:
 
     # sael determine "Non. Cette assiette reste ici jusqu'à la fin du repas, même si personne ne touche à son contenu."
-    sael determine ""
+    sael determine "No. This plate stays until we're done, whether anyone touches it or not."
 
 # game/scenario/temps_libres.rpy:1929
 translate english sael_link_3_c5aa777f:
 
     # goumi vide "Cette instruction entraîne la conservation volontaire d'un reste alimentaire. Dois-je l'enregistrer comme une exception ?"
-    goumi vide ""
+    goumi vide "This will leave food uneaten on purpose. Shall I log it as an exception?"
 
 # game/scenario/temps_libres.rpy:1930
 translate english sael_link_3_42391b91:
 
     # noam sourire "Oui, Goumi. Et ajoute aussi celui-ci à l'exception."
-    noam sourire ""
+    noam sourire "Yes, Goumi. And this one's an exception too."
 
 # game/scenario/temps_libres.rpy:1932
 translate english sael_link_3_c0346d6f:
 
     # "Je détache un morceau de mon pain et le pose à côté de celui de Sael."
-    ""
+    "I tear off a piece of my bread and put it next to Sael's."
 
 # game/scenario/temps_libres.rpy:1933
 translate english sael_link_3_ce1883e8:
 
     # sael surpris "Tu n'es pas obligé de suivre un rite qui n'appartient ni à ta famille ni à ton district."
-    sael surpris ""
+    sael surpris "You don't have to follow a custom that isn't from your family or your district."
 
 # game/scenario/temps_libres.rpy:1934
 translate english sael_link_3_4b06778a:
 
     # noam triste "Je sais. Mais les gens dont tu parles n'appartenaient pas seulement à Limen."
-    noam triste ""
+    noam triste "I know. But the people you're talking about weren't all from Limen."
 
 # game/scenario/temps_libres.rpy:1935
 translate english sael_link_3_83200fda:
 
     # sael reflechit "Non... Kami s'est chargée de donner les mêmes morts à tous les districts."
-    sael reflechit ""
+    sael reflechit "No... Kami made sure every district had people to mourn."
 
 # game/scenario/temps_libres.rpy:1936
 translate english sael_link_3_5aa7f887:
 
     # noam neutre "Alors je laisse le mien aussi."
-    noam neutre ""
+    noam neutre "Then I'll leave mine too."
 
 # game/scenario/temps_libres.rpy:1937
 translate english sael_link_3_88e8f635:
 
     # sael sourire "Mange le reste avant qu'il refroidisse. Les morts n'ont pas besoin que tu les rejoignes affamé."
-    sael sourire ""
+    sael sourire "Eat the rest before it gets cold. The dead don't need you joining them hungry."
 
 # game/scenario/temps_libres.rpy:1942
 translate english sael_link_3_b8059b6c:
 
     # noam neutre "Je vais laisser ce morceau avec les tiens."
-    noam neutre ""
+    noam neutre "I'll leave this piece with yours."
 
 # game/scenario/temps_libres.rpy:1943
 translate english sael_link_3_4fc3029e:
 
     # sael sourire "Alors laisse-le jusqu'à la fin du repas."
-    sael sourire ""
+    sael sourire "Then leave it till we're done eating."
 
 # game/scenario/temps_libres.rpy:1947
 translate english sael_link_3_30cef6c8:
 
     # noam reflexion "C'est pas une tradition de chez moi, mais je comprends."
-    noam reflexion ""
+    noam reflexion "It's not a tradition where I'm from, but I understand."
 
 # game/scenario/temps_libres.rpy:1948
 translate english sael_link_3_2e1f638d:
 
     # sael neutre "C'est tout ce que je demande."
-    sael neutre ""
+    sael neutre "That's all I ask."
 
 # game/scenario/temps_libres.rpy:1952
 translate english sael_link_3_cf8423f9:
 
     # noam reflexion "J'y crois pas vraiment, mais je vois pourquoi tu le fais."
-    noam reflexion ""
+    noam reflexion "I don't really believe in it, but I get why you do it."
 
 # game/scenario/temps_libres.rpy:1953
 translate english sael_link_3_3096fb11:
 
     # sael surpris "...C'est plus que ce que j'attendais de toi."
-    sael surpris ""
+    sael surpris "...That's more than I expected from you."
 
 translate english strings:
 
@@ -7378,105 +7378,105 @@ translate english strings:
 
     # game/scenario/temps_libres.rpy:1294
     old "Je prends le sac, mais tu me dois une revanche."
-    new ""
+    new "I'll take the bag, but you owe me a rematch."
 
     # game/scenario/temps_libres.rpy:1294
     old "Tu peux pas t'empêcher de réparer des trucs, hein ?"
-    new ""
+    new "You can't help fixing things, can you?"
 
     # game/scenario/temps_libres.rpy:1356
     old "Tu t'en es bien sorti, arrête de râler."
-    new ""
+    new "You did fine. Quit complaining."
 
     # game/scenario/temps_libres.rpy:1356
     old "La prochaine fois, on vérifie avant de démarrer."
-    new ""
+    new "Next time, we check before we start."
 
     # game/scenario/temps_libres.rpy:1418
     old "Je te passe les outils si tu veux."
-    new ""
+    new "I can hand you the tools if you want."
 
     # game/scenario/temps_libres.rpy:1418
     old "Et si tu laissais quelqu'un d'autre réparer ?"
-    new ""
+    new "What if you let somebody else fix it?"
 
     # game/scenario/temps_libres.rpy:1481
     old "On remet ça, mais sans gage débile."
-    new ""
+    new "Let's go again, but no stupid forfeit."
 
     # game/scenario/temps_libres.rpy:1481
     old "Tu proposes quoi comme gage, cette fois ?"
-    new ""
+    new "What are the stakes this time?"
 
     # game/scenario/temps_libres.rpy:1536
     old "Arrête. Ça se voit que ça te touche."
-    new ""
+    new "Come on. I can tell it got to you."
 
     # game/scenario/temps_libres.rpy:1536
     old "D'accord, je te laisse tranquille."
-    new ""
+    new "Okay. I'll leave you alone."
 
     # game/scenario/temps_libres.rpy:1597
     old "Je peux rester sans poser de questions."
-    new ""
+    new "I can stay without asking questions."
 
     # game/scenario/temps_libres.rpy:1597
     old "Tu sais que t'as le droit de dire ce que tu penses ?"
-    new ""
+    new "You know you can say what you think, right?"
 
     # game/scenario/temps_libres.rpy:1597
     old "Dès que ça te touche, tu fais une blague."
-    new ""
+    new "The second something gets to you, you make a joke."
 
     # game/scenario/temps_libres.rpy:1660
     old "Je surveille l'entrée, repose-toi."
-    new ""
+    new "I'll watch the door. Get some rest."
 
     # game/scenario/temps_libres.rpy:1660
     old "Si tu me fais pas confiance, viens vérifier toi-même."
-    new ""
+    new "If you don't trust me, come see for yourself."
 
     # game/scenario/temps_libres.rpy:1723
     old "Attends, je vais essayer autrement."
-    new ""
+    new "Hang on. I'll try it a different way."
 
     # game/scenario/temps_libres.rpy:1723
     old "Laisse-moi le temps de comprendre."
-    new ""
+    new "Give me a second to figure it out."
 
     # game/scenario/temps_libres.rpy:1780
     old "Tu peux aussi les laisser décider, de temps en temps."
-    new ""
+    new "You can let them decide sometimes, too."
 
     # game/scenario/temps_libres.rpy:1780
     old "Et qui te protège, toi ?"
-    new ""
+    new "And who's looking out for you?"
 
     # game/scenario/temps_libres.rpy:1833
     old "Je comprends pourquoi tu gardes cette fiole."
-    new ""
+    new "I get why you keep that vial."
 
     # game/scenario/temps_libres.rpy:1833
     old "Je préférerais qu'on trouve une autre solution."
-    new ""
+    new "I'd rather we found another way."
 
     # game/scenario/temps_libres.rpy:1884
     old "Je peux t'aider à remettre les chaises."
-    new ""
+    new "I can help you put the chairs back."
 
     # game/scenario/temps_libres.rpy:1884
     old "Tu vérifies toujours tout comme ça ?"
-    new ""
+    new "Do you always check everything like that?"
 
     # game/scenario/temps_libres.rpy:1940
     old "Je vais laisser ce morceau avec les tiens."
-    new ""
+    new "I'll leave this song with yours."
 
     # game/scenario/temps_libres.rpy:1940
     old "C'est pas une tradition de chez moi, mais je comprends."
-    new ""
+    new "It's not a tradition where I'm from, but I understand."
 
     # game/scenario/temps_libres.rpy:1940
     old "J'y crois pas vraiment, mais je vois pourquoi tu le fais."
-    new ""
+    new "I don't really believe in it, but I get why you do it."
 
