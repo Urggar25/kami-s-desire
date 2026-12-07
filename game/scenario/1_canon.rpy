@@ -532,11 +532,11 @@ label _1_CANON:
 
     $ wide_shot(t=0.30)
     noam "Bon, attendez ! On est tous dans le même bateau, non ? Se gueuler dessus ne nous aidera pas à sortir."
-    mara taquin "Le même bateau ? J'espère que t'as pas le permis."
-    ryn colere "On n'est PAS sur un bateau !"
+
+
     show screen day1_group_glance("lysa", "blase")
-    lysa blase "Merci, capitaine. On avait un doute."
-    noam inquiet "C'était une expression..."
+
+
     think "J'aurais dû me taire. Ça aurait au moins fait un argument de moins."
 
     think "Je cherche les caméras. Elles sont propres, discrètes, partout. Enfin quelque chose de familier."
@@ -699,7 +699,7 @@ label _1_CHOICE_DEATH:
 
     if _day1_asphyxia_deaths <= 1:
         "Je mets mes mains à mon cou, il est légèrement douloureux."
-        think "Quel est ce sentiment ? Qu'est-ce que je faisais déjà ?"
+        think "Qu'est-ce qui m'arrive ? Qu'est-ce que je faisais, déjà ?"
         think "Ah oui, on hésitait sur la marche à suivre..."
     elif _day1_asphyxia_deaths == 2:
         "Je prends une grande inspiration sans trop savoir pourquoi."
@@ -805,7 +805,7 @@ label _1_CHOICE:
                 think "Ma gorge me brûle encore. Exactement comme avant."
                 think "Merde, pas encore... Pourquoi je connais cette sensation ?"
             else:
-                think "Ma gorge reconnaît la brûlure."
+                think "Ça brûle au même endroit."
                 think "Non... Je sais ce qui va arriver."
 
             think "Put...a..."
@@ -2392,7 +2392,7 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     $ bc_show("lysa", "blase", px=-80, py=-45, pz=0.85)
     lysa blase "Ou de savoir qui préfère se taire."
     $ bc_hide()
-    think "La phrase de Lysa reste suspendue. Pour la première fois, je pense aux abstentions autrement."
+    think "S'abstenir... Ça peut aussi vouloir dire qu'on veut pas se mouiller."
     kami "Et même un amendement refusé peut avoir des conséquences. Moi, je l'appliquerai à la lettre."
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     kami "Il vous reste trente-et-une minutes. Au travail !"
@@ -2704,7 +2704,7 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
 
     noam sourire "Ouais, me poser un coup me fera du bien. Cette journée était stressante..."
 
-    think "Julian se laisse tomber dans un fauteuil avec juste assez de bruit pour rester au centre de la scène."
+    think "Julian se laisse tomber dans le fauteuil. Les autres se tournent vers lui."
 
     julian detendu "Trois versions ! Et maintenant j'ai même plus le droit d'y toucher."
     mara taquin "Trois versions du même discours sur toi-même ?"

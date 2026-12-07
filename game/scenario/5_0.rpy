@@ -462,7 +462,7 @@ label _5_0_REVEIL_CHAMBRE:
     noam "Je te préviens immédiatement. Priorité absolue."
     elen "Tu te moques, mais je note."
     "Elle s'éloigne déjà vers la porte suivante."
-    think "À peine réveillé, et j'ai participé à une opération de contrebande culinaire."
+    think "Huit heures. Elle est déjà en train de frapper à la porte d'à côté."
 
     play sound sfx_announce
     pause 0.4

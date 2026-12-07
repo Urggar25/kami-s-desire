@@ -474,7 +474,7 @@ label _3_OPT_KAEL_DIAL:
 label _3_OPT_JULIAN_DIAL:
     scene expression Image(corridor_background("cafeteria")) at adaptive_fullscreen with dissolve
     $ day3_cafeteria_route_julian_seen = True
-    think "Julian donne de petites tapes au distributeur. Il négocie manifestement avec une machine qui n'a aucunement l'intention de le respecter."
+    think "Julian tapote le distributeur. Il croit vraiment que ça va l'aider ?"
 
     $ showGroup([
         ("noam", "neutre", 0.30),
@@ -535,7 +535,7 @@ label _3_CAFETERIA_ARRIVE:
     scene bg_cg013 at adaptive_fullscreen, day3_polish_cg_reveal with Dissolve(.3)
     $ unlock_gallery_image("bg_cg013")
 
-    think "Elen a créé une chose qui ressemble à des pâtes prises en otage par des noix. Iris fixe le bol comme si elle évaluait sa dangerosité."
+    think "Il y a des noix partout dans le bol d'Elen. Iris penche la tête pour essayer de voir ce qu'il y a dessous."
 
     pause 0.3
 
@@ -567,7 +567,7 @@ label _3_CAFETERIA_ARRIVE:
 
     iris "Je le serai quand tu auras fini de mâcher."
 
-    think "Mon petit-déjeuner se compose de pain et de jus. Rien qui nécessite un comité d'éthique."
+    think "Je prends du pain et du jus. J'ai pas envie de goûter le reste."
 
     scene bg_cg013_1 at adaptive_fullscreen, day3_polish_cg_in with Dissolve(.22)
     think "Elen me regarde avec de grands yeux suppliants, puis me montre son bol."
@@ -843,7 +843,7 @@ label _3_PAUSE_CHAMBRE:
     stop music fadeout .3
     play sound sfx_knock volume .85
     with hpunch
-    think "Trois coups frappés à la porte. Fort. Visiblement, la tranquillité n'a pas voté pour moi."
+    think "Trois coups à la porte. Je venais à peine de fermer les yeux."
     pause .18
     play sound sfx_knock volume .85
     with hpunch
@@ -870,7 +870,7 @@ label _3_PAUSE_CHAMBRE:
     $ kd_direct.two_shot("noam", "nyra", duration=.40)
     noam colere "Il s'en prend à Tomas ?! Il sait très bien que Tomas va pas lui rentrer dedans !"
     nyra stress "Tomas m'a écrit. Je veux qu'on le fasse sortir, et je préfère ne pas être seule avec Julian s'il s'énerve."
-    noam determine "On y va. Avant qu'ils se mettent à voter pour savoir qui a le droit de quitter la pièce."
+    noam determine "On y va. Je veux pas qu'il reste coincé avec lui."
     nyra neutre "Noam, écoute-moi. Si tu commences à l'insulter, on va perdre du temps. Laisse Tomas sortir d'abord."
 
     $ kd_direct.end()
@@ -885,7 +885,7 @@ label _3_PAUSE_CHAMBRE:
 
     think "Nyra a déjà pris de l'avance. Je la rattrape au virage."
 
-    think "Nyra avale les couloirs. Je la suis de mon mieux, en essayant d'oublier que mes jambes n'ont pas signé pour une course-poursuite."
+    think "Nyra court déjà. J'essaie de pas me faire distancer."
 
     # Trois virages enchaînés : chaque réussite = du temps gagné, donc moins de
     # temps pour Julian d'user Tomas. Le total module l'influence sur Tomas.
@@ -1052,9 +1052,9 @@ label _3_PAUSE_CHAMBRE:
     tomas hesitation "Je veux que les choses changent, moi aussi. Mais si on supprime les rations et que les gens n'ont plus rien, ça va être de ma faute ?"
     $ kd_direct.two_shot("nyra", "tomas", duration=.40)
     nyra neutre "Tomas, je ne vais pas te demander ce que tu comptes voter. Tu n'as rien à nous promettre, même après ce qu'on vient de faire."
-    tomas inquiet "J'aurais juste voulu avoir peur tranquillement, vous voyez ? Sans que quelqu'un transforme ça en problème."
+    tomas inquiet "J'ai peur de me planter. Laissez-moi réfléchir, c'est tout."
     noam determine "Prends le temps qui reste. On se retrouvera au Conclave."
-    tomas hoche_la_tete "Ouais. Mais je vous en supplie, ne faites pas encore de moi l'enjeu de votre dispute."
+    tomas hoche_la_tete "D'accord. Mais arrêtez de vous engueuler à cause de moi."
     nyra sourire "Tu veux que je reste un peu ? Noam, je te rejoins au Conclave."
     think "Nyra reste auprès de Tomas. Je repars seul."
     think "J'ai envie de rattraper Julian pour lui dire ses quatre vérités. Après ce que Tomas vient de me dire, ce serait vraiment malin."
@@ -1077,7 +1077,7 @@ label _3_TRANSITION_CONCLAVE:
     ])
 
     think "Je repense à Tomas. Il voulait seulement qu'on lui laisse le choix."
-    think "Et moi, je voulais que le texte passe. Il va falloir vérifier que ces deux souhaits ne deviennent pas incompatibles."
+    think "Je veux toujours que le texte passe. Je vais pas aller demander à Tomas de voter pour, moi aussi."
 
     $ showGroup([
         ("lysa", "neutre", 0.25),
@@ -1160,7 +1160,7 @@ label _3_TRANSITION_CONCLAVE:
     play sound "audio/sfx_metal_open.mp3" volume .30
     pause .25
     think "Le verrou claque. Je vérifie la poignée par réflexe."
-    think "Bloquée. Un rappel discret que notre grand débat démocratique se déroule dans une cage."
+    think "Bloquée. Même si je voulais sortir, c'est trop tard."
 
 # ============================================================================
 # DÉBAT — PHASE 1 : le texte réel (Fatal Assembly)
@@ -1313,7 +1313,7 @@ label _3_DEBAT1_PHASE2:
 
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
-    mara surpris "Merveilleux. On commande du commerce et on nous livre la fin des rations. La prochaine fois, demandons des serviettes : elle supprimera l'eau."
+    mara surpris "Ah, super. On demande le commerce et elle nous vire les rations. C'est quoi le rapport, Kami ?"
 
     $ kd_queue_character_motion("noam", "shock")
     noam surpris "Attends. La suppression des bons, c'était dans la proposition d'hier ?"
@@ -1711,7 +1711,7 @@ label _3_DEBAT1_PHASE3:
 
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
-    noam inquiet "On peut discuter encore des heures. On ne saura pas tout. À un moment, il faudra choisir en acceptant cette incertitude."
+    noam inquiet "On peut discuter encore des heures. On saura pas tout. Il va quand même falloir voter."
     nyra neutre "On a assez parlé pour savoir où chacun se situe. Relisez le texte si vous en avez besoin, mais je ne veux plus entendre quelqu'un réclamer une promesse de vote."
 
     # ── CLIFFHANGER 2 : le dernier indécis, avant le vote ──
@@ -1735,8 +1735,8 @@ label _3_DEBAT1_PHASE3:
     $ kd_direct.fixed_close("kael", duration=.55)
     kael inquiet "Je…"
 
-    kael triste "Sur Orbite, une erreur peut tuer des innocents. Et je n'arrive pas à savoir si ce texte nous ouvre une porte..."
-    kael peur "...ou s'il retire simplement le dernier filet qui nous empêchait de tomber."
+    kael triste "Sur Orbite, une erreur peut tuer des gens. Si une livraison saute, qu'est-ce qu'on fait ?"
+    kael peur "J'en sais rien. C'est ça qui m'emmerde."
 
     noam inquiet "Kael, on peut te laisser une minute. Personne ne va te forcer à..."
 
@@ -1827,7 +1827,7 @@ label _3_VOTE_POUR:
     $ kd_direct.shot("wide", duration=.45, hold=0)
     noam inquiet "Julian... laisse-le. On pourra fêter ça quand on saura ce qui se passe dehors."
     julian hesitation "Vous êtes incroyables. On a gagné, et j'ai l'impression d'être le seul à avoir le droit d'être heureux."
-    mara taquin "Personne t'interdit de sourire. On te demande juste de pas écraser les pieds des autres en dansant."
+    mara taquin "T'as le droit d'être content. Arrête juste d'aller le faire chier avec ça."
     $ kd_direct.end()
 
     $ showGroup([
@@ -1844,8 +1844,8 @@ label _3_VOTE_POUR:
     $ kd_direct.end()
     think "Julian sourit aux caméras. Elen cherche quelqu'un à serrer dans ses bras. Ryn détourne le regard."
     think "Kael murmure quelque chose à Nyra. Elle ne lui répond pas."
-    think "Une victoire. Je suppose que c'est le mot."
-    think "Pourtant, personne n'a exactement l'air d'avoir gagné la même chose."
+    think "C'est passé. Pourquoi j'arrive pas à me réjouir comme Elen ?"
+
 
     $ hideGroup()
 
@@ -1866,7 +1866,7 @@ label _3_VOTE_POUR:
     scene bg_chambre at adaptive_fullscreen with dissolve
     scene bg_cg012 at adaptive_fullscreen, day3_polish_sleep with Dissolve(.55)
     think "Je tombe sur le lit. Demain, le monde sera différent."
-    think "Et si les premières mauvaises nouvelles arrivent, personne ne pourra dire que nous n'étions pas prévenus."
+    think "Et s'il y a des gens qui se retrouvent sans rien, je pourrai pas dire que j'y avais pas pensé."
 
     $ phase3_over = True
     $ vote1 = "OUI"

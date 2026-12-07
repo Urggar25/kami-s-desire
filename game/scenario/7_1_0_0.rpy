@@ -309,7 +309,7 @@ label _7_1_0_SAS_DECOUVERTE:
 
     iris reflechit "{i}Dans la chambre de qui tu veux mettre un corps à moitié congelé ?{/i}"
 
-    "Je ne dis rien. Je la regarde simplement dans le fond des yeux."
+    "Je regarde Iris sans répondre."
 
     iris colere "{i}Raaah ! Ok, je peux m'en occuper si tu veux la garder.{/i}"
     iris determine "{i}Mais il faut décider maintenant. Soit nous prévenons Kami, soit nous la cachons.{/i}"
@@ -774,7 +774,7 @@ label _7_1_0_QTE_ECHEC(qte_index=1):
         pause 1.0
         noam inquiet "Ça va. Je l'ai encore. Avance."
         pause 1.0
-        think "Nous retrouvons notre équilibre, beaucoup moins vite que le compteur ne descend."
+        think "On se remet debout. Le compteur a encore baissé."
     else:
         think "Le chariot bloque mal le passage et revient dans nos jambes."
         pause 1.0
@@ -876,7 +876,7 @@ label _7_1_0_APRES_MIDI:
 
     pause 0.5
 
-    think "Je force mes épaules à se détendre. Agir normalement est beaucoup plus difficile quand on essaie de le faire consciemment."
+    think "Je baisse les épaules. Je me rends compte que je tiens toujours ma fourchette sans manger."
 
     $ hideGroup()
 

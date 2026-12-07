@@ -343,7 +343,7 @@ label _5_1_KAEL_NYRA:
 
     think "Cent quarante personnes vivent dans ce module. Et parmi elles, Léa, sa petite sœur de six ans."
 
-    think "Pas étonnant qu'il culpabilise... Nous sommes enfermés ici à décider du monde pendant que nos proches continuent d'en subir les règles."
+    think "Il n'arrête pas de relire l'alerte. Si c'était Juliette, je crois que je ferais pareil."
 
     $ unlock_codex_page("complexe_c")
 
@@ -417,13 +417,13 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
 
     ryn blase "Et ton modèle, il a mangé ce matin ?"
 
-    tomas hesitation "Je... C'est une image ou une vraie question ?"
 
-    ryn blase "Les deux."
 
-    tomas hesitation "Alors... non. Enfin, un modèle ne mange pas."
 
-    ryn blase "Voilà. Sauf que les gens, eux, ont besoin de manger aujourd'hui."
+
+
+
+    ryn blase "Moi, je te parle de gens qui ont besoin de manger aujourd'hui."
 
     kael triste "Ryn."
 
@@ -552,7 +552,7 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
     iris taquin "Et pour embrasser qui d'abord ?"
 
     lysa blase "Aucune préférence ? Dommage."
-    lysa taquin "Pour information, Noam embrasse mieux qu'il ne répond aux questions. Ce n'est pas très difficile, cela dit."
+    lysa taquin "Moi, je me plains pas. Lui, par contre, il a pas dit grand-chose depuis."
 
     noam taquin "Je vais..."
     noam taquin "Très loin."
@@ -653,14 +653,14 @@ label _5_1_INFIRMERIE_KAEL:
     kael triste "Je n'ai rien trouvé de mieux."
 
     $ kd_direct.two_shot("mara", "kael", duration=.3)
-    mara stress "Le mur, par contre, tu l'as trouvé sans difficulté."
+
 
     noam inquiet "Un mur ?"
 
     mara taquin "Monsieur a frappé dans un mur. Plusieurs fois, parce qu'une seule ne suffisait visiblement pas."
     mara agace "Le mur n'a rien. Sa main, par contre..."
 
-    kael triste "Je te remercie pour cette synthèse."
+
 
     mara agace "J'essaie surtout de l'empêcher de foutre du sang partout. Et accessoirement de sauver sa main."
 
@@ -804,7 +804,7 @@ label _5_1_INFIRMERIE_KAEL:
 
     kael triste "Oui."
 
-    kael triste "Si je reste dans ma chambre, je passerai la nuit à recalculer l'impossible."
+    kael triste "Si je reste dans ma chambre, je vais relire l'alerte toute la nuit."
     kael triste "Je préfère être là."
 
     think "Nyra n'insiste pas. Elle voulait lui rappeler qu'il avait le choix, pas décider à sa place."
@@ -1152,9 +1152,9 @@ label _5_1_FIN_JOURNEE:
 
     think "À vrai dire, son rejet est presque certain."
 
-    think "Mais empêcher quelqu'un de voter ne rendrait pas le résultat plus juste. Cela permettrait seulement d'obtenir celui que je veux."
+    think "Je veux qu'elle change d'avis."
 
-    think "À quoi servirait de défendre la liberté de circulation si je commence par retirer sa voix à quelqu'un ?"
+    think "Je veux pas qu'elle rate le vote juste parce que son non me gêne."
 
     think "Je me déshabille et m'allonge."
 
@@ -1164,7 +1164,7 @@ label _5_1_FIN_JOURNEE:
 
     think "Dans le noir, j'entends seulement le bourdonnement de la station à travers les murs."
 
-    think "Léa a six ans et elle sait enfiler un scaphandre en trente secondes. C'est le genre de chose que notre monde apprend à ses enfants."
+    think "Je repense à Léa. Six ans, et elle sait déjà mettre un scaphandre en trente secondes."
 
     think "Je retourne le problème dans tous les sens, mais aucune réponse ne me paraît vraiment acceptable."
 

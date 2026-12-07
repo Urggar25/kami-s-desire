@@ -105,15 +105,15 @@ label _6_1_0_CAFETERIA:
 
     iris taquin "Tu viens officiellement de vendre tes convictions pour un gâteau au chocolat."
 
-    elen content "Je ne les ai pas vendues. Je les ai échangées contre quelque chose de meilleur. C'est très différent."
+    elen content "Et si tu veux, je te laisse même pas ma part."
 
-    julian sourire "La libre circulation des marchandises trouve déjà sa première grande défenseuse."
 
-    elen joie "Exactement ! Et demain je défendrai le café. Et après-demain les épices. Je suis très engagée politiquement."
 
-    mara taquin "Une vision solide. On sent les années de réflexion."
 
-    elen taquin "Moque-toi. Tu viendras pleurer quand Goumi refusera de te donner une deuxième part."
+
+
+
+
 
     pause 0.5
 
@@ -131,7 +131,7 @@ label _6_1_0_CAFETERIA:
     pause 0.5
 
     think "Personne n'ajoute que cette capsule traversera plusieurs frontières sans avoir à demander la permission."
-    think "Personne ne demande pourquoi une caisse de cacao dispose d'une liberté que des millions de personnes n'ont pas."
+
 
     elias ecoute "Ça va nous changer des mêmes plats tous les jours. C'est déjà pas mal."
 
@@ -257,9 +257,9 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
 
     sael raison "Si je vise le centre et que je manque, je perds tout. Si je vise une zone plus large, je garde des points."
 
-    julian sourire "Je ne sais pas si elle parle encore des fléchettes."
 
-    lysa blase "Elle ne parle plus des fléchettes depuis le début."
+
+
 
     pause 0.4
 
@@ -274,7 +274,7 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
 
     pause 0.6
 
-    think "Personne ne répond. La phrase pourrait ouvrir la discussion que nous évitons depuis ce matin."
+
     think "Elias récupère les fléchettes sans insister."
 
     $ kd_direct.unlock()
@@ -430,7 +430,7 @@ label _6_1_0_RYN_SAEL:
     sael mefiant "C'est une menace ?"
 
     ryn determine "Appelle ça comme tu veux. Si tu détruis cette chance, tout Limen saura qui l'a fait."
-    ryn colere "Je dirai ton nom. Je dirai que t'as regardé la porte s'ouvrir et que tu l'as refermée sur eux."
+    ryn colere "Je dirai ton nom. Je leur dirai que c'est toi qui as voté contre."
 
     sael determine "Dis-le."
 
@@ -566,7 +566,7 @@ label _6_1_0_RYN_SAEL:
 
     iris colere "Qu'est-ce qui s'est passé ?"
 
-    lysa inquiet "Son visage répond déjà en partie à la question."
+    lysa inquiet "Iris, regarde sa lèvre."
 
     elias colere "Ryn. Dis-moi que c'est pas toi."
 
@@ -833,14 +833,14 @@ label _6_1_0_FIN:
 
     think "Je retourne vers ma chambre. Ma lèvre me brûle et ma mâchoire lance à chacun de mes pas."
     think "Les marchandises pourront franchir les frontières. Les personnes, non."
-    think "Ryn a frappé pour ouvrir une porte. Sael l'a refermée pour empêcher Limen de se vider."
-    think "Et moi, je ne sais même plus lequel des deux avait le plus peur."
+    think "Je repense à Ryn devant la porte de Sael. Il lui a dit qu'il donnerait son nom."
+    think "Je sais pas s'il va le faire."
 
     pause 0.6
 
     $ kd_set_sensory()
     think "Demain matin, une nouvelle livraison doit atteindre le Conclave."
-    think "De la nourriture, des médicaments, du matériel. Rien qui soit censé respirer."
+    think "De la nourriture, des médicaments, du matériel."
 
     stop music fadeout 1.0
     $ kd_polish_reset()

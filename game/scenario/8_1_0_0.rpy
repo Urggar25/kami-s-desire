@@ -71,7 +71,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
     "La scène devant moi est... compliquée. La fille d’hier est réveillée, complètement réveillée même."
 
     "Elle essaie de se dégager du lit tandis qu’Iris tente tant bien que mal de la maintenir en place."
-    "Une main plaquée sur sa bouche l’empêche surtout de transformer la chambre en sirène d’alarme."
+    "Iris lui plaque une main sur la bouche."
 
     "Ses yeux se posent immédiatement sur moi et s’écarquillent."
 
@@ -122,7 +122,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
 
     "Elle essaie de planter ses pieds dans le sol, sans grand succès. Nous traversons maladroitement la chambre en silence ; je manque de trébucher sur une chaussure et Iris me lance un regard noir."
 
-    think "Oui, pardon de ne pas avoir l’habitude de déplacer clandestinement des inconnues paniquées au réveil."
+    think "Elle pourrait m'aider, au lieu de me regarder comme ça."
 
     scene bg_salle_de_bain_iris at adaptive_fullscreen with dissolve
 
@@ -158,7 +158,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
 
     "Son regard s’arrête une demi-seconde sur une bouteille de shampoing, puis sur la brosse des toilettes."
 
-    iris desaccord "Pose immédiatement cette idée dans ta tête."
+    iris desaccord "N'y pense même pas."
 
     anya_inconnue inquiet "Où je suis ?!"
 
@@ -270,7 +270,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
 
     iris desaccord "Tu comprends maintenant pourquoi on aimerait beaucoup que tu évites de hurler ?"
 
-    "Elle ne répond pas ; toute l’agressivité qui animait son visage quelques secondes plus tôt semble s’effondrer d’un coup."
+    "Elle ne répond pas. Elle desserre les poings."
 
     anya_inconnue inquiet "Je suis vraiment..."
 
@@ -477,7 +477,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
     iris colere "J'ESSAYAIS DE T'EMPÊCHER DE CRIER !"
     call kd_vn_reaction("iris", "colere", "#ff9c55")
     noam fatigue "Vous pouvez vous détester un peu moins fort ? Ça va finir par nous faire repérer."
-    "Les deux me fusillent du regard. Au moins, elles sont d'accord sur quelque chose."
+    "Elles se tournent toutes les deux vers moi."
 
     play sound "audio/sfx_beep.mp3"
 
