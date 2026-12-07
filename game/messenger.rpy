@@ -107,7 +107,7 @@ init python:
         if notify:
             if renpy.loadable("audio/sfx_beep.mp3"):
                 renpy.sound.play("audio/sfx_beep.mp3")
-            renpy.notify("Nouveau message — {}".format(messenger_contact_name(contact_id)))
+            renpy.notify(renpy.translate_string("Nouveau message — {}").format(messenger_contact_name(contact_id)))
         renpy.restart_interaction()
         return True
 

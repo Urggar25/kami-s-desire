@@ -1,4 +1,4 @@
-﻿# TODO: Translation updated at 2026-12-07 19:17
+# TODO: Translation updated at 2026-12-07 19:17
 
 # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:314
 translate english d64aa19d:
@@ -6372,7 +6372,7 @@ translate english strings:
 
     # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:383
     old "JOUR [current_day]"
-    new ""
+    new "DAY [current_day]"
 
     # game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:471
     old "Quel événement doit venir en premier dans notre reconstitution ?"
