@@ -908,7 +908,7 @@ screen tablet_codex():
         text "KAMI.CORE // CODEX":
             font "fonts/Barlow-Light.ttf"
             xpos 18 ypos 18 size 14 color "#5cd3ff" kerning 2.2
-        text "{:02d} / {:02d} DÉCOUVERTES".format(codex_total_unlocked(), codex_total_entries()):
+        text kd_tr("{:02d} / {:02d} DÉCOUVERTES").format(codex_total_unlocked(), codex_total_entries()):
             font "fonts/Rajdhani-SemiBold.ttf"
             xpos 628 ypos 20 size 13 color "#769aab"
 
@@ -947,7 +947,7 @@ screen tablet_codex():
                                     xmaximum 192 size 15
                                     color ("#eaf6ff" if selected else "#9cb9c7")
                                     font "fonts/Rajdhani-SemiBold.ttf"
-                                text "{} / {} ENTRÉES".format(codex_pack_unlocked_count(pack), codex_pack_total(pack)):
+                                text kd_tr("{} / {} ENTRÉES").format(codex_pack_unlocked_count(pack), codex_pack_total(pack)):
                                     size 12 color pack["color"]
                                     font "fonts/Rajdhani-SemiBold.ttf"
             textbutton ({"tous": "TOUS", "debloques": "DÉBLOQUÉS", "verrouilles": "VERROUILLÉS"}[filt] + "  ▾"):
@@ -963,7 +963,7 @@ screen tablet_codex():
         frame:
             xpos 251 ypos 68 xsize 275 ysize 476 padding (0, 0)
             background Fixed(Solid("#081824ef"), Solid(cur_pack["color"], ysize=2))
-            text "ENTRÉES // {}".format(cur_pack["title"]):
+            text kd_tr("ENTRÉES // {}").format(kd_tr(cur_pack["title"])):
                 xpos 10 ypos 10 xmaximum 255 size 14 color "#e2f4ff"
                 font "fonts/Rajdhani-SemiBold.ttf"
             viewport:

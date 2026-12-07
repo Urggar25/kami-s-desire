@@ -769,7 +769,7 @@ screen tablet_profiles():
                 ysize 36
                 padding (10, 4)
                 background Solid("#020912dc")
-                text "DOSSIER // {}".format(kd_tr(profile["district"]).upper()):
+                text kd_tr("DOSSIER // {}").format(kd_tr(profile["district"]).upper()):
                     font "fonts/Rajdhani-SemiBold.ttf"
                     size 13
                     color "#6fdfff"
@@ -833,7 +833,7 @@ screen tablet_profiles():
                         size 16
                         color "#ff718a"
                         kerning 1.4
-                    text "{} TERMINÉ{} / {} DISPONIBLE{}".format(completed_free_times, "" if completed_free_times == 1 else "S", total_free_times, "" if total_free_times == 1 else "S"):
+                    text kd_tr("{} TERMINÉ{} / {} DISPONIBLE{}").format(completed_free_times, "" if completed_free_times == 1 else "S", total_free_times, "" if total_free_times == 1 else "S"):
                         font "fonts/Barlow-Light.ttf"
                         size 12
                         color "#879eaa"
