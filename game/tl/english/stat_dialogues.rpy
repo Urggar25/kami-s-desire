@@ -4,361 +4,361 @@
 translate english play_stat_dialogue_f1ac84cc:
 
     # noam "[_stat_choice_text]"
-    noam ""
+    noam "[_stat_choice_text!t]"
 
 # game/stat_dialogues.rpy:235
 translate english sd_d1_prudent_fb8d52c8:
 
     # lysa blase "Ouais. Pour une fois, on est d'accord. On va éviter de se précipiter."
-    lysa blase ""
+    lysa blase "Yeah. We agree for once. Let's not rush into anything."
 
 # game/stat_dialogues.rpy:241
 translate english sd_d1_solidaire_c67b3d83:
 
     # lysa taquin "Tu veux déjà te faire des copains ? Bon... c'est toujours mieux que de se regarder de travers."
-    lysa taquin ""
+    lysa taquin "Making friends already? Well... better than glaring at each other all day."
 
 # game/stat_dialogues.rpy:247
 translate english sd_d1_details_2bf8afe7:
 
     # "Lysa glisse ses mains sous la table."
-    ""
+    "Lysa slips her hands under the table."
 
 # game/stat_dialogues.rpy:248
 translate english sd_d1_details_26801b14:
 
     # lysa blase "Quoi ? J'ai froid. Ça arrive."
-    lysa blase ""
+    lysa blase "What? I'm cold. It happens."
 
 # game/stat_dialogues.rpy:249
 translate english sd_d1_details_739f1d29:
 
     # noam "Tu regardes aussi la porte toutes les dix secondes."
-    noam ""
+    noam "You keep looking at the door, too. Every ten seconds."
 
 # game/stat_dialogues.rpy:250
 translate english sd_d1_details_10eba670:
 
     # lysa blase "Je me réveille avec des inconnus, je sais même pas où on est... Tu veux que je sois détendue ?"
-    lysa blase ""
+    lysa blase "I woke up with a bunch of strangers and I don't even know where we are. You expect me to relax?"
 
 # game/stat_dialogues.rpy:251
 translate english sd_d1_details_62a2ac32:
 
     # noam "Non. Je voulais juste savoir si ça allait."
-    noam ""
+    noam "No. I just wanted to see if you were okay."
 
 # game/stat_dialogues.rpy:252
 translate english sd_d1_details_19588aba:
 
     # lysa inquiet "Bah non, pas vraiment. Mais évite d'en parler aux autres, d'accord ?"
-    lysa inquiet ""
+    lysa inquiet "No, not really. Just don't bring it up with the others, okay?"
 
 # game/stat_dialogues.rpy:253
 translate english sd_d1_details_4cd0aff4:
 
     # noam "D'accord. Je garde ça pour moi."
-    noam ""
+    noam "Okay. I'll keep it to myself."
 
 # game/stat_dialogues.rpy:259
 translate english sd_d2_ecouter_85024819:
 
     # tomas "Les raisons comptent parfois plus que les positions."
-    tomas ""
+    tomas "Why they think something can matter more than where they stand."
 
 # game/stat_dialogues.rpy:265
 translate english sd_d2_texte_8426d84f:
 
     # tomas "Bonne méthode. Un seul mot peut devenir une arme."
-    tomas ""
+    tomas "Good approach. One word can turn into ammunition."
 
 # game/stat_dialogues.rpy:272
 translate english sd_d2_frontal_c008e481:
 
     # tomas "Tu peux leur demander clairement, mais évite de les coincer devant tout le monde."
-    tomas ""
+    tomas "You can ask them directly. Just don't corner them in front of everyone."
 
 # game/stat_dialogues.rpy:273
 translate english sd_d2_frontal_b069215b:
 
     # noam "On vote bientôt. On peut pas passer la journée à deviner ce qu'ils pensent."
-    noam ""
+    noam "We're voting soon. We can't spend all day guessing what people think."
 
 # game/stat_dialogues.rpy:274
 translate english sd_d2_frontal_4ca82520:
 
     # tomas "Alors commence par leur demander ce qui les inquiète. Ensuite, tu demandes leur position."
-    tomas ""
+    tomas "Then ask what's worrying them first. Then ask where they stand."
 
 # game/stat_dialogues.rpy:275
 translate english sd_d2_frontal_228f454d:
 
     # noam "Et s'ils répondent à côté ?"
-    noam ""
+    noam "What if they dodge the question?"
 
 # game/stat_dialogues.rpy:276
 translate english sd_d2_frontal_340cec92:
 
     # tomas "Tu insistes. Mais au moins tu leur auras laissé une chance de s'expliquer."
-    tomas ""
+    tomas "Ask again. At least you'll have given them a chance to explain."
 
 # game/stat_dialogues.rpy:277
 translate english sd_d2_frontal_ae873422:
 
     # noam "Bon. Je vais essayer comme ça."
-    noam ""
+    noam "All right. I'll try it that way."
 
 # game/stat_dialogues.rpy:282
 translate english sd_d3_coalition_3d793e8e:
 
     # julian "Du consensus avant du spectacle. Tu es terriblement raisonnable."
-    julian ""
+    julian "Consensus before spectacle. You're terribly sensible."
 
 # game/stat_dialogues.rpy:288
 translate english sd_d3_pression_def5bea2:
 
     # "Julian sourit."
-    ""
+    "Julian smiles."
 
 # game/stat_dialogues.rpy:289
 translate english sd_d3_pression_7e45b96c:
 
     # julian "Voilà un argument qui a des dents."
-    julian ""
+    julian "Now there's an argument with teeth."
 
 # game/stat_dialogues.rpy:296
 translate english sd_d3_peur_7a0b1ac8:
 
     # "Julian cesse de sourire."
-    ""
+    "Julian stops smiling."
 
 # game/stat_dialogues.rpy:297
 translate english sd_d3_peur_837faf80:
 
     # julian "Tu penses à quelqu'un en particulier ?"
-    julian ""
+    julian "Anyone in particular?"
 
 # game/stat_dialogues.rpy:298
 translate english sd_d3_peur_25b45b57:
 
     # noam "À ceux qui ne disent presque rien. J'ai pas envie de leur prêter des intentions avant de les écouter."
-    noam ""
+    noam "The people who've barely said anything. I don't want to assume what they think before I hear them out."
 
 # game/stat_dialogues.rpy:299
 translate english sd_d3_peur_3b962132:
 
     # julian "Et moi qui pensais qu'on allait leur faire un grand discours..."
-    julian ""
+    julian "And here I thought we were about to make a grand speech..."
 
 # game/stat_dialogues.rpy:300
 translate english sd_d3_peur_3233897c:
 
     # noam "Tu pourrais aller voir deux ou trois personnes sans essayer de les impressionner ?"
-    noam ""
+    noam "Could you talk to a few people without trying to impress them?"
 
 # game/stat_dialogues.rpy:301
 translate english sd_d3_peur_eca0eea2:
 
     # julian "Aïe. Tu demandes beaucoup. Mais je peux essayer."
-    julian ""
+    julian "Ouch. That's asking a lot. But I'll try."
 
 # game/stat_dialogues.rpy:302
 translate english sd_d3_peur_2fb52927:
 
     # noam "Alors on se retrouve après et on compare ce qu'ils nous ont dit."
-    noam ""
+    noam "Let's meet up after and compare notes."
 
 # game/stat_dialogues.rpy:307
 translate english sd_d4_0_tenir_4aab80af:
 
     # ryn "Comprendre ne réparera rien, mais ça évitera peut-être de recommencer."
-    ryn ""
+    ryn "Knowing what happened won't fix it. Might stop us doing it again, though."
 
 # game/stat_dialogues.rpy:313
 translate english sd_d4_0_relancer_b5772803:
 
     # "Ryn laisse échapper un rire sec."
-    ""
+    "Ryn lets out a dry laugh."
 
 # game/stat_dialogues.rpy:314
 translate english sd_d4_0_relancer_28a9b39b:
 
     # ryn "Au moins, tu ne lâches pas."
-    ryn ""
+    ryn "At least you don't give up."
 
 # game/stat_dialogues.rpy:322
 translate english sd_d4_1_consequences_791bb824:
 
     # sael "Au moins, vous ne confondez pas changement et progrès."
-    sael ""
+    sael "At least you know change isn't always progress."
 
 # game/stat_dialogues.rpy:328
 translate english sd_d4_1_humains_97142d01:
 
     # "Sael serre la mâchoire."
-    ""
+    "Sael clenches her jaw."
 
 # game/stat_dialogues.rpy:329
 translate english sd_d4_1_humains_91d672b6:
 
     # sael "Et vous voulez déjà ouvrir une autre brèche."
-    sael ""
+    sael "And already you want to open another breach."
 
 # game/stat_dialogues.rpy:336
 translate english sd_d4_1_calme_e1203dd2:
 
     # sael "Vous pensez que je vais vous donner toutes mes raisons comme ça ?"
-    sael ""
+    sael "You think I'm just going to tell you all my reasons?"
 
 # game/stat_dialogues.rpy:337
 translate english sd_d4_1_calme_58d96f3a:
 
     # noam "Non. Mais je peux au moins vous écouter jusqu'au bout."
-    noam ""
+    noam "No. But I can hear you out."
 
 # game/stat_dialogues.rpy:338
 translate english sd_d4_1_calme_046fc12b:
 
     # sael "Les échanges de marchandises, c'est une chose. Vous ne connaissez pas les gens qui devront vivre avec la suite."
-    sael ""
+    sael "Trading goods is one thing. You don't know the people who'll have to live with what comes next."
 
 # game/stat_dialogues.rpy:339
 translate english sd_d4_1_calme_5eb80c51:
 
     # noam "Les habitants de Limen ?"
-    noam ""
+    noam "People in Limen?"
 
 # game/stat_dialogues.rpy:340
 translate english sd_d4_1_calme_4bec6269:
 
     # sael "Entre autres. Ils ne sont pas tous aussi pressés que vous de voir les choses changer."
-    sael ""
+    sael "Among others. Not all of them are in as much of a hurry for things to change as you are."
 
 # game/stat_dialogues.rpy:341
 translate english sd_d4_1_calme_3fead675:
 
     # noam "D'accord. Je ne vais pas décider à leur place de ce qui est bon pour eux."
-    noam ""
+    noam "Okay. I won't tell them what's good for them."
 
 # game/stat_dialogues.rpy:342
 translate english sd_d4_1_calme_1679a315:
 
     # sael "Alors nous avons peut-être quelque chose à nous dire."
-    sael ""
+    sael "Then maybe we have something to talk about."
 
 # game/stat_dialogues.rpy:347
 translate english sd_d5_0_raison_c65fbb1d:
 
     # sael "Vous supposez qu'il existe une différence. C'est déjà mieux que les autres."
-    sael ""
+    sael "You're open to the idea that there's a difference. That's more than I can say for the others."
 
 # game/stat_dialogues.rpy:353
 translate english sd_d5_0_limite_efda4a09:
 
     # sael "Toujours ? Votre certitude finira par vous coûter cher."
-    sael ""
+    sael "Always? Being that sure of yourself will cost you one day."
 
 # game/stat_dialogues.rpy:359
 translate english sd_d5_0_micro_9051befb:
 
     # "Sael s'interrompt encore et jette un œil vers la porte."
-    ""
+    "Sael stops again and looks toward the door."
 
 # game/stat_dialogues.rpy:360
 translate english sd_d5_0_micro_a3431fc4:
 
     # sael "Qu'est-ce que vous insinuez ?"
-    sael ""
+    sael "What are you getting at?"
 
 # game/stat_dialogues.rpy:361
 translate english sd_d5_0_micro_2138daf8:
 
     # noam "Rien. Je remarque juste que vous regardez derrière moi chaque fois qu'on parle des frontières."
-    noam ""
+    noam "Nothing. You just keep looking behind me every time we talk about the borders."
 
 # game/stat_dialogues.rpy:362
 translate english sd_d5_0_micro_f2eeb2b2:
 
     # sael "Je regarde où je veux."
-    sael ""
+    sael "I'll look wherever I like."
 
 # game/stat_dialogues.rpy:363
 translate english sd_d5_0_micro_25344260:
 
     # noam "D'accord. Mais si quelqu'un vous empêche de parler, je préfère le savoir."
-    noam ""
+    noam "Okay. But if somebody's stopping you from speaking up, I'd rather know."
 
 # game/stat_dialogues.rpy:364
 translate english sd_d5_0_micro_e15c98a8:
 
     # sael "Personne ne m'empêche de parler. Ce qui m'inquiète, ce sont ceux qui devront subir votre décision."
-    sael ""
+    sael "No one's stopping me. I'm worried about the people who'll have to live with your decision."
 
 # game/stat_dialogues.rpy:365
 translate english sd_d5_0_micro_0b5199ee:
 
     # noam "Alors parlons d'eux, plutôt que de revenir sur votre vote."
-    noam ""
+    noam "Then let's talk about them instead of rehashing your vote."
 
 # game/stat_dialogues.rpy:371
 translate english sd_d5_1_present_1c344b50:
 
     # "Kael suit mon rythme, difficilement, mais ses mains cessent de trembler."
-    ""
+    "Kael tries to keep pace with me. His hands stop shaking."
 
 # game/stat_dialogues.rpy:377
 translate english sd_d5_1_agir_3243cd49:
 
     # kael "Même si Kami nous bloque ?"
-    kael ""
+    kael "Even if Kami gets in our way?"
 
 # game/stat_dialogues.rpy:378
 translate english sd_d5_1_agir_ae18cca9:
 
     # noam "Même là."
-    noam ""
+    noam "Even then."
 
 # game/stat_dialogues.rpy:384
 translate english sd_d5_1_alerte_4486ccd7:
 
     # kael "Attends... Tu veux dire que tout C-3 n'est pas forcément coupé ?"
-    kael ""
+    kael "Wait... You're saying C-3 might not be completely cut off?"
 
 # game/stat_dialogues.rpy:385
 translate english sd_d5_1_alerte_a507ed12:
 
     # noam "L'alerte ne dit pas ça. Elle parle d'un problème localisé, pas d'une destruction totale."
-    noam ""
+    noam "That's not what the alert says. It mentions a local issue, not that everything's gone."
 
 # game/stat_dialogues.rpy:386
 translate english sd_d5_1_alerte_bfe6c45a:
 
     # kael "Mais ma sœur pourrait quand même être dans la zone touchée."
-    kael ""
+    kael "My sister could still be in the area that got hit."
 
 # game/stat_dialogues.rpy:387
 translate english sd_d5_1_alerte_38f4b64c:
 
     # noam "Oui. Je veux pas te faire croire le contraire."
-    noam ""
+    noam "Yeah. I'm not going to tell you otherwise."
 
 # game/stat_dialogues.rpy:388
 translate english sd_d5_1_alerte_7f2fbac1:
 
     # kael "Alors qu'est-ce qu'on cherche ?"
-    kael ""
+    kael "So what are we looking for?"
 
 # game/stat_dialogues.rpy:389
 translate english sd_d5_1_alerte_a41fa34c:
 
     # noam "Une information sur son secteur précis. Pour l'instant, on n'en sait pas assez."
-    noam ""
+    noam "Anything about her sector in particular. We don't know enough yet."
 
 # game/stat_dialogues.rpy:390
 translate english sd_d5_1_alerte_0e7cf4ea:
 
     # "Kael reprend l'écran et commence à chercher, un peu plus calmement."
-    ""
+    "Kael goes back to the screen and starts looking again, a little calmer now."
 
 # game/stat_dialogues.rpy:396
 translate english sd_d6_0_1_procedure_3be2a264:
@@ -796,43 +796,43 @@ translate english sd_d9_provoquer_5a0c9cee:
 translate english sd_d1_souffler_a6b50c1e:
 
     # lysa taquin "Si tu t'écroules, préviens-moi. J'ai pas très envie de te porter."
-    lysa taquin ""
+    lysa taquin "If you're going to collapse, give me a heads-up. I don't fancy carrying you."
 
 # game/stat_dialogues.rpy:582
 translate english sd_d2_observer_0fcf235d:
 
     # tomas "C'est une bonne piste. Les places autour de cette table ne doivent pas toutes être le fruit du hasard."
-    tomas ""
+    tomas "That's worth a look. The seats around this table can't all have been picked at random."
 
 # game/stat_dialogues.rpy:588
 translate english sd_d3_garder_tete_4a3d2a3d:
 
     # julian "Pas très spectaculaire, mais je reconnais que ça pourrait nous éviter un désastre."
-    julian ""
+    julian "Hardly spectacular, but I'll admit it might save us from a disaster."
 
 # game/stat_dialogues.rpy:594
 translate english sd_d4_0_rester_calme_91c14818:
 
     # ryn "Ouais, bon. J'ai pas dit que j'allais cogner quelqu'un. Enfin, pas encore."
-    ryn ""
+    ryn "Yeah, all right. I never said I'd hit somebody. Not yet, anyway."
 
 # game/stat_dialogues.rpy:600
 translate english sd_d4_1_regarder_1a52dbd2:
 
     # sael "Au moins, vous admettez qu'un vote ne règle pas tout. C'est déjà cela."
-    sael ""
+    sael "At least you admit one vote doesn't settle everything. That's a start."
 
 # game/stat_dialogues.rpy:606
 translate english sd_d5_0_tenir_bon_bce9d365:
 
     # sael "Vous avez de la suite dans les idées. C'est parfois un défaut, vous savez."
-    sael ""
+    sael "You do stick with an idea. That's not always a good thing, you know."
 
 # game/stat_dialogues.rpy:612
 translate english sd_d5_1_soutenir_32ff1ee2:
 
     # kael "Merci. Mais attends qu'on sache au moins où aller, d'accord ?"
-    kael ""
+    kael "Thanks. But let's find out where we're going first, okay?"
 
 # game/stat_dialogues.rpy:618
 translate english sd_d6_0_1_reperer_268110ee:

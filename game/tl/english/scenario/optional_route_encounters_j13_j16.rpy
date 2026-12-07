@@ -406,25 +406,25 @@ translate english strings:
 
     # game/scenario/optional_route_encounters_j13_j16.rpy:7
     old "Continuer vers la cafétéria."
-    new ""
+    new "Continue to the Cafeteria."
 
     # game/scenario/optional_route_encounters_j13_j16.rpy:31
     old "Parler à Elias."
-    new ""
+    new "Talk to Elias."
 
     # game/scenario/optional_route_encounters_j13_j16.rpy:31
     old "Retourner directement dans sa chambre."
-    new ""
+    new "Go straight back to my room."
 
     # game/scenario/optional_route_encounters_j13_j16.rpy:124
     old "Écouter Julian."
-    new ""
+    new "Hear Julian out."
 
     # game/scenario/optional_route_encounters_j13_j16.rpy:144
     old "Répondre à Tomas."
-    new ""
+    new "Answer Tomas."
 
     # game/scenario/optional_route_encounters_j13_j16.rpy:144
     old "Entrer directement aux Archives."
-    new ""
+    new "Go straight into the Archive."
 
