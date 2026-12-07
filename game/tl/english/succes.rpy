@@ -4,9 +4,9 @@ translate english strings:
 
     # game/succes.rpy:161
     old "Succès débloqué"
-    new ""
+    new "Achievement Unlocked"
 
     # game/succes.rpy:175
     old "+5 Éclats de désir"
-    new ""
+    new "+5 Desire Shards"
 

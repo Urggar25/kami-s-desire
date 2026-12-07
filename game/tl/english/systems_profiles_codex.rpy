@@ -4,97 +4,97 @@ translate english strings:
 
     # game/systems_profiles_codex.rpy:463
     old "TERMINÉ"
-    new ""
+    new "COMPLETED"
 
     # game/systems_profiles_codex.rpy:463
     old "TERMINÉS"
-    new ""
+    new "COMPLETED"
 
     # game/systems_profiles_codex.rpy:464
     old "DISPONIBLE"
-    new ""
+    new "AVAILABLE"
 
     # game/systems_profiles_codex.rpy:464
     old "DISPONIBLES"
-    new ""
+    new "AVAILABLE"
 
     # game/systems_profiles_codex.rpy:477
     old "KAMI.CORE // DOSSIERS DES REPRÉSENTANTS"
-    new ""
+    new "KAMI.CORE // REPRESENTATIVE FILES"
 
     # game/systems_profiles_codex.rpy:557
     old "PRÉNOM"
-    new ""
+    new "FIRST NAME"
 
     # game/systems_profiles_codex.rpy:558
     old "ÂGE"
-    new ""
+    new "AGE"
 
     # game/systems_profiles_codex.rpy:558
     old "{} ANS"
-    new ""
+    new "{} YEARS OLD"
 
     # game/systems_profiles_codex.rpy:562
     old "TAILLE"
-    new ""
+    new "HEIGHT"
 
     # game/systems_profiles_codex.rpy:563
     old "TOUR DE POITRINE"
-    new ""
+    new "BUST"
 
     # game/systems_profiles_codex.rpy:567
     old "DISTRICT"
-    new ""
+    new "DISTRICT"
 
     # game/systems_profiles_codex.rpy:568
     old "ANNIVERSAIRE"
-    new ""
+    new "BIRTHDAY"
 
     # game/systems_profiles_codex.rpy:585
     old "LIEN // TEMPS LIBRES"
-    new ""
+    new "BOND // FREE TIME"
 
     # game/systems_profiles_codex.rpy:597
     old "AUCUN TEMPS LIBRE ASSOCIÉ"
-    new ""
+    new "NO LINKED FREE-TIME SCENES"
 
     # game/systems_profiles_codex.rpy:599
     old "TENUES & ACCESSOIRES"
-    new ""
+    new "OUTFITS & ACCESSORIES"
 
     # game/systems_profiles_codex.rpy:962
     old "GARDE-ROBE"
-    new ""
+    new "WARDROBE"
 
     # game/systems_profiles_codex.rpy:963
     old "Les choix équipés sont sauvegardés de façon permanente et appliqués aux sprites en jeu."
-    new ""
+    new "Your equipped choices are saved and applied to character sprites in-game."
 
     # game/systems_profiles_codex.rpy:985
     old "TENUES"
-    new ""
+    new "OUTFITS"
 
     # game/systems_profiles_codex.rpy:1009
     old "VERROUILLÉE — disponible dans la Boutique"
-    new ""
+    new "LOCKED — available in the Shop"
 
     # game/systems_profiles_codex.rpy:1011
     old "ÉQUIPÉE"
-    new ""
+    new "EQUIPPED"
 
     # game/systems_profiles_codex.rpy:1013
     old "ÉQUIPER"
-    new ""
+    new "EQUIP"
 
     # game/systems_profiles_codex.rpy:1021
     old "ACCESSOIRES"
-    new ""
+    new "ACCESSORIES"
 
     # game/systems_profiles_codex.rpy:1046
     old "VERROUILLÉ — disponible dans la Boutique"
-    new ""
+    new "LOCKED — available in the Shop"
 
     # game/systems_profiles_codex.rpy:1076
     old "Codes promo"
-    new ""
+    new "Promo Codes"
 

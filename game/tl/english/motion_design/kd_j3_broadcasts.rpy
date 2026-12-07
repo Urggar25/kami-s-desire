@@ -4,45 +4,45 @@ translate english strings:
 
     # game/motion_design/kd_j3_broadcasts.rpy:51
     old "FOYERS SANS RATION COMPLÈTE"
-    new ""
+    new "HOUSEHOLDS WITHOUT FULL RATIONS"
 
     # game/motion_design/kd_j3_broadcasts.rpy:54
     old "CENTRE DE DISTRIBUTION"
-    new ""
+    new "DISTRIBUTION CENTER"
 
     # game/motion_design/kd_j3_broadcasts.rpy:67
     old "KAMI — PROGRAMME DE CONTRATS"
-    new ""
+    new "KAMI — CONTRACT PROGRAM"
 
     # game/motion_design/kd_j3_broadcasts.rpy:68
     old "Votre nouvelle liberté !"
-    new ""
+    new "Your New Freedom!"
 
     # game/motion_design/kd_j3_broadcasts.rpy:71
     old "TRAVAILLEZ"
-    new ""
+    new "WORK"
 
     # game/motion_design/kd_j3_broadcasts.rpy:71
     old "Tâches et objectifs"
-    new ""
+    new "Tasks and Targets"
 
     # game/motion_design/kd_j3_broadcasts.rpy:71
     old "GAGNEZ"
-    new ""
+    new "EARN"
 
     # game/motion_design/kd_j3_broadcasts.rpy:71
     old "Salaire"
-    new ""
+    new "Pay"
 
     # game/motion_design/kd_j3_broadcasts.rpy:71
     old "ACHETEZ"
-    new ""
+    new "BUY"
 
     # game/motion_design/kd_j3_broadcasts.rpy:71
     old "Échange de marchandises"
-    new ""
+    new "Trade Goods"
 
     # game/motion_design/kd_j3_broadcasts.rpy:90
     old "Aucune distribution gratuite."
-    new ""
+    new "No free distribution."
 

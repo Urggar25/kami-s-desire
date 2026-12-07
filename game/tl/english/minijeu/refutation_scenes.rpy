@@ -84,39 +84,39 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:33
     old "FRONTIÈRES — DEUX PEURS"
-    new ""
+    new "BORDERS — TWO KINDS OF FEAR"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Tu votes contre, donc [[tu veux qu'on reste enfermés]] !"
-    new ""
+    new "You're voting no, so [[you want to keep us trapped in here]]!"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Je veux protéger mon village. [[Ouvrir sans contrôle]] serait dangereux."
-    new ""
+    new "I want to protect my village. [[Opening the borders with no safeguards]] would be dangerous."
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Vous allez finir par [[vous hurler dessus toute la nuit]]."
-    new ""
+    new "You're going to end up [[shouting at each other all night]]."
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Elle refuse le texte, alors [[elle défend les exécutions]] !"
-    new ""
+    new "She's against the amendment, so [[she's defending the executions]]!"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Tu peux m'écouter [[sans décider à ma place]] ce que je pense ?"
-    new ""
+    new "Can you listen to me [[without telling me what I think]]?"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Refus du texte ≠ soutien aux tirs"
-    new ""
+    new "Voting No ≠ Supporting Executions"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Morts aux frontières"
-    new ""
+    new "Deaths at the Borders"
 
     # game/minijeu/refutation_scenes.rpy:33
     old "Sécurité du village"
-    new ""
+    new "Village Safety"
 
     # game/minijeu/refutation_scenes.rpy:46
     old "ANYA — DÉFIER KAMI"
@@ -488,131 +488,131 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:207
     old "TOMAS — SUICIDE OU MEURTRE ?"
-    new ""
+    new "TOMAS — SUICIDE OR MURDER?"
 
     # game/minijeu/refutation_scenes.rpy:207
     old "Il y avait un flacon. [[Ça ressemble à un suicide]]."
-    new ""
+    new "There was a pill bottle. [[Looks like suicide]]."
 
     # game/minijeu/refutation_scenes.rpy:207
     old "On ne sait même pas [[s'il a pris ces comprimés]]."
-    new ""
+    new "We don't even know [[if he took those pills]]."
 
     # game/minijeu/refutation_scenes.rpy:207
     old "La chambre était fermée. [[Personne n'a pu entrer]]."
-    new ""
+    new "The room was locked. [[Nobody could've gone in]]."
 
     # game/minijeu/refutation_scenes.rpy:207
     old "Les conduits sont accessibles. [[La porte n'est pas la seule entrée]]."
-    new ""
+    new "There's also the service system. [[A locked door doesn't rule everything out]]."
 
     # game/minijeu/refutation_scenes.rpy:207
     old "On a relevé des signes d'intoxication. [[Ça ne prouve pas le suicide]]."
-    new ""
+    new "We found signs of poisoning. [[That doesn't prove suicide]]."
 
     # game/minijeu/refutation_scenes.rpy:207
     old "Accès par les conduits"
-    new ""
+    new "Service Access"
 
     # game/minijeu/refutation_scenes.rpy:207
     old "Conclusions médicales"
-    new ""
+    new "Medical Findings"
 
     # game/minijeu/refutation_scenes.rpy:207
     old "Le flacon de comprimés"
-    new ""
+    new "Pill Bottle"
 
     # game/minijeu/refutation_scenes.rpy:220
     old "DOSSIER TOMAS — PORTE"
-    new ""
+    new "TOMAS FILE — THE DOOR"
 
     # game/minijeu/refutation_scenes.rpy:220
     old "La chambre était verrouillée. [[Personne n'a pu y entrer]]."
-    new ""
+    new "The room was locked. [[Nobody could have gotten in]]."
 
     # game/minijeu/refutation_scenes.rpy:220
     old "Les techniciens passent aussi [[par le réseau d'aération]]."
-    new ""
+    new "Technicians can access [[other parts of the system]]."
 
     # game/minijeu/refutation_scenes.rpy:220
     old "Et le livre de Tomas [[ne prouve rien là-dessus]]."
-    new ""
+    new "And Tomas's book [[doesn't tell us anything about that]]."
 
     # game/minijeu/refutation_scenes.rpy:220
     old "Photos du dispositif d'aération"
-    new ""
+    new "Photos of the Vent System"
 
     # game/minijeu/refutation_scenes.rpy:220
     old "Le livre de Tomas"
-    new ""
+    new "Tomas's Book"
 
     # game/minijeu/refutation_scenes.rpy:231
     old "DOSSIER TOMAS — FLACON"
-    new ""
+    new "TOMAS FILE — THE BOTTLE"
 
     # game/minijeu/refutation_scenes.rpy:231
     old "Le flacon près du corps... [[il voulait peut-être mourir]]."
-    new ""
+    new "That bottle near the body... [[maybe he wanted to die]]."
 
     # game/minijeu/refutation_scenes.rpy:231
     old "On ignore [[s'il a avalé un comprimé]]."
-    new ""
+    new "We don't know [[if he took a single pill]]."
 
     # game/minijeu/refutation_scenes.rpy:231
     old "Alors les menaces reçues prouvent [[qu'il était désespéré]]."
-    new ""
+    new "Then the threats prove [[he was desperate]]."
 
     # game/minijeu/refutation_scenes.rpy:231
     old "Conclusions d'Iris"
-    new ""
+    new "Iris's Findings"
 
     # game/minijeu/refutation_scenes.rpy:231
     old "Messages menaçants"
-    new ""
+    new "Threatening Messages"
 
     # game/minijeu/refutation_scenes.rpy:242
     old "DOSSIER TOMAS — PLANTE"
-    new ""
+    new "TOMAS FILE — THE PLANT"
 
     # game/minijeu/refutation_scenes.rpy:242
     old "Je connais son nom. Ça veut dire [[que je suis coupable]], maintenant ?"
-    new ""
+    new "I know what it's called. Does that [[make me guilty]] now?"
 
     # game/minijeu/refutation_scenes.rpy:242
     old "Cette plante pousse dans [[plusieurs régions arides]]."
-    new ""
+    new "It grows in [[several dry regions]]."
 
     # game/minijeu/refutation_scenes.rpy:242
     old "Mais elle vient de Limen. [[Un Limenois l'a forcément apportée]]."
-    new ""
+    new "But it's from Limen. [[Someone from Limen had to bring it]]."
 
     # game/minijeu/refutation_scenes.rpy:242
     old "Registres des livraisons"
-    new ""
+    new "Delivery Records"
 
     # game/minijeu/refutation_scenes.rpy:242
     old "Origine de la plante"
-    new ""
+    new "Where the Plant Came From"
 
     # game/minijeu/refutation_scenes.rpy:253
     old "DOSSIER TOMAS — MOBILE"
-    new ""
+    new "TOMAS FILE — MOTIVE"
 
     # game/minijeu/refutation_scenes.rpy:253
     old "Tout le monde lui en voulait pour son vote. [[C'est la seule piste]]."
-    new ""
+    new "Everybody was mad at him about his vote. [[That's the only lead]]."
 
     # game/minijeu/refutation_scenes.rpy:253
     old "Il fouillait aussi dans [[une histoire de matériel disparu]]."
-    new ""
+    new "He was also looking into [[some equipment that went missing]]."
 
     # game/minijeu/refutation_scenes.rpy:253
     old "Ses recherches sur Keyper [[n'impliquent pas un meurtrier]]."
-    new ""
+    new "His research on Keyper [[doesn't point to a killer]]."
 
     # game/minijeu/refutation_scenes.rpy:253
     old "Dossier Keyper et appareil disparu"
-    new ""
+    new "Keyper File and Missing Device"
 
     # game/minijeu/refutation_scenes.rpy:293
     old "KAMI — ACCÈS REFUSÉ"
