@@ -452,39 +452,39 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:194
     old "TOMAS — UN TEXTE IMPARFAIT"
-    new ""
+    new "TOMAS — IMPERFECT WORDING"
 
     # game/minijeu/refutation_scenes.rpy:194
     old "Le Commandement est trop vague. [[Kami pourra l'appliquer au minimum]]."
-    new ""
+    new "The Commandment's too vague. [[Kami can get away with doing the bare minimum]]."
 
     # game/minijeu/refutation_scenes.rpy:194
     old "Alors selon toi, [[il vaut mieux ne rien voter]] ?"
-    new ""
+    new "So you think [[we're better off passing nothing]]?"
 
     # game/minijeu/refutation_scenes.rpy:194
     old "Je n'ai pas dit ça ! [[Je demande des garanties]]."
-    new ""
+    new "That's not what I said! [[I'm asking for guarantees]]."
 
     # game/minijeu/refutation_scenes.rpy:194
     old "À t'écouter, [[on ne fera jamais rien]]."
-    new ""
+    new "If we listen to you, [[we'll never do anything]]."
 
     # game/minijeu/refutation_scenes.rpy:194
     old "Le texte est imparfait. Mais [[le rejeter n'améliore rien]]."
-    new ""
+    new "The wording isn't perfect. But [[rejecting it doesn't help anyone]]."
 
     # game/minijeu/refutation_scenes.rpy:194
     old "Tomas soutient le principe"
-    new ""
+    new "Tomas agrees with the principle"
 
     # game/minijeu/refutation_scenes.rpy:194
     old "Une amélioration partielle"
-    new ""
+    new "A step in the right direction"
 
     # game/minijeu/refutation_scenes.rpy:194
     old "La précision des termes"
-    new ""
+    new "Precise wording"
 
     # game/minijeu/refutation_scenes.rpy:207
     old "TOMAS — SUICIDE OU MEURTRE ?"
