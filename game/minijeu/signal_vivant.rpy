@@ -260,7 +260,7 @@ init python:
         powers = list(store.j901_sv_slot_power)
         powers[slot_index] = (powers[slot_index] % 3) + 1
         store.j901_sv_slot_power = powers
-        store.j901_sv_warning = "INTENSITÉ " + str(powers[slot_index])
+        store.j901_sv_warning = renpy.translate_string("INTENSITÉ ") + str(powers[slot_index])
 
     def j901_sv_clear_slot(slot_index):
         if store.j901_sv_done:
@@ -355,7 +355,7 @@ init python:
         anims[q] = 0.8
         store.j901_sv_quad_pulse_anim = anims
         store.j901_sv_pulse_count += 1
-        store.j901_sv_warning = "PULSE → " + J901_SV_QUAD_RECTS[q][4]
+        store.j901_sv_warning = renpy.translate_string("PULSE → ") + kd_tr(J901_SV_QUAD_RECTS[q][4])
         store.j901_sv_status_color = "#5DFF9A"
 
     # ---- Gestion des orbes ----
@@ -469,7 +469,7 @@ init python:
                     disabled = list(store.j901_sv_quad_disabled)
                     disabled[q] = duration
                     store.j901_sv_quad_disabled = disabled
-                    store.j901_sv_kami_alert = J901_SV_QUAD_RECTS[q][4] + " TOUCHÉ — SIGNAL COUPÉ"
+                    store.j901_sv_kami_alert = kd_tr(J901_SV_QUAD_RECTS[q][4]) + renpy.translate_string(" TOUCHÉ — SIGNAL COUPÉ")
                     store.j901_sv_kami_alert_time = 2.2
                     store.j901_sv_flash = 0.35
                 store.j901_sv_hits_taken += 1
@@ -928,7 +928,7 @@ screen j901_signal_vivant_screen():
                     color "#7DF9FF"
                     bold True
 
-                text "[j901_sv_current_line]":
+                text "[j901_sv_current_line!t]":
                     size 26
                     color "#FFFFFF"
                     xmaximum 720
@@ -983,7 +983,7 @@ screen j901_signal_vivant_screen():
                     spacing 4
                     hbox:
                         spacing 12
-                        text "[glabel]":
+                        text "[glabel!t]":
                             size 18
                             color "#DCF0FF"
                             bold True
@@ -1189,7 +1189,7 @@ screen j901_signal_vivant_screen():
                 xalign 0.5
                 yalign 0.5
                 spacing 14
-                text "[_qlabel]":
+                text "[_qlabel!t]":
                     size 22
                     color "#DCF0FF"
                     bold True
@@ -1338,7 +1338,7 @@ screen j901_signal_vivant_screen():
         color "#7DF9FF"
         bold True
 
-    text "[j901_sv_warning]":
+    text "[j901_sv_warning!t]":
         xpos 1180 ypos 58
         size 18
         color j901_sv_status_color
@@ -1383,7 +1383,7 @@ screen j901_signal_vivant_screen():
                 xalign 0.5
                 yalign 0.5
                 spacing 2
-                text "[j901_sv_kami_alert]":
+                text "[j901_sv_kami_alert!t]":
                     xalign 0.5
                     size 28
                     color "#FFFFFF"
@@ -1454,7 +1454,7 @@ screen j901_signal_vivant_bilan(tier):
                 color "#9FC7D8"
                 bold True
 
-            text "[_tier_label]":
+            text "[_tier_label!t]":
                 xalign 0.5
                 size 56
                 color _tier_color
@@ -1472,7 +1472,7 @@ screen j901_signal_vivant_bilan(tier):
                     $ _qcolor_b = j901_sv_quad_color(q)
                     vbox:
                         spacing 4
-                        text "[_qlabel]":
+                        text "[_qlabel!t]":
                             xalign 0.5
                             size 22
                             color "#DCF0FF"
@@ -1539,7 +1539,7 @@ screen j901_signal_vivant_bilan(tier):
 
             null height 10
 
-            text "[_tier_msg]":
+            text "[_tier_msg!t]":
                 xalign 0.5
                 size 24
                 color "#FFFFFF"
