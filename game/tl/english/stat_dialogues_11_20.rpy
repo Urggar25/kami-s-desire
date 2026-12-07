@@ -46,43 +46,43 @@ translate english sd_j11_detail_72b9c57a:
 translate english sd_j12_risque_f178c291:
 
     # tomas "Oui. On peut pas ignorer ce problème."
-    tomas ""
+    tomas "Yes. We can't ignore that."
 
 # game/stat_dialogues_11_20.rpy:94
 translate english sd_j12_prive_594ae3cd:
 
     # mara "Merci ! Enfin quelqu'un qui comprend !"
-    mara ""
+    mara "Thank you! Somebody gets it!"
 
 # game/stat_dialogues_11_20.rpy:99
 translate english sd_j12_franc_6d5a66f5:
 
     # tomas "Oui. Mais laissez au moins les autres finir de parler."
-    tomas ""
+    tomas "Yes. Just let everybody finish speaking first."
 
 # game/stat_dialogues_11_20.rpy:105
 translate english sd_j12_nuance_aa27e75c:
 
     # tomas "Oui. C'est ce que Kami a dit."
-    tomas ""
+    tomas "Yes. That's what Kami said."
 
 # game/stat_dialogues_11_20.rpy:106
 translate english sd_j12_nuance_e187394e:
 
     # kael triste "Sept jours, c'est déjà énorme quand on cherche quelqu'un."
-    kael triste ""
+    kael triste "Seven days is already a long time when somebody's missing."
 
 # game/stat_dialogues_11_20.rpy:107
 translate english sd_j12_nuance_1f2fc456:
 
     # noam "Je sais. Mais il faut que tout le monde comprenne ce qu'on vote."
-    noam ""
+    noam "I know. But we all need to understand what we're voting on."
 
 # game/stat_dialogues_11_20.rpy:108
 translate english sd_j12_nuance_2f149b10:
 
     # tomas "Je vais le rappeler avant de continuer."
-    tomas ""
+    tomas "I'll remind everyone before we go on."
 
 # game/stat_dialogues_11_20.rpy:112
 translate english sd_j13_ecouter_225bb368:

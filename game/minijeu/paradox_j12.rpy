@@ -695,7 +695,7 @@ init python:
             self.enemy_camera_left -= 1
             self.enemy_last_scan = zone
             self.enemy_scan_t = px_now()
-            self.say(PX_KAMI, _("PARADOX scanne une zone de 3 × 3. Caméras restantes : %d.") % self.enemy_camera_left)
+            self.say(PX_KAMI, kd_tr(_("PARADOX scanne une zone de 3 × 3. Caméras restantes : %d.")) % self.enemy_camera_left)
             renpy.sound.play("audio/sfx_photo.mp3", channel="kd_fx")
 
         def enemy_pick(self):
@@ -998,7 +998,7 @@ init python:
                     self.put(sid, cell)
                     self.checked[sid] = True
                     self.hints += 1
-                    self.feedback = (PX_CYAN, _("Position confirmée : %s.") % kd_display_name(sid), px_now())
+                    self.feedback = (PX_CYAN, kd_tr(_("Position confirmée : %s.")) % kd_display_name(sid), px_now())
                     return
             self.feedback = (PX_CYAN, _("Toutes les positions sont correctes. Tu peux valider."), px_now())
 
@@ -1016,7 +1016,7 @@ init python:
                 self.feedback = (PX_CYAN, _("RECONSTITUTION CONFIRMÉE. Désigne l'assassin."), px_now())
                 renpy.sound.play("audio/sfx_victory.mp3", channel="kd_fx")
             else:
-                self.lose_heart(_("%d position(s) à corriger. Les bonnes sont marquées en vert.") % wrong)
+                self.lose_heart(kd_tr(_("%d position(s) à corriger. Les bonnes sont marquées en vert.")) % wrong)
 
         def accuse(self, sid):
             if not self.validated or self.stage != "board":
@@ -1197,7 +1197,7 @@ screen px_hud(index, title):
         padding (28, 12)
         vbox:
             spacing 0
-            text (_("PROCÈS DU JOUR 12  //  PHASE %d / 3") % index) style "px_label" size 18 color PX_CYAN
+            text (kd_tr(_("PROCÈS DU JOUR 12  //  PHASE %d / 3")) % index) style "px_label" size 18 color PX_CYAN
             text kd_tr(title) style "px_title" size (32 if index == 3 else 42)
     hbox:
         xpos 64
@@ -1249,7 +1249,7 @@ screen px_phase_card(index, title, subtitle):
             xalign 0.5
             yalign 0.5
             spacing 0
-            text (_("PHASE %d") % index) style "px_title" size 30 color PX_AMBER xalign 0.5 kerning 12
+            text (kd_tr(_("PHASE %d")) % index) style "px_title" size 30 color PX_AMBER xalign 0.5 kerning 12
             text kd_tr(title) style "px_title" size 104 kerning 14 xalign 0.5 outlines [(3, PX_CYAN, 0, 0)]
             text kd_tr(subtitle) style "px_label" size 26 xalign 0.5 color "#c7d9e6"
 
@@ -1274,7 +1274,7 @@ screen px_howto(index, title, lines, controls):
                 add PX_ASSETS + "core.png" zoom 0.30 yalign 0.5
                 vbox:
                     yalign 0.5
-                    text (_("PHASE %d / 3") % index) style "px_label" size 22 color PX_AMBER
+                    text (kd_tr(_("PHASE %d / 3")) % index) style "px_label" size 22 color PX_AMBER
                     text kd_tr(title) style "px_title" size 66 outlines [(2, PX_CYAN, 0, 0)]
             add Solid("#2a4a62", xysize=(1192, 2))
             for i, line in enumerate(lines):
@@ -1659,7 +1659,7 @@ screen px2_screen():
         hbox:
             xfill True
             text _("TA FLOTTE") style "px_title" size 30 color PX_CYAN
-            text ((_("%d / 4 placés") % sum(1 for ship in st.me.ships if ship)) if st.phase == "place" else (_("%d / %d coulés") % (st.me.sunk_count(), len(PX2_FLEET)))) style "px_label" size 20 xalign 1.0 yalign 0.5
+            text ((kd_tr(_("%d / 4 placés")) % sum(1 for ship in st.me.ships if ship)) if st.phase == "place" else (kd_tr(_("%d / %d coulés")) % (st.me.sunk_count(), len(PX2_FLEET)))) style "px_label" size 20 xalign 1.0 yalign 0.5
     frame:
         background Frame(PX_RF + "tablet_header.png", 30, 20)
         xpos PX2_ENEMY_X
@@ -1669,7 +1669,7 @@ screen px2_screen():
         hbox:
             xfill True
             text _("FLOTTE DE PARADOX") style "px_title" size 30 color PX_AMBER
-            text (_("%d / %d coulés") % (st.enemy.sunk_count(), len(PX2_FLEET))) style "px_label" size 20 xalign 1.0 yalign 0.5
+            text (kd_tr(_("%d / %d coulés")) % (st.enemy.sunk_count(), len(PX2_FLEET))) style "px_label" size 20 xalign 1.0 yalign 0.5
 
     for board_x, board_state, accent in ((PX2_ME_X, st.me, PX_CYAN), (PX2_ENEMY_X, st.enemy, PX_AMBER)):
         hbox:
@@ -1688,7 +1688,7 @@ screen px2_screen():
         text _("Touché") style "px_label" size 20 yalign 0.5
         add PX_ASSETS + "bs_miss.png" zoom 0.50 yalign 0.5
         text _("À l’eau") style "px_label" size 20 yalign 0.5
-    text (_("GRILLE ADVERSE MASQUÉE") if st.phase == "place" else _("CAMÉRAS DE PARADOX : %d / 2") % st.enemy_camera_left) style "px_label" size 23 color PX_KAMI xpos PX2_ENEMY_X ypos 818
+    text (_("GRILLE ADVERSE MASQUÉE") if st.phase == "place" else kd_tr(_("CAMÉRAS DE PARADOX : %d / 2")) % st.enemy_camera_left) style "px_label" size 23 color PX_KAMI xpos PX2_ENEMY_X ypos 818
 
     # Rayon de surveillance : PARADOX regarde ta grille.
     if now - st.enemy_scan_t < 2.0:
@@ -1707,7 +1707,7 @@ screen px2_screen():
             spacing 6
             hbox:
                 xfill True
-                text (_("TOUR %d") % st.turn) style "px_title" size 34
+                text (kd_tr(_("TOUR %d")) % st.turn) style "px_title" size 34
                 text ({"place": _("DÉPLOIEMENT"), "player": _("À TOI"), "enemy_wait": _("PARADOX VISE..."), "player_wait": _("..."), "end": _("FIN")}.get(st.phase, "")) style "px_title" size 26 color (PX_CYAN if st.phase == "player" else PX_KAMI) xalign 1.0 yalign 0.5
             add Solid("#2a4a62", xysize=(468, 2))
             for color, line in st.log:
@@ -1729,7 +1729,7 @@ screen px2_screen():
                     hbox:
                         spacing 8
                         yalign 0.5
-                        text (_("NAVIRE %d") % (i + 1)) style "px_label" size 20 color PX_WHITE
+                        text (kd_tr(_("NAVIRE %d")) % (i + 1)) style "px_label" size 20 color PX_WHITE
                         for j in range(length):
                             add Solid(PX_CYAN if st.me.ships[i] else "#476072", xysize=(20, 20)) yalign 0.5
                         text (_("PLACÉ") if st.me.ships[i] else _("À PLACER")) style "px_label" size 18 color ("#77ffbb" if st.me.ships[i] else PX_AMBER)
@@ -1988,7 +1988,7 @@ screen px3_screen(st):
                                             padding (14, 6)
                                             action Function(st.open_clue, number)
                                     else:
-                                        text (_("Non obtenu — ") + kd_tr(source)) style "px_body" size 19 color "#4c5e70"
+                                        text (kd_tr(_("Non obtenu — ")) + kd_tr(source)) style "px_body" size 19 color "#4c5e70"
                     else:
                         if not st.notes:
                             text _("Clique sur les meubles et objets de la grille pour les inspecter.") style "px_body" size 21 color "#7e95a8"
@@ -2170,7 +2170,7 @@ screen px3_screen(st):
         text (tip or "") style "px_body" size 20 color "#cfe2ee"
 
     if not st.validated:
-        text (_("%d / %d positions renseignées") % (len(st.place), len(PX3_SUSPECTS))) style "px_label" size 20 color PX_CYAN xpos 1360 ypos 768
+        text (kd_tr(_("%d / %d positions renseignées")) % (len(st.place), len(PX3_SUSPECTS))) style "px_label" size 20 color PX_CYAN xpos 1360 ypos 768
         textbutton _("AIDE : CONFIRMER UNE POSITION"):
             xpos 1360
             ypos 800
@@ -2236,7 +2236,7 @@ screen px3_screen(st):
                     hbox:
                         spacing 16
                         add Transform(PX_ASSETS + "ev_" + st.popup[2] + ".png", zoom=0.7, matrixcolor=TintMatrix(PX_AMBER)) yalign 0.5
-                        text (_("Pièce ajoutée aux preuves : ") + kd_tr(PX3_EVIDENCE[st.popup[2]])) style "px_body" size 24 color PX_AMBER yalign 0.5
+                        text (kd_tr(_("Pièce ajoutée aux preuves : ")) + kd_tr(PX3_EVIDENCE[st.popup[2]])) style "px_body" size 24 color PX_AMBER yalign 0.5
                 textbutton _("FERMER"):
                     xalign 1.0
                     text_style "px_button_text"
@@ -2342,9 +2342,9 @@ screen px_verdict():
         ypos 500
         spacing 10
         $ p1, p2, p3 = run.p1 or {}, run.p2 or {}, run.p3 or {}
-        text (_("COLLISION — rang %s, %d arguments défendus") % (p1.get("rank", "-"), sum((p1.get("defended") or {}).values()))) style "px_body" size 26 xalign 0.5 at px_reveal_line(0.6)
-        text ((_("BATTLEFIELD — victoire, %d avantage(s) activé(s)") if p2.get("win") else _("BATTLEFIELD — défaite, %d avantage(s) activé(s)")) % p2.get("used", 0)) style "px_body" size 26 xalign 0.5 at px_reveal_line(0.8)
-        text (_("THE SILENT MURDER — %d indice(s) de surveillance consulté(s)") % len([n for n in p3.get("opened", []) if n > 2])) style "px_body" size 26 xalign 0.5 at px_reveal_line(1.0)
+        text (kd_tr(_("COLLISION — rang %s, %d arguments défendus")) % (p1.get("rank", "-"), sum((p1.get("defended") or {}).values()))) style "px_body" size 26 xalign 0.5 at px_reveal_line(0.6)
+        text ((kd_tr(_("BATTLEFIELD — victoire, %d avantage(s) activé(s)")) if p2.get("win") else kd_tr(_("BATTLEFIELD — défaite, %d avantage(s) activé(s)"))) % p2.get("used", 0)) style "px_body" size 26 xalign 0.5 at px_reveal_line(0.8)
+        text (kd_tr(_("THE SILENT MURDER — %d indice(s) de surveillance consulté(s)")) % len([n for n in p3.get("opened", []) if n > 2])) style "px_body" size 26 xalign 0.5 at px_reveal_line(1.0)
 
     frame at px_pop_in(2.1):
         background Frame(PX_RF + "holo_frame.png", 44, 44)
