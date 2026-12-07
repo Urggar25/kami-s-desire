@@ -4,37 +4,37 @@ translate english strings:
 
     # game/minijeu/rangement/rangement.rpy:546
     old "Points bruts"
-    new ""
+    new "Base Points"
 
     # game/minijeu/rangement/rangement.rpy:546
     old "Multiplicateur final"
-    new ""
+    new "Final Multiplier"
 
     # game/minijeu/rangement/rangement.rpy:546
     old "Score final"
-    new ""
+    new "Final Score"
 
     # game/minijeu/rangement/rangement.rpy:546
     old "Tris corrects"
-    new ""
+    new "Items Sorted Correctly"
 
     # game/minijeu/rangement/rangement.rpy:546
     old "Erreurs"
-    new ""
+    new "Mistakes"
 
     # game/minijeu/rangement/rangement.rpy:546
     old "Meilleure série"
-    new ""
+    new "Best Streak"
 
     # game/minijeu/rangement/rangement.rpy:554
     old "Aucune erreur"
-    new ""
+    new "No Mistakes"
 
     # game/minijeu/rangement/rangement.rpy:554
     old "Atteindre la cadence x1.42"
-    new ""
+    new "Reach a 1.42× Pace"
 
     # game/minijeu/rangement/rangement.rpy:558
     old "TRI DES LIVRAISONS"
-    new ""
+    new "SORT THE DELIVERY"
 

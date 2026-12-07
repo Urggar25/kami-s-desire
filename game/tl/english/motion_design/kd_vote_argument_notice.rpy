@@ -4,7 +4,7 @@ translate english strings:
 
     # game/motion_design/kd_vote_argument_notice.rpy:34
     old "INFORMATION"
-    new ""
+    new "INFORMATION"
 
     # game/motion_design/kd_vote_argument_notice.rpy:163
     old "DOSSIER D'ENQUÊTE"
@@ -12,25 +12,25 @@ translate english strings:
 
     # game/motion_design/kd_vote_argument_notice.rpy:163
     old "DOSSIER DE VOTE"
-    new ""
+    new "VOTING DOSSIER"
 
     # game/motion_design/kd_vote_argument_notice.rpy:164
     old "NOUVELLE PREUVE"
-    new ""
+    new "NEW EVIDENCE"
 
     # game/motion_design/kd_vote_argument_notice.rpy:164
     old "NOUVEL ARGUMENT"
-    new ""
+    new "NEW ARGUMENT"
 
     # game/motion_design/kd_vote_argument_notice.rpy:211
     old "ENREGISTRÉ DANS LA TABLETTE"
-    new ""
+    new "SAVED TO TABLET"
 
     # game/motion_design/kd_vote_argument_notice.rpy:230
     old "PREUVE AJOUTÉE"
-    new ""
+    new "EVIDENCE ADDED"
 
     # game/motion_design/kd_vote_argument_notice.rpy:230
     old "ARGUMENT AJOUTÉ"
-    new ""
+    new "ARGUMENT ADDED"
 
