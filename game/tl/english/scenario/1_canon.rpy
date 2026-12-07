@@ -4,1231 +4,1231 @@
 translate english bf6d5e7d:
 
     # lysa blase "Hé. Hé, tu m'entends ?"
-    lysa blase ""
+    lysa blase "Hey. Hey, can you hear me?"
 
 # game/scenario/1_canon.rpy:422
 translate english 6d8b3d5e:
 
     # think "Quelqu'un m'appelle. Une voix de fille, beaucoup trop près de mon oreille."
-    think ""
+    think "Someone's calling me. A girl's voice, right in my ear."
 
 # game/scenario/1_canon.rpy:423
 translate english 1cfeadc8:
 
     # lysa blase "Non, mais c'est pas vrai... Tu vas te réveiller, oui ?!"
-    lysa blase ""
+    lysa blase "Oh, for God's sake... Are you gonna wake up or what?!"
 
 # game/scenario/1_canon.rpy:433
 translate english d4920c9e:
 
     # noam inquiet "Mh... Arrête de me secouer..."
-    noam inquiet ""
+    noam inquiet "Mm... Stop shaking me..."
 
 # game/scenario/1_canon.rpy:434
 translate english 9fd527a8:
 
     # lysa blase "Ah ! Enfin ! J'ai cru que tu comptais dormir jusqu'au prochain Conclave."
-    lysa blase ""
+    lysa blase "Oh, finally. I thought you'd sleep through to the next Conclave."
 
 # game/scenario/1_canon.rpy:435
 translate english bb0e210d:
 
     # noam inquiet "Le prochain quoi...?"
-    noam inquiet ""
+    noam inquiet "The next what...?"
 
 # game/scenario/1_canon.rpy:436
 translate english 989249fb:
 
     # lysa taquin "Oh, rien. Juste la réunion la plus importante de ta vie. Tu peux te rendormir, si tu veux."
-    lysa taquin ""
+    lysa taquin "Oh, nothing. Just the most important meeting of your life. Go back to sleep if you want."
 
 # game/scenario/1_canon.rpy:437
 translate english 2a2b4a62:
 
     # think "Je connais cette voix... Lysa ?"
-    think ""
+    think "I know that voice... Lysa?"
 
 # game/scenario/1_canon.rpy:438
 translate english 850f3599:
 
     # think "J'ai encore du mal à faire le point."
-    think ""
+    think "I still can't get my eyes to focus."
 
 # game/scenario/1_canon.rpy:439
 translate english 4646d6fa:
 
     # lysa blase "Tu m'entends au moins ? Ça fait un moment que je te parle, et les autres commencent déjà à s'agiter."
-    lysa blase ""
+    lysa blase "Can you even hear me? I've been talking to you for a while, and people are already getting worked up."
 
 # game/scenario/1_canon.rpy:440
 translate english dba98e78:
 
     # noam inquiet "Oui, je t'entends... T'es obligée de me secouer comme ça ?"
-    noam inquiet ""
+    noam inquiet "Yeah, I can hear you... Do you have to shake me like that?"
 
 # game/scenario/1_canon.rpy:441
 translate english 4e7885a4:
 
     # lysa blase "Bah quoi ? J'allais pas te laisser dormir là toute la journée."
-    lysa blase ""
+    lysa blase "What? I wasn't gonna leave you here all day."
 
 # game/scenario/1_canon.rpy:442
 translate english 708261d7:
 
     # think "Il y a du monde derrière elle. Où est-ce qu'on m'a emmené ?"
-    think ""
+    think "There are people behind her. Where did they take me?"
 
 # game/scenario/1_canon.rpy:443
 translate english c7d135ee:
 
     # noam inquiet "J'ai la tête en vrac... On est où ?"
-    noam inquiet ""
+    noam inquiet "My head's killing me... Where are we?"
 
 # game/scenario/1_canon.rpy:444
 translate english 57162aca:
 
     # lysa reflexion "Regarde autour de toi, tu devrais finir par deviner."
-    lysa reflexion ""
+    lysa reflexion "Look around. You'll figure it out."
 
 # game/scenario/1_canon.rpy:472
 translate english 3b4c2700:
 
     # think "Douze sièges disposés en cercle. Certains reprennent leurs esprits, d'autres discutent déjà à voix basse. Mon regard passe de l'un à l'autre, sans que je reconnaisse la plupart de ces visages."
-    think ""
+    think "Twelve seats in a circle. Some people are still coming around. Others are already talking under their breath. I look from face to face. Most of them are strangers."
 
 # game/scenario/1_canon.rpy:473
 translate english aaf22c23:
 
     # noam inquiet "Attends... C'est vraiment le Conclave ?"
-    noam inquiet ""
+    noam inquiet "Wait... Is this actually the Conclave?"
 
 # game/scenario/1_canon.rpy:474
 translate english 83bd04c0:
 
     # lysa reflexion "J'en sais pas beaucoup plus que toi, mais ouais. Ça ressemble bien à ce que Kami pourrait appeler le Conclave."
-    lysa reflexion ""
+    lysa reflexion "I don't know much more than you do, but yeah. Looks like something Kami would call the Conclave."
 
 # game/scenario/1_canon.rpy:475
 translate english 77bee651:
 
     # lysa blase "Et tous ces gens... On sait même pas à qui on a affaire."
-    lysa blase ""
+    lysa blase "And all these people... We don't even know who we're dealing with."
 
 # game/scenario/1_canon.rpy:477
 translate english 397fe0be:
 
     # lysa reflexion "Bon. De toute façon, va bien falloir qu'on apprenne à les connaître."
-    lysa reflexion ""
+    lysa reflexion "Well. Guess we're gonna have to find out."
 
 # game/scenario/1_canon.rpy:479
 translate english 638a8d04:
 
     # think "Je regarde autour, en m'efforçant de ne pas parler. Je ne reconnais aucun autre visage. Donc c'est vrai : les douze représentants sont bien réunis dans la même cage."
-    think ""
+    think "I look around without saying anything. I don't recognize another face. So it's true. All twelve representatives, stuck in the same cage."
 
 # game/scenario/1_canon.rpy:483
 translate english 1325db4a:
 
     # "Un homme se lève d'un bond. Son siège claque au sol."
-    ""
+    "A man springs to his feet. His chair hits the floor with a bang."
 
 # game/scenario/1_canon.rpy:487
 translate english 796707ad:
 
     # ryn colere "Putain mais on est où là ?!"
-    ryn colere ""
+    ryn colere "Where the fuck are we?!"
 
 # game/scenario/1_canon.rpy:488
 translate english ab97f83d:
 
     # ryn colere "Qui a fait ça ?!"
-    ryn colere ""
+    ryn colere "Who did this?!"
 
 # game/scenario/1_canon.rpy:493
 translate english 823c1de7:
 
     # mara rire "Tu veux dire... à part l'IA qui tient le monde en laisse ?"
-    mara rire ""
+    mara rire "You mean... besides the AI that's got the whole world on a leash?"
 
 # game/scenario/1_canon.rpy:494
 translate english 236b5df1:
 
     # mara taquin "Et toi, t'as fini de gueuler ? Parce que là, tu nous réveilles tous une deuxième fois."
-    mara taquin ""
+    mara taquin "And are you done yelling? You've woken us all up twice now."
 
 # game/scenario/1_canon.rpy:495
 translate english 4a1b358f:
 
     # "Elle fait un mouvement de tête dans une direction, pour montrer une caméra."
-    ""
+    "She nods toward a camera."
 
 # game/scenario/1_canon.rpy:497
 translate english b9a3aea5:
 
     # ryn colere "Hein ?! Mais de quoi vous parlez ?"
-    ryn colere ""
+    ryn colere "Huh?! What are you talking about?"
 
 # game/scenario/1_canon.rpy:498
 translate english 0d60dd18:
 
     # ryn colere "Je parle de ce qui nous arrive, là, maintenant."
-    ryn colere ""
+    ryn colere "I'm talking about what's happening to us right now."
 
 # game/scenario/1_canon.rpy:499
 translate english 65a5ca1d:
 
     # ryn colere "Qui nous a endormis."
-    ryn colere ""
+    ryn colere "Who knocked us out."
 
 # game/scenario/1_canon.rpy:500
 translate english 35d16e79:
 
     # ryn colere "Qui nous a trimballés ici."
-    ryn colere ""
+    ryn colere "Who dragged us here."
 
 # game/scenario/1_canon.rpy:501
 translate english ba21abbb:
 
     # ryn colere "J'en ai rien à foutre de Kami et de ses règles idiotes moi !"
-    ryn colere ""
+    ryn colere "I don't give a shit about Kami or her stupid rules!"
 
 # game/scenario/1_canon.rpy:503
 translate english 501329d7:
 
     # tomas reflechit "C-Comment ça t'es au courant de rien ..?"
-    tomas reflechit ""
+    tomas reflechit "W-What do you mean you don't know anything...?"
 
 # game/scenario/1_canon.rpy:504
 translate english 0971d601:
 
     # tomas reflechit "Tu... Tu as bien entendu l'annonce, non ?!"
-    tomas reflechit ""
+    tomas reflechit "You... you heard the announcement, right?!"
 
 # game/scenario/1_canon.rpy:507
 translate english f93f9f7d:
 
     # elen surpris "Aaaaah, je sais même pas depuis combien de temps on était là, c'est quand même nous qu'on a emballés dans des boîtes, non ?"
-    elen surpris ""
+    elen surpris "Ohhh, I don't even know how long we've been here. They packed us into boxes, right? All of us?"
 
 # game/scenario/1_canon.rpy:508
 translate english 4ffd1c4d:
 
     # elen surpris "Oh ! Vous croyez qu'ils ont prévu à manger ? Parce que le gaz, franchement, ça ouvre l'appétit et—"
-    elen surpris ""
+    elen surpris "Oh! Do you think they brought food? That gas really makes you hungry, and—"
 
 # game/scenario/1_canon.rpy:510
 translate english 9e1e3c4e:
 
     # ryn colere "Hein ?! Emballé dans des boîtes ? Mais qu'est-ce que vous racontez ? Et qui vous êtes d'abord !"
-    ryn colere ""
+    ryn colere "Huh?! Boxes? What are you even talking about? Who the hell are you people?"
 
 # game/scenario/1_canon.rpy:513
 translate english bea6390c:
 
     # lysa blase "Sérieux ? Comment ça t'es au courant de rien ?"
-    lysa blase ""
+    lysa blase "Seriously? You really don't know?"
 
 # game/scenario/1_canon.rpy:515
 translate english d3fc2751:
 
     # ryn colere "Vous êtes de mèche avec ceux qui m'ont attaqué ? C'est ça ?!"
-    ryn colere ""
+    ryn colere "You're with the people who jumped me, aren't you?!"
 
 # game/scenario/1_canon.rpy:516
 translate english 65c96de3:
 
     # ryn colere "Vous avez de la chance de m'avoir pris dans le dos, sinon je vous aurais eu !"
-    ryn colere ""
+    ryn colere "You're lucky you got me from behind, or I'd have taken you all!"
 
 # game/scenario/1_canon.rpy:518
 translate english e26931e8:
 
     # mara taquin "Ah parce qu'en plus tu as perdu la bagarre ?!"
-    mara taquin ""
+    mara taquin "Oh, so you lost the fight too?!"
 
 # game/scenario/1_canon.rpy:520
 translate english 930329e3:
 
     # ryn colere "Quoi ?? Qu'est-ce que t'as dit !"
-    ryn colere ""
+    ryn colere "What?? What'd you just say!"
 
 # game/scenario/1_canon.rpy:522
 translate english 2d82964d:
 
     # mara taquin "Oh, ça va. Je plaisantais."
-    mara taquin ""
+    mara taquin "Oh, relax. I'm kidding."
 
 # game/scenario/1_canon.rpy:523
 translate english d13124c6:
 
     # elen surpris "Hé, attendez ! Vous êtes sûrs qu'on est tous censés être là ?"
-    elen surpris ""
+    elen surpris "Hey, wait! Are we sure we're all supposed to be here?"
 
 # game/scenario/1_canon.rpy:524
 translate english 8435c7f8:
 
     # mara taquin "Je sais pas. Demande-lui, il a l'air aussi perdu que nous."
-    mara taquin ""
+    mara taquin "Beats me. Ask him. He looks just as lost as we are."
 
 # game/scenario/1_canon.rpy:527
 translate english ac646a0a:
 
     # ryn colere "TU TE FOUS DE MOI ?!"
-    ryn colere ""
+    ryn colere "ARE YOU FUCKING WITH ME?!"
 
 # game/scenario/1_canon.rpy:528
 translate english 566f1a94:
 
     # elen inquiet "Hé, mais... pourquoi il nous crie dessus ?"
-    elen inquiet ""
+    elen inquiet "Hey, but... why's he yelling at us?"
 
 # game/scenario/1_canon.rpy:529
 translate english 227ae08f:
 
     # think "À peine réveillés, et il y a déjà deux conversations que personne ne contrôle."
-    think ""
+    think "We're barely awake, and there are already two conversations nobody's in charge of."
 
 # game/scenario/1_canon.rpy:534
 translate english 392cb4db:
 
     # noam "Bon, attendez ! On est tous dans le même bateau, non ? Se gueuler dessus ne nous aidera pas à sortir."
-    noam ""
+    noam "Okay, hold on! We're all in the same boat, right? Yelling at each other isn't gonna get us out."
 
 # game/scenario/1_canon.rpy:540
 translate english b5b9782a:
 
     # think "J'aurais dû me taire. Ça aurait au moins fait un argument de moins."
-    think ""
+    think "Should've kept my mouth shut. That would've been one less thing to argue about."
 
 # game/scenario/1_canon.rpy:542
 translate english 33313659:
 
     # think "Je cherche les caméras. Elles sont propres, discrètes, partout. Enfin quelque chose de familier."
-    think ""
+    think "I look for the cameras. Clean, discreet, everywhere. Finally, something familiar."
 
 # game/scenario/1_canon.rpy:545
 translate english fd9f39e1:
 
     # julian peur "On pourrait peut-être discuter sans hurler, non ?"
-    julian peur ""
+    julian peur "Could we perhaps talk without shouting?"
 
 # game/scenario/1_canon.rpy:546
 translate english 6c199717:
 
     # julian reflexion "C'est exactement ce qu'elle veut : qu'on commence à s'engueuler. Je vais pas lui faire ce plaisir."
-    julian reflexion ""
+    julian reflexion "This is exactly what she wants. She wants us at each other's throats. I'm not giving her the satisfaction."
 
 # game/scenario/1_canon.rpy:547
 translate english c3671d85:
 
     # mara taquin "Oh, quelle noblesse. Monsieur va sauver l'humanité en parlant doucement."
-    mara taquin ""
+    mara taquin "How noble. He's gonna save humanity by lowering his voice."
 
 # game/scenario/1_canon.rpy:548
 translate english fca415d5:
 
     # julian sourire "Tu peux essayer, toi aussi. C'est gratuit."
-    julian sourire ""
+    julian sourire "You could try it too. It's free."
 
 # game/scenario/1_canon.rpy:549
 translate english 50f98bce:
 
     # mara rire "J'ai pas dit que j'avais envie de sauver l'humanité."
-    mara rire ""
+    mara rire "I never said I wanted to save humanity."
 
 # game/scenario/1_canon.rpy:551
 translate english 5cdde3f2:
 
     # iris inquiet "Tu ne changeras donc jamais."
-    iris inquiet ""
+    iris inquiet "You're never gonna change, are you?"
 
 # game/scenario/1_canon.rpy:552
 translate english 9fb26d2b:
 
     # iris blase "On attend quoi ? Un miracle ? Une notice ? Quelqu'un de compétent ? On ne sait même pas ce qu'on doit faire."
-    iris blase ""
+    iris blase "What are we waiting for? A miracle? An instruction manual? Someone who knows what they're doing? We don't even know why we're here."
 
 # game/scenario/1_canon.rpy:553
 translate english 3b1ae177:
 
     # elias inquiet "On peut peut-être commencer par chercher une sortie ?"
-    elias inquiet ""
+    elias inquiet "Could start by looking for a way out?"
 
 # game/scenario/1_canon.rpy:554
 translate english 1de55fb7:
 
     # iris desaccord "Attends. Est-ce que quelqu'un a encore la tête qui tourne ? On sait même pas ce qu'ils nous ont fait respirer."
-    iris desaccord ""
+    iris desaccord "Hold on. Is anyone still dizzy? We don't even know what they made us breathe."
 
 # game/scenario/1_canon.rpy:556
 translate english bfa92afd:
 
     # elias gene "Un peu, oui. Mais ça va."
-    elias gene ""
+    elias gene "A little, yeah. I'm okay, though."
 
 # game/scenario/1_canon.rpy:557
 translate english 62321a73:
 
     # kael calme "Pour sa défense, c'est pas la pire idée qu'on ait eue depuis notre réveil."
-    kael calme ""
+    kael calme "In his defense, it's not the worst idea we've had since waking up."
 
 # game/scenario/1_canon.rpy:558
 translate english 74f23ef7:
 
     # ryn colere "Et c'était quoi, la pire ?!"
-    ryn colere ""
+    ryn colere "What was the worst one?!"
 
 # game/scenario/1_canon.rpy:559
 translate english 36909b0b:
 
     # kael calme "Je voulais pas désigner de volontaire."
-    kael calme ""
+    kael calme "I wasn't asking anyone to volunteer."
 
 # game/scenario/1_canon.rpy:561
 translate english 999e27db:
 
     # nyra neutre "Kael, regarde le terminal. Les autres, vérifiez les sièges et les murs. On perd du temps à crier."
-    nyra neutre ""
+    nyra neutre "Kael, check the terminal. Everyone else, check the seats and the walls. Yelling's a waste of time."
 
 # game/scenario/1_canon.rpy:562
 translate english 2583d508:
 
     # nyra neutre "Elle contrôle tout ici. Il faut trouver ce qu'on peut faire sans elle."
-    nyra neutre ""
+    nyra neutre "She controls everything in here. We need to find out what we can do without her."
 
 # game/scenario/1_canon.rpy:564
 translate english a0ca14f4:
 
     # kael calme "D'accord, mais on ne sait pas encore ce qu'on peut faire sans elle."
-    kael calme ""
+    kael calme "All right. We just don't know what that is yet."
 
 # game/scenario/1_canon.rpy:565
 translate english fd3bb769:
 
     # kael calme "Si ça se trouve ça la fait marrer de voir douze inconnus enfermés dans une pièce."
-    kael calme ""
+    kael calme "Maybe she just thinks it's funny to lock twelve strangers in a room."
 
 # game/scenario/1_canon.rpy:567
 translate english 82395c0f:
 
     # elen inquiet "Hein ?? On est enfermés ?!"
-    elen inquiet ""
+    elen inquiet "What?? We're locked in?!"
 
 # game/scenario/1_canon.rpy:568
 translate english 0ba3952d:
 
     # elen inquiet "Mais comment qu'on va faire..."
-    elen inquiet ""
+    elen inquiet "What are we gonna do..."
 
 # game/scenario/1_canon.rpy:570
 translate english 91c15b81:
 
     # elen fatigue "Aaaahh ! En plus j'ai envie d'aller faire pipi !"
-    elen fatigue ""
+    elen fatigue "Aaah! And I have to pee!"
 
 # game/scenario/1_canon.rpy:571
 translate english 20374052:
 
     # elen inquiet "C'est sérieux, hein ! J'ai cherché des toilettes dans mon rêve et y en avait même pas !"
-    elen inquiet ""
+    elen inquiet "I'm serious! I was looking for a bathroom in my dream and I couldn't even find one there!"
 
 # game/scenario/1_canon.rpy:572
 translate english 6fe40078:
 
     # mara taquin "C'est peut-être ça, le fameux test de l'humanité."
-    mara taquin ""
+    mara taquin "Maybe that's the big test for humanity."
 
 # game/scenario/1_canon.rpy:574
 translate english 9042f12e:
 
     # sael raison "On peut éviter les plaisanteries et chercher un plan de cette salle."
-    sael raison ""
+    sael raison "Could we stop joking and find a map of this room?"
 
 # game/scenario/1_canon.rpy:575
 translate english 09aeda52:
 
     # elen desaccord "Ben justement ! Un plan avec des toilettes !"
-    elen desaccord ""
+    elen desaccord "Exactly! A map with a bathroom on it!"
 
 # game/scenario/1_canon.rpy:576
 translate english f93fa0ea:
 
     # think "Je crois qu'elle est sincèrement la plus motivée de nous tous."
-    think ""
+    think "I think she's genuinely the most motivated person here."
 
 # game/scenario/1_canon.rpy:578
 translate english 26a336a4:
 
     # ryn reflechit "Et bah retiens-toi. Fais comme tout le monde"
-    ryn reflechit ""
+    ryn reflechit "Then hold it. Like everyone else."
 
 # game/scenario/1_canon.rpy:580
 translate english c2409ded:
 
     # mara rire "Facile à dire quand on est un mec. Tu pourrais aller pisser dans un coin de la pièce que y'aurait pas de problème."
-    mara rire ""
+    mara rire "Easy for you to say. You could piss in a corner and be fine."
 
 # game/scenario/1_canon.rpy:582
 translate english da5d8326:
 
     # ryn colere "Quoi ?! C'est pas parce que je suis de Limen que je sais pas me tenir !"
-    ryn colere ""
+    ryn colere "What?! Just because I'm from Limen doesn't mean I don't know how to act!"
 
 # game/scenario/1_canon.rpy:584
 translate english 0529f15c:
 
     # mara rire "J'adore. Douze pigeons, zéro animateur. Et un susceptible."
-    mara rire ""
+    mara rire "I love this. Twelve suckers, no host. One guy who can't take a joke."
 
 # game/scenario/1_canon.rpy:585
 translate english d05cadb6:
 
     # mara taquin "Il est vraiment mal foutu cet enlèvement. Amatrice !"
-    mara taquin ""
+    mara taquin "What a lousy kidnapping. Amateur hour!"
 
 # game/scenario/1_canon.rpy:586
 translate english abec4142:
 
     # julian sourire "Tu devrais lui proposer tes services."
-    julian sourire ""
+    julian sourire "You should offer her your services."
 
 # game/scenario/1_canon.rpy:587
 translate english dd74ecf9:
 
     # mara rire "Avec plaisir. J'aurais au moins mis de la musique."
-    mara rire ""
+    mara rire "Gladly. I'd at least have put some music on."
 
 # game/scenario/1_canon.rpy:588
 translate english 9eb26cae:
 
     # tomas hesitation "P-Pour rappel, on est peut-être enregistrés..."
-    tomas hesitation ""
+    tomas hesitation "J-Just a reminder, we might be getting recorded..."
 
 # game/scenario/1_canon.rpy:589
 translate english 4a8de3da:
 
     # mara taquin "Alors elle pourra prendre des notes."
-    mara taquin ""
+    mara taquin "Good. She can take notes."
 
 # game/scenario/1_canon.rpy:591
 translate english 4f5650ae:
 
     # tomas reflechit "T-Tu sais qu'elle entend tout ce qu'on dit ? Tout le temps."
-    tomas reflechit ""
+    tomas reflechit "Y-You know she can hear everything we say? All the time."
 
 # game/scenario/1_canon.rpy:592
 translate english eba6226d:
 
     # tomas reflechit "C'est pas parce qu'elle dit rien qu'elle nous écoute pas."
-    tomas reflechit ""
+    tomas reflechit "Just because she's not saying anything doesn't mean she's not listening."
 
 # game/scenario/1_canon.rpy:594
 translate english bd346b76:
 
     # think "D'habitude, Kami adore être présente. Là, c'est comme une salle de classe sans prof."
-    think ""
+    think "Usually Kami can't wait to show up. Now it feels like a classroom with no teacher."
 
 # game/scenario/1_canon.rpy:595
 translate english 4fe8a28e:
 
     # think "Sauf qu'ici le prof peut tuer les élèves à tout moment, et à distance."
-    think ""
+    think "Except this teacher can kill her students whenever she likes, from wherever she is."
 
 # game/scenario/1_canon.rpy:600
 translate english 40486bf3:
 
     # lysa fatigue "... Silence radio."
-    lysa fatigue ""
+    lysa fatigue "...Radio silence."
 
 # game/scenario/1_canon.rpy:602
 translate english f5dda635:
 
     # noam reflexion "Ça veut dire quoi pour toi ?"
-    noam reflexion ""
+    noam reflexion "What do you make of that?"
 
 # game/scenario/1_canon.rpy:604
 translate english 41c5de65:
 
     # lysa blase "J'en sais rien."
-    lysa blase ""
+    lysa blase "No idea."
 
 # game/scenario/1_canon.rpy:606
 translate english a28e728d:
 
     # "Lysa s'approche du lecteur de la porte."
-    ""
+    "Lysa walks up to the reader by the door."
 
 # game/scenario/1_canon.rpy:608
 translate english eec437f1:
 
     # lysa colere "Putain, ça s'ouvre pas."
-    lysa colere ""
+    lysa colere "Shit. It won't open."
 
 # game/scenario/1_canon.rpy:610
 translate english 178b1a9e:
 
     # tomas neutre "Tu as une erreur en particulier ?"
-    tomas neutre ""
+    tomas neutre "What's the error message?"
 
 # game/scenario/1_canon.rpy:612
 translate english bd17d543:
 
     # lysa "Hein ? Euh attends..."
-    lysa ""
+    lysa "Huh? Uh, hang on..."
 
 # game/scenario/1_canon.rpy:613
 translate english 2042061b:
 
     # lysa "Permission denied... C'est tout ce que ça dit."
-    lysa ""
+    lysa "Permission denied... That's all it says."
 
 # game/scenario/1_canon.rpy:618
 translate english d2795ca8:
 
     # tomas reflechit "D-Donc ça te détecte et... Et il y a un système de permission par personne..."
-    tomas reflechit ""
+    tomas reflechit "S-So it knows it's you, and... and it checks who has permission..."
 
 # game/scenario/1_canon.rpy:619
 translate english ea368ace:
 
     # tomas raison "On devrait peut-être tous essayer ?"
-    tomas raison ""
+    tomas raison "Maybe we should all try?"
 
 # game/scenario/1_canon.rpy:620
 translate english cd7855e1:
 
     # ryn determine "Voilà une idée ! Allez, poussez-vous."
-    ryn determine ""
+    ryn determine "Now that's an idea! Come on, move."
 
 # game/scenario/1_canon.rpy:621
 translate english 31a29265:
 
     # lysa blase "Tu veux vraiment faire la queue pour te faire recaler par une porte ?"
-    lysa blase ""
+    lysa blase "You really wanna line up to get rejected by a door?"
 
 # game/scenario/1_canon.rpy:622
 translate english c0818f1f:
 
     # ryn colere "Tu préfères rester là à rien faire ?"
-    ryn colere ""
+    ryn colere "You'd rather stand here doing nothing?"
 
 # game/scenario/1_canon.rpy:623
 translate english 1edc6204:
 
     # nyra hesitation "Ryn, note les portes qui refusent de s'ouvrir. Si les messages sont différents, on aura au moins quelque chose à comparer."
-    nyra hesitation ""
+    nyra hesitation "Ryn, make a note of which doors won't open. If the messages are different, at least we'll have something to compare."
 
 # game/scenario/1_canon.rpy:624
 translate english 0d6dc70a:
 
     # mara neutre "Attendez, ça affiche vraiment un nom quand on pose la main ?"
-    mara neutre ""
+    mara neutre "Wait, does it actually show a name when you put your hand on it?"
 
 # game/scenario/1_canon.rpy:626
 translate english e881836c:
 
     # lysa blase "T'en as d'autres des idées de génie ?"
-    lysa blase ""
+    lysa blase "Any more genius ideas?"
 
 # game/scenario/1_canon.rpy:627
 translate english d2523f6e:
 
     # lysa fatigue "Je vois pas pourquoi l'un d'entre nous aurait des permissions que les autres n'auraient pas."
-    lysa fatigue ""
+    lysa fatigue "I don't see why one of us would have access and nobody else would."
 
 # game/scenario/1_canon.rpy:630
 translate english 1dcfa564:
 
     # nyra hesitation "Ou alors elle nous laisse nous engueuler. Ça fonctionne assez bien pour l'instant."
-    nyra hesitation ""
+    nyra hesitation "Or she's just letting us fight. That's working pretty well so far."
 
 # game/scenario/1_canon.rpy:636
 translate english 6fa8f3d8:
 
     # think "Les regards circulent. Personne n'a l'air coupable, ce qui ne m'aide absolument pas."
-    think ""
+    think "Everyone looks around at everyone else. Nobody looks guilty, which tells me absolutely nothing."
 
 # game/scenario/1_canon.rpy:637
 translate english 853cf1d9:
 
     # think "L'un d'entre nous a-t-il la permission d'ouvrir la porte ?"
-    think ""
+    think "Does one of us have permission to open the door?"
 
 # game/scenario/1_canon.rpy:639
 translate english 6db645c4:
 
     # elias inquiet "Sinon, on peut tenter de la forcer."
-    elias inquiet ""
+    elias inquiet "Or we could try forcing it."
 
 # game/scenario/1_canon.rpy:640
 translate english 465f874b:
 
     # elias gene "Enfin, j'ai pas dit qu'on allait la défoncer. Juste... regarder si elle bouge."
-    elias gene ""
+    elias gene "I didn't say smash it in. Just... see if it moves."
 
 # game/scenario/1_canon.rpy:641
 translate english 4a218854:
 
     # ryn determine "Ça, je peux le faire."
-    ryn determine ""
+    ryn determine "I can do that."
 
 # game/scenario/1_canon.rpy:642
 translate english 91b9fafa:
 
     # iris peur "Non ! C'est justement ce qu'il ne faut pas faire !"
-    iris peur ""
+    iris peur "No! That's exactly what we shouldn't do!"
 
 # game/scenario/1_canon.rpy:643
 translate english 3e63ba89:
 
     # ryn colere "Tu veux décider à ma place ?"
-    ryn colere ""
+    ryn colere "You wanna make that call for me?"
 
 # game/scenario/1_canon.rpy:644
 translate english cfc31b2e:
 
     # sael raison "Ryn, recule. Personne ne touche à cette porte tant qu'on sait pas ce qui peut arriver."
-    sael raison ""
+    sael raison "Ryn, step back. Nobody touches the door until we know what could happen."
 
 # game/scenario/1_canon.rpy:645
 translate english 1d742aa7:
 
     # mara sourire "Pour une fois, je vote avec la porte."
-    mara sourire ""
+    mara sourire "For once, I'm on the door's side."
 
 # game/scenario/1_canon.rpy:647
 translate english 2c1f51e3:
 
     # iris peur "Tu veux nous faire tuer ou quoi ?!"
-    iris peur ""
+    iris peur "Are you trying to get us killed?!"
 
 # game/scenario/1_canon.rpy:649
 translate english 14d6212c:
 
     # sael raison "Il n'y a pas le choix."
-    sael raison ""
+    sael raison "We can't leave it at that."
 
 # game/scenario/1_canon.rpy:650
 translate english a3f1c5b2:
 
     # sael raison "Ma grand-mère disait toujours de réfléchir avant de se jeter sur une porte fermée."
-    sael raison ""
+    sael raison "My grandmother always said to think before you go charging at a closed door."
 
 # game/scenario/1_canon.rpy:651
 translate english a2e67f91:
 
     # sael raison "Il faut prendre une décision claire."
-    sael raison ""
+    sael raison "We need to decide what we're doing."
 
 # game/scenario/1_canon.rpy:652
 translate english 29e60048:
 
     # elen inquiet "Il y a une troisième possibilité ?"
-    elen inquiet ""
+    elen inquiet "Is there a third option?"
 
 # game/scenario/1_canon.rpy:653
 translate english 7a4e4877:
 
     # sael raison "Laquelle ?"
-    sael raison ""
+    sael raison "Which is?"
 
 # game/scenario/1_canon.rpy:654
 translate english 7162407b:
 
     # elen peur "Quelqu'un nous explique où sont les toilettes."
-    elen peur ""
+    elen peur "Someone tells us where the bathroom is."
 
 # game/scenario/1_canon.rpy:655
 translate english f9ea4d9a:
 
     # lysa fatigue "Je sens que cette histoire va durer trente jours."
-    lysa fatigue ""
+    lysa fatigue "I can tell this is gonna be a long thirty days."
 
 # game/scenario/1_canon.rpy:656
 translate english 35d732f6:
 
     # think "La femme qui parlait de sa grand-mère ferme les yeux une seconde. C'est peut-être sa façon de compter jusqu'à dix."
-    think ""
+    think "The woman who mentioned her grandmother closes her eyes for a second. Maybe that's how she counts to ten."
 
 # game/scenario/1_canon.rpy:658
 translate english 3c08d7a4:
 
     # elen desaccord "Mais attendre, c'est risqué aussi, nooon ?"
-    elen desaccord ""
+    elen desaccord "But waiting's risky too, isn't iiiit?"
 
 # game/scenario/1_canon.rpy:659
 translate english 9241b547:
 
     # elen desaccord "Et si on reste là sans rien faire, ça va pas nous aider non plus !"
-    elen desaccord ""
+    elen desaccord "Standing around doing nothing isn't gonna help us either!"
 
 # game/scenario/1_canon.rpy:661
 translate english 0ae7db78:
 
     # sael "Donc il faut choisir. Soit on tente d'ouvrir la porte."
-    sael ""
+    sael "Then we have to choose. Either we try opening the door."
 
 # game/scenario/1_canon.rpy:662
 translate english 06923a7c:
 
     # sael "Soit on attend."
-    sael ""
+    sael "Or we wait."
 
 # game/scenario/1_canon.rpy:664
 translate english fbb3d36e:
 
     # think "Ryn attend une réponse. J'ai pas tellement envie de m'approcher de cette porte."
-    think ""
+    think "Ryn's waiting for an answer. I really don't want to go near that door."
 
 # game/scenario/1_canon.rpy:701
 translate english b6463728:
 
     # "Je mets mes mains à mon cou, il est légèrement douloureux."
-    ""
+    "I put both hands to my neck. It's a little sore."
 
 # game/scenario/1_canon.rpy:702
 translate english f0fc4b44:
 
     # think "Qu'est-ce qui m'arrive ? Qu'est-ce que je faisais, déjà ?"
-    think ""
+    think "What's happening to me? What was I just doing?"
 
 # game/scenario/1_canon.rpy:703
 translate english 1966f73c:
 
     # think "Ah oui, on hésitait sur la marche à suivre..."
-    think ""
+    think "Right. We were trying to decide what to do..."
 
 # game/scenario/1_canon.rpy:705
 translate english 602479b1:
 
     # "Je prends une grande inspiration sans trop savoir pourquoi."
-    ""
+    "I take a deep breath. I'm not sure why."
 
 # game/scenario/1_canon.rpy:706
 translate english 6955f8f4:
 
     # think "Qu'est ce qui m'arrive ?"
-    think ""
+    think "What's wrong with me?"
 
 # game/scenario/1_canon.rpy:707
 translate english da94aa94:
 
     # think "Pourquoi j'ai un mauvais présentiment ?"
-    think ""
+    think "Why do I feel like something's about to go wrong?"
 
 # game/scenario/1_canon.rpy:709
 translate english f75176f3:
 
     # "Je touche mon cou. J'ai l'impression qu'il me fait encore mal."
-    ""
+    "I touch my neck. I think it still hurts."
 
 # game/scenario/1_canon.rpy:710
 translate english 717ca128:
 
     # think "Pourquoi j'ai cette sensation bizarre ?"
-    think ""
+    think "Why do I feel so weird?"
 
 # game/scenario/1_canon.rpy:711
 translate english 650f9391:
 
     # think "J'ai vraiment l'impression d'avoir déjà vécu ça."
-    think ""
+    think "I could swear I've been through this before."
 
 # game/scenario/1_canon.rpy:722
 translate english 581320dd:
 
     # noam determine "Raah, on ne peut pas rester là à rien faire !"
-    noam determine ""
+    noam determine "Ugh, we can't just stand here doing nothing!"
 
 # game/scenario/1_canon.rpy:723
 translate english bf191a6c:
 
     # ryn determine "Enfin quelqu'un qui parle normalement !"
-    ryn determine ""
+    ryn determine "Finally, someone who makes sense!"
 
 # game/scenario/1_canon.rpy:724
 translate english bfc2fb4c:
 
     # mara taquin "Normalement ? Tu viens de trouver ton premier ami."
-    mara taquin ""
+    mara taquin "Makes sense, huh? You just made your first friend."
 
 # game/scenario/1_canon.rpy:725
 translate english 6436a0ea:
 
     # lysa blase "Ça commence fort."
-    lysa blase ""
+    lysa blase "We're off to a great start."
 
 # game/scenario/1_canon.rpy:726
 translate english 0cd3a83a:
 
     # think "J'ai déjà envie de retirer ma proposition."
-    think ""
+    think "I already want to take it back."
 
 # game/scenario/1_canon.rpy:727
 translate english e4ff2197:
 
     # think "Les caméras nous regardent, tout le monde nous regarde."
-    think ""
+    think "The cameras are watching us. Everyone's watching us."
 
 # game/scenario/1_canon.rpy:729
 translate english 998c5269:
 
     # ryn "Bon bouge de là !"
-    ryn ""
+    ryn "All right, get out of the way!"
 
 # game/scenario/1_canon.rpy:733
 translate english a9552460:
 
     # think "Il pose sa main sur le capteur. La porte ne s'ouvre pas."
-    think ""
+    think "He puts his hand on the scanner. The door doesn't open."
 
 # game/scenario/1_canon.rpy:739
 translate english a71c2a4a:
 
     # ryn "Raah, moi aussi je peux pas !"
-    ryn ""
+    ryn "Ugh, it won't let me in either!"
 
 # game/scenario/1_canon.rpy:740
 translate english 90845c3b:
 
     # ryn "Allez au suivant ! Qu'on termine ça au plus vite."
-    ryn ""
+    ryn "Next! Let's get this over with."
 
 # game/scenario/1_canon.rpy:742
 translate english 9f5de280:
 
     # noam raison "Bon, bah je vais tenter."
-    noam raison ""
+    noam raison "Okay, I'll give it a shot."
 
 # game/scenario/1_canon.rpy:743
 translate english d9109847:
 
     # "Je mets ma main sur la porte puis je vois comme une petite lumière verte qui scanne ma main."
-    ""
+    "I put my hand against the door. A little green light sweeps across it."
 
 # game/scenario/1_canon.rpy:762
 translate english 7a677d82:
 
     # think "Noam, Permission denied."
-    think ""
+    think "Noam. Permission denied."
 
 # game/scenario/1_canon.rpy:763
 translate english 2d67b078:
 
     # noam triste "Fait chier, ça marche pas..."
-    noam triste ""
+    noam triste "Shit. It's not working..."
 
 # game/scenario/1_canon.rpy:766
 translate english b4d520fe:
 
     # think "Je regarde plus en détail l'écran pour voir s'il y a d'autres indications."
-    think ""
+    think "I look closer at the screen to see if there's anything else on it."
 
 # game/scenario/1_canon.rpy:767
 translate english 8d58ac11:
 
     # noam surpris "Hein, c'est quoi ça ?"
-    noam surpris ""
+    noam surpris "Huh. What's that?"
 
 # game/scenario/1_canon.rpy:768
 translate english 4211c6fc:
 
     # think "Sur l'écran il est affiché en petit dans le coin supérieur droit : 3/3"
-    think ""
+    think "There's a tiny number in the top right corner: 3/3."
 
 # game/scenario/1_canon.rpy:770
 translate english a62237e2:
 
     # "Je me retourne face aux autres."
-    ""
+    "I turn back to the others."
 
 # game/scenario/1_canon.rpy:772
 translate english d7ad1e01:
 
     # noam hesitation "Y'a un chiffre bizarre à côté aussi, il y a écrit 3."
-    noam hesitation ""
+    noam hesitation "There's a number here too. It says three."
 
 # game/scenario/1_canon.rpy:774
 translate english 6f952d14:
 
     # kael surpris "Hein ? T'en es sûr ?"
-    kael surpris ""
+    kael surpris "What? You sure?"
 
 # game/scenario/1_canon.rpy:775
 translate english 1b41c4cf:
 
     # kael doute "Ça ne pourrait pas être..."
-    kael doute ""
+    kael doute "You don't think that's..."
 
 # game/scenario/1_canon.rpy:776
 translate english cf98ee05:
 
     # kael peur "Noam, éloigne-toi de la porte !"
-    kael peur ""
+    kael peur "Noam, get away from the door!"
 
 # game/scenario/1_canon.rpy:780
 translate english 848cc5b3:
 
     # noam peur "Quoi qu'est-ce qu'il y a ?!"
-    noam peur ""
+    noam peur "What? What's wrong?!"
 
 # game/scenario/1_canon.rpy:790
 translate english d3e7d7a9:
 
     # "Ma tête commence soudainement à tourner. Quelque chose ne va pas."
-    ""
+    "My head suddenly starts spinning. Something's wrong."
 
 # game/scenario/1_canon.rpy:792
 translate english e857f385:
 
     # "Quel est ce bruit ?"
-    ""
+    "What's that noise?"
 
 # game/scenario/1_canon.rpy:793
 translate english 21ea4b38:
 
     # think "Pourquoi je vois tout flou ?"
-    think ""
+    think "Why's everything blurry?"
 
 # game/scenario/1_canon.rpy:802
 translate english a262d40a:
 
     # think "Ma gorge me brûle..."
-    think ""
+    think "My throat's burning..."
 
 # game/scenario/1_canon.rpy:803
 translate english e7285683:
 
     # think "Pourquoi j'ai... j'..."
-    think ""
+    think "Why am I... I..."
 
 # game/scenario/1_canon.rpy:805
 translate english 7c641778:
 
     # think "Ma gorge me brûle encore. Exactement comme avant."
-    think ""
+    think "My throat's burning again. Just like before."
 
 # game/scenario/1_canon.rpy:806
 translate english 5cdece26:
 
     # think "Merde, pas encore... Pourquoi je connais cette sensation ?"
-    think ""
+    think "Shit, not again... Why do I know this feeling?"
 
 # game/scenario/1_canon.rpy:808
 translate english 557dc607:
 
     # think "Ça brûle au même endroit."
-    think ""
+    think "It burns in the same spot."
 
 # game/scenario/1_canon.rpy:809
 translate english b41f4e87:
 
     # think "Non... Je sais ce qui va arriver."
-    think ""
+    think "No... I know what's coming."
 
 # game/scenario/1_canon.rpy:811
 translate english 95f09903:
 
     # think "Put...a..."
-    think ""
+    think "Fu... ck..."
 
 # game/scenario/1_canon.rpy:826
 translate english 9155ae31:
 
     # think "Je retourne m'asseoir."
-    think ""
+    think "I go back to my seat."
 
 # game/scenario/1_canon.rpy:845
 translate english e44885de:
 
     # noam doute "On ne sait pas ce qu'on doit faire, il vaut mieux attendre les consignes."
-    noam doute ""
+    noam doute "We don't know what we're supposed to do. We should wait for instructions."
 
 # game/scenario/1_canon.rpy:847
 translate english a9bbc399:
 
     # ryn colere "Attendre ?! Tu plaisantes ?"
-    ryn colere ""
+    ryn colere "Wait?! Are you kidding?"
 
 # game/scenario/1_canon.rpy:848
 translate english 751dfda8:
 
     # lysa blase "Pour une fois que quelqu'un suggère de ne pas foncer tête baissée..."
-    lysa blase ""
+    lysa blase "Finally, someone who doesn't want to charge in headfirst..."
 
 # game/scenario/1_canon.rpy:849
 translate english 162582f8:
 
     # mara taquin "Je prends les paris. Dix minutes avant qu'il essaie quand même."
-    mara taquin ""
+    mara taquin "I'll take bets. Ten minutes till he tries it anyway."
 
 # game/scenario/1_canon.rpy:850
 translate english 218a2577:
 
     # sael raison "On observe, et on évite d'aggraver la situation."
-    sael raison ""
+    sael raison "We watch. We don't make things worse than they already are."
 
 # game/scenario/1_canon.rpy:852
 translate english a8ae7299:
 
     # julian taquin "Toujours à calmer le jeu, hein ? Tu veux qu'on te nomme président de la salle ?"
-    julian taquin ""
+    julian taquin "Always playing peacemaker, aren't you? Shall we elect you chair of the room?"
 
 # game/scenario/1_canon.rpy:853
 translate english 51c17855:
 
     # noam taquin "Je te laisse volontiers le poste."
-    noam taquin ""
+    noam taquin "You can have the job."
 
 # game/scenario/1_canon.rpy:854
 translate english c877fe4e:
 
     # julian sourire "Je n'ai jamais dit que ça m'intéressait."
-    julian sourire ""
+    julian sourire "I never said I was interested."
 
 # game/scenario/1_canon.rpy:855
 translate english 31c5e70c:
 
     # mara taquin "Alors pourquoi tu souris comme ça ?"
-    mara taquin ""
+    mara taquin "Then what are you smiling for?"
 
 # game/scenario/1_canon.rpy:856
 translate english 2bed2003:
 
     # julian neutre "Je ne souris pas."
-    julian neutre ""
+    julian neutre "I'm not smiling."
 
 # game/scenario/1_canon.rpy:858
 translate english 9a904d3a:
 
     # think "Jour un, et on en est déjà là, à se chamailler pour rien."
-    think ""
+    think "Day one and we're already bickering over nothing."
 
 # game/scenario/1_canon.rpy:860
 translate english 30f39b5e:
 
     # noam "Profitons-en pour observer cette salle en détail, on en apprendra peut-être un peu plus."
-    noam ""
+    noam "We could take a closer look around while we wait. Might find something out."
 
 # game/scenario/1_canon.rpy:862
 translate english e9c2b5e9:
 
     # kael sourire "Ouais, t'as sans doute raison."
-    kael sourire ""
+    kael sourire "Yeah, you're probably right."
 
 # game/scenario/1_canon.rpy:1044
 translate english 79cf789c:
 
     # "La porte reste fermée."
-    ""
+    "The door stays shut."
 
 # game/scenario/1_canon.rpy:1045
 translate english 8ba3a4cf:
 
     # think "Sortir d'ici n'est visiblement pas une option."
-    think ""
+    think "Looks like we're not getting out that way."
 
 # game/scenario/1_canon.rpy:1051
 translate english a9cc72d8:
 
     # "Je pose la main près du capteur."
-    ""
+    "I put my hand near the scanner."
 
 # game/scenario/1_canon.rpy:1052
 translate english 47aa782a:
 
     # "Un bip sec répond aussitôt."
-    ""
+    "It lets out a sharp beep."
 
 # game/scenario/1_canon.rpy:1053
 translate english 830e5fba:
 
     # think "Permission denied."
-    think ""
+    think "Permission denied."
 
 # game/scenario/1_canon.rpy:1054
 translate english e68738f0:
 
     # think "Cette porte aussi est fermée..."
-    think ""
+    think "This one's locked too..."
 
 # game/scenario/1_canon.rpy:1062
 translate english ddb65a7c:
 
     # "L'écran central du Conclave s'allume faiblement."
-    ""
+    "The Conclave's main screen flickers on, barely bright enough to see."
 
 # game/scenario/1_canon.rpy:1063
 translate english a6a879f5:
 
     # think "On dirait que le système attendait qu'on l'observe."
-    think ""
+    think "It's like the system was waiting for someone to look."
 
 # game/scenario/1_canon.rpy:1071
 translate english 73d9f210:
 
     # lysa "On en reparlera quand on sera sortis d'ici."
-    lysa ""
+    lysa "We'll talk when we're out of here."
 
 # game/scenario/1_canon.rpy:1084
 translate english f37eaeae:
 
     # lysa blase "Surtout ne touche à rien sans prévenir."
-    lysa blase ""
+    lysa blase "Don't touch anything without telling me first."
 
 # game/scenario/1_canon.rpy:1085
 translate english 9dde673a:
 
     # lysa colere "Ici, une erreur stupide pourrait tous nous tuer."
-    lysa colere ""
+    lysa colere "One stupid mistake in here could get us all killed."
 
 # game/scenario/1_canon.rpy:1086
 translate english 086b8312:
 
     # noam "Comment tu le sens ?"
-    noam ""
+    noam "How are you feeling about this?"
 
 # game/scenario/1_canon.rpy:1087
 translate english 6a30b8ce:
 
     # lysa blase "J'ai vu ta tête quand tu t'es réveillé. Reste près de moi, au moins le temps qu'on comprenne ce qui se passe."
-    lysa blase ""
+    lysa blase "I saw you when you woke up. Stay close, at least until we know what's going on."
 
 # game/scenario/1_canon.rpy:1088
 translate english 1bf774a9:
 
     # noam sourire "T'inquiète, je vais pas me rendormir."
-    noam sourire ""
+    noam sourire "Don't worry. I'm not going back to sleep."
 
 # game/scenario/1_canon.rpy:1089
 translate english 956a3ef0:
 
     # lysa blase "C'est pas exactement ça qui m'inquiète."
-    lysa blase ""
+    lysa blase "That's not exactly what I'm worried about."
 
 # game/scenario/1_canon.rpy:1098
 translate english 76d25592:
 
     # ryn "J'attends toujours qu'on m'explique ce bordel."
-    ryn ""
+    ryn "I'm still waiting for someone to tell me what the hell's going on."
 
 # game/scenario/1_canon.rpy:1111
 translate english 90f60d9d:
 
     # ryn colere2 "Cette porte me saoule."
-    ryn colere2 ""
+    ryn colere2 "I'm sick of this damn door."
 
 # game/scenario/1_canon.rpy:1112
 translate english f6c1b62b:
 
     # ryn colere "Et puis qu'est-ce qu'on fout là d'abord !"
-    ryn colere ""
+    ryn colere "And what the hell are we doing here anyway?!"
 
 # game/scenario/1_canon.rpy:1114
 translate english 33231d71:
 
     # noam surpris "Attends... Tu ne sais toujours pas pourquoi tu es là ?"
-    noam surpris ""
+    noam surpris "Wait... You still don't know why you're here?"
 
 # game/scenario/1_canon.rpy:1115
 translate english 141cc420:
