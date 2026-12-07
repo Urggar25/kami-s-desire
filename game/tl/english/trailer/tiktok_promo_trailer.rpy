@@ -4,11 +4,11 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:93
     old "UN SEUL REFUS SUFFIT."
-    new ""
+    new "ONE NO IS ALL IT TAKES."
 
     # game/trailer/tiktok_promo_trailer.rpy:99
     old "Le vote doit être unanime."
-    new ""
+    new "The vote has to be unanimous."
 
     # game/trailer/tiktok_promo_trailer.rpy:116
     old "POUR"
@@ -24,113 +24,113 @@ translate english strings:
 
     # game/trailer/tiktok_promo_trailer.rpy:145
     old "PAS SEULEMENT LIRE."
-    new ""
+    new "DON'T JUST READ."
 
     # game/trailer/tiktok_promo_trailer.rpy:155
     old "DÉBATTRE"
-    new ""
+    new "DEBATE"
 
     # game/trailer/tiktok_promo_trailer.rpy:155
     old "ENQUÊTER"
-    new ""
+    new "INVESTIGATE"
 
     # game/trailer/tiktok_promo_trailer.rpy:155
     old "CONVAINCRE"
-    new ""
+    new "PERSUADE"
 
     # game/trailer/tiktok_promo_trailer.rpy:155
     old "CHOISIR"
-    new ""
+    new "CHOOSE"
 
     # game/trailer/tiktok_promo_trailer.rpy:197
     old "12 REPRÉSENTANTS · 30 JOURS · UNANIMITÉ"
-    new ""
+    new "12 REPRESENTATIVES · 30 DAYS · UNANIMOUS VOTES"
 
     # game/trailer/tiktok_promo_trailer.rpy:205
     old "DISPONIBLE GRATUITEMENT SUR ITCH.IO"
-    new ""
+    new "PLAY FREE ON ITCH.IO"
 
     # game/trailer/tiktok_promo_trailer.rpy:212
     old "Jouez dès maintenant."
-    new ""
+    new "Play now."
 
     # game/trailer/tiktok_promo_trailer.rpy:242
     old "KAMI VOUS DONNE 30 JOURS."
-    new ""
+    new "KAMI GIVES YOU 30 DAYS."
 
     # game/trailer/tiktok_promo_trailer.rpy:242
     old "POUR CHANGER LES LOIS DU MONDE."
-    new ""
+    new "TO CHANGE THE LAWS OF THE WORLD."
 
     # game/trailer/tiktok_promo_trailer.rpy:242
     old "Douze représentants. Un Conclave. Chaque décision peut devenir irréversible."
-    new ""
+    new "Twelve representatives. One Conclave. Every decision can be final."
 
     # game/trailer/tiktok_promo_trailer.rpy:257
     old "TOUS LES TROIS JOURS"
-    new ""
+    new "EVERY THREE DAYS"
 
     # game/trailer/tiktok_promo_trailer.rpy:257
     old "VOUS DEVREZ VOTER."
-    new ""
+    new "YOU HAVE TO VOTE."
 
     # game/trailer/tiktok_promo_trailer.rpy:257
     old "KAMI'S DESIRES"
-    new ""
+    new "KAMI'S DESIRES"
 
     # game/trailer/tiktok_promo_trailer.rpy:316
     old "VOS DÉCISIONS ONT DES CONSÉQUENCES."
-    new ""
+    new "YOUR CHOICES HAVE CONSEQUENCES."
 
     # game/trailer/tiktok_promo_trailer.rpy:316
     old "IL N'EXISTE PAS TOUJOURS DE BON CHOIX."
-    new ""
+    new "THERE ISN'T ALWAYS A RIGHT CHOICE."
 
     # game/trailer/tiktok_promo_trailer.rpy:316
     old "Convaincre les autres peut sauver des vies. Ou en condamner."
-    new ""
+    new "Winning them over could save lives. Or get people killed."
 
     # game/trailer/tiktok_promo_trailer.rpy:362
     old "MAIS QUELQUE CHOSE DÉRAILLE."
-    new ""
+    new "BUT SOMETHING'S GOING WRONG."
 
     # game/trailer/tiktok_promo_trailer.rpy:362
     old "KAMI N'EST PLUS TOUT À FAIT LA MÊME."
-    new ""
+    new "KAMI ISN'T QUITE HERSELF."
 
     # game/trailer/tiktok_promo_trailer.rpy:362
     old "Et dans le Conclave, certaines choses ne devraient pas exister."
-    new ""
+    new "And there are things on the Conclave that shouldn't exist."
 
     # game/trailer/tiktok_promo_trailer.rpy:395
     old "CONVAINQUEZ-LES."
-    new ""
+    new "WIN THEM OVER."
 
     # game/trailer/tiktok_promo_trailer.rpy:395
     old "OU MANIPULEZ-LES."
-    new ""
+    new "OR PLAY THEM."
 
     # game/trailer/tiktok_promo_trailer.rpy:395
     old "CHAQUE VOIX COMPTE"
-    new ""
+    new "EVERY VOTE COUNTS"
 
     # game/trailer/tiktok_promo_trailer.rpy:424
     old "12 REPRÉSENTANTS."
-    new ""
+    new "12 REPRESENTATIVES."
 
     # game/trailer/tiktok_promo_trailer.rpy:424
     old "30 JOURS."
-    new ""
+    new "30 DAYS."
 
     # game/trailer/tiktok_promo_trailer.rpy:424
     old "UNE SEULE DÉCISION PEUT CHANGER DES MILLIONS DE VIES."
-    new ""
+    new "ONE DECISION CAN CHANGE MILLIONS OF LIVES."
 
     # game/trailer/tiktok_promo_trailer.rpy:447
     old "ALORS…"
-    new ""
+    new "SO..."
 
     # game/trailer/tiktok_promo_trailer.rpy:447
     old "QU'ALLEZ-VOUS VOTER ?"
-    new ""
+    new "HOW WILL YOU VOTE?"
 

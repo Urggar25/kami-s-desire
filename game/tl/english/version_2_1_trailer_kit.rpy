@@ -4,131 +4,131 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:69
     old "AUTORISER"
-    new ""
+    new "ALLOW"
 
     # game/version_2_1_trailer_kit.rpy:69
     old "LES"
-    new ""
+    new "TRAVEL"
 
     # game/version_2_1_trailer_kit.rpy:69
     old "DÉPLACEMENTS"
-    new ""
+    new "BETWEEN"
 
     # game/version_2_1_trailer_kit.rpy:69
     old "ENTRE"
-    new ""
+    new "ALL"
 
     # game/version_2_1_trailer_kit.rpy:69
     old "DISTRICTS"
-    new ""
+    new "DISTRICTS"
 
     # game/version_2_1_trailer_kit.rpy:77
     old "FRONTIÈRES"
-    new ""
+    new "BORDERS"
 
     # game/version_2_1_trailer_kit.rpy:77
     old "CADAVRES"
-    new ""
+    new "BODIES"
 
     # game/version_2_1_trailer_kit.rpy:77
     old "TU"
-    new ""
+    new "YOU"
 
     # game/version_2_1_trailer_kit.rpy:77
     old "N'Y ÉTAIS"
-    new ""
+    new "WEREN'T"
 
     # game/version_2_1_trailer_kit.rpy:77
     old "PAS"
-    new ""
+    new "THERE"
 
     # game/version_2_1_trailer_kit.rpy:86
     old "TOUT CITOYEN"
-    new ""
+    new "ALL CITIZENS"
 
     # game/version_2_1_trailer_kit.rpy:86
     old "PEUT CIRCULER"
-    new ""
+    new "MAY TRAVEL"
 
     # game/version_2_1_trailer_kit.rpy:86
     old "ENTRE LES DISTRICTS"
-    new ""
+    new "BETWEEN DISTRICTS"
 
     # game/version_2_1_trailer_kit.rpy:86
     old "SANS AUTORISATION"
-    new ""
+    new "WITHOUT PERMISSION"
 
     # game/version_2_1_trailer_kit.rpy:607
     old "APERÇU MINI-JEU"
-    new ""
+    new "MINIGAME PREVIEW"
 
     # game/version_2_1_trailer_kit.rpy:670
     old "SYNCHRONISATION MOTRICE"
-    new ""
+    new "MOTOR SYNCHRONIZATION"
 
     # game/version_2_1_trailer_kit.rpy:670
     old "RÉVEIL SOUS CONTRÔLE"
-    new ""
+    new "WAKE-UP SEQUENCE"
 
     # game/version_2_1_trailer_kit.rpy:722
     old "MAINTENIR  ▸  GLISSER"
-    new ""
+    new "HOLD  ▸  DRAG"
 
     # game/version_2_1_trailer_kit.rpy:736
     old "PRÉCISION  98 / 100"
-    new ""
+    new "ACCURACY  98 / 100"
 
     # game/version_2_1_trailer_kit.rpy:765
     old "RÉDACTION D'AMENDEMENT"
-    new ""
+    new "DRAFT THE AMENDMENT"
 
     # game/version_2_1_trailer_kit.rpy:765
     old "UNE SEULE PROPOSITION"
-    new ""
+    new "ONE PROPOSAL ONLY"
 
     # game/version_2_1_trailer_kit.rpy:776
     old "AMENDEMENT - COMMANDEMENT VI - MOUVEMENT"
-    new ""
+    new "AMENDMENT — COMMANDMENT VI — TRAVEL"
 
     # game/version_2_1_trailer_kit.rpy:814
     old "CONTRAINTE"
-    new ""
+    new "RULE"
 
     # game/version_2_1_trailer_kit.rpy:815
     old "Un amendement.\nUn seul.\nPersonne ne saura\nqui l'a écrit."
-    new ""
+    new "One amendment.\nJust one.\nNo one will know\nwho wrote it."
 
     # game/version_2_1_trailer_kit.rpy:837
     old "FATAL ASSEMBLY"
-    new ""
+    new "FATAL ASSEMBLY"
 
     # game/version_2_1_trailer_kit.rpy:837
     old "RECONSTITUER LE TEXTE OFFICIEL"
-    new ""
+    new "REBUILD THE OFFICIAL TEXT"
 
     # game/version_2_1_trailer_kit.rpy:863
     old "Remettez les mots dans le bon ordre."
-    new ""
+    new "Put the words back in order."
 
     # game/version_2_1_trailer_kit.rpy:867
     old "Montrez-moi que vous comprenez ce que vous votez."
-    new ""
+    new "Show me you know what you're voting on."
 
     # game/version_2_1_trailer_kit.rpy:898
     old "PRESSION"
-    new ""
+    new "PRESSURE"
 
     # game/version_2_1_trailer_kit.rpy:904
     old "Le Conclave vous regarde."
-    new ""
+    new "The Conclave is watching."
 
     # game/version_2_1_trailer_kit.rpy:940
     old "OBJECTION FRACTURÉE"
-    new ""
+    new "FRACTURED OBJECTION"
 
     # game/version_2_1_trailer_kit.rpy:940
     old "DUEL VERBAL"
-    new ""
+    new "VERBAL DUEL"
 
     # game/version_2_1_trailer_kit.rpy:989
     old "ESPACE"
@@ -136,23 +136,23 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1012
     old "GRIS"
-    new ""
+    new "GRAY"
 
     # game/version_2_1_trailer_kit.rpy:1016
     old "ROUGE"
-    new ""
+    new "RED"
 
     # game/version_2_1_trailer_kit.rpy:1017
     old "Esquiver"
-    new ""
+    new "Dodge"
 
     # game/version_2_1_trailer_kit.rpy:1020
     old "BLEU"
-    new ""
+    new "BLUE"
 
     # game/version_2_1_trailer_kit.rpy:1021
     old "Renvoyer l'argument"
-    new ""
+    new "Counter the Argument"
 
     # game/version_2_1_trailer_kit.rpy:1064
     old "VOTE EN COURS"
@@ -160,7 +160,7 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1065
     old "UNANIMITÉ REQUISE"
-    new ""
+    new "UNANIMOUS VOTE REQUIRED"
 
     # game/version_2_1_trailer_kit.rpy:1088
     old "VOTE POUR"
@@ -184,27 +184,27 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1115
     old "11 VOIX  ·  1 SUFFIT À TOUT BLOQUER"
-    new ""
+    new "11 VOTES  ·  ONE NO BLOCKS IT ALL"
 
     # game/version_2_1_trailer_kit.rpy:1137
     old "AMENDEMENT REJETÉ"
-    new ""
+    new "AMENDMENT REJECTED"
 
     # game/version_2_1_trailer_kit.rpy:1146
     old "UNANIMITÉ NON ATTEINTE — LE MONDE NE CHANGERA PAS AUJOURD'HUI"
-    new ""
+    new "NO UNANIMITY — THE WORLD WON'T CHANGE TODAY"
 
     # game/version_2_1_trailer_kit.rpy:1182
     old "SIGNAL INSTABLE"
-    new ""
+    new "UNSTABLE SIGNAL"
 
     # game/version_2_1_trailer_kit.rpy:1182
     old "COMPRENDRE KAMI"
-    new ""
+    new "UNDERSTAND KAMI"
 
     # game/version_2_1_trailer_kit.rpy:1209
     old "ZONE DE CONCENTRATION"
-    new ""
+    new "FOCUS ZONE"
 
     # game/version_2_1_trailer_kit.rpy:1223
     old "OBJECTIF"
@@ -212,11 +212,11 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1224
     old "Restez lucide.\nComprenez ce qu'elle dit vraiment."
-    new ""
+    new "Keep a clear head.\nFigure out what she's really saying."
 
     # game/version_2_1_trailer_kit.rpy:1228
     old "STABILITÉ 11.4 / 17.0 s"
-    new ""
+    new "STABILITY 11.4 / 17.0 s"
 
     # game/version_2_1_trailer_kit.rpy:1239
     old "TEMPS RESTANT"
@@ -224,11 +224,11 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1279
     old "FRACTURE"
-    new ""
+    new "FRACTURE"
 
     # game/version_2_1_trailer_kit.rpy:1279
     old "LE CANAL SE DÉCHIRE"
-    new ""
+    new "THE CHANNEL IS BREAKING UP"
 
     # game/version_2_1_trailer_kit.rpy:1312
     old "INTÉGRITÉ"
@@ -236,13 +236,13 @@ translate english strings:
 
     # game/version_2_1_trailer_kit.rpy:1317
     old "TRANSMISSION CORROMPUE — SÉQUENCE 4 / 6"
-    new ""
+    new "CORRUPTED TRANSMISSION — SEQUENCE 4 / 6"
 
     # game/version_2_1_trailer_kit.rpy:1327
     old "« Ma-Maintenez. Le. Si-signal. »"
-    new ""
+    new "\"H-Hold. The. S-signal.\""
 
     # game/version_2_1_trailer_kit.rpy:1332
     old "KAMI // CANAL 07"
-    new ""
+    new "KAMI // CHANNEL 07"
 
