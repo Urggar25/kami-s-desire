@@ -530,7 +530,7 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     ])
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.shot("wide", hold=0)
-    "Les pupitres s'éclairent. POUR. CONTRE. Deux mots, et toutes les nuances qui nous ont occupés depuis ce matin disparaissent."
+    "Les pupitres s'allument. Deux boutons. C'est déjà l'heure de voter ?"
     $ kd_direct.two_shot("elen", "nyra", duration=.32)
     elen inquiet "On a gagné un peu de temps, non ?"
     nyra reflechit "Oui. On a fait ce qu'on pouvait pour les prévenir. Je ne vais pas t'inventer un bilan, Elen."
@@ -553,7 +553,7 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     noam determine "Je le sais."
     $ kd_direct.shot("reaction", "kael", hold=0)
     "Je croise le regard de Kael. Il ne me regarde pas longtemps, puis baisse les yeux vers son pupitre."
-    think "Il cherche toujours la photo de Léa. Moi, le dessin de Juliette. Dans quelques minutes, ces objets auront l'air dérisoires, et je les chercherai quand même."
+    think "Kael a toujours pas retrouvé sa photo. Moi non plus, j'ai pas retrouvé le dessin. Je vérifierai encore sous le lit ce soir."
     play sound sfx_beep
     $ kd_direct.end()
     $ hideGroup()
@@ -733,7 +733,7 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     sael neutre "Ceux qui ont survécu n'ont plus à se cacher pour rester ensemble."
     ryn reflechit "Ce n'est pas la même chose que pouvoir rentrer chez soi."
     sael triste "Non."
-    "Ils ne se disputent pas. Je ne sais pas ce qui m'inquiète le plus : leur silence, ou le fait qu'il ait fallu tout ça pour qu'il existe."
+    "Ils se taisent. Je m'attendais à ce que Ryn lui réponde, mais il garde les yeux sur l'écran."
     $ kd_direct.shot("medium", "noam", hold=0)
     noam neutre "On a empêché le pire pour une partie d'entre eux."
     lysa neutre "Et on ne sait pas encore pour les autres."
@@ -767,7 +767,7 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     "Je regarde la place vide sur le bureau. Le dessin de Juliette n'est pas revenu."
     think "Douze votes pour. Et je ne sais toujours pas combien de personnes nous avons sauvées."
     "Je ferme la porte et vérifie que le verrou s'est enclenché."
-    think "Ce soir, je n'ai pas envie de croire que la peur doit gagner à chaque fois."
+    think "Je sais pas si j'arriverai à dormir. J'attends encore que Tomas nous écrive."
     $ kd_polish_reset()
     $ hideGroup()
     call show_chapter_title("Fin du chapitre 3", "Chapitre 3 — La confiance ne suffit pas") from _call_show_chapter_title_26

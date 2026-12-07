@@ -139,7 +139,7 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
     $ kd_direct.end()
     $ hideGroup()
 
-    "Je reste assis quelques secondes avant que mon ventre décide à ma place que la conversation est terminée."
+    "Je reste encore un peu sur le lit. Puis mon ventre gargouille."
 
     think "De la nourriture. Enfin. Pour une fois, j'ai une raison simple de sortir de cette chambre."
 
@@ -262,7 +262,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
     play music "audio/music/bgm_quiet_routine.mp3" fadein 1 volume 0.6
     "Je m'installe à distance raisonnable. Personne ne me souhaite la bienvenue, mais personne ne se lève non plus."
     "Pendant quelques minutes, la faim gagne sur tout le reste."
-    "On mange presque en silence, et pour la première fois depuis longtemps ce silence n'a rien de politique."
+    "On mange sans parler. Ça faisait un moment qu'on avait pas fait ça."
 
     $ kd_direct.shot("medium", "elen", hold=0)
     elen joie "C'est vraiment trop trop trop bon. Il manque juste un tout petit peu de sel."
@@ -294,7 +294,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
 
     mara fatigue "Mouais... On va d'abord attendre d'avoir mangé tout ça."
 
-    "Un vrai rire circule cette fois. Court, mais réel."
+    "Elen rit. Mara finit par rire aussi."
     $ kd_direct.shot("reaction", "sael", hold=0)
     stop music fadeout .6
     "Je souris à peine avant de croiser le regard de Sael. Elle n'a pas ri."
@@ -352,7 +352,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
     iris blase "Tu m'épuises."
 
     "Elle retourne à son assiette en levant les yeux au ciel. Je profite du calme retrouvé pour manger, et pendant quelques minutes personne ne parle de vote, de brouilleurs ou de ce que j'ai pu voir dans les couloirs."
-    "Elen, elle, continue de récupérer tout ce qui passe à portée de main avec une efficacité assez terrifiante."
+    "Elen, elle, regarde déjà si quelqu'un va lui laisser sa pomme."
 
     $ kd_direct.shot("medium", "elen", hold=0)
     elen joie "Quelqu'un veut sa pomme ?"

@@ -264,7 +264,7 @@ label _10_0_1_1_RELAIS_ARCHIVES:
             jump _10_0_1_1_RELAIS_ARCHIVES_SUITE
         "La grille":
             "Je place la paume contre les lamelles. Rien ne bouge. Même la poussière reste sur place."
-            noam taquin "Vous avez pensé à prévenir l'air qu'il était censé passer par ici ?"
+            noam taquin "C'est pas censé souffler, ce truc ?"
             "Je me rends compte que je parle à une grille. Je retire la main."
             jump _10_0_1_1_RELAIS_ARCHIVES_SUITE
         "Le conduit":
@@ -282,7 +282,7 @@ label _10_0_1_1_RELAIS_ARCHIVES_SUITE:
     play sound "audio/sfx_metal_creak.mp3" volume .15
     "En quittant l'allée, je crois entendre une deuxième fois le clic du conduit."
     "Je m'arrête. Le bruit s'arrête aussi."
-    think "Il faudrait que je demande à Elias si les machines ont le droit de faire exprès de m'énerver."
+    think "Je vais demander à Elias s'il entend la même chose."
     $ j10011_relay_archives_checked = True
     $ j10011_relays_checked.append("archives")
     $ j10011_relay_order.append("archives")
@@ -308,8 +308,8 @@ label _10_0_1_1_RELAIS_GYMNASE:
     iris reflechit "Les voyants sont verts, pourtant. Je les ai regardés en arrivant."
     noam surpris "Tu as vérifié le relais ?"
     iris colere "Non, j'ai posé les yeux dessus. Tu sais, ce truc qu'on fait quand on regarde quelque chose."
-    noam taquin "Tu es vraiment reposante à fréquenter."
-    iris taquin "Et toi vraiment courageux de rester à portée de mes poings."
+
+
     scene bg_cg051 at adaptive_fullscreen, j10_heat(0.0022 + 0.00055 * len(j10011_relays_checked)), kd_cg_frame(.50,.40,1.04,1.09,2.5) with dissolve
     "Elle prend une serviette, s'essuie le front et baisse le ton."
     iris fatigue "J'arrivais pas à dormir. J'ai pensé que ça aiderait."
@@ -543,7 +543,7 @@ label _10_0_1_1_2_ANNONCE_KAMI:
     $ kd_direct.two_shot("sael", "noam", duration=.32)
     sael reflechit "Tu as l'air d'avoir vu quelque chose de déplaisant."
     noam hesitation "Je ne sais pas."
-    sael mefiant "Une réponse peu satisfaisante."
+    sael mefiant "Ça m'aide pas beaucoup."
     noam fatigue "Je sais."
     "Elle me regarde encore, puis tend la main vers la direction du Conclave."
     sael determine "Viens. Elias pourra écouter ton rapport plus tard."
@@ -713,8 +713,8 @@ label _10_0_1_1_2_ANNONCE_KAMI:
     "Sa voix est calme, mais il vient de répondre plus vite que tous les autres."
     lysa reflechit "C'est la deuxième fois qu'on voudrait résoudre le problème en devinant ce que quelqu'un a fait. Ça ne nous réussit pas vraiment."
     julian inquiet "Nous pouvons au moins nous mettre d'accord sur la nécessité de protéger les gens."
-    mara taquin "Un discours de huit mots. Je suis impressionnée."
-    julian sourire "Dix, en réalité."
+
+
     $ kd_direct.shot("medium", "noam", hold=0)
     noam reflexion "J'aurais une question."
     "La discussion continue encore quelques secondes. Personne ne m'entend. Je recommence, plus fort."
