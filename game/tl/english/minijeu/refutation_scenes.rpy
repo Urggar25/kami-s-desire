@@ -324,39 +324,39 @@ translate english strings:
 
     # game/minijeu/refutation_scenes.rpy:143
     old "KAEL — L'ENREGISTREMENT"
-    new ""
+    new "KAEL — THE FOOTAGE"
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Je t'ai dit tout ce que je savais. [[Je n'ai rien caché]]."
-    new ""
+    new "I told you everything I know. [[I didn't hide anything]]."
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Et pourtant [[la vidéo ne colle pas]] avec ce que tu racontes."
-    new ""
+    new "And yet [[the footage doesn't match]] your story."
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Une caméra montre des images. [[Pas les intentions]]."
-    new ""
+    new "A camera shows what someone does. [[Not why they do it]]."
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Ce fichier, tu ne sais même pas [[s'il est complet]]."
-    new ""
+    new "You don't even know [[if the file's complete]]."
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Alors explique-moi pourquoi [[on voit cette séquence]]."
-    new ""
+    new "Then explain why [[we can see this clip]]."
 
     # game/minijeu/refutation_scenes.rpy:143
     old "L'enregistrement retrouvé"
-    new ""
+    new "The recovered recording"
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Chronologie de la soirée"
-    new ""
+    new "Timeline of the evening"
 
     # game/minijeu/refutation_scenes.rpy:143
     old "Mon intuition"
-    new ""
+    new "My intuition"
 
     # game/minijeu/refutation_scenes.rpy:156
     old "MARA — UN SOUVENIR IMPOSSIBLE"

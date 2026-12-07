@@ -812,8 +812,8 @@ screen investigation_video(sequence="kael_photo", background="bg_chambre", alarm
             textbutton ("PAUSE" if playing else "LECTURE") xpos 80 ypos 716 xsize 150 ysize 42 action ToggleScreenVariable("playing")
             textbutton "◀ IMAGE" xpos 245 ypos 716 xsize 140 ysize 42 action SetScreenVariable("frame_index", max(0, frame_index - 1))
             textbutton "IMAGE ▶" xpos 400 ypos 716 xsize 140 ysize 42 action SetScreenVariable("frame_index", min(total_frames, frame_index + 1))
-            textbutton ("VITESSE x%d" % speed) xpos 555 ypos 716 xsize 160 ysize 42 action SetScreenVariable("speed", 2 if speed == 1 else (4 if speed == 2 else 1))
-            textbutton ("ZOOM x%.2g" % zoom_level) xpos 730 ypos 716 xsize 150 ysize 42 action SetScreenVariable("zoom_level", 1.25 if zoom_level == 1.0 else (1.5 if zoom_level == 1.25 else 1.0))
+            textbutton (kd_tr("VITESSE x%d") % speed) xpos 555 ypos 716 xsize 160 ysize 42 action SetScreenVariable("speed", 2 if speed == 1 else (4 if speed == 2 else 1))
+            textbutton (kd_tr("ZOOM x%.2g") % zoom_level) xpos 730 ypos 716 xsize 150 ysize 42 action SetScreenVariable("zoom_level", 1.25 if zoom_level == 1.0 else (1.5 if zoom_level == 1.25 else 1.0))
             text "OBSERVÉS : [len(found)]" xpos 900 ypos 726 size 16 color "#8FAAB8"
             textbutton ("CONCLURE" if complete else "ANALYSE INCOMPLÈTE"):
                 xpos 1160 ypos 690 xsize 280 ysize 68
