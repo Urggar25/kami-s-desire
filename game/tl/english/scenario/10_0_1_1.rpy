@@ -4,7 +4,7 @@
 translate english 02d22a98:
 
     # "Je rêve du Conclave. Les sièges sont vides, les pupitres sont allumés et quelqu'un me demande encore de voter alors que le canon tire déjà."
-    "I dream about the Conclave. The seats are empty, the terminals are lit, and somebody's still asking me to vote even though it's already too late."
+    "I dream about the Conclave. The seats are empty, the terminals are lit, and somebody's still asking me to vote even though the cannon's already firing."
 
 # game/scenario/10_0_1_1.rpy:58
 translate english 1cd9d0b3:
@@ -352,7 +352,7 @@ translate english 217a5311:
 translate english bbec6244:
 
     # elias reflechit "Tu vois, au début de notre séjour, la ventilation tournait presque en permanence. Depuis hier, elle fonctionne de moins en moins et je comprends pas pourquoi. Même en forçant le débit ici, j'arrive à peine à sentir de l'air."
-    elias reflechit "When we first got here, the ventilation ran almost nonstop. Since yesterday it's been running less and less, and I don't know why. I can barely feel any air coming out."
+    elias reflechit "When we first got here, the ventilation ran almost nonstop. Since yesterday it's been running less and less, and I don't know why. Even when I crank up the airflow here, I can barely feel anything coming out."
 
 # game/scenario/10_0_1_1.rpy:207
 translate english a23397a5:
@@ -364,7 +364,7 @@ translate english a23397a5:
 translate english 3b9d24ff:
 
     # elias neutre "C'est possible. Si le refroidissement du canon prend trop de puissance, ça pourrait expliquer la chaleur. Mais regarde les valeurs : alimentation correcte, vannes ouvertes, débit normal. Il devrait au moins y avoir une alerte si le débit baisse."
-    elias neutre "Maybe the station's under more load than usual. The dashboard says everything's fine. There should at least be an alert if airflow's down."
+    elias neutre "Could be. If the cannon's cooling system is drawing too much power, that could explain the heat. But look at the readings: power's fine, valves are open, airflow's normal. We should at least get an alert if the airflow drops."
 
 # game/scenario/10_0_1_1.rpy:211
 translate english 36512043:
@@ -934,7 +934,7 @@ translate english 655ca63a:
 translate english 0f94b121:
 
     # think "Deux relais identiques, et pourtant j'ai l'impression que quelque chose d'autre se passe dans celui-ci."
-    think "Two identical readings, but something about this one feels different."
+    think "Two identical relays, but I've got a feeling there's something else going on in this one."
 
 # game/scenario/10_0_1_1.rpy:403
 translate english 2b98adb1:
@@ -1072,7 +1072,7 @@ translate english 4f0165a2:
 translate english 05141abe:
 
     # kami "Le Canon est très sollicité depuis hier. Son refroidissement mobilise une partie des ressources de la station. Vous allez donc avoir un peu chaud."
-    kami "The station's been running hard since yesterday. That takes resources away from things like keeping you comfortable. You may feel a little warm."
+    kami "The Cannon's been working overtime since yesterday. Keeping it cool takes up some of the station's resources. So it's going to get a little warm."
 
 # game/scenario/10_0_1_1.rpy:495
 translate english 0301e0b9:
@@ -1522,7 +1522,7 @@ translate english 72930fe5:
 translate english 162cb619:
 
     # kami "Alors les zones qui utiliseront encore des brouilleurs seront DÉTRUITES par le Canon !"
-    kami "Then any zone still using jammers will be DESTROYED!"
+    kami "Then any zone still using jammers will be DESTROYED by the Cannon!"
 
 # game/scenario/10_0_1_1.rpy:628
 translate english a2686ff8:
