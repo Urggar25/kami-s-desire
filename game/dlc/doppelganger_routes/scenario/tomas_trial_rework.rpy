@@ -22,6 +22,33 @@ default kd_tomas_trial_phase = 0
 default kd_tomas_trial_reconstruction = False
 default kd_tomas_hidden_successes = 0
 
+# Variables historiques conservées pour les sauvegardes et la roadmap.
+default j27a_yanma = False
+default j27a_eid = False
+default j27a_notes = False
+default j27a_chambre = False
+default j27a_iris = False
+default j27a_kael = False
+default j27a_sael = False
+default j27a_appareil_absent = False
+default j28a_plaque = False
+default j28a_bol = False
+default j28a_bulbuma = False
+default j28a_detours = 0
+default j28a_air_traced = False
+default j29a_reconstitution = 0
+default j29a_erreurs = 0
+default j29a_mobile = ""
+default j29a_badge_nyra = False
+default j29a_signal = False
+default j29a_objections = 0
+default j29a_accuse = ""
+default j29a_contradiction = False
+default j29a_nyra_detained = False
+default j30a_pirate_reveal = False
+default j30a_tomas_truth = False
+default j30a_nyra_escaped = False
+
 init 11 python:
     refutation_register(
         "kd_tomas_secret_badge", title=_("CONTRE-ENQUÊTE — LE RELEVÉ"), bg="bg_conclave",
@@ -2078,3 +2105,23 @@ label _30_0_1_1_0_1_B_ENTRY:
 label _26_0_1_1_0_1_VERDICT_NYRA_DISCOVERED:
     $ roadmap_complete("tomas_hidden_verdict")
     return
+
+label _27_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _27_0_1_1_0_1_A_ENTRY
+    jump _27_0_1_1_0_1_B_ENTRY
+
+label _28_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _28_0_1_1_0_1_A_ENTRY
+    jump _28_0_1_1_0_1_B_ENTRY
+
+label _29_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _29_0_1_1_0_1_A_ENTRY
+    jump _29_0_1_1_0_1_B_ENTRY
+
+label _30_0_1_1_0_1_REVEIL:
+    if kd_tomas_verdict == "nyra":
+        jump _30_0_1_1_0_1_A_ENTRY
+    jump _30_0_1_1_0_1_B_ENTRY

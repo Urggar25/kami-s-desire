@@ -1697,7 +1697,7 @@ init -2 python:
         },
         {
             "id": "ending_too_late_j30",
-            "title": "FIN — Convoi sans retour",
+            "title": "FIN — Destination inconnue",
             "short": "FIN 05",
             "label": "_30_0_1_1_0_0_FIN_PRODUCTION",
             "category": "ending",
@@ -1713,7 +1713,7 @@ init -2 python:
         },
         {
             "id": "ending_departure_doubles_j30",
-            "title": "FIN — Le faux départ",
+            "title": "FIN — Le départ des autres",
             "short": "FIN 06",
             "label": "_30_0_1_1_0_0_FIN_NAVETTE",
             "category": "ending",
@@ -1729,8 +1729,8 @@ init -2 python:
         },
         {
             "id": "ending_thirteenth_representative",
-            "title": "FIN — Le Polymorphe",
-            "short": "FIN 06",
+            "title": "FIN — Ceux qu'il veut libérer",
+            "short": "FIN 07",
             "label": "_30_0_1_1_0_0_VENTILATION",
             "category": "ending",
             "kind": "ending",

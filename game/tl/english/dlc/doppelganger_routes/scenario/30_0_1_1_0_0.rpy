@@ -732,12 +732,6 @@ translate english d8bc3c3c:
     # "Je fixe le sas fermé. Je n'ai aucune réponse."
     "I stare at the closed airlock. I don't have an answer."
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:343
-translate english 9c843649:
-
-    # "FIN — LE DÉPART DES AUTRES"
-    "ENDING — THE OTHERS LEAVE"
-
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:359
 translate english e9f8a8d7:
 
@@ -1055,12 +1049,6 @@ translate english 4d6afe13:
 
     # "Je serre ses doigts sans répondre. De l'autre côté de la porte, la barricade n'a pas bougé."
     "I squeeze her fingers without answering. The barricade on the other side of the door hasn't moved."
-
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:479
-translate english 12f3ad36:
-
-    # "FIN — DESTINATION INCONNUE"
-    "ENDING — UNKNOWN DESTINATION"
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:498
 translate english cd7c3bee:
@@ -1872,12 +1860,6 @@ translate english 199b2bb8:
     # "Puis tout s'éteint."
     "Then everything goes black."
 
-# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:737
-translate english dc853b5f:
-
-    # "FIN — CEUX QU'IL VEUT LIBÉRER"
-    "ENDING — THE ONES HE WANTS TO FREE"
-
 translate english strings:
 
     # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:141
@@ -1939,4 +1921,22 @@ translate english strings:
     # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:216
     old "Pousser la plaque du dessus dans le couloir."
     new "Push the top plate into the hall."
+
+    old "Le départ des autres"
+    new "The Others Leave"
+
+    old "ENDING 06 // JOUR 30"
+    new "ENDING 06 // DAY 30"
+
+    old "Destination inconnue"
+    new "Unknown Destination"
+
+    old "ENDING 05 // JOUR 30"
+    new "ENDING 05 // DAY 30"
+
+    old "Ceux qu'il veut libérer"
+    new "The Ones He Wants to Free"
+
+    old "ENDING 07 // JOUR 30"
+    new "ENDING 07 // DAY 30"
 

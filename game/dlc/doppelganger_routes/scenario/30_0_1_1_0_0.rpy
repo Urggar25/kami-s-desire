@@ -340,8 +340,16 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
     $ hideGroup()
     stop music fadeout 2.0
     scene black with fade
-    "FIN — LE DÉPART DES AUTRES"
-    call show_chapter_title("Fin du chapitre 9", "Chapitre 9 — Le dernier départ") from _call_show_chapter_title_13
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    $ roadmap_complete("ending_departure_doubles_j30")
+    call screen kd_ending_reached(_("Le départ des autres"), _("ENDING 06 // JOUR 30"))
+    $ _ending_screen_closed = _return
     return
 
 
@@ -476,8 +484,16 @@ label _30_0_1_1_0_0_FIN_PRODUCTION:
     $ hideGroup()
     stop music fadeout 2.0
     scene black with fade
-    "FIN — DESTINATION INCONNUE"
-    call show_chapter_title("Fin du chapitre 9", "Chapitre 9 — Le dernier départ") from _call_show_chapter_title_14
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    $ roadmap_complete("ending_too_late_j30")
+    call screen kd_ending_reached(_("Destination inconnue"), _("ENDING 05 // JOUR 30"))
+    $ _ending_screen_closed = _return
     return
 
 
@@ -734,6 +750,14 @@ label _30_0_1_1_0_0_VENTILATION:
     "Puis tout s'éteint."
 
     scene black with fade
-    "FIN — CEUX QU'IL VEUT LIBÉRER"
-    call show_chapter_title("Fin du chapitre 9", "Chapitre 9 — Le dernier départ") from _call_show_chapter_title_15
+    $ kd_direct.end()
+    $ cam_reset(t=0.0)
+    $ kd_polish_reset()
+    $ flashlight_off()
+    $ danger_off()
+    stop sound fadeout .3
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    $ roadmap_complete("ending_thirteenth_representative")
+    call screen kd_ending_reached(_("Ceux qu'il veut libérer"), _("ENDING 07 // JOUR 30"))
+    $ _ending_screen_closed = _return
     return
