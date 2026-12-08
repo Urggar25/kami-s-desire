@@ -169,6 +169,7 @@ label _26_0_1_1_0_0_DECISION:
 
     iris neutre "Tu peux encore décider d'attendre. Je ne vais pas te forcer à raconter cette histoire."
 
+    $ kd_ending_checkpoint("j26_camera")
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Montrer le corps de Mara à Kami":{"label":"_26_0_1_1_0_0_CAMERA"},"Garder la découverte secrète":{"label":"_26_0_1_1_0_0_SECRET"}}):
         "Que faire de la photographie ?"
         "Montrer le corps de Mara à Kami":

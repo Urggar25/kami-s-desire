@@ -419,6 +419,7 @@ label after_load:
     $ quick_menu_open = False
     $ lock_nsfw_content()
     $ migrate_known_character_names_from_save()
+    $ kd_ending_migrate()
     $ start_stat_xp_load_cooldown()
     return
 

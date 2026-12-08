@@ -106,6 +106,7 @@ label _29_0_1_1_0_0_1_1_PREPARATION:
     "Je reste seul devant la table. Personne me regarde."
     think "Je peux peut-être empêcher ça... Mais si elles me surprennent, ma couverture est foutue."
     $ hideGroup()
+    $ kd_ending_checkpoint("j29_syringe")
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Ne rien faire":{"label":"_29_0_1_1_0_0_1_1_SERINGUE_NE_RIEN_FAIRE"},"Remplacer le curare par de l'eau":{"label":"_29_0_1_1_0_0_1_1_SERINGUE_SABOTER"}}):
         "ESSAYER DE SAUVER JULIAN ?"
         "Ne rien faire":

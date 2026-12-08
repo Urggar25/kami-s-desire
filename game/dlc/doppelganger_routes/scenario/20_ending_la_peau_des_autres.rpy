@@ -1,6 +1,7 @@
 # Fin alternative payante : préservée du script original J20.
 # Déverrouillée uniquement lorsque le DLC « Les autres vies » est installé.
 label kd_dlc_la_peau_des_autres:
+    $ kd_ending_checkpoint("replay_peau")
     $ kd_direct.end()
     $ cam_reset(t=0.0)
     $ kd_polish_reset()
@@ -286,10 +287,8 @@ label kd_dlc_la_peau_des_autres:
     $ danger_off()
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
-    call screen kd_ending_reached(
-        _("La peau des autres"),
-        _("ENDING 01 // JOUR 20")
-    )
+    $ kd_ending_record("peau")
+    call screen kd_ending_reached(ending_id="peau")
     $ _ending_screen_closed = _return
 
     return

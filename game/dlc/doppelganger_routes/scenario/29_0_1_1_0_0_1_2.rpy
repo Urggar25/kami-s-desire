@@ -239,6 +239,7 @@ label _29_0_1_1_0_0_1_2_LABO:
     jump _29_0_1_1_0_0_1_2_REVELATION
 
 label _29_0_1_1_0_0_1_2_REVELATION:
+    $ kd_ending_checkpoint("replay_reus")
     scene bg_laboratoire at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "surpris", 0.27), ("elias", "surpris", 0.53), ("noam", "surpris", 0.79)])
     iris surpris "Alors ? Ça a marché ?"
@@ -278,8 +279,7 @@ label _29_0_1_1_0_0_1_2_REVELATION:
     scene black with fade
     pause 1.2
 
-    call screen kd_ending_reached(
-        "Reus ?",
-        "ENDING 11 // JOUR 29"
-    )
+    $ kd_ending_record("reus")
+    call screen kd_ending_reached(ending_id="reus")
     $ _ending_screen_closed = _return
+    return

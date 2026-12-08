@@ -800,6 +800,7 @@ screen bonus_content_menu():
                             add Solid("#24313E", xsize=120, ysize=34)
                 text _("SÉLECTION DE SCÈNES") style "bonus_heading" size 35 xalign 0.5 ypos 322
 
+    textbutton kd_ending_ui("archives") style "bonus_footer_button" xalign .5 ypos 750 action ShowMenu("kd_ending_archive")
     use bonus_footer(Return())
 
 
@@ -842,6 +843,7 @@ screen gallery_menu():
         use bonus_orbit_background
         use bonus_header(_("GALERIE D'IMAGES"), _("GALERIE D'IMAGES"))
         key "game_menu" action ShowMenu("bonus_content_menu")
+        textbutton kd_ending_ui("archives") style "bonus_filter_button" xsize 295 xpos 900 ypos 76 action ShowMenu("kd_ending_archive")
         hbox:
             xpos 1220
             ypos 76

@@ -392,6 +392,7 @@ label _24_0_1_1_0_0_ARCHIVES_ARRIVEE:
     "Pour une fois, il ne cherche pas à me corriger."
 
 
+    $ kd_ending_checkpoint("j24_archives")
     menu (screen="critical_choice", noam_expr="reflexion", cc_targets={"On ne peut pas attendre un texte parfait.":{"label":"_24_0_1_1_0_0_ARCHIVES_PRINCIPE"},"Vérifions ce que Kami devra produire.":{"label":"_24_0_1_1_0_0_ARCHIVES_PRODUCTION"}}):
         "Que conseiller à Tomas ?"
         "On ne peut pas attendre un texte parfait.":
@@ -1112,6 +1113,7 @@ label _24_0_1_1_0_0_VOTE:
 
     stop music fadeout 0.8
 
+    $ kd_ending_checkpoint("j24_vote")
     $ _j24_vote_ui_result = renpy.call_screen("vote_screen", allowed_choices=("pour", "abstention"))
 
     if vote_phase3_player_choice == "pour":

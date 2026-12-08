@@ -2017,6 +2017,9 @@ init -2 python:
         node_id = node["id"]
         if node.get("dev_only") and not store.roadmap_dev_mode:
             return "hidden"
+        ending = kd_ending_by_node(node_id)
+        if ending:
+            return "done" if kd_ending_known(ending["id"]) else "unknown"
         if store.roadmap_current_node == node_id:
             return "current"
         if node_id in store.roadmap_completed_nodes or roadmap_label_seen(node):
@@ -2052,7 +2055,7 @@ init -2 python:
     def roadmap_can_teleport(node):
         if not node or not roadmap_should_show(node) or not node.get("teleportable", False):
             return False
-        if not store.roadmap_dev_mode and kd_evolution_pending(node):
+        if not store.roadmap_dev_mode and (kd_evolution_pending(node) or kd_ending_by_node(node["id"])):
             return False
         label = node.get("label")
         if not label or not renpy.has_label(label):
@@ -2114,6 +2117,9 @@ init -2 python:
     def roadmap_display_title(node):
         if roadmap_is_redacted(node):
             return kd_tr("Données non découvertes")
+        ending = kd_ending_by_node(node["id"])
+        if ending:
+            return kd_ending_title(ending)
         return kd_tr(node.get("title", node["id"]))
 
     def roadmap_card_title(node):

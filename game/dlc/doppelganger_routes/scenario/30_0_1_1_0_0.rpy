@@ -138,6 +138,7 @@ label _30_0_1_1_0_0_VOTE:
     "Iris attend, sans essayer de choisir à ma place."
 
 label _30_0_1_1_0_0_SORTIE:
+    $ kd_ending_checkpoint("j30_escape")
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Tenter de démanteler la barricade devant la porte.":{"label":"_30_0_1_1_0_0_BARRICADE","pack":"origine"},"Ouvrir la ventilation et passer par les conduits.":{"label":"_30_0_1_1_0_0_VENTILATION","pack":"origine"}}):
         "Comment rejoindre la navette avant son départ ?"
         "Tenter de démanteler la barricade devant la porte.":
@@ -241,6 +242,7 @@ label _30_0_1_1_0_0_BARRICADE_RESULTAT:
 # =============================================================================
 
 label _30_0_1_1_0_0_FIN_NAVETTE:
+    $ kd_ending_checkpoint("replay_depart")
     play sound sfx_creak volume 0.6
 
     "La dernière plaque dérape contre le mur dans un fracas métallique. Iris manque de tomber avec elle. Je l'attrape par le bras tandis que la porte, enfin libre, s'ouvre entièrement."
@@ -348,7 +350,8 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     $ roadmap_complete("ending_departure_doubles_j30")
-    call screen kd_ending_reached(_("Le départ des autres"), _("ENDING 06 // JOUR 30"))
+    $ kd_ending_record("depart")
+    call screen kd_ending_reached(ending_id="depart")
     $ _ending_screen_closed = _return
     return
 
@@ -358,6 +361,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
 # =============================================================================
 
 label _30_0_1_1_0_0_FIN_PRODUCTION:
+    $ kd_ending_checkpoint("replay_destination")
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
     $ showGroup([
         ("iris", "fatigue", 0.35),
@@ -492,7 +496,8 @@ label _30_0_1_1_0_0_FIN_PRODUCTION:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     $ roadmap_complete("ending_too_late_j30")
-    call screen kd_ending_reached(_("Destination inconnue"), _("ENDING 05 // JOUR 30"))
+    $ kd_ending_record("destination")
+    call screen kd_ending_reached(ending_id="destination")
     $ _ending_screen_closed = _return
     return
 
@@ -502,6 +507,7 @@ label _30_0_1_1_0_0_FIN_PRODUCTION:
 # =============================================================================
 
 label _30_0_1_1_0_0_VENTILATION:
+    $ kd_ending_checkpoint("replay_liberer")
     $ current_period = "Matin"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
     play music "music/bgm_cold_metadata.mp3" fadein 0.8
@@ -758,6 +764,7 @@ label _30_0_1_1_0_0_VENTILATION:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     $ roadmap_complete("ending_thirteenth_representative")
-    call screen kd_ending_reached(_("Ceux qu'il veut libérer"), _("ENDING 07 // JOUR 30"))
+    $ kd_ending_record("liberer")
+    call screen kd_ending_reached(ending_id="liberer")
     $ _ending_screen_closed = _return
     return

@@ -354,6 +354,7 @@ label _21_0_1_1_0_REVEIL:
 
 
 label _21_0_1_1_EPILOGUE:
+    $ kd_ending_checkpoint("replay_compte")
 
     $ current_period = "Matin"
 
@@ -473,10 +474,8 @@ label _21_0_1_1_EPILOGUE:
     $ danger_off()
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
-    call screen kd_ending_reached(
-        "Le compte est bon",
-        "ENDING 02 // JOUR 21"
-    )
+    $ kd_ending_record("compte")
+    call screen kd_ending_reached(ending_id="compte")
     $ _ending_screen_closed = _return
 
     return

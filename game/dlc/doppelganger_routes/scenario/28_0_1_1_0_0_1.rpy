@@ -243,6 +243,7 @@ label _28_0_1_1_0_0_1_REUNION:
 label _28_0_1_1_0_0_1_CHOIX:
     scene bg_laboratoire at adaptive_fullscreen with dissolve
     $ showGroup([("nyra", "reflexion", 0.18), ("kael", "calme", 0.40), ("noam", "hesitation", 0.76)])
+    $ kd_ending_checkpoint("j28_target")
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Choisir Julian":{"label":"_28_0_1_1_0_0_1_JULIAN"},"Choisir Iris":{"label":"_28_0_1_1_0_0_1_IRIS"}}):
         "QUEL REPRÉSENTANT DE NEXUS FAUT-IL COPIER ?"
         "Choisir Julian":

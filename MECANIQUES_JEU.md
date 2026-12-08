@@ -438,3 +438,15 @@ Le splash ne modifie ni les sauvegardes ni la validation persistante de l'éditi
 |---|---|---|---|
 | Archive recadrée du J15 | L'image `bg_cg041` exclut le lit de l'ancien visuel nocturne ; scénario, minijeu et galerie réutilisent le même cadrage. L'original graphique reste dans le dépôt. | `game/visuals/scene_backgrounds.rpy`, `game/investigation_system.rpy`, `game/ui/menu.rpy` | `call investigation_video_run("noam_room", "bg_cg041", True)` |
 | Secours J6 Mystère | Intercepte une ancienne entrée vers le chapitre non publié, affiche une explication et revient au menu sans déverrouiller la route. | `game/scenario/5_0.rpy`, `game/ui/critical_choice.rpy`, `game/roadmap/story_map.rpy` | `jump _6_0_0_REVEIL_CHAMBRE` (compatibilité seulement) |
+
+
+## Archives des fins et reprise narrative
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Registre des fins | Identifiants stables, numéros, titres localisés, CG et nœuds de roadmap ; les entrées DLC restent dans le pack. | `game/ui/ending_registry.rpy`, `game/dlc/doppelganger_routes/endings.rpy` | `$ kd_ending_record("free_grille")` |
+| Archives des fins | Collection persistante, progression par pack, dossiers classifiés et reprise des conclusions réellement parcourues. | `game/ui/ending_screen.rpy` | `ShowMenu("kd_ending_archive")` |
+| Point de reprise narratif | Enregistre l'état complet Ren'Py dans un emplacement réservé séparé des sauvegardes manuelles et de l'autre édition. | `game/ui/ending_registry.rpy` | `$ kd_ending_checkpoint("j20_knife")` |
+| Écran de fin enregistré | Affiche le titre du registre, le compteur, les archives et les actions de reprise ; le bouton Continuer de la fin gratuite reste disponible. | `game/ui/ending_screen.rpy` | `call screen kd_ending_reached(ending_id="free_grille")` |
+
+Les points de reprise sont créés au passage réel dans une scène. Aucun état narratif n'est inventé pour les anciennes sauvegardes. Les titres non découverts sont masqués et la téléportation synthétique aux fins enregistrées est désactivée hors mode développeur. Tester les chargements, la reprise des choix, le jeu gratuit sans DLC et les traductions en Ren'Py avant publication.

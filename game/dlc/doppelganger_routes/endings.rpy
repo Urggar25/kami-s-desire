@@ -1,0 +1,16 @@
+# Métadonnées réservées au DLC — ne pas distribuer dans la base.
+init -29 python:
+    kd_ending_register("peau", 1, 20, ("La peau des autres", "The Skin of Others", "他人之肤", "A pele dos outros"), "ending_la_peau_des_autres", "bg_cg055", "j20_knife", pack="doppelganger_routes")
+    kd_ending_register("compte", 2, 21, ("Le compte est bon", "The Count Is Right", "人数无误", "A conta está certa"), "ending_echoes_ashes", "bg_cg049", "j20_knife", pack="doppelganger_routes")
+    kd_ending_register("ma_place", 3, 21, ("À ma place", "In My Place", "取代我", "No meu lugar"), "ending_at_my_place", "bg_cg067", "j21_qte", pack="doppelganger_routes")
+    kd_ending_register("laisse", 4, 21, ("Celui qu'on laisse derrière", "The One Left Behind", "被留下的人", "Aquele que fica para trás"), "ending_left_behind", "bg_cg059", "j21_qte", pack="doppelganger_routes")
+    kd_ending_register("destination", 5, 30, ("Destination inconnue", "Unknown Destination", "未知目的地", "Destino desconhecido"), "ending_too_late_j30", "bg_cg069", "j30_escape", pack="doppelganger_routes")
+    kd_ending_register("depart", 6, 30, ("Le départ des autres", "The Others Leave", "他人的离去", "A partida dos outros"), "ending_departure_doubles_j30", "bg_cg068", "j30_escape", pack="doppelganger_routes")
+    kd_ending_register("liberer", 7, 30, ("Ceux qu'il veut libérer", "The Ones He Wants to Free", "他想解放的人", "Aqueles que ele quer libertar"), "ending_thirteenth_representative", "bg_cg070", "j30_escape", pack="doppelganger_routes")
+    kd_ending_register("prix", 8, 30, ("Le prix d'une vie", "The Price of a Life", "生命的代价", "O preço de uma vida"), "ending_j30_julian_saved", "bg_cg077", "j29_syringe", pack="doppelganger_routes")
+    kd_ending_register("poids", 9, 30, ("Le poids du retour", "The Weight of Returning", "归途的重量", "O peso do retorno"), "ending_j30_julian_return", "bg_cg075", "j30_zero", pack="doppelganger_routes")
+    kd_ending_register("ta_place", 10, 30, ("À ta place", "In Your Place", "取代你", "No teu lugar"), "ending_j30_julian_keyper", "bg_cg076", "j30_zero", pack="doppelganger_routes")
+    kd_ending_register("reus", 11, 29, ("Reus ?", "Reus?", "雷乌斯？", "Reus?"), "revelation_j29_iris_reus", "bg_laboratoire", "j28_target", pack="doppelganger_routes")
+    kd_ending_register("bouc", 12, 30, ("Le Bouc émissaire", "The Scapegoat", "替罪羊", "O bode expiatório"), "ending_tomas_bouc", "bg_observation", "j26_trial", pack="doppelganger_routes")
+    kd_ending_register("princesse", 13, 30, ("Princesse", "Princess", "公主", "Princesa"), "ending_tomas_princesse", "bg_navette", "j29_release", pack="doppelganger_routes")
+    kd_ending_register("keyper", 14, 30, ("Keyper", "Keyper", "凯珀", "Keyper"), "ending_tomas_keyper", "bg_observation", "j29_release", pack="doppelganger_routes")

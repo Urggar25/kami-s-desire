@@ -463,6 +463,7 @@ label _20_0_1_1_IRIS_CONFRONTATION:
     "Ça devrait être facile."
     $ kd_direct.end()
     $ cam_reset(t=0.0)
+    $ kd_ending_checkpoint("j20_knife")
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Lâcher le couteau":{"label":"_20_0_1_1_LACHER_COUTEAU","pack":"doppelganger_routes"},"Garder le couteau":{"label":"_20_0_1_1_GARDER_COUTEAU"}}):
         "Que faire du couteau ?"
 
@@ -530,6 +531,7 @@ label _20_0_1_1_GARDER_COUTEAU:
 
     $ danger_off()
     $ cam_reset(t=0.0)
+    $ kd_ending_checkpoint("j20_qte")
     call trace_qte_sequence(
         j20_iris_trace_steps,
         "bg_cg052",
@@ -841,6 +843,7 @@ label _20_0_1_1_KAEL_QUESTION:
         ("kael", "doute", 0.70),
     ])
     $ cam_reset(t=0.0)
+    $ kd_ending_checkpoint("j20_kael")
     menu (screen="critical_choice", noam_expr="reflexion", cc_targets={"Je monte dans la navette.":{"label":"_20_0_1_1_KAEL_PARTIR","pack":"doppelganger_routes"},"Je reste s'il y a encore une chance de le sortir.":{"label":"_20_0_1_1_KAEL_RESTER","pack":"doppelganger_routes"}}):
         "Si demain la navette arrive... mais que quelqu'un reste coincé ici ?"
 
@@ -1058,6 +1061,7 @@ label _20_0_1_1_IRIS_QTE_ECHEC:
 
 
 label _20_0_1_1_IRIS_QTE_REUSSITE:
+    $ kd_ending_checkpoint("replay_free_grille")
 
     $ j20_iris_qte_success = True
 
@@ -1331,7 +1335,8 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
     $ danger_off()
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     $ roadmap_complete("ending_doppelganger_revelation")
-    call screen kd_ending_reached("Derrière la grille", "FIN GRATUITE // JOUR 20", button_text=("CONTINUER" if kd_dlc_unlocked("doppelganger_routes") else None))
+    $ kd_ending_record("free_grille")
+    call screen kd_ending_reached(ending_id="free_grille", button_text=("CONTINUER" if kd_dlc_unlocked("doppelganger_routes") else None))
     $ _ending_screen_closed = _return
 
     if kd_dlc_unlocked("doppelganger_routes"):

@@ -830,6 +830,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
 
 label _21_0_1_1_0_1_QTE:
+    $ kd_ending_checkpoint("j21_qte")
 
     scene bg_chambre at adaptive_fullscreen
 
@@ -994,6 +995,7 @@ label _21_0_1_1_0_1_QTE_ECHEC:
 
 
 label _21_0_1_1_0_1_FIN_A_MA_PLACE:
+    $ kd_ending_checkpoint("replay_ma_place")
 
     # La narration quitte Noam : l'original est mort.
     $ kd_direct.end()
@@ -1153,10 +1155,8 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
     $ danger_off()
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
-    call screen kd_ending_reached(
-        "À ma place",
-        "ENDING 03 // JOUR 21"
-    )
+    $ kd_ending_record("ma_place")
+    call screen kd_ending_reached(ending_id="ma_place")
     $ _ending_screen_closed = _return
 
     return
@@ -1585,6 +1585,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
 
 label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
+    $ kd_ending_checkpoint("replay_laisse")
 
     $ kd_direct.end()
     $ cam_reset(t=0.0)
@@ -1727,10 +1728,8 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
     $ danger_off()
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
-    call screen kd_ending_reached(
-        "Celui qu'on laisse derrière",
-        "ENDING 04 // JOUR 21"
-    )
+    $ kd_ending_record("laisse")
+    call screen kd_ending_reached(ending_id="laisse")
     $ _ending_screen_closed = _return
 
     return

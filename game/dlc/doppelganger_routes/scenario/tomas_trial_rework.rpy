@@ -674,6 +674,7 @@ label _26_0_1_1_0_1_PHASE6:
 # Durée cible : 2 à 4 minutes. Deux associations valides dans le même débat.
 # La route secrète n'est pas un bouton, une minuterie ou une condition de score.
 label _26_0_1_1_0_1_PHASE7:
+    $ kd_ending_checkpoint("j26_trial")
     $ kd_tomas_trial_phase = 7
     julian determine "On récapitule et on décide ce qu'on fait jusqu'au départ. Rien de définitif."
     ryn colere "Je refuse que vous enfermiez Sael alors que c'est le badge de Nyra qui apparaît."
@@ -1804,6 +1805,7 @@ label kd_tomas_crisis_cafeteria:
     return
 
 label _29_0_1_1_0_1_TOMAS_RELEASE_CHOICE:
+    $ kd_ending_checkpoint("j29_release")
     menu (screen="critical_choice", noam_expr="hesitation"):
         "Elen, désolé. Je ne peux pas la laisser mourir ici.":
             $ kd_tomas_release = True
@@ -1884,6 +1886,7 @@ label _30_0_1_1_0_1_TOMAS_NEW:
     jump _30_0_1_1_0_1_BOUC_NEW
 
 label _30_0_1_1_0_1_BOUC_NEW:
+    $ kd_ending_checkpoint("replay_bouc")
     $ kd_tomas_verdict = "sael"
     $ kd_tomas_b_reopened = True
     $ kd_tomas_transport = ""
@@ -1941,10 +1944,11 @@ label _30_0_1_1_0_1_BOUC_NEW:
     $ hideGroup()
     $ kd_tomas_ending = "bouc"
     $ roadmap_complete("ending_tomas_bouc")
-    call _30_0_1_1_0_1_TOMAS_FINISH("Le Bouc émissaire", "ENDING ALT B // JOUR 30") from _call_kdtomas_28
+    call _30_0_1_1_0_1_TOMAS_FINISH("Le Bouc émissaire", "ENDING ALT B // JOUR 30", ending_id="bouc") from _call_kdtomas_28
     return
 
 label _30_0_1_1_0_1_PRINCESSE_NEW:
+    $ kd_ending_checkpoint("replay_princesse")
     $ kd_tomas_verdict = "nyra"
     $ kd_tomas_release = True
     scene black
@@ -2010,10 +2014,11 @@ label _30_0_1_1_0_1_PRINCESSE_NEW:
     $ j30a_pirate_reveal = True
     $ j30a_nyra_escaped = True
     $ roadmap_complete("ending_tomas_princesse")
-    call _30_0_1_1_0_1_TOMAS_FINISH("Princesse", "ENDING ALT A1 // JOUR 30") from _call_kdtomas_29
+    call _30_0_1_1_0_1_TOMAS_FINISH("Princesse", "ENDING ALT A1 // JOUR 30", ending_id="princesse") from _call_kdtomas_29
     return
 
 label _30_0_1_1_0_1_KEYPER_NEW:
+    $ kd_ending_checkpoint("replay_keyper")
     $ kd_tomas_verdict = "nyra"
     $ kd_tomas_release = False
     # Canon auteur : Nyra a choisi de transférer TOUS les rescapés sur Keyper-II.
@@ -2046,10 +2051,10 @@ label _30_0_1_1_0_1_KEYPER_NEW:
     $ kd_tomas_transport = "keyper"
     $ kd_tomas_ending = "keyper"
     $ roadmap_complete("ending_tomas_keyper")
-    call _30_0_1_1_0_1_TOMAS_FINISH("Keyper", "ENDING ALT A2 // JOUR 30") from _call_kdtomas_30
+    call _30_0_1_1_0_1_TOMAS_FINISH("Keyper", "ENDING ALT A2 // JOUR 30", ending_id="keyper") from _call_kdtomas_30
     return
 
-label _30_0_1_1_0_1_TOMAS_FINISH(title, code):
+label _30_0_1_1_0_1_TOMAS_FINISH(title, code, ending_id=None):
     hide screen kd_tomas_alarm_overlay
     hide screen kd_tomas_search_hint
     $ flashlight_off()
@@ -2058,7 +2063,9 @@ label _30_0_1_1_0_1_TOMAS_FINISH(title, code):
     $ roadmap_complete("day_tomas_nyra_30" if kd_tomas_verdict == "nyra" else "day_30_0_1_1_0_1")
     stop music fadeout 0.7
     scene black with fade
-    call screen kd_ending_reached(title, code)
+    if ending_id:
+        $ kd_ending_record(ending_id)
+    call screen kd_ending_reached(title, code, ending_id=ending_id)
     $ _ending_screen_closed = _return
     return
 

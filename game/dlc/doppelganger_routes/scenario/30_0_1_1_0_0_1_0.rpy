@@ -289,8 +289,9 @@ label _30_0_1_1_0_0_1_0_LIBERATION:
     # Durée : 3m
 
 label _30_0_1_1_0_0_1_0_FIN:
+    $ kd_ending_checkpoint("replay_prix")
     # CG 077 : dernier départ de Noam, Julian-DG et Zero vers Keyper-IIB.
-    if renpy.loadable("images/background/cg/bg_cg077.png"):
+    if renpy.loadable("dlc/doppelganger_routes/images/cg/bg_cg077.png"):
         $ unlock_gallery_image("bg_cg077")
         scene bg_cg077 at adaptive_fullscreen with dissolve
     else:
@@ -307,10 +308,8 @@ label _30_0_1_1_0_0_1_0_FIN:
     scene black with fade
     stop music fadeout 0.2
     pause 1.2
-    call screen kd_ending_reached(
-        "Le prix d'une vie",
-        "ENDING 08 // JOUR 30"
-    )
+    $ kd_ending_record("prix")
+    call screen kd_ending_reached(ending_id="prix")
     $ _ending_screen_closed = _return
     return
     # Durée : 1m30

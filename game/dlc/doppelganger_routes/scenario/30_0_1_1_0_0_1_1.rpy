@@ -68,13 +68,14 @@ label _30_0_1_1_0_0_1_1_DOUBLE:
     # Durée : 2m30
 
 label _30_0_1_1_0_0_1_1_CHOIX:
+    $ kd_ending_checkpoint("j30_zero")
     # Le choix se fait directement face au double, sans revoir Zero.
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "hesitation", 0.27), ("dg_noam", "inquiet", 0.73)])
     "Je regarde le dessin de Juliette, puis mon double. Il ne dit rien. Il attend que je me décide."
     $ hideGroup()
     # CG 074 : les deux Noam face au dessin de Juliette, au moment du choix final.
-    if renpy.loadable("images/background/cg/bg_cg074.png"):
+    if renpy.loadable("dlc/doppelganger_routes/images/cg/bg_cg074.png"):
         $ unlock_gallery_image("bg_cg074")
         call kd_vn_cg_impact("#e4f0ff")
         scene bg_cg074 at adaptive_fullscreen with dissolve
@@ -89,6 +90,7 @@ label _30_0_1_1_0_0_1_1_CHOIX:
     # Durée : 1m
 
 label _30_0_1_1_0_0_1_1_RETOUR:
+    $ kd_ending_checkpoint("replay_poids")
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "fatigue", 0.27), ("dg_noam", "inquiet", 0.73)])
     noam raison "Je vais rentrer. J'ai promis à Juliette que je serais là, et j'arrive pas à me dire que je vais encore lui faire faux bond."
@@ -133,7 +135,7 @@ label _30_0_1_1_0_0_1_1_PETITE_SALLE_RETOUR:
     iris reflexion "Ouais, d'accord. Mais monte déjà, idiot."
     $ hideGroup()
     # CG 075 : Noam et Iris, dans la navette qui repart vers la Terre.
-    if renpy.loadable("images/background/cg/bg_cg075.png"):
+    if renpy.loadable("dlc/doppelganger_routes/images/cg/bg_cg075.png"):
         $ unlock_gallery_image("bg_cg075")
         scene bg_cg075 at adaptive_fullscreen with dissolve
     else:
@@ -146,15 +148,14 @@ label _30_0_1_1_0_0_1_1_PETITE_SALLE_RETOUR:
     scene black with fade
     stop music fadeout 0.2
     pause 1.2
-    call screen kd_ending_reached(
-        "Le poids du retour",
-        "ENDING 09 // JOUR 30"
-    )
+    $ kd_ending_record("poids")
+    call screen kd_ending_reached(ending_id="poids")
     $ _ending_screen_closed = _return
     return
     # Durée : 3m
 
 label _30_0_1_1_0_0_1_1_KEYPER:
+    $ kd_ending_checkpoint("replay_ta_place")
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "fatigue", 0.27), ("dg_noam", "inquiet", 0.73)])
     noam raison "Je vais sur Keyper. Tu peux rentrer sur Terre à ma place."
@@ -207,7 +208,7 @@ label _30_0_1_1_0_0_1_1_PETITE_SALLE_KEYPER:
     noam fatigue "Non. On y va."
     $ hideGroup()
     # CG 076 : Noam et Zero, dans la navette pour Keyper-IIB.
-    if renpy.loadable("images/background/cg/bg_cg076.png"):
+    if renpy.loadable("dlc/doppelganger_routes/images/cg/bg_cg076.png"):
         $ unlock_gallery_image("bg_cg076")
         scene bg_cg076 at adaptive_fullscreen with dissolve
     else:
@@ -220,10 +221,8 @@ label _30_0_1_1_0_0_1_1_PETITE_SALLE_KEYPER:
     scene black with fade
     stop music fadeout 0.2
     pause 1.2
-    call screen kd_ending_reached(
-        "À ta place",
-        "ENDING 10 // JOUR 30"
-    )
+    $ kd_ending_record("ta_place")
+    call screen kd_ending_reached(ending_id="ta_place")
     $ _ending_screen_closed = _return
     return
     # Durée : 3m
