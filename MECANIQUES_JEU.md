@@ -252,7 +252,7 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 | Sélection de scènes | Lance les scènes bonus ou relectures disponibles. | `game/ui/menu.rpy` | `textbutton "Scènes" action ShowMenu("scene_select_menu")` |
 | Boutique temporaire | Liste les objets, prix, possessions et accès à leur prévisualisation. | `game/systems/kami_shop_events.rpy` | `textbutton "Boutique" action ShowMenu("kami_shop_menu", initial_page=0)` |
 | Hub évènements | Centralise l'évènement actif, son statut et l'accès à ses écrans dédiés. | `game/events/seven_questions/event_screens.rpy` | `textbutton "Évènement" action ShowMenu("kami_event_menu")` |
-| Roadmap | Carte zoomable des nœuds du projet et de la progression narrative. | `game/roadmap/roadmap_menu.rpy` | `call screen roadmap_menu` |
+| Roadmap | Arbre par fragments de cinq jours, descendants du nœud frontière, navigation historique et animations locales. | `game/roadmap/roadmap_menu.rpy`, `game/roadmap/roadmap_fragments.rpy`, `game/roadmap/roadmap_interface.rpy` | `call screen roadmap_menu` |
 | Carte des routes | Graphe des branches narratives déjà vues par le joueur. | `game/roadmap/story_map.rpy` | `call screen story_map_menu` |
 
 ## Effets divers et infrastructure
@@ -459,3 +459,13 @@ Les points de reprise sont créés au passage réel dans une scène. Aucun état
 | Nettoyage RPYC | Supprime récursivement les seuls fichiers `.rpyc` sous `game/` et signale les échecs ; fermer Ren'Py avant exécution. | `game/nettoyer_rpyc.bat` | Double-cliquer sur `nettoyer_rpyc.bat`, puis relancer le jeu. |
 
 Outil réservé à la copie de développement contenant les sources `.rpy` ; exclu des distributions commerciales.
+
+
+## Roadmap dynamique par fragments
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Moteur des fragments | Index des descendants et jours, géométrie locale mise en cache (24 fragments), arrêt aux jours frontières et réduction de profondeur si densité excessive. | `game/roadmap/roadmap_fragments.rpy` | `$ kd_rm_fragment("day_0")` |
+| Roadmap animée | Chronologie verticale, flèches sur les nœuds frontières, retour/avance historique, zoom, découverte et points de reprise. | `game/roadmap/roadmap_interface.rpy` | `call screen roadmap_menu(focus_node_id="day_0")` |
+
+La flèche d'un nœud frontière explore uniquement ses descendants. Les événements du jour frontière sont reportés au fragment suivant ; les fins du dernier jour disponible restent dans le dernier fragment. Les identifiants et dépendances restent dans `ROADMAP_NODES`. Les branches masquées ne sont pas parcourues. Les performances et le rendu doivent être contrôlés en jeu (lint Ren'Py, navigation clavier/manette, sauvegardes, jeu sans DLC).

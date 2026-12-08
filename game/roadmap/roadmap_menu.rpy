@@ -1912,7 +1912,8 @@ init -2 python:
 
     # ROADMAP_NODES is populated above; layout once before its lookup index.
     # The structural node IDs and dependency edges remain unchanged.
-    roadmap_auto_layout(ROADMAP_NODES)
+    # Les coordonnées historiques servent uniquement à ordonner les branches.
+    # Le moteur fragmenté calcule les positions locales à la demande.
 
     ROADMAP_NODE_BY_ID = {node["id"]: node for node in ROADMAP_NODES}
 
@@ -2111,7 +2112,7 @@ init -2 python:
         return bool(
             node
             and not store.roadmap_dev_mode
-            and roadmap_status(node) in ("locked", "unknown")
+            and (roadmap_status(node) in ("locked", "unknown") or kd_evolution_pending(node))
         )
 
     def roadmap_display_title(node):
@@ -2401,249 +2402,6 @@ label before_main_menu:
 ## Écran principal
 ################################################################################
 
-screen roadmap_menu(focus_node_id=None, initial_zoom=None):
-    tag menu
-    modal True
-    zorder 220
-
-    default selected_node_id = roadmap_selected_or_latest(roadmap_selected_node)
-    default map_zoom = initial_zoom if initial_zoom is not None else 0.78
-    default map_filter = "all"
-    $ evolution_stats = kd_evolution_stats()
-
-    $ visible_nodes = [node for node in ROADMAP_NODES if roadmap_is_timeline_node(node) and roadmap_should_show(node) and (map_filter == "all" or (map_filter == "day" and roadmap_is_day(node)) or (map_filter == "choice" and roadmap_is_divergence(node)) or (map_filter == "debate" and roadmap_is_major_event(node) and not roadmap_is_divergence(node)) or (map_filter == "ending" and roadmap_is_ending(node)))]
-    $ map_w, map_h = roadmap_map_size(visible_nodes)
-    $ fit_zoom = roadmap_fit_zoom(visible_nodes)
-    $ z = max(fit_zoom, min(1.40, map_zoom))
-    $ canvas_w = max(1280, int(map_w * z))
-    $ canvas_h = max(800, int(map_h * z))
-    $ map_offset_x = max(0, int((canvas_w - map_w * z) / 2))
-    $ map_offset_y = max(0, int((canvas_h - map_h * z) / 2))
-    $ node_w = max(44, int(310 * z))
-    $ node_h = max(24, int(118 * z))
-    $ compact_nodes = z < 0.62
-    $ day_bands = roadmap_day_bands(visible_nodes)
-    $ visible_node_ids = set([node["id"] for node in visible_nodes])
-    $ selected_node = roadmap_node(selected_node_id) if selected_node_id in visible_node_ids else None
-    $ selected_path_ids = roadmap_ancestry(selected_node_id) if selected_node else set()
-    $ focus_id = focus_node_id or (selected_node_id if selected_node_id in visible_node_ids else roadmap_latest_node_id())
-
-    add "gui/roadmap/backgrounds/roadmap_bg_hologram.png"
-    add Solid("#02071199")
-    add "gui/roadmap/backgrounds/roadmap_overlay_scan.png"
-    add "gui/roadmap/backgrounds/roadmap_overlay_glitch.png" at roadmap_scan_sweep
-
-    key "game_menu" action NullAction()
-    key "K_ESCAPE" action NullAction()
-    key "mousedown_4" action SetScreenVariable("map_zoom", min(1.40, z * 1.12))
-    key "mousedown_5" action SetScreenVariable("map_zoom", max(fit_zoom, z / 1.12))
-
-    frame:
-        xpos 28
-        ypos 28
-        xsize 1864
-        ysize 1024
-        padding (22, 18)
-        background Frame("gui/roadmap/roadmap_panel_main.png", 18, 18)
-
-        fixed:
-            text "ARCHIVES DU CONCLAVE":
-                xpos 26
-                ypos 10
-                style "roadmap_title_text"
-            text (kd_evo("sequences") + " %d/%d   •   " % evolution_stats[:2] + kd_evo("endings") + " %d/%d" % evolution_stats[2:]):
-                xpos 30
-                ypos 70
-                style "roadmap_meta_text"
-
-            hbox:
-                xpos 28
-                ypos 114
-                spacing 12
-                add Solid("#55d7a0") xsize 34 ysize 3 yalign 0.5
-                text "JOURNÉES // CHRONOLOGIE PRINCIPALE" style "roadmap_meta_text"
-
-            hbox:
-                xpos 1168
-                ypos 102
-                spacing 8
-                textbutton "−":
-                    style "roadmap_small_button"
-                    xsize 58
-                    sensitive z > fit_zoom
-                    action SetScreenVariable("map_zoom", max(fit_zoom, z / 1.25))
-                textbutton "[int(z * 100)] %":
-                    style "roadmap_small_button"
-                    xsize 78
-                    action SetScreenVariable("map_zoom", fit_zoom)
-                textbutton "+":
-                    style "roadmap_small_button"
-                    xsize 58
-                    sensitive z < 1.40
-                    action SetScreenVariable("map_zoom", min(1.40, z * 1.25))
-                textbutton "Vue globale":
-                    style "roadmap_small_button"
-                    xsize 154
-                    action SetScreenVariable("map_zoom", fit_zoom)
-                textbutton "Centrer":
-                    style "roadmap_small_button"
-                    xsize 124
-                    action ShowMenu("roadmap_menu", focus_node_id=roadmap_latest_node_id(), initial_zoom=z)
-                textbutton "Retour":
-                    style "roadmap_small_button"
-                    xsize 112
-                    action Return()
-
-            hbox:
-                xpos 32
-                ypos 154
-                spacing 8
-                text "AFFICHER :" style "roadmap_legend_text" yalign 0.5
-                for filter_key, filter_name in [("all", "Tout"), ("day", "Journées"), ("choice", "Choix"), ("debate", "Débats"), ("ending", "Fins")]:
-                    textbutton kd_tr(filter_name):
-                        style "roadmap_filter_button"
-                        selected map_filter == filter_key
-                        action [SetScreenVariable("map_filter", filter_key), SetScreenVariable("selected_node_id", None), SetVariable("roadmap_selected_node", None)]
-
-            textbutton kd_evo("register"):
-                xpos 1135 ypos 154
-                style "roadmap_filter_button"
-                action Show("kd_evolution_register")
-
-            hbox:
-                xpos 32
-                ypos 210
-                spacing 20
-
-                frame:
-                    xsize 1280
-                    ysize 748
-                    background Solid("#020812aa")
-                    padding (0, 0)
-
-                    viewport:
-                        xsize 1280
-                        ysize 748
-                        draggable True
-                        scrollbars "both"
-                        pagekeys True
-                        xinitial roadmap_focus_initial(focus_id, "x", z, visible_nodes)
-                        yinitial roadmap_focus_initial(focus_id, "y", z, visible_nodes)
-
-                        fixed:
-                            xsize canvas_w
-                            ysize canvas_h
-
-                            # Columns are calculated from each day's first node.
-                            # A day with several events / critical choices widens
-                            # automatically until the next day starts.
-                            for band in day_bands:
-                                $ bx = map_offset_x + int(band["x"] * z)
-                                $ bw = max(8, int(band["width"] * z))
-                                add Solid("#367b9b13") xpos bx ypos 0 xsize bw ysize canvas_h
-                                add Solid("#69ccef32") xpos bx ypos 0 xsize max(1, int(2 * z)) ysize canvas_h
-                                add Solid("#69ccef1b") xpos (bx + bw - max(1, int(2 * z))) ypos 0 xsize max(1, int(2 * z)) ysize canvas_h
-                                add Solid("#69ccef32") xpos bx ypos 57 xsize bw ysize max(1, int(2 * z))
-                                text "JOUR [band['day']]":
-                                    xpos (bx + 14)
-                                    ypos 16
-                                    size max(15, int(23 * z))
-                                    color "#83d9f0a6"
-                                    font "fonts/Rajdhani-SemiBold.ttf"
-
-                            for node in visible_nodes:
-                                for req in roadmap_timeline_predecessors(node):
-                                    if req in visible_node_ids:
-                                        $ source = ROADMAP_NODE_BY_ID[req]
-                                        $ sx = map_offset_x + int(source["x"] * z) + node_w
-                                        $ sy = map_offset_y + int(source["y"] * z) + int(node_h / 2)
-                                        $ tx = map_offset_x + int(node["x"] * z)
-                                        $ ty = map_offset_y + int(node["y"] * z) + int(node_h / 2)
-                                        $ mx = int((sx + tx) / 2)
-                                        $ edge_state = roadmap_edge_status(req, node["id"])
-                                        $ edge_color = {"active": "#5cd3ffcc", "locked": "#39495699", "alt": "#b27bffcc", "vote": "#d6b15fcc", "ending": "#ff5f7acc"}.get(edge_state, "#5cd3ffcc")
-                                        $ edge_glow = {"active": "#5cd3ff22", "locked": "#39495618", "alt": "#b27bff22", "vote": "#d6b15f22", "ending": "#ff5f7a22"}.get(edge_state, "#5cd3ff22")
-                                        if selected_path_ids and not (req in selected_path_ids and node["id"] in selected_path_ids):
-                                            $ edge_color = "#334a5b48"
-                                            $ edge_glow = "#00000000"
-                                        if source["x"] == node["x"]:
-                                            # Lien vertical propre entre le jour et son
-                                            # choix : ne pas traverser les cartes en
-                                            # partant du bord droit du parent.
-                                            $ center_x = map_offset_x + int(node["x"] * z) + int(node_w / 2)
-                                            $ source_bottom = map_offset_y + int((source["y"] + 118) * z)
-                                            $ target_top = map_offset_y + int(node["y"] * z)
-                                            $ edge_top = min(source_bottom, target_top)
-                                            $ edge_height = max(2, abs(target_top - source_bottom))
-                                            add Solid(edge_glow) xpos (center_x - 3) ypos edge_top xsize 8 ysize edge_height
-                                            add Solid(edge_color) xpos center_x ypos edge_top xsize 2 ysize edge_height
-                                            add Solid(edge_color) xpos (center_x - 3) ypos (target_top - 3) xsize 8 ysize 8
-                                        else:
-                                            add Solid(edge_glow) xpos min(sx, mx) ypos (sy - 3) xsize max(6, abs(mx - sx)) ysize 8
-                                            add Solid(edge_glow) xpos (mx - 3) ypos min(sy, ty) xsize 8 ysize max(6, abs(ty - sy))
-                                            add Solid(edge_glow) xpos min(mx, tx) ypos (ty - 3) xsize max(6, abs(tx - mx)) ysize 8
-                                            add Solid(edge_color) xpos min(sx, mx) ypos sy xsize max(2, abs(mx - sx)) ysize 2
-                                            add Solid(edge_color) xpos mx ypos min(sy, ty) xsize 2 ysize max(2, abs(ty - sy)) 
-                                            add Solid(edge_color) xpos min(mx, tx) ypos ty xsize max(2, abs(tx - mx)) ysize 2
-                                            add Solid(edge_color) xpos (tx - 3) ypos (ty - 3) xsize 8 ysize 8
-
-                            for node in visible_nodes:
-                                $ nx = map_offset_x + int(node["x"] * z)
-                                $ ny = map_offset_y + int(node["y"] * z)
-                                button:
-                                    xpos nx
-                                    ypos ny
-                                    xsize node_w
-                                    ysize node_h
-                                    background Frame(roadmap_node_bg(node), 12, 12)
-                                    hover_background Frame(roadmap_node_bg(node, True), 12, 12)
-                                    action [
-                                        SetScreenVariable("selected_node_id", node["id"]),
-                                        SetVariable("roadmap_selected_node", node["id"]),
-                                    ]
-
-                                    fixed:
-                                        if selected_node_id == node["id"]:
-                                            add Solid("#e0faff") xpos 0 ypos 0 xsize node_w ysize max(2, int(5 * z))
-                                        if roadmap_is_ending(node):
-                                            add Solid("#ff5f7acc") xpos 0 ypos 0 xsize node_w ysize max(3, int(5 * z))
-                                            add Solid("#ff5f7acc") xpos 0 ypos (node_h - max(3, int(5 * z))) xsize node_w ysize max(3, int(5 * z))
-                                        if compact_nodes:
-                                            text kd_tr(node.get("short", node["id"])):
-                                                xalign 0.5
-                                                yalign 0.5
-                                                style "roadmap_node_code_text"
-                                                size max(15, int(24 * z))
-                                        else:
-                                            add Transform(roadmap_icon(node), size=(int(38 * z), int(38 * z))) xpos int(16 * z) ypos int(32 * z)
-                                            text kd_tr(node.get("short", node["id"])):
-                                                xpos int(64 * z)
-                                                ypos int(18 * z)
-                                                xsize int(218 * z)
-                                                style "roadmap_node_code_text"
-                                            text roadmap_card_title(node):
-                                                xpos int(64 * z)
-                                                ypos int(49 * z)
-                                                xsize int(204 * z)
-                                                ysize int(60 * z)
-                                                style "roadmap_node_title_text"
-                                                size max(15, int(19 * z))
-                                            if roadmap_can_teleport(node):
-                                                add Transform("gui/roadmap/icons/roadmap_icon_teleport.png", size=(int(24 * z), int(24 * z))) xpos int(272 * z) ypos int(14 * z)
-
-                use roadmap_node_details(selected_node)
-
-            hbox:
-                xpos 38
-                ypos 980
-                spacing 22
-                use roadmap_legend_item("#55d7a0", "Terminé")
-                use roadmap_legend_item("#5cd3ff", "En cours / disponible")
-                use roadmap_legend_item("#b27bff", "Embranchement")
-                use roadmap_legend_item("#ff5f7a", "Fin")
-                use roadmap_legend_item("#677989", "Verrouillé")
-                text "Molette : zoom  •  Glisser : déplacer  •  Vue globale : ajuster" style "roadmap_legend_text"
-
 screen roadmap_legend_item(color_value, label_value):
     hbox:
         spacing 8
@@ -2687,6 +2445,21 @@ screen roadmap_node_details(node):
 
                     null height 8
 
+                    $ registered_ending = kd_ending_by_node(node["id"])
+                    $ resume_key = kd_rm_checkpoint_for(node["id"])
+                    if registered_ending and kd_ending_known(registered_ending["id"]):
+                        textbutton kd_ending_ui("replay"):
+                            style "roadmap_action_button"
+                            sensitive kd_ending_has_checkpoint("replay_" + registered_ending["id"])
+                            action kd_ending_load_action("replay_" + registered_ending["id"])
+                        textbutton kd_ending_ui("branch"):
+                            style "roadmap_action_button"
+                            sensitive kd_ending_has_checkpoint(registered_ending["choice"])
+                            action kd_ending_load_action(registered_ending["choice"])
+                    elif resume_key and kd_ending_has_checkpoint(resume_key):
+                        textbutton kd_ending_ui("branch"):
+                            style "roadmap_action_button"
+                            action kd_ending_load_action(resume_key)
                     if roadmap_can_teleport(node):
                         textbutton ("Rejouer le choix / débat" if roadmap_is_major_event(node) else "Rejoindre cette séquence"):
                             style "roadmap_action_button"
@@ -2694,17 +2467,17 @@ screen roadmap_node_details(node):
                                 Hide("roadmap_menu"),
                                 Function(roadmap_jump_to_node, node["id"]),
                             ]
-                    else:
+                    elif not (registered_ending and kd_ending_known(registered_ending["id"])) and not (resume_key and kd_ending_has_checkpoint(resume_key)):
                         textbutton "Accès refusé par Kami":
                             style "roadmap_action_button"
                             sensitive False
 
-                    textbutton "Fermer la sélection":
+                    if roadmap_dev_mode:
+                        text node["id"] style "roadmap_code_text"
+                        text (node.get("label") or "") style "roadmap_code_text"
+                    textbutton kd_rm_text("clear"):
                         style "roadmap_action_button"
-                        action [
-                            SetScreenVariable("selected_node_id", None),
-                            SetVariable("roadmap_selected_node", None),
-                        ]
+                        action Function(kd_rm_select, None)
         else:
             vbox:
                 spacing 18
