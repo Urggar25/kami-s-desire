@@ -284,6 +284,8 @@ init python:
 
     # Ressources de travail uniquement : ne jamais les inclure dans les builds.
     build.classify('.development_pack/**', None)
+    build.classify('archives/**', None)
+    build.classify('tools/**', None)
 
     build.classify('**~', None)
     build.classify('**.bak', None)

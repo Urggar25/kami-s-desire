@@ -1,3 +1,275 @@
+# Regroupement de modules d'une même fonctionnalité. Les noms publics sont conservés.
+
+# --- kd_character_motion ---
+# One-shot additive sprite movements. No camera shake or blocking pause.
+default kd_pending_character_motion = None
+
+transform kd_motion_arc(dx, dy, rise, settle):
+    subpixel True
+    xoffset 0
+    yoffset 0
+    easeout rise xoffset dx yoffset dy
+    ease settle xoffset 0 yoffset 0
+
+transform kd_motion_shiver(dx, t):
+    subpixel True
+    xoffset 0
+    linear t xoffset dx
+    linear t xoffset (-dx)
+    linear t xoffset (dx / 2)
+    easeout t xoffset 0
+
+transform kd_motion_laugh:
+    subpixel True
+    yoffset 0
+    easeout .09 yoffset -9
+    easein .09 yoffset 0
+    easeout .09 yoffset -5
+    easein .18 yoffset 0
+
+transform kd_motion_idle:
+    xoffset 0
+    yoffset 0
+
+init python:
+    # Durations and amplitudes are deliberately small at 1920x1080.
+    KD_CHARACTER_MOTIONS = {
+        "sigh": (0, 9, .28, .37),
+        "surprise": (0, -16, .09, .16),
+        "exasperation": (5, 6, .16, .28),
+        "embarrassed": (10, 5, .15, .28),
+        "interest": (0, -7, .18, .27),
+        "suspicion": (-5, 0, .22, .28),
+        "step_back": (18, 5, .14, .21),
+        "recoil": (18, 5, .14, .21),
+        "approach": (0, -10, .20, .30),
+        "lean_forward": (0, -11, .16, .24),
+        "exhausted": (0, 15, .28, .42),
+        "shock": (0, -20, .10, .20),
+        "emphasis": (0, -6, .08, .17),
+        "enter": (18, 0, .12, .23),
+        "exit": (-18, 0, .16, .24),
+    }
+
+    def kd_character_motion(name):
+        if name == "anger":
+            return kd_motion_shiver(9, .045)
+        if name == "nervous":
+            return kd_motion_shiver(5, .125)
+        if name == "hesitate":
+            return kd_motion_shiver(4, .125)
+        if name == "laugh":
+            return kd_motion_laugh
+        if name in KD_CHARACTER_MOTIONS:
+            return kd_motion_arc(*KD_CHARACTER_MOTIONS[name])
+        return kd_motion_idle
+
+    def kd_queue_character_motion(tag, name):
+        # Applied after the line's normal camera/lighting callback.
+        store.kd_pending_character_motion = (tag, name)
+
+    def kd_play_queued_character_motion(speaker):
+        pending = store.kd_pending_character_motion
+        if pending is None:
+            return
+        store.kd_pending_character_motion = None
+        tag, name = pending
+        if speaker != tag or renpy.is_skipping() or not persistent.kd_dialogue_direction:
+            return
+        if scene_has_no_character_sprites() or not renpy.showing(tag, layer="master"):
+            return
+        if renpy.get_screen("kami_broadcast_ui") or renpy.get_screen("kd_news_broadcast"):
+            return
+        if store.kd_direction_active and tag in kd_direct_visible():
+            kd_direct_draw(tag, reaction=name)
+            return
+        st = store.char_state.get(tag)
+        if not st:
+            return
+        expr = kd_direct_expression(tag)
+        x, y = st.get("x", .5), st.get("y", 1.0)
+        scale = st.get("group_scale", 1.0)
+        mode = st.get("mode")
+        z = st.get("zorder", 0)
+        base = [Position(xalign=x, yalign=y)]
+        if mode == "focus":
+            base.append(char_focus(scale))
+            z = 500
+        elif mode == "dim":
+            base.append(char_dim(.35, scale))
+        else:
+            base.append(char_restore_scaled(scale))
+        renpy.show(tag + " " + expr, tag=tag, layer="master",
+                   at_list=base + [kd_character_motion(name)], zorder=z)
+
+
+# --- kd_direction_camera ---
+# Existing camera coordinates, but deterministic ATL transitions instead of mouse tracking.
+transform kd_direct_cam_ease(dx0, dy0, z0, dx1, dy1, z1, t):
+    subpixel True
+    xalign 0.5
+    yalign 0.5
+    xoffset dx0
+    yoffset dy0
+    zoom z0
+    ease t xoffset dx1 yoffset dy1 zoom z1
+
+transform kd_direct_cam_linear(dx0, dy0, z0, dx1, dy1, z1, t):
+    subpixel True
+    xalign 0.5
+    yalign 0.5
+    xoffset dx0
+    yoffset dy0
+    zoom z0
+    linear t xoffset dx1 yoffset dy1 zoom z1
+
+transform kd_direct_cam_out(dx0, dy0, z0, dx1, dy1, z1, t):
+    subpixel True
+    xalign 0.5
+    yalign 0.5
+    xoffset dx0
+    yoffset dy0
+    zoom z0
+    easeout t xoffset dx1 yoffset dy1 zoom z1
+
+transform kd_direct_cam_in(dx0, dy0, z0, dx1, dy1, z1, t):
+    subpixel True
+    xalign 0.5
+    yalign 0.5
+    xoffset dx0
+    yoffset dy0
+    zoom z0
+    easein t xoffset dx1 yoffset dy1 zoom z1
+
+init python:
+    def kd_direct_clamp(v, lo=0.0, hi=1.0):
+        return max(lo, min(hi, float(v)))
+
+    def kd_direct_center_for(x, zoom):
+        return 0.5 if zoom <= 1.001 else kd_direct_clamp(0.5+(x-0.5)*zoom/(zoom-1))
+
+    def kd_direct_cam_apply(x, y, z, duration=.4, easing="ease"):
+        x, y, z = kd_direct_clamp(x), kd_direct_clamp(y), kd_direct_clamp(z, 1, 1.85)
+        t = kd_direct_clamp(duration, 0, 2)
+        if renpy.is_skipping() or not persistent.kd_dialogue_direction:
+            t = 0
+        factory = {"ease": kd_direct_cam_ease, "linear": kd_direct_cam_linear,
+                   "easein": kd_direct_cam_in, "easeout": kd_direct_cam_out}.get(easing, kd_direct_cam_ease)
+        for layer in ("bgcam", "master"):
+            x0, y0, z0 = cam_current(layer)
+            w, h = config.screen_width, config.screen_height
+            dx0, dy0 = (0.5-x0)*w*(z0-1), (0.5-y0)*h*(z0-1)
+            dx1, dy1 = (0.5-x)*w*(z-1), (0.5-y)*h*(z-1)
+            if not t:
+                dx0, dy0, z0 = dx1, dy1, z
+            renpy.show_layer_at([factory(dx0,dy0,z0,dx1,dy1,z,t)], layer=layer)
+            if layer == "bgcam":
+                store.bg_cam_x_cur, store.bg_cam_y_cur, store.bg_cam_z_cur = x,y,z
+            else:
+                store.cam_x_cur, store.cam_y_cur, store.cam_z_cur = x,y,z
+
+
+# --- kd_direction_cast ---
+# Existing sprites only. No facial or skeletal asset is synthesized.
+transform kd_direct_pose(x, y, scale=1.0, facing=1, dim=0.0, dx=0, dy=0, t=.22, active=False):
+    subpixel True
+    xalign x
+    yalign y
+    zoom scale
+    xzoom facing
+    alpha 1.0
+    matrixcolor (TintMatrix("#8d97b8") * BrightnessMatrix(dim) * SaturationMatrix(0.55) if dim < 0 else TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0))
+    xoffset 0
+    yoffset (10 if active else 0)
+    easeout t xoffset dx yoffset dy
+    ease t xoffset 0 yoffset 0
+
+transform kd_direct_move(x0, x, y, scale=1.0, facing=1, t=.35, dim=0.0):
+    subpixel True
+    xalign x0
+    yalign y
+    zoom scale
+    xzoom facing
+    alpha 1.0
+    matrixcolor (TintMatrix("#8d97b8") * BrightnessMatrix(dim) * SaturationMatrix(0.55) if dim < 0 else TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0))
+    ease t xalign x
+
+transform kd_direct_arrive(x, y, scale=1.0, facing=1, dx=90, t=.3):
+    subpixel True
+    xalign x
+    yalign y
+    zoom scale
+    xzoom facing
+    alpha 0.0
+    xoffset dx
+    easeout t alpha 1.0 xoffset 0
+
+transform kd_direct_depart(x, y, scale=1.0, facing=1, dx=160, t=.3):
+    subpixel True
+    xalign x
+    yalign y
+    zoom scale
+    xzoom facing
+    alpha 1.0
+    easein t alpha 0.0 xoffset dx
+
+init python:
+    KD_DIRECT_REACTIONS = {
+        "sigh": (0,8,.27), "surprise": (-9,-14,.13), "exasperation": (4,7,.24),
+        "embarrassed": (12,5,.25), "interest": (0,-8,.28), "laugh": (0,-9,.14),
+        "suspicion": (-5,0,.25), "silence": (0,0,.3),
+        "step_back": (18,6,.28), "approach": (-12,-8,.28),
+        "recoil": (18,6,.175), "anger": (9,0,.09), "hesitate": (5,3,.25),
+        "lean_forward": (0,-11,.20), "exhausted": (0,15,.35),
+        "nervous": (5,0,.25), "shock": (0,-16,.15), "emphasis": (0,-6,.125),
+    }
+
+    def kd_direct_visible():
+        return tuple(a for a in store.kd_direction_actors
+                     if a in store.char_state and renpy.showing(a, layer="master"))
+
+    def kd_direct_expression(tag):
+        attrs = renpy.get_attributes(tag, layer="master") or ()
+        if attrs and renpy.has_image(tag+" "+attrs[0]):
+            return attrs[0]
+        return store.char_state.get(tag, {}).get("expr","neutre")
+
+    def kd_direct_refresh_focus():
+        for actor in kd_direct_visible():
+            kd_direct_draw(actor)
+
+    def kd_direct_draw(tag, reaction=None, dim=None, old_x=None, entry=None):
+        if tag not in kd_direct_visible():
+            return
+        st = store.char_state[tag]
+        x,y = st.get("x",.5),st.get("y",1.0)
+        expr = kd_direct_expression(tag)
+        st["expr"],st["mode"] = expr,None
+        scale,facing,depth = store.kd_direction_poses.get(tag,(st.get("group_scale",1.0),1,0))
+        speaker = store.kd_direction_speaker
+        active = speaker == tag
+        if dim is None:
+            dim = -0.28 if speaker is not None and not active else 0.0
+        if active:
+            scale = max(scale, .98)
+        # Match historical speaker contrast and foreground ordering.
+        # Keep the authored composition and camera untouched.
+        skip = renpy.is_skipping() or not persistent.kd_dialogue_direction
+        if reaction:
+            dx,dy,t = KD_DIRECT_REACTIONS.get(reaction,(0,0,.2))
+            tr = kd_direct_pose(x,y,scale,facing,dim,0,0,0)
+            if not skip:
+                tr = [tr, kd_character_motion(reaction)]
+        elif entry is not None:
+            tr = kd_direct_arrive(x,y,scale,facing,entry,0 if skip else .3)
+        elif old_x is not None:
+            tr = kd_direct_move(x if skip else old_x,x,y,scale,facing,0 if skip else .22,dim)
+        else:
+            tr = kd_direct_pose(x,y,scale,facing,dim,0,0,0 if skip else .13,active and not skip)
+        renpy.show(tag+" "+expr,tag=tag,layer="master",at_list=(tr if isinstance(tr,list) else [tr]),zorder=(500 if active else st.get("zorder",0)+depth))
+
+
+# --- kd_direction_core ---
 # Opt-in: legacy autofocus remains active everywhere outside begin/end.
 default persistent.kd_dialogue_direction = True
 default kd_direction_active = False
@@ -318,3 +590,16 @@ screen kd_direction_split(targets):
             add kd_face(tag, size=min(650, panel_width - 40)) xalign 0.5 ypos 35
             if i > 0:
                 add Solid("#d6e5ed", xysize=(3, panel_height))
+
+
+# --- kd_direction_profiles ---
+# (minimum lines between cuts, solo zoom, move duration)
+init -1 python:
+    KD_DIRECT_PROFILES = {
+        "casual": (2, 1.55, 0.26),
+        "comedy": (1, 1.70, 0.17),
+        "intimate": (3, 1.57, 0.45),
+        "debate": (2, 1.58, 0.23),
+        "confrontation": (1, 1.72, 0.16),
+        "horror": (4, 1.54, 0.75),
+    }

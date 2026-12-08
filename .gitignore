@@ -23,3 +23,7 @@ dist/
 Thumbs.db
 Desktop.ini
 
+
+# Editor backups; historical snapshots already tracked under archives/.
+*.bak
+.~lock.*#

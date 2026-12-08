@@ -69,23 +69,23 @@ Dernier audit complet : **30 septembre 2026** — refonte de la mise en scène (
 | Relecture d'un souvenir de lien | Rejoue une mémoire débloquée sans consommer un créneau ni modifier la progression. | `game/scenario/free_time.rpy` | `call REPLAY_CHARACTER_LINK("lysa", 1)` |
 | Navigation par couloirs | Fait circuler le joueur entre couloirs, portes et salles du Conclave. | `game/scenario/map.rpy` | `call CORRIDOR_NAVIGATION(start_corridor="dortoir")` |
 | Carte du Conclave | Ouvre la carte de déplacement manuel et filtre les salles accessibles. | `game/scenario/map.rpy` | `call OPEN_CONCLAVE_MAP` |
-| Salles panoramiques à hotspots | Compose les variantes d'une pièce, expose leurs zones cliquables et peut neutraliser les faux calques d'animation comme celui de `chambre3`. Dans `cafeteria3`, affiche de 0 à 6 calques `nourriture1` à `nourriture6` selon `cafeteria_food_level` (`high` = 6, `medium` = 3, `low` = 1, `empty` = 0, ou entier de 0 à 6). | `game/scene_backgrounds.rpy` | `use room_scene_background("cafeteria"); use room_scene_interactions("cafeteria")` |
+| Salles panoramiques à hotspots | Compose les variantes d'une pièce, expose leurs zones cliquables et peut neutraliser les faux calques d'animation comme celui de `chambre3`. Dans `cafeteria3`, affiche de 0 à 6 calques `nourriture1` à `nourriture6` selon `cafeteria_food_level` (`high` = 6, `medium` = 3, `low` = 1, `empty` = 0, ou entier de 0 à 6). | `game/visuals/scene_backgrounds.rpy` | `use room_scene_background("cafeteria"); use room_scene_interactions("cafeteria")` |
 | Plan fixe pour diffusions et CG | Désactive le zoom et l'autofocus des dialogues pour `bg_diffusion_*` et `bg_cg*` ; les autres scènes gardent la caméra automatique. | `game/script.rpy` | `scene bg_diffusion_champagne at adaptive_fullscreen` |
-| Éclairage automatique des décors | Teinte dynamiquement les scènes et les fonds d'ouverture de porte selon `current_period` sans dupliquer les images. | `game/scene_backgrounds.rpy`, `game/scenario/map.rpy` | `scene bg_cafeteria at adaptive_fullscreen` |
+| Éclairage automatique des décors | Teinte dynamiquement les scènes et les fonds d'ouverture de porte selon `current_period` sans dupliquer les images. | `game/visuals/scene_backgrounds.rpy`, `game/scenario/map.rpy` | `scene bg_cafeteria at adaptive_fullscreen` |
 | Affichage individuel de personnage | Affiche, remplace ou repositionne un sprite en mémorisant expression et position. | `game/script.rpy` | `$ showP("lysa", "blase", 0.72)` |
 | Affichage de groupe | Place un groupe de personnages : les nouveaux arrivants glissent depuis le bord le plus proche (0,18 s), les personnages déjà présents se déplacent sans refaire de fondu, les sortants s'effacent en 0,14 s. | `game/transform.rpy` | `$ showGroup([("noam", "neutre", 0.25), ("lysa", "blase", 0.75)])` |
 | Caméra cinématique | Déplace et zoome les couches décor/personnages avec restauration de l'état courant. Réglages centraux : `CINEMA_ZOOM_BG = 1.67` (sprites à leur résolution native), `CINEMA_CAM_Y`, `CINEMA_FOCUS_TIME = 0.24`. | `game/script.rpy` | `$ cam_move(fx=0.68, fy=0.45, z=1.25, t=0.4)` |
 | Autofocus du locuteur | Zoome le personnage qui parle, atténue les autres et floute le décor automatiquement. | `game/script.rpy` | `lysa blase "On n'a pas le temps."` |
 | Noms inconnus puis révélés | Affiche un alias tant qu'un nom n'est pas connu et persiste son déblocage. | `game/script.rpy` | `$ unlock_character_name("anya")` |
-| Expressions et tenues composées | Génère les sprites animés depuis corps, tenue, bras, bouche, yeux et accessoires équipés. | `game/images.rpy` | `$ showP("noam", "reflexion", 0.50)` |
-| Tenue pompom girl d'Iris | Ajoute une tenue de cheerleader complète avec cinq poses de bras détourées sur les textures historiques d'Iris. | `game/images/character/iris/tenue3.png`, `game/images/character/iris/bras_long_corps_tenue3.png`, `game/images.rpy` | `$ unlock_profile_skin("iris", "tenue3")` |
-| Personnages inconnus génériques | Produit des portraits homme/femme inconnus avec expressions composées. | `game/unknown_characters.rpy` | `show expression unknown_expression("female", "neutre") as inconnue` |
-| Choix critique | Présente 2 à 4 décisions majeures dans un HUD adaptatif avec Noam glitché. | `game/critical_choice.rpy` | `menu (screen="critical_choice", noam_expr="hesitation"):` |
-| Statistiques persistantes | Gère les niveaux et l'XP persistants entre parties, le délai anti-farm de 60 secondes, le surplus d'XP, l'affichage de progression dans la tablette et une cérémonie cinématique plein écran à chaque niveau (anneaux/icônes de tablette agrandis, charge, flash, onde de choc, ancien et nouveau palier, file d'animations). | `game/stats_system.rpy` | `$ award_stat_xp("logique", 2)` |
+| Expressions et tenues composées | Génère les sprites animés depuis corps, tenue, bras, bouche, yeux et accessoires équipés. | `game/visuals/images.rpy` | `$ showP("noam", "reflexion", 0.50)` |
+| Tenue pompom girl d'Iris | Ajoute une tenue de cheerleader complète avec cinq poses de bras détourées sur les textures historiques d'Iris. | `game/images/character/iris/tenue3.png`, `game/images/character/iris/bras_long_corps_tenue3.png`, `game/visuals/images.rpy` | `$ unlock_profile_skin("iris", "tenue3")` |
+| Personnages inconnus génériques | Produit des portraits homme/femme inconnus avec expressions composées. | `game/systems/unknown_characters.rpy` | `show expression unknown_expression("female", "neutre") as inconnue` |
+| Choix critique | Présente 2 à 4 décisions majeures dans un HUD adaptatif avec Noam glitché. | `game/ui/critical_choice.rpy` | `menu (screen="critical_choice", noam_expr="hesitation"):` |
+| Statistiques persistantes | Gère les niveaux et l'XP persistants entre parties, le délai anti-farm de 60 secondes, le surplus d'XP, l'affichage de progression dans la tablette et une cérémonie cinématique plein écran à chaque niveau (anneaux/icônes de tablette agrandis, charge, flash, onde de choc, ancien et nouveau palier, file d'animations). | `game/systems/stats_system.rpy` | `$ award_stat_xp("logique", 2)` |
 | Dialogue conditionné par les stats | Jours 1 à 30 (sur les branches implémentées) : menus de trois réponses ordinaires attribuant chacune 1 XP, complétées selon l'enjeu par zéro, une ou exceptionnellement deux réponses conditionnelles sans XP, chacune accompagnée d'une courte scène supplémentaire propre au personnage et à l'enjeu, progression persistante et rééquilibrage contextuel des six statistiques. | `game/stat_dialogues.rpy`, `game/stat_dialogues_11_20.rpy`, `game/stat_dialogues_21_30.rpy` | `call play_stat_dialogue("d3")` |
 | Arguments globaux | Débloque un argument de débat de manière persistante et compatible avec les anciennes sauvegardes. | `game/script.rpy` | `$ add_argument("Le coût humain")` |
 | Notification d'argument | Affiche un panneau animé signalant au joueur qu'un argument vient d'être obtenu. | `game/screens.rpy` | `show screen argument_unlock("Le coût humain")` |
-| Dossier de vote | Organise propositions et arguments par chapitre avec progression, jauge et déblocages. | `game/vote_dossier.rpy` | `$ unlock_dossier_arg("id_argument"); show screen vote_dossier` |
+| Dossier de vote | Organise propositions et arguments par chapitre avec progression, jauge et déblocages. | `game/systems/votes/vote_dossier.rpy` | `$ unlock_dossier_arg("id_argument"); show screen vote_dossier` |
 | Prise de photographie d’indice | Capture une vraie image PNG du rendu Ren’Py (960 × 540), joue un obturateur et une vignette pendant une seconde puis conserve exactement les octets photographiés dans la sauvegarde et la fiche du dossier ; utilise l’illustration du lieu en secours. | `game/investigation_pa.rpy`, `game/investigation_system.rpy` | `call investigation_evidence_photo_take("j26_photo_flacon")` |
 | Frise chronologique des preuves | Présente les faits débloqués sur une table d'enquête filtrable, avec fiches papier illustrées, navigation chronologique, détail des connexions et compatibilité des anciennes sauvegardes. | `game/investigation_system.rpy`, `game/images/hud/investigation/evidence/`, `game/images/hud/investigation/ui/`, `game/images/hud/investigation/dossier_quick_access.png` | `$ investigation_add("photo_lea_disparue"); call investigation_open_dossier` |
 | Analyse vidéo d'enquête | Fournit timeline, lecture, ralenti, image par image et zones inspectables pour les archives de surveillance. | `game/investigation_system.rpy` | `call investigation_video_run("kael_photo", "bg_chambre", False)` |
@@ -95,17 +95,17 @@ Dernier audit complet : **30 septembre 2026** — refonte de la mise en scène (
 | Objection Protocol | Confronte une déclaration à un indice du dossier et renvoie `(indice, résultat)` pour distinguer contradiction correcte, preuve insuffisante, erreur ou impossibilité. | `game/investigation_system.rpy` | `call objection_protocol_run("Je n'étais pas là.", "mara_exploration", ("conduits_chambres",)); $ objection_result = _return` |
 | Vote final animé | Recueille Pour/Abstention/Contre sous chrono puis dépouille les bulletins avec résultat d'amendement. | `game/vote_phase3_final.rpy` | `call vote_phase3_final` |
 | Codex persistant | Débloque des entrées, les regroupe en packs et lie automatiquement les termes des dialogues. | `game/codex.rpy` | `$ unlock_codex_page("id_entree")` |
-| Affinité et profils | Modifie l'affinité, débloque les sections de profil et enregistre les alignements de débat. | `game/systems_profiles_codex.rpy` | `$ add_affinity("lysa", 1)` |
-| Garde-robe et accessoires | Débloque, équipe et prévisualise tenues et accessoires persistants des personnages. | `game/systems_profiles_codex.rpy` | `$ unlock_profile_skin("lysa", "tenue_02")` |
-| Codes promotionnels | Valide un code, marque son usage persistant et accorde son contenu. | `game/systems_profiles_codex.rpy` | `$ promo_result = apply_promo_code("KAMI2026")` |
-| Succès | Débloque un succès persistant et affiche automatiquement sa notification. | `game/succes.rpy` | `$ unlock_succes("id_succes")` |
-| Éclats de désir | Ajoute une monnaie persistante avec notification et protection contre les doubles récompenses. | `game/kami_shop_events.rpy` | `$ kami_grant_desire_reward("jour_10_fin", 25)` |
-| Boutique de Kami | Achète et prévisualise des cosmétiques avec les éclats de désir. | `game/kami_shop_events.rpy` | `textbutton "Boutique" action ShowMenu("kami_shop_menu")` |
-| Galerie CG/vidéos | Détecte les CG `bg_cg…` et les anciens identifiants `cg…`, regroupe leurs variantes, gère leur déblocage et les présente dans la galerie. | `game/menu.rpy` | `$ unlock_gallery_image("bg_cg053")` |
+| Affinité et profils | Modifie l'affinité, débloque les sections de profil et enregistre les alignements de débat. | `game/systems/systems_profiles_codex.rpy` | `$ add_affinity("lysa", 1)` |
+| Garde-robe et accessoires | Débloque, équipe et prévisualise tenues et accessoires persistants des personnages. | `game/systems/systems_profiles_codex.rpy` | `$ unlock_profile_skin("lysa", "tenue_02")` |
+| Codes promotionnels | Valide un code, marque son usage persistant et accorde son contenu. | `game/systems/systems_profiles_codex.rpy` | `$ promo_result = apply_promo_code("KAMI2026")` |
+| Succès | Débloque un succès persistant et affiche automatiquement sa notification. | `game/systems/succes.rpy` | `$ unlock_succes("id_succes")` |
+| Éclats de désir | Ajoute une monnaie persistante avec notification et protection contre les doubles récompenses. | `game/systems/kami_shop_events.rpy` | `$ kami_grant_desire_reward("jour_10_fin", 25)` |
+| Boutique de Kami | Achète et prévisualise des cosmétiques avec les éclats de désir. | `game/systems/kami_shop_events.rpy` | `textbutton "Boutique" action ShowMenu("kami_shop_menu")` |
+| Galerie CG/vidéos | Détecte les CG `bg_cg…` et les anciens identifiants `cg…`, regroupe leurs variantes, gère leur déblocage et les présente dans la galerie. | `game/ui/menu.rpy` | `$ unlock_gallery_image("bg_cg053")` |
 | Roadmap interactive | Débloque, complète et affiche les nœuds de progression avec téléportation de développement. | `game/roadmap/roadmap_menu.rpy` | `$ roadmap_unlock("jour_10"); call screen roadmap_menu` |
-| Carte narrative | Visualise les branches déjà vues à partir des labels atteints dans les différentes routes. | `game/story_map.rpy` | `call screen story_map_menu` |
+| Carte narrative | Visualise les branches déjà vues à partir des labels atteints dans les différentes routes. | `game/roadmap/story_map.rpy` | `call screen story_map_menu` |
 | Évènement « Sept Questions » | Gère calendrier, étapes quotidiennes, quiz, scores et récompenses persistantes. | `game/events/seven_questions/event_data.rpy`, `game/events/seven_questions/event_screens.rpy` | `textbutton "Sept Questions" action ShowMenu("seven_questions_event_menu")` |
-| Curseur virtuel manette | Convertit stick, boutons et gâchettes en déplacement, clics et molette de souris pour les PnC/drag-and-drop. | `game/gamepad_cursor.rpy` | `show screen gamepad_virtual_cursor` |
+| Curseur virtuel manette | Convertit stick, boutons et gâchettes en déplacement, clics et molette de souris pour les PnC/drag-and-drop. | `game/ui/gamepad_cursor.rpy` | `show screen gamepad_virtual_cursor` |
 
 ## Mécaniques visuelles
 
@@ -113,31 +113,31 @@ Dernier audit complet : **30 septembre 2026** — refonte de la mise en scène (
 |---|---|---|---|
 | Impacts cinématiques directionnels | Combine flash bref, micro-gel, recul amorti gauche/droite et accentuation RVB selon quatre intensités ; utilisable dans les combats et QTE narratifs. | `game/impact_fx.rpy` | `call impact_fx("critical", direction="left")` |
 | Éclaboussures de sang | Superpose des textures transparentes temporaires sur l'écran lors d'une blessure confirmée : petites gouttes (`screen`) ou projection latérale (`spray`). | `game/impact_fx.rpy`, `game/images/effects/impact_blood_screen.svg`, `game/images/effects/impact_blood_spray.svg` | `call impact_fx("brutal", direction="right", blood="screen")` |
-| Flashs d'impact | Transitions blanche, rouge ou cyan prêtes pour révélation, coup et signal système. | `game/effects.rpy` | `with flash_red` |
-| Coupure et fondus | Fournit coupure noire, dissolution rapide et dissolution douce. Les transitions standard `dissolve` (0,2 s) et `fade` (0,4 s) sont raccourcies globalement dans `kd_staging.rpy`. | `game/effects.rpy`, `game/kd_staging.rpy` | `with cut_black` |
-| Secousse paramétrable | Secoue décor et personnages avec intensité et durée configurables. | `game/effects.rpy` | `$ shake(18, 0.5)` |
-| Impact combiné | Combine flash coloré et secousse en un seul appel. | `game/effects.rpy` | `$ impact(intensity=14, duration=0.35, color="#ffffff")` |
-| Bandes cinéma | Anime un letterbox en haut et en bas pour cadrer une séquence dramatique. | `game/effects.rpy` | `$ letterbox_on(h=110, t=0.4)` |
-| Interjection plein écran | Projette un texte façon objection/verdict, avec slam, fond graphique et secousse optionnelle. | `game/effects.rpy` | `$ interject("OBJECTION !", color="#5cd3ff")` |
-| Vignette de stress périphérique | Fait respirer une ombre diffuse dans les seuls bords et coins, sans masquer le centre ni encadrer l'image en rouge. | `game/effects.rpy`, `game/images/effects/stress_vignette.svg` | `$ danger_on()` |
-| Révélation d'un double | Coupe presque tout son et toute lumière, révèle des yeux puis un sourire dans le noir et peut conclure par un screamer sec. | `game/effects.rpy`, `game/images/effects/doppelganger_eyes.svg`, `game/images/effects/doppelganger_smile.svg` | `$ doppelganger_reveal(screamer=True)` |
-| Image sous lampe | Plonge presque entièrement décor et personnages dans le noir, puis révèle une zone nette avec un faisceau mobile suivant cinq parcours aléatoires fermés. | `game/effects.rpy`, `game/images/effects/flashlight_vignette.svg`, `game/script.rpy` | `$ flashlight_on(); pause; $ flashlight_off()` |
-| Transitions d'horreur | Regroupe fondu rampant, noir instantané/lent, pulsation rouge, glitch, saut de signal, déchirure mnésique, suffocation et pixellisation. | `game/effects.rpy` | `with signal_stutter` |
-| Transforms d'angoisse | Applique zoom lent, dérive, flash dur, respiration sombre, rémanence, poussée, progression dans un conduit ou inclinaison. | `game/effects.rpy` | `show bg_conduit_reseau at corridor_crawl` |
-| Décors animés | Anime visiblement les fonds calmes, oppressants ou embarqués par dérive, avancée lente ou flottement de navette. | `game/effects.rpy` | `scene bg_observation at adaptive_fullscreen, living_background` |
+| Flashs d'impact | Transitions blanche, rouge ou cyan prêtes pour révélation, coup et signal système. | `game/motion_design/scene_visuals.rpy` | `with flash_red` |
+| Coupure et fondus | Fournit coupure noire, dissolution rapide et dissolution douce. Les transitions standard `dissolve` (0,2 s) et `fade` (0,4 s) sont raccourcies globalement dans `kd_staging.rpy`. | `game/motion_design/scene_visuals.rpy`, `game/kd_staging.rpy` | `with cut_black` |
+| Secousse paramétrable | Secoue décor et personnages avec intensité et durée configurables. | `game/motion_design/scene_visuals.rpy` | `$ shake(18, 0.5)` |
+| Impact combiné | Combine flash coloré et secousse en un seul appel. | `game/motion_design/scene_visuals.rpy` | `$ impact(intensity=14, duration=0.35, color="#ffffff")` |
+| Bandes cinéma | Anime un letterbox en haut et en bas pour cadrer une séquence dramatique. | `game/motion_design/scene_visuals.rpy` | `$ letterbox_on(h=110, t=0.4)` |
+| Interjection plein écran | Projette un texte façon objection/verdict, avec slam, fond graphique et secousse optionnelle. | `game/motion_design/scene_visuals.rpy` | `$ interject("OBJECTION !", color="#5cd3ff")` |
+| Vignette de stress périphérique | Fait respirer une ombre diffuse dans les seuls bords et coins, sans masquer le centre ni encadrer l'image en rouge. | `game/motion_design/scene_visuals.rpy`, `game/images/effects/stress_vignette.svg` | `$ danger_on()` |
+| Révélation d'un double | Coupe presque tout son et toute lumière, révèle des yeux puis un sourire dans le noir et peut conclure par un screamer sec. | `game/motion_design/scene_visuals.rpy`, `game/images/effects/doppelganger_eyes.svg`, `game/images/effects/doppelganger_smile.svg` | `$ doppelganger_reveal(screamer=True)` |
+| Image sous lampe | Plonge presque entièrement décor et personnages dans le noir, puis révèle une zone nette avec un faisceau mobile suivant cinq parcours aléatoires fermés. | `game/motion_design/scene_visuals.rpy`, `game/images/effects/flashlight_vignette.svg`, `game/script.rpy` | `$ flashlight_on(); pause; $ flashlight_off()` |
+| Transitions d'horreur | Regroupe fondu rampant, noir instantané/lent, pulsation rouge, glitch, saut de signal, déchirure mnésique, suffocation et pixellisation. | `game/motion_design/scene_visuals.rpy` | `with signal_stutter` |
+| Transforms d'angoisse | Applique zoom lent, dérive, flash dur, respiration sombre, rémanence, poussée, progression dans un conduit ou inclinaison. | `game/motion_design/scene_visuals.rpy` | `show bg_conduit_reseau at corridor_crawl` |
+| Décors animés | Anime visiblement les fonds calmes, oppressants ou embarqués par dérive, avancée lente ou flottement de navette. | `game/motion_design/scene_visuals.rpy` | `scene bg_observation at adaptive_fullscreen, living_background` |
 | Clignement des yeux | Ferme et rouvre des paupières animées sans bloquer durablement la scène. | `game/transform.rpy` | `$ blink()` |
-| Transition contextuelle de jour | Rejoue le carton historique plein écran lorsque Noam s'endort, ou anime seulement le compteur HUD lorsqu'il reste éveillé. | `game/transform.rpy`, `game/day1_ui.rpy` | `call end_day("18", sleeping=True)` |
-| Transition localisée de période | Détecte automatiquement toute modification de `current_period` et anime uniquement le badge HUD en haut à droite. | `game/day1_ui.rpy` | `$ current_period = "Après-midi"` |
+| Transition contextuelle de jour | Rejoue le carton historique plein écran lorsque Noam s'endort, ou anime seulement le compteur HUD lorsqu'il reste éveillé. | `game/transform.rpy`, `game/ui/day1_interface.rpy` | `call end_day("18", sleeping=True)` |
+| Transition localisée de période | Détecte automatiquement toute modification de `current_period` et anime uniquement le badge HUD en haut à droite. | `game/ui/day1_interface.rpy` | `$ current_period = "Après-midi"` |
 | Carte de chapitre | Affiche pendant cinq secondes le statut et le titre d'un chapitre sur fond noir. | `game/transform.rpy` | `call show_chapter_title("CHAPITRE II", "Les fractures")` |
 | Carton de titre libre | Anime l'apparition, la tenue et la disparition d'un titre localisé centré avec alerte Kami. | `game/transform.rpy` | `call show_custom_title("Temps libre")` |
-| HUD jour, période et accès rapides | Affiche un panneau sci-fi compact avec progression du cycle et trois boutons iconographiques vers la tablette, le dossier d'enquête et le menu système. | `game/day1_ui.rpy` | `$ current_period = "Soir"; show screen day_period_hud` |
-| Réveil trouble | Superpose respiration, scan et mise au point selon un niveau d'éveil. | `game/day1_ui.rpy` | `show screen day1_wakeup_overlay(level="heavy")` |
+| HUD jour, période et accès rapides | Affiche un panneau sci-fi compact avec progression du cycle et trois boutons iconographiques vers la tablette, le dossier d'enquête et le menu système. | `game/ui/day1_interface.rpy` | `$ current_period = "Soir"; show screen day_period_hud` |
+| Réveil trouble | Superpose respiration, scan et mise au point selon un niveau d'éveil. | `game/ui/day1_interface.rpy` | `show screen day1_wakeup_overlay(level="heavy")` |
 | Overlay de souvenir | Ajoute teinte violette, vignette et grain filmique autour d'un flashback. | `game/day0_ui.rpy` | `show screen day0_flashback_overlay with d0_flashback_entry` |
 | Diffusion portrait de Kami | Cadre un interlocuteur devant un fond expressif de Kami avec portrait dynamique et chrome broadcast. | `game/transform.rpy` | `scene bg_diffusion_taquin; show screen kami_broadcast_ui; $ bc_show("ryn", "colere"); ryn "Non."; $ bc_hide()` |
-| Décors narratifs et CG des jours 8 à 21 | Fournit les fonds du réseau, de la cavité, de la salle Goumi et de la navette, ainsi que les CG de révélations `bg_cg040` à `bg_cg059`, dont les confrontations de doubles et les fins alternatives des jours 20 et 21. | `game/scene_backgrounds.rpy`, `game/images/background/scene/`, `game/images/background/cg/` | `$ unlock_gallery_image("bg_cg058"); scene bg_cg058 at adaptive_fullscreen` |
+| Décors narratifs et CG des jours 8 à 21 | Fournit les fonds du réseau, de la cavité, de la salle Goumi et de la navette, ainsi que les CG de révélations `bg_cg040` à `bg_cg059`, dont les confrontations de doubles et les fins alternatives des jours 20 et 21. | `game/visuals/scene_backgrounds.rpy`, `game/images/background/scene/`, `game/images/background/cg/` | `$ unlock_gallery_image("bg_cg058"); scene bg_cg058 at adaptive_fullscreen` |
 | CG clés des jours 22 à 30 et fins tardives | Illustre les pivots narratifs `bg_cg060` à `bg_cg066` et réserve `bg_cg067` à `bg_cg070` aux fins « À ma place », « Le départ des autres », « Destination inconnue » et « Ceux qu'il veut libérer ». | `game/images/background/cg/`, `game/scenario/` | `$ unlock_gallery_image("bg_cg068"); scene bg_cg068 at adaptive_fullscreen` |
-| Montage chibi | Joue une planche chibi comme une séquence rythmée avec cuts, impacts, particules et SFX synchronisés. | `game/chibi_montage.rpy` | `$ chibi_montage_play(CHIBI_MONTAGE_J701_NOAM)` |
-| Boîte à outils bande-annonce | Fournit zooms, pans, grades, glitch RGB, titres, citations, letterbox et cartes de fin cinématiques. | `game/version_2_1_trailer_kit.rpy` | `show screen trl_title("LE CONCLAVE", kicker="ILS VOUS REGARDENT", slam=True)` |
+| Montage chibi | Joue une planche chibi comme une séquence rythmée avec cuts, impacts, particules et SFX synchronisés. | `game/trailer/chibi_montage.rpy` | `$ chibi_montage_play(CHIBI_MONTAGE_J701_NOAM)` |
+| Boîte à outils bande-annonce | Fournit zooms, pans, grades, glitch RGB, titres, citations, letterbox et cartes de fin cinématiques. | `game/trailer/version_2_1_trailer_kit.rpy` | `show screen trl_title("LE CONCLAVE", kicker="ILS VOUS REGARDENT", slam=True)` |
 
 ## Mise en scène « procès » (Danganronpa / The Hundred Line)
 
@@ -159,7 +159,7 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 | Visage cadré | Construit un gros plan carré du visage d'un personnage avec l'expression voulue (cadrage `KD_FACE_BOX`). | `game/kd_staging.rpy` | `add kd_face("iris", "peur", 340)` |
 | Personnages inactifs assombris | Les personnages qui ne parlent pas sont assombris et désaturés (jamais transparents) ; le locuteur fait un petit sursaut à sa première réplique. | `game/script.rpy` | `$ restyle_char("lysa", "dim")` |
 | Caméra libre à la souris | Option des préférences (désactivée par défaut) qui laisse le joueur explorer le plan avec la souris. | `game/script.rpy`, `game/screens.rpy` | `$ persistent.cinema_mouse_follow = True` |
-| Alias d'expressions | Expressions utilisées par les scénarios sans calque dédié, redirigées vers l'expression la plus proche. | `game/images.rpy` | `julian vide "..."` |
+| Alias d'expressions | Expressions utilisées par les scénarios sans calque dédié, redirigées vers l'expression la plus proche. | `game/visuals/images.rpy` | `julian vide "..."` |
 
 ## Mécaniques sonores
 
@@ -167,12 +167,12 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 |---|---|---|---|
 | Musique d'ambiance | Joue une piste en boucle avec fondus sur le canal musique. | `game/audio/music/` | `play music "audio/music/bgm_low_tension.mp3" fadein 1.0` |
 | Effet sonore ponctuel | Joue un SFX sur le canal son sans interrompre la musique. | `game/audio/` | `play sound "audio/sfx_exclamation.mp3"` |
-| Doublage court automatique | Déduit l'intention d'une réplique et joue le bark correspondant au personnage. | `game/_dialogue_barks.rpy` | `$ play_dialogue_doublage("lysa", "Ouais. Super.")` |
-| Génération des SFX indispensables | Synthétise au premier lancement les sons système manquants afin d'éviter les erreurs d'assets. | `game/_sfx_bootstrap.rpy` | `$ _sfx_bootstrap()` |
-| Rupture audio horrifique | Coupe brutalement la musique avec un impact inversé puis restaure son volume de façon progressive. | `game/effects.rpy`, `game/audio/sfx_audio_drop.wav` | `$ horror_audio_cut(duration=0.42, restore_volume=0.75)` |
-| Musique horrifique ralentie | Bascule en fondu vers une variante réellement ralentie et assombrie de la musique courante. | `game/effects.rpy`, `game/audio/music/bgm_cold_metadata_slow.mp3` | `$ horror_music_slow()` |
+| Doublage court automatique | Déduit l'intention d'une réplique et joue le bark correspondant au personnage. | `game/systems/audio/_dialogue_barks.rpy` | `$ play_dialogue_doublage("lysa", "Ouais. Super.")` |
+| Génération des SFX indispensables | Synthétise au premier lancement les sons système manquants afin d'éviter les erreurs d'assets. | `game/systems/audio/_sfx_bootstrap.rpy` | `$ _sfx_bootstrap()` |
+| Rupture audio horrifique | Coupe brutalement la musique avec un impact inversé puis restaure son volume de façon progressive. | `game/motion_design/scene_visuals.rpy`, `game/audio/sfx_audio_drop.wav` | `$ horror_audio_cut(duration=0.42, restore_volume=0.75)` |
+| Musique horrifique ralentie | Bascule en fondu vers une variante réellement ralentie et assombrie de la musique courante. | `game/motion_design/scene_visuals.rpy`, `game/audio/music/bgm_cold_metadata_slow.mp3` | `$ horror_music_slow()` |
 | Canal d'effets de mise en scène | Canal `kd_fx` (mixeur SFX) utilisé par les cut-ins, panneaux et ouvertures de séance, sans couper les SFX de scène. | `game/kd_staging.rpy` | `play kd_fx "audio/sfx_interrupt_impact.wav"` |
-| Couches sonores de bande-annonce | Superpose plusieurs impacts/risers grâce aux canaux dédiés `trl_sfx2`, `trl_sfx3` et `trl_amb`. | `game/version_2_1_trailer_kit.rpy` | `play trl_sfx2 "audio/trailer/trl_impact_deep.wav"` |
+| Couches sonores de bande-annonce | Superpose plusieurs impacts/risers grâce aux canaux dédiés `trl_sfx2`, `trl_sfx3` et `trl_amb`. | `game/trailer/version_2_1_trailer_kit.rpy` | `play trl_sfx2 "audio/trailer/trl_impact_deep.wav"` |
 
 ### Bibliothèque musicale disponible
 
@@ -217,43 +217,43 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 | Dialogue personnage | Utilise les personnages dynamiques, guillemets, autofocus, noms révélables et image tags ; le nom s'affiche dans la couleur signature du personnage (`KD_CHARACTER_COLORS`). | `game/script.rpy`, `game/screens.rpy`, `game/kd_staging.rpy` | `lysa blase "Ouais. On avance."` |
 | Pensée de Noam | Affiche une pensée courte avec le style narratif dédié. | `game/script.rpy` | `think "Je suis épuisé."` |
 | Narration / voix off | Conserve le plan courant (pas de dézoom à chaque pensée) ; revient au plan large seulement après un changement de lieu ou si le dernier locuteur a quitté la scène. | `game/script.rpy` | `n "Le couloir est vide."` |
-| Animation de ponctuation | Réservée aux vrais éclats : `?!`, `!!`, `!!!` et répliques criées en MAJUSCULES déclenchent liseré, secousse et son ; un simple `!` ou `?` ne déclenche plus rien. | `game/dialogue_animations.rpy` | `mara colere "Tu plaisantes ?!"` |
+| Animation de ponctuation | Réservée aux vrais éclats : `?!`, `!!`, `!!!` et répliques criées en MAJUSCULES déclenchent liseré, secousse et son ; un simple `!` ou `?` ne déclenche plus rien. | `game/motion_design/dialogue_animations.rpy` | `mara colere "Tu plaisantes ?!"` |
 | Choix standard | Affiche le menu Ren'Py stylisé pour deux ou trois perspectives non binaires. | `game/screens.rpy` | `menu: "Observer": $ choix = "observer"` |
-| Choix critique | Remplace le menu standard pour une décision majeure de 2 à 4 options. | `game/critical_choice.rpy` | `menu (screen="critical_choice", noam_expr="peur"):` |
+| Choix critique | Remplace le menu standard pour une décision majeure de 2 à 4 options. | `game/ui/critical_choice.rpy` | `menu (screen="critical_choice", noam_expr="peur"):` |
 | Diffusion de Kami | Affiche Kami sur un fond expressif et réserve `bc_show` aux interlocuteurs qui lui répondent. | `game/transform.rpy` | `scene bg_diffusion_taquin; show screen kami_broadcast_ui; kami "Oh."; $ bc_show("noam", "inquiet")` |
 | Codex dans les dialogues | Détecte, débloque et rend cliquables les termes connus à l'intérieur du texte affiché. | `game/codex.rpy` | `noam "Le Conclave a encore changé les règles."` |
 | Choix de dialogue à statistiques | Conditionne certaines réponses à un niveau de statistique et distribue les gains associés. | `game/stat_dialogues.rpy` | `call play_stat_dialogue("d8")` |
-| Barks vocaux | Sélectionne automatiquement une intention vocale courte à partir du texte et du locuteur. | `game/_dialogue_barks.rpy` | `$ play_dialogue_doublage("mara", "Non mais sérieux.")` |
+| Barks vocaux | Sélectionne automatiquement une intention vocale courte à partir du texte et du locuteur. | `game/systems/audio/_dialogue_barks.rpy` | `$ play_dialogue_doublage("mara", "Non mais sérieux.")` |
 
 ## Écrans et interfaces réutilisables
 
 | Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
 |---|---|---|---|
-| Tablette — accueil animé | Superpose les quatre étapes PNG avec fondus croisés, signale les messages en attente et ouvre les applications Messagerie et Profils ainsi que les boutons EXIT et Discord. | `game/tablet_home.rpy` | `show screen tablet_home` |
-| Tablette — messagerie scénarisée | Affiche jusqu’à quatre derniers messages révélés en lignes à hauteur naturelle dans une zone défilante ; portraits, titre du correspondant, statut, viewport et indication de progression repositionnés selon la capture annotée sur le plan commun incliné à 9,3° ; conserve la progression au clic. | `game/messenger.rpy`, `game/images/ui/tablette/tablette_messagerie.png`, `game/tablet_home.rpy` | `call messenger_play("kael", "kael", [("kael", "Noam ? T'es là ?"), ("noam", "Ouais.")])` |
-| Tablette — profils des représentants | Charge sur la vitre inclinée une fiche compacte avec portrait équipé, identité, liens, citation, sélection des douze représentants, accès à la garde-robe et pouces redessinés au premier plan. | `game/systems_profiles_codex.rpy`, `game/tablet_home.rpy`, `game/images/ui/tablette/tablette_pouce.png` | `show screen tablet_profiles` |
-| Tablette — statistiques | Présente les cinq stats et leur progression en jauges segmentées. | `game/stats_system.rpy` | `show screen tablet_stats` |
-| Tablette narrative du jour 1 | Interaction terminal scénarisée propre au réveil et à l'amendement. | `game/day1_ui.rpy` | `call screen day1_tablet_interaction` |
+| Tablette — accueil animé | Superpose les quatre étapes PNG avec fondus croisés, signale les messages en attente et ouvre les applications Messagerie et Profils ainsi que les boutons EXIT et Discord. | `game/ui/tablet_home.rpy` | `show screen tablet_home` |
+| Tablette — messagerie scénarisée | Affiche jusqu’à quatre derniers messages révélés en lignes à hauteur naturelle dans une zone défilante ; portraits, titre du correspondant, statut, viewport et indication de progression repositionnés selon la capture annotée sur le plan commun incliné à 9,3° ; conserve la progression au clic. | `game/messenger.rpy`, `game/images/ui/tablette/tablette_messagerie.png`, `game/ui/tablet_home.rpy` | `call messenger_play("kael", "kael", [("kael", "Noam ? T'es là ?"), ("noam", "Ouais.")])` |
+| Tablette — profils des représentants | Charge sur la vitre inclinée une fiche compacte avec portrait équipé, identité, liens, citation, sélection des douze représentants, accès à la garde-robe et pouces redessinés au premier plan. | `game/systems/systems_profiles_codex.rpy`, `game/ui/tablet_home.rpy`, `game/images/ui/tablette/tablette_pouce.png` | `show screen tablet_profiles` |
+| Tablette — statistiques | Présente les cinq stats et leur progression en jauges segmentées. | `game/systems/stats_system.rpy` | `show screen tablet_stats` |
+| Tablette narrative du jour 1 | Interaction terminal scénarisée propre au réveil et à l'amendement. | `game/ui/day1_interface.rpy` | `call screen day1_tablet_interaction` |
 | Timer dynamique | Compte à rebours persistant, modifiable en direct, avec saut optionnel à expiration. | `game/day0_ui.rpy` | `$ day0_timer_init(m=5, end_label="_TEMPS_ECOULE"); show screen day0_countdown_overlay` |
 | Scanner de badge | Séquence interactive de scan d'identité et de validation de sécurité. | `game/day0_ui.rpy` | `call screen day0_security_badge_scan` |
 | Téléphone compromis | Écran de téléphone narratif avec messages et prise de contrôle. | `game/day0_ui.rpy` | `call screen day0_phone_override` |
 | Registre des commandements | Interface de consultation des règles/commandements du système. | `game/day0_ui.rpy` | `call screen day0_commandments_registry` |
 | Sélection des représentants | Écran de sélection et confirmation des représentants. | `game/day0_ui.rpy` | `call screen day0_representative_selection` |
-| Formulaire d'amendement | Interface à cartes pour composer et valider un amendement. | `game/day1_ui.rpy` | `call screen day1_amendment_form` |
-| Confirmation d'urne | Écran de confirmation dramatique avant dépôt du vote. | `game/day1_ui.rpy` | `call screen day1_urn_confirmation` |
+| Formulaire d'amendement | Interface à cartes pour composer et valider un amendement. | `game/ui/day1_interface.rpy` | `call screen day1_amendment_form` |
+| Confirmation d'urne | Écran de confirmation dramatique avant dépôt du vote. | `game/ui/day1_interface.rpy` | `call screen day1_urn_confirmation` |
 | Codex | Menu de packs, cartes d'entrée, détails, liens et scènes bonus. | `game/codex.rpy` | `call screen codex_menu` |
-| Profils | Menu des personnages, affinités, histoire, relations et accès à la garde-robe. | `game/systems_profiles_codex.rpy` | `call screen profiles_menu` |
-| Garde-robe | Prévisualise et équipe une tenue et des accessoires pour un profil donné. | `game/systems_profiles_codex.rpy` | `show screen profile_wardrobe("lysa")` |
-| Codes promotionnels | Écran de saisie et de validation des codes promotionnels. | `game/systems_profiles_codex.rpy` | `textbutton "Codes promo" action ShowMenu("promo_codes_menu")` |
-| Succès | Grille des succès, états verrouillés et détails des récompenses obtenues. | `game/succes.rpy` | `call screen succes_menu` |
+| Profils | Menu des personnages, affinités, histoire, relations et accès à la garde-robe. | `game/systems/systems_profiles_codex.rpy` | `call screen profiles_menu` |
+| Garde-robe | Prévisualise et équipe une tenue et des accessoires pour un profil donné. | `game/systems/systems_profiles_codex.rpy` | `show screen profile_wardrobe("lysa")` |
+| Codes promotionnels | Écran de saisie et de validation des codes promotionnels. | `game/systems/systems_profiles_codex.rpy` | `textbutton "Codes promo" action ShowMenu("promo_codes_menu")` |
+| Succès | Grille des succès, états verrouillés et détails des récompenses obtenues. | `game/systems/succes.rpy` | `call screen succes_menu` |
 | Menu système | Panneau pause dédié : sauvegarde, chargement, préférences, codex et sortie. | `game/screens.rpy` | `call screen system_menu` |
-| Écran de fin | Affiche une conclusion KAMI.CORE animée avec le nom de la fin atteinte et un retour au menu principal. | `game/ending_screen.rpy` | `call screen kd_ending_reached("Les Remplaçants", "ENDING 01 // JOUR 20")` |
-| Galerie | Affiche CG et vidéos débloquées avec filtres et variantes. | `game/menu.rpy` | `textbutton "Galerie" action ShowMenu("gallery_menu")` |
-| Sélection de scènes | Lance les scènes bonus ou relectures disponibles. | `game/menu.rpy` | `textbutton "Scènes" action ShowMenu("scene_select_menu")` |
-| Boutique temporaire | Liste les objets, prix, possessions et accès à leur prévisualisation. | `game/kami_shop_events.rpy` | `textbutton "Boutique" action ShowMenu("kami_shop_menu", initial_page=0)` |
+| Écran de fin | Affiche une conclusion KAMI.CORE animée avec le nom de la fin atteinte et un retour au menu principal. | `game/ui/ending_screen.rpy` | `call screen kd_ending_reached("Les Remplaçants", "ENDING 01 // JOUR 20")` |
+| Galerie | Affiche CG et vidéos débloquées avec filtres et variantes. | `game/ui/menu.rpy` | `textbutton "Galerie" action ShowMenu("gallery_menu")` |
+| Sélection de scènes | Lance les scènes bonus ou relectures disponibles. | `game/ui/menu.rpy` | `textbutton "Scènes" action ShowMenu("scene_select_menu")` |
+| Boutique temporaire | Liste les objets, prix, possessions et accès à leur prévisualisation. | `game/systems/kami_shop_events.rpy` | `textbutton "Boutique" action ShowMenu("kami_shop_menu", initial_page=0)` |
 | Hub évènements | Centralise l'évènement actif, son statut et l'accès à ses écrans dédiés. | `game/events/seven_questions/event_screens.rpy` | `textbutton "Évènement" action ShowMenu("kami_event_menu")` |
 | Roadmap | Carte zoomable des nœuds du projet et de la progression narrative. | `game/roadmap/roadmap_menu.rpy` | `call screen roadmap_menu` |
-| Carte des routes | Graphe des branches narratives déjà vues par le joueur. | `game/story_map.rpy` | `call screen story_map_menu` |
+| Carte des routes | Graphe des branches narratives déjà vues par le joueur. | `game/roadmap/story_map.rpy` | `call screen story_map_menu` |
 
 ## Effets divers et infrastructure
 
@@ -262,7 +262,7 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 | Plein écran adaptatif | Recadre un décor en mode cover quelle que soit la résolution. | `game/script.rpy` | `scene bg_cafeteria at adaptive_fullscreen` |
 | Flou de décor | Remplace le fond courant par sa version floutée sans toucher aux sprites. | `game/script.rpy` | `$ bg_set_blur(True, blur_radius=2.0)` |
 | Focus manuel de personnage | Force focus, atténuation du groupe et caméra sur un personnage hors callback de dialogue. | `game/script.rpy` | `$ cinematic_focus("lysa", t=0.30)` |
-| Période de la journée | Pilote HUD et éclairage automatique avec une valeur Matin/Après-midi/Soir/Nuit. | `game/day1_ui.rpy`, `game/scene_backgrounds.rpy` | `$ current_period = "Nuit"` |
+| Période de la journée | Pilote HUD et éclairage automatique avec une valeur Matin/Après-midi/Soir/Nuit. | `game/ui/day1_interface.rpy`, `game/visuals/scene_backgrounds.rpy` | `$ current_period = "Nuit"` |
 | Verrouillage NSFW | Mémorise le choix de contenu adulte et permet de forcer le verrouillage. | `game/script.rpy` | `$ lock_nsfw_content()` |
 | Compatibilité anciennes sauvegardes | Conserve des labels, migrations et synchronisations de données persistantes lors des évolutions ; le label de secours J6 Mystère bloque une ancienne entrée non jouable. | `game/script.rpy`, `game/codex.rpy`, `game/scenario/free_time.rpy` | `$ migrate_known_character_names_from_save()` |
 | Localisation des textes système | Traduit les libellés dynamiques via le helper commun utilisé par les interfaces. | `game/gui.rpy` | `$ titre_localise = kd_tr("Temps libre")` |
@@ -297,18 +297,18 @@ Pour chaque ajout ou modification future :
 
 | Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
 |---|---|---|---|
-| Détection d'extension | Détermine si le pack narratif est présent dans l'installation (pas de déverrouillage par `persistent`). | `game/dlc_manager.rpy` | `if kd_dlc_unlocked("doppelganger_routes"):` |
-| Menu DLC | Affiche les extensions et leur statut d'installation dans le menu principal. | `game/dlc_menu.rpy` | `ShowMenu("kd_dlc_menu")` |
-| Notification de route verrouillée | Informe qu'une branche demande le pack et revient au choix initial. | `game/dlc_menu.rpy` | `call screen kd_dlc_locked_notice` |
-| Relance QTE gratuite | Permet de rejouer la confrontation J20 pour atteindre la fin offerte sans DLC. | `game/dlc_menu.rpy` | `call screen kd_dlc_qte_retry` |
-| Distribution DLC | Classe les scripts DLC hors de la distribution de base et les empaquette séparément. | `game/dlc_build.rpy` | `build.package("doppelganger-routes", "zip", "kd_doppelganger_routes", dlc=True)` |
+| Détection d'extension | Détermine si le pack narratif est présent dans l'installation (pas de déverrouillage par `persistent`). | `game/dlc/catalog.rpy` | `if kd_dlc_unlocked("doppelganger_routes"):` |
+| Menu DLC | Affiche les extensions et leur statut d'installation dans le menu principal. | `game/dlc/catalog.rpy` | `ShowMenu("kd_dlc_menu")` |
+| Notification de route verrouillée | Informe qu'une branche demande le pack et revient au choix initial. | `game/dlc/catalog.rpy` | `call screen kd_dlc_locked_notice` |
+| Relance QTE gratuite | Permet de rejouer la confrontation J20 pour atteindre la fin offerte sans DLC. | `game/dlc/catalog.rpy` | `call screen kd_dlc_qte_retry` |
+| Distribution DLC | Classe les scripts DLC hors de la distribution de base et les empaquette séparément. | `game/dlc/catalog.rpy` | `build.package("doppelganger-routes", "zip", "kd_doppelganger_routes", dlc=True)` |
 
-| Prolongement de la fin gratuite | Propose au possesseur du pack de visionner « La peau des autres » après la fin offerte J20. | `game/dlc_menu.rpy` | `call screen kd_dlc_extend_j20` |
-| Bouton de fin configurable | Personnalise le libellé du bouton de sortie afin de proposer la suite DLC après la fin gratuite. | `game/ending_screen.rpy` | `call screen kd_ending_reached("Derrière la grille", "FIN GRATUITE // JOUR 20", button_text="CONTINUER")` |
+| Prolongement de la fin gratuite | Propose au possesseur du pack de visionner « La peau des autres » après la fin offerte J20. | `game/dlc/catalog.rpy` | `call screen kd_dlc_extend_j20` |
+| Bouton de fin configurable | Personnalise le libellé du bouton de sortie afin de proposer la suite DLC après la fin gratuite. | `game/ui/ending_screen.rpy` | `call screen kd_ending_reached("Derrière la grille", "FIN GRATUITE // JOUR 20", button_text="CONTINUER")` |
 
 | Bande-annonce du DLC « Les autres vies » | Cinématique publique sans spoilers, lançable depuis le catalogue DLC. | `game/dlc_doppelganger_trailer.rpy` | `call kd_dlc_doppelganger_trailer` |
 
-| Lien Steam du dossier DLC | Ouvre une recherche Steam sur Kami's Desires tant que l'URL définitive du produit n'est pas connue. | `game/dlc_manager.rpy` | `Function(renpy.open_url, KD_DLC_STEAM_URL)` |
+| Lien Steam du dossier DLC | Ouvre une recherche Steam sur Kami's Desires tant que l'URL définitive du produit n'est pas connue. | `game/dlc/catalog.rpy` | `Function(renpy.open_url, KD_DLC_STEAM_URL)` |
 
 
 ## Animations expressives de visual novel — kit VN Video Motion (19 novembre 2026)
@@ -361,11 +361,11 @@ Le J29 de la branche Sael réexamine obligatoirement la déposition et la fiche 
 | Nom | Description | Fichier source | Exemple |
 |---|---|---|---|
 | Cadrage de CG | Zoom ancré sur une illustration existante. | `game/motion_design/kd_scene_polish.rpy` | `scene bg_cg036 at adaptive_fullscreen, kd_cg_frame(.5,.45,1.0,1.08,2.8)` |
-| Lumière contextuelle | Nuit, fête, panne pulsée, secours; limitée à la journée et période, sans teinter le HUD. | `game/motion_design/kd_scene_polish.rpy`, `game/scene_backgrounds.rpy` | `$ kd_set_light("emergency")` puis `$ kd_set_light()` |
+| Lumière contextuelle | Nuit, fête, panne pulsée, secours; limitée à la journée et période, sans teinter le HUD. | `game/motion_design/kd_scene_polish.rpy`, `game/visuals/scene_backgrounds.rpy` | `$ kd_set_light("emergency")` puis `$ kd_set_light()` |
 | Portrait interlocuteur animé | Réaction ponctuelle du portrait bc_show selon expression. | `game/transform.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ bc_show("iris", "colere", reaction="anger")` |
 | Porte contextuelle | Adapte son et durée à l'ambiance et aux états sensoriels. | `game/scenario/map.rpy` | `call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre")` |
 | États sensoriels | Flou décroissant, dérive d'ivresse, douleur sur décor ou CG. | `game/motion_design/kd_scene_polish.rpy` | `scene couloir_cafeteria at adaptive_fullscreen, kd_sensory_drift()` |
-| Glitch portrait Kami | Déplacements/variations d'opacité du calque transparent de Kami uniquement, niveaux 0 à 4. | `game/kami_diffusion.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ kd_set_kami_glitch(3)` puis `$ kd_set_kami_glitch(0)` |
+| Glitch portrait Kami | Déplacements/variations d'opacité du calque transparent de Kami uniquement, niveaux 0 à 4. | `game/motion_design/kami_diffusion.rpy`, `game/motion_design/kd_scene_polish.rpy` | `$ kd_set_kami_glitch(3)` puis `$ kd_set_kami_glitch(0)` |
 | Réaction silencieuse | Mouvement discret chez un auditeur visible à la prochaine réplique indiquée; la sortie dirigée nettoie aussi le groupe en mode désactivé ou accéléré. | `game/motion_design/kd_scene_polish.rpy`, `game/script.rpy` | `$ kd_listen("ryn", "sael", "suspicion")` |
 | Réinitialisation | Efface les états locaux de polissage. | `game/motion_design/kd_scene_polish.rpy` | `$ kd_polish_reset()` |
 
@@ -390,7 +390,7 @@ Le polissage J13–J15 réemploie le directeur de dialogue, les cadrages de CG, 
 
 | Nom | Description | Fichier source | Exemple |
 |---|---|---|---|
-| Conduits en vue subjective | Retire les sprites debout des passages étroits ; conserve le faisceau automatique, le décor réel, les indices et les dialogues. Les personnages réapparaissent dans les espaces praticables. | `game/scenario/17_0_1_1_0.rpy`, `game/scenario/18_0_1_1_0.rpy`, `game/effects.rpy` | `$ flashlight_on()` puis `$ flashlight_off()` |
+| Conduits en vue subjective | Retire les sprites debout des passages étroits ; conserve le faisceau automatique, le décor réel, les indices et les dialogues. Les personnages réapparaissent dans les espaces praticables. | `game/scenario/17_0_1_1_0.rpy`, `game/scenario/18_0_1_1_0.rpy`, `game/motion_design/scene_visuals.rpy` | `$ flashlight_on()` puis `$ flashlight_off()` |
 | Révélation de la salle cachée | CG046 dans la pénombre, sans flash blanc ; caméra réinitialisée avant l'inspection existante, dont les zones et la progression restent intactes. | `game/scenario/18_0_1_1_0.rpy` | `scene bg_cg046 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.50,.47,1.0,1.055,2.4)` |
 
 Le réveil J16 conserve son animation spécifique, le minijeu de réfutation et la révélation M16. Les échanges entre représentants pendant l'ultimatum J17 reviennent au décor de la cafétéria. Les effets de caméra et d'éclairage sont nettoyés avant les interfaces interactives et en sortie des conduits. Aucun nouvel asset ou écran.
@@ -401,7 +401,7 @@ Le réveil J16 conserve son animation spécifique, le minijeu de réfutation et 
 |---|---|---|---|
 | QTE de poursuite et confrontation | Suspend la vignette de danger et la lampe pendant les tracés, restaure les effets après récupération du résultat ; paramètres et conséquences inchangés. | `game/scenario/19_0_1_1_0.rpy`, `game/scenario/20_0_1_1_0.rpy`, `game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy` | `$ danger_off()` avant `call trace_qte_sequence(...)` |
 | Dialogue depuis le lit | Noam attaché n'est pas affiché debout ; Lysa et Sael sont cadrées depuis son point de vue, et les observations utilisent les décors existants. | `game/scenario/20_0_1_1_0.rpy` | `$ showGroup([("lysa","blase",.32),("sael","neutre",.72)])` |
-| Distinction des deux Noam | Utilise le tag d'image existant `dg_noam` dans le face-à-face, sans nouvelle texture ; le double ligoté reste hors champ hors CG pour ne pas le représenter debout. | `game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy`, `game/images.rpy` | `show dg_noam fatigue at j21_dg_noam_approach(0.96)` |
+| Distinction des deux Noam | Utilise le tag d'image existant `dg_noam` dans le face-à-face, sans nouvelle texture ; le double ligoté reste hors champ hors CG pour ne pas le représenter debout. | `game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy`, `game/visuals/images.rpy` | `show dg_noam fatigue at j21_dg_noam_approach(0.96)` |
 
 Le polissage conserve les choix, les fins, les déverrouillages et les animations spécifiques des révélations ; les quatre fins DLC conservent leurs écrans et leurs intitulés. Le nettoyage des effets (caméra, danger, lampe et volume) précède les écrans de fin. Aucun écran ni ressource ajoutés.
 
@@ -410,12 +410,12 @@ Le polissage conserve les choix, les fins, les déverrouillages et les animation
 
 | Écran / mécanique | Description | Source | Appel |
 |---|---|---|---|
-| Information premier lancement | Validation persistante et présentation des mises à jour gratuites / extensions payantes. | `game/kd_evolution.rpy` | `call screen kd_evolution_information(first_launch=True)` |
-| Registre des divergences | Conserve les résultats J3/J9/J12 indépendamment des variables de la route active ; ne débloque pas de téléportation. | `game/kd_evolution.rpy` | `$ kd_evolution_record("j03_trade")` |
-| Convergence transparente | Explique le passage à une autre chronologie et offre un retour au menu. | `game/unfinished_route_redirect.rpy` | `call screen kd_route_vote_convergence("j03_trade")` |
-| Statuts des choix | Distingue la publication future, le DLC et la disponibilité. | `game/critical_choice.rpy` | `menu (screen="critical_choice", cc_targets=...):` |
-| Informations du menu et registre | Affiche la nature évolutive du jeu, les divergences et les ajouts visibles depuis la visite précédente. | `game/kd_evolution.rpy` | `use kd_evolution_menu_panel` |
-| Statistiques du catalogue | Compte les nœuds jouables recensés et découverts ; exclut les ébauches et les DLC absents. | `game/kd_evolution.rpy` | `$ evolution_stats = kd_evolution_stats()` |
+| Information premier lancement | Validation persistante et présentation des mises à jour gratuites / extensions payantes. | `game/ui/kd_evolution.rpy` | `call screen kd_evolution_information(first_launch=True)` |
+| Registre des divergences | Conserve les résultats J3/J9/J12 indépendamment des variables de la route active ; ne débloque pas de téléportation. | `game/ui/kd_evolution.rpy` | `$ kd_evolution_record("j03_trade")` |
+| Convergence transparente | Explique le passage à une autre chronologie et offre un retour au menu. | `game/roadmap/unfinished_route_redirect.rpy` | `call screen kd_route_vote_convergence("j03_trade")` |
+| Statuts des choix | Distingue la publication future, le DLC et la disponibilité. | `game/ui/critical_choice.rpy` | `menu (screen="critical_choice", cc_targets=...):` |
+| Informations du menu et registre | Affiche la nature évolutive du jeu, les divergences et les ajouts visibles depuis la visite précédente. | `game/ui/kd_evolution.rpy` | `use kd_evolution_menu_panel` |
+| Statistiques du catalogue | Compte les nœuds jouables recensés et découverts ; exclut les ébauches et les DLC absents. | `game/ui/kd_evolution.rpy` | `$ evolution_stats = kd_evolution_stats()` |
 
 Maintenance : retirer les IDs de `KD_EVOLUTION_PENDING_NODES` uniquement après validation de la route concernée ; ajouter les nouvelles divergences dans `KD_EVOLUTION_DIVERGENCES`. Les notifications reposent sur les nouveaux IDs du catalogue, pas sur une date promise. Les découvertes ne restaurent pas automatiquement un état narratif futur : la reprise via roadmap doit être configurée et testée séparément. Textes FR/EN/ZH/PT intégrés au dictionnaire KD_EVOLUTION_TEXT.
 
@@ -427,7 +427,7 @@ La sélection FR/EN/ZH/PT est disponible dès le premier écran. Le registre est
 | Écran / mécanique | Description | Source | Appel |
 |---|---|---|---|
 | Préchargement natif Infinara | Affiche le logo du studio pendant le démarrage réel du moteur ; image hors archive RPA. | `game/presplash.png`, `game/options.rpy` | Détection automatique par Ren'Py au lancement. |
-| Introduction commerciale | Trois cartons animés en 7 secondes : studio, fiction, titre et narration évolutive ; saut au clic, à Entrée ou Échap. Les repères indiquent les cartons et non un pourcentage de chargement. | `game/kd_commercial_boot.rpy` | `call screen kd_commercial_boot` depuis `label splashscreen`. |
+| Introduction commerciale | Trois cartons animés en 7 secondes : studio, fiction, titre et narration évolutive ; saut au clic, à Entrée ou Échap. Les repères indiquent les cartons et non un pourcentage de chargement. | `game/ui/kd_commercial_boot.rpy` | `call screen kd_commercial_boot` depuis `label splashscreen`. |
 
 Le splash ne modifie ni les sauvegardes ni la validation persistante de l'édition évolutive. Cette dernière reste requise après le splash normal. Le chemin de capture trailer est conservé. Les textes de l'introduction et le rappel dans À propos sont localisés en FR/EN/ZH/PT. Le préchargement natif réutilise le blob du visuel Infinara existant. Aucun nouveau graphisme n'est requis.
 
@@ -436,5 +436,5 @@ Le splash ne modifie ni les sauvegardes ni la validation persistante de l'éditi
 
 | Nom | Description | Fichier source | Exemple d'appel |
 |---|---|---|---|
-| Archive recadrée du J15 | L'image `bg_cg041` exclut le lit de l'ancien visuel nocturne ; scénario, minijeu et galerie réutilisent le même cadrage. L'original graphique reste dans le dépôt. | `game/scene_backgrounds.rpy`, `game/investigation_system.rpy`, `game/menu.rpy` | `call investigation_video_run("noam_room", "bg_cg041", True)` |
-| Secours J6 Mystère | Intercepte une ancienne entrée vers le chapitre non publié, affiche une explication et revient au menu sans déverrouiller la route. | `game/scenario/5_0.rpy`, `game/critical_choice.rpy`, `game/story_map.rpy` | `jump _6_0_0_REVEIL_CHAMBRE` (compatibilité seulement) |
+| Archive recadrée du J15 | L'image `bg_cg041` exclut le lit de l'ancien visuel nocturne ; scénario, minijeu et galerie réutilisent le même cadrage. L'original graphique reste dans le dépôt. | `game/visuals/scene_backgrounds.rpy`, `game/investigation_system.rpy`, `game/ui/menu.rpy` | `call investigation_video_run("noam_room", "bg_cg041", True)` |
+| Secours J6 Mystère | Intercepte une ancienne entrée vers le chapitre non publié, affiche une explication et revient au menu sans déverrouiller la route. | `game/scenario/5_0.rpy`, `game/ui/critical_choice.rpy`, `game/roadmap/story_map.rpy` | `jump _6_0_0_REVEIL_CHAMBRE` (compatibilité seulement) |

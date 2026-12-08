@@ -2,99 +2,99 @@
 
 translate english strings:
 
-    # game/systems_profiles_codex.rpy:463
+    # game/systems/systems_profiles_codex.rpy:463
     old "TERMINÉ"
     new "COMPLETED"
 
-    # game/systems_profiles_codex.rpy:463
+    # game/systems/systems_profiles_codex.rpy:463
     old "TERMINÉS"
     new "COMPLETED"
 
-    # game/systems_profiles_codex.rpy:464
+    # game/systems/systems_profiles_codex.rpy:464
     old "DISPONIBLE"
     new "AVAILABLE"
 
-    # game/systems_profiles_codex.rpy:464
+    # game/systems/systems_profiles_codex.rpy:464
     old "DISPONIBLES"
     new "AVAILABLE"
 
-    # game/systems_profiles_codex.rpy:477
+    # game/systems/systems_profiles_codex.rpy:477
     old "KAMI.CORE // DOSSIERS DES REPRÉSENTANTS"
     new "KAMI.CORE // REPRESENTATIVE FILES"
 
-    # game/systems_profiles_codex.rpy:557
+    # game/systems/systems_profiles_codex.rpy:557
     old "PRÉNOM"
     new "FIRST NAME"
 
-    # game/systems_profiles_codex.rpy:558
+    # game/systems/systems_profiles_codex.rpy:558
     old "ÂGE"
     new "AGE"
 
-    # game/systems_profiles_codex.rpy:558
+    # game/systems/systems_profiles_codex.rpy:558
     old "{} ANS"
     new "{} YEARS OLD"
 
-    # game/systems_profiles_codex.rpy:562
+    # game/systems/systems_profiles_codex.rpy:562
     old "TAILLE"
     new "HEIGHT"
 
-    # game/systems_profiles_codex.rpy:563
+    # game/systems/systems_profiles_codex.rpy:563
     old "TOUR DE POITRINE"
     new "BUST"
 
-    # game/systems_profiles_codex.rpy:567
+    # game/systems/systems_profiles_codex.rpy:567
     old "DISTRICT"
     new "DISTRICT"
 
-    # game/systems_profiles_codex.rpy:568
+    # game/systems/systems_profiles_codex.rpy:568
     old "ANNIVERSAIRE"
     new "BIRTHDAY"
 
-    # game/systems_profiles_codex.rpy:585
+    # game/systems/systems_profiles_codex.rpy:585
     old "LIEN // TEMPS LIBRES"
     new "BOND // FREE TIME"
 
-    # game/systems_profiles_codex.rpy:597
+    # game/systems/systems_profiles_codex.rpy:597
     old "AUCUN TEMPS LIBRE ASSOCIÉ"
     new "NO LINKED FREE-TIME SCENES"
 
-    # game/systems_profiles_codex.rpy:599
+    # game/systems/systems_profiles_codex.rpy:599
     old "TENUES & ACCESSOIRES"
     new "OUTFITS & ACCESSORIES"
 
-    # game/systems_profiles_codex.rpy:962
+    # game/systems/systems_profiles_codex.rpy:962
     old "GARDE-ROBE"
     new "WARDROBE"
 
-    # game/systems_profiles_codex.rpy:963
+    # game/systems/systems_profiles_codex.rpy:963
     old "Les choix équipés sont sauvegardés de façon permanente et appliqués aux sprites en jeu."
     new "Your equipped choices are saved and applied to character sprites in-game."
 
-    # game/systems_profiles_codex.rpy:985
+    # game/systems/systems_profiles_codex.rpy:985
     old "TENUES"
     new "OUTFITS"
 
-    # game/systems_profiles_codex.rpy:1009
+    # game/systems/systems_profiles_codex.rpy:1009
     old "VERROUILLÉE — disponible dans la Boutique"
     new "LOCKED — available in the Shop"
 
-    # game/systems_profiles_codex.rpy:1011
+    # game/systems/systems_profiles_codex.rpy:1011
     old "ÉQUIPÉE"
     new "EQUIPPED"
 
-    # game/systems_profiles_codex.rpy:1013
+    # game/systems/systems_profiles_codex.rpy:1013
     old "ÉQUIPER"
     new "EQUIP"
 
-    # game/systems_profiles_codex.rpy:1021
+    # game/systems/systems_profiles_codex.rpy:1021
     old "ACCESSOIRES"
     new "ACCESSORIES"
 
-    # game/systems_profiles_codex.rpy:1046
+    # game/systems/systems_profiles_codex.rpy:1046
     old "VERROUILLÉ — disponible dans la Boutique"
     new "LOCKED — available in the Shop"
 
-    # game/systems_profiles_codex.rpy:1076
+    # game/systems/systems_profiles_codex.rpy:1076
     old "Codes promo"
     new "Promo Codes"
 

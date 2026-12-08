@@ -2,7 +2,7 @@
 
 translate english strings:
 
-    # game/critical_choice.rpy:399
+    # game/ui/critical_choice.rpy:399
     old "Confirmer"
     new "Confirm"
 
