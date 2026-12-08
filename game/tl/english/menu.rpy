@@ -2,123 +2,123 @@
 
 translate english strings:
 
-    # game/menu.rpy:469
+    # game/ui/menu.rpy:469
     old "Reprendre"
     new "Continue"
 
-    # game/menu.rpy:473
+    # game/ui/menu.rpy:473
     old "Contenu bonus"
     new "Bonus Content"
 
-    # game/menu.rpy:474
+    # game/ui/menu.rpy:474
     old "DLC"
     new "DLC"
 
-    # game/menu.rpy:475
+    # game/ui/menu.rpy:475
     old "Boutique"
     new "Shop"
 
-    # game/menu.rpy:476
+    # game/ui/menu.rpy:476
     old "Évènement"
     new "Event"
 
-    # game/menu.rpy:477
+    # game/ui/menu.rpy:477
     old "Options"
     new "Settings"
 
-    # game/menu.rpy:485
+    # game/ui/menu.rpy:485
     old "PATREON"
     new "PATREON"
 
-    # game/menu.rpy:487
+    # game/ui/menu.rpy:487
     old "CRÉDITS"
     new "CREDITS"
 
-    # game/menu.rpy:488
+    # game/ui/menu.rpy:488
     old "QUITTER"
     new "QUIT"
 
-    # game/menu.rpy:730
+    # game/ui/menu.rpy:730
     old "CONTENU BONUS  /  [section]"
     new "BONUS CONTENT  /  [section]"
 
-    # game/menu.rpy:732
+    # game/ui/menu.rpy:732
     old "CONTENU BONUS"
     new "BONUS CONTENT"
 
-    # game/menu.rpy:744
+    # game/ui/menu.rpy:744
     old "ENTRÉE : CONFIRMER"
     new "ENTER: CONFIRM"
 
-    # game/menu.rpy:745
+    # game/ui/menu.rpy:745
     old "ÉCHAP : RETOUR"
     new "ESC: BACK"
 
-    # game/menu.rpy:781
+    # game/ui/menu.rpy:781
     old "GALERIE D'IMAGES"
     new "IMAGE GALLERY"
 
-    # game/menu.rpy:801
+    # game/ui/menu.rpy:801
     old "SÉLECTION DE SCÈNES"
     new "SCENE SELECT"
 
-    # game/menu.rpy:829
+    # game/ui/menu.rpy:829
     old "VARIANTE [selected_variant_index + 1] / [len(variants)]"
     new "VARIANT [selected_variant_index + 1] / [len(variants)]"
 
-    # game/menu.rpy:849
+    # game/ui/menu.rpy:849
     old "CG"
     new "CG"
 
-    # game/menu.rpy:850
+    # game/ui/menu.rpy:850
     old "SPORT"
     new "SPORTS"
 
-    # game/menu.rpy:878
+    # game/ui/menu.rpy:878
     old "PAGE [gallery_page + 1] / [total_pages]"
     new "PAGE [gallery_page + 1] / [total_pages]"
 
-    # game/menu.rpy:880
+    # game/ui/menu.rpy:880
     old "[unlocked_count] / [total_items] DÉBLOQUÉES"
     new "[unlocked_count] / [total_items] UNLOCKED"
 
-    # game/menu.rpy:912
+    # game/ui/menu.rpy:912
     old "PERSONNAGE"
     new "CHARACTER"
 
-    # game/menu.rpy:913
+    # game/ui/menu.rpy:913
     old "TOUS"
     new "ALL"
 
-    # game/menu.rpy:931
+    # game/ui/menu.rpy:931
     old "SCÈNES BONUS"
     new "BONUS SCENES"
 
-    # game/menu.rpy:953
+    # game/ui/menu.rpy:953
     old "VERROUILLÉE"
     new "LOCKED"
 
-    # game/menu.rpy:968
+    # game/ui/menu.rpy:968
     old "SCÈNE VERROUILLÉE"
     new "SCENE LOCKED"
 
-    # game/menu.rpy:972
+    # game/ui/menu.rpy:972
     old "STATUT"
     new "STATUS"
 
-    # game/menu.rpy:973
+    # game/ui/menu.rpy:973
     old "DÉBLOQUÉE"
     new "UNLOCKED"
 
-    # game/menu.rpy:974
+    # game/ui/menu.rpy:974
     old ">  JOUER"
     new ">  PLAY"
 
-    # game/menu.rpy:980
+    # game/ui/menu.rpy:980
     old "[total_unlocked] / [len(all_scenes)] DÉBLOQUÉES"
     new "[total_unlocked] / [len(all_scenes)] UNLOCKED"
 
-    # game/menu.rpy:986
+    # game/ui/menu.rpy:986
     old "PAGE [scene_page + 1] / [total_pages]"
     new "PAGE [scene_page + 1] / [total_pages]"
 

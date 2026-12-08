@@ -2,11 +2,11 @@
 
 translate english strings:
 
-    # game/succes.rpy:161
+    # game/systems/succes.rpy:161
     old "Succès débloqué"
     new "Achievement Unlocked"
 
-    # game/succes.rpy:175
+    # game/systems/succes.rpy:175
     old "+5 Éclats de désir"
     new "+5 Desire Shards"
 

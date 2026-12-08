@@ -271,13 +271,13 @@ Le système d'affichage collectif est `showGroup([...])`. **Aucune limite de tro
 ### Expressions de dialogue — obligatoire
 
 - **Chaque réplique prononcée par un personnage affiché par sprite doit préciser explicitement une expression après son nom** : par exemple `iris fatigue "..." `, jamais simplement `iris "..."`.
-- **L'expression utilisée doit exister réellement pour ce personnage dans `game/images.rpy`.** Ne jamais inventer un nom d'expression en se fiant à l'intuition ; vérifier la déclaration `image personnage expression = ...` avant de l'utiliser.
+- **L'expression utilisée doit exister réellement pour ce personnage dans `game/visuals/images.rpy`.** Ne jamais inventer un nom d'expression en se fiant à l'intuition ; vérifier la déclaration `image personnage expression = ...` avant de l'utiliser.
 - Avant de valider ou commit une nouvelle journée, faire un contrôle complet du fichier : aucune ligne de dialogue de personnage ne doit rester sans expression, et aucune expression ne doit être absente de `images.rpy`.
 - Exceptions : le narrateur anonyme, `think`, et Kami pendant une diffusion utilisant les décors `bg_diffusion_*`, puisque son expression est alors portée par le décor de diffusion et non par un sprite de personnage.
 
 ### Fidélité des voix — contrôle avant validation
 
-- Avant d'écrire ou de réviser une scène sociale importante, relire les fiches des personnages réellement présents dans `fiche_personnages.md`.
+- Avant d'écrire ou de réviser une scène sociale importante, relire les fiches des personnages réellement présents dans `docs/narration/fiche_personnages.md`.
 - Vérifier que chaque personnage agit selon sa manière habituelle de gérer la situation, pas seulement selon ce dont l'intrigue a besoin.
 - **Mara** doit rester provocatrice, corporelle, volontiers sexualisée et un peu beauf ; ne pas la transformer en simple sarcastique propre.
 - **Iris** protège en râlant, mais ne doit pas systématiquement couper Mara ou devenir la police morale de la table. Elle peut laisser une vanne vivre, répondre sèchement, puis intervenir seulement quand Noam en a réellement besoin.

@@ -1,5 +1,7 @@
 # Consignes permanentes du dépôt
 
+L’arborescence et les règles de rangement sont décrites dans le [README](README.md).
+
 ## Catalogue des mécaniques — lecture obligatoire
 
 Avant toute modification du dépôt, lire intégralement [`MECANIQUES_JEU.md`](MECANIQUES_JEU.md).
