@@ -64,7 +64,7 @@ translate english 11219620:
 translate english a77ef3e7:
 
     # kami "Je vous rappelle que l'unanimité est... est..."
-    kami "And remember, the vote must be... be..."
+    kami "And remember, unanimity is... is..."
 
 # game/scenario/6_0_1.rpy:75
 translate english 24a5fbe8:
@@ -1006,7 +1006,7 @@ translate english 620c6f1f:
 translate english a927ada2:
 
     # kd_tv_reporter "La décision du Conclave est attendue cet après-midi. Pour le moment, aucune ouverture n'est annoncée."
-    kd_tv_reporter "The Conclave is expected to make its decision this afternoon. For now, there's no word on when the border will open."
+    kd_tv_reporter "The Conclave is expected to make its decision this afternoon. So far, there's been no announcement that the border will open."
 
 # game/scenario/6_0_1.rpy:315
 translate english a610b79d:
@@ -2920,7 +2920,7 @@ translate english 156a1807:
 translate english c639bdae:
 
     # kael "Elle plante moins que les autres. Je te relaie le filtre du canal. Tu pourras bloquer ce qui passe."
-    kael "Less often than the others. I'll send you the channel controls. You can try to stop the other signals getting through."
+    kael "It crashes less often than the others. I'll send you the channel filter. You'll be able to block incoming signals."
 
 # game/scenario/6_0_1.rpy:852
 translate english 187da1a0:
@@ -3022,7 +3022,7 @@ translate english c290f108:
 translate english 791b6aac:
 
     # kael fatigue "La connexion a été coupée."
-    kael fatigue "The connection's down."
+    kael fatigue "The connection's been cut."
 
 # game/scenario/6_0_1.rpy:903
 translate english b432eb00:
