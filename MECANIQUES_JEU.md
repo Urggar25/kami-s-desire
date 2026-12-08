@@ -450,3 +450,12 @@ Le splash ne modifie ni les sauvegardes ni la validation persistante de l'éditi
 | Écran de fin enregistré | Affiche le titre du registre, le compteur, les archives et les actions de reprise ; le bouton Continuer de la fin gratuite reste disponible. | `game/ui/ending_screen.rpy` | `call screen kd_ending_reached(ending_id="free_grille")` |
 
 Les points de reprise sont créés au passage réel dans une scène. Aucun état narratif n'est inventé pour les anciennes sauvegardes. Les titres non découverts sont masqués et la téléportation synthétique aux fins enregistrées est désactivée hors mode développeur. Tester les chargements, la reprise des choix, le jeu gratuit sans DLC et les traductions en Ren'Py avant publication.
+
+
+## Nettoyage des scripts compilés (développement Windows)
+
+| Nom | Description en une ligne | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Nettoyage RPYC | Supprime récursivement les seuls fichiers `.rpyc` sous `game/` et signale les échecs ; fermer Ren'Py avant exécution. | `game/nettoyer_rpyc.bat` | Double-cliquer sur `nettoyer_rpyc.bat`, puis relancer le jeu. |
+
+Outil réservé à la copie de développement contenant les sources `.rpy` ; exclu des distributions commerciales.

@@ -286,6 +286,7 @@ init python:
     build.classify('.development_pack/**', None)
     build.classify('archives/**', None)
     build.classify('tools/**', None)
+    build.classify('game/nettoyer_rpyc.bat', None)
 
     build.classify('**~', None)
     build.classify('**.bak', None)
