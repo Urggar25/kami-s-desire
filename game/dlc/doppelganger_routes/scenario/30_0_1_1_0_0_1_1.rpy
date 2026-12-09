@@ -170,7 +170,7 @@ label _30_0_1_1_0_0_1_1_KEYPER:
     noam fatigue "J'espère. Et arrête de dire à Iris que je suis nul au baby-foot."
     dg_noam surpris "Quoi ? J'ai jamais dit ça !"
     noam neutre "Ouais, ben fais pas ça, alors."
-    "Il sourit, puis devient sérieux."
+    "Il baisse les yeux un instant avant de reprendre." id kd_dg_revision_ae5c3e25
     dg_noam inquiet "Tu sais si tu pourras revenir ?"
     noam fatigue "Non. Zero le sait pas non plus."
     dg_noam raison "Putain... Bon. Fais gaffe à toi."

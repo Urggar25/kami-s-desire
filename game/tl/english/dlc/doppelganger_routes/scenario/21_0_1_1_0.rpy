@@ -259,10 +259,10 @@ translate english 7cbc046f:
     "She turns around."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:155
-translate english bfb7226c:
+translate english kd_dg_revision_bfb7226c:
 
-    # "Cette fois, elle sourit. Un petit sourire calme qui ne lui ressemble pas."
-    "This time she smiles. It's a small, calm smile. It doesn't look like her."
+    # "Elle me fixe, sans répondre tout de suite."
+    "She stares at me without answering right away."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:157
 translate english 80962ccd:
@@ -271,10 +271,10 @@ translate english 80962ccd:
     noam peur "Take that off."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:159
-translate english 21a6a248:
+translate english kd_dg_revision_21a6a248:
 
-    # mara sourire "Non."
-    mara sourire "No."
+    # mara neutre "Non."
+    mara neutre "No."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:161
 translate english 857d77a0:
@@ -289,10 +289,10 @@ translate english 8d70a001:
     "I start pulling at the straps again."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:166
-translate english cb51df97:
+translate english kd_dg_revision_cb51df97:
 
-    # mara sourire "Continue et tu vas t'ouvrir les poignets."
-    mara sourire "Keep that up and you'll tear your wrists open."
+    # mara neutre "Continue et tu vas t'ouvrir les poignets."
+    mara neutre "Keep that up and you'll tear your wrists open."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:168
 translate english fe84664b:
@@ -337,16 +337,16 @@ translate english 5b4279b7:
     noam peur "Don't touch me."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:184
-translate english 5557dfdd:
+translate english kd_dg_revision_5557dfdd:
 
-    # "Son sourire ne disparaît pas."
-    "She's still smiling."
+    # "Elle garde sa main sur mon épaule."
+    "She keeps her hand on my shoulder."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:186
-translate english 0a1b9b41:
+translate english kd_dg_revision_0a1b9b41:
 
-    # mara sourire "Tu fais vraiment beaucoup de bruit."
-    mara sourire "You're making an awful lot of noise."
+    # mara neutre "Tu fais vraiment beaucoup de bruit."
+    mara neutre "You're making an awful lot of noise."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:188
 translate english e020df9e:
@@ -385,10 +385,10 @@ translate english b2661efb:
     "I try to bite her. I miss."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:200
-translate english 1f655065:
+translate english kd_dg_revision_1f655065:
 
-    # mara sourire "Je savais que tu mordrais."
-    mara sourire "I knew you'd bite."
+    # mara neutre "Je savais que tu mordrais."
+    mara neutre "I knew you'd bite."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:202
 translate english 4949fb98:
@@ -481,10 +481,10 @@ translate english 9a90dcf0:
     "Mara holds me tighter."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:249
-translate english 75a6bf34:
+translate english kd_dg_revision_75a6bf34:
 
-    # mara sourire "Calme-toi."
-    mara sourire "Calm down."
+    # mara neutre "Calme-toi."
+    mara neutre "Calm down."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:251
 translate english b96f9187:
@@ -517,10 +517,10 @@ translate english db9ec180:
     "He looks down at me."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:261
-translate english 91456cab:
+translate english kd_dg_revision_91456cab:
 
-    # "Puis il sourit. C'est mon visage, mais pas un sourire que je reconnais."
-    "Then he smiles. It's my face, but I don't know that smile."
+    # "Il entrouvre la bouche, puis baisse les yeux. Ses mains tremblent."
+    "He opens his mouth, then looks down. His hands are shaking."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:263
 translate english 3e89ad4f:
@@ -613,10 +613,10 @@ translate english 7aba2845:
     noam desespoir "Mara, I'm begging you... let me go."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:300
-translate english 8a1613e9:
+translate english kd_dg_revision_8a1613e9:
 
-    # "Son sourire s'élargit légèrement."
-    "Her smile widens a little."
+    # "Mara détourne les yeux."
+    "Mara looks away."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:302
 translate english 4e97da5b:
@@ -667,10 +667,10 @@ translate english 012579cf:
     "His face is right over mine now."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:319
-translate english 656c0823:
+translate english kd_dg_revision_656c0823:
 
-    # "Il me regarde une dernière fois. Cette fois, il ne sourit plus."
-    "He looks at me one last time. He's not smiling anymore."
+    # "Il me regarde une dernière fois. Il hésite, puis serre les dents."
+    "He looks at me one last time. He hesitates, then clenches his teeth."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:321
 translate english 9663b7b9:
@@ -799,10 +799,10 @@ translate english 48d84d59:
     "His seat belt is fastened."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:414
-translate english 93b372f7:
+translate english kd_dg_revision_93b372f7:
 
-    # "Ses mains reposent calmement sur ses jambes."
-    "His hands rest on his legs."
+    # "Ses mains sont serrées l'une contre l'autre sur ses jambes."
+    "His hands are clasped tightly in his lap."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:416
 translate english 087e0191:
@@ -823,28 +823,28 @@ translate english 365801f1:
     lysa blase "You okay?"
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:426
-translate english 5a1921b9:
+translate english kd_dg_revision_5a1921b9:
 
-    # noam sourire "Oui. Pourquoi ?"
-    noam sourire "Yeah. Why?"
+    # noam fatigue "Oui. Pourquoi ?"
+    noam fatigue "Yeah. Why?"
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:428
-translate english d7ce61d3:
+translate english kd_dg_revision_d7ce61d3:
 
-    # lysa reflexion "Depuis qu'on est montés, t'as une tête bizarre."
-    lysa reflexion "You've looked weird ever since we got on."
+    # lysa reflexion "Depuis qu'on est montés, tu dis plus rien."
+    lysa reflexion "You haven't said a word since we got on board."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:430
-translate english aa33a65c:
+translate english kd_dg_revision_aa33a65c:
 
-    # noam sourire "Une tête bizarre ?"
-    noam sourire "Weird how?"
+    # noam fatigue "Ah bon ?"
+    noam fatigue "Haven't I?"
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:432
-translate english 2b88c380:
+translate english kd_dg_revision_2b88c380:
 
-    # lysa taquin "Ouais. Presque heureux."
-    lysa taquin "You look almost happy."
+    # lysa reflexion "Ouais. Même pour toi, c'est pas habituel."
+    lysa reflexion "Yeah. Even for you, that's unusual."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:435
 translate english 70aeaffb:
@@ -853,28 +853,28 @@ translate english 70aeaffb:
     "Noam looks out the window again."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:437
-translate english e84d6799:
+translate english kd_dg_revision_e84d6799:
 
-    # noam sourire "Je suis juste content de rentrer."
-    noam sourire "I'm just glad we're going home."
+    # noam fatigue "J'arrive pas à penser à autre chose qu'à ma sœur."
+    noam fatigue "I can't stop thinking about my sister."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:439
-translate english 0472621b:
+translate english kd_dg_revision_0472621b:
 
-    # lysa blase "Venant de toi, après les deux derniers jours, c'est presque flippant."
-    lysa blase "After the last two days, coming from you, that's almost creepy."
+    # lysa blase "Tu vas bientôt la retrouver."
+    lysa blase "You'll see her soon."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:441
-translate english 014a044f:
+translate english kd_dg_revision_014a044f:
 
-    # noam rire "Tu préfères que je recommence à paniquer ?"
-    noam rire "Want me to start freaking out again?"
+    # noam inquiet "Ouais. Je sais."
+    noam inquiet "Yeah. I know."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:443
-translate english af4cb84e:
+translate english kd_dg_revision_af4cb84e:
 
-    # lysa blase "Non. Garde celle-là."
-    lysa blase "No. Let's stick with this."
+    # lysa blase "Essaie de te reposer un peu."
+    lysa blase "Try to get some rest."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:445
 translate english d8b4efd5:
@@ -889,10 +889,10 @@ translate english 937326da:
     lysa fatigue "Then enjoy it. Once we're down there, I'm sleeping for a week. And I never want to hear the word vent again."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:449
-translate english 623c6a3c:
+translate english kd_dg_revision_623c6a3c:
 
-    # noam sourire "Ça me va."
-    noam sourire "Sounds good to me."
+    # noam fatigue "Ouais."
+    noam fatigue "Yeah."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:451
 translate english e05a1f05:
@@ -901,8 +901,8 @@ translate english e05a1f05:
     "Lysa turns away. Noam keeps his eyes on the planet."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0.rpy:458
-translate english d9ce33c6:
+translate english kd_dg_revision_d9ce33c6:
 
-    # "Puis, lentement, son sourire s'élargit."
-    "Then his smile slowly widens."
+    # "Il ferme les yeux. Ses mains tremblent encore."
+    "He closes his eyes. His hands are still shaking."
 

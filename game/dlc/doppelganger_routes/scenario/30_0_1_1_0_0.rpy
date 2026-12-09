@@ -314,7 +314,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
 
     "C'est mon visage. Je le vois tous les matins dans le miroir."
     "Il s'arrête devant le hublot et nous regarde."
-    "Puis il sourit."
+    "Il baisse les yeux, puis s'écarte de la vitre." id kd_dg_revision_e2ff7bea
 
     noam peur "C'est... moi ?"
 
@@ -331,7 +331,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
     "Le grondement des moteurs couvre nos voix. La navette s'écarte lentement du quai, puis accélère jusqu'à disparaître derrière les panneaux du sas."
     "Je frappe la baie du poing. Une fois. Deux fois. Je n'entends même pas les coups."
     "Iris ne bouge plus."
-    "À l'endroit où se trouvait la navette, il ne reste qu'un vide lumineux, et le souvenir de ce sourire derrière le hublot."
+    "À l'endroit où se trouvait la navette, il ne reste qu'un vide lumineux. Je revois encore mon propre visage derrière le hublot." id kd_dg_revision_3e3a633e
 
     noam fatigue "On était là... On y était presque."
     "Iris vient chercher ma main. Elle tremble autant que moi."
@@ -633,12 +633,12 @@ label _30_0_1_1_0_0_VENTILATION:
 
     $ showGroup([
         ("iris", "peur", 0.22),
-        ("iris", "sourire", 0.78),
+        ("iris", "neutre", 0.78),
     ])
 
     "La véritable Iris s'arrête net. Ses doigts se referment sur les miens tandis qu'elle regarde l'autre fille, immobile à quelques mètres de nous."
     "L'inconnue possède ses cheveux, ses vêtements, jusqu'à cette petite façon de pencher la tête lorsqu'elle attend une réponse."
-    "Elle nous observe en souriant."
+    "Elle nous observe sans un mot." id kd_dg_revision_28f1719a
 
     iris peur "C'est quoi... cette blague ?"
 
@@ -688,7 +688,7 @@ label _30_0_1_1_0_0_VENTILATION:
     noam peur "Qu'est-ce que..."
     iris peur "Noam ! Recule !"
 
-    "L'autre moi me dévisage un instant, comme s'il cherchait quelque chose dans mes yeux. Puis il sourit avec ma bouche et se tourne vers Iris."
+    "L'autre moi me dévisage un instant, comme s'il cherchait quelque chose dans mes yeux. Puis il se tourne vers Iris." id kd_dg_revision_5b3a5f68
     "Je recule jusqu'au mur. Mes jambes ne semblent plus capables de porter mon poids."
 
     play sound "audio/trailer/trl_alarm_low.wav"
@@ -739,7 +739,7 @@ label _30_0_1_1_0_0_VENTILATION:
 
     noam colere "Lâche-la ! Qu'est-ce que tu lui as fait ?!"
 
-    "Il me soulève assez pour que mes pieds quittent presque le sol. Son expression se durcit, pour la première fois débarrassée de ce sourire qui semblait collé à tous les visages qu'il a portés."
+    "Il me soulève assez pour que mes pieds quittent presque le sol. Il serre les dents." id kd_dg_revision_e3619ac3
 
     "???" "Vous ne m'empêcherez pas de les libérer !"
 

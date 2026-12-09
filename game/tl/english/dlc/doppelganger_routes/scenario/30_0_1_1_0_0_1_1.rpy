@@ -505,10 +505,10 @@ translate english 5ede96d4:
     noam neutre "Yeah, well. Don't."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:172
-translate english ae5c3e25:
+translate english kd_dg_revision_ae5c3e25:
 
-    # "Il sourit, puis devient sérieux."
-    "He smiles, then gets serious again."
+    # "Il baisse les yeux un instant avant de reprendre."
+    "He looks down for a moment before speaking again."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0_1_1.rpy:173
 translate english c6a97f68:

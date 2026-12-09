@@ -151,19 +151,19 @@ label _21_0_1_1_0_REVEIL:
     show bg_infirmerie at adaptive_fullscreen
     "Elle se retourne."
 
-    show mara sourire at center with Dissolve(.18)
-    "Cette fois, elle sourit. Un petit sourire calme qui ne lui ressemble pas."
+    show mara neutre at center with Dissolve(.18)
+    "Elle me fixe, sans répondre tout de suite." id kd_dg_revision_bfb7226c
 
     noam peur "Enlève ça."
 
-    mara sourire "Non."
+    mara neutre "Non." id kd_dg_revision_21a6a248
 
     noam desespoir "ENLÈVE ÇA !"
     call kd_vn_reaction("noam", "desespoir", "#ff9c55")
 
     "Je recommence à tirer sur les sangles."
 
-    mara sourire "Continue et tu vas t'ouvrir les poignets."
+    mara neutre "Continue et tu vas t'ouvrir les poignets." id kd_dg_revision_cb51df97
 
     noam colere "DÉTACHE-MOI !"
 
@@ -181,9 +181,9 @@ label _21_0_1_1_0_REVEIL:
     noam peur "Ne me touche pas."
 
     stop sound fadeout .3
-    "Son sourire ne disparaît pas."
+    "Elle garde sa main sur mon épaule." id kd_dg_revision_5557dfdd
 
-    mara sourire "Tu fais vraiment beaucoup de bruit."
+    mara neutre "Tu fais vraiment beaucoup de bruit." id kd_dg_revision_0a1b9b41
 
     noam desespoir "Va chercher Sael. Ou Lysa. N'importe qui, mais détache-moi !"
 
@@ -197,7 +197,7 @@ label _21_0_1_1_0_REVEIL:
 
     "J'essaie de la mordre, mais elle retire juste assez ses doigts pour m'empêcher de les attraper entre mes dents."
 
-    mara sourire "Je savais que tu mordrais."
+    mara neutre "Je savais que tu mordrais." id kd_dg_revision_1f655065
 
     "Mon cœur cogne si fort que j'ai l'impression de l'entendre dans mes oreilles."
 
@@ -238,7 +238,7 @@ label _21_0_1_1_0_REVEIL:
 
     $ impact(intensity=10, duration=0.30, color="#c81e2e")
     "{cps=7}Et je me regarde.{/cps}"
-    $ doppelganger_reveal(screamer=True, duration=1.08, restore_volume=0.60)
+    $ doppelganger_reveal(screamer=True, duration=1.08, restore_volume=0.60, show_smile=False)
 
     noam desespoir "MMMMH—!"
 
@@ -246,7 +246,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Mara renforce sa prise sur mon visage."
 
-    mara sourire "Calme-toi."
+    mara neutre "Calme-toi." id kd_dg_revision_75a6bf34
 
     "L'autre Noam avance sans rien dire. Il évite mon regard jusqu'au bord du lit."
 
@@ -258,7 +258,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Son regard descend sur moi."
 
-    "Puis il sourit. C'est mon visage, mais pas un sourire que je reconnais."
+    "Il entrouvre la bouche, puis baisse les yeux. Ses mains tremblent." id kd_dg_revision_91456cab
 
     "Mara retire légèrement sa main."
 
@@ -297,7 +297,7 @@ label _21_0_1_1_0_REVEIL:
 
     noam desespoir "Mara, je t'en supplie... détache-moi."
 
-    "Son sourire s'élargit légèrement."
+    "Mara détourne les yeux." id kd_dg_revision_8a1613e9
 
     noam peur "MARA !"
 
@@ -316,7 +316,7 @@ label _21_0_1_1_0_REVEIL:
     "Son visage est maintenant juste au-dessus du mien."
 
     stop music fadeout .7
-    "Il me regarde une dernière fois. Cette fois, il ne sourit plus."
+    "Il me regarde une dernière fois. Il hésite, puis serre les dents." id kd_dg_revision_656c0823
 
     noam peur "Attends..."
 
@@ -412,42 +412,42 @@ label _21_0_1_1_EPILOGUE:
 
     "Sa ceinture est correctement attachée."
 
-    "Ses mains reposent calmement sur ses jambes."
+    "Ses mains sont serrées l'une contre l'autre sur ses jambes." id kd_dg_revision_93b372f7
 
     "Il observe la Terre."
 
     pause .2
     show lysa blase at left with dissolve
-    show noam sourire at right with dissolve
+    show noam fatigue at right with dissolve
 
     "Lysa tourne la tête vers lui."
 
     lysa blase "Ça va ?"
 
-    noam sourire "Oui. Pourquoi ?"
+    noam fatigue "Oui. Pourquoi ?" id kd_dg_revision_5a1921b9
 
-    lysa reflexion "Depuis qu'on est montés, t'as une tête bizarre."
+    lysa reflexion "Depuis qu'on est montés, tu dis plus rien." id kd_dg_revision_d7ce61d3
 
-    noam sourire "Une tête bizarre ?"
+    noam fatigue "Ah bon ?" id kd_dg_revision_aa33a65c
 
-    lysa taquin "Ouais. Presque heureux."
+    lysa reflexion "Ouais. Même pour toi, c'est pas habituel." id kd_dg_revision_2b88c380
 
     show bg_navette at adaptive_fullscreen, shuttle_background
     "Noam regarde de nouveau par le hublot."
 
-    noam sourire "Je suis juste content de rentrer."
+    noam fatigue "J'arrive pas à penser à autre chose qu'à ma sœur." id kd_dg_revision_e84d6799
 
-    lysa blase "Venant de toi, après les deux derniers jours, c'est presque flippant."
+    lysa blase "Tu vas bientôt la retrouver." id kd_dg_revision_0472621b
 
-    noam rire "Tu préfères que je recommence à paniquer ?"
+    noam inquiet "Ouais. Je sais." id kd_dg_revision_014a044f
 
-    lysa blase "Non. Garde celle-là."
+    lysa blase "Essaie de te reposer un peu." id kd_dg_revision_af4cb84e
 
     "Elle se réinstalle dans son siège."
 
     lysa fatigue "Profite alors. Une fois en bas, je veux dormir pendant une semaine et ne plus jamais entendre parler d'une bouche d'aération."
 
-    noam sourire "Ça me va."
+    noam fatigue "Ouais." id kd_dg_revision_623c6a3c
 
     "Lysa se détourne. Noam garde les yeux sur la planète."
 
@@ -456,8 +456,8 @@ label _21_0_1_1_EPILOGUE:
     scene bg_cg049 at adaptive_fullscreen with dissolve
     $ cam_move(fx=0.73, fy=0.42, z=1.18, t=4.5)
     pause .35
-    "Puis, lentement, son sourire s'élargit."
-    $ doppelganger_reveal(screamer=False, duration=0.90, restore_volume=0.0)
+    "Il ferme les yeux. Ses mains tremblent encore." id kd_dg_revision_d9ce33c6
+    $ doppelganger_reveal(screamer=False, duration=0.90, restore_volume=0.0, show_smile=False)
 
     $ horror_audio_cut(duration=0.34, restore_volume=0.0)
     $ cam_reset(t=0.0)

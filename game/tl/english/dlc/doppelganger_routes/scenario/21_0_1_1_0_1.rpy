@@ -2317,10 +2317,10 @@ translate english 86433d25:
     dg_noam "Yeah."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1098
-translate english 8704bd02:
+translate english kd_dg_revision_8704bd02:
 
-    # "Noam sourit faiblement."
-    "Noam manages a little smile."
+    # "Noam évite son regard."
+    "Noam avoids her gaze."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1100
 translate english 22f5b8c0:
@@ -2407,10 +2407,10 @@ translate english d55c47da:
     "Noam slips his phone out."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1140
-translate english 07d3299d:
+translate english kd_dg_revision_07d3299d:
 
-    # "La photo de Juliette est toujours là. Il ne sourit pas. Il a seulement l'air terrifié."
-    "Juliette's photo is still there. He doesn't smile. He just looks terrified."
+    # "La photo de Juliette est toujours là. Il a seulement l'air terrifié."
+    "Juliette's photo is still there. He just looks terrified."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1142
 translate english 58933a89:
@@ -3667,10 +3667,10 @@ translate english 89625d8f_5:
     dg_noam "..."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1705
-translate english 3372886d:
+translate english kd_dg_revision_3372886d:
 
-    # "Puis il laisse échapper un petit rire épuisé."
-    "Then he lets out a little, exhausted laugh."
+    # "Puis il laisse échapper un long soupir."
+    "Then he lets out a long sigh."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1707
 translate english 9587dc46_3:
@@ -3691,8 +3691,8 @@ translate english 3a1ea78d:
     dg_noam "Two people stuck here instead of one."
 
 # game/dlc/doppelganger_routes/scenario/21_0_1_1_0_1.rpy:1716
-translate english 6ba6acba:
+translate english kd_dg_revision_6ba6acba:
 
-    # "Son sourire disparaît."
-    "His smile disappears."
+    # "Il laisse retomber la tête."
+    "He lets his head drop."
 

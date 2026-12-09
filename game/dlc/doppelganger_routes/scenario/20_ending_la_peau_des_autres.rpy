@@ -48,7 +48,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Aucune hésitation."
 
-    $ doppelganger_reveal(screamer=True, duration=0.96, restore_volume=0.56)
+    $ doppelganger_reveal(screamer=True, duration=0.96, restore_volume=0.56, show_smile=False)
 
     "Le second Noam regarde Kael."
 
@@ -205,7 +205,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Elle la prend sans poser de question."
 
-    "Le second Noam sourit."
+    "Le second Noam baisse les yeux vers le sol." id kd_dg_revision_kd_dlc_la_peau_des_autres_b8bae546
 
     $ cam_reset(t=0.0)
     scene bg_laboratoire at adaptive_fullscreen with dissolve
@@ -271,7 +271,7 @@ label kd_dlc_la_peau_des_autres:
 
     iris colere "...C'est quoi ce bordel ?"
 
-    kael sourire "Je vais tout t'expliquer !"
+    kael calme "Je vais tout t'expliquer !" id kd_dg_revision_kd_dlc_la_peau_des_autres_6dca5b06
 
     $ cam_reset(t=0.0)
     scene black with signal_stutter

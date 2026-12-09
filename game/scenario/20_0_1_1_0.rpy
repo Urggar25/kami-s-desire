@@ -1225,7 +1225,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
     pause 0.55
 
     $ horror_audio_cut(duration=0.30, restore_volume=0.0)
-    $ doppelganger_reveal(screamer=True, duration=0.88, restore_volume=0.0)
+    $ doppelganger_reveal(screamer=True, duration=0.88, restore_volume=0.0, show_smile=False)
 
     noam peur "..."
 

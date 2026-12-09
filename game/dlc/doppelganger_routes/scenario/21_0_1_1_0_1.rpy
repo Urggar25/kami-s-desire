@@ -591,7 +591,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
     "Il se redresse."
 
     play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.55
-    $ doppelganger_reveal(screamer=False, duration=0.85, restore_volume=0.65)
+    $ doppelganger_reveal(screamer=False, duration=0.85, restore_volume=0.65, show_smile=False)
 
     show bg_chambre at adaptive_fullscreen
     show dg_noam fatigue at j21_dg_noam_approach(0.96) with creep_diss
@@ -1097,7 +1097,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
     show iris inquiet at left with Dissolve(.18)
     pause .4
 
-    "Noam sourit faiblement."
+    "Noam évite son regard." id kd_dg_revision_8704bd02
 
     dg_noam "On rentre, Iris."
 
@@ -1139,7 +1139,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
 
     "Noam sort discrètement son téléphone."
 
-    "La photo de Juliette est toujours là. Il ne sourit pas. Il a seulement l'air terrifié."
+    "La photo de Juliette est toujours là. Il a seulement l'air terrifié." id kd_dg_revision_07d3299d
 
     dg_noam "Encore un peu..."
 
@@ -1703,7 +1703,7 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     dg_noam "..."
 
-    "Puis il laisse échapper un petit rire épuisé."
+    "Puis il laisse échapper un long soupir." id kd_dg_revision_3372886d
 
     dg_noam "Ouais."
 
@@ -1714,7 +1714,7 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     dg_noam "Deux personnes coincées au lieu d'une."
 
-    "Son sourire disparaît."
+    "Il laisse retomber la tête." id kd_dg_revision_6ba6acba
 
     scene black with signal_stutter
     stop music fadeout 0.25

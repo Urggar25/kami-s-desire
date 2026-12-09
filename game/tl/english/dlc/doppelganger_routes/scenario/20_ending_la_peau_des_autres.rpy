@@ -433,10 +433,10 @@ translate english kd_dlc_la_peau_des_autres_420f37cb:
     "She takes it without asking any questions."
 
 # game/dlc/doppelganger_routes/scenario/20_ending_la_peau_des_autres.rpy:207
-translate english kd_dlc_la_peau_des_autres_b8bae546:
+translate english kd_dg_revision_kd_dlc_la_peau_des_autres_b8bae546:
 
-    # "Le second Noam sourit."
-    "The second Noam smiles."
+    # "Le second Noam baisse les yeux vers le sol."
+    "The second Noam looks down at the floor."
 
 # game/dlc/doppelganger_routes/scenario/20_ending_la_peau_des_autres.rpy:212
 translate english kd_dlc_la_peau_des_autres_b86ca115:
@@ -577,10 +577,10 @@ translate english kd_dlc_la_peau_des_autres_597c69ce:
     iris colere "...What the fuck is this?"
 
 # game/dlc/doppelganger_routes/scenario/20_ending_la_peau_des_autres.rpy:273
-translate english kd_dlc_la_peau_des_autres_6dca5b06:
+translate english kd_dg_revision_kd_dlc_la_peau_des_autres_6dca5b06:
 
-    # kael sourire "Je vais tout t'expliquer !"
-    kael sourire "I'll explain everything!"
+    # kael calme "Je vais tout t'expliquer !"
+    kael calme "I'll explain everything!"
 
 translate english strings:
 

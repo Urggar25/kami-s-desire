@@ -643,10 +643,10 @@ translate english 23f72b92:
     "He stops at the window and looks out at us."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:315
-translate english e2ff7bea:
+translate english kd_dg_revision_e2ff7bea:
 
-    # "Puis il sourit."
-    "Then he smiles."
+    # "Il baisse les yeux, puis s'écarte de la vitre."
+    "He looks down, then steps away from the window."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:317
 translate english 0449a0a5:
@@ -703,10 +703,10 @@ translate english 6f97f17f:
     "Iris doesn't move."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:332
-translate english 3e3a633e:
+translate english kd_dg_revision_3e3a633e:
 
-    # "À l'endroit où se trouvait la navette, il ne reste qu'un vide lumineux, et le souvenir de ce sourire derrière le hublot."
-    "Where the shuttle was, there's only a bright, empty space. I can still see that smile in the window."
+    # "À l'endroit où se trouvait la navette, il ne reste qu'un vide lumineux. Je revois encore mon propre visage derrière le hublot."
+    "Where the shuttle was, there is only a bright, empty space. I can still see my own face behind the window."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:334
 translate english 0b026f41:
@@ -1525,10 +1525,10 @@ translate english f6ac129d:
     "The stranger has her hair, her clothes, even the little tilt of her head when she's waiting for an answer."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:619
-translate english 28f1719a:
+translate english kd_dg_revision_28f1719a:
 
-    # "Elle nous observe en souriant."
-    "She watches us and smiles."
+    # "Elle nous observe sans un mot."
+    "She watches us without a word."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:621
 translate english c7a96897:
@@ -1669,10 +1669,10 @@ translate english 986272e1:
     iris peur "Noam! Back up!"
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:669
-translate english 5b3a5f68:
+translate english kd_dg_revision_5b3a5f68:
 
-    # "L'autre moi me dévisage un instant, comme s'il cherchait quelque chose dans mes yeux. Puis il sourit avec ma bouche et se tourne vers Iris."
-    "The other me stares at me for a moment, like he's looking for something in my eyes. Then he smiles with my mouth and turns to Iris."
+    # "L'autre moi me dévisage un instant, comme s'il cherchait quelque chose dans mes yeux. Puis il se tourne vers Iris."
+    "The other me stares at me for a moment, like he is looking for something in my eyes. Then he turns to Iris."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:670
 translate english bfd0d4c2:
@@ -1813,10 +1813,10 @@ translate english 71f7b04d:
     noam colere "Leave her alone! What did you do to her?!"
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:720
-translate english e3619ac3:
+translate english kd_dg_revision_e3619ac3:
 
-    # "Il me soulève assez pour que mes pieds quittent presque le sol. Son expression se durcit, pour la première fois débarrassée de ce sourire qui semblait collé à tous les visages qu'il a portés."
-    "He lifts me until my feet almost leave the floor. For the first time, the smile he seemed to wear with every face is gone."
+    # "Il me soulève assez pour que mes pieds quittent presque le sol. Il serre les dents."
+    "He lifts me until my feet almost leave the floor. He clenches his teeth."
 
 # game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:722
 translate english 2fdd648d:
