@@ -6486,3 +6486,11 @@ translate english strings:
     old "Non, Nyra. On trouvera un autre moyen de sortir."
     new "No, Nyra. We'll find another way out."
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/dlc/doppelganger_routes/scenario/tomas_trial_rework.rpy:557
+translate english a6049de5:
+
+    # elen surpris "Quoi ?"
+    elen surpris ""
+

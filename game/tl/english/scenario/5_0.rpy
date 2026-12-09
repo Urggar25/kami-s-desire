@@ -3748,3 +3748,11 @@ translate english strings:
     old "Rester au lit."
     new "Stay in bed."
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/5_0.rpy:799
+translate english 0a62bcd9_2:
+
+    # noam neutre "Je sais."
+    noam neutre ""
+

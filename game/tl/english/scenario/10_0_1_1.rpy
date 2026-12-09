@@ -2230,3 +2230,23 @@ translate english strings:
     old "Iris et Kael"
     new "Iris and Kael"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/10_0_1_1.rpy:547
+translate english 2e535864_5:
+
+    # noam fatigue "Je sais."
+    noam fatigue ""
+
+# game/scenario/10_0_1_1.rpy:580
+translate english a56405d6_3:
+
+    # noam neutre "Oui."
+    noam neutre ""
+
+# game/scenario/10_0_1_1.rpy:777
+translate english 911492c2_4:
+
+    # noam neutre "D'accord."
+    noam neutre ""
+

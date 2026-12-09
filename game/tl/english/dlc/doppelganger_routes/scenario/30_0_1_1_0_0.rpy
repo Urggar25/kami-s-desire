@@ -1940,3 +1940,11 @@ translate english strings:
     old "ENDING 07 // JOUR 30"
     new "ENDING 07 // DAY 30"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/dlc/doppelganger_routes/scenario/30_0_1_1_0_0.rpy:620
+translate english 2e535864_4:
+
+    # noam fatigue "Je sais."
+    noam fatigue ""
+

@@ -3026,3 +3026,17 @@ translate english strings:
     old "Je veux qu'on décide sans faire comme si on avait toutes les réponses."
     new "I want us to decide without pretending we have all the answers."
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/12_0_1_1.rpy:181
+translate english fe61dd99:
+
+    # noam taquin "Très rassurant."
+    noam taquin ""
+
+# game/scenario/12_0_1_1.rpy:846
+translate english 911492c2_5:
+
+    # noam neutre "D'accord."
+    noam neutre ""
+

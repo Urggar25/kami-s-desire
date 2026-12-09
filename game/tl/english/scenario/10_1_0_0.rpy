@@ -2822,3 +2822,11 @@ translate english strings:
     old "Ne pas participer."
     new "Stay out of it."
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/10_1_0_0.rpy:298
+translate english a36bd1be_4:
+
+    # noam fatigue "D'accord."
+    noam fatigue ""
+

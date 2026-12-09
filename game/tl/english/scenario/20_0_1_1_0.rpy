@@ -3448,3 +3448,17 @@ translate english strings:
     old "Arrêter d'observer"
     new "Stop looking around"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/20_0_1_1_0.rpy:733
+translate english 2e535864_7:
+
+    # noam fatigue "Je sais."
+    noam fatigue ""
+
+# game/scenario/20_0_1_1_0.rpy:1667
+translate english 78eb9349_6:
+
+    # noam fatigue "Non."
+    noam fatigue ""
+

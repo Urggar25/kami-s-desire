@@ -3782,3 +3782,17 @@ translate english strings:
     old "Remplacer le curare par de l'eau"
     new "Try to stop Sael's plan"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:200
+translate english 1f60afeb:
+
+    # noam fatigue "Ouais. Je sais."
+    noam fatigue ""
+
+# game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:679
+translate english 960fbd5c_1:
+
+    # noam fatigue "Putain..."
+    noam fatigue ""
+

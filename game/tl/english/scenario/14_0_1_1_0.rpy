@@ -2208,3 +2208,11 @@ translate english strings:
     old "Rejoindre la chambre de Sael"
     new "Head to Sael’s room"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/14_0_1_1_0.rpy:379
+translate english 2e535864_6:
+
+    # noam fatigue "Je sais."
+    noam fatigue ""
+

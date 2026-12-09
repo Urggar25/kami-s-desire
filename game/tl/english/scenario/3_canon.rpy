@@ -2966,3 +2966,47 @@ translate english day3_before_objection_protocol_minigame_db4af6ed:
     # elias inquiet "Oui. Ça, je peux pas vous répondre."
     elias inquiet "Yeah. I can't answer that."
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/3_canon.rpy:360
+translate english day3_collect_vote_argument_4c6abd04:
+
+    # think "Je saisis ma tablette. J'aimerais bien que ce vote change quelque chose pour Juliette, mais je vais attendre de voir le texte avant de me décider."
+    think ""
+
+# game/scenario/3_canon.rpy:362
+translate english day3_collect_vote_argument_a18ee143:
+
+    # think "J'ai repensé au dîner une bonne partie de la nuit. Tomas avait tellement peur qu'il s'est même excusé de pas avoir fini son thé. J'espère qu'il viendra manger ce matin."
+    think ""
+
+# game/scenario/3_canon.rpy:746
+translate english day3_collect_vote_argument_1799c825:
+
+    # think "Elen s'interrompt en la voyant approcher. Je me décale pour lui laisser de la place, mais je garde ma chaise entre nous."
+    think ""
+
+# game/scenario/3_canon.rpy:763
+translate english day3_collect_vote_argument_d3aed3e8:
+
+    # iris reflechit "Avant de repartir sur le vote, évite de t'en prendre aux gens qui ne sont pas d'accord avec toi. J'ai entendu parler de ce qui s'est passé avec Tomas."
+    iris reflechit ""
+
+# game/scenario/3_canon.rpy:764
+translate english day3_collect_vote_argument_b3f94277:
+
+    # mara neutre "Je suis venue manger, Iris. Je vais pas recommencer à m'engueuler avec quelqu'un dès le petit-déjeuner."
+    mara neutre ""
+
+# game/scenario/3_canon.rpy:768
+translate english day3_collect_vote_argument_15b2d437:
+
+    # mara reflechit "Pour le commerce, j'aimerais juste voir ce qu'on va signer avant que vous sortiez les confettis."
+    mara reflechit ""
+
+# game/scenario/3_canon.rpy:1058
+translate english day3_collect_vote_argument_1ef9e608:
+
+    # tomas inquiet "Hier soir avec Mara, j'ai cru qu'elle allait me frapper. Et aujourd'hui c'est Julian qui me coince dans un couloir. J'aimerais juste pouvoir réfléchir sans que quelqu'un me tombe dessus."
+    tomas inquiet ""
+

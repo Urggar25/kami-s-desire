@@ -3503,3 +3503,629 @@ translate english strings:
     old "Glisse les portraits. Ce sont tes hypothèses."
     new "Drag the portraits to mark your guesses."
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/2_canon.rpy:291
+translate english a42d734e:
+
+    # elen joie "Mais alors, on pourrait acheter des fraises chez nous ! Vous savez qu'il y en a dans la liste de Goumi ? J'ai regardé hier soir, ils ont même des framboises. Attendez, je vais lui demander !"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:292
+translate english 504d1584:
+
+    # iris blase "Prends au moins le temps de finir ton petit-déjeuner. Il va pas partir avec les fraises pendant que tu manges."
+    iris blase ""
+
+# game/scenario/2_canon.rpy:293
+translate english de4b0768:
+
+    # "Elen emporte son bol vide jusqu'au comptoir. Elias en revient avec une tasse fumante."
+    ""
+
+# game/scenario/2_canon.rpy:295
+translate english c35a3e19:
+
+    # noam surpris "C'est ton troisième café depuis que je suis arrivé. T'en as bu aussi avant que je descende ?"
+    noam surpris ""
+
+# game/scenario/2_canon.rpy:296
+translate english 4a4d1cd7:
+
+    # elias sourire "Un seul. Enfin, j'en avais pris un autre mais j'ai renversé la moitié en essayant d'ouvrir la porte de ma chambre. Celui-là compte pas vraiment."
+    elias sourire ""
+
+# game/scenario/2_canon.rpy:297
+translate english 86dee414:
+
+    # iris fatigue "Arrête-toi là, Elias. Si tu commences à avoir des palpitations cet après-midi, je te laisse te débrouiller."
+    iris fatigue ""
+
+# game/scenario/2_canon.rpy:298
+translate english 42105bd8:
+
+    # "Elias éloigne un peu sa tasse d'Iris et la garde entre ses mains."
+    ""
+
+# game/scenario/2_canon.rpy:300
+translate english a2b93444:
+
+    # ryn colere "J'en ai rien à foutre des framboises, moi. Chez moi, ça fait des mois qu'on attend du matériel pour les pompes. Si on doit encore remplir les mêmes demandes après le vote, je vois pas ce que ça nous apportera."
+    ryn colere ""
+
+# game/scenario/2_canon.rpy:301
+translate english 77e4f58e:
+
+    # nyra raison "Quelles pièces vous manquent ? On pourrait demander demain si l'amendement couvre aussi le matériel."
+    nyra raison ""
+
+# game/scenario/2_canon.rpy:302
+translate english e4a4b0c3:
+
+    # ryn reflechit "Des joints, des roulements... J'ai pas les références sur moi, je les répare pas."
+    ryn reflechit ""
+
+# game/scenario/2_canon.rpy:303
+translate english b059cbc5:
+
+    # elias raison "Ça dépend des modèles, mais je connais des ateliers qui en fabriquent. Si tu retrouves les références, montre-les-moi, je pourrai te dire si on en a chez nous."
+    elias raison ""
+
+# game/scenario/2_canon.rpy:304
+translate english 9d1de86f:
+
+    # nyra raison "Notez ça. Et Tomas, garde-nous la formulation exacte de la proposition, qu'on puisse la comparer à celle de demain."
+    nyra raison ""
+
+# game/scenario/2_canon.rpy:305
+translate english b5b540b2:
+
+    # tomas raison "Je vous envoie une copie à tous. Ce sera plus simple que de se passer les tablettes."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:308
+translate english 1f3d164b:
+
+    # "Elen revient du comptoir en tenant un bol à deux mains. Il est plein de fraises."
+    ""
+
+# game/scenario/2_canon.rpy:311
+translate english ef2e8711:
+
+    # elen joie "ILS EN AVAIENT VRAIMENT ! Et j'ai même pas eu besoin de donner mon nom ! J'ai commencé à expliquer à Goumi pourquoi j'en voulais et il m'a juste demandé quelle quantité je souhaitais."
+    elen joie ""
+
+# game/scenario/2_canon.rpy:312
+translate english 2e6c16bd:
+
+    # elen content "Je savais pas quoi lui dire, alors j'ai demandé un bol. Regardez la taille de celle-là !"
+    elen content ""
+
+# game/scenario/2_canon.rpy:313
+translate english efb875ff:
+
+    # "Elle en choisit une, retire la queue et la mange avant de s'asseoir."
+    ""
+
+# game/scenario/2_canon.rpy:314
+translate english d3049b8d:
+
+    # elen joie "Mmh ! Oh là là... Chez moi, ma mère en demande pour mon anniversaire. Des fois on en a, des fois non. Et quand on en a, j'essaie de les faire durer tout le goûter."
+    elen joie ""
+
+# game/scenario/2_canon.rpy:315
+translate english 997c2e97:
+
+    # tomas raison "Elles sont vraiment belles. Tu as vu s'il y avait d'autres fruits au comptoir ? J'ai pas encore consulté toute la liste."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:316
+translate english 2615ac5c:
+
+    # elen content "Il faut que tu regardes ! Tiens, goûte celle-ci. Elle est un peu abîmée en dessous mais je viens de vérifier, elle est bonne."
+    elen content ""
+
+# game/scenario/2_canon.rpy:317
+translate english eddfc6b1:
+
+    # "Tomas accepte la fraise. Elen trie le reste pour répartir les plus mûres entre les personnes à côté d'elle."
+    ""
+
+# game/scenario/2_canon.rpy:318
+translate english 83e30f9a:
+
+    # lysa blase "Tu sais que t'as le droit de les garder pour toi ? T'es pas obligée de nous distribuer ton bol."
+    lysa blase ""
+
+# game/scenario/2_canon.rpy:319
+translate english b99f2f68:
+
+    # elen joie "Mais je peux en redemander ! C'est ça qui est génial !"
+    elen joie ""
+
+# game/scenario/2_canon.rpy:320
+translate english 5873e756:
+
+    # "Elle garde le bol près d'elle et se remet à manger, les jambes agitées sous la table."
+    ""
+
+# game/scenario/2_canon.rpy:391
+translate english a90bf269:
+
+    # "Tomas pose ses couverts sur son plateau et commence à se lever. Sael baisse les yeux vers son assiette."
+    ""
+
+# game/scenario/2_canon.rpy:393
+translate english 1e576d6f:
+
+    # sael mefiant "Attends un peu. Tu vas débarrasser ça ? Il reste la moitié de ton repas, Tomas. T'as à peine touché aux légumes."
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:394
+translate english e5b0e37e:
+
+    # tomas hesitation "Ah... Oui. En fait je pensais que j'aurais plus faim, vu que j'ai pas beaucoup mangé hier. Mais j'arrive plus à rien avaler. Je mange pas énormément d'habitude."
+    tomas hesitation ""
+
+# game/scenario/2_canon.rpy:395
+translate english 012c7f41:
+
+    # sael colere "Dans ce cas, pourquoi tu demandes une assiette pleine ? Tu pouvais très bien en prendre la moitié et retourner en chercher si t'avais encore faim. C'est pas comme si on allait manquer de quoi que ce soit ici !"
+    sael colere ""
+
+# game/scenario/2_canon.rpy:396
+translate english 429f3a92:
+
+    # "Tomas reste debout avec son plateau. Il regarde le contenu de son assiette, puis le comptoir."
+    ""
+
+# game/scenario/2_canon.rpy:397
+translate english 338302a6:
+
+    # tomas inquiet "Je pourrais peut-être demander à Goumi de le garder pour ce soir... Enfin, je sais pas s'il peut conserver les restes de nos assiettes."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:398
+translate english ae9d7b7c:
+
+    # iris raison "S'il a plus faim, il va pas se forcer. Et on va pas non plus lui faire manger des restes qui ont traîné sur la table toute la matinée."
+    iris raison ""
+
+# game/scenario/2_canon.rpy:399
+translate english 5f21cc8b:
+
+    # sael mefiant "Mais c'est AVANT de prendre son repas qu'il faut y penser ! Je te demande pas de le gaver. Ça m'énerve de voir autant de nourriture partir à la poubelle alors qu'il suffisait de dire qu'on en voulait moins."
+    sael mefiant ""
+
+# game/scenario/2_canon.rpy:400
+translate english 11c52d67:
+
+    # elias ecoute "Je peux lui prendre son pain, il est encore entier. J'ai pas assez mangé de toute façon."
+    elias ecoute ""
+
+# game/scenario/2_canon.rpy:401
+translate english 69e47a43:
+
+    # "Tomas lui tend le pain, puis se rassoit. Il reprend sa fourchette sans regarder Sael."
+    ""
+
+# game/scenario/2_canon.rpy:402
+translate english 082a4867:
+
+    # tomas hesitation "Je vais essayer de finir les légumes. Désolé, je pensais vraiment que je mangerais plus."
+    tomas hesitation ""
+
+# game/scenario/2_canon.rpy:403
+translate english 450371e5:
+
+    # sael fatigue "Ne te rends pas malade. Fais juste attention la prochaine fois."
+    sael fatigue ""
+
+# game/scenario/2_canon.rpy:404
+translate english 69557a38:
+
+    # "Elen rapproche son bol de fraises de Sael, qui en prend une après avoir terminé sa bouchée."
+    ""
+
+# game/scenario/2_canon.rpy:406
+translate english 07944f85:
+
+    # elen surpris "Vous en cultivez beaucoup chez toi ? J'aimerais trop avoir des fraisiers, mais chez moi on a même pas assez de place pour en mettre sur le rebord de la fenêtre. Vous faites comment quand vous avez besoin de quelque chose qui pousse pas chez vous ? Du troc ?"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:460
+translate english 6bfd209e:
+
+    # think "Je termine mon repas. Personne n'a repris la place de Ryn."
+    think ""
+
+# game/scenario/2_canon.rpy:461
+translate english b4f5219f:
+
+    # think "En voyant Elen finir ses fraises, je repense à Juliette. Elle avait préparé mon bento avec ce qu'il nous restait avant mon départ. Je lui avais promis de lui rapporter la boîte vide."
+    think ""
+
+# game/scenario/2_canon.rpy:462
+translate english e8594b64:
+
+    # think "Si le commerce reprend, on pourra peut-être choisir ce qu'on achète au lieu de faire avec les bons que je rapporte de l'Administration. Je pourrais lui prendre des fruits, du matériel pour dessiner... Enfin, si je gagne assez pour ça."
+    think ""
+
+# game/scenario/2_canon.rpy:463
+translate english 097bd43b:
+
+    # think "Et si les bons disparaissent ? Maman ne travaille plus. Je sais même pas combien je toucherais avec un salaire. Il faudrait vraiment qu'on sache ce que Kami compte changer."
+    think ""
+
+# game/scenario/2_canon.rpy:621
+translate english 2d519e77:
+
+    # "Elen a disposé trois petits bols sur la table. Elle consulte la liste des aliments sur sa tablette, puis déplace l'un des bols pour me faire de la place."
+    ""
+
+# game/scenario/2_canon.rpy:622
+translate english 54beff5e:
+
+    # elen content "Ah, Noam ! Tu peux goûter ça ? J'ai demandé trois petits morceaux de fruits différents, comme ça je suis sûre de pas en laisser. La mangue est super bonne, mais j'arrive pas à décider si j'aime la papaye."
+    elen content ""
+
+# game/scenario/2_canon.rpy:623
+translate english d6dfaeaf:
+
+    # noam sourire "J'ai déjà mangé, mais je veux bien un morceau. Tu comptes essayer toute la liste avant de rentrer chez toi ?"
+    noam sourire ""
+
+# game/scenario/2_canon.rpy:624
+translate english 281f8c04:
+
+    # elen joie "J'ai commencé à noter ceux que j'aime bien. Comme ça, si jamais on peut en acheter après le vote, je saurai quoi demander à ma mère. Elle voulait goûter de la mangue depuis longtemps."
+    elen joie ""
+
+# game/scenario/2_canon.rpy:625
+translate english bcbb6c2c:
+
+    # "Elle me montre une note sur sa tablette. Les fraises occupent la première ligne, suivies de plusieurs points d'exclamation."
+    ""
+
+# game/scenario/2_canon.rpy:626
+translate english f9189cee:
+
+    # elen inquiet "Chez nous, pour un aliment qui est pas dans les bons habituels, il faut faire une demande de dérogation. Même si tu sais qu'il y en a en stock ! Ma mère s'y prend super longtemps à l'avance. Et c'est pareil pour des trucs tout bêtes, comme un tournevis."
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:627
+translate english 8518d8fb:
+
+    # elen desaccord "On te demande à quoi il va servir, combien de temps tu vas le garder, qui va s'en servir... Une fois, on avait besoin de réparer une lampe et on a fini par emprunter l'outil d'un voisin plutôt que d'attendre la réponse."
+    elen desaccord ""
+
+# game/scenario/2_canon.rpy:628
+translate english f2cd477b:
+
+    # noam raison "C'est surtout ça que j'aimerais voir changer demain. Si le commerce permet de se procurer ces choses directement, ça nous éviterait pas mal de démarches. Reste à savoir ce que Kami entend par commerce."
+    noam raison ""
+
+# game/scenario/2_canon.rpy:629
+translate english d88896f4:
+
+    # "Je prends le morceau de papaye qu'Elen me tend. Elle attend que je le mâche."
+    ""
+
+# game/scenario/2_canon.rpy:630
+translate english d7af0d22:
+
+    # noam reflexion "C'est... particulier. Je préfère la mangue."
+    noam reflexion ""
+
+# game/scenario/2_canon.rpy:631
+translate english 26711d55:
+
+    # elen content "Ah, merci ! Je commençais à me demander si j'avais pas pris un mauvais morceau. Bon, je vais noter que j'aime pas trop."
+    elen content ""
+
+# game/scenario/2_canon.rpy:632
+translate english fecc3ad2:
+
+    # "Elle termine le fruit qui lui reste avant de ranger sa tablette."
+    ""
+
+# game/scenario/2_canon.rpy:1045
+translate english 5acbd38d:
+
+    # think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Kael me fait de la place à côté de lui."
+    think ""
+
+# game/scenario/2_canon.rpy:1046
+translate english 83b21063:
+
+    # elen joie "Noam, viens ! Kael était en train de nous expliquer comment ils mangent dans l'espace. Apparemment, on peut perdre son repas juste en lâchant son plateau au mauvais endroit."
+    elen joie ""
+
+# game/scenario/2_canon.rpy:1048
+translate english bdfbb2f3:
+
+    # kael calme "Pas dans les modules où on a la gravité artificielle. Mais dans certaines zones techniques, il faut fixer tout ce qu'on utilise. Une fois, j'ai ouvert un placard sans vérifier ce qu'il y avait dedans. J'ai passé la moitié de ma pause à récupérer des sachets de thé."
+    kael calme ""
+
+# game/scenario/2_canon.rpy:1049
+translate english fd10a987:
+
+    # nyra sourire "J'ai déjà vu un technicien en retrouver un dans sa combinaison deux jours plus tard. Il était persuadé qu'on lui avait fait une blague."
+    nyra sourire ""
+
+# game/scenario/2_canon.rpy:1050
+translate english 2d3b9ba1:
+
+    # tomas raison "Ça devait être des sachets individuels, alors. Ceux qu'on trouve chez moi sont conditionnés ensemble dans une sorte de boîte... Il y en a un au jasmin que j'aime bien, mais j'en trouve presque jamais."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:1051
+translate english 9ad13b1f:
+
+    # elen content "Je vais voir si Goumi en a !"
+    elen content ""
+
+# game/scenario/2_canon.rpy:1052
+translate english cffcff1c:
+
+    # kael sourire "T'es pas obligée de te lever chaque fois que quelqu'un parle de nourriture, tu sais."
+    kael sourire ""
+
+# game/scenario/2_canon.rpy:1053
+translate english fcee8515:
+
+    # "Elen est déjà partie. Je profite de sa chaise libre pour y poser ma tablette."
+    ""
+
+# game/scenario/2_canon.rpy:1064
+translate english 88006eb8:
+
+    # mara fatigue "Vous avez fini de monopoliser cette table ? J'ai essayé de manger toute seule hier, je me suis fait chier comme un rat mort."
+    mara fatigue ""
+
+# game/scenario/2_canon.rpy:1065
+translate english 84d71ceb:
+
+    # nyra neutre "Il y a une chaise à côté de Tomas. Elen est partie chercher du thé, elle va revenir."
+    nyra neutre ""
+
+# game/scenario/2_canon.rpy:1066
+translate english ccf482c4:
+
+    # "Mara s'assoit. Tomas rapproche son plateau pour lui laisser de la place."
+    ""
+
+# game/scenario/2_canon.rpy:1067
+translate english 93f48e1b:
+
+    # mara taquin "Fais pas cette tête, je vais pas te piquer ta bouffe. Par contre, si quelqu'un veut du pain, j'en ai pris deux morceaux de trop."
+    mara taquin ""
+
+# game/scenario/2_canon.rpy:1068
+translate english 06413a0a:
+
+    # tomas raison "Je veux bien un petit bout. Enfin... un tout petit."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:1069
+translate english 06b9a75b:
+
+    # "Mara lui coupe un morceau. Elen revient avec deux tasses qu'elle pose devant Tomas."
+    ""
+
+# game/scenario/2_canon.rpy:1080
+translate english 7d930b46:
+
+    # elen content "Ils ont pas de jasmin en sachets, mais Goumi m'a proposé du thé vert et un mélange aux fleurs. J'ai pris les deux parce que je savais pas lequel tu préférais."
+    elen content ""
+
+# game/scenario/2_canon.rpy:1081
+translate english 3137d8bb:
+
+    # tomas sourire "Merci beaucoup ! Tu sais, si on pouvait en acheter normalement chez nous, j'irais sûrement de temps en temps en chercher pour mes collègues. Ça changerait un peu de ce qu'on boit tous les jours."
+    tomas sourire ""
+
+# game/scenario/2_canon.rpy:1082
+translate english 3c49c8ee:
+
+    # mara neutre "Vous vous voyez déjà faire vos courses ? On sait même pas si on aura de quoi payer. Chez moi, y a des gens qui tiennent le mois uniquement parce que Kami leur garantit de quoi manger. Je vois pas qui va leur donner de l'argent si ça s'arrête."
+    mara neutre ""
+
+# game/scenario/2_canon.rpy:1083
+translate english 42042972:
+
+    # tomas reflechit "Mais on peut autoriser les échanges sans supprimer les bons, non ? Je dis pas que c'est ce qu'elle va écrire, mais rien ne nous oblige à revenir exactement au système d'avant. Il y a sûrement des choses qu'on pourrait garder."
+    tomas reflechit ""
+
+# game/scenario/2_canon.rpy:1084
+translate english 762db714:
+
+    # nyra raison "C'est une des questions à poser demain. Pour le moment, on n'a ni les dispositions sur les bons ni celles sur les prix."
+    nyra raison ""
+
+# game/scenario/2_canon.rpy:1085
+translate english feddb079:
+
+    # mara mefiant "Ouais, bah moi je vais pas voter pour du vide en me disant qu'on réglera les problèmes plus tard. Un truc comme ça, tu le rates, c'est pas nous qui allons faire la queue le lendemain pour nourrir nos gosses."
+    mara mefiant ""
+
+# game/scenario/2_canon.rpy:1086
+translate english 08244e38:
+
+    # "Kael me demande de lui passer le pain. Elen se penche au-dessus de la table pour renifler la tasse que Tomas n'a pas encore touchée."
+    ""
+
+# game/scenario/2_canon.rpy:1087
+translate english 7f4ba9b2:
+
+    # elen surpris "Oh, ça sent le savon ! Tomas, t'es sûr que c'est le bon ?"
+    elen surpris ""
+
+# game/scenario/2_canon.rpy:1088
+translate english e7243ea3:
+
+    # tomas raison "C'est le mélange aux fleurs. Tu peux prendre l'autre si tu veux, j'ai pas encore bu dedans."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:1089
+translate english ba0e26c7:
+
+    # "Elen choisit finalement la tasse de thé vert. Tomas remue son thé quelques secondes, puis se tourne vers Mara."
+    ""
+
+# game/scenario/2_canon.rpy:1090
+translate english b764fd33:
+
+    # tomas hesitation "Il y a quand même des gens pour qui les bons ne suffisent pas aujourd'hui. On l'a entendu ce matin avec les pièces des pompes. Ils auraient peut-être envie d'essayer autre chose, même si... enfin, même si ça comporte des risques."
+    tomas hesitation ""
+
+# game/scenario/2_canon.rpy:1091
+translate english 75825d6a:
+
+    # mara neutre "Je te parle de gens que je connais. Pas des pompes. Des familles qui ont rien de côté, qui peuvent pas aller se chercher un autre boulot parce qu'on leur dit que maintenant, faut gagner plus."
+    mara neutre ""
+
+# game/scenario/2_canon.rpy:1092
+translate english 5457bc13:
+
+    # tomas raison "Je comprends, mais tu pars du principe que ces gens-là préféreraient garder le système actuel. C'est surtout ça qui me gêne. Tu leur as pas demandé, et moi non plus d'ailleurs. Peut-être qu'ils préféreraient pouvoir se débrouiller autrement."
+    tomas raison ""
+
+# game/scenario/2_canon.rpy:1094
+translate english dc66a0b4:
+
+    # mara mefiant "Attends. T'es en train de m'expliquer que je connais pas les gens avec qui je vis ? Ça fait depuis ce matin que je t'écoute parler de ce qui serait mieux pour tout le monde. Tu sais au moins comment ils vivent, chez moi ?"
+    mara mefiant ""
+
+# game/scenario/2_canon.rpy:1095
+translate english bac756f3:
+
+    # tomas inquiet "Non, évidemment. Mais tu peux les connaître très bien et ne pas être d'accord avec eux sur ce sujet. Je voulais pas dire que tu les représentais mal."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:1096
+translate english ab70ab0b:
+
+    # mara colere "Bah c'est exactement ce que t'es en train de dire ! Tu me connais depuis hier et tu vas déjà m'expliquer comment je dois représenter les miens ?"
+    mara colere ""
+
+# game/scenario/2_canon.rpy:1097
+translate english 71224ead:
+
+    # nyra raison "Mara, il ne remet pas en cause ta place ici. Et Tomas, arrête un instant. Vous n'avez pas le texte et vous êtes en train de vous disputer sur des conséquences que personne ne connaît."
+    nyra raison ""
+
+# game/scenario/2_canon.rpy:1098
+translate english cb85f837:
+
+    # "Mara reprend sa fourchette, mais ne mange pas. Tomas pose sa tasse devant lui."
+    ""
+
+# game/scenario/2_canon.rpy:1099
+translate english cc26bf1d:
+
+    # tomas inquiet "Désolé. J'aurais pas dû le formuler comme ça. Mais... je suis toujours plutôt pour l'idée, et j'aimerais pouvoir le dire sans que tu te mettes en colère chaque fois que je ne suis pas d'accord avec toi."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:1106
+translate english 63b86b44:
+
+    # mara colere "PUTAIN, MAIS TU VAS ARRÊTER ?!"
+    mara colere ""
+
+# game/scenario/2_canon.rpy:1117
+translate english c7de64f8:
+
+    # "Mara se lève d'un coup et attrape Tomas par le col de son tee-shirt. Il se cogne contre le bord de la table en se redressant."
+    ""
+
+# game/scenario/2_canon.rpy:1120
+translate english 470a5315:
+
+    # tomas inquiet "Mara, lâche-moi ! Tu me fais mal !"
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:1121
+translate english d9cd61bb:
+
+    # "Je repousse ma chaise. Kael est déjà debout, à côté de Tomas."
+    ""
+
+# game/scenario/2_canon.rpy:1122
+translate english 985b7ce5:
+
+    # noam inquiet "Hé, arrête ! Il t'a rien fait !"
+    noam inquiet ""
+
+# game/scenario/2_canon.rpy:1123
+translate english 903447a7:
+
+    # kael mefiant "Mara. Lâche son tee-shirt."
+    kael mefiant ""
+
+# game/scenario/2_canon.rpy:1124
+translate english 6e3431c3:
+
+    # elen peur "Mais qu'est-ce que tu fais ?!"
+    elen peur ""
+
+# game/scenario/2_canon.rpy:1125
+translate english b69af9c6:
+
+    # "Mara regarde Kael, puis ouvre la main. Tomas s'écarte et tire sur le col déformé de son tee-shirt."
+    ""
+
+# game/scenario/2_canon.rpy:1127
+translate english 7ca1193d:
+
+    # nyra raison "Éloigne-toi de lui. Va t'asseoir ailleurs, ou rentre dans ta chambre."
+    nyra raison ""
+
+# game/scenario/2_canon.rpy:1128
+translate english ebae2e0b:
+
+    # mara fatigue "Putain..."
+    mara fatigue ""
+
+# game/scenario/2_canon.rpy:1129
+translate english 8f2d31d6:
+
+    # "Elle prend son plateau et quitte la table sans regarder Tomas."
+    ""
+
+# game/scenario/2_canon.rpy:1140
+translate english dd87c4c8:
+
+    # kael calme "Ça va ? Tu veux que j'aille chercher Iris ?"
+    kael calme ""
+
+# game/scenario/2_canon.rpy:1141
+translate english 624f32a7:
+
+    # tomas inquiet "Non, ça va. C'est juste... Je préfère rentrer, si ça vous dérange pas. Merci pour le thé, Elen. Désolé, je l'ai même pas fini."
+    tomas inquiet ""
+
+# game/scenario/2_canon.rpy:1142
+translate english 6d32264e:
+
+    # "Tomas récupère sa tablette. Kael l'accompagne jusqu'à la porte."
+    ""
+
+# game/scenario/2_canon.rpy:1150
+translate english 6aaaeade:
+
+    # "Elen ne touche plus à sa tasse. Elle regarde l'écran de la cafétéria."
+    ""
+
+# game/scenario/2_canon.rpy:1151
+translate english 49988b19:
+
+    # elen inquiet "Elle a rien eu... Vous avez vu ? Kami lui a rien fait."
+    elen inquiet ""
+
+# game/scenario/2_canon.rpy:1152
+translate english 6e1f6201:
+
+    # "Je lève les yeux vers l'écran. Il est toujours éteint."
+    ""
+

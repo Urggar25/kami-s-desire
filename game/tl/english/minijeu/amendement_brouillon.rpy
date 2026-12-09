@@ -215,3 +215,11 @@ translate english strings:
 
     old "À COMPLÉTER"
     new "FILL IN"
+# TODO: Translation updated at 2026-12-09 23:40
+
+translate english strings:
+
+    # game/minijeu/amendement_brouillon.rpy:537
+    old "VERSION [amend_st.step + 1] / [len(AMEND_STEPS)]"
+    new ""
+

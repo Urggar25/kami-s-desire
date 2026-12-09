@@ -2528,3 +2528,11 @@ translate english strings:
     old "Choisir Iris"
     new "Choose Iris"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/dlc/doppelganger_routes/scenario/28_0_1_1_0_0_1.rpy:353
+translate english 9c64649d_3:
+
+    # noam neutre "Ouais."
+    noam neutre ""
+

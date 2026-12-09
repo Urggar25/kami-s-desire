@@ -1604,3 +1604,11 @@ translate english strings:
     old "Rejoindre Kael"
     new "Meet Kael"
 
+# TODO: Translation updated at 2026-12-09 23:40
+
+# game/scenario/15_0_1_1_0.rpy:587
+translate english 3c364080:
+
+    # noam raison "Ouais."
+    noam raison ""
+
