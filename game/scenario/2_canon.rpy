@@ -103,8 +103,7 @@ label _2_CANON:
     $ room_scene_indices["chambre"] = 2
     jump CHAMBRE_TP
 
-
-
+# Durée : 1m07 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_CAFETERIA_ANNONCE_KAMI:
 
@@ -355,8 +354,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     jump _2_CAFETERIA_POST_ANNONCE
 
-
-
+# Durée : 4m38 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_CAFETERIA_POST_ANNONCE:
 
@@ -450,12 +448,7 @@ label _2_CAFETERIA_POST_ANNONCE:
 
     call START_FREE_TIME("_2_APRES_MIDI") from _call_START_FREE_TIME
 
-
-
-
-
-
-
+# Durée : 3m15 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_APRES_MIDI:
 
@@ -480,6 +473,7 @@ label _2_APRES_MIDI:
 
     jump OPEN_CONCLAVE_MAP
 
+# Durée : 0m16 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_APRES_MIDI_MARA_SAEL:
 
@@ -518,6 +512,7 @@ label _2_APRES_MIDI_MARA_SAEL:
     $ hideGroup()
     return
 
+# Durée : 0m47 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_APRES_MIDI_LYSA_ELIAS:
 
@@ -587,6 +582,7 @@ label _2_APRES_MIDI_LYSA_ELIAS:
     $ hideGroup()
     return
 
+# Durée : 1m20 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_APRES_MIDI_ELEN:
 
@@ -626,6 +622,7 @@ label _2_APRES_MIDI_ELEN:
     $ hideGroup()
     jump CAFETERIA_TP
 
+# Durée : 0m52 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_APRES_MIDI_SAEL:
 
@@ -672,8 +669,7 @@ label _2_APRES_MIDI_SAEL:
     $ hideGroup()
     return
 
-
-
+# Durée : 1m06 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_SALLE_OBSERVATION:
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_148
@@ -761,6 +757,8 @@ label _2_SALLE_OBSERVATION:
     $ corridor_current = "cafeteria"
     jump OPEN_CONCLAVE_MAP
 
+# Durée : 2m00 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
+
 label _2_ROUTE_GYMNASE_MARA_TOMAS:
     $ day2_route_gym_mara_tomas_seen = True
     scene expression Image(corridor_background("dortoir")) at adaptive_fullscreen with dissolve
@@ -787,6 +785,8 @@ label _2_ROUTE_GYMNASE_MARA_TOMAS:
     $ kd_direct.end()
     $ hideGroup()
     return
+
+# Durée : 0m52 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_ROUTE_GYMNASE_ELEN_SAEL:
     $ day2_route_gym_elen_sael_seen = True
@@ -829,8 +829,7 @@ label _2_ROUTE_GYMNASE_ELEN_SAEL:
     $ hideGroup()
     return
 
-
-
+# Durée : 1m10 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_GYMNASE:
 
@@ -986,6 +985,8 @@ label _2_GYMNASE:
     $ corridor_current = "infirmerie"
     jump OPEN_CONCLAVE_MAP
 
+# Durée : 3m12 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
+
 label _2_ROUTE_CAFETERIA_SOIR_LYSA:
     $ day2_route_dinner_lysa_seen = True
     scene expression Image(corridor_background("cafeteria")) at adaptive_fullscreen with dissolve
@@ -1008,8 +1009,7 @@ label _2_ROUTE_CAFETERIA_SOIR_LYSA:
     $ hideGroup()
     return
 
-
-
+# Durée : 0m19 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 label _2_CAFETERIA_SOIR:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_152
@@ -1061,6 +1061,8 @@ label _2_CAFETERIA_SOIR:
     play music "music/bgm_quiet_routine.mp3" fadein 1.0
     jump OPEN_CONCLAVE_MAP
 
+# Durée : 1m17 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
+
 label _2_CHAMBRE_SOIR:
     $ current_scene_active = None
     $ pnc_room = None
@@ -1101,8 +1103,7 @@ label _2_CHAMBRE_SOIR:
 
     jump _3_CANON
 
-
-
+# Durée : 0m41 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
 
 default j2_wakeup_trace_attempts = 0
 default j2_vote_codex_unlocked = False
