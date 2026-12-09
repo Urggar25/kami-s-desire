@@ -162,6 +162,8 @@ init python:
             dx1, dy1 = (0.5-x)*w*(z-1), (0.5-y)*h*(z-1)
             if not t:
                 dx0, dy0, z0 = dx1, dy1, z
+            renpy.show_layer_at([], layer=layer, camera=True)
+            renpy.show_layer_at([], layer=layer)
             renpy.show_layer_at([factory(dx0,dy0,z0,dx1,dy1,z,t)], layer=layer)
             if layer == "bgcam":
                 store.bg_cam_x_cur, store.bg_cam_y_cur, store.bg_cam_z_cur = x,y,z

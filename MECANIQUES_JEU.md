@@ -485,3 +485,14 @@ Le registre séparé des divergences et les réactions de Kami ont été supprim
 
 
 Les Archives des fins affichent une collection par jeu/extension à partir de `KD_DLC_CATALOG`, avec le total public `ending_count` même si l'extension n'est pas installée. Les deux fins de base sont « L'air vient à manquer » (J1) et « Derrière la grille » (J20). Les indices et la liste des points de reprise sont retirés de la galerie ; les sauvegardes techniques restent utilisées pour la roadmap et la relecture. Le compteur persistant d'asphyxies permet de récupérer la fin J1 des anciennes parties.
+
+
+## Sécurité du cadrage plein écran
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Plein écran et limites caméra | Cover explicite à la résolution du jeu, paramètres propres à chaque couche, limitation des décalages réels à chaque frame, coupe instantanée sans mouvement résiduel. | `game/script.rpy` | `$ cam_reset(t=0.0)` |
+| Coupe de plan fixe | Libère le directeur et les transformations caméra avant un décor/CG fixe ; utilisé sur le J30 barricade. | `game/script.rpy` | `$ kd_fixed_scene_reset()` |
+| Fond de sécurité opaque | Couche indépendante derrière les décors, non affectée par les secousses ou la caméra ; ne remplace pas le cadrage correct. | `game/motion_design/scene_visuals.rpy` | `$ kd_ensure_opaque_backdrop()` |
+
+Le menu de choix mineurs adapte sa hauteur au nombre estimé de lignes et permet le défilement, notamment pour les choix de la barricade au J30. Les images, le scénario et les chaînes de dialogue restent inchangés.

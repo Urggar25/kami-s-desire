@@ -16,7 +16,7 @@
 # Layers
 # ------------------------------------------------------------
 init -2 python:
-    config.layers = [ "bgcam", "master", "lighting", "transient", "screens", "overlay" ]
+    config.layers = [ "kd_backdrop", "bgcam", "master", "lighting", "transient", "screens", "overlay" ]
     # 1.67 = sprites affichés à leur résolution native (0.60 x 1.67 ~ 1.0) :
     # image nette et cadrage buste complet (tête non coupée).
     CINEMA_ZOOM_BG = 1.67
@@ -91,12 +91,18 @@ default day_id = 0
 # Transforms génériques
 # ------------------------------------------------------------
 transform adaptive_fullscreen:
+    xysize (config.screen_width, config.screen_height)
     fit "cover"
     xalign 0.5
     yalign 0.5
+    zoom 1.0
+    xoffset 0
+    yoffset 0
+    rotate 0.0
 
 init -2:
     transform cover_screen:
+        xysize (config.screen_width, config.screen_height)
         fit "cover"
         xalign 0.5
         yalign 0.5
@@ -108,58 +114,48 @@ init -2:
 # Camera interactive : après le travelling (0,6 s), le curseur peut explorer
 # librement le plan large, ou un rayon réduit autour du locuteur.
 init python:
-    def cinema_mouse_follow(trans, st, at):
-        """Callback global sérialisable par Ren'Py (aucune closure locale)."""
-        # Arguments passés via des propriétés ATL standard, sauvegardables.
-        dx0 = store.cam_runtime_dx0
-        dy0 = store.cam_runtime_dy0
-        z0 = store.cam_runtime_z0
-        dx1 = store.cam_runtime_dx1
-        dy1 = store.cam_runtime_dy1
-        z1 = store.cam_runtime_z1
-        duration = store.cam_runtime_duration
-        speaker_mode = store.cam_runtime_speaker
-        w = float(config.screen_width)
-        h = float(config.screen_height)
-        progress = min(1.0, max(0.0, st / max(0.001, duration)))
-        smooth = progress * progress * (3.0 - 2.0 * progress)
-        zoom = z0 + (z1 - z0) * smooth
-        trans.zoom = zoom
+    from functools import partial as _kd_camera_partial
 
+    def kd_camera_safe_offset(offset, dimension, zoom):
+        edge = max(0.0, float(dimension) * (max(1.0, zoom) - 1.0) / 2.0)
+        return max(-edge, min(edge, offset))
+
+    def cinema_mouse_follow(trans, st, at, params=None):
+        """One immutable parameter set per layer, with a clamp on the actual rendered offsets."""
+        # Fallback for transforms serialised by versions before the per-layer fix.
+        if params is None:
+            params = (store.cam_runtime_dx0, store.cam_runtime_dy0, store.cam_runtime_z0,
+                      store.cam_runtime_dx1, store.cam_runtime_dy1, store.cam_runtime_z1,
+                      store.cam_runtime_duration, store.cam_runtime_speaker)
+        dx0, dy0, z0, dx1, dy1, z1, duration, speaker_mode = params
+        w, h = float(config.screen_width), float(config.screen_height)
+        progress = 1.0 if duration <= 0.0 else max(0.0, min(1.0, st / duration))
+        smooth = progress * progress * (3.0 - 2.0 * progress)
+        zoom = max(1.0, z0 + (z1 - z0) * smooth)
+        trans.zoom = zoom
         base_x = dx0 + (dx1 - dx0) * smooth
         base_y = dy0 + (dy1 - dy0) * smooth
-        edge_x = max(0.0, w * (zoom - 1.0) / 2.0)
-        edge_y = max(0.0, h * (zoom - 1.0) / 2.0)
-        mx, my = renpy.get_mouse_pos()
-        mouse_x = (0.5 - max(0.0, min(1.0, float(mx) / w))) * 2.0 * edge_x
-        mouse_y = (0.5 - max(0.0, min(1.0, float(my) / h))) * 2.0 * edge_y
-        # Changement de locuteur : on recadre d'abord le personnage au plus
-        # près du centre pendant le travelling. La souris reprend ensuite la
-        # main, sans annuler l'autofocus dès la première image.
-        if not persistent.cinema_mouse_follow:
-            target_x, target_y = base_x, base_y
-        elif speaker_mode:
-            if st < duration:
-                target_x, target_y = base_x, base_y
+        follow = bool(persistent.cinema_mouse_follow)
+        target_x, target_y = base_x, base_y
+        if follow and progress >= 1.0:
+            mx, my = renpy.get_mouse_pos()
+            mouse_x = (0.5 - max(0.0, min(1.0, float(mx)/w))) * w * (zoom-1.0)
+            mouse_y = (0.5 - max(0.0, min(1.0, float(my)/h))) * h * (zoom-1.0)
+            if speaker_mode:
+                target_x, target_y = base_x + mouse_x*.55, base_y + mouse_y*.55
             else:
-                # Décalage RELATIF au locuteur : au centre de l'écran, la
-                # souris ne décentre pas le personnage (contrairement à un
-                # mélange de la position absolue de la souris et du focus).
-                # Le joueur peut parcourir le reste du plan en déplaçant
-                # volontairement le curseur vers les bords.
-                pointer_range = 0.55
-                target_x = base_x + mouse_x * pointer_range
-                target_y = base_y + mouse_y * pointer_range
-        else:
-            # Narration : déplacement libre sur l'ensemble de la vue zoomée.
-            target_x, target_y = mouse_x, mouse_y
+                target_x, target_y = mouse_x, mouse_y
+        if follow and progress >= 1.0 and duration > 0.0:
+            target_x = trans.xoffset + (target_x - trans.xoffset)*.23
+            target_y = trans.yoffset + (target_y - trans.yoffset)*.23
+        trans.xoffset = kd_camera_safe_offset(target_x, w, zoom)
+        trans.yoffset = kd_camera_safe_offset(target_y, h, zoom)
+        if progress >= 1.0 and (not follow or zoom <= 1.0):
+            return None
+        return .016
 
-        # Pas de zone hors champ, même si le locuteur est sur un bord.
-        target_x = max(-edge_x, min(edge_x, target_x))
-        target_y = max(-edge_y, min(edge_y, target_y))
-        trans.xoffset += (target_x - trans.xoffset) * 0.23
-        trans.yoffset += (target_y - trans.yoffset) * 0.23
-        return 0.016
+    def kd_camera_callback(dx0, dy0, z0, dx1, dy1, z1, duration, speaker_mode):
+        return _kd_camera_partial(cinema_mouse_follow, params=(dx0,dy0,z0,dx1,dy1,z1,duration,speaker_mode))
 
 transform cam_runtime(dx0=0, dy0=0, z0=1.0, dx1=0, dy1=0, z1=1.0, t=0.6, speaker_mode=False):
     xalign 0.5
@@ -167,7 +163,7 @@ transform cam_runtime(dx0=0, dy0=0, z0=1.0, dx1=0, dy1=0, z1=1.0, t=0.6, speaker
     zoom z0
     xoffset dx0
     yoffset dy0
-    function cinema_mouse_follow
+    function kd_camera_callback(dx0, dy0, z0, dx1, dy1, z1, t, speaker_mode)
 
 init python:
     CHARACTER_REAL_NAMES = {
@@ -297,6 +293,10 @@ init python:
         return "_call_day1_trace_wakeup"
 
     def cam_apply(x1, y1, z1, t=0.6, layers=("bgcam", "master")):
+        x1 = max(0.0, min(1.0, float(x1)))
+        y1 = max(0.0, min(1.0, float(y1)))
+        z1 = max(1.0, float(z1))
+        t = max(0.0, float(t))
         sw = config.screen_width
         sh = config.screen_height
 
@@ -310,10 +310,15 @@ init python:
                 y0 = store.cam_y_cur
                 z0 = store.cam_z_cur
 
+            z0 = max(1.0, float(z0))
+            x0 = max(0.0, min(1.0, float(x0)))
+            y0 = max(0.0, min(1.0, float(y0)))
             dx0 = int((0.5 - x0) * (sw * (z0 - 1.0)))
             dy0 = int((0.5 - y0) * (sh * (z0 - 1.0)))
             dx1 = int((0.5 - x1) * (sw * (z1 - 1.0)))
             dy1 = int((0.5 - y1) * (sh * (z1 - 1.0)))
+            if t == 0.0:
+                dx0, dy0, z0 = dx1, dy1, z1
             # Snapshot de la position précédente pour débuter la transition
             # depuis l'ancienne vue, même après changement de locuteur.
             mx, my = renpy.get_mouse_pos()
@@ -362,7 +367,28 @@ init python:
         cam_apply(fx, fy, z, t, layers)
 
     def cam_reset(t=0.6, layers=("bgcam", "master")):
-        cam_apply(0.5, 0.5, 1.0, t, layers)
+        if t <= 0:
+            # Clear both the persistent camera and the ordinary layer transform.
+            for layer in layers:
+                renpy.show_layer_at([], layer=layer, camera=True)
+                renpy.show_layer_at([], layer=layer)
+                if layer == "bgcam":
+                    store.bg_cam_x_cur, store.bg_cam_y_cur, store.bg_cam_z_cur = .5, .5, 1.0
+                else:
+                    store.cam_x_cur, store.cam_y_cur, store.cam_z_cur = .5, .5, 1.0
+            return
+        cam_apply(.5, .5, 1.0, t, layers)
+
+    def kd_fixed_scene_reset():
+        # A deliberate cut to a full-screen illustration, not a dialogue pan.
+        if getattr(store, "kd_direction_active", False):
+            kd_direct.end(restore=False)
+        store._cinema_manual_override = False
+        store._cinema_manual_speaker_focus = False
+        store._kd_closeup_tag = None
+        store._focus_last_params = None
+        store._cinema_last_scene_signature = None
+        cam_reset(t=0.0)
 
 
 # ------------------------------------------------------------
@@ -465,10 +491,10 @@ init python:
         store.bg_is_blurred = blurred
 
         renpy.scene(layer=layer)
-        renpy.show("BG", what=bg_disp(name, blurred, blur_radius), layer=layer, at_list=at_list)
+        renpy.show("BG", what=bg_disp(name, blurred, blur_radius), layer=layer, at_list=[adaptive_fullscreen] + list(at_list))
 
     def bg_set_blur(blurred, blur_radius=2.0, layer="bgcam"):
-        if not store.current_bg_name:
+        if not store.current_bg_name or not renpy.showing("BG", layer=layer):
             return
         if store.bg_is_blurred == blurred:
             return
@@ -714,7 +740,7 @@ init python:
         """
         for layer in ("bgcam", "master"):
             for tag in renpy.get_showing_tags(layer=layer):
-                if tag == "BG" or tag.lower().startswith(("bg_cg", "bg_diffusion")):
+                if tag == "BG" or tag.lower().startswith(("bg_cg", "bg_diffusion")) or (tag.lower().startswith("cg") and tag[2:].isdigit()):
                     return True
         return False
 
@@ -735,7 +761,7 @@ init python:
         for layer in ("bgcam", "master"):
             for tag in renpy.get_showing_tags(layer=layer):
                 lower = tag.lower()
-                if lower.startswith(("bg_", "scene_")) or tag == "BG":
+                if lower.startswith(("bg_", "scene_")) or tag == "BG" or (lower.startswith("cg") and lower[2:].isdigit()):
                     visible.append((layer, tag))
         if any(tag == "BG" for _, tag in visible):
             visible.append(("bg_show", store.current_bg_name))
@@ -912,23 +938,12 @@ define kami = DynamicCharacter(
 # Transform
 # ---------------------------------------------------------------------------
 
-transform adaptive_fullscreen:
-    fit "cover"
-    xalign 0.5
-    yalign 0.5
-
 transform memory_idle:
     alpha 0.97
     zoom 1.02
     linear 6.0 zoom 1.03 xoffset 1 yoffset -1
     linear 6.0 zoom 1.02 xoffset -1 yoffset 1
     repeat
-
-init -2:
-    transform cover_screen:
-        fit "cover"
-        xalign 0.5
-        yalign 0.5
 
 # ------------------------------------------------------------
 # START
