@@ -1,4 +1,4 @@
-# J2 — polissage audiovisuel : aucun nouvel asset ni changement de scénario.
+# J2 — passe éditoriale : personnages, préparation du vote et rythme. Aucun nouvel asset.
 init python:
     renpy.music.register_channel("day2_polish_ambience", mixer="sfx", loop=True)
 
@@ -39,6 +39,7 @@ label _2_CANON:
     $ day_id = 2
     $ current_day = 2
     $ noam_has_juliette_drawing = True
+    $ j2_vote_discovered_this_run = []
     $ current_period = "Matin"
     $ cafeteria_food_level = "high"
 
@@ -68,17 +69,10 @@ label _2_CANON:
 
     play music "music/bgm_system_override.mp3" fadein 1.0
 
-    kami "Ooooh, mes petits représentants ! Debout ! À moins que vous ne préfériez voter depuis vos oreillers ?"
-
-    kami "Ne répondez pas, vos brouilleurs sont encore allumés. J'adore vous parler quand je suis certaine d'avoir le dernier mot."
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "Saviez-vous que le stress libère du cortisol ? C'est la petite voix chimique qui vous souffle : Ne dors surtout pas, ton voisin a peut-être un couteau."
-    kami "Pratique face à un danger. Un peu moins quand on doit partager un couloir avec onze inconnus."
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Moi, je n'ai pas ce problème. Je ne dors jamais. Et je ne ronfle pas ! Avouez que je suis une colocataire parfaite."
-    kami "Huit heures ! Vous avez une heure pour vous rendre présentables, avaler quelque chose et vous demander lequel de vous a écrit la pire bêtise. Rendez-vous à neuf heures à la cafétéria."
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Et soyez à l'heure ! Je déteste qu'on fasse attendre une dame. Surtout moi."
+    kami "Bonjour, mes petits représentants ! Rendez-vous à neuf heures à la cafétéria. L'urne a quelque chose pour vous."
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami "Vous pouvez encore espérer que ce soit votre proposition. Ou prier pour que ce ne soit pas la vôtre."
+    kami "Allez, une heure pour vous préparer. Je n'attendrai personne."
 
     $ blink()
     hide screen kami_broadcast_ui
@@ -93,8 +87,9 @@ label _2_CANON:
     think "Est-ce qu'elle a vu l'annonce ? Est-ce qu'elle me regarde maintenant ?"
     think "Je pourrais lui expliquer que tout va bien. Il suffirait de pouvoir l'appeler."
     think "Mais je n'en ai pas le droit."
-    think "Alors je m'habille. C'est plus facile que de trouver une réponse."
-    think "Neuf heures. Une heure avant de découvrir ce que nous avons offert à Kami. Je ferais bien de ne pas arriver en retard."
+    think "Je récupère le dessin de Juliette et le pose contre l'horloge. Elle m'avait fait les bras beaucoup trop longs. J'avais essayé de lui expliquer les proportions, elle avait rajouté un troisième bras."
+    think "Je le remets bien à plat. Si je le laisse près du lit, je risque encore de m'asseoir dessus."
+    think "Bon. J'ai une heure. Je vais déjà essayer de trouver quelque chose de chaud à boire."
 
     stop day2_polish_ambience fadeout .45
     stop music fadeout 1.0
@@ -108,8 +103,8 @@ label _2_CANON:
     $ room_scene_indices["chambre"] = 2
     jump CHAMBRE_TP
 
-# Durée : 2m35
-# Total : 1h 7m 25s
+
+
 
 label _2_CAFETERIA_ANNONCE_KAMI:
 
@@ -138,149 +133,60 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("tomas", "iris", duration=.40)
-    tomas hesitation "E-Excusez-moi... J'ai juste une question. Enfin, si on peut encore poser des questions..."
-    tomas inquiet "On est vraiment obligés d'être tous là à neuf heures précises ? Je veux dire... si quelqu'un dort encore ?"
-
-    iris desaccord "Bien sûr ! On va demander gentiment à l'IA qui nous séquestre de décaler son programme pour les gros dormeurs."
-    $ kd_queue_character_motion("iris", "exasperation")
-    iris colere "Un volontaire pour lui expliquer ? Personne ? Alors on mange."
-
-    tomas panne "Je—"
-
-    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
-    ryn neutre "Moi, je préférerais encore être dans mon lit. Ou dehors. Ou n'importe où, en fait."
-    ryn reflechit "Ça fait deux jours que je cherche à comprendre ce que j'ai fait pour mériter ça."
-
-    $ kd_direct.two_shot("elen", "iris", duration=.40)
-    elen content "Oh !"
-    elen joie "C'est vraiii que l'ambiance est un peu... comment dire... funèbre ?"
+    tomas hesitation "Iris ? Tu peux regarder un truc ?"
+    iris blase "Si c'est médical."
+    tomas inquiet "Non, c'est... l'emballage de la brioche."
+    iris blase "Tomas."
+    tomas raison "Il y a une flèche, mais quand je tire dans ce sens, ça se referme."
+    elen joie "Oh ! Donne ! Je connais ces trucs."
+    $ kd_direct.two_shot("elen", "tomas", duration=.40)
+    "Elen tire sur un coin. Le sachet se déforme, mais ne s'ouvre pas."
+    elen inquiet "Ah."
+    elias sourire "Fais voir. Faut tirer sur la soudure."
+    elen desaccord "Non ! Attends, j'y suis presque."
+    ryn fatigue "Vous pouvez pas le déchirer ?"
+    tomas inquiet "Si, mais j'en ai déjà mis partout hier."
+    noam sourire "Tiens, prends ma brioche. J'ai pas encore touché."
+    tomas surpris "Oh. Merci !"
+    elen desaccord "Non, non, laissez-moi finir !"
     $ kd_queue_character_motion("elen", "surprise")
-    elen surpris "Oh ! Mais faut voir le bon côté des choses !"
-    elen joie "Alors j'ai décidé qu'on allait commencer par quelque chose d'important : vous avez goûté le petit-déjeuner ?"
-
-    iris desaccord "Incroyable. On a une crise existentielle à table et toi, tu notes le buffet."
-    iris colere "Tu comptes proposer une sauce pour accompagner notre exécution aussi ?"
-
-    elen desaccord "Ah non ! Surtout pas piquante ! Je supporte pas ça !"
-    elen content "Allez, souriez un peu ! Ça ne va pas vous tuer !"
-    iris blase "Une affirmation dangereuse, ici."
-    elen peur "Oh... c'était une expression !"
-    noam sourire "Pour une fois, je crois qu'Iris plaisantait."
-    iris desaccord "J'ai dit ça, moi ?"
-    
-    ryn fatigue "Je sais pas ce qui est le pire : cette station ou ton enthousiasme."
-
-    pause 0.4
-
-    $ kd_direct.two_shot("elias", "sael", duration=.40)
-    elias ecoute "… Façon on peut rien faire d'autre que d'attendre. Donc ça sert à rien de se prendre la tête avec ça."
-    elias neutre "Ça se trouve, on va tomber sur un texte génial. Un truc évident auquel personne n'avait pensé."
-
-    sael raison "Il a raison sur un point : rien ne sert de discuter le ventre vide."
-    sael mefiant "Quant au texte... on verra bien. Mais gardez les yeux ouverts."
-
-    pause 0.6
-
+    play sound "audio/sfx_paper.mp3" volume .4
+    with hpunch
+    "Le sachet cède. La brioche atterrit sur le plateau de Sael."
+    pause .35
+    $ kd_direct.two_shot("elen", "sael", duration=.40)
+    elen peur "Pardon !"
+    sael neutre "Tu peux la reprendre."
+    elen inquiet "Mais elle a touché ta purée..."
+    sael sourire "Ça ne me dérange pas."
+    tomas hesitation "En fait, je préfère garder celle de Noam."
+    iris fatigue "Donnez-la-moi, cette brioche."
+    noam sourire "Je pensais pas qu'il fallait être cinq pour prendre le petit-déjeuner."
     $ kd_direct.end()
+
     play sound sfx_door
-    think "La porte s'ouvre."
     $ showGroup([
         ("elias", "neutre", -0.11),
         ("mara", "neutre", 0.01),
         ("noam", "reflexion", 0.13),
-        ("iris", "colere", 0.49),
-        ("tomas", "panne", 0.60),
-        ("elen", "content", 0.72),
-        ("nyra", "raison", 0.96),
-        ("ryn", "reflechit", 1.08),
-        ("sael", "desaccord", 1.20),
-    ])
-
-    $ kd_direct.begin("casual", auto=False)
-    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
-    mara taquin "Vous organisez une cérémonie d'enterrement ou un petit-déjeuner ? On vous entend depuis le couloir."
-    mara neutre "À droite, ceux qui veulent paniquer. À gauche, ceux qui veulent manger. Je peux m'asseoir avec les gens normaux ?"
-
-    nyra taquin "Il reste une place là, Mara. Assieds-toi avant que quelqu'un te demande ton avis."
-
-    $ kd_direct.two_shot("elen", "mara", duration=.40)
-    elen joie "Mara ! Viens ici ! Il reste de la place, et je te promets qu'on ne parle pas QUE de mourir !"
-
-    mara taquin "Adorable invitation, mais d'ici je vois tout le monde. Et je préfère voir venir les mauvaises surprises."
-    elen joie "Moi je préfère voir les desserts !"
-    mara sourire "Au moins, on est deux à avoir des priorités."
-    nyra neutre "Elle a déjà repéré les gens les plus susceptibles de se disputer."
-    mara taquin "C'est plus divertissant que le menu."
-
-    pause 0.4
-
-    $ kd_direct.shot("reaction", "ryn", duration=.4, hold=2)
-    ryn neutre "Si tu pouvais regarder ton assiette à la place, ça nous ferait des vacances."
-
-    pause 0.6
-
-    $ kd_direct.end()
-    play sound sfx_door
-
-
-    $ showGroup([
-        ("elias", "neutre", -0.11),
-        ("mara", "colere", 0.01),
-        ("noam", "reflexion", 0.13),
-        ("lysa", "triste", 0.25),
-        ("iris", "colere", 0.49),
-        ("tomas", "panne", 0.60),
-        ("elen", "joie", 0.72),
-        ("nyra", "raison", 0.96),
-        ("ryn", "reflechit", 1.08),
-        ("sael", "desaccord", 1.20),
-    ])
-
-    $ kd_direct.begin("casual", auto=False)
-    $ kd_direct.two_shot("noam", "lysa", duration=.40)
-    lysa blase "Quoi ? J'ai raté l'exécution collective ? Ah non. Bonjour."
-    noam sourire "On t'a gardé une place."
-    lysa blase "Vraiment ? C'est presque gentil."
-    noam taquin "Tu peux toujours me la rendre."
-    lysa sourire "J'y réfléchirai."
-
-    $ kd_direct.two_shot("tomas", "iris", duration=.40)
-    tomas inquiet "N-Non non !"
-    tomas hesitation "Enfin... je crois. Personne n'a annoncé de sanction pour cinq minutes, si ?"
-
-    iris taquin "Félicitations, Lysa. Tu as survécu à ton entrée dans une pièce."
-    iris taquin "Ça m'évite surtout d'avoir à ramasser quelqu'un avant le café."
-
-    $ kd_direct.two_shot("lysa", "noam", duration=.40)
-    lysa reflexion "On dirait surtout qu'il manque encore notre vedette habituelle."
-
-    noam reflexion "Espérons qu'ils se dépêchent."
-
-    $ kd_direct.end()
-    play sound sfx_door
-
-    $ showGroup([
-        ("elias", "neutre", -0.11),
-        ("mara", "colere", 0.01),
-        ("noam", "reflexion", 0.13),
         ("lysa", "blase", 0.25),
         ("iris", "colere", 0.49),
-        ("tomas", "hesitation", 0.60),
-        ("elen", "joie", 0.72),
+        ("tomas", "neutre", 0.60),
+        ("elen", "content", 0.72),
         ("kael", "neutre", 0.84),
         ("nyra", "raison", 0.96),
         ("ryn", "reflechit", 1.08),
         ("sael", "desaccord", 1.20),
     ])
-
     $ kd_direct.begin("casual", auto=False)
-    $ kd_direct.two_shot("kael", "iris", duration=.40)
-    kael neutre "J'ai couru pour rien ? Dites-moi que je suis pas le dernier."
-
-    iris colere "Ça suffit, les entrées dramatiques. Quelqu'un a un compteur de retardataires ?"
-    iris desaccord "Non ? Alors on arrête de jouer à l'appel et on attend Kami."
-
-    $ kd_direct.shot("wide", duration=.3, hold=0)
+    $ kd_direct.two_shot("mara", "lysa", duration=.40)
+    mara neutre "Pourquoi il y a de la brioche dans la purée ?"
+    lysa blase "J'arrive. Demande à Elen."
+    elen inquiet "C'est réglé !"
+    kael fatigue "Quelqu'un a vu Julian ?"
+    $ kd_direct.shot("medium", "nyra", duration=.40)
+    nyra raison "Il manque que lui. On ne va pas attendre à sa place. Mangez."
+    think "Tomas me tend la moitié de sa brioche. Je la prends juste avant que les écrans s'allument."
     $ kd_direct.end()
     play sound sfx_announce
 
@@ -325,7 +231,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     $ bc_hide()
     $ bc_show("nyra", "joie", px=-70, py=-50, pz=0.85)
-    nyra taquin "Douze mots pour refaire tout le commerce mondial. Tomas, tu peux garder une copie du texte ? Il va falloir qu'on le relise."
+    nyra raison "Tomas, note le texte mot pour mot. Je veux pouvoir le comparer à celui qu'elle nous fera voter."
 
     $ bc_hide()
     $ bc_show("iris", "triste", px=-70, py=-50, pz=0.85)
@@ -344,12 +250,17 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Vote demain, quatorze heures ! Oui, c'est court. Vous avez perdu une journée à vous réveiller et à vous demander où étaient les toilettes."
-    kami "Et n'oubliez pas : un seul vote contre suffit à tout envoyer à la poubelle. L'unanimité, c'est tellement reposant."
+    kami "Et n'oubliez pas : un seul vote contre suffit à tout envoyer à la poubelle. Les abstentions, elles, ne bloquent rien."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Discutez ! Convainquez ! Pleurez ! Faites-vous de nouveaux amis ou perdez les anciens. Je prends tout !"
 
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     kami "Moi, je vais devoir mettre ça en français correct. Je refuse d'inscrire « ça serait bien » dans mes merveilleux Commandements."
+    $ bc_show("nyra", "raison", px=-70, py=-50, pz=0.85)
+    nyra raison "Et si votre reformulation change le sens du texte ?"
+    $ bc_hide()
+    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami "Dans ce cas, ma chère, je vous conseille de bien lire avant de voter."
 
     scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
     kami "Amusez-vous bien, mes petits législateurs. Et souriez : le monde vous écoute."
@@ -377,70 +288,32 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("elen", "iris", duration=.40)
-    elen joie "Mais... c'est super, non ?! On pourrait enfin choisir ce qu'on achète ! Des fraises ! Des vraies fraises !"
-    iris taquin "Et voilà. Elle a entendu commerce, elle a vu un rayon pâtisserie."
-    elen content "Pas seulement ! Des légumes aussi ! Et des livres ! Et... attendez, ça veut dire qu'on pourrait faire des courses pour de vrai ?"
-    $ kd_direct.two_shot("sael", "elen", duration=.40)
-    sael reflechit "Et avec quel argent, exactement ?"
-    elen inquiet "Bah... on pourrait inventer des tickets ?"
-    iris blase "Félicitations, tu viens de réinventer les bons de rationnement."
-    elen desaccord "Non, mais des tickets jolis !"
-    sael neutre "On ne résout pas une pénurie en décorant du papier."
-    think "Elle a lâché ça avec un tel sérieux qu'Elen reste bouche bée."
-    elen surpris "Ah. Oui. C'est un détail assez important, ça."
-    "Elen baisse les yeux vers son plateau, puis se met à rire de sa propre remarque."
-    "Elias revient du comptoir avec une tasse fumante. Il la pose à côté de deux gobelets déjà vides."
+    elen joie "Mais... on pourrait enfin acheter des fraises ! Des vraies fraises !"
+    iris blase "Si c'est autorisé, oui."
+    elen content "Je vais demander à Goumi s'il y en a déjà ici."
+    sael reflechit "Attends de savoir ce que ça veut dire, ce texte."
+    "Elen a déjà quitté sa chaise. Elias revient du comptoir avec une tasse fumante."
     $ kd_direct.two_shot("noam", "elias", duration=.40)
     noam surpris "Attends. C'est ton troisième ?"
     elias sourire "Ouais. Pourquoi ?"
     noam "On est même pas à midi."
     elias reflechit "Et ?"
-    mara taquin "Laisse, Noam. Si tu lui prends sa tasse, il va se mettre à réparer la cafetière pour se venger."
-    elias inquiet "Pourquoi vous voulez me prendre ma tasse ?!"
-    noam sourire "Personne touche à ton café, Elias."
-    elias "Bon. Parce que j'ai pas fini."
-    "Il reprend une gorgée comme si la discussion était réglée."
-    $ kd_direct.two_shot("mara", "elias", duration=.40)
-    elias sourire "Moi, si je pouvais enfin acheter des pièces détachées sans remplir trois formulaires, je signerais avant même le petit-déjeuner."
-    mara neutre "Avec quel salaire ? Parce que j'ai raté le moment où on nous a rendu nos comptes en banque."
-    elias reflechit "Justement ! Je répare des machines toute la journée et je touche plus rien depuis Kami. Tu trouves ça normal ?"
-    noam surpris "Tu répares tout ça... sans être payé ?"
-    elias neutre "Ouais. À la Forge, une machine cassée ne se remet pas à marcher parce qu'on a supprimé les salaires. Si je la laisse, plus personne n'a ce qu'il lui faut."
-    mara reflechit "Tu veux pouvoir acheter les pièces... pour pouvoir continuer à travailler gratuitement. C'est une belle arnaque, ton truc."
-    elias gene "Euh... dit comme ça..."
-    mara sourire "Tu vois ? Tu devrais presque voter contre."
-    elias inquiet "Mais non ! Je..."
-    noam sourire "Mara, laisse-le finir."
-    mara taquin "Je l'aide à réfléchir. C'est un service public."
-    elias taquin "Oui, mais des boulons neufs ! Ça change tout !"
-    "Mara esquisse un sourire. De l'autre côté de la table, Tomas essaie d'ouvrir un emballage qui refuse obstinément de céder."
-    $ kd_direct.two_shot("tomas", "iris", duration=.40)
-    $ kd_queue_character_motion("tomas", "embarrassed")
-    tomas inquiet "Euh... l'emballage... il y a une languette quelque part ? J'ai peur de tout renverser."
-    iris blase "Tomas. On est censés débattre du commerce mondial. Tu peux gagner ton combat contre une brioche, non ?"
-    "Iris lui prend le paquet et l'ouvre d'un geste. Elen éclate de rire lorsque quelques miettes tombent sur la table."
+    noam sourire "Non, rien."
     $ kd_direct.two_shot("ryn", "nyra", duration=.40)
-    ryn reflechit "Vous avez fini avec les viennoiseries ? Parce qu'on ne sait même pas ce que cette règle nous autoriserait vraiment."
-    nyra neutre "Relis la formulation, Ryn. Elle ne dit pas ce que les districts auront réellement le droit d'échanger."
-    ryn colere "Donc on vote pour quoi ? Ce qu'elle décide ?!"
-    nyra reflexion "Je veux voir le texte final avant qu'on promette quoi que ce soit aux gens."
-    ryn colere "Et en attendant, ceux qui ont besoin de matériel font quoi ? Ils attendent aussi ?"
-    $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
-    nyra sourire "Dis-moi ce qui manque à Limen en ce moment. Si on a un exemple précis, on pourra demander à Kami si le texte permet de régler le problème."
-    ryn reflechit "Des pièces pour les pompes. Pourquoi ?"
-    nyra reflexion "Très bien, les pompes. Elias, tu as déjà travaillé sur ce genre de matériel ?"
-    $ kd_direct.two_shot("elias", "ryn", duration=.40)
+    ryn colere "On nous a même pas dit ce qu'on pourra échanger. Chez moi, ça fait des mois qu'on attend du matériel pour les pompes."
+    nyra raison "Quelles pièces ?"
+    ryn reflechit "Des joints. Des roulements. J'en sais rien, moi, je les répare pas !"
     elias sourire "Ah, pour les pompes j'ai peut-être une solution !"
-    iris blase "Évidemment. On a enfin une conversation politique et il faut qu'on parle de plomberie."
-    elias taquin "La plomberie, au moins, ça marche quand on l'entretient."
-    mara taquin "Ça fera un beau slogan : votons demain, comprenons après."
-    noam reflexion "J'espère quand même qu'on aura le temps de le lire."
-    mara taquin "Oh, ça, j'ai entièrement confiance en elle. Pour nous la faire à l'envers, elle est excellente."
-    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
-    noam reflexion "Quand Elias et Sael disent « comme avant », ils pensent pas à la même chose. Kami va écrire quoi, du coup ?"
+    ryn surpris "T'en as ?"
+    elias raison "Pas ici, mais je peux te dire où en trouver. Enfin, ça dépend des modèles."
+    nyra raison "Vous deux, notez ce qu'il faut. On demandera demain si c'est couvert par le texte."
+    ryn neutre "Et si ça ne l'est pas ?"
+    nyra neutre "Alors on ne leur promet rien."
+    noam reflexion "Tomas, tu peux m'envoyer une copie aussi ? Je veux garder la formulation exacte."
+    tomas raison "Oui. Je vous l'envoie à tous."
     $ kd_direct.shot("wide", duration=.45, hold=0)
     $ kd_direct.end()
-    "La discussion se calme pendant quelques instants. Je commence enfin mon petit-déjeuner, pendant qu'Elen demande à Goumi s'il serait capable de lui préparer un dessert avec les ingrédients disponibles."
+    "Elen revient avec un bol vide. Goumi lui a donné la procédure pour obtenir des fraises, mais pas les fraises."
     pause 0.5
 
     play sound sfx_door
@@ -466,11 +339,13 @@ label _2_CAFETERIA_ANNONCE_KAMI:
     iris colere "Tu es en retard. Et ton entrée ne te donne pas droit à une deuxième séance d'ouverture."
     julian sourire "Laisse-moi deviner. Un projet de réouverture du commerce ?"
     elen surpris "Oh ! T'es devin ?!"
-    julian taquin "Disons que certains sujets trouvent naturellement les grands esprits."
+    julian taquin "J'avais de bonnes raisons de m'y intéresser."
     $ kd_direct.shot("reaction", "elias", duration=.4, hold=2)
     elias taquin "Ou alors t'as juste entendu Kami depuis le couloir."
-    julian panne "Elias ! Deux secondes. Je demandais deux secondes de mystère !"
-    lysa blase "Deux secondes, ça passe. À la troisième, on te fait payer l'entrée."
+    julian panne "Elias, laisse-moi finir !"
+    noam taquin "T'as surtout raté le moment où elle nous a dit qu'elle pouvait réécrire le texte."
+    julian surpris "Elle a dit ça ?"
+    noam raison "Demande à Tomas."
 
     $ kd_direct.shot("wide", duration=.35, hold=0)
     $ kd_direct.end()
@@ -480,12 +355,11 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     jump _2_CAFETERIA_POST_ANNONCE
 
-# Durée : 3m35
-# Total : 1h 11m 0s
+
+
 
 label _2_CAFETERIA_POST_ANNONCE:
 
-    show screen day2_quick_vote_notes
 
 
     "Les tablettes des autres se mettent à sonner à leur tour."
@@ -521,8 +395,8 @@ label _2_CAFETERIA_POST_ANNONCE:
     sael neutre "J'y ai grandi. Aujourd'hui, j'en suis responsable."
     elen surpris "Attends... c'est toi la cheffe ?! Mais tu travailles dans les champs !"
     sael sourire "La terre ne se cultive pas depuis une chaise. Et les autres n'auraient aucune raison de m'écouter si je ne faisais rien."
-    noam sourire "Ça explique pourquoi tu as toujours l'air d'attendre que quelqu'un fasse une bêtise."
-    sael reflechit "On s'est longtemps débrouillés seuls. Depuis la fermeture des passages, les bandes armées ne viennent plus jusqu'à nous. Ça, au moins, on ne peut pas le nier."
+    noam surpris "Et tu fais ça depuis combien de temps ?"
+    sael reflechit "Depuis quelques années. On s'est longtemps débrouillés seuls. Depuis la fermeture des passages, les bandes armées ne viennent plus jusqu'à nous. Ça, au moins, on ne peut pas le nier."
     $ kd_direct.end()
     stop music fadeout .45
     play sound "audio/sfx_creak.mp3" volume .35
@@ -554,16 +428,13 @@ label _2_CAFETERIA_POST_ANNONCE:
     mara neutre "Voilà pourquoi je me méfie des propositions qui tiennent sur une serviette. Chacun entend ce qui l'arrange."
     $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
     nyra neutre "Quand Kami nous donnera le texte, on reprend la liste des problèmes qu'on vient de soulever. Si le texte n'en règle aucun, on le dit."
-    iris fatigue "Formidable. Maintenant que vous avez fini de régler les problèmes du monde, je peux réchauffer mon repas ?"
+    iris fatigue "Je vais réchauffer mon repas."
     elen content "Moi, j'aimerais bien visiter ton village ! Enfin... quand on aura le droit de quitter cette boîte."
     sael sourire "Si tu veux."
     $ kd_direct.shot("wide", duration=.55, hold=0)
-    "La conversation part sur les montagnes de Limen, puis sur les réparations qu'Elias a déjà dû faire avec du matériel de récupération. Ryn parle peu, mais il écoute."
-    "Je finis tranquillement mon repas. On n'est pas d'accord sur grand-chose pour le moment, mais j'ai au moins appris des choses sur les autres."
+    "Elen demande à Sael si elle pourra lui montrer des photos du village un jour. Ryn vide sa tasse, pose son plateau et quitte la table sans un mot."
+    "Sael suit son départ des yeux. Elle ne le rappelle pas."
     $ unlock_codex_page("commerce_monnaie", with_notification=False)
-
-    $ unlock_codex_page("commerce_monnaie", with_notification=False)
-
 
     $ kd_direct.end()
     play sound "audio/sfx_creak.mp3" volume .25
@@ -574,18 +445,17 @@ label _2_CAFETERIA_POST_ANNONCE:
     stop music fadeout 0.8
     pause 0.6
 
-    hide screen day2_quick_vote_notes
 
-    think "Je quitte la cafétéria. Si je veux comprendre ce texte avant demain, il va falloir écouter les autres autrement qu'au milieu d'une bagarre de table."
+    think "Je quitte la cafétéria. Je vais garder les arguments dans mon dossier de vote. Je pourrai aussi y noter mes propres hypothèses sur les positions des autres, sans prétendre savoir ce qu'ils voteront."
 
     call START_FREE_TIME("_2_APRES_MIDI") from _call_START_FREE_TIME
 
-# Durée : 3m50
-# Total : 1h 14m 50s
 
-# Freetimde :
-# Durée : 1m30
-# Total : 1h 16m 20s
+
+
+
+
+
 
 label _2_APRES_MIDI:
 
@@ -599,10 +469,14 @@ label _2_APRES_MIDI:
     $ corridor_current = "dortoir"
 
     play music "music/bgm_quiet_routine.mp3" fadein 1.0
-    show screen day2_quick_vote_notes
 
-    think "J'ai besoin de marcher. Et, surtout, d'arrêter d'entendre « comme avant » dans ma tête."
-    think "La salle d'observation est à l'autre bout de la station. Ça me laisse le temps d'écouter les autres... ou de fuir les conversations, pour une fois."
+    think "Kael connaît les installations orbitales mieux que moi. Je vais essayer de le trouver en salle d'observation."
+    think "Je peux aussi passer par les dortoirs, la cafétéria ou le couloir de l'infirmerie si je veux écouter les autres avant de le rejoindre."
+    menu:
+        "Consulter le dossier de vote":
+            call screen day2_current_vote_codex from _call_day2_review_dossier_afternoon
+        "Partir à la rencontre des autres":
+            pass
 
     jump OPEN_CONCLAVE_MAP
 
@@ -632,9 +506,9 @@ label _2_APRES_MIDI_MARA_SAEL:
     $ kd_direct.shot("reaction", "mara", duration=.4, hold=2)
     pause .3
     "Mara ouvre la bouche pour répondre, puis se ravise."
-    mara mefiant "Ce qui me fait peur, c'est qu'on croie pouvoir battre Kami avec un bout de papier."
+    mara mefiant "Je suis pas sûre qu'elle nous aurait donné une urne si ça pouvait vraiment lui poser problème."
     $ kd_direct.shot("medium", "sael", duration=.4, hold=2)
-    sael mefiant "Moi aussi. Mais si on commence à se soupçonner avant le premier vote, elle n'aura même pas besoin d'intervenir."
+    sael mefiant "Je me pose la même question. Mais je vais quand même voter."
     mara stress "..."
     mara taquin "Bon. J'vais voir si Elias a une meilleure théorie du complot. Avec des boulons, si possible."
     sael neutre "Essaie de ne pas lui faire peur."
@@ -732,7 +606,7 @@ label _2_APRES_MIDI_ELEN:
     $ kd_direct.two_shot("elen", "noam", duration=.40)
     play sound "audio/sfx_paper.mp3" volume .4
     elen inquiet "Oui ! Il faut dire pourquoi j'en veux, combien, quand je vais les manger et si quelqu'un d'autre va en profiter !"
-    noam taquin "À ce rythme-là, elles auront fini leur carrière de fraises avant la réponse."
+    noam taquin "Mais elles vont être pourries quand tu les auras !"
     elen desaccord "Mais c'est ça ! Et c'est pareil pour un outil ! Si je casse une lampe, je dois presque raconter toute ma vie pour demander un tournevis."
     noam raison "Même si l'objet est juste là, sous tes yeux ?"
     elen joie "OUI ! Tu comprends enfin ! Tu veux être mon témoin ? Je promets de partager !"
@@ -743,7 +617,7 @@ label _2_APRES_MIDI_ELEN:
     play sound "audio/sfx_paper.mp3" volume .35
     elen content "Bon... je vais écrire « témoin potentiel »."
     think "J'aurais dû partir avant qu'elle sorte son stylo."
-    noam sourire "J'ai comme l'impression que je vais finir accusé de trafic de fruits."
+    noam sourire "Fais voir. Au moins, je peux t'aider à remplir la case de la quantité."
     $ unlock_codex_page("derogations_administratives", with_notification=False)
 
     $ kd_direct.end()
@@ -798,8 +672,8 @@ label _2_APRES_MIDI_SAEL:
     $ hideGroup()
     return
 
-# Durée : 1m50
-# Total : 1h 18m 10s
+
+
 
 label _2_SALLE_OBSERVATION:
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_148
@@ -828,45 +702,14 @@ label _2_SALLE_OBSERVATION:
     noam taquin "Merci. J'étais venu pour me détendre."
     kael calme "Désolé. C'est mon problème : quand je ne comprends pas une machine, je suppose d'abord qu'elle cache quelque chose."
 
-    $ kd_direct.end()
-    stop day2_polish_ambience fadeout .45
-    pause 0.6
-
-    play sound sfx_announce
-    pause .35
-
-    stop music fadeout 0.6
-    scene bg_diffusion_professeur at adaptive_fullscreen with fade
-    show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
-
-    kami "Petite annonce ! Puisque quelqu'un a réussi l'exploit de me demander trois fois la même heure, je répète pour les distraaaaits !"
-    kami "Le vote aura lieu demain à quatorze heures. Quatorze ! Deux heures après midi ! Et non, je ne fais pas de calendrier personnalisé."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Profitez de votre adorable soirée de réflexion. Je sais que vous allez dormir comme des bébés... des bébés très inquiets."
-
-    hide screen kami_broadcast_ui
-    stop music fadeout 0.8
-
-    scene bg_observation at adaptive_fullscreen with Dissolve(.35)
-    play day2_polish_ambience "audio/sfx_clim.mp3" loop volume .10 fadein .6
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
-
-
-    $ showGroup([
-        ("noam", "neutre", 0.13),
-        ("kael", "neutre", 0.84),
-    ])
-
-    $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.two_shot("noam", "kael", duration=.40)
+    pause .45
     noam inquiet "Demain, quatorze heures. On aura jamais le temps de tout vérifier."
     $ kd_queue_character_motion("kael", "exhausted")
     kael fatigue "Même avec un mois, on pourrait pas."
     noam reflexion "T'es contre le texte ?"
-    kael calme "J'en sais rien. On a besoin de pièces, de livraisons... Mais chaque nouveau trajet, c'est un risque."
-    noam surpris "Un risque de transport ?"
+    kael calme "J'en sais rien. Pour les pièces, actuellement, on fait une demande. On reçoit un bon et on attend la prochaine livraison autorisée."
+    kael reflechit "Si on peut enfin commander directement, ça nous aidera. Mais si ça multiplie les rotations et les équipages sans changer les règles de sanction, on augmente aussi le nombre de gens exposés."
+    noam surpris "Exposés à quoi ?"
     $ kd_direct.shot("medium", "kael", duration=.65, hold=3)
     kael triste "Sur Orbite, si Kami décide de sanctionner quelqu'un, le tir peut traverser la coque."
     if kd_direction_active:
@@ -907,7 +750,7 @@ label _2_SALLE_OBSERVATION:
     pause 1.0
     window auto
     play music "music/bgm_quiet_routine.mp3" fadein 2.0
-    think "Je repense aux deux personnes derrière la cloison. Kael était avec ceux qui l'ont fermée."
+    think "J'ajoute ces deux points au dossier. Kael n'a pas dit qu'il voterait contre. Je ferais mieux de ne pas confondre son inquiétude avec une intention de vote."
     think "Au détour du couloir, j'entends Elias compter, puis Iris lui aboyer dessus. Pour une fois, une dispute serait presque rassurante."
 
     stop day2_polish_ambience fadeout .45
@@ -986,8 +829,8 @@ label _2_ROUTE_GYMNASE_ELEN_SAEL:
     $ hideGroup()
     return
 
-# Durée : 2m15
-# Totale : 1h 20m 25s
+
+
 
 label _2_GYMNASE:
 
@@ -996,7 +839,7 @@ label _2_GYMNASE:
     scene bg_gymnase at adaptive_fullscreen with dissolve
 
     play sound "audio/sfx_metal_clank.mp3" volume .45
-    think "Le gymnase sent le métal et la sueur. Iris pousse une charge comme si elle voulait la punir. Elias compte avec le sérieux d'un contrôleur d'ascenseur."
+    think "Le gymnase sent le métal et la sueur. Elias compte les répétitions d'Iris, qui a l'air de ne plus du tout l'écouter."
 
     $ showGroup([
         ("iris", "determine", 0.49),
@@ -1059,17 +902,12 @@ label _2_GYMNASE:
     $ kd_direct.shot("reaction", "iris", duration=.4, hold=2)
     iris fatigue "Voilà."
 
-    elias ecoute "Encore deux séries et tu auras mérité une vraie pause !"
-
     elias ecoute "Allez ! Encore deux répétitions, et je te laisse respirer. Je suis là si tu flanches."
     $ kd_queue_character_motion("noam", "recoil")
     noam inquiet "Tu m'avais promis une initiation ! Pas une tentative de meurtre !"
-    iris taquin "Oh, le pauvre. Je peux te chercher les haltères roses, si tu veux. Il y a des petits cœurs dessus."
-    $ kd_queue_character_motion("elias", "embarrassed")
-    elias gene "Ils sont pas là pour décorer, les petits haltères..."
-    iris blase "Je sais. C'était une plaisanterie."
-    noam inquiet "Merci, Elias. Je commençais à croire que tu étais de son côté."
-    elias sourire "Je suis du côté de ta colonne vertébrale."
+    iris raison "Attends, tes poignets. Mets-les comme ça. Non, un peu plus droit."
+    noam inquiet "Ah... c'est mieux."
+    iris raison "Et si t'as mal, tu le dis. Pas besoin de nous prouver quoi que ce soit."
 
     noam reflexion "Un... deux... Je refuse de me faire humilier par un morceau de fer !"
 
@@ -1137,11 +975,11 @@ label _2_GYMNASE:
     $ kd_direct.end()
     $ hideGroup()
 
-    think "Je sors du gymnase avec les bras d'une marionnette mal assemblée. Derrière moi, Iris a déjà recommencé une série."
+    think "Je remercie Elias avant de partir. Iris a déjà recommencé une série."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_infirmerie", "couloir_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_151
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
-    think "Mon estomac me rappelle qu'il existe encore une activité physique à ma portée : manger."
+    think "Je commence à avoir faim. Je vais rejoindre les autres à la cafétéria."
 
     $ day2_route_dinner_lysa_seen = False
     $ current_scene_active = "_2_ROUTE_CAFETERIA_SOIR"
@@ -1157,28 +995,21 @@ label _2_ROUTE_CAFETERIA_SOIR_LYSA:
     ])
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("noam", "lysa", duration=.40)
-    lysa surpris "Mais... qu'est-ce qui t'est arrivé ? T'as couru depuis la Terre ?"
-    noam inquiet "Pire. J'ai fait du sport avec Elias."
-    lysa blase "Ah. Mes condoléances."
-    noam inquiet "Il a dit qu'on commençait doucement. J'ai eu du mal à ouvrir la porte en sortant."
-
-    noam desaccord "Ne fais jamais de sport avec lui. Je te le dis en ami."
-    $ kd_direct.shot("medium", "lysa", duration=.4, hold=2)
-    lysa reflexion "Il t'a forcé ?"
-    noam hesitation "Non. Enfin... Iris était là aussi."
-    lysa blase "Ah. C'est Iris que t'as pas osé contredire."
-    noam inquiet "C'est possible."
-    $ kd_queue_character_motion("lysa", "laugh")
-    lysa rire "Si tu tombes avant la cafétéria, je te promets de prévenir quelqu'un."
-    noam sourire "Tu pourrais m'aider à me relever, non ?"
-    lysa taquin "J'ai dit prévenir."
-    think "Elle repart en ricanant. J'essaie de lui répondre, mais même hausser les épaules me paraît ambitieux."
+    lysa neutre "Tu vas manger ?"
+    noam sourire "Ouais. Je sors du gymnase."
+    lysa reflexion "Avec Iris ?"
+    noam surpris "Et Elias. Pourquoi ?"
+    lysa blase "Elle m'a proposé d'y aller aussi. Enfin, elle m'a dit que si je continuais à rester assise, j'allais finir par lui créer du travail."
+    noam sourire "Ça ressemble bien à Iris."
+    lysa neutre "Je vais peut-être y aller demain. Mais lui répète pas ça."
+    noam sourire "Promis."
+    lysa taquin "Et si elle demande, c'était mon idée."
     $ kd_direct.end()
     $ hideGroup()
     return
 
-# Durée : 1m50
-# Totale : 1h 22m 15s
+
+
 
 label _2_CAFETERIA_SOIR:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_152
@@ -1195,54 +1026,32 @@ label _2_CAFETERIA_SOIR:
     ])
 
     $ kd_direct.begin("casual")
-    think "Je reviens à la cafétéria. Mes bras protestent dès que j'essaie de tenir le plateau. À une table, Nyra raconte quelque chose qui a l'air de passionner Elen."
-
-    nyra sourire "J'avais l'habitude de manger avec des gens qui parlaient beaucoup, mais vous êtes assez forts. J'ai même pas fini mon assiette."
-    noam sourire "Non. C'est un effet secondaire de trente jours d'enfermement avec des inconnus."
-    elen joie "Moi j'adore ! Enfin, sauf quand quelqu'un crie ou menace de partir. Ou quand on parle de cadavres."
-    kael neutre "Chez nous, il fallait surtout se dépêcher. Une équipe finissait, la suivante prenait la place. Pas de place pour les grands discours."
-    $ kd_direct.profile("comedy")
+    think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Il reste une place à côté de Tomas."
+    nyra neutre "Assieds-toi. Elen veut savoir comment on fait la cuisine sur Orbite."
+    elen surpris "Vous mangez en flottant ?! Ça veut dire que vos soupes font des petites bulles ?"
     $ kd_direct.two_shot("elen", "kael")
-    $ kd_queue_character_motion("elen", "surprise")
-    elen surpris "Attendez. Vous mangez en flottant ?! Ça veut dire que vos soupes font des petites bulles ?"
-    $ kd_direct.react("kael", "sigh")
-    kael sourire "On a une gravité artificielle, Elen. Et on fixe les plateaux quand c'est nécessaire. Sinon, je te garantis qu'on mangerait moins de soupe."
-    elen content "C'est nul ! Je voulais voir une purée faire un looping !"
-    kael sourire "Je peux te garantir que ce serait surtout un cauchemar à nettoyer."
-    $ kd_direct.shot("reaction", "nyra", duration=0.25, hold=1)
-    nyra taquin "Kael, ne lui explique pas comment on nettoie le plafond, s'il te plaît. On en a pour une heure."
-    noam sourire "Je crois que j'ai raté le début de cette réunion scientifique."
-    tomas hesitation "On est en train de décider de ce que vous pourrez acheter, mais... je sais même pas comment vous mangez. Ça me paraît un peu inquiétant."
-    nyra neutre "Je peux te raconter comment on faisait pour les repas. Kael pourra compléter si tu veux les détails techniques."
-    $ kd_direct.profile("intimate")
-    $ kd_direct.shot("wide", duration=0.55)
-    $ kd_direct.shot("medium", "noam", duration=.55, hold=1)
-    noam inquiet "Kael m'a raconté ce qui arrive quand une sanction perce la coque. J'arrive pas à me sortir ça de la tête."
-    $ kd_queue_character_motion("kael", "sigh")
-    $ kd_direct.shot("reaction", "kael", duration=.45, hold=2)
-    kael fatigue "J'espérais ne pas remettre ça sur la table ce soir."
-    noam neutre "T'as rien gâché. C'est moi qui ai posé la question."
-    elen inquiet "Vous pensez que nos familles nous voient, en ce moment ? Parce que si oui, j'espère qu'elles ne croient pas qu'on s'amuse vraiment."
-    pause .55
-    $ kd_direct.profile("comedy")
-    $ kd_direct.shot("medium", "elen", duration=0.30, hold=1)
-    elen joie "Oh ! Attendez, vous avez goûté la purée ? Je suis sûre qu'ils ont changé la recette !"
-    nyra taquin "Elen, je veux bien goûter la tienne. La mienne est complètement froide."
-    tomas sourire "Il paraît qu'on cherche une raison de voter à l'unanimité. On pourrait commencer par la purée."
-    elen joie "Moi je vote pour !"
-    kael calme "Je m'abstiens. Je n'ai pas encore lu la recette."
-    nyra sourire "D'accord, je vous laisse finir le scrutin. Je vais chercher du pain."
-    $ kd_direct.shot("retreat", duration=0.55)
-    think "Je ris avec eux. Ça ne dure pas longtemps, mais ça fait du bien."
-    think "Elen examine les assiettes comme un jury gastronomique. Kael essaie de lui expliquer la préparation des repas sur Orbite sans qu'elle lui demande si les pommes de terre flottent."
-
-    think "Les conversations se mélangent. Un souvenir de la Terre, une question sur Orbite, une plaisanterie. Pendant quelques minutes, personne ne parle du vote."
-
+    kael sourire "On a une gravité artificielle. Mais il y a des zones où on fixe tout, même les plateaux."
+    elen content "Vous avez déjà perdu un repas ?"
+    kael calme "Une fois, j'ai ouvert un placard sans vérifier son contenu. J'ai passé la fin de ma pause à récupérer des sachets de thé."
+    tomas surpris "Ils étaient vraiment partout ?"
+    kael sourire "Il y en avait jusque dans les grilles de ventilation."
+    nyra sourire "J'ai déjà vu un technicien retrouver un sachet dans sa combinaison deux jours plus tard."
+    kael reflechit "Ça devait pas être agréable."
+    elen joie "Vous avez tous des histoires comme ça ?"
+    nyra neutre "Pas tous. Et pas forcément les mêmes."
+    noam sourire "Je suis désolé, Kael, mais à ta place j'aurais laissé les sachets dans les grilles."
+    kael calme "Et moi, à ta place, je te les aurais fait retirer un par un."
+    tomas hesitation "Il y avait quoi comme thé ?"
+    pause .35
+    kael sourire "Je ne m'en souviens pas, Tomas."
+    elen joie "Moi j'ai une idée. Si on trouve du thé ici, on fait goûter Kael les yeux fermés."
+    nyra raison "Non. On finit de manger avant de lancer une autre expérience."
+    "Elen garde l'idée pour plus tard. Kael me passe le pain sans interrompre Tomas, qui a encore des questions sur les plateaux."
+    think "Je reste avec eux jusqu'à la fin du repas. Je suis content de voir Kael rire un peu."
     $ kd_direct.end()
     $ hideGroup()
     stop music fadeout 1.0
     pause .35
-    hide screen day2_quick_vote_notes
 
     # Retour manuel : les couloirs restent accessibles, seule la chambre termine la journée.
     $ current_scene_active = "_2_ROUTE_CHAMBRE_SOIR"
@@ -1260,31 +1069,31 @@ label _2_CHAMBRE_SOIR:
     scene bg_chambre at adaptive_fullscreen with Dissolve(.3)
     pause .25
 
-    think "Je file sous la douche avant que mes bras ne refusent définitivement de bouger."
+    think "Je rentre dans ma chambre et prends une douche. Ça faisait un moment que j'avais envie de rester seul."
 
     call kd_vn_cg_impact("#e4f0ff")
     scene bg_cg011 at adaptive_fullscreen, day2_polish_shower with Dissolve(.45)
     play day2_polish_ambience "audio/sfx_shower.mp3" loop volume .25 fadein .6
 
-    think "L'eau chaude calme mes épaules. Mais l'histoire de Kael revient. Une porte qu'on ferme. Deux personnes de l'autre côté."
+    think "Sous la douche, je repense à Kael. J'aurais aimé lui demander comment il allait, au lieu de lui poser toutes ces questions sur la cloison."
 
     stop day2_polish_ambience fadeout .45
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
 
     scene bg_chambre at adaptive_fullscreen with fade
-    think "Je m'écroule sur le lit avec l'élégance d'un meuble qu'on renverse."
-    
+    think "Je m'assieds sur le lit avec ma tablette. Demain, je vais devoir prendre position, et pour l'instant, je ne suis même pas certain de ce que je défendrais."
+
+    menu:
+        "Relire mes arguments avant de dormir":
+            call screen day2_current_vote_codex from _call_day2_review_dossier_evening
+        "Mettre la tablette de côté":
+            pass
+
+    think "Si Kami reformule la proposition, je lui demanderai ce qui change concrètement pour les gens. Tant que je n'aurai pas cette réponse, je ne promets mon vote à personne."
     scene bg_cg012 at adaptive_fullscreen, day2_polish_bed with Dissolve(.45)
-    think "Demain, quatorze heures. Je repense aux pompes de Ryn, puis à ce que Kael m'a dit sur la coque."
-
-
-    think "C'est le même texte. Pourquoi j'ai l'impression qu'on vote pas pour la même chose ?"
-
+    think "Je règle l'alarme, puis je regarde le dessin de Juliette. Il me reste un peu de temps avant demain. Autant essayer de dormir."
     pause .45
     $ blink()
-
-    think "Je ferme les yeux pour essayer de dormir."
-
 
     # jump patreon_ending
 
@@ -1293,11 +1102,13 @@ label _2_CHAMBRE_SOIR:
     jump _3_CANON
 
 
-# Durée : 1m55
-# Totale : 1h 24m 10s
+
+
 default j2_wakeup_trace_attempts = 0
 default j2_vote_codex_unlocked = False
 default j2_vote_arguments = []
+# Journal local : ne modifie pas les arguments globaux ni les récompenses.
+default j2_vote_discovered_this_run = []
 default day2_observation_route_mara_seen = False
 default day2_observation_route_lysa_seen = False
 default day2_observation_route_elen_seen = False
@@ -1442,6 +1253,8 @@ init 3 python:
     def day2_vote_add_argument(arg_id):
         if arg_id not in DAY2_VOTE_ARGUMENTS:
             return False
+        if getattr(store, "current_day", 0) == 2 and arg_id not in store.j2_vote_discovered_this_run:
+            store.j2_vote_discovered_this_run.append(arg_id)
         day2_sync_argument_titles()
         title = DAY2_VOTE_ARGUMENTS[arg_id]["title"]
         if title not in store.arguments:
@@ -1550,7 +1363,8 @@ screen day2_current_vote_codex():
                         text _("Résumé neutre") size 21 color "#70c6e8"
                         text _("Le texte promet une circulation plus libre des biens. Ses effets restent incertains selon les districts, les procédures et les risques locaux.") size 20 color "#b8d8e4"
                         null height 8
-                        text _("Arguments découverts") size 24 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+                        text _("Arguments disponibles") size 24 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+                        text _("Retrouvés durant cette partie : [len(j2_vote_discovered_this_run)] / 5") size 17 color "#9ed8ff"
                         for arg_id in ["approvisionnement", "rationnement", "orbite", "derogations_complexes", "valeur_travail"]:
                             if arg_id in j2_vote_arguments:
                                 $ arg = DAY2_VOTE_ARGUMENTS[arg_id]
@@ -1562,7 +1376,10 @@ screen day2_current_vote_codex():
                                         spacing 3
                                         text kd_tr(arg["title"]) size 21 color "#ffffff" font "fonts/Rajdhani-SemiBold.ttf"
                                         text kd_tr(arg["summary"]) size 17 color "#b8d8e4"
-                                        text kd_tr(arg["origin"]) size 15 color "#74a8ba"
+                                        if arg_id in j2_vote_discovered_this_run:
+                                            text kd_tr(arg["origin"]) size 15 color "#74a8ba"
+                                        else:
+                                            text _("Déjà débloqué") size 15 color "#74a8ba"
                             else:
                                 frame:
                                     xfill True
@@ -1594,7 +1411,7 @@ screen day2_current_vote_codex():
                                     vbox:
                                         spacing 8
                                         text kd_tr(col_label) xalign 0.5 size 28 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-                                        text _("Glisse les portraits ici.") xalign 0.5 size 16 color "#6797aa"
+                                        text _("Tes hypothèses, pas les votes réels.") xalign 0.5 size 16 color "#6797aa"
 
                         for cid in DAY2_VOTE_CHARACTER_ORDER:
                             $ card_x, card_y = day2_vote_card_xy(cid)
@@ -1630,5 +1447,5 @@ label day2_collect_vote_argument(arg_id):
     $ day2_vote_add_argument(arg_id)
     return
 
-# Durée de la 2e journée de jeu : 16m de jeu
-# Total J0-J1 : 1h 8m
+
+
