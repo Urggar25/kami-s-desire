@@ -771,6 +771,10 @@ label PLAY_DOOR_OPEN(next_background=None, heat_cafeteria_corridor=False):
     else:
         scene black
 
+    # Destination et trois frames de porte doivent partager un plan fixe.
+    # Le zoom du dialogue précédent ne doit pas survivre au changement de salle.
+    $ cam_reset(t=0.0)
+
     $ _kd_door_a, _kd_door_b, _kd_door_c, _kd_door_volume = kd_door_timing()
     if _kd_door_volume > 0:
         play sound "audio/sfx_door.mp3" volume _kd_door_volume
