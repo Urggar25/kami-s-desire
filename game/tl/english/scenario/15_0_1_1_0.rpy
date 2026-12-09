@@ -1610,5 +1610,5 @@ translate english strings:
 translate english 3c364080:
 
     # noam raison "Ouais."
-    noam raison ""
+    noam raison "Yeah."
 

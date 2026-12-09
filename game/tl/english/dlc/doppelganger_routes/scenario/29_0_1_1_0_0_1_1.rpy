@@ -3788,11 +3788,11 @@ translate english strings:
 translate english 1f60afeb:
 
     # noam fatigue "Ouais. Je sais."
-    noam fatigue ""
+    noam fatigue "Yeah. I know."
 
 # game/dlc/doppelganger_routes/scenario/29_0_1_1_0_0_1_1.rpy:679
 translate english 960fbd5c_1:
 
     # noam fatigue "Putain..."
-    noam fatigue ""
+    noam fatigue "Fuck..."
 

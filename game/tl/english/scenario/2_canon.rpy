@@ -3509,623 +3509,623 @@ translate english strings:
 translate english a42d734e:
 
     # elen joie "Mais alors, on pourrait acheter des fraises chez nous ! Vous savez qu'il y en a dans la liste de Goumi ? J'ai regardé hier soir, ils ont même des framboises. Attendez, je vais lui demander !"
-    elen joie ""
+    elen joie "Wait, we could buy strawberries back home! Did you know they're on Goumi's list? I checked last night. He's even got raspberries. Hang on, I'll ask him!"
 
 # game/scenario/2_canon.rpy:292
 translate english 504d1584:
 
     # iris blase "Prends au moins le temps de finir ton petit-déjeuner. Il va pas partir avec les fraises pendant que tu manges."
-    iris blase ""
+    iris blase "At least finish your breakfast. He's not gonna run off with the strawberries while you're eating."
 
 # game/scenario/2_canon.rpy:293
 translate english de4b0768:
 
     # "Elen emporte son bol vide jusqu'au comptoir. Elias en revient avec une tasse fumante."
-    ""
+    "Elen takes her empty bowl to the counter. Elias comes back with a steaming cup."
 
 # game/scenario/2_canon.rpy:295
 translate english c35a3e19:
 
     # noam surpris "C'est ton troisième café depuis que je suis arrivé. T'en as bu aussi avant que je descende ?"
-    noam surpris ""
+    noam surpris "That's your third coffee since I got here. Did you have any before I came down?"
 
 # game/scenario/2_canon.rpy:296
 translate english 4a4d1cd7:
 
     # elias sourire "Un seul. Enfin, j'en avais pris un autre mais j'ai renversé la moitié en essayant d'ouvrir la porte de ma chambre. Celui-là compte pas vraiment."
-    elias sourire ""
+    elias sourire "Just one. Well, I got another one, but I spilled half of it trying to open my door. That one doesn't really count."
 
 # game/scenario/2_canon.rpy:297
 translate english 86dee414:
 
     # iris fatigue "Arrête-toi là, Elias. Si tu commences à avoir des palpitations cet après-midi, je te laisse te débrouiller."
-    iris fatigue ""
+    iris fatigue "That's enough, Elias. If your heart starts racing this afternoon, you're on your own."
 
 # game/scenario/2_canon.rpy:298
 translate english 42105bd8:
 
     # "Elias éloigne un peu sa tasse d'Iris et la garde entre ses mains."
-    ""
+    "Elias slides his cup a little farther away from Iris and keeps both hands around it."
 
 # game/scenario/2_canon.rpy:300
 translate english a2b93444:
 
     # ryn colere "J'en ai rien à foutre des framboises, moi. Chez moi, ça fait des mois qu'on attend du matériel pour les pompes. Si on doit encore remplir les mêmes demandes après le vote, je vois pas ce que ça nous apportera."
-    ryn colere ""
+    ryn colere "I don't give a shit about raspberries. Back home we've been waiting months for pump parts. If we've still gotta fill out the same forms after the vote, what good does it do us?"
 
 # game/scenario/2_canon.rpy:301
 translate english 77e4f58e:
 
     # nyra raison "Quelles pièces vous manquent ? On pourrait demander demain si l'amendement couvre aussi le matériel."
-    nyra raison ""
+    nyra raison "What parts are you missing? We could ask tomorrow if the amendment covers equipment too."
 
 # game/scenario/2_canon.rpy:302
 translate english e4a4b0c3:
 
     # ryn reflechit "Des joints, des roulements... J'ai pas les références sur moi, je les répare pas."
-    ryn reflechit ""
+    ryn reflechit "Seals, bearings... I don't have the part numbers on me. I'm not the one who fixes them."
 
 # game/scenario/2_canon.rpy:303
 translate english b059cbc5:
 
     # elias raison "Ça dépend des modèles, mais je connais des ateliers qui en fabriquent. Si tu retrouves les références, montre-les-moi, je pourrai te dire si on en a chez nous."
-    elias raison ""
+    elias raison "Depends on the model, but I know a few shops that make those. If you find the part numbers, show me. I can tell you if we've got them back home."
 
 # game/scenario/2_canon.rpy:304
 translate english 9d1de86f:
 
     # nyra raison "Notez ça. Et Tomas, garde-nous la formulation exacte de la proposition, qu'on puisse la comparer à celle de demain."
-    nyra raison ""
+    nyra raison "Make a note of that. Tomas, keep the exact wording of the proposal so we can compare it with tomorrow's version."
 
 # game/scenario/2_canon.rpy:305
 translate english b5b540b2:
 
     # tomas raison "Je vous envoie une copie à tous. Ce sera plus simple que de se passer les tablettes."
-    tomas raison ""
+    tomas raison "I'll send you all a copy. Easier than passing our tablets around."
 
 # game/scenario/2_canon.rpy:308
 translate english 1f3d164b:
 
     # "Elen revient du comptoir en tenant un bol à deux mains. Il est plein de fraises."
-    ""
+    "Elen comes back from the counter holding a bowl in both hands. It's full of strawberries."
 
 # game/scenario/2_canon.rpy:311
 translate english ef2e8711:
 
     # elen joie "ILS EN AVAIENT VRAIMENT ! Et j'ai même pas eu besoin de donner mon nom ! J'ai commencé à expliquer à Goumi pourquoi j'en voulais et il m'a juste demandé quelle quantité je souhaitais."
-    elen joie ""
+    elen joie "THEY ACTUALLY HAD SOME! And I didn't even have to give my name! I started explaining to Goumi why I wanted them, and he just asked how many."
 
 # game/scenario/2_canon.rpy:312
 translate english 2e6c16bd:
 
     # elen content "Je savais pas quoi lui dire, alors j'ai demandé un bol. Regardez la taille de celle-là !"
-    elen content ""
+    elen content "I didn't know what to say, so I asked for a bowl. Look how big this one is!"
 
 # game/scenario/2_canon.rpy:313
 translate english efb875ff:
 
     # "Elle en choisit une, retire la queue et la mange avant de s'asseoir."
-    ""
+    "She picks one, pulls the stem off, and eats it before she sits down."
 
 # game/scenario/2_canon.rpy:314
 translate english d3049b8d:
 
     # elen joie "Mmh ! Oh là là... Chez moi, ma mère en demande pour mon anniversaire. Des fois on en a, des fois non. Et quand on en a, j'essaie de les faire durer tout le goûter."
-    elen joie ""
+    elen joie "Mmm! Oh, wow... My mom puts in a request for strawberries on my birthday. Sometimes we get them, sometimes we don't. When we do, I eat them one at a time so they last."
 
 # game/scenario/2_canon.rpy:315
 translate english 997c2e97:
 
     # tomas raison "Elles sont vraiment belles. Tu as vu s'il y avait d'autres fruits au comptoir ? J'ai pas encore consulté toute la liste."
-    tomas raison ""
+    tomas raison "Those look really good. Did you see any other fruit at the counter? I haven't gone through the whole list yet."
 
 # game/scenario/2_canon.rpy:316
 translate english 2615ac5c:
 
     # elen content "Il faut que tu regardes ! Tiens, goûte celle-ci. Elle est un peu abîmée en dessous mais je viens de vérifier, elle est bonne."
-    elen content ""
+    elen content "You've gotta look! Here, try this one. It's a little bruised underneath, but I checked. It's still good."
 
 # game/scenario/2_canon.rpy:317
 translate english eddfc6b1:
 
     # "Tomas accepte la fraise. Elen trie le reste pour répartir les plus mûres entre les personnes à côté d'elle."
-    ""
+    "Tomas takes the strawberry. Elen sorts through the rest and gives the ripest ones to the people sitting near her."
 
 # game/scenario/2_canon.rpy:318
 translate english 83e30f9a:
 
     # lysa blase "Tu sais que t'as le droit de les garder pour toi ? T'es pas obligée de nous distribuer ton bol."
-    lysa blase ""
+    lysa blase "You know you can keep them, right? You don't have to hand them all out."
 
 # game/scenario/2_canon.rpy:319
 translate english b99f2f68:
 
     # elen joie "Mais je peux en redemander ! C'est ça qui est génial !"
-    elen joie ""
+    elen joie "But I can go ask for more! That's the best part!"
 
 # game/scenario/2_canon.rpy:320
 translate english 5873e756:
 
     # "Elle garde le bol près d'elle et se remet à manger, les jambes agitées sous la table."
-    ""
+    "She keeps the bowl close and goes back to eating, her legs bouncing under the table."
 
 # game/scenario/2_canon.rpy:391
 translate english a90bf269:
 
     # "Tomas pose ses couverts sur son plateau et commence à se lever. Sael baisse les yeux vers son assiette."
-    ""
+    "Tomas sets his silverware on his tray and starts to get up. Sael looks down at his plate."
 
 # game/scenario/2_canon.rpy:393
 translate english 1e576d6f:
 
     # sael mefiant "Attends un peu. Tu vas débarrasser ça ? Il reste la moitié de ton repas, Tomas. T'as à peine touché aux légumes."
-    sael mefiant ""
+    sael mefiant "Hold on. Are you taking that back? You've got half your meal left, Tomas. You barely touched the vegetables."
 
 # game/scenario/2_canon.rpy:394
 translate english e5b0e37e:
 
     # tomas hesitation "Ah... Oui. En fait je pensais que j'aurais plus faim, vu que j'ai pas beaucoup mangé hier. Mais j'arrive plus à rien avaler. Je mange pas énormément d'habitude."
-    tomas hesitation ""
+    tomas hesitation "Oh... Yeah. I thought I'd be hungrier since I didn't eat much yesterday. But I can't eat another bite. I don't usually eat that much."
 
 # game/scenario/2_canon.rpy:395
 translate english 012c7f41:
 
     # sael colere "Dans ce cas, pourquoi tu demandes une assiette pleine ? Tu pouvais très bien en prendre la moitié et retourner en chercher si t'avais encore faim. C'est pas comme si on allait manquer de quoi que ce soit ici !"
-    sael colere ""
+    sael colere "Then why ask for a full plate? You could've taken half and gone back for more if you were still hungry. It's not like we're going to run out of anything here!"
 
 # game/scenario/2_canon.rpy:396
 translate english 429f3a92:
 
     # "Tomas reste debout avec son plateau. Il regarde le contenu de son assiette, puis le comptoir."
-    ""
+    "Tomas stands there with his tray. He looks at his plate, then at the counter."
 
 # game/scenario/2_canon.rpy:397
 translate english 338302a6:
 
     # tomas inquiet "Je pourrais peut-être demander à Goumi de le garder pour ce soir... Enfin, je sais pas s'il peut conserver les restes de nos assiettes."
-    tomas inquiet ""
+    tomas inquiet "Maybe I could ask Goumi to save it for tonight... I mean, I don't know if he can keep leftovers from our plates."
 
 # game/scenario/2_canon.rpy:398
 translate english ae9d7b7c:
 
     # iris raison "S'il a plus faim, il va pas se forcer. Et on va pas non plus lui faire manger des restes qui ont traîné sur la table toute la matinée."
-    iris raison ""
+    iris raison "If he's full, he's full. And we're not making him eat leftovers that've been sitting out all morning."
 
 # game/scenario/2_canon.rpy:399
 translate english 5f21cc8b:
 
     # sael mefiant "Mais c'est AVANT de prendre son repas qu'il faut y penser ! Je te demande pas de le gaver. Ça m'énerve de voir autant de nourriture partir à la poubelle alors qu'il suffisait de dire qu'on en voulait moins."
-    sael mefiant ""
+    sael mefiant "You're supposed to think about that BEFORE you take the food! I'm not asking you to force-feed him. It bugs me to see that much food go in the trash when all he had to do was ask for less."
 
 # game/scenario/2_canon.rpy:400
 translate english 11c52d67:
 
     # elias ecoute "Je peux lui prendre son pain, il est encore entier. J'ai pas assez mangé de toute façon."
-    elias ecoute ""
+    elias ecoute "I'll take his bread. He hasn't touched it. I didn't eat enough anyway."
 
 # game/scenario/2_canon.rpy:401
 translate english 69e47a43:
 
     # "Tomas lui tend le pain, puis se rassoit. Il reprend sa fourchette sans regarder Sael."
-    ""
+    "Tomas hands him the bread and sits back down. He picks up his fork without looking at Sael."
 
 # game/scenario/2_canon.rpy:402
 translate english 082a4867:
 
     # tomas hesitation "Je vais essayer de finir les légumes. Désolé, je pensais vraiment que je mangerais plus."
-    tomas hesitation ""
+    tomas hesitation "I'll try to finish the vegetables. Sorry, I really thought I'd eat more."
 
 # game/scenario/2_canon.rpy:403
 translate english 450371e5:
 
     # sael fatigue "Ne te rends pas malade. Fais juste attention la prochaine fois."
-    sael fatigue ""
+    sael fatigue "Don't make yourself sick. Just be a little more careful next time."
 
 # game/scenario/2_canon.rpy:404
 translate english 69557a38:
 
     # "Elen rapproche son bol de fraises de Sael, qui en prend une après avoir terminé sa bouchée."
-    ""
+    "Elen slides the bowl of strawberries toward Sael, who takes one after finishing her bite."
 
 # game/scenario/2_canon.rpy:406
 translate english 07944f85:
 
     # elen surpris "Vous en cultivez beaucoup chez toi ? J'aimerais trop avoir des fraisiers, mais chez moi on a même pas assez de place pour en mettre sur le rebord de la fenêtre. Vous faites comment quand vous avez besoin de quelque chose qui pousse pas chez vous ? Du troc ?"
-    elen surpris ""
+    elen surpris "Do you grow a lot of them where you're from? I'd love to grow strawberries, but at home we don't even have room for a pot on the windowsill. What do you do when you need something you can't grow? Trade for it?"
 
 # game/scenario/2_canon.rpy:460
 translate english 6bfd209e:
 
     # think "Je termine mon repas. Personne n'a repris la place de Ryn."
-    think ""
+    think "I finish eating. No one's taken Ryn's seat."
 
 # game/scenario/2_canon.rpy:461
 translate english b4f5219f:
 
     # think "En voyant Elen finir ses fraises, je repense à Juliette. Elle avait préparé mon bento avec ce qu'il nous restait avant mon départ. Je lui avais promis de lui rapporter la boîte vide."
-    think ""
+    think "Watching Elen finish her strawberries makes me think of Juliette. She packed my bento with whatever we had left before I came here. I promised I'd bring the box back empty."
 
 # game/scenario/2_canon.rpy:462
 translate english e8594b64:
 
     # think "Si le commerce reprend, on pourra peut-être choisir ce qu'on achète au lieu de faire avec les bons que je rapporte de l'Administration. Je pourrais lui prendre des fruits, du matériel pour dessiner... Enfin, si je gagne assez pour ça."
-    think ""
+    think "If trade opens up again, maybe we can pick what we buy instead of making do with the ration vouchers I bring home from the Administration. I could get her some fruit, stuff to draw with... If I make enough, anyway."
 
 # game/scenario/2_canon.rpy:463
 translate english 097bd43b:
 
     # think "Et si les bons disparaissent ? Maman ne travaille plus. Je sais même pas combien je toucherais avec un salaire. Il faudrait vraiment qu'on sache ce que Kami compte changer."
-    think ""
+    think "What if the vouchers go away? Mom doesn't work anymore. I don't even know what I'd make if I got paid a salary. We really need to know what Kami's planning to change."
 
 # game/scenario/2_canon.rpy:621
 translate english 2d519e77:
 
     # "Elen a disposé trois petits bols sur la table. Elle consulte la liste des aliments sur sa tablette, puis déplace l'un des bols pour me faire de la place."
-    ""
+    "Elen's set out three little bowls. She checks the food list on her tablet, then moves one of the bowls to make room for me."
 
 # game/scenario/2_canon.rpy:622
 translate english 54beff5e:
 
     # elen content "Ah, Noam ! Tu peux goûter ça ? J'ai demandé trois petits morceaux de fruits différents, comme ça je suis sûre de pas en laisser. La mangue est super bonne, mais j'arrive pas à décider si j'aime la papaye."
-    elen content ""
+    elen content "Oh, Noam! Can you try this? I asked for a bite of each so I wouldn't waste any. The mango's really good, but I can't tell if I like the papaya."
 
 # game/scenario/2_canon.rpy:623
 translate english d6dfaeaf:
 
     # noam sourire "J'ai déjà mangé, mais je veux bien un morceau. Tu comptes essayer toute la liste avant de rentrer chez toi ?"
-    noam sourire ""
+    noam sourire "I already ate, but sure, I'll try a piece. You planning to go through the whole list before you go home?"
 
 # game/scenario/2_canon.rpy:624
 translate english 281f8c04:
 
     # elen joie "J'ai commencé à noter ceux que j'aime bien. Comme ça, si jamais on peut en acheter après le vote, je saurai quoi demander à ma mère. Elle voulait goûter de la mangue depuis longtemps."
-    elen joie ""
+    elen joie "I started writing down the ones I like. If we can buy them after the vote, I'll know what to ask my mom for. She's wanted to try mango for ages."
 
 # game/scenario/2_canon.rpy:625
 translate english bcbb6c2c:
 
     # "Elle me montre une note sur sa tablette. Les fraises occupent la première ligne, suivies de plusieurs points d'exclamation."
-    ""
+    "She shows me a note on her tablet. Strawberries are at the top, with a bunch of exclamation marks."
 
 # game/scenario/2_canon.rpy:626
 translate english f9189cee:
 
     # elen inquiet "Chez nous, pour un aliment qui est pas dans les bons habituels, il faut faire une demande de dérogation. Même si tu sais qu'il y en a en stock ! Ma mère s'y prend super longtemps à l'avance. Et c'est pareil pour des trucs tout bêtes, comme un tournevis."
-    elen inquiet ""
+    elen inquiet "Back home, if something isn't covered by the regular vouchers, you have to apply for an exception. Even when you know they have it in stock! My mom starts the paperwork way in advance. Even for something as basic as a screwdriver."
 
 # game/scenario/2_canon.rpy:627
 translate english 8518d8fb:
 
     # elen desaccord "On te demande à quoi il va servir, combien de temps tu vas le garder, qui va s'en servir... Une fois, on avait besoin de réparer une lampe et on a fini par emprunter l'outil d'un voisin plutôt que d'attendre la réponse."
-    elen desaccord ""
+    elen desaccord "They ask what you need it for, how long you'll keep it, who's going to use it... One time we had to fix a lamp and just borrowed a screwdriver from a neighbor instead of waiting to hear back."
 
 # game/scenario/2_canon.rpy:628
 translate english f2cd477b:
 
     # noam raison "C'est surtout ça que j'aimerais voir changer demain. Si le commerce permet de se procurer ces choses directement, ça nous éviterait pas mal de démarches. Reste à savoir ce que Kami entend par commerce."
-    noam raison ""
+    noam raison "That's what I really want to see change tomorrow. If we can buy that stuff directly, it'll save us a lot of paperwork. Depends what Kami means by trade, though."
 
 # game/scenario/2_canon.rpy:629
 translate english d88896f4:
 
     # "Je prends le morceau de papaye qu'Elen me tend. Elle attend que je le mâche."
-    ""
+    "I take the piece of papaya Elen offers me. She waits while I chew."
 
 # game/scenario/2_canon.rpy:630
 translate english d7af0d22:
 
     # noam reflexion "C'est... particulier. Je préfère la mangue."
-    noam reflexion ""
+    noam reflexion "It's... different. I like the mango better."
 
 # game/scenario/2_canon.rpy:631
 translate english 26711d55:
 
     # elen content "Ah, merci ! Je commençais à me demander si j'avais pas pris un mauvais morceau. Bon, je vais noter que j'aime pas trop."
-    elen content ""
+    elen content "Oh, thank you! I was starting to think I'd gotten a bad piece. Okay, I'll put down that I'm not a fan."
 
 # game/scenario/2_canon.rpy:632
 translate english fecc3ad2:
 
     # "Elle termine le fruit qui lui reste avant de ranger sa tablette."
-    ""
+    "She finishes the rest of her fruit and puts her tablet away."
 
 # game/scenario/2_canon.rpy:1045
 translate english 5acbd38d:
 
     # think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Kael me fait de la place à côté de lui."
-    think ""
+    think "I find Kael, Tomas, Elen, and Nyra at a table. Kael makes room next to him."
 
 # game/scenario/2_canon.rpy:1046
 translate english 83b21063:
 
     # elen joie "Noam, viens ! Kael était en train de nous expliquer comment ils mangent dans l'espace. Apparemment, on peut perdre son repas juste en lâchant son plateau au mauvais endroit."
-    elen joie ""
+    elen joie "Noam, come here! Kael was telling us how they eat in space. Turns out you can lose your lunch just by letting go of your tray in the wrong spot."
 
 # game/scenario/2_canon.rpy:1048
 translate english bdfbb2f3:
 
     # kael calme "Pas dans les modules où on a la gravité artificielle. Mais dans certaines zones techniques, il faut fixer tout ce qu'on utilise. Une fois, j'ai ouvert un placard sans vérifier ce qu'il y avait dedans. J'ai passé la moitié de ma pause à récupérer des sachets de thé."
-    kael calme ""
+    kael calme "Not in the modules with artificial gravity. But in some of the maintenance areas, you have to secure everything you use. I opened a cabinet once without checking what was in it. Spent half my break catching tea bags."
 
 # game/scenario/2_canon.rpy:1049
 translate english fd10a987:
 
     # nyra sourire "J'ai déjà vu un technicien en retrouver un dans sa combinaison deux jours plus tard. Il était persuadé qu'on lui avait fait une blague."
-    nyra sourire ""
+    nyra sourire "I saw a tech find one in his suit two days later. He swore somebody had put it there as a joke."
 
 # game/scenario/2_canon.rpy:1050
 translate english 2d3b9ba1:
 
     # tomas raison "Ça devait être des sachets individuels, alors. Ceux qu'on trouve chez moi sont conditionnés ensemble dans une sorte de boîte... Il y en a un au jasmin que j'aime bien, mais j'en trouve presque jamais."
-    tomas raison ""
+    tomas raison "They must've been individually wrapped, then. The ones we get at home all come together in a box of some sort... There's a jasmine one I like, but I can hardly ever find it."
 
 # game/scenario/2_canon.rpy:1051
 translate english 9ad13b1f:
 
     # elen content "Je vais voir si Goumi en a !"
-    elen content ""
+    elen content "I'll go see if Goumi has any!"
 
 # game/scenario/2_canon.rpy:1052
 translate english cffcff1c:
 
     # kael sourire "T'es pas obligée de te lever chaque fois que quelqu'un parle de nourriture, tu sais."
-    kael sourire ""
+    kael sourire "You don't have to get up every time someone mentions food, you know."
 
 # game/scenario/2_canon.rpy:1053
 translate english fcee8515:
 
     # "Elen est déjà partie. Je profite de sa chaise libre pour y poser ma tablette."
-    ""
+    "Elen's already gone. I set my tablet on her empty chair."
 
 # game/scenario/2_canon.rpy:1064
 translate english 88006eb8:
 
     # mara fatigue "Vous avez fini de monopoliser cette table ? J'ai essayé de manger toute seule hier, je me suis fait chier comme un rat mort."
-    mara fatigue ""
+    mara fatigue "You guys done hogging this table? I tried eating by myself yesterday. Bored out of my fucking mind."
 
 # game/scenario/2_canon.rpy:1065
 translate english 84d71ceb:
 
     # nyra neutre "Il y a une chaise à côté de Tomas. Elen est partie chercher du thé, elle va revenir."
-    nyra neutre ""
+    nyra neutre "There's a chair next to Tomas. Elen went to get tea. She'll be back."
 
 # game/scenario/2_canon.rpy:1066
 translate english ccf482c4:
 
     # "Mara s'assoit. Tomas rapproche son plateau pour lui laisser de la place."
-    ""
+    "Mara sits down. Tomas pulls his tray closer to give her some room."
 
 # game/scenario/2_canon.rpy:1067
 translate english 93f48e1b:
 
     # mara taquin "Fais pas cette tête, je vais pas te piquer ta bouffe. Par contre, si quelqu'un veut du pain, j'en ai pris deux morceaux de trop."
-    mara taquin ""
+    mara taquin "Relax, I'm not gonna steal your food. If anybody wants bread, though, I grabbed two pieces too many."
 
 # game/scenario/2_canon.rpy:1068
 translate english 06413a0a:
 
     # tomas raison "Je veux bien un petit bout. Enfin... un tout petit."
-    tomas raison ""
+    tomas raison "I'll have a little. Well... just a tiny bit."
 
 # game/scenario/2_canon.rpy:1069
 translate english 06b9a75b:
 
     # "Mara lui coupe un morceau. Elen revient avec deux tasses qu'elle pose devant Tomas."
-    ""
+    "Mara cuts him a piece. Elen comes back with two cups and sets them in front of Tomas."
 
 # game/scenario/2_canon.rpy:1080
 translate english 7d930b46:
 
     # elen content "Ils ont pas de jasmin en sachets, mais Goumi m'a proposé du thé vert et un mélange aux fleurs. J'ai pris les deux parce que je savais pas lequel tu préférais."
-    elen content ""
+    elen content "They don't have jasmine tea bags, but Goumi offered me green tea and a floral blend. I got both because I didn't know which one you'd like."
 
 # game/scenario/2_canon.rpy:1081
 translate english 3137d8bb:
 
     # tomas sourire "Merci beaucoup ! Tu sais, si on pouvait en acheter normalement chez nous, j'irais sûrement de temps en temps en chercher pour mes collègues. Ça changerait un peu de ce qu'on boit tous les jours."
-    tomas sourire ""
+    tomas sourire "Thanks so much! You know, if we could just buy this back home, I'd probably pick some up for my coworkers every now and then. It'd be a nice change from what we drink every day."
 
 # game/scenario/2_canon.rpy:1082
 translate english 3c49c8ee:
 
     # mara neutre "Vous vous voyez déjà faire vos courses ? On sait même pas si on aura de quoi payer. Chez moi, y a des gens qui tiennent le mois uniquement parce que Kami leur garantit de quoi manger. Je vois pas qui va leur donner de l'argent si ça s'arrête."
-    mara neutre ""
+    mara neutre "Already planning your grocery trips? We don't even know if we'll have money to pay for any of it. Back home, some people only make it through the month because Kami makes sure they've got food. Who's gonna give them money if that stops?"
 
 # game/scenario/2_canon.rpy:1083
 translate english 42042972:
 
     # tomas reflechit "Mais on peut autoriser les échanges sans supprimer les bons, non ? Je dis pas que c'est ce qu'elle va écrire, mais rien ne nous oblige à revenir exactement au système d'avant. Il y a sûrement des choses qu'on pourrait garder."
-    tomas reflechit ""
+    tomas reflechit "But we could let people trade and still keep the vouchers, couldn't we? I'm not saying that's what she'll put in there, but we don't have to go straight back to the old system. There must be things we can keep."
 
 # game/scenario/2_canon.rpy:1084
 translate english 762db714:
 
     # nyra raison "C'est une des questions à poser demain. Pour le moment, on n'a ni les dispositions sur les bons ni celles sur les prix."
-    nyra raison ""
+    nyra raison "That's one of the questions for tomorrow. Right now we don't know what the text says about vouchers or prices."
 
 # game/scenario/2_canon.rpy:1085
 translate english feddb079:
 
     # mara mefiant "Ouais, bah moi je vais pas voter pour du vide en me disant qu'on réglera les problèmes plus tard. Un truc comme ça, tu le rates, c'est pas nous qui allons faire la queue le lendemain pour nourrir nos gosses."
-    mara mefiant ""
+    mara mefiant "Yeah, well, I'm not voting for a blank page and hoping we'll sort it out later. Get this wrong and we won't be the ones standing in line the next morning trying to feed our kids."
 
 # game/scenario/2_canon.rpy:1086
 translate english 08244e38:
 
     # "Kael me demande de lui passer le pain. Elen se penche au-dessus de la table pour renifler la tasse que Tomas n'a pas encore touchée."
-    ""
+    "Kael asks me to pass the bread. Elen leans across the table to sniff the cup Tomas hasn't touched yet."
 
 # game/scenario/2_canon.rpy:1087
 translate english 7f4ba9b2:
 
     # elen surpris "Oh, ça sent le savon ! Tomas, t'es sûr que c'est le bon ?"
-    elen surpris ""
+    elen surpris "Oh, it smells like soap! Tomas, are you sure that's the right one?"
 
 # game/scenario/2_canon.rpy:1088
 translate english e7243ea3:
 
     # tomas raison "C'est le mélange aux fleurs. Tu peux prendre l'autre si tu veux, j'ai pas encore bu dedans."
-    tomas raison ""
+    tomas raison "That's the floral blend. You can have the other one if you want. I haven't taken a sip."
 
 # game/scenario/2_canon.rpy:1089
 translate english ba0e26c7:
 
     # "Elen choisit finalement la tasse de thé vert. Tomas remue son thé quelques secondes, puis se tourne vers Mara."
-    ""
+    "Elen goes with the green tea. Tomas stirs his tea for a few seconds, then turns to Mara."
 
 # game/scenario/2_canon.rpy:1090
 translate english b764fd33:
 
     # tomas hesitation "Il y a quand même des gens pour qui les bons ne suffisent pas aujourd'hui. On l'a entendu ce matin avec les pièces des pompes. Ils auraient peut-être envie d'essayer autre chose, même si... enfin, même si ça comporte des risques."
-    tomas hesitation ""
+    tomas hesitation "The vouchers aren't enough for everyone as it is. We heard that this morning with the pump parts. Maybe some people want to try something else, even if... well, even if there's a risk."
 
 # game/scenario/2_canon.rpy:1091
 translate english 75825d6a:
 
     # mara neutre "Je te parle de gens que je connais. Pas des pompes. Des familles qui ont rien de côté, qui peuvent pas aller se chercher un autre boulot parce qu'on leur dit que maintenant, faut gagner plus."
-    mara neutre ""
+    mara neutre "I'm talking about people I know. Not pumps. Families with nothing saved up, who can't just go out and get another job because someone tells them they need to make more now."
 
 # game/scenario/2_canon.rpy:1092
 translate english 5457bc13:
 
     # tomas raison "Je comprends, mais tu pars du principe que ces gens-là préféreraient garder le système actuel. C'est surtout ça qui me gêne. Tu leur as pas demandé, et moi non plus d'ailleurs. Peut-être qu'ils préféreraient pouvoir se débrouiller autrement."
-    tomas raison ""
+    tomas raison "I get that, but you're assuming they'd rather keep things the way they are. That's the part that bothers me. You haven't asked them. Neither have I, for that matter. Maybe they'd rather have another way to get by."
 
 # game/scenario/2_canon.rpy:1094
 translate english dc66a0b4:
 
     # mara mefiant "Attends. T'es en train de m'expliquer que je connais pas les gens avec qui je vis ? Ça fait depuis ce matin que je t'écoute parler de ce qui serait mieux pour tout le monde. Tu sais au moins comment ils vivent, chez moi ?"
-    mara mefiant ""
+    mara mefiant "Hold on. Are you telling me I don't know the people I live with? I've been listening to you all morning, going on about what's best for everybody. Do you even know what it's like where I live?"
 
 # game/scenario/2_canon.rpy:1095
 translate english bac756f3:
 
     # tomas inquiet "Non, évidemment. Mais tu peux les connaître très bien et ne pas être d'accord avec eux sur ce sujet. Je voulais pas dire que tu les représentais mal."
-    tomas inquiet ""
+    tomas inquiet "No, of course not. But you can know them really well and still disagree with them about this. I didn't mean you weren't doing a good job representing them."
 
 # game/scenario/2_canon.rpy:1096
 translate english ab70ab0b:
 
     # mara colere "Bah c'est exactement ce que t'es en train de dire ! Tu me connais depuis hier et tu vas déjà m'expliquer comment je dois représenter les miens ?"
-    mara colere ""
+    mara colere "Well, that's exactly what you're saying! You met me yesterday and you're already gonna tell me how to speak for my own people?"
 
 # game/scenario/2_canon.rpy:1097
 translate english 71224ead:
 
     # nyra raison "Mara, il ne remet pas en cause ta place ici. Et Tomas, arrête un instant. Vous n'avez pas le texte et vous êtes en train de vous disputer sur des conséquences que personne ne connaît."
-    nyra raison ""
+    nyra raison "Mara, he's not questioning why you're here. Tomas, stop for a second. Neither of you has the text, and you're arguing about things nobody knows yet."
 
 # game/scenario/2_canon.rpy:1098
 translate english cb85f837:
 
     # "Mara reprend sa fourchette, mais ne mange pas. Tomas pose sa tasse devant lui."
-    ""
+    "Mara picks up her fork again, but doesn't eat. Tomas sets his cup down."
 
 # game/scenario/2_canon.rpy:1099
 translate english cc26bf1d:
 
     # tomas inquiet "Désolé. J'aurais pas dû le formuler comme ça. Mais... je suis toujours plutôt pour l'idée, et j'aimerais pouvoir le dire sans que tu te mettes en colère chaque fois que je ne suis pas d'accord avec toi."
-    tomas inquiet ""
+    tomas inquiet "Sorry. I shouldn't have put it like that. But... I still think it's a good idea, and I'd like to be able to say that without you getting mad every time I disagree with you."
 
 # game/scenario/2_canon.rpy:1106
 translate english 63b86b44:
 
     # mara colere "PUTAIN, MAIS TU VAS ARRÊTER ?!"
-    mara colere ""
+    mara colere "FOR FUCK'S SAKE, WILL YOU STOP?!"
 
 # game/scenario/2_canon.rpy:1117
 translate english c7de64f8:
 
     # "Mara se lève d'un coup et attrape Tomas par le col de son tee-shirt. Il se cogne contre le bord de la table en se redressant."
-    ""
+    "Mara shoots up and grabs Tomas by the collar of his T-shirt. He bangs into the edge of the table as he straightens up."
 
 # game/scenario/2_canon.rpy:1120
 translate english 470a5315:
 
     # tomas inquiet "Mara, lâche-moi ! Tu me fais mal !"
-    tomas inquiet ""
+    tomas inquiet "Mara, let go! You're hurting me!"
 
 # game/scenario/2_canon.rpy:1121
 translate english d9cd61bb:
 
     # "Je repousse ma chaise. Kael est déjà debout, à côté de Tomas."
-    ""
+    "I push back my chair. Kael's already on his feet next to Tomas."
 
 # game/scenario/2_canon.rpy:1122
 translate english 985b7ce5:
 
     # noam inquiet "Hé, arrête ! Il t'a rien fait !"
-    noam inquiet ""
+    noam inquiet "Hey, knock it off! He didn't do anything to you!"
 
 # game/scenario/2_canon.rpy:1123
 translate english 903447a7:
 
     # kael mefiant "Mara. Lâche son tee-shirt."
-    kael mefiant ""
+    kael mefiant "Mara. Let go of his shirt."
 
 # game/scenario/2_canon.rpy:1124
 translate english 6e3431c3:
 
     # elen peur "Mais qu'est-ce que tu fais ?!"
-    elen peur ""
+    elen peur "What are you doing?!"
 
 # game/scenario/2_canon.rpy:1125
 translate english b69af9c6:
 
     # "Mara regarde Kael, puis ouvre la main. Tomas s'écarte et tire sur le col déformé de son tee-shirt."
-    ""
+    "Mara looks at Kael, then lets go. Tomas backs away and tugs at his stretched-out collar."
 
 # game/scenario/2_canon.rpy:1127
 translate english 7ca1193d:
 
     # nyra raison "Éloigne-toi de lui. Va t'asseoir ailleurs, ou rentre dans ta chambre."
-    nyra raison ""
+    nyra raison "Get away from him. Go sit somewhere else, or go back to your room."
 
 # game/scenario/2_canon.rpy:1128
 translate english ebae2e0b:
 
     # mara fatigue "Putain..."
-    mara fatigue ""
+    mara fatigue "Fuck..."
 
 # game/scenario/2_canon.rpy:1129
 translate english 8f2d31d6:
 
     # "Elle prend son plateau et quitte la table sans regarder Tomas."
-    ""
+    "She takes her tray and leaves without looking at Tomas."
 
 # game/scenario/2_canon.rpy:1140
 translate english dd87c4c8:
 
     # kael calme "Ça va ? Tu veux que j'aille chercher Iris ?"
-    kael calme ""
+    kael calme "You okay? Want me to get Iris?"
 
 # game/scenario/2_canon.rpy:1141
 translate english 624f32a7:
 
     # tomas inquiet "Non, ça va. C'est juste... Je préfère rentrer, si ça vous dérange pas. Merci pour le thé, Elen. Désolé, je l'ai même pas fini."
-    tomas inquiet ""
+    tomas inquiet "No, I'm okay. I just... I'd rather go back to my room, if that's all right. Thanks for the tea, Elen. Sorry I didn't even finish it."
 
 # game/scenario/2_canon.rpy:1142
 translate english 6d32264e:
 
     # "Tomas récupère sa tablette. Kael l'accompagne jusqu'à la porte."
-    ""
+    "Tomas picks up his tablet. Kael walks him to the door."
 
 # game/scenario/2_canon.rpy:1150
 translate english 6aaaeade:
 
     # "Elen ne touche plus à sa tasse. Elle regarde l'écran de la cafétéria."
-    ""
+    "Elen doesn't touch her cup again. She's watching the cafeteria screen."
 
 # game/scenario/2_canon.rpy:1151
 translate english 49988b19:
 
     # elen inquiet "Elle a rien eu... Vous avez vu ? Kami lui a rien fait."
-    elen inquiet ""
+    elen inquiet "Nothing happened to her... Did you see that? Kami didn't do anything to her."
 
 # game/scenario/2_canon.rpy:1152
 translate english 6e1f6201:
 
     # "Je lève les yeux vers l'écran. Il est toujours éteint."
-    ""
+    "I look up at the screen. It's still off."
 

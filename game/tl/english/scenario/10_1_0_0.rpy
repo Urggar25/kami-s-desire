@@ -2828,5 +2828,5 @@ translate english strings:
 translate english a36bd1be_4:
 
     # noam fatigue "D'accord."
-    noam fatigue ""
+    noam fatigue "All right."
 
