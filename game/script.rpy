@@ -90,13 +90,17 @@ default day_id = 0
 # ------------------------------------------------------------
 # Transforms génériques
 # ------------------------------------------------------------
+# Taille explicite : le parent d’un ATL imbriqué peut transmettre la taille
+# native du décor au lieu de celle de l’écran (Ren’Py 8.3).
 transform adaptive_fullscreen:
+    xysize (config.screen_width, config.screen_height)
     fit "cover"
     xalign 0.5
     yalign 0.5
 
 init -2:
     transform cover_screen:
+        xysize (config.screen_width, config.screen_height)
         fit "cover"
         xalign 0.5
         yalign 0.5
@@ -459,7 +463,7 @@ init python:
 
     def bg_show(name, at_list=None, layer="bgcam", blurred=False, blur_radius=2.0):
         if at_list is None:
-            at_list = []
+            at_list = [adaptive_fullscreen]
 
         store.current_bg_name = name
         store.bg_is_blurred = blurred
@@ -912,23 +916,12 @@ define kami = DynamicCharacter(
 # Transform
 # ---------------------------------------------------------------------------
 
-transform adaptive_fullscreen:
-    fit "cover"
-    xalign 0.5
-    yalign 0.5
-
 transform memory_idle:
     alpha 0.97
     zoom 1.02
     linear 6.0 zoom 1.03 xoffset 1 yoffset -1
     linear 6.0 zoom 1.02 xoffset -1 yoffset 1
     repeat
-
-init -2:
-    transform cover_screen:
-        fit "cover"
-        xalign 0.5
-        yalign 0.5
 
 # ------------------------------------------------------------
 # START
