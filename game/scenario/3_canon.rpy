@@ -357,7 +357,7 @@ label _3_CANON:
     play sound "audio/sfx_heartbeat.mp3" volume .20
     think "Un seul non. C'est tout ce qu'il faut pour que ça rate."
     think "Je regarde l'heure. Encore. Elle n'a pas bougé assez vite à mon goût."
-    think "Je saisis ma tablette. Hier, elle débordait d'arguments. Aujourd'hui, il va falloir faire quelque chose de tout ça."
+    think "Je saisis ma tablette. J'ai promis de ne pas me décider avant d'avoir lu le texte. J'espère que les autres accepteront d'attendre aussi."
 
     stop day3_polish_ambience fadeout .25
     play sound sfx_announce volume .8
@@ -391,12 +391,11 @@ label _3_CANON:
     pause 0.8
     scene bg_cg012 at adaptive_fullscreen with fade
 
-    think "Même ses menaces n'arrivent pas à gâcher mon envie de réussir. C'est presque inquiétant : je commence à ressembler à Elen."
+    think "J'aimerais bien qu'on réussisse ce premier vote. Mais je ne veux pas voter pour une règle dont on ignore les conséquences."
     scene bg_chambre at adaptive_fullscreen with Dissolve(.35)
     play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
-    think "Je m'habille. Le miroir me renvoie la tête de quelqu'un qui essaie d'avoir l'air sûr de lui."
-    think "Bon. Même le miroir n'y croit pas."
-    think "D'abord manger. Après, convaincre onze personnes de ne pas faire exploser cette journée."
+    think "Je m'habille et vérifie que ma tablette est chargée."
+    think "D'abord manger. Ensuite, il faudra voir ce que Kami a vraiment écrit."
 
     # Trajet jouable : chambre -> dortoir -> couloir -> cafétéria.
     # Kael et Julian peuvent être croisés, mais leurs dialogues restent optionnels.
@@ -1316,7 +1315,7 @@ label _3_DEBAT1_PHASE2:
     mara surpris "Ah, super. On demande le commerce et elle nous vire les rations. C'est quoi le rapport, Kami ?"
 
     $ kd_queue_character_motion("noam", "shock")
-    noam surpris "Attends. La suppression des bons, c'était dans la proposition d'hier ?"
+    noam surpris "Tomas, compare avec le texte que tu as noté hier. Elle a ajouté ça, non ?"
     tomas inquiet "NON ! J'ai tout relu ! Il n'y avait pas ça !"
     $ kd_direct.two_shot("nyra", "ryn", duration=.40)
     nyra reflechit "Regardez les districts concernés. Rien n'est prévu pour ceux qui n'ont pas de commerces capables de remplacer les rations."
@@ -1523,11 +1522,11 @@ label _3_DEBAT1_PHASE3:
     $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
     mara taquin "Économise ta salive, Ryn. On n'a même pas encore le droit de cocher une case."
 
-    elen joie "Mais imaginez ! Acheter quelque chose sans devoir raconter pourquoi on en a besoin à un distributeur !"
+    elen inquiet "Je veux pouvoir acheter ce dont j'ai besoin. Mais si on supprime les bons, il faut au moins que tout le monde puisse payer de quoi manger."
 
     # (combinaison « lysa raison » ajoutée dans images.rpy)
-    lysa raison "Et tu paies comment, Elen ? Avec ton fameux sourire irrésistible ?"
-    elen surpris "Oh, ça va ! Je parle pas de tout acheter d'un coup !"
+    lysa raison "Alors il faut une garantie sur les revenus dès le premier jour. Pas une promesse pour dans trois mois."
+    elen surpris "Oui ! C'est ça qu'il faut lui demander !"
     $ kd_direct.shot("medium", "tomas", duration=.4, hold=2)
     tomas hesitation "Lysa a pas complètement tort... Mais hier, j'ai regardé les chiffres à la Forge. On produit parfois quatre fois moins qu'avant."
     ryn colere "Tu veux dire que les gens travaillent quatre fois moins ?!"
@@ -1561,23 +1560,14 @@ label _3_DEBAT1_PHASE3:
 
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.shot("medium", "elias", duration=.4, hold=2)
-    elias colere "À la Forge, on remplit plus de formulaires qu'on répare de machines ! J'en peux plus !"
-    elias "Et puis j'en ai marre de boire toujours le même café !"
-    iris surpris "Hein ?"
-    elias reflechit "Bah quoi ? Si le commerce reprend, on pourra en acheter d'ailleurs, non ? Du vrai, avec des goûts différents !"
-    lysa blase "C'est donc pour ça que tu défends le commerce mondial ?"
-    elias colere "Pas QUE pour ça ! Mais oui, ça compte ! Vous avez déjà goûté celui d'ici ?"
-    noam sourire "Tu le bois pourtant tous les matins."
-    elias "Parce que j'ai pas le choix !"
-    iris taquin "T'as surtout pas essayé l'eau."
-    elias inquiet "Mais l'eau, c'est pas du café !"
+    elias colere "Hier, Ryn m'a parlé de ses pompes. Si le texte passe, je veux savoir si je pourrai lui envoyer des pièces directement."
+    iris reflechit "Et si ton atelier doit les payer avant d'avoir reçu quoi que ce soit ?"
+    elias inquiet "Bah... justement. Il faut qu'on sache comment ça va marcher."
     $ kd_direct.shot("medium", "sael", duration=.4, hold=2)
-    sael reflechit "Chez nous, on échange déjà des services. Mais dès qu'on manque d'un outil, il faut supplier Kami."
+    sael reflechit "Et chez moi, tout le monde n'aura pas un contrat de travail dès demain. Que deviennent ceux qui ne peuvent pas travailler ?"
     $ kd_direct.two_shot("lysa", "elias", duration=.40)
-    lysa blase "Très bien. Et l'argent, il vient d'où ?"
-    elias reflechit "Bah... du travail, non ?"
-    lysa blase "Quel travail ? Payé par qui ?"
-    elias inquiet "Je sais pas, moi ! C'est pas moi qui ai rédigé le texte !"
+    lysa raison "Il faut qu'on sache qui paie, quand, et comment on mange en attendant."
+    elias inquiet "Oui. Ça, je peux pas vous répondre."
     $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "Kami ! Tu comptes les payer quand, les gens ? Parce que s'ils doivent attendre leur premier salaire pour manger..."
     $ kd_direct.end()
