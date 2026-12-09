@@ -11,8 +11,8 @@ transform kd_cg_frame(x=.5, y=.5, start_zoom=1.0, end_zoom=1.08, duration=2.4):
     subpixel True
     xalign x
     yalign y
-    zoom (max(1.0, start_zoom))
-    ease duration zoom (max(1.0, end_zoom))
+    zoom start_zoom
+    ease duration zoom end_zoom
 
 transform kd_sensory_focus(radius=5.0, duration=1.3):
     blur radius
@@ -22,8 +22,7 @@ transform kd_sensory_drift(amplitude=0.65, duration=2.2):
     subpixel True
     xalign .5
     yalign .5
-    zoom (max(1.045, 1.0 + 2.0 * abs(amplitude) * 0.017453293 * max(float(config.screen_width)/config.screen_height,float(config.screen_height)/config.screen_width)))
-    rotate_pad False
+    zoom 1.045
     rotate 0.0
     ease duration rotate amplitude
     ease duration rotate (-amplitude)

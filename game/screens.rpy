@@ -249,21 +249,14 @@ init python:
 
     def minor_choice_width(index, caption):
         minimum = MINOR_CHOICE_BASE_WIDTHS[index % 4]
-        estimated = len(caption) * 13 + 210
+        estimated = len(caption) * 12 + 210
         return min(1000, max(minimum, estimated))
 
-    def minor_choice_font_size(caption):
-        return 29 if len(caption) > 65 else (32 if len(caption) > 44 else 36)
+    def minor_choice_height(caption):
+        return 146 if len(caption) > 72 else (128 if len(caption) > 48 else 116)
 
-    def minor_choice_height(caption, width=None):
-        # Deliberately allow an extra line in narrow/asymmetric cards.
-        # The polygon must surround the entire caption, not just its first line.
-        width = width or 735
-        size = minor_choice_font_size(caption)
-        capacity = max(8, int((width-177)/(size*.65)))
-        import textwrap
-        lines = sum(max(1, len(textwrap.wrap(part, width=capacity))) for part in str(caption).split("\n"))
-        return max(116, 48 + lines * int(size*1.35))
+    def minor_choice_font_size(caption):
+        return 27 if len(caption) > 70 else (30 if len(caption) > 44 else 36)
 
     def minor_choice_image(index, hovered, width, height):
         name = MINOR_CHOICE_VARIANTS[index % 4]
@@ -371,14 +364,14 @@ screen choice(items):
             xpos 401
             ypos minor_top
             xsize 1160
-            ysize min(sum(minor_choice_height(i.caption, minor_choice_width(idx, i.caption))+17 for idx,i in enumerate(items))+20, 1040-minor_top)
+            ysize min(145 * minor_count + 20, 778)
             mousewheel True
             draggable True
             vbox:
                 spacing 7
                 for idx, i in enumerate(items):
                     $ minor_width = minor_choice_width(idx, i.caption)
-                    $ minor_height = minor_choice_height(i.caption, minor_width)
+                    $ minor_height = minor_choice_height(i.caption)
                     fixed:
                         xsize 1130
                         ysize minor_height + 10
@@ -389,14 +382,12 @@ screen choice(items):
                             style "choice_button"
                             xsize minor_width
                             ysize minor_height
-                            padding (47, 22, 130, 22)
+                            padding (47, 22, 130, 17)
                             background minor_choice_image(idx, False, minor_width, minor_height)
                             hover_background minor_choice_image(idx, True, minor_width, minor_height)
                             insensitive_background minor_choice_image(idx, False, minor_width, minor_height)
                             text_style "choice_button_text"
                             text_size minor_choice_font_size(i.caption)
-                            text_xmaximum (minor_width-177)
-                            text_yalign .5
                             at minor_choice_hover(MINOR_CHOICE_TILTS[idx % 4])
 
 style choice_button is default:

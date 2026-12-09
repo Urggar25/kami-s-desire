@@ -225,9 +225,7 @@ init python:
 
 transform kd_dutch_tilt(angle=-6.0, t=0.18):
     transform_anchor True
-    rotate_pad False
-    # Cover all four corners, including on 16:9 screens.
-    ease t rotate angle zoom (max(1.2, 1.0 + abs(angle)*0.017453293*max(float(config.screen_width)/config.screen_height,float(config.screen_height)/config.screen_width)))
+    ease t rotate angle zoom 1.2
 
 
 # ------------------------------------------------------------

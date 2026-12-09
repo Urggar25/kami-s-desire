@@ -486,33 +486,11 @@ Le registre séparé des divergences et les réactions de Kami ont été supprim
 
 Les Archives des fins affichent une collection par jeu/extension à partir de `KD_DLC_CATALOG`, avec le total public `ending_count` même si l'extension n'est pas installée. Les deux fins de base sont « L'air vient à manquer » (J1) et « Derrière la grille » (J20). Les indices et la liste des points de reprise sont retirés de la galerie ; les sauvegardes techniques restent utilisées pour la roadmap et la relecture. Le compteur persistant d'asphyxies permet de récupérer la fin J1 des anciennes parties.
 
-
-## Sécurité du cadrage plein écran
-
-| Nom | Description | Fichier source | Exemple d'appel |
-|---|---|---|---|
-| Plein écran et limites caméra | Cover explicite à la résolution du jeu, paramètres propres à chaque couche, limitation des décalages réels à chaque frame, coupe instantanée sans mouvement résiduel. | `game/script.rpy` | `$ cam_reset(t=0.0)` |
-| Coupe de plan fixe | Libère le directeur et les transformations caméra avant un décor/CG fixe ; utilisé sur le J30 barricade. | `game/script.rpy` | `$ kd_fixed_scene_reset()` |
-| Fond de sécurité opaque | Couche indépendante derrière les décors, non affectée par les secousses ou la caméra ; ne remplace pas le cadrage correct. | `game/motion_design/scene_visuals.rpy` | `$ kd_ensure_opaque_backdrop()` |
-
-Le menu de choix mineurs adapte sa hauteur au nombre estimé de lignes et permet le défilement, notamment pour les choix de la barricade au J30. Les images, le scénario et les chaînes de dialogue restent inchangés.
-
-
-## Politique plein écran des décors
+## Restauration du moteur graphique et correctifs de ressources
 
 | Nom | Description | Fichier source | Exemple d'appel |
 |---|---|---|---|
-| Plein écran obligatoire | Applique automatiquement `adaptive_fullscreen` aux fonds/CG narratifs affichés par `scene` ou `show`, même sans clause `at`, avant leurs effets spécifiques. Sprites et GUI exclus. | `game/script.rpy` | `scene bg_chambre_iris at adaptive_fullscreen` |
-| Focus sans débordement | Centre de transformation commun ; décalages bornés à la surface couverte au zoom courant, marge de filtrage d'un pixel ; rotations sans padding artificiel. | `game/script.rpy`, `game/motion_design/dialogue_direction.rpy` | `$ cam_move(fx=.15, fy=.5, z=1.35)` |
+| Cadrage et autofocus historiques | Restauration à l'identique du moteur précédant les trois interventions graphiques récentes : transformations cover, autofocus, directeur, effets de caméra et menu de choix. | `game/script.rpy`, `game/motion_design/dialogue_direction.rpy`, `game/motion_design/scene_visuals.rpy`, `game/motion_design/kd_scene_polish.rpy`, `game/kd_staging.rpy`, `game/screens.rpy` | `scene bg_chambre_iris at adaptive_fullscreen` |
+| Ressources DLC | Déclarations uniques du laboratoire, de la cavité et des CG 054–077 dans le pack ; quatre décors historiques restaurés. | `game/dlc/doppelganger_routes/pack.rpy`, `game/visuals/scene_backgrounds.rpy` | `scene bg_laboratoire at adaptive_fullscreen` |
 
-Le mode cover conserve le ratio des images ; aucune rotation fictive à 0 degré ne doit introduire de rembourrage transparent. Les effets de décor avec déplacement ou rotation doivent garder une marge de zoom suffisante. Les fonds Python via `bg_show` et `bg_set_blur` suivent la même politique. Les images de taille volontairement limitée (portraits, cartes, UI, mini-jeux) ne sont pas étirées.
-
-
-## Correctif du cadrage et des ressources déplacées
-
-| Nom | Description | Fichier source | Exemple d'appel |
-|---|---|---|---|
-| Caméra à fenêtre bornée | Recadre la couche narrative dans un rectangle intégralement contenu dans la surface écran, puis la remet à la résolution de jeu. Aucun déplacement de couche ni ancrage zoomé. Autofocus et directeur partagent ce calcul. | `game/script.rpy`, `game/motion_design/dialogue_direction.rpy` | `$ cam_move(fx=.85, fy=.5, z=1.35)` |
-| Centre réel du locuteur | Utilise les limites de l'image du sprite sur sa couche, avec repli sur la position de groupe ; respecte les tags distincts noam et dg_noam. | `game/script.rpy` | `$ cinematic_focus("dg_noam")` |
-
-Le pack DLC est l'unique propriétaire des déclarations du laboratoire, de la cavité et des CG 054–077. Les déclarations obsolètes du jeu de base sont retirées. Les quatre textures historiques supprimées de `images/background/scene/` sont restaurées à l'identique.
+Le moteur et les scripts de mise en scène concernés sont restaurés depuis le commit `7d5bf62a1316f12ffebbfa003eeda11c2ca32f16`. Le recadrage par crop des couches, le hook config.show et le fond de secours supplémentaire ont été retirés. Les autres évolutions (roadmap, archives, fins, outils) ne sont pas annulées. Les défauts de cadrage antérieurs à cette version restent à reproduire dans Ren'Py avant toute nouvelle intervention. Les sauvegardes réalisées pendant les essais de caméra peuvent conserver d'anciens transforms : vérifier d'abord une nouvelle partie ou une sauvegarde antérieure à ces essais. Lint et validation visuelle requis.

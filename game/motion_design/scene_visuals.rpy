@@ -139,8 +139,7 @@ init python:
 
     def shake(intensity=10, duration=0.30, layers=("bgcam", "master")):
         """Secousse de caméra amortie sur les layers du jeu."""
-        overscan = 1.0 + 2.0 * max(abs(intensity)/float(config.screen_width), abs(intensity)/float(config.screen_height))
-        tr = Transform(xalign=.5, yalign=.5, zoom=overscan, function=_partial(_shake_func, intensity=intensity, duration=duration))
+        tr = Transform(function=_partial(_shake_func, intensity=intensity, duration=duration))
         for ly in layers:
             renpy.show_layer_at([tr], layer=ly)
         # Nettoyage : réapplique la caméra courante après la secousse
@@ -339,9 +338,6 @@ transform slow_zoom_creep:
 
 transform unease_drift:
     subpixel True
-    xalign .5
-    yalign .5
-    zoom 1.02
     xoffset 0 yoffset 0
     block:
         linear 3.0 xoffset 4 yoffset -3
@@ -407,8 +403,6 @@ transform push_in_fast:
 
 transform lean_left:
     subpixel True
-    xalign .5
-    yalign .5
     linear 6.0 xoffset -18 zoom 1.06
 
 transform horror_push:
@@ -443,11 +437,10 @@ transform haunted_background:
 transform shuttle_background:
     subpixel True
     xalign 0.5 yalign 0.5
-    rotate_pad False
-    zoom 1.05
+    zoom 1.04
     block:
         ease 4.5 xoffset -12 yoffset -14 rotate -0.35 zoom 1.075
-        ease 4.5 xoffset 12 yoffset 14 rotate 0.35 zoom 1.05
+        ease 4.5 xoffset 12 yoffset 14 rotate 0.35 zoom 1.04
         repeat
 
 
@@ -475,10 +468,9 @@ init python:
 
 
 # --- kd_black_underlay ---
-# A real opaque layer independent of all narrative camera transforms.
-init python:
-    def kd_ensure_opaque_backdrop():
-        if not renpy.showing("kd_opaque_backdrop", layer="kd_backdrop"):
-            renpy.show("kd_opaque_backdrop", what=Solid("#000000", xsize=config.screen_width, ysize=config.screen_height), layer="kd_backdrop", at_list=[Position(xpos=0, ypos=0, xanchor=0, yanchor=0)])
-    if kd_ensure_opaque_backdrop not in config.interact_callbacks:
-        config.interact_callbacks.append(kd_ensure_opaque_backdrop)
+# Fond opaque global : les déplacements, zooms et transitions ne doivent jamais
+# révéler une surface transparente ou un ancien décor derrière la scène.
+# config.underlay est dessiné sous le layer master et sous les autres couches ;
+# ne remplace pas les Keymap/configurations déjà présents.
+init -10 python:
+    config.underlay.insert(0, Solid("#000000"))
