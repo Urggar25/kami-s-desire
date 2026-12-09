@@ -2880,3 +2880,89 @@ translate english day3_before_objection_protocol_minigame_0f233da6:
     # think "Dans trois jours, on recommence. Je n'ai aucune envie de revoir leurs têtes autour de cette table."
     think "In three days, we do it again. I don't want to see any of those faces around that table."
 
+# TODO: Translation updated at 2026-12-09 14:22
+
+# game/scenario/3_canon.rpy:360
+translate english day3_collect_vote_argument_b12910a8:
+
+    # think "Je saisis ma tablette. J'ai promis de ne pas me décider avant d'avoir lu le texte. J'espère que les autres accepteront d'attendre aussi."
+    think "I grab my tablet. I promised I wouldn't make up my mind until I'd read the proposal. I hope the others are willing to wait, too."
+
+# game/scenario/3_canon.rpy:394
+translate english day3_collect_vote_argument_3bb1c51f:
+
+    # think "J'aimerais bien qu'on réussisse ce premier vote. Mais je ne veux pas voter pour une règle dont on ignore les conséquences."
+    think "I want this first vote to pass. But I don't want to vote for a rule when we don't know what it'll do."
+
+# game/scenario/3_canon.rpy:397
+translate english day3_collect_vote_argument_8f9869b8:
+
+    # think "Je m'habille et vérifie que ma tablette est chargée."
+    think "I get dressed and check that my tablet's charged."
+
+# game/scenario/3_canon.rpy:398
+translate english day3_collect_vote_argument_e6c369d9:
+
+    # think "D'abord manger. Ensuite, il faudra voir ce que Kami a vraiment écrit."
+    think "Food first. Then I'll see what Kami actually wrote."
+
+# game/scenario/3_canon.rpy:1318
+translate english day3_collect_vote_argument_e70710fb:
+
+    # noam surpris "Tomas, compare avec le texte que tu as noté hier. Elle a ajouté ça, non ?"
+    noam surpris "Tomas, check it against what you wrote down yesterday. She added that part, didn't she?"
+
+# game/scenario/3_canon.rpy:1525
+translate english day3_before_objection_protocol_minigame_f11abc1b:
+
+    # elen inquiet "Je veux pouvoir acheter ce dont j'ai besoin. Mais si on supprime les bons, il faut au moins que tout le monde puisse payer de quoi manger."
+    elen inquiet "I want to be able to buy what I need. But if we get rid of the vouchers, everyone has to be able to afford food."
+
+# game/scenario/3_canon.rpy:1528
+translate english day3_before_objection_protocol_minigame_17213b86:
+
+    # lysa raison "Alors il faut une garantie sur les revenus dès le premier jour. Pas une promesse pour dans trois mois."
+    lysa raison "Then we need a guarantee on income from day one. Not a promise for three months from now."
+
+# game/scenario/3_canon.rpy:1529
+translate english day3_before_objection_protocol_minigame_cebab5d4:
+
+    # elen surpris "Oui ! C'est ça qu'il faut lui demander !"
+    elen surpris "Yes! That's what we should ask her!"
+
+# game/scenario/3_canon.rpy:1563
+translate english day3_before_objection_protocol_minigame_440067ec:
+
+    # elias colere "Hier, Ryn m'a parlé de ses pompes. Si le texte passe, je veux savoir si je pourrai lui envoyer des pièces directement."
+    elias colere "Ryn told me about his pumps yesterday. If this passes, I want to know if I can send him parts directly."
+
+# game/scenario/3_canon.rpy:1564
+translate english day3_before_objection_protocol_minigame_b4595e70:
+
+    # iris reflechit "Et si ton atelier doit les payer avant d'avoir reçu quoi que ce soit ?"
+    iris reflechit "What if your workshop has to pay for them before it's received anything?"
+
+# game/scenario/3_canon.rpy:1565
+translate english day3_before_objection_protocol_minigame_aff85fb5:
+
+    # elias inquiet "Bah... justement. Il faut qu'on sache comment ça va marcher."
+    elias inquiet "Well... exactly. We need to know how it's going to work."
+
+# game/scenario/3_canon.rpy:1567
+translate english day3_before_objection_protocol_minigame_69e189ac:
+
+    # sael reflechit "Et chez moi, tout le monde n'aura pas un contrat de travail dès demain. Que deviennent ceux qui ne peuvent pas travailler ?"
+    sael reflechit "And back home, not everyone's going to have a job contract tomorrow. What happens to people who can't work?"
+
+# game/scenario/3_canon.rpy:1569
+translate english day3_before_objection_protocol_minigame_becfc752:
+
+    # lysa raison "Il faut qu'on sache qui paie, quand, et comment on mange en attendant."
+    lysa raison "We need to know who pays, when, and how people eat in the meantime."
+
+# game/scenario/3_canon.rpy:1570
+translate english day3_before_objection_protocol_minigame_db4af6ed:
+
+    # elias inquiet "Oui. Ça, je peux pas vous répondre."
+    elias inquiet "Yeah. I can't answer that."
+

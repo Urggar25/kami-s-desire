@@ -2765,3 +2765,741 @@ translate english strings:
 
     old "RÉVEIL — JOUR 2"
     new "WAKE-UP — DAY 2"
+# TODO: Translation updated at 2026-12-09 14:22
+
+# game/scenario/2_canon.rpy:72
+translate english 06b50725:
+
+    # kami "Bonjour, mes petits représentants ! Rendez-vous à neuf heures à la cafétéria. L'urne a quelque chose pour vous."
+    kami "Morning, my little representatives! Cafeteria, nine sharp. The ballot box has something for you."
+
+# game/scenario/2_canon.rpy:74
+translate english 803d2039:
+
+    # kami "Vous pouvez encore espérer que ce soit votre proposition. Ou prier pour que ce ne soit pas la vôtre."
+    kami "You can still hope it's your proposal. Or pray it isn't."
+
+# game/scenario/2_canon.rpy:75
+translate english 02771422:
+
+    # kami "Allez, une heure pour vous préparer. Je n'attendrai personne."
+    kami "Come on, you've got an hour to get ready. I'm not waiting for anyone."
+
+# game/scenario/2_canon.rpy:90
+translate english fc29147b:
+
+    # think "Je récupère le dessin de Juliette et le pose contre l'horloge. Elle m'avait fait les bras beaucoup trop longs. J'avais essayé de lui expliquer les proportions, elle avait rajouté un troisième bras."
+    think "I pick up Juliette's drawing and prop it against the clock. She'd made my arms way too long. I tried explaining proportions to her, so she drew a third arm."
+
+# game/scenario/2_canon.rpy:91
+translate english e82f0531:
+
+    # think "Je le remets bien à plat. Si je le laisse près du lit, je risque encore de m'asseoir dessus."
+    think "I smooth it out. If I leave it by the bed, I'll sit on it again."
+
+# game/scenario/2_canon.rpy:92
+translate english 6a8899ae:
+
+    # think "Bon. J'ai une heure. Je vais déjà essayer de trouver quelque chose de chaud à boire."
+    think "Okay. I've got an hour. First, I need something hot to drink."
+
+# game/scenario/2_canon.rpy:135
+translate english a3adc729:
+
+    # tomas hesitation "Iris ? Tu peux regarder un truc ?"
+    tomas hesitation "Iris? Can you take a look at something?"
+
+# game/scenario/2_canon.rpy:136
+translate english f96637db:
+
+    # iris blase "Si c'est médical."
+    iris blase "If it's medical."
+
+# game/scenario/2_canon.rpy:137
+translate english 2e90a1f5:
+
+    # tomas inquiet "Non, c'est... l'emballage de la brioche."
+    tomas inquiet "No, it's... the brioche wrapper."
+
+# game/scenario/2_canon.rpy:138
+translate english 968e9924:
+
+    # iris blase "Tomas."
+    iris blase "Tomas."
+
+# game/scenario/2_canon.rpy:139
+translate english 8201e400:
+
+    # tomas raison "Il y a une flèche, mais quand je tire dans ce sens, ça se referme."
+    tomas raison "There's an arrow, but if I pull that way, it just closes up again."
+
+# game/scenario/2_canon.rpy:140
+translate english d1898f32:
+
+    # elen joie "Oh ! Donne ! Je connais ces trucs."
+    elen joie "Oh! Give it here! I know these things."
+
+# game/scenario/2_canon.rpy:142
+translate english 6683b3dd:
+
+    # "Elen tire sur un coin. Le sachet se déforme, mais ne s'ouvre pas."
+    "Elen tugs at a corner. The wrapper twists but doesn't open."
+
+# game/scenario/2_canon.rpy:143
+translate english e753423f:
+
+    # elen inquiet "Ah."
+    elen inquiet "Oh."
+
+# game/scenario/2_canon.rpy:144
+translate english bb3c070f:
+
+    # elias sourire "Fais voir. Faut tirer sur la soudure."
+    elias sourire "Lemme see. You have to pull at the seam."
+
+# game/scenario/2_canon.rpy:145
+translate english 0d472d09:
+
+    # elen desaccord "Non ! Attends, j'y suis presque."
+    elen desaccord "No! Wait, I've almost got it."
+
+# game/scenario/2_canon.rpy:146
+translate english 11baabd2:
+
+    # ryn fatigue "Vous pouvez pas le déchirer ?"
+    ryn fatigue "Can't you just tear it open?"
+
+# game/scenario/2_canon.rpy:147
+translate english 5279e5ae:
+
+    # tomas inquiet "Si, mais j'en ai déjà mis partout hier."
+    tomas inquiet "Yeah, but I got crumbs everywhere yesterday."
+
+# game/scenario/2_canon.rpy:148
+translate english 80347316:
+
+    # noam sourire "Tiens, prends ma brioche. J'ai pas encore touché."
+    noam sourire "Here, take mine. I haven't touched it."
+
+# game/scenario/2_canon.rpy:149
+translate english 4bf47a7f:
+
+    # tomas surpris "Oh. Merci !"
+    tomas surpris "Oh. Thanks!"
+
+# game/scenario/2_canon.rpy:150
+translate english c73e3404:
+
+    # elen desaccord "Non, non, laissez-moi finir !"
+    elen desaccord "No, no, let me finish!"
+
+# game/scenario/2_canon.rpy:154
+translate english 6287c92f:
+
+    # "Le sachet cède. La brioche atterrit sur le plateau de Sael."
+    "The wrapper gives. The brioche lands on Sael's tray."
+
+# game/scenario/2_canon.rpy:157
+translate english 6f83c0bd:
+
+    # elen peur "Pardon !"
+    elen peur "Sorry!"
+
+# game/scenario/2_canon.rpy:158
+translate english 2832f050:
+
+    # sael neutre "Tu peux la reprendre."
+    sael neutre "You can take it back."
+
+# game/scenario/2_canon.rpy:159
+translate english b6ac2147:
+
+    # elen inquiet "Mais elle a touché ta purée..."
+    elen inquiet "But it touched your mash..."
+
+# game/scenario/2_canon.rpy:160
+translate english 5528decf:
+
+    # sael sourire "Ça ne me dérange pas."
+    sael sourire "I don't mind."
+
+# game/scenario/2_canon.rpy:161
+translate english ba73cce8:
+
+    # tomas hesitation "En fait, je préfère garder celle de Noam."
+    tomas hesitation "Actually, I think I'll stick with Noam's."
+
+# game/scenario/2_canon.rpy:162
+translate english 48a60101:
+
+    # iris fatigue "Donnez-la-moi, cette brioche."
+    iris fatigue "Just give me the damn brioche."
+
+# game/scenario/2_canon.rpy:163
+translate english 02be69db:
+
+    # noam sourire "Je pensais pas qu'il fallait être cinq pour prendre le petit-déjeuner."
+    noam sourire "Didn't know it took five people to eat breakfast."
+
+# game/scenario/2_canon.rpy:182
+translate english f6b5ecb3:
+
+    # mara neutre "Pourquoi il y a de la brioche dans la purée ?"
+    mara neutre "Why is there brioche in the mashed potatoes?"
+
+# game/scenario/2_canon.rpy:183
+translate english 8acf1c3c:
+
+    # lysa blase "J'arrive. Demande à Elen."
+    lysa blase "I just got here. Ask Elen."
+
+# game/scenario/2_canon.rpy:184
+translate english 5f7969f4:
+
+    # elen inquiet "C'est réglé !"
+    elen inquiet "It's sorted!"
+
+# game/scenario/2_canon.rpy:185
+translate english 5d4442d0:
+
+    # kael fatigue "Quelqu'un a vu Julian ?"
+    kael fatigue "Anyone seen Julian?"
+
+# game/scenario/2_canon.rpy:187
+translate english a2955c27:
+
+    # nyra raison "Il manque que lui. On ne va pas attendre à sa place. Mangez."
+    nyra raison "He's the only one missing. We're not waiting for him. Eat."
+
+# game/scenario/2_canon.rpy:188
+translate english 00fe7a47:
+
+    # think "Tomas me tend la moitié de sa brioche. Je la prends juste avant que les écrans s'allument."
+    think "Tomas offers me half his brioche. I take it just before the screens light up."
+
+# game/scenario/2_canon.rpy:233
+translate english eaccf06a:
+
+    # nyra raison "Tomas, note le texte mot pour mot. Je veux pouvoir le comparer à celui qu'elle nous fera voter."
+    nyra raison "Tomas, write it down word for word. I want to compare it to what she actually puts to a vote."
+
+# game/scenario/2_canon.rpy:252
+translate english c5c46994:
+
+    # kami "Et n'oubliez pas : un seul vote contre suffit à tout envoyer à la poubelle. Les abstentions, elles, ne bloquent rien."
+    kami "And remember: one no vote and the whole thing goes in the trash. Abstentions don't block anything."
+
+# game/scenario/2_canon.rpy:259
+translate english cf461367:
+
+    # nyra raison "Et si votre reformulation change le sens du texte ?"
+    nyra raison "And what if your new wording changes what it means?"
+
+# game/scenario/2_canon.rpy:262
+translate english 80acda69:
+
+    # kami "Dans ce cas, ma chère, je vous conseille de bien lire avant de voter."
+    kami "Then, my dear, I'd read it carefully before voting."
+
+# game/scenario/2_canon.rpy:290
+translate english 5b95a812:
+
+    # elen joie "Mais... on pourrait enfin acheter des fraises ! Des vraies fraises !"
+    elen joie "But... we could finally buy strawberries! Real strawberries!"
+
+# game/scenario/2_canon.rpy:291
+translate english f73d8728:
+
+    # iris blase "Si c'est autorisé, oui."
+    iris blase "If they're allowed, sure."
+
+# game/scenario/2_canon.rpy:292
+translate english 9e72b36f:
+
+    # elen content "Je vais demander à Goumi s'il y en a déjà ici."
+    elen content "I'll ask Goumi if we already have some here."
+
+# game/scenario/2_canon.rpy:293
+translate english 65e54370:
+
+    # sael reflechit "Attends de savoir ce que ça veut dire, ce texte."
+    sael reflechit "Wait until we know what the proposal actually means."
+
+# game/scenario/2_canon.rpy:294
+translate english d6f902a6:
+
+    # "Elen a déjà quitté sa chaise. Elias revient du comptoir avec une tasse fumante."
+    "Elen's already out of her seat. Elias comes back from the counter with a steaming cup."
+
+# game/scenario/2_canon.rpy:300
+translate english 6274c46f:
+
+    # noam sourire "Non, rien."
+    noam sourire "No, nothing."
+
+# game/scenario/2_canon.rpy:302
+translate english 509cab5d:
+
+    # ryn colere "On nous a même pas dit ce qu'on pourra échanger. Chez moi, ça fait des mois qu'on attend du matériel pour les pompes."
+    ryn colere "They haven't even told us what we'll be allowed to trade. Back home, we've been waiting months for pump parts."
+
+# game/scenario/2_canon.rpy:303
+translate english e392f871:
+
+    # nyra raison "Quelles pièces ?"
+    nyra raison "Which parts?"
+
+# game/scenario/2_canon.rpy:304
+translate english 6aa0f264:
+
+    # ryn reflechit "Des joints. Des roulements. J'en sais rien, moi, je les répare pas !"
+    ryn reflechit "Seals. Bearings. How should I know? I'm not the one fixing them!"
+
+# game/scenario/2_canon.rpy:306
+translate english 235e077b:
+
+    # ryn surpris "T'en as ?"
+    ryn surpris "You got some?"
+
+# game/scenario/2_canon.rpy:307
+translate english a3fac780:
+
+    # elias raison "Pas ici, mais je peux te dire où en trouver. Enfin, ça dépend des modèles."
+    elias raison "Not here, but I can tell you where to get them. Well, depends on the models."
+
+# game/scenario/2_canon.rpy:308
+translate english b7979885:
+
+    # nyra raison "Vous deux, notez ce qu'il faut. On demandera demain si c'est couvert par le texte."
+    nyra raison "Both of you, make a list. Tomorrow we'll ask if the proposal covers it."
+
+# game/scenario/2_canon.rpy:309
+translate english 9a77f348:
+
+    # ryn neutre "Et si ça ne l'est pas ?"
+    ryn neutre "And if it doesn't?"
+
+# game/scenario/2_canon.rpy:310
+translate english a6b1fa9c:
+
+    # nyra neutre "Alors on ne leur promet rien."
+    nyra neutre "Then we don't promise them anything."
+
+# game/scenario/2_canon.rpy:311
+translate english 3867ecc4:
+
+    # noam reflexion "Tomas, tu peux m'envoyer une copie aussi ? Je veux garder la formulation exacte."
+    noam reflexion "Tomas, can you send me a copy too? I want the exact wording."
+
+# game/scenario/2_canon.rpy:312
+translate english df036649:
+
+    # tomas raison "Oui. Je vous l'envoie à tous."
+    tomas raison "Sure. I'll send it to everyone."
+
+# game/scenario/2_canon.rpy:315
+translate english 292716dd:
+
+    # "Elen revient avec un bol vide. Goumi lui a donné la procédure pour obtenir des fraises, mais pas les fraises."
+    "Elen comes back with an empty bowl. Goumi gave her the procedure for getting strawberries. No strawberries."
+
+# game/scenario/2_canon.rpy:341
+translate english f653ad6d:
+
+    # julian taquin "J'avais de bonnes raisons de m'y intéresser."
+    julian taquin "I had good reason to be interested."
+
+# game/scenario/2_canon.rpy:344
+translate english 0fbbfa56:
+
+    # julian panne "Elias, laisse-moi finir !"
+    julian panne "Elias, let me finish!"
+
+# game/scenario/2_canon.rpy:345
+translate english fb42cb1c:
+
+    # noam taquin "T'as surtout raté le moment où elle nous a dit qu'elle pouvait réécrire le texte."
+    noam taquin "You missed the bit where she said she could rewrite the proposal."
+
+# game/scenario/2_canon.rpy:346
+translate english 66ffbcb5:
+
+    # julian surpris "Elle a dit ça ?"
+    julian surpris "She said that?"
+
+# game/scenario/2_canon.rpy:347
+translate english 28e72869:
+
+    # noam raison "Demande à Tomas."
+    noam raison "Ask Tomas."
+
+# game/scenario/2_canon.rpy:396
+translate english 41a05932:
+
+    # noam surpris "Et les passages fermés, ça a changé quoi pour vous ?"
+    noam surpris "What changed for you when they closed the crossings?"
+
+# game/scenario/2_canon.rpy:429
+translate english da1237fc:
+
+    # iris fatigue "Je vais réchauffer mon repas."
+    iris fatigue "I'm going to heat up my food."
+
+# game/scenario/2_canon.rpy:433
+translate english 302ddcf6:
+
+    # "Elen demande à Sael si elle pourra lui montrer des photos du village un jour. Ryn vide sa tasse, pose son plateau et quitte la table sans un mot."
+    "Elen asks Sael if she can show her some pictures of the village sometime. Ryn drains his cup, sets down his tray, and leaves without a word."
+
+# game/scenario/2_canon.rpy:434
+translate english d852dba2:
+
+    # "Sael suit son départ des yeux. Elle ne le rappelle pas."
+    "Sael watches him go. She doesn't call him back."
+
+# game/scenario/2_canon.rpy:441
+translate english fb8b0b5d:
+
+    # think "Je termine mon repas. Personne n’a repris la place de Ryn."
+    think "I finish eating. No one's taken Ryn's seat."
+
+# game/scenario/2_canon.rpy:447
+translate english 18a50558:
+
+    # think "Je quitte la cafétéria. Je vais garder les arguments dans mon dossier de vote. Je pourrai aussi y noter mes propres hypothèses sur les positions des autres, sans prétendre savoir ce qu'ils voteront."
+    think "I leave the cafeteria. I'll keep the arguments in my voting dossier. I can make a note of where I think everyone stands without pretending I know how they'll vote."
+
+# game/scenario/2_canon.rpy:466
+translate english 570da175:
+
+    # think "Kael connaît les installations orbitales mieux que moi. Je vais essayer de le trouver en salle d'observation."
+    think "Kael knows the orbital facilities better than I do. I'll see if I can find him in the observation room."
+
+# game/scenario/2_canon.rpy:467
+translate english 21dccd85:
+
+    # think "Je peux aussi passer par les dortoirs, la cafétéria ou le couloir de l'infirmerie si je veux écouter les autres avant de le rejoindre."
+    think "I could also swing by the dorms, the cafeteria, or the infirmary hallway if I want to hear what the others think first."
+
+# game/scenario/2_canon.rpy:503
+translate english 3736ebc8:
+
+    # mara mefiant "Je suis pas sûre qu'elle nous aurait donné une urne si ça pouvait vraiment lui poser problème."
+    mara mefiant "I'm not sure she'd have given us a ballot box if it could actually cause her problems."
+
+# game/scenario/2_canon.rpy:505
+translate english ccfb1f18:
+
+    # sael mefiant "Je me pose la même question. Mais je vais quand même voter."
+    sael mefiant "I've been wondering the same thing. I'm still going to vote."
+
+# game/scenario/2_canon.rpy:605
+translate english 7bfe41d4:
+
+    # noam taquin "Mais elles vont être pourries quand tu les auras !"
+    noam taquin "They'll be rotten by the time you get them!"
+
+# game/scenario/2_canon.rpy:616
+translate english 9210c29b:
+
+    # noam sourire "Fais voir. Au moins, je peux t'aider à remplir la case de la quantité."
+    noam sourire "Let's see. I can at least help you fill in the quantity."
+
+# game/scenario/2_canon.rpy:706
+translate english e99de986:
+
+    # kael calme "J'en sais rien. Pour les pièces, actuellement, on fait une demande. On reçoit un bon et on attend la prochaine livraison autorisée."
+    kael calme "I don't know. Right now, if we need parts, we put in a request. We get a voucher and wait for the next authorized delivery."
+
+# game/scenario/2_canon.rpy:707
+translate english 9f798838:
+
+    # kael reflechit "Si on peut enfin commander directement, ça nous aidera. Mais si ça multiplie les rotations et les équipages sans changer les règles de sanction, on augmente aussi le nombre de gens exposés."
+    kael reflechit "Being able to order directly would help. But more trips and more crews, with the same rules on penalties? That puts more people at risk."
+
+# game/scenario/2_canon.rpy:708
+translate english 966a2245:
+
+    # noam surpris "Exposés à quoi ?"
+    noam surpris "At risk of what?"
+
+# game/scenario/2_canon.rpy:749
+translate english 8c74143f:
+
+    # think "J'ajoute ces deux points au dossier. Kael n'a pas dit qu'il voterait contre. Je ferais mieux de ne pas confondre son inquiétude avec une intention de vote."
+    think "I add both points to the dossier. Kael didn't say he was voting no. I shouldn't take a concern for a decision."
+
+# game/scenario/2_canon.rpy:841
+translate english 353c8cde:
+
+    # think "Le gymnase sent le métal et la sueur. Elias compte les répétitions d'Iris, qui a l'air de ne plus du tout l'écouter."
+    think "The gym smells like metal and sweat. Elias is counting Iris's reps. She doesn't look like she's listening anymore."
+
+# game/scenario/2_canon.rpy:907
+translate english ecae9edc:
+
+    # iris raison "Attends, tes poignets. Mets-les comme ça. Non, un peu plus droit."
+    iris raison "Wait. Your wrists. Like this. No, a little straighter."
+
+# game/scenario/2_canon.rpy:908
+translate english cf367773:
+
+    # noam inquiet "Ah... c'est mieux."
+    noam inquiet "Oh... that's better."
+
+# game/scenario/2_canon.rpy:909
+translate english df559f6c:
+
+    # iris raison "Et si t'as mal, tu le dis. Pas besoin de nous prouver quoi que ce soit."
+    iris raison "And if it hurts, say so. You've got nothing to prove."
+
+# game/scenario/2_canon.rpy:977
+translate english c49d4df7:
+
+    # think "Je remercie Elias avant de partir. Iris a déjà recommencé une série."
+    think "I thank Elias on my way out. Iris has already started another set."
+
+# game/scenario/2_canon.rpy:981
+translate english a1def9cf:
+
+    # think "Je commence à avoir faim. Je vais rejoindre les autres à la cafétéria."
+    think "I'm getting hungry. I'll meet the others in the cafeteria."
+
+# game/scenario/2_canon.rpy:999
+translate english 69402e3f:
+
+    # lysa neutre "Tu vas manger ?"
+    lysa neutre "Going to eat?"
+
+# game/scenario/2_canon.rpy:1000
+translate english 2090d965:
+
+    # noam sourire "Ouais. Je sors du gymnase."
+    noam sourire "Yeah. Just got out of the gym."
+
+# game/scenario/2_canon.rpy:1001
+translate english 2a1ac771:
+
+    # lysa reflexion "Avec Iris ?"
+    lysa reflexion "With Iris?"
+
+# game/scenario/2_canon.rpy:1002
+translate english bf368583:
+
+    # noam surpris "Et Elias. Pourquoi ?"
+    noam surpris "And Elias. Why?"
+
+# game/scenario/2_canon.rpy:1003
+translate english f66f9bae:
+
+    # lysa blase "Elle m'a proposé d'y aller aussi. Enfin, elle m'a dit que si je continuais à rester assise, j'allais finir par lui créer du travail."
+    lysa blase "She told me to go too. Well, she said if I kept sitting around I'd end up making more work for her."
+
+# game/scenario/2_canon.rpy:1004
+translate english 0cccb62d:
+
+    # noam sourire "Ça ressemble bien à Iris."
+    noam sourire "Sounds like Iris."
+
+# game/scenario/2_canon.rpy:1005
+translate english 626c43fc:
+
+    # lysa neutre "Je vais peut-être y aller demain. Mais lui répète pas ça."
+    lysa neutre "Might go tomorrow. Don't tell her I said that."
+
+# game/scenario/2_canon.rpy:1006
+translate english ecfc2ede_1:
+
+    # noam sourire "Promis."
+    noam sourire "I won't."
+
+# game/scenario/2_canon.rpy:1007
+translate english 3e8bcfec:
+
+    # lysa taquin "Et si elle demande, c'était mon idée."
+    lysa taquin "And if she asks, it was my idea."
+
+# game/scenario/2_canon.rpy:1029
+translate english a2d420e1:
+
+    # think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Il reste une place à côté de Tomas."
+    think "I find Kael, Tomas, Elen, and Nyra at a table. There's a seat next to Tomas."
+
+# game/scenario/2_canon.rpy:1030
+translate english 832c399d:
+
+    # nyra neutre "Assieds-toi. Elen veut savoir comment on fait la cuisine sur Orbite."
+    nyra neutre "Sit down. Elen wants to know how we cook in Orbite."
+
+# game/scenario/2_canon.rpy:1031
+translate english 2242d40c:
+
+    # elen surpris "Vous mangez en flottant ?! Ça veut dire que vos soupes font des petites bulles ?"
+    elen surpris "You eat floating around?! Does your soup turn into little bubbles?"
+
+# game/scenario/2_canon.rpy:1033
+translate english ddbecc46:
+
+    # kael sourire "On a une gravité artificielle. Mais il y a des zones où on fixe tout, même les plateaux."
+    kael sourire "We have artificial gravity. But there are places where you strap everything down, even the trays."
+
+# game/scenario/2_canon.rpy:1034
+translate english 6bd3f2a3:
+
+    # elen content "Vous avez déjà perdu un repas ?"
+    elen content "Have you ever lost a meal?"
+
+# game/scenario/2_canon.rpy:1035
+translate english e8ef5e36:
+
+    # kael calme "Une fois, j'ai ouvert un placard sans vérifier son contenu. J'ai passé la fin de ma pause à récupérer des sachets de thé."
+    kael calme "I opened a cabinet once without checking what was inside. Spent the rest of my break picking up tea bags."
+
+# game/scenario/2_canon.rpy:1036
+translate english 93a439b6:
+
+    # tomas surpris "Ils étaient vraiment partout ?"
+    tomas surpris "They were really everywhere?"
+
+# game/scenario/2_canon.rpy:1037
+translate english 6ec20d66:
+
+    # kael sourire "Il y en avait jusque dans les grilles de ventilation."
+    kael sourire "Even in the vents."
+
+# game/scenario/2_canon.rpy:1038
+translate english 575ff06f:
+
+    # nyra sourire "J'ai déjà vu un technicien retrouver un sachet dans sa combinaison deux jours plus tard."
+    nyra sourire "I saw a tech find one in his suit two days later."
+
+# game/scenario/2_canon.rpy:1039
+translate english 7cbfb8bf:
+
+    # kael reflechit "Ça devait pas être agréable."
+    kael reflechit "That can't have been fun."
+
+# game/scenario/2_canon.rpy:1040
+translate english de85c7ae:
+
+    # elen joie "Vous avez tous des histoires comme ça ?"
+    elen joie "Do you all have stories like that?"
+
+# game/scenario/2_canon.rpy:1041
+translate english b51162b9:
+
+    # nyra neutre "Pas tous. Et pas forcément les mêmes."
+    nyra neutre "Not all of us. And not always the same ones."
+
+# game/scenario/2_canon.rpy:1042
+translate english c0d9e069:
+
+    # noam sourire "Je suis désolé, Kael, mais à ta place j'aurais laissé les sachets dans les grilles."
+    noam sourire "Sorry, Kael, but I'd have left them in the vents."
+
+# game/scenario/2_canon.rpy:1043
+translate english 6fa67dfd:
+
+    # kael calme "Et moi, à ta place, je te les aurais fait retirer un par un."
+    kael calme "And I'd have made you take them out one by one."
+
+# game/scenario/2_canon.rpy:1044
+translate english 2fa15bcd:
+
+    # tomas hesitation "Il y avait quoi comme thé ?"
+    tomas hesitation "What kind of tea was it?"
+
+# game/scenario/2_canon.rpy:1046
+translate english 20004f01:
+
+    # kael sourire "Je ne m'en souviens pas, Tomas."
+    kael sourire "I don't remember, Tomas."
+
+# game/scenario/2_canon.rpy:1047
+translate english 289918f2:
+
+    # elen joie "Moi j'ai une idée. Si on trouve du thé ici, on fait goûter Kael les yeux fermés."
+    elen joie "I have an idea. If we find tea here, let's see if Kael can guess what kind it is with his eyes closed."
+
+# game/scenario/2_canon.rpy:1048
+translate english ccfc3a62:
+
+    # nyra raison "Non. On finit de manger avant de lancer une autre expérience."
+    nyra raison "No. Let's finish dinner before we start another experiment."
+
+# game/scenario/2_canon.rpy:1049
+translate english c244b7be:
+
+    # "Elen garde l'idée pour plus tard. Kael me passe le pain sans interrompre Tomas, qui a encore des questions sur les plateaux."
+    "Elen saves the idea for later. Kael passes me the bread without interrupting Tomas, who still has questions about the trays."
+
+# game/scenario/2_canon.rpy:1050
+translate english 5b4464d2:
+
+    # think "Je reste avec eux jusqu'à la fin du repas. Je suis content de voir Kael rire un peu."
+    think "I stay with them until the end of dinner. It's good to see Kael laugh a little."
+
+# game/scenario/2_canon.rpy:1074
+translate english 434ee1c0:
+
+    # think "Je rentre dans ma chambre et prends une douche. Ça faisait un moment que j'avais envie de rester seul."
+    think "I go back to my room and take a shower. I've wanted a bit of time alone for a while."
+
+# game/scenario/2_canon.rpy:1080
+translate english 2771713b:
+
+    # think "Sous la douche, je repense à Kael. J'aurais aimé lui demander comment il allait, au lieu de lui poser toutes ces questions sur la cloison."
+    think "In the shower, I think about Kael again. I wish I'd asked how he was doing instead of asking all those questions about the bulkhead."
+
+# game/scenario/2_canon.rpy:1086
+translate english 395fbaae:
+
+    # think "Je m'assieds sur le lit avec ma tablette. Demain, je vais devoir prendre position, et pour l'instant, je ne suis même pas certain de ce que je défendrais."
+    think "I sit down on the bed with my tablet. Tomorrow I have to take a position, and I don't even know what I'd argue for yet."
+
+# game/scenario/2_canon.rpy:1094
+translate english 748a587f:
+
+    # think "Si Kami reformule la proposition, je lui demanderai ce qui change concrètement pour les gens. Tant que je n'aurai pas cette réponse, je ne promets mon vote à personne."
+    think "If Kami changes the wording, I'll ask her what that actually changes for people. Until she answers, I'm not promising my vote to anyone."
+
+# game/scenario/2_canon.rpy:1096
+translate english 5d41704b:
+
+    # think "Je règle l'alarme, puis je regarde le dessin de Juliette. Il me reste un peu de temps avant demain. Autant essayer de dormir."
+    think "I set the alarm, then look at Juliette's drawing. I've got a little time before tomorrow. Might as well try to sleep."
+
+translate english strings:
+
+    # game/scenario/2_canon.rpy:468
+    old "Consulter le dossier de vote"
+    new "Review the voting dossier"
+
+    # game/scenario/2_canon.rpy:468
+    old "Partir à la rencontre des autres"
+    new "Go find the others"
+
+    # game/scenario/2_canon.rpy:1088
+    old "Relire mes arguments avant de dormir"
+    new "Review my arguments before bed"
+
+    # game/scenario/2_canon.rpy:1088
+    old "Mettre la tablette de côté"
+    new "Put the tablet away"
+
+    # game/scenario/2_canon.rpy:1372
+    old "Arguments disponibles"
+    new "Available Arguments"
+
+    # game/scenario/2_canon.rpy:1373
+    old "Retrouvés durant cette partie : [len(j2_vote_discovered_this_run)] / 5"
+    new "Found this playthrough: [len(j2_vote_discovered_this_run)] / 5"
+
+    # game/scenario/2_canon.rpy:1388
+    old "Déjà débloqué"
+    new "Previously Unlocked"
+
+    # game/scenario/2_canon.rpy:1420
+    old "Glisse les portraits. Ce sont tes hypothèses."
+    new "Drag the portraits to mark your guesses."
+
