@@ -40,6 +40,7 @@ label _2_CANON:
     $ current_day = 2
     $ noam_has_juliette_drawing = True
     $ j2_vote_discovered_this_run = []
+    $ j2_mara_aggression_seen = False
     $ current_period = "Matin"
     $ cafeteria_food_level = "high"
 
@@ -287,33 +288,37 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("elen", "iris", duration=.40)
-    elen joie "Mais... on pourrait enfin acheter des fraises ! Des vraies fraises !"
-    iris blase "Si c'est autorisé, oui."
-    elen content "Je vais demander à Goumi s'il y en a déjà ici."
-    sael reflechit "Attends de savoir ce que ça veut dire, ce texte."
-    "Elen a déjà quitté sa chaise. Elias revient du comptoir avec une tasse fumante."
+    elen joie "Mais alors, on pourrait acheter des fraises chez nous ! Vous savez qu'il y en a dans la liste de Goumi ? J'ai regardé hier soir, ils ont même des framboises. Attendez, je vais lui demander !"
+    iris blase "Prends au moins le temps de finir ton petit-déjeuner. Il va pas partir avec les fraises pendant que tu manges."
+    "Elen emporte son bol vide jusqu'au comptoir. Elias en revient avec une tasse fumante."
     $ kd_direct.two_shot("noam", "elias", duration=.40)
-    noam surpris "Attends. C'est ton troisième ?"
-    elias sourire "Ouais. Pourquoi ?"
-    noam "On est même pas à midi."
-    elias reflechit "Et ?"
-    noam sourire "Non, rien."
+    noam surpris "C'est ton troisième café depuis que je suis arrivé. T'en as bu aussi avant que je descende ?"
+    elias sourire "Un seul. Enfin, j'en avais pris un autre mais j'ai renversé la moitié en essayant d'ouvrir la porte de ma chambre. Celui-là compte pas vraiment."
+    iris fatigue "Arrête-toi là, Elias. Si tu commences à avoir des palpitations cet après-midi, je te laisse te débrouiller."
+    "Elias éloigne un peu sa tasse d'Iris et la garde entre ses mains."
     $ kd_direct.two_shot("ryn", "nyra", duration=.40)
-    ryn colere "On nous a même pas dit ce qu'on pourra échanger. Chez moi, ça fait des mois qu'on attend du matériel pour les pompes."
-    nyra raison "Quelles pièces ?"
-    ryn reflechit "Des joints. Des roulements. J'en sais rien, moi, je les répare pas !"
-    elias sourire "Ah, pour les pompes j'ai peut-être une solution !"
-    ryn surpris "T'en as ?"
-    elias raison "Pas ici, mais je peux te dire où en trouver. Enfin, ça dépend des modèles."
-    nyra raison "Vous deux, notez ce qu'il faut. On demandera demain si c'est couvert par le texte."
-    ryn neutre "Et si ça ne l'est pas ?"
-    nyra neutre "Alors on ne leur promet rien."
-    noam reflexion "Tomas, tu peux m'envoyer une copie aussi ? Je veux garder la formulation exacte."
-    tomas raison "Oui. Je vous l'envoie à tous."
+    ryn colere "J'en ai rien à foutre des framboises, moi. Chez moi, ça fait des mois qu'on attend du matériel pour les pompes. Si on doit encore remplir les mêmes demandes après le vote, je vois pas ce que ça nous apportera."
+    nyra raison "Quelles pièces vous manquent ? On pourrait demander demain si l'amendement couvre aussi le matériel."
+    ryn reflechit "Des joints, des roulements... J'ai pas les références sur moi, je les répare pas."
+    elias raison "Ça dépend des modèles, mais je connais des ateliers qui en fabriquent. Si tu retrouves les références, montre-les-moi, je pourrai te dire si on en a chez nous."
+    nyra raison "Notez ça. Et Tomas, garde-nous la formulation exacte de la proposition, qu'on puisse la comparer à celle de demain."
+    tomas raison "Je vous envoie une copie à tous. Ce sera plus simple que de se passer les tablettes."
     $ kd_direct.shot("wide", duration=.45, hold=0)
     $ kd_direct.end()
-    "Elen revient avec un bol vide. Goumi lui a donné la procédure pour obtenir des fraises, mais pas les fraises."
-    pause 0.5
+    "Elen revient du comptoir en tenant un bol à deux mains. Il est plein de fraises."
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("medium", "elen", duration=.40, hold=2)
+    elen joie "ILS EN AVAIENT VRAIMENT ! Et j'ai même pas eu besoin de donner mon nom ! J'ai commencé à expliquer à Goumi pourquoi j'en voulais et il m'a juste demandé quelle quantité je souhaitais."
+    elen content "Je savais pas quoi lui dire, alors j'ai demandé un bol. Regardez la taille de celle-là !"
+    "Elle en choisit une, retire la queue et la mange avant de s'asseoir."
+    elen joie "Mmh ! Oh là là... Chez moi, ma mère en demande pour mon anniversaire. Des fois on en a, des fois non. Et quand on en a, j'essaie de les faire durer tout le goûter."
+    tomas raison "Elles sont vraiment belles. Tu as vu s'il y avait d'autres fruits au comptoir ? J'ai pas encore consulté toute la liste."
+    elen content "Il faut que tu regardes ! Tiens, goûte celle-ci. Elle est un peu abîmée en dessous mais je viens de vérifier, elle est bonne."
+    "Tomas accepte la fraise. Elen trie le reste pour répartir les plus mûres entre les personnes à côté d'elle."
+    lysa blase "Tu sais que t'as le droit de les garder pour toi ? T'es pas obligée de nous distribuer ton bol."
+    elen joie "Mais je peux en redemander ! C'est ça qui est génial !"
+    "Elle garde le bol près d'elle et se remet à manger, les jambes agitées sous la table."
+    $ kd_direct.end()
 
     play sound sfx_door
     "La porte s'ouvre brusquement. Julian entre sans attendre la fin de la discussion."
@@ -383,8 +388,22 @@ label _2_CAFETERIA_POST_ANNONCE:
 
 
     "Julian se sert un verre d'eau pendant que les conversations reprennent, beaucoup moins sérieusement qu'avant."
+    "Tomas pose ses couverts sur son plateau et commence à se lever. Sael baisse les yeux vers son assiette."
+    $ kd_direct.two_shot("sael", "tomas", duration=.40)
+    sael mefiant "Attends un peu. Tu vas débarrasser ça ? Il reste la moitié de ton repas, Tomas. T'as à peine touché aux légumes."
+    tomas hesitation "Ah... Oui. En fait je pensais que j'aurais plus faim, vu que j'ai pas beaucoup mangé hier. Mais j'arrive plus à rien avaler. Je mange pas énormément d'habitude."
+    sael colere "Dans ce cas, pourquoi tu demandes une assiette pleine ? Tu pouvais très bien en prendre la moitié et retourner en chercher si t'avais encore faim. C'est pas comme si on allait manquer de quoi que ce soit ici !"
+    "Tomas reste debout avec son plateau. Il regarde le contenu de son assiette, puis le comptoir."
+    tomas inquiet "Je pourrais peut-être demander à Goumi de le garder pour ce soir... Enfin, je sais pas s'il peut conserver les restes de nos assiettes."
+    iris raison "S'il a plus faim, il va pas se forcer. Et on va pas non plus lui faire manger des restes qui ont traîné sur la table toute la matinée."
+    sael mefiant "Mais c'est AVANT de prendre son repas qu'il faut y penser ! Je te demande pas de le gaver. Ça m'énerve de voir autant de nourriture partir à la poubelle alors qu'il suffisait de dire qu'on en voulait moins."
+    elias ecoute "Je peux lui prendre son pain, il est encore entier. J'ai pas assez mangé de toute façon."
+    "Tomas lui tend le pain, puis se rassoit. Il reprend sa fourchette sans regarder Sael."
+    tomas hesitation "Je vais essayer de finir les légumes. Désolé, je pensais vraiment que je mangerais plus."
+    sael fatigue "Ne te rends pas malade. Fais juste attention la prochaine fois."
+    "Elen rapproche son bol de fraises de Sael, qui en prend une après avoir terminé sa bouchée."
     $ kd_direct.two_shot("elen", "sael", duration=.40)
-    elen surpris "Sael ! Chez toi, vous faites comment si vous voulez quelque chose que vous n'avez pas ? Du troc ?"
+    elen surpris "Vous en cultivez beaucoup chez toi ? J'aimerais trop avoir des fraisiers, mais chez moi on a même pas assez de place pour en mettre sur le rebord de la fenêtre. Vous faites comment quand vous avez besoin de quelque chose qui pousse pas chez vous ? Du troc ?"
     sael neutre "On produit ce qu'on peut. On partage ce qui manque. Ce n'est pas toujours facile, mais personne n'a besoin de faire une offre pour mériter son repas."
     elen joie "C'est comme une immense colocation ! Avec des champs !"
     sael sourire "On appelle ça un village, oui. Au pied du mont Kensen."
@@ -438,7 +457,10 @@ label _2_CAFETERIA_POST_ANNONCE:
     play sound "audio/sfx_creak.mp3" volume .25
     $ hideGroup()
 
-    think "Je termine mon repas. Personne n’a repris la place de Ryn."
+    think "Je termine mon repas. Personne n'a repris la place de Ryn."
+    think "En voyant Elen finir ses fraises, je repense à Juliette. Elle avait préparé mon bento avec ce qu'il nous restait avant mon départ. Je lui avais promis de lui rapporter la boîte vide."
+    think "Si le commerce reprend, on pourra peut-être choisir ce qu'on achète au lieu de faire avec les bons que je rapporte de l'Administration. Je pourrais lui prendre des fruits, du matériel pour dessiner... Enfin, si je gagne assez pour ça."
+    think "Et si les bons disparaissent ? Maman ne travaille plus. Je sais même pas combien je toucherais avec un salaire. Il faudrait vraiment qu'on sache ce que Kami compte changer."
 
     stop music fadeout 0.8
     pause 0.6
@@ -594,26 +616,20 @@ label _2_APRES_MIDI_ELEN:
         ("elen", "content", 0.68),
     ])
 
-    $ kd_queue_character_motion("noam", "surprise")
-    noam surpris "Attends... tu prépares un amendement ou tu déclares tes revenus ?"
-    elen content "Je voulais des fraises ! Ils en ont ! J'ai vu la liste, je te jure !"
-    noam neutre "Et ces quatre feuilles, c'est pour... un bol de fraises ?"
-    $ kd_direct.begin("comedy", auto=False)
+    $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("elen", "noam", duration=.40)
-    play sound "audio/sfx_paper.mp3" volume .4
-    elen inquiet "Oui ! Il faut dire pourquoi j'en veux, combien, quand je vais les manger et si quelqu'un d'autre va en profiter !"
-    noam taquin "Mais elles vont être pourries quand tu les auras !"
-    elen desaccord "Mais c'est ça ! Et c'est pareil pour un outil ! Si je casse une lampe, je dois presque raconter toute ma vie pour demander un tournevis."
-    noam raison "Même si l'objet est juste là, sous tes yeux ?"
-    elen joie "OUI ! Tu comprends enfin ! Tu veux être mon témoin ? Je promets de partager !"
-    noam taquin "Je n'ai pas encore accepté !"
-    elen inquiet "Mais je peux mettre ton prénom au crayon, si tu veux."
-    noam sourire "Surtout pas."
-    $ kd_direct.shot("reaction", "elen", duration=.4, hold=2)
-    play sound "audio/sfx_paper.mp3" volume .35
-    elen content "Bon... je vais écrire « témoin potentiel »."
-    think "J'aurais dû partir avant qu'elle sorte son stylo."
-    noam sourire "Fais voir. Au moins, je peux t'aider à remplir la case de la quantité."
+    "Elen a disposé trois petits bols sur la table. Elle consulte la liste des aliments sur sa tablette, puis déplace l'un des bols pour me faire de la place."
+    elen content "Ah, Noam ! Tu peux goûter ça ? J'ai demandé trois petits morceaux de fruits différents, comme ça je suis sûre de pas en laisser. La mangue est super bonne, mais j'arrive pas à décider si j'aime la papaye."
+    noam sourire "J'ai déjà mangé, mais je veux bien un morceau. Tu comptes essayer toute la liste avant de rentrer chez toi ?"
+    elen joie "J'ai commencé à noter ceux que j'aime bien. Comme ça, si jamais on peut en acheter après le vote, je saurai quoi demander à ma mère. Elle voulait goûter de la mangue depuis longtemps."
+    "Elle me montre une note sur sa tablette. Les fraises occupent la première ligne, suivies de plusieurs points d'exclamation."
+    elen inquiet "Chez nous, pour un aliment qui est pas dans les bons habituels, il faut faire une demande de dérogation. Même si tu sais qu'il y en a en stock ! Ma mère s'y prend super longtemps à l'avance. Et c'est pareil pour des trucs tout bêtes, comme un tournevis."
+    elen desaccord "On te demande à quoi il va servir, combien de temps tu vas le garder, qui va s'en servir... Une fois, on avait besoin de réparer une lampe et on a fini par emprunter l'outil d'un voisin plutôt que d'attendre la réponse."
+    noam raison "C'est surtout ça que j'aimerais voir changer demain. Si le commerce permet de se procurer ces choses directement, ça nous éviterait pas mal de démarches. Reste à savoir ce que Kami entend par commerce."
+    "Je prends le morceau de papaye qu'Elen me tend. Elle attend que je le mâche."
+    noam reflexion "C'est... particulier. Je préfère la mangue."
+    elen content "Ah, merci ! Je commençais à me demander si j'avais pas pris un mauvais morceau. Bon, je vais noter que j'aime pas trop."
+    "Elle termine le fruit qui lui reste avant de ranger sa tablette."
     $ unlock_codex_page("derogations_administratives", with_notification=False)
 
     $ kd_direct.end()
@@ -1018,93 +1034,139 @@ label _2_CAFETERIA_SOIR:
     $ current_period = "Soir"
 
     $ showGroup([
-        ("noam", "inquiet", 0.13),
-        ("kael", "neutre", 0.33),
-        ("tomas", "neutre", 0.54),
-        ("elen", "content", 0.75),
-        ("nyra", "taquin", 0.96),
+        ("noam", "neutre", 0.10),
+        ("kael", "neutre", 0.28),
+        ("tomas", "neutre", 0.46),
+        ("elen", "content", 0.70),
+        ("nyra", "neutre", 0.90),
     ])
-
-    $ kd_direct.begin("casual")
-    think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Il reste une place à côté de Tomas."
-    nyra neutre "Assieds-toi. Elen veut savoir comment on fait la cuisine sur Orbite."
-    elen surpris "Vous mangez en flottant ?! Ça veut dire que vos soupes font des petites bulles ?"
-    $ kd_direct.two_shot("elen", "kael")
-    kael sourire "On a une gravité artificielle. Mais il y a des zones où on fixe tout, même les plateaux."
-    elen content "Vous avez déjà perdu un repas ?"
-    kael calme "Une fois, j'ai ouvert un placard sans vérifier son contenu. J'ai passé la fin de ma pause à récupérer des sachets de thé."
-    tomas surpris "Ils étaient vraiment partout ?"
-    kael sourire "Il y en avait jusque dans les grilles de ventilation."
-    nyra sourire "J'ai déjà vu un technicien retrouver un sachet dans sa combinaison deux jours plus tard."
-    kael reflechit "Ça devait pas être agréable."
-    elen joie "Vous avez tous des histoires comme ça ?"
-    nyra neutre "Pas tous. Et pas forcément les mêmes."
-    noam sourire "Je suis désolé, Kael, mais à ta place j'aurais laissé les sachets dans les grilles."
-    kael calme "Et moi, à ta place, je te les aurais fait retirer un par un."
-    tomas hesitation "Il y avait quoi comme thé ?"
-    pause .35
-    kael sourire "Je ne m'en souviens pas, Tomas."
-    elen joie "Moi j'ai une idée. Si on trouve du thé ici, on fait goûter Kael les yeux fermés."
-    nyra raison "Non. On finit de manger avant de lancer une autre expérience."
-    "Elen garde l'idée pour plus tard. Kael me passe le pain sans interrompre Tomas, qui a encore des questions sur les plateaux."
-    think "Je reste avec eux jusqu'à la fin du repas. Je suis content de voir Kael rire un peu."
+    play music "music/bgm_quiet_routine.mp3" fadein .8
+    $ kd_direct.begin("casual", auto=False)
+    think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Kael me fait de la place à côté de lui."
+    elen joie "Noam, viens ! Kael était en train de nous expliquer comment ils mangent dans l'espace. Apparemment, on peut perdre son repas juste en lâchant son plateau au mauvais endroit."
+    $ kd_direct.two_shot("elen", "kael", duration=.40)
+    kael calme "Pas dans les modules où on a la gravité artificielle. Mais dans certaines zones techniques, il faut fixer tout ce qu'on utilise. Une fois, j'ai ouvert un placard sans vérifier ce qu'il y avait dedans. J'ai passé la moitié de ma pause à récupérer des sachets de thé."
+    nyra sourire "J'ai déjà vu un technicien en retrouver un dans sa combinaison deux jours plus tard. Il était persuadé qu'on lui avait fait une blague."
+    tomas raison "Ça devait être des sachets individuels, alors. Ceux qu'on trouve chez moi sont conditionnés ensemble dans une sorte de boîte... Il y en a un au jasmin que j'aime bien, mais j'en trouve presque jamais."
+    elen content "Je vais voir si Goumi en a !"
+    kael sourire "T'es pas obligée de te lever chaque fois que quelqu'un parle de nourriture, tu sais."
+    "Elen est déjà partie. Je profite de sa chaise libre pour y poser ma tablette."
     $ kd_direct.end()
+    play sound sfx_door
+    $ showGroup([
+        ("noam", "neutre", 0.06),
+        ("kael", "neutre", 0.21),
+        ("tomas", "neutre", 0.39),
+        ("mara", "neutre", 0.55),
+        ("nyra", "neutre", 0.92),
+    ])
+    $ kd_direct.begin("casual", auto=False)
+    mara fatigue "Vous avez fini de monopoliser cette table ? J'ai essayé de manger toute seule hier, je me suis fait chier comme un rat mort."
+    nyra neutre "Il y a une chaise à côté de Tomas. Elen est partie chercher du thé, elle va revenir."
+    "Mara s'assoit. Tomas rapproche son plateau pour lui laisser de la place."
+    mara taquin "Fais pas cette tête, je vais pas te piquer ta bouffe. Par contre, si quelqu'un veut du pain, j'en ai pris deux morceaux de trop."
+    tomas raison "Je veux bien un petit bout. Enfin... un tout petit."
+    "Mara lui coupe un morceau. Elen revient avec deux tasses qu'elle pose devant Tomas."
+    $ kd_direct.end()
+    $ showGroup([
+        ("noam", "neutre", 0.06),
+        ("kael", "neutre", 0.21),
+        ("tomas", "neutre", 0.39),
+        ("mara", "neutre", 0.55),
+        ("elen", "content", 0.70),
+        ("nyra", "neutre", 0.92),
+    ])
+    $ kd_direct.begin("casual", auto=False)
+    elen content "Ils ont pas de jasmin en sachets, mais Goumi m'a proposé du thé vert et un mélange aux fleurs. J'ai pris les deux parce que je savais pas lequel tu préférais."
+    tomas sourire "Merci beaucoup ! Tu sais, si on pouvait en acheter normalement chez nous, j'irais sûrement de temps en temps en chercher pour mes collègues. Ça changerait un peu de ce qu'on boit tous les jours."
+    mara neutre "Vous vous voyez déjà faire vos courses ? On sait même pas si on aura de quoi payer. Chez moi, y a des gens qui tiennent le mois uniquement parce que Kami leur garantit de quoi manger. Je vois pas qui va leur donner de l'argent si ça s'arrête."
+    tomas reflechit "Mais on peut autoriser les échanges sans supprimer les bons, non ? Je dis pas que c'est ce qu'elle va écrire, mais rien ne nous oblige à revenir exactement au système d'avant. Il y a sûrement des choses qu'on pourrait garder."
+    nyra raison "C'est une des questions à poser demain. Pour le moment, on n'a ni les dispositions sur les bons ni celles sur les prix."
+    mara mefiant "Ouais, bah moi je vais pas voter pour du vide en me disant qu'on réglera les problèmes plus tard. Un truc comme ça, tu le rates, c'est pas nous qui allons faire la queue le lendemain pour nourrir nos gosses."
+    "Kael me demande de lui passer le pain. Elen se penche au-dessus de la table pour renifler la tasse que Tomas n'a pas encore touchée."
+    elen surpris "Oh, ça sent le savon ! Tomas, t'es sûr que c'est le bon ?"
+    tomas raison "C'est le mélange aux fleurs. Tu peux prendre l'autre si tu veux, j'ai pas encore bu dedans."
+    "Elen choisit finalement la tasse de thé vert. Tomas remue son thé quelques secondes, puis se tourne vers Mara."
+    tomas hesitation "Il y a quand même des gens pour qui les bons ne suffisent pas aujourd'hui. On l'a entendu ce matin avec les pièces des pompes. Ils auraient peut-être envie d'essayer autre chose, même si... enfin, même si ça comporte des risques."
+    mara neutre "Je te parle de gens que je connais. Pas des pompes. Des familles qui ont rien de côté, qui peuvent pas aller se chercher un autre boulot parce qu'on leur dit que maintenant, faut gagner plus."
+    tomas raison "Je comprends, mais tu pars du principe que ces gens-là préféreraient garder le système actuel. C'est surtout ça qui me gêne. Tu leur as pas demandé, et moi non plus d'ailleurs. Peut-être qu'ils préféreraient pouvoir se débrouiller autrement."
+    $ kd_direct.two_shot("mara", "tomas", duration=.40)
+    mara mefiant "Attends. T'es en train de m'expliquer que je connais pas les gens avec qui je vis ? Ça fait depuis ce matin que je t'écoute parler de ce qui serait mieux pour tout le monde. Tu sais au moins comment ils vivent, chez moi ?"
+    tomas inquiet "Non, évidemment. Mais tu peux les connaître très bien et ne pas être d'accord avec eux sur ce sujet. Je voulais pas dire que tu les représentais mal."
+    mara colere "Bah c'est exactement ce que t'es en train de dire ! Tu me connais depuis hier et tu vas déjà m'expliquer comment je dois représenter les miens ?"
+    nyra raison "Mara, il ne remet pas en cause ta place ici. Et Tomas, arrête un instant. Vous n'avez pas le texte et vous êtes en train de vous disputer sur des conséquences que personne ne connaît."
+    "Mara reprend sa fourchette, mais ne mange pas. Tomas pose sa tasse devant lui."
+    tomas inquiet "Désolé. J'aurais pas dû le formuler comme ça. Mais... je suis toujours plutôt pour l'idée, et j'aimerais pouvoir le dire sans que tu te mettes en colère chaque fois que je ne suis pas d'accord avec toi."
+    $ kd_direct.end()
+    stop music fadeout .15
+    play sound "audio/sfx_creak.mp3" volume .75
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("field", "mara", duration=.20, hold=0)
+    $ kd_queue_character_motion("mara", "anger")
+    mara colere "PUTAIN, MAIS TU VAS ARRÊTER ?!"
+    $ kd_direct.end()
+    $ showGroup([
+        ("noam", "inquiet", 0.06),
+        ("kael", "neutre", 0.21),
+        ("tomas", "inquiet", 0.47),
+        ("mara", "colere", 0.58),
+        ("elen", "peur", 0.76),
+        ("nyra", "raison", 0.94),
+    ])
+    with hpunch
+    "Mara se lève d'un coup et attrape Tomas par le col de son tee-shirt. Il se cogne contre le bord de la table en se redressant."
+    $ kd_direct.begin("confrontation", auto=False)
+    $ kd_direct.shot("reverse", "tomas", duration=.25, hold=0)
+    tomas inquiet "Mara, lâche-moi ! Tu me fais mal !"
+    "Je repousse ma chaise. Kael est déjà debout, à côté de Tomas."
+    noam inquiet "Hé, arrête ! Il t'a rien fait !"
+    kael mefiant "Mara. Lâche son tee-shirt."
+    elen peur "Mais qu'est-ce que tu fais ?!"
+    "Mara regarde Kael, puis ouvre la main. Tomas s'écarte et tire sur le col déformé de son tee-shirt."
+    $ kd_direct.shot("medium", "nyra", duration=.35, hold=0)
+    nyra raison "Éloigne-toi de lui. Va t'asseoir ailleurs, ou rentre dans ta chambre."
+    mara fatigue "Putain..."
+    "Elle prend son plateau et quitte la table sans regarder Tomas."
+    $ kd_direct.end()
+    $ showGroup([
+        ("noam", "inquiet", 0.10),
+        ("kael", "neutre", 0.28),
+        ("tomas", "inquiet", 0.46),
+        ("elen", "peur", 0.70),
+        ("nyra", "neutre", 0.90),
+    ])
+    $ kd_direct.begin("intimate", auto=False)
+    $ kd_direct.two_shot("kael", "tomas", duration=.40)
+    kael calme "Ça va ? Tu veux que j'aille chercher Iris ?"
+    tomas inquiet "Non, ça va. C'est juste... Je préfère rentrer, si ça vous dérange pas. Merci pour le thé, Elen. Désolé, je l'ai même pas fini."
+    "Tomas récupère sa tablette. Kael l'accompagne jusqu'à la porte."
+    $ kd_direct.end()
+    $ showGroup([
+        ("noam", "inquiet", 0.20),
+        ("elen", "peur", 0.50),
+        ("nyra", "neutre", 0.80),
+    ])
+    pause .7
+    "Elen ne touche plus à sa tasse. Elle regarde l'écran de la cafétéria."
+    elen inquiet "Elle a rien eu... Vous avez vu ? Kami lui a rien fait."
+    "Je lève les yeux vers l'écran. Il est toujours éteint."
+    pause 1.0
+    $ j2_mara_aggression_seen = True
     $ hideGroup()
-    stop music fadeout 1.0
-    pause .35
-
-    # Retour manuel : les couloirs restent accessibles, seule la chambre termine la journée.
-    $ current_scene_active = "_2_ROUTE_CHAMBRE_SOIR"
-    $ corridor_current = "cafeteria"
-    call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_153
-    scene couloir_cafeteria at adaptive_fullscreen with Dissolve(.3)
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
-    jump OPEN_CONCLAVE_MAP
-
-# Durée : 1m17 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
+    jump _2_CHAMBRE_SOIR
 
 label _2_CHAMBRE_SOIR:
+    # Label conservé pour les anciens trajets et sauvegardes. Plus de scène
+    # de douche ni de coucher : la journée s'achève sur l'incident.
     $ current_scene_active = None
     $ pnc_room = None
     stop music fadeout .5
-    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_155
-    scene bg_chambre at adaptive_fullscreen with Dissolve(.3)
-    pause .25
-
-    think "Je rentre dans ma chambre et prends une douche. Ça faisait un moment que j'avais envie de rester seul."
-
-    call kd_vn_cg_impact("#e4f0ff")
-    scene bg_cg011 at adaptive_fullscreen, day2_polish_shower with Dissolve(.45)
-    play day2_polish_ambience "audio/sfx_shower.mp3" loop volume .25 fadein .6
-
-    think "Sous la douche, je repense à Kael. J'aurais aimé lui demander comment il allait, au lieu de lui poser toutes ces questions sur la cloison."
-
-    stop day2_polish_ambience fadeout .45
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
-
-    scene bg_chambre at adaptive_fullscreen with fade
-    think "Je m'assieds sur le lit avec ma tablette. Demain, je vais devoir prendre position, et pour l'instant, je ne suis même pas certain de ce que je défendrais."
-
-    menu:
-        "Relire mes arguments avant de dormir":
-            call screen day2_current_vote_codex
-        "Mettre la tablette de côté":
-            pass
-
-    think "Si Kami reformule la proposition, je lui demanderai ce qui change concrètement pour les gens. Tant que je n'aurai pas cette réponse, je ne promets mon vote à personne."
-    scene bg_cg012 at adaptive_fullscreen, day2_polish_bed with Dissolve(.45)
-    think "Je règle l'alarme, puis je regarde le dessin de Juliette. Il me reste un peu de temps avant demain. Autant essayer de dormir."
-    pause .45
-    $ blink()
-
-    # jump patreon_ending
-
-    call end_day("3", sleeping=True) from _call_end_day_23
-
+    stop day2_polish_ambience fadeout .3
+    scene black with Dissolve(.7)
+    call end_day("3", sleeping=False) from _call_end_day_23
     jump _3_CANON
 
-# Durée : 0m41 (lecture indicative à 200 mots/min ; hors déplacements, menus et minijeux).
-
+default j2_mara_aggression_seen = False
 default j2_wakeup_trace_attempts = 0
 default j2_vote_codex_unlocked = False
 default j2_vote_arguments = []
@@ -1157,7 +1219,7 @@ init 3 python:
         "derogations_complexes": {
             "title": "Dérogations trop complexes",
             "category": "Accès administratif",
-            "summary": "Obtenir une nourriture originale ou un objet utile exige une dérogation disproportionnée.",
+            "summary": "Sur Terre, obtenir certains aliments ou objets hors des bons habituels exige une demande de dérogation.",
             "origin": "Découvert en parlant avec Elen à la cafétéria.",
         },
         "valeur_travail": {
