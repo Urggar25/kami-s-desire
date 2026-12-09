@@ -1884,7 +1884,6 @@ label _3_VOTE_POUR:
     # La suite du vote adopte n'est pas encore developpee.
     # Conserver la scene et le succes de ce vote, puis annoncer explicitement
     # le retour a la chronologie jouable (vote refuse) pour eviter un cul-de-sac.
-    $ kd_evolution_record("j03_trade")
     call screen kd_route_vote_convergence("j03_trade")
     $ vote1 = "NON"
     call end_day("4", sleeping=True) from _call_end_day_3

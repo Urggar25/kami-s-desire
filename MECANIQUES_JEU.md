@@ -411,15 +411,14 @@ Le polissage conserve les choix, les fins, les déverrouillages et les animation
 | Écran / mécanique | Description | Source | Appel |
 |---|---|---|---|
 | Information premier lancement | Validation persistante et présentation des mises à jour gratuites / extensions payantes. | `game/ui/kd_evolution.rpy` | `call screen kd_evolution_information(first_launch=True)` |
-| Registre des divergences | Conserve les résultats J3/J9/J12 indépendamment des variables de la route active ; ne débloque pas de téléportation. | `game/ui/kd_evolution.rpy` | `$ kd_evolution_record("j03_trade")` |
 | Convergence transparente | Explique le passage à une autre chronologie et offre un retour au menu. | `game/roadmap/unfinished_route_redirect.rpy` | `call screen kd_route_vote_convergence("j03_trade")` |
 | Statuts des choix | Distingue la publication future, le DLC et la disponibilité. | `game/ui/critical_choice.rpy` | `menu (screen="critical_choice", cc_targets=...):` |
-| Informations du menu et registre | Affiche la nature évolutive du jeu, les divergences et les ajouts visibles depuis la visite précédente. | `game/ui/kd_evolution.rpy` | `use kd_evolution_menu_panel` |
+| Informations du menu | Affiche la nature évolutive du jeu et les ajouts visibles depuis la visite précédente. | `game/ui/kd_evolution.rpy` | `use kd_evolution_menu_panel` |
 | Statistiques du catalogue | Compte les nœuds jouables recensés et découverts ; exclut les ébauches et les DLC absents. | `game/ui/kd_evolution.rpy` | `$ evolution_stats = kd_evolution_stats()` |
 
-Maintenance : retirer les IDs de `KD_EVOLUTION_PENDING_NODES` uniquement après validation de la route concernée ; ajouter les nouvelles divergences dans `KD_EVOLUTION_DIVERGENCES`. Les notifications reposent sur les nouveaux IDs du catalogue, pas sur une date promise. Les découvertes ne restaurent pas automatiquement un état narratif futur : la reprise via roadmap doit être configurée et testée séparément. Textes FR/EN/ZH/PT intégrés au dictionnaire KD_EVOLUTION_TEXT.
+Maintenance : retirer les IDs de `KD_EVOLUTION_PENDING_NODES` uniquement après validation de la route concernée. Les notifications reposent sur les nouveaux IDs du catalogue, pas sur une date promise. Les découvertes ne restaurent pas automatiquement un état narratif futur : la reprise via roadmap doit être configurée et testée séparément. Textes FR/EN/ZH/PT intégrés au dictionnaire KD_EVOLUTION_TEXT.
 
-La sélection FR/EN/ZH/PT est disponible dès le premier écran. Le registre est consultable depuis le menu principal, et la présentation depuis À propos. Les résultats conservés sont également affichés dans les détails des nœuds correspondants lorsqu’ils existent.
+La sélection FR/EN/ZH/PT est disponible dès le premier écran. La présentation est consultable depuis À propos.
 
 
 ## Introduction commerciale — Infinara
@@ -471,11 +470,15 @@ Outil réservé à la copie de développement contenant les sources `.rpy` ; exc
 La flèche d'un nœud frontière explore uniquement ses descendants. Les événements du jour frontière sont reportés au fragment suivant ; les fins du dernier jour disponible restent dans le dernier fragment. Les identifiants et dépendances restent dans `ROADMAP_NODES`. Les branches masquées ne sont pas parcourues. Les performances et le rendu doivent être contrôlés en jeu (lint Ren'Py, navigation clavier/manette, sauvegardes, jeu sans DLC).
 
 
-## Les possibles de Kami — habillage de la roadmap
+## Habillage de la roadmap
 
 | Nom | Description | Fichier source | Exemple d'appel |
 |---|---|---|---|
-| Projection de Kami | Mascotte originale avec réactions localisées et projection vectorielle ; animations d'entrée de fragment, sélection et apparition des cartes. | `game/roadmap/roadmap_interface.rpy`, `game/gui/roadmap/hologram/` | `call screen roadmap_menu(focus_node_id="day_0")` |
 | Cartes typées | La couleur identifie le type même verrouillé ou terminé ; dimensions et zoom minimum adaptés à la lecture, ascendance locale mise en évidence. | `game/roadmap/roadmap_fragments.rpy` | `$ kd_rm_node_info("vote_commerce")` |
 
-Le moteur de fragments et ses identifiants restent inchangés. Le défilement est volontairement privilégié au dézoom illisible. Les SVG sont des composants d'interface locaux inclus dans le build. Les sprites de Kami proviennent des diffusions existantes. Vérifier la lisibilité et les animations dans le launcher Ren'Py.
+Le moteur de fragments et ses identifiants restent inchangés. Le défilement est volontairement privilégié au dézoom illisible. Les SVG sont des composants d'interface locaux inclus dans le build. Vérifier la lisibilité et les animations dans le launcher Ren'Py.
+
+
+| Navigation contextuelle | Ouverture sur J0 depuis le menu principal, sinon sur `current_day` (HUD) et le nœud de la branche active ; retour au fragment parent depuis le nœud d'ancrage. | `game/roadmap/roadmap_fragments.rpy`, `game/roadmap/roadmap_interface.rpy` | `ShowMenu("roadmap_menu")` |
+
+Le registre séparé des divergences et les réactions de Kami ont été supprimés. Les avertissements de convergence et le registre des fins restent disponibles. Les anciens enregistrements persistants de divergences ne sont plus lus ni écrits.

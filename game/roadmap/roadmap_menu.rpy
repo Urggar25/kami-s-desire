@@ -2411,14 +2411,14 @@ screen roadmap_legend_item(color_value, label_value):
 screen roadmap_node_details(node):
     frame:
         xsize 500
-        ysize 746
+        ysize 838
         background Solid("#122235")
         padding (28, 26)
 
         if node:
             viewport:
                 xsize 444
-                ysize 690
+                ysize 782
                 mousewheel True
                 draggable True
                 scrollbars "vertical"
@@ -2434,10 +2434,6 @@ screen roadmap_node_details(node):
                     text roadmap_status_label(node) style "roadmap_status_text" font kd_rm_font() color detail_info["color"]
                     if kd_evolution_pending(node) and not roadmap_dev_mode:
                         text kd_evo("unreleased") style "roadmap_body_text"
-                    $ evo_key = {"route_trade_accepted": "j03_trade", "day_4_trade": "j03_trade", "day_9_kami_return": "j09_gatherings", "day_12_0_1_1": "j12_debate"}.get(node["id"])
-                    if evo_key and evo_key in (persistent.kd_evolution_divergences or []):
-                        text kd_evo(evo_key) style "roadmap_body_text"
-                        text kd_evo("recorded_short") style "roadmap_status_text"
                     add Solid("#3a9fca66") xsize 444 ysize 1
 
                     text roadmap_display_summary(node) style "roadmap_body_text" font kd_rm_font() size 25

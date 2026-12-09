@@ -1,5 +1,7 @@
 # KAMI.CORE — moteur topologique de la roadmap locale.
 # Les identifiants, dépendances, progression et téléportations restent dans roadmap_menu.rpy.
+default kd_rm_active_day_node = None
+
 init -1 python:
     import re as kd_rm_re
     from collections import deque as kd_rm_deque, OrderedDict as kd_rm_OrderedDict
@@ -17,12 +19,11 @@ init -1 python:
         "day": ("JOUR", "DAY", "第", "DIA"),
         "back": ("PRÉCÉDENT", "PREVIOUS", "上一段", "ANTERIOR"),
         "next": ("SUIVANT", "NEXT", "下一段", "PRÓXIMO"),
-        "origin": ("ORIGINE", "ORIGIN", "起点", "ORIGEM"),
-        "current": ("MA PROGRESSION", "MY PROGRESS", "我的进度", "MEU PROGRESSO"),
         "fit": ("AJUSTER", "FIT", "适应", "AJUSTAR"),
         "close": ("FERMER", "CLOSE", "关闭", "FECHAR"),
         "clear": ("Fermer la sélection", "Clear selection", "关闭选择", "Limpar seleção"),
         "sealed": ("DOSSIER SCELLÉ", "SEALED FILE", "机密档案", "ARQUIVO SELADO"),
+        "previous_fragment": ("Charger le fragment précédent", "Load previous fragment", "加载上一片段", "Carregar trecho anterior"),
         "continue": ("Explorer la suite", "Explore next fragment", "探索下一段", "Explorar próximo trecho"),
         "choice": ("CHOIX", "CHOICE", "选择", "ESCOLHA"),
         "vote": ("VOTE", "VOTE", "投票", "VOTAÇÃO"),
@@ -184,7 +185,7 @@ init -1 python:
                 y += row_step
             bands.append((day, top, y - top))
             y += 6
-        height = max(708, y + 22)
+        height = max(824, y + 22)
         edges = tuple((p, k) for k in nodes for p in parents[k] if p in positions)
         model = dict(anchor=anchor, start=start, end=max((KD_RM_DAYS[k] for k in nodes), default=start), nodes=nodes, frontiers=tuple(k for k in nodes if k in frontiers), positions=positions, bands=tuple(bands), edges=edges, width=width, height=height, card_w=card_w, card_h=card_h)
         KD_RM_CACHE[cache_key] = model
@@ -214,8 +215,10 @@ init -1 python:
         return min(1.0, max(0.88, 1280.0 / fragment["width"]))
 
     def kd_rm_open(target=None, zoom=None):
+        # Main menu always starts at J0; gameplay uses the same day as the HUD.
+        from_game = target is None and not getattr(store, "main_menu", False)
         if target is None:
-            target = store.roadmap_current_node or roadmap_latest_node_id()
+            target = kd_rm_current_target() if from_game else "day_0"
         path = kd_rm_path(target)
         trail = []
         fragment = kd_rm_fragment("day_0")
@@ -228,22 +231,28 @@ init -1 python:
             previous_x, previous_y = kd_rm_center(fragment, next_anchor, previous_zoom)
             trail.append((fragment["anchor"], next_anchor, previous_zoom, previous_x, previous_y))
             fragment = kd_rm_fragment(next_anchor)
+        # A boundary day in an active game opens its own forward fragment.
+        if from_game and target in fragment["frontiers"] and target != fragment["anchor"]:
+            previous_zoom = kd_rm_fit(fragment)
+            previous_x, previous_y = kd_rm_center(fragment, target, previous_zoom)
+            trail.append((fragment["anchor"], target, previous_zoom, previous_x, previous_y))
+            fragment = kd_rm_fragment(target)
         selected = target if target in fragment["nodes"] else fragment["anchor"]
         scale = max(0.88, min(1.2, zoom)) if zoom else kd_rm_fit(fragment)
         x, y = kd_rm_center(fragment, selected, scale)
-        return dict(fragment=fragment, trail=tuple(trail), forward=(), selected=selected, zoom=scale, direction=0, serial=0, reaction=0, reaction_direction=0, x=x, y=y)
+        return dict(fragment=fragment, trail=tuple(trail), forward=(), selected=selected, zoom=scale, direction=0, serial=0, detail_serial=0, x=x, y=y)
 
     def kd_rm_center(fragment, selected, zoom):
         nx, ny = fragment["positions"].get(selected, (0, 0))
         x = max(0.0, min(max(0, fragment["width"]*zoom-1280), (nx+fragment["card_w"]/2)*zoom-640))
-        y = max(0.0, min(max(0, fragment["height"]*zoom-668), (ny+fragment["card_h"]/2)*zoom-334))
+        y = max(0.0, min(max(0, fragment["height"]*zoom-824), (ny+fragment["card_h"]/2)*zoom-412))
         return x, y
 
     def kd_rm_select(key):
         state = renpy.get_screen_variable("nav", screen="roadmap_menu")
         if state is None:
             return
-        renpy.set_screen_variable("nav", dict(state, selected=key, reaction=state.get("reaction", 0)+1, reaction_direction=0), screen="roadmap_menu")
+        renpy.set_screen_variable("nav", dict(state, selected=key, detail_serial=state.get("detail_serial", 0)+1), screen="roadmap_menu")
         store.roadmap_selected_node = key
         renpy.restart_interaction()
 
@@ -255,11 +264,11 @@ init -1 python:
         return (state["fragment"]["anchor"], state["selected"], state["zoom"], float(x.value) if x else 0.0, float(y.value) if y else 0.0)
 
     def kd_rm_apply(state, fragment, trail, forward, selected, zoom, direction, x=0.0, y=0.0):
-        nav = dict(fragment=fragment, trail=tuple(trail), forward=tuple(forward), selected=selected, zoom=zoom, direction=direction, serial=state["serial"]+1, reaction=state.get("reaction", 0)+1, reaction_direction=direction, x=x, y=y)
+        nav = dict(fragment=fragment, trail=tuple(trail), forward=tuple(forward), selected=selected, zoom=zoom, direction=direction, serial=state["serial"]+1, detail_serial=state.get("detail_serial", 0)+1, x=x, y=y)
         renpy.set_screen_variable("nav", nav, screen="roadmap_menu")
         # New adjustment instances avoid retaining a stale range from the previous canvas.
         renpy.set_screen_variable("pan_x", ui.adjustment(range=max(1, int(fragment["width"]*zoom)-1280), value=x), screen="roadmap_menu")
-        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*zoom)-668), value=y), screen="roadmap_menu")
+        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*zoom)-824), value=y), screen="roadmap_menu")
         store.roadmap_selected_node = selected
         renpy.restart_interaction()
 
@@ -274,6 +283,11 @@ init -1 python:
         # Restore the clicked boundary as selection when returning.
         captured = (captured[0], key, captured[2], captured[3], captured[4])
         kd_rm_apply(state, fragment, state["trail"]+(captured,), (), key, kd_rm_fit(fragment), 1)
+
+    def kd_rm_back_from(key):
+        state = renpy.get_screen_variable("nav", screen="roadmap_menu")
+        if state and state["fragment"]["anchor"] == key and state["trail"]:
+            kd_rm_back()
 
     def kd_rm_back():
         state = renpy.get_screen_variable("nav", screen="roadmap_menu")
@@ -295,16 +309,6 @@ init -1 python:
         anchor, selected, zoom, x, y = state["forward"][0]
         kd_rm_apply(state, kd_rm_fragment(anchor), state["trail"]+(kd_rm_capture(state),), state["forward"][1:], selected, zoom, 1, x, y)
 
-    def kd_rm_go(target):
-        state = renpy.get_screen_variable("nav", screen="roadmap_menu")
-        if not state:
-            return
-        dest = kd_rm_open(target)
-        kd_rm_apply(state, dest["fragment"], dest["trail"], (), dest["selected"], dest["zoom"], 0, dest["x"], dest["y"])
-
-    def kd_rm_go_progress():
-        kd_rm_go(store.roadmap_current_node or roadmap_latest_node_id())
-
     def kd_rm_zoom(value):
         state = renpy.get_screen_variable("nav", screen="roadmap_menu")
         if not state:
@@ -313,11 +317,11 @@ init -1 python:
         old = state["zoom"]
         x, y = kd_rm_scroll_values()
         px = max(0.0, (float(x.value)+640.0)*value/old-640.0) if x else 0.0
-        py = max(0.0, (float(y.value)+334.0)*value/old-334.0) if y else 0.0
+        py = max(0.0, (float(y.value)+412.0)*value/old-412.0) if y else 0.0
         renpy.set_screen_variable("nav", dict(state, zoom=value), screen="roadmap_menu")
         fragment = state["fragment"]
         renpy.set_screen_variable("pan_x", ui.adjustment(range=max(1, int(fragment["width"]*value)-1280), value=px), screen="roadmap_menu")
-        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*value)-668), value=py), screen="roadmap_menu")
+        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*value)-824), value=py), screen="roadmap_menu")
         renpy.restart_interaction()
 
     def kd_rm_node_info(key):
@@ -366,24 +370,6 @@ init -1 python:
             return "fonts/SourceHanSansLite.ttf"
         return "fonts/Rajdhani-SemiBold.ttf" if display else "fonts/Barlow-Medium.ttf"
 
-    def kd_rm_reaction(info, direction, key):
-        # No narrative facts in the mascot's replies; even hidden endings remain spoiler-free.
-        if info and info["category"] == "ending":
-            if info["hidden"]:
-                return "taquin", kd_rm_local("Oh ? Tu veux déjà connaître la fin ?", "Oh? Already curious about the ending?", "哦？这么快就想知道结局？", "Ora? Já quer saber o final?")
-            return "fier", kd_rm_local("Une possibilité de moins à explorer.", "One less possibility to explore.", "又少了一种需要探索的可能。", "Uma possibilidade a menos para explorar.")
-        if info and info["hidden"] and direction == 0:
-            return "gene", kd_rm_local("Pas si vite. Tu ne connais pas encore cette histoire.", "Not so fast. You don't know this story yet.", "别急，你还不知道这段故事。", "Calma. Você ainda não conhece esta história.")
-        if direction == 1:
-            return "fier", kd_rm_local("Voyons où ce choix va nous mener.", "Let's see where this choice leads.", "看看这个选择会把我们带到哪里。", "Vamos ver aonde essa escolha leva.")
-        if direction == -1:
-            return "gene", kd_rm_local("Tu changes déjà d'avis ?", "Changing your mind already?", "这么快就改变主意了？", "Já mudou de ideia?")
-        if info and info["category"] in ("vote", "debate"):
-            return "professeur", kd_rm_local("Un petit vote. De grandes conséquences.", "A small vote. Big consequences.", "小小的投票，巨大的后果。", "Uma pequena votação. Grandes consequências.")
-        if info and info["category"] == "choice":
-            return "taquin", kd_rm_local("Alors ? Tu aurais fait autrement ?", "So? Would you have chosen differently?", "那么？你会做出不同的选择吗？", "Então? Você teria escolhido diferente?")
-        return "fier", kd_rm_local("Toutes ces vies possibles... Amusant, non ?", "All these possible lives... Fun, isn't it?", "这么多可能的人生……有趣吧？", "Todas essas vidas possíveis... Divertido, não?")
-
     def kd_rm_local_path(fragment, selected):
         if selected not in fragment["nodes"]:
             return set(fragment["nodes"])
@@ -413,3 +399,85 @@ init -1 python:
         if preferences.language != "chinese" and " " in text:
             text = text.rsplit(" ", 1)[0]
         return text + "…"
+
+    KD_RM_DAY_BY_LABEL = {n["label"]: n["id"] for n in ROADMAP_NODES if roadmap_is_day(n) and n.get("label")}
+    KD_RM_DAY_NODES = {}
+    for _kd_rm_node in ROADMAP_NODES:
+        if roadmap_is_day(_kd_rm_node):
+            KD_RM_DAY_NODES.setdefault(KD_RM_DAYS[_kd_rm_node["id"]], []).append(_kd_rm_node["id"])
+
+    def kd_rm_track_day(label, abnormal=False):
+        key = KD_RM_DAY_BY_LABEL.get(label)
+        if key and not getattr(store, "main_menu", False) and not getattr(store, "_in_replay", False):
+            store.kd_rm_active_day_node = key
+
+    def kd_rm_saved_script_path():
+        # A save predating the day tracker may still be resolved from its
+        # active story context. The fallback is defensive, not required for new saves.
+        try:
+            ctx = renpy.game.context(0)
+            stmt = renpy.game.script.lookup(ctx.current)
+            return str(stmt.filename).replace(chr(92), "/")
+        except Exception:
+            return ""
+
+    def kd_rm_day_route_prefix(label):
+        match = kd_rm_re.match(r"^_(\d+(?:_\d+)*)(?:_|$)", label or "")
+        return match.group(1) if match else None
+
+    def kd_rm_current_target():
+        try:
+            day = max(0, int(getattr(store, "current_day", 0)))
+        except (TypeError, ValueError):
+            day = 0
+        if day == 0:
+            return "day_0"
+        candidates = [k for k in KD_RM_DAY_NODES.get(day, ()) if kd_rm_allowed(k)]
+        if not candidates:
+            # Unknown future/unpublished day: do not fall back to another playthrough.
+            return "day_0"
+        if len(candidates) == 1:
+            return candidates[0]
+        tracked = getattr(store, "kd_rm_active_day_node", None)
+        if tracked in candidates:
+            return tracked
+        current = getattr(store, "roadmap_current_node", None)
+        if current in KD_RM_INDEX:
+            ancestry = roadmap_ancestry(current)
+            matching = [k for k in candidates if k in ancestry]
+            if len(matching) == 1:
+                return matching[0]
+        path = kd_rm_saved_script_path()
+        filename = path.rsplit("/", 1)[-1].split(".")[0]
+        if filename == "tomas_trial_rework":
+            nyra = getattr(store, "kd_tomas_verdict", "") == "nyra"
+            target = "day_tomas_nyra_%d" % day if nyra else "day_%d_0_1_1_0_1" % day
+            if target in candidates:
+                return target
+        matching = [k for k in candidates if kd_rm_day_route_prefix(KD_RM_INDEX[k].get("label")) == filename]
+        if len(matching) == 1:
+            return matching[0]
+        if day in (4, 5):
+            target = "day_%d_%s" % (day, "trade" if getattr(store, "vote1", None) == "OUI" else "statu_quo")
+            if target in candidates:
+                return target
+        # Use only state from the active save, never renpy.seen_label (global).
+        for key in reversed(getattr(store, "roadmap_unlocked_nodes", []) or []):
+            if key in candidates:
+                return key
+        # If an older save cannot identify its exact branch, focus the same
+        # day's first valid node rather than a later discovered day.
+        return next((k for k in candidates if not kd_evolution_pending(KD_RM_INDEX[k])), candidates[0])
+
+# Ren'Py 8.3 uses the single callback; preserve any existing callback.
+init 100 python:
+    if hasattr(config, "label_callbacks"):
+        if kd_rm_track_day not in config.label_callbacks:
+            config.label_callbacks.append(kd_rm_track_day)
+    else:
+        _kd_rm_previous_label_callback = config.label_callback
+        def _kd_rm_combined_label_callback(label, abnormal):
+            if _kd_rm_previous_label_callback is not None:
+                _kd_rm_previous_label_callback(label, abnormal)
+            kd_rm_track_day(label, abnormal)
+        config.label_callback = _kd_rm_combined_label_callback

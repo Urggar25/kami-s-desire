@@ -1,6 +1,5 @@
 # Information publique. Les découvertes sont distinctes des variables de scénario.
 default persistent.kd_evolution_ack = False
-default persistent.kd_evolution_divergences = []
 default persistent.kd_evolution_seen_nodes = []
 default persistent.kd_evolution_catalog_seen = None
 default persistent.kd_evolution_new_nodes = []
@@ -12,7 +11,7 @@ init python:
         "free": ("UNE PREMIÈRE HISTOIRE GRATUITE", "A FIRST FREE STORY", "首个免费故事", "UMA PRIMEIRA HISTÓRIA GRATUITA"),
         "free_body": ("Explorez le Conclave et atteignez une première conclusion sans achat.", "Explore the Conclave and reach a first conclusion without a purchase.", "探索议会，无需购买即可到达首个结局。", "Explore o Conclave e chegue a uma primeira conclusão sem comprar nada."),
         "future": ("CHRONOLOGIES À VENIR", "FUTURE TIMELINES", "未来时间线", "CRONOLOGIAS FUTURAS"),
-        "future_body": ("Certains choix sont encore indisponibles. Si un vote ouvre une branche non publiée, vous pourrez poursuivre une autre chronologie ; votre résultat sera conservé dans le registre.", "Some choices are not available yet. If a vote opens an unreleased branch, you can continue another timeline; your result will be kept in the register.", "部分选择尚未开放。如果投票开启尚未发布的分支，你可以继续另一条时间线；你的结果将保存在记录中。", "Algumas escolhas ainda não estão disponíveis. Se uma votação abrir um ramo não publicado, você poderá continuar outra cronologia; seu resultado ficará no registro."),
+        "future_body": ("Certains choix sont encore indisponibles. Si un vote ouvre une branche non publiée, vous pourrez poursuivre une autre chronologie.", "Some choices are not available yet. If a vote opens an unreleased branch, you can continue another timeline.", "部分选择尚未开放。如果投票开启尚未发布的分支，你可以继续另一条时间线。", "Algumas escolhas ainda não estão disponíveis. Se uma votação abrir um ramo não publicado, você poderá continuar outra cronologia."),
         "updates": ("MISES À JOUR ET EXTENSIONS", "UPDATES AND EXPANSIONS", "更新与扩展", "ATUALIZAÇÕES E EXPANSÕES"),
         "updates_body": ("Le contenu évoluera par des mises à jour gratuites et des extensions payantes. Une branche à venir n’est pas nécessairement payante.", "Content will evolve through free updates and paid expansions. An upcoming branch is not necessarily paid.", "内容将通过免费更新和付费扩展持续增加。未来分支不一定需要付费。", "O conteúdo evoluirá por meio de atualizações gratuitas e expansões pagas. Um ramo futuro não é necessariamente pago."),
         "ack": ("J’ai compris le fonctionnement évolutif de Kami’s Desires.", "I understand how Kami’s Desires evolves over time.", "我已了解 Kami’s Desires 的持续更新机制。", "Entendi como Kami’s Desires evolui ao longo do tempo."),
@@ -22,11 +21,8 @@ init python:
         "about": ("À propos du développement", "About development", "关于开发", "Sobre o desenvolvimento"),
         "content": ("Histoire gratuite + extensions", "Free story + expansions", "免费故事与扩展", "História gratuita + expansões"),
         "evolving": ("EN ÉVOLUTION", "EVOLVING", "持续发展中", "EM EVOLUÇÃO"),
-        "register": ("REGISTRE DES DIVERGENCES", "DIVERGENCE REGISTER", "分歧记录", "REGISTRO DE DIVERGÊNCIAS"),
-        "empty": ("Aucune divergence enregistrée pour le moment.", "No divergence recorded yet.", "暂时没有分歧记录。", "Nenhuma divergência registrada até agora."),
         "discovered": ("NOUVELLE CHRONOLOGIE DÉCOUVERTE", "NEW TIMELINE DISCOVERED", "发现新时间线", "NOVA CRONOLOGIA DESCOBERTA"),
-        "recorded": ("Votre résultat a été enregistré. La suite de cette chronologie n’est pas encore publiée.", "Your result has been recorded. The continuation of this timeline has not been released yet.", "你的结果已记录。这条时间线的后续内容尚未发布。", "Seu resultado foi registrado. A continuação desta cronologia ainda não foi publicada."),
-        "redirect": ("En poursuivant, vous rejoindrez la chronologie actuellement disponible : les événements suivants correspondront à un autre résultat. Votre découverte reste dans le registre.", "Continuing will take you to the currently available timeline: the next events will reflect a different result. Your discovery remains in the register.", "继续后将进入当前开放的时间线：接下来的事件对应另一种结果。你的发现仍保存在记录中。", "Ao continuar, você seguirá a cronologia disponível: os próximos eventos corresponderão a outro resultado. Sua descoberta permanecerá no registro."),
+        "redirect": ("En poursuivant, vous rejoindrez la chronologie actuellement disponible : les événements suivants correspondront à un autre résultat.", "Continuing will take you to the currently available timeline: the next events will reflect a different result.", "继续后将进入当前开放的时间线：接下来的事件对应另一种结果。", "Ao continuar, você seguirá a cronologia disponível: os próximos eventos corresponderão a outro resultado."),
         "proceed": ("POURSUIVRE LA CHRONOLOGIE DISPONIBLE", "CONTINUE THE AVAILABLE TIMELINE", "继续可用时间线", "CONTINUAR A CRONOLOGIA DISPONÍVEL"),
         "menu": ("RETOURNER AU MENU PRINCIPAL", "RETURN TO MAIN MENU", "返回主菜单", "VOLTAR AO MENU PRINCIPAL"),
         "j03_trade": ("J03 — Commerce : amendement adopté", "D03 — Trade: amendment adopted", "第03天 — 贸易：修正案通过", "D03 — Comércio: emenda aprovada"),
@@ -47,14 +43,11 @@ init python:
         "retry_title": ("UNE AUTRE ISSUE EXISTE", "ANOTHER OUTCOME EXISTS", "存在另一种结果", "EXISTE OUTRO RESULTADO"),
         "retry_body": ("Cette issue mène à une branche de l’extension « L’Origine ». Dans l’édition gratuite, recommencez la séquence pour atteindre la conclusion disponible.", "This outcome leads to a branch of the expansion “L’Origine”. In the free edition, retry the sequence to reach the available conclusion.", "该结果通向扩展《L’Origine》的分支。免费版中，请重试此片段以到达当前可用的结局。", "Este resultado leva a um ramo da expansão « L’Origine ». Na edição gratuita, tente a sequência novamente para chegar à conclusão disponível."),
         "retry": ("RECOMMENCER LA SÉQUENCE", "RETRY SEQUENCE", "重试片段", "TENTAR A SEQUÊNCIA NOVAMENTE"),
-        "divergences_count": ("Divergences enregistrées", "Recorded divergences", "已记录分歧", "Divergências registradas"),
-        "recorded_short": ("Résultat enregistré dans le registre.", "Outcome saved in the register.", "结果已保存至记录。", "Resultado salvo no registro."),
-        "register_note": ("Ce registre conserve vos résultats, pas un point de reprise. Les nouvelles chronologies seront accessibles lorsque leur publication et leur reprise auront été préparées.", "This register saves your outcomes, not a resume point. New timelines will be accessible once their release and replay have been prepared.", "此记录保存你的结果，而非存档点。新时间线将在发布和重玩入口准备完成后开放。", "Este registro salva seus resultados, não um ponto de retomada. Novas cronologias ficarão acessíveis quando sua publicação e retomada estiverem preparadas."),
         "about_intro": ("Visual novel de tension, de votes et de survie sociale dans le Conclave orbital.", "A visual novel of tension, voting and social survival in the orbital Conclave.", "一部关于轨道议会中的紧张局势、投票与社会生存的视觉小说。", "Visual novel de tensão, votações e sobrevivência social no Conclave orbital."),
         "unknown": ("INCONNUE", "UNKNOWN", "未知", "DESCONHECIDA"),
         "about_body": ("Édition évolutive. Découvrez une première histoire gratuite et de nouvelles chronologies au fil des mises à jour.", "Evolving edition. Discover a first free story and new timelines through updates.", "持续更新版。体验首个免费故事，并通过更新探索新的时间线。", "Edição evolutiva. Descubra uma primeira história gratuita e novas cronologias com as atualizações."),
     }
-    KD_EVOLUTION_DIVERGENCES = ("j03_trade", "j09_gatherings", "j12_debate")
+    KD_EVOLUTION_OUTCOMES = ("j03_trade", "j09_gatherings", "j12_debate")
     # Retirer un id uniquement quand la branche est prête à être publiée.
     KD_EVOLUTION_PENDING_NODES = {
         "day_4_trade", "day_5_trade", "day_5_choice_julian",
@@ -70,11 +63,6 @@ init python:
     def kd_evolution_acknowledge():
         persistent.kd_evolution_ack = True
         renpy.save_persistent()
-
-    def kd_evolution_record(key):
-        if key in KD_EVOLUTION_DIVERGENCES and key not in (persistent.kd_evolution_divergences or []):
-            persistent.kd_evolution_divergences = list(persistent.kd_evolution_divergences or []) + [key]
-            renpy.save_persistent()
 
     def kd_evolution_pending(node):
         return bool(node and (node["id"] in KD_EVOLUTION_PENDING_NODES
@@ -222,37 +210,3 @@ screen kd_evolution_menu_panel():
                 text kd_evo("news_body") size 22 color "#B9CDDA"
                 textbutton kd_evo("view") style "kd_evolution_button" text_size 23 action [Function(kd_evolution_clear_news), ShowMenu("roadmap_menu")]
             textbutton kd_evo("about") style "kd_evolution_button" text_size 23 action Show("kd_evolution_information")
-            text (kd_evo("divergences_count") + " : %d" % len(persistent.kd_evolution_divergences or [])) size 21 color "#B9CDDA"
-            textbutton kd_evo("register") style "kd_evolution_button" text_size 23 action Show("kd_evolution_register")
-
-screen kd_evolution_register():
-    modal True
-    zorder 290
-    add Solid("#030914E8")
-    frame:
-        xalign 0.5 yalign 0.5 xsize 1060
-        padding (42, 38)
-        background Solid("#102336")
-        vbox:
-            spacing 18
-            text kd_evo("register") size 40 color "#91DDF3"
-            text kd_evo("register_note") size 24 color "#B7CBD9" xmaximum 950
-            viewport:
-                xsize 950 ysize 260
-                mousewheel True
-                draggable True
-                scrollbars "vertical"
-                vbox:
-                    spacing 12
-                    if persistent.kd_evolution_divergences:
-                        for key in persistent.kd_evolution_divergences:
-                            if key in KD_EVOLUTION_DIVERGENCES:
-                                frame:
-                                    xsize 900
-                                    padding (16, 10)
-                                    background Solid("#15384A")
-                                    text kd_evo(key) size 27 color "#D6F2FF"
-                    else:
-                        text kd_evo("empty") size 26 color "#B7CBD9"
-            textbutton kd_evo("close") style "kd_evolution_button" action Hide("kd_evolution_register") xalign 0.5
-    key "game_menu" action Hide("kd_evolution_register")

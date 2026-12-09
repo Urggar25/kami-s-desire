@@ -34,7 +34,7 @@ def allowed(node, dlc=True, secret=True):
 env = dict(ROADMAP_NODES=nodes, ROADMAP_NODE_BY_ID=by_id, roadmap_is_day=is_day,
            roadmap_is_timeline_node=is_timeline, roadmap_should_show=lambda n: True)
 engine = (folder / "roadmap_fragments.rpy").read_text(encoding="utf-8")
-exec(compile(textwrap.dedent(engine.split("init -1 python:\n", 1)[1]), "roadmap_fragments.rpy", "exec"), env)
+exec(compile(textwrap.dedent(engine.split("init -1 python:\n", 1)[1].split("\ninit 100 python:", 1)[0]), "roadmap_fragments.rpy", "exec"), env)
 for dlc, secret in ((False, False), (True, False), (True, True)):
     env["roadmap_should_show"] = lambda n: allowed(n, dlc, secret)
     pending = ["day_0"]
@@ -64,3 +64,26 @@ for dlc, secret in ((False, False), (True, False), (True, True)):
     assert ("ending_j30_julian_return" in all_nodes) == dlc
     print("DLC=%s secret=%s: %d fragments, max %d nodes, %d distinct nodes" % (dlc, secret, len(fragments), max(len(f["nodes"]) for f in fragments.values()), len(all_nodes)))
 print("OK — local graph contracts")
+
+# UI entry contracts: active day rather than previously seen labels, exact boundary navigation.
+from types import SimpleNamespace
+env["roadmap_should_show"] = lambda n: allowed(n, True, True)
+env["kd_evolution_pending"] = lambda n: False
+env["store"] = SimpleNamespace(main_menu=True, current_day=24,
+    kd_rm_active_day_node="day_24_0_1_1_0_0", roadmap_current_node=None,
+    roadmap_unlocked_nodes=[])
+assert env["kd_rm_open"]()["selected"] == "day_0"
+env["store"].main_menu = False
+assert env["kd_rm_open"]()["selected"] == "day_24_0_1_1_0_0"
+for day, key in [(5,"day_5_trade"),(10,"day_10_0_1_1"),(15,"day_15_0_1_1_0"),(20,"day_20_0_1_1_0"),(25,"day_25_0_1_1_0_1")]:
+    env["store"].current_day = day
+    env["store"].kd_rm_active_day_node = key
+    nav = env["kd_rm_open"]()
+    assert nav["selected"] == key, (day, nav["selected"])
+    assert nav["fragment"]["anchor"] == key, (day, nav["fragment"]["anchor"])
+    assert nav["trail"][-1][1] == key
+env["store"].current_day = 27
+for key in ("day_tomas_nyra_27", "day_27_0_1_1_0_1", "day_27_secret_0_1_1_0_0_1"):
+    env["store"].kd_rm_active_day_node = key
+    assert env["kd_rm_open"]()["selected"] == key
+print("OK — main menu, HUD day and boundary history")
