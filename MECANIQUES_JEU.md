@@ -260,7 +260,7 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 
 | Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
 |---|---|---|---|
-| Plein écran adaptatif | Recadre un décor en mode cover quelle que soit la résolution. | `game/script.rpy` | `scene bg_cafeteria at adaptive_fullscreen` |
+| Plein écran adaptatif | Applique un cover centré avec les dimensions virtuelles explicites (`config.screen_width`, `config.screen_height`) ; utilisé par les scènes, CG, fonds P&C et les trois images de porte. `cover_screen` partage les mêmes règles. Les proportions sont conservées ; les sprites et le HUD ne sont pas redimensionnés. | `game/script.rpy`, `game/scenario/map.rpy`, `game/visuals/scene_backgrounds.rpy` | `scene bg_cafeteria at adaptive_fullscreen` |
 | Flou de décor | Remplace le fond courant par sa version floutée sans toucher aux sprites. | `game/script.rpy` | `$ bg_set_blur(True, blur_radius=2.0)` |
 | Focus manuel de personnage | Force focus, atténuation du groupe et caméra sur un personnage hors callback de dialogue. | `game/script.rpy` | `$ cinematic_focus("lysa", t=0.30)` |
 | Période de la journée | Pilote HUD et éclairage automatique avec une valeur Matin/Après-midi/Soir/Nuit. | `game/ui/day1_interface.rpy`, `game/visuals/scene_backgrounds.rpy` | `$ current_period = "Nuit"` |
