@@ -339,6 +339,9 @@ transform slow_zoom_creep:
 
 transform unease_drift:
     subpixel True
+    xalign .5
+    yalign .5
+    zoom 1.02
     xoffset 0 yoffset 0
     block:
         linear 3.0 xoffset 4 yoffset -3
@@ -404,6 +407,8 @@ transform push_in_fast:
 
 transform lean_left:
     subpixel True
+    xalign .5
+    yalign .5
     linear 6.0 xoffset -18 zoom 1.06
 
 transform horror_push:
@@ -438,10 +443,11 @@ transform haunted_background:
 transform shuttle_background:
     subpixel True
     xalign 0.5 yalign 0.5
-    zoom 1.04
+    rotate_pad False
+    zoom 1.05
     block:
         ease 4.5 xoffset -12 yoffset -14 rotate -0.35 zoom 1.075
-        ease 4.5 xoffset 12 yoffset 14 rotate 0.35 zoom 1.04
+        ease 4.5 xoffset 12 yoffset 14 rotate 0.35 zoom 1.05
         repeat
 
 

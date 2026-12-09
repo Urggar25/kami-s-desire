@@ -496,3 +496,13 @@ Les Archives des fins affichent une collection par jeu/extension à partir de `K
 | Fond de sécurité opaque | Couche indépendante derrière les décors, non affectée par les secousses ou la caméra ; ne remplace pas le cadrage correct. | `game/motion_design/scene_visuals.rpy` | `$ kd_ensure_opaque_backdrop()` |
 
 Le menu de choix mineurs adapte sa hauteur au nombre estimé de lignes et permet le défilement, notamment pour les choix de la barricade au J30. Les images, le scénario et les chaînes de dialogue restent inchangés.
+
+
+## Politique plein écran des décors
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Plein écran obligatoire | Applique automatiquement `adaptive_fullscreen` aux fonds/CG narratifs affichés par `scene` ou `show`, même sans clause `at`, avant leurs effets spécifiques. Sprites et GUI exclus. | `game/script.rpy` | `scene bg_chambre_iris at adaptive_fullscreen` |
+| Focus sans débordement | Centre de transformation commun ; décalages bornés à la surface couverte au zoom courant, marge de filtrage d'un pixel ; rotations sans padding artificiel. | `game/script.rpy`, `game/motion_design/dialogue_direction.rpy` | `$ cam_move(fx=.15, fy=.5, z=1.35)` |
+
+Le mode cover conserve le ratio des images ; aucune rotation fictive à 0 degré ne doit introduire de rembourrage transparent. Les effets de décor avec déplacement ou rotation doivent garder une marge de zoom suffisante. Les fonds Python via `bg_show` et `bg_set_blur` suivent la même politique. Les images de taille volontairement limitée (portraits, cartes, UI, mini-jeux) ne sont pas étirées.

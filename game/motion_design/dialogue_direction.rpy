@@ -109,6 +109,9 @@ transform kd_direct_cam_ease(dx0, dy0, z0, dx1, dy1, z1, t):
     subpixel True
     xalign 0.5
     yalign 0.5
+    transform_anchor True
+    rotate None
+    rotate_pad False
     xoffset dx0
     yoffset dy0
     zoom z0
@@ -118,6 +121,9 @@ transform kd_direct_cam_linear(dx0, dy0, z0, dx1, dy1, z1, t):
     subpixel True
     xalign 0.5
     yalign 0.5
+    transform_anchor True
+    rotate None
+    rotate_pad False
     xoffset dx0
     yoffset dy0
     zoom z0
@@ -127,6 +133,9 @@ transform kd_direct_cam_out(dx0, dy0, z0, dx1, dy1, z1, t):
     subpixel True
     xalign 0.5
     yalign 0.5
+    transform_anchor True
+    rotate None
+    rotate_pad False
     xoffset dx0
     yoffset dy0
     zoom z0
@@ -136,6 +145,9 @@ transform kd_direct_cam_in(dx0, dy0, z0, dx1, dy1, z1, t):
     subpixel True
     xalign 0.5
     yalign 0.5
+    transform_anchor True
+    rotate None
+    rotate_pad False
     xoffset dx0
     yoffset dy0
     zoom z0
@@ -160,6 +172,10 @@ init python:
             w, h = config.screen_width, config.screen_height
             dx0, dy0 = (0.5-x0)*w*(z0-1), (0.5-y0)*h*(z0-1)
             dx1, dy1 = (0.5-x)*w*(z-1), (0.5-y)*h*(z-1)
+            dx0 = kd_camera_safe_offset(dx0, w, z0)
+            dy0 = kd_camera_safe_offset(dy0, h, z0)
+            dx1 = kd_camera_safe_offset(dx1, w, z)
+            dy1 = kd_camera_safe_offset(dy1, h, z)
             if not t:
                 dx0, dy0, z0 = dx1, dy1, z
             renpy.show_layer_at([], layer=layer, camera=True)

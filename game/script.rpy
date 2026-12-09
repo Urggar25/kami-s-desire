@@ -96,9 +96,12 @@ transform adaptive_fullscreen:
     xalign 0.5
     yalign 0.5
     zoom 1.0
+    xzoom 1.0
+    yzoom 1.0
     xoffset 0
     yoffset 0
-    rotate 0.0
+    rotate None
+    rotate_pad False
 
 init -2:
     transform cover_screen:
@@ -106,6 +109,13 @@ init -2:
         fit "cover"
         xalign 0.5
         yalign 0.5
+        zoom 1.0
+        xzoom 1.0
+        yzoom 1.0
+        xoffset 0
+        yoffset 0
+        rotate None
+        rotate_pad False
 
 
 # ------------------------------------------------------------
@@ -117,7 +127,8 @@ init python:
     from functools import partial as _kd_camera_partial
 
     def kd_camera_safe_offset(offset, dimension, zoom):
-        edge = max(0.0, float(dimension) * (max(1.0, zoom) - 1.0) / 2.0)
+        # Reserve one pixel at the exact edge for texture filtering / rounding.
+        edge = max(0.0, float(dimension) * (max(1.0, zoom) - 1.0) / 2.0 - 1.0)
         return max(-edge, min(edge, offset))
 
     def cinema_mouse_follow(trans, st, at, params=None):
@@ -160,6 +171,9 @@ init python:
 transform cam_runtime(dx0=0, dy0=0, z0=1.0, dx1=0, dy1=0, z1=1.0, t=0.6, speaker_mode=False):
     xalign 0.5
     yalign 0.5
+    transform_anchor True
+    rotate None
+    rotate_pad False
     zoom z0
     xoffset dx0
     yoffset dy0
@@ -317,6 +331,10 @@ init python:
             dy0 = int((0.5 - y0) * (sh * (z0 - 1.0)))
             dx1 = int((0.5 - x1) * (sw * (z1 - 1.0)))
             dy1 = int((0.5 - y1) * (sh * (z1 - 1.0)))
+            dx0 = kd_camera_safe_offset(dx0, sw, z0)
+            dy0 = kd_camera_safe_offset(dy0, sh, z0)
+            dx1 = kd_camera_safe_offset(dx1, sw, z1)
+            dy1 = kd_camera_safe_offset(dy1, sh, z1)
             if t == 0.0:
                 dx0, dy0, z0 = dx1, dy1, z1
             # Snapshot de la position précédente pour débuter la transition
@@ -340,6 +358,7 @@ init python:
                 dx1=dx1, dy1=dy1, z1=z1,
                 t=t, speaker_mode=(z1 >= CINEMA_SPEAKER_ZOOM_MIN)
             )
+            renpy.show_layer_at([], layer=ly, camera=True)
             renpy.show_layer_at([], layer=ly)
             renpy.show_layer_at([tr], layer=ly)
 
@@ -486,12 +505,15 @@ init python:
     def bg_show(name, at_list=None, layer="bgcam", blurred=False, blur_radius=2.0):
         if at_list is None:
             at_list = []
+        at_list = list(at_list)
+        if adaptive_fullscreen not in at_list:
+            at_list.insert(0, adaptive_fullscreen)
 
         store.current_bg_name = name
         store.bg_is_blurred = blurred
 
         renpy.scene(layer=layer)
-        renpy.show("BG", what=bg_disp(name, blurred, blur_radius), layer=layer, at_list=[adaptive_fullscreen] + list(at_list))
+        renpy.show("BG", what=bg_disp(name, blurred, blur_radius), layer=layer, at_list=at_list)
 
     def bg_set_blur(blurred, blur_radius=2.0, layer="bgcam"):
         if not store.current_bg_name or not renpy.showing("BG", layer=layer):
@@ -500,7 +522,10 @@ init python:
             return
 
         store.bg_is_blurred = blurred
-        renpy.show("BG", what=bg_disp(store.current_bg_name, blurred, blur_radius), layer=layer)
+        transforms = list(renpy.get_at_list("BG", layer=layer) or ())
+        if adaptive_fullscreen not in transforms and cover_screen not in transforms:
+            transforms.insert(0, adaptive_fullscreen)
+        renpy.show("BG", what=bg_disp(store.current_bg_name, blurred, blur_radius), layer=layer, at_list=transforms)
 
 
 # ------------------------------------------------------------
@@ -1024,3 +1049,30 @@ label start:
 # $ bg_show("bg_cg006", at_list=[adaptive_fullscreen], blurred=False)
 # $ showGroup([("noam", "neutre", 0.30), ("lysa", "neutre", 0.70)])
 # ------------------------------------------------------------
+
+# Central fullscreen rule: applies to narrative background tags, not sprites or UI.
+# Explicit at-lists remain in their original order after the cover transform.
+init 100 python:
+    import re as _kd_fullscreen_re
+
+    def kd_is_narrative_background(name):
+        parts = name.split() if isinstance(name, str) else (name if isinstance(name, (tuple, list)) else ())
+        if not parts:
+            return False
+        tag = str(parts[0]).lower()
+        return (tag == "bg" or tag.startswith(("bg_", "couloir_"))
+                or tag in ("noam_salle_bain", "stockage", "door_destination_bg")
+                or bool(_kd_fullscreen_re.fullmatch(r"cg[0-9]+(?:_[0-9]+)?|(?:chambre|cafeteria|archive|canon|conclave|dortoir|gymnase|infirmerie|maintenance|observation|repos|sas)[0-9]+(?:_[0-9]+)?", tag)))
+
+    _kd_previous_config_show = config.show
+
+    def kd_fullscreen_show(name, at_list=None, *args, **kwargs):
+        transforms = list(at_list or ())
+        tag = kwargs.get("tag")
+        layer = kwargs.get("layer")
+        if layer in (None, "master", "bgcam") and (kd_is_narrative_background(name) or kd_is_narrative_background(tag)):
+            if adaptive_fullscreen not in transforms and cover_screen not in transforms:
+                transforms.insert(0, adaptive_fullscreen)
+        return _kd_previous_config_show(name, transforms, *args, **kwargs)
+
+    config.show = kd_fullscreen_show
