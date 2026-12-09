@@ -2236,17 +2236,17 @@ translate english strings:
 translate english 2e535864_5:
 
     # noam fatigue "Je sais."
-    noam fatigue ""
+    noam fatigue "I know."
 
 # game/scenario/10_0_1_1.rpy:580
 translate english a56405d6_3:
 
     # noam neutre "Oui."
-    noam neutre ""
+    noam neutre "Yes."
 
 # game/scenario/10_0_1_1.rpy:777
 translate english 911492c2_4:
 
     # noam neutre "D'accord."
-    noam neutre ""
+    noam neutre "Okay."
 

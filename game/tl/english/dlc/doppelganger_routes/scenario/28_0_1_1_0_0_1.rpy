@@ -2534,5 +2534,5 @@ translate english strings:
 translate english 9c64649d_3:
 
     # noam neutre "Ouais."
-    noam neutre ""
+    noam neutre "Yeah."
 

@@ -1946,5 +1946,5 @@ translate english strings:
 translate english 2e535864_4:
 
     # noam fatigue "Je sais."
-    noam fatigue ""
+    noam fatigue "I know."
 

@@ -3032,11 +3032,11 @@ translate english strings:
 translate english fe61dd99:
 
     # noam taquin "Très rassurant."
-    noam taquin ""
+    noam taquin "That's reassuring."
 
 # game/scenario/12_0_1_1.rpy:846
 translate english 911492c2_5:
 
     # noam neutre "D'accord."
-    noam neutre ""
+    noam neutre "Okay."
 

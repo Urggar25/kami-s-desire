@@ -3454,11 +3454,11 @@ translate english strings:
 translate english 2e535864_7:
 
     # noam fatigue "Je sais."
-    noam fatigue ""
+    noam fatigue "I know."
 
 # game/scenario/20_0_1_1_0.rpy:1667
 translate english 78eb9349_6:
 
     # noam fatigue "Non."
-    noam fatigue ""
+    noam fatigue "No."
 

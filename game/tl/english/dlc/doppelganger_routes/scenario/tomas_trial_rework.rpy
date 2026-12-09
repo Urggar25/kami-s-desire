@@ -6492,5 +6492,5 @@ translate english strings:
 translate english a6049de5:
 
     # elen surpris "Quoi ?"
-    elen surpris ""
+    elen surpris "What?"
 

@@ -3754,5 +3754,5 @@ translate english strings:
 translate english 0a62bcd9_2:
 
     # noam neutre "Je sais."
-    noam neutre ""
+    noam neutre "I know."
 

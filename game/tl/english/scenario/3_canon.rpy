@@ -2972,41 +2972,41 @@ translate english day3_before_objection_protocol_minigame_db4af6ed:
 translate english day3_collect_vote_argument_4c6abd04:
 
     # think "Je saisis ma tablette. J'aimerais bien que ce vote change quelque chose pour Juliette, mais je vais attendre de voir le texte avant de me décider."
-    think ""
+    think "I grab my tablet. I hope this vote changes something for Juliette, but I'll wait until I've seen the actual text before I make up my mind."
 
 # game/scenario/3_canon.rpy:362
 translate english day3_collect_vote_argument_a18ee143:
 
     # think "J'ai repensé au dîner une bonne partie de la nuit. Tomas avait tellement peur qu'il s'est même excusé de pas avoir fini son thé. J'espère qu'il viendra manger ce matin."
-    think ""
+    think "I spent half the night thinking about dinner. Tomas was so scared, he even apologized for not finishing his tea. I hope he comes down for breakfast."
 
 # game/scenario/3_canon.rpy:746
 translate english day3_collect_vote_argument_1799c825:
 
     # think "Elen s'interrompt en la voyant approcher. Je me décale pour lui laisser de la place, mais je garde ma chaise entre nous."
-    think ""
+    think "Elen stops talking when she sees her coming. I move over to make room, but I keep my chair between us."
 
 # game/scenario/3_canon.rpy:763
 translate english day3_collect_vote_argument_d3aed3e8:
 
     # iris reflechit "Avant de repartir sur le vote, évite de t'en prendre aux gens qui ne sont pas d'accord avec toi. J'ai entendu parler de ce qui s'est passé avec Tomas."
-    iris reflechit ""
+    iris reflechit "Before we get back to the vote, how about you don't go after people who disagree with you? I heard what happened with Tomas."
 
 # game/scenario/3_canon.rpy:764
 translate english day3_collect_vote_argument_b3f94277:
 
     # mara neutre "Je suis venue manger, Iris. Je vais pas recommencer à m'engueuler avec quelqu'un dès le petit-déjeuner."
-    mara neutre ""
+    mara neutre "I'm here to eat, Iris. I'm not getting into another fight over breakfast."
 
 # game/scenario/3_canon.rpy:768
 translate english day3_collect_vote_argument_15b2d437:
 
     # mara reflechit "Pour le commerce, j'aimerais juste voir ce qu'on va signer avant que vous sortiez les confettis."
-    mara reflechit ""
+    mara reflechit "As for trade, I'd just like to see what we're signing before you break out the confetti."
 
 # game/scenario/3_canon.rpy:1058
 translate english day3_collect_vote_argument_1ef9e608:
 
     # tomas inquiet "Hier soir avec Mara, j'ai cru qu'elle allait me frapper. Et aujourd'hui c'est Julian qui me coince dans un couloir. J'aimerais juste pouvoir réfléchir sans que quelqu'un me tombe dessus."
-    tomas inquiet ""
+    tomas inquiet "Last night I thought Mara was going to hit me. Now Julian's cornering me in a hallway. I'd just like a minute to think without somebody jumping down my throat."
 
