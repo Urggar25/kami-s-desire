@@ -74,8 +74,8 @@ init -2 python:
         },
         {
             "id": "ending_day1_asphyxia",
-            "title": "FIN 0 — L'air vient à manquer",
-            "short": "FIN 0",
+            "title": "FIN 01 — L'air vient à manquer",
+            "short": "FIN 01",
             "label": "_1_CHOICE_FATAL_END",
             "category": "ending",
             "kind": "ending",

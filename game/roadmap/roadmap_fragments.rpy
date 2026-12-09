@@ -74,6 +74,7 @@ init -1 python:
 
     def kd_rm_checkpoint_for(key):
         return {
+            "choice_day1_door": "j1_door",
             "split_noam_iris": "j20_knife", "qte_noam_iris": "j20_qte",
             "choice_kael_depart": "j20_kael", "day_21_kael_leave": "j21_qte",
             "critical_choice_j24_production": "j24_archives",

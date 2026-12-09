@@ -13,7 +13,8 @@ for path in registry_paths:
         key, number, day, node, art, choice, pack = m.groups()
         assert key not in registered, key
         registered[key] = (int(number), node, art, choice, pack)
-assert "free_grille" in registered
+assert {key for key, entry in registered.items() if not entry[-1]} == {"free_asphyxia", "free_grille"}
+assert sorted(entry[0] for entry in registered.values() if not entry[-1]) == [1, 2]
 paid = [entry for entry in registered.values() if entry[-1]]
 if (game / "dlc/doppelganger_routes/endings.rpy").exists():
     assert sorted(e[0] for e in paid) == list(range(1, 15))

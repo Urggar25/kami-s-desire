@@ -20,6 +20,8 @@ init -40 python:
     KD_DLC_CATALOG = {
         "doppelganger_routes": {
             "title": "L’Origine",
+            "ending_count": 14,
+            "ending_titles": ("L’Origine", "The Origin", "起源", "A Origem"),
             "subtitle": "Un autre regard sur les derniers jours du Conclave",
             "description": "Après la première fin gratuite, découvrez les autres choix et leurs conséquences.",
             "entry_label": "kd_doppelganger_pack_ready",

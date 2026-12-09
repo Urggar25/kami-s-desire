@@ -714,6 +714,7 @@ label _1_CHOICE_DEATH:
 
 label _1_CHOICE:
     $ roadmap_unlock("choice_day1_door", set_current=False)
+    $ kd_ending_checkpoint("j1_door")
 
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Tenter d'ouvrir la porte":{"label":"_1_CHOICE_DEATH"}}):
         "Que devrions-nous faire ?"
@@ -794,6 +795,7 @@ label _1_CHOICE:
             play sound "audio/sfx_tinnitus.wav"
             pause 0.35
             camera master
+            $ kd_ending_checkpoint("replay_free_asphyxia")
             scene cg007 at adaptive_fullscreen, day1_asphyxia_cg with Dissolve(0.28)
             $ unlock_gallery_image("cg007")
             $ _day1_asphyxia_deaths = register_day1_asphyxia_death()
@@ -3093,7 +3095,7 @@ label _1_CHOICE_FATAL_END:
     $ _cinema_manual_speaker_focus = False
     $ _cinema_manual_override = False
     $ roadmap_complete("choice_day1_door")
-    $ roadmap_complete("ending_day1_asphyxia")
+    $ kd_ending_record("free_asphyxia")
     $ hideGroup()
     stop music fadeout 0.6
     scene black with dissolve
@@ -3103,7 +3105,8 @@ label _1_CHOICE_FATAL_END:
         _("L'air vient à manquer"),
         _("JOUR 01 // PORTE INTERDITE"),
         ending_label=_("FIN PRÉMATURÉE"),
-        button_text=_("OUVRIR LA ROADMAP")
+        button_text=_("OUVRIR LA ROADMAP"),
+        ending_id="free_asphyxia"
     )
     jump _1_CHOICE_FATAL_ROADMAP
 

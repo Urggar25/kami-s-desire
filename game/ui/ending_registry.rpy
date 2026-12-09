@@ -1,12 +1,22 @@
 # KAMI.CORE — catalogue et reprise des conclusions.
 default persistent.kd_endings_discovered = []
 default persistent.kd_ending_checkpoint_slots = []
+default persistent.kd_ending_pack_counts = {}
 
 init -30 python:
     KD_ENDINGS = {}
     KD_ENDING_UI = {
-        "checkpoints": ("POINTS DE REPRISE", "CHECKPOINTS", "检查点", "PONTOS DE RETORNO"),
-        "free_code": ("FIN GRATUITE // JOUR 20", "FREE ENDING // DAY 20", "免费结局 // 第20天", "FINAL GRATUITO // DIA 20"),
+        "collection": ("COLLECTION", "COLLECTION", "收藏", "COLEÇÃO"),
+        "collections": ("CHRONOLOGIES", "TIMELINES", "时间线", "CRONOLOGIAS"),
+        "progress": ("FINS DÉCOUVERTES", "ENDINGS DISCOVERED", "已发现结局", "FINAIS DESCOBERTOS"),
+        "unseen": ("NON DÉCOUVERTE", "UNDISCOVERED", "未发现", "NÃO DESCOBERTO"),
+        "installed": ("INSTALLÉ", "INSTALLED", "已安装", "INSTALADO"),
+        "not_installed": ("NON INSTALLÉ", "NOT INSTALLED", "未安装", "NÃO INSTALADO"),
+        "expansion": ("EXTENSION", "EXPANSION", "扩展", "EXPANSÃO"),
+        "select": ("Sélectionnez une fin découverte pour consulter son illustration.", "Select a discovered ending to view its illustration.", "选择已发现的结局查看插图。", "Selecione um final descoberto para ver sua ilustração."),
+        "locked_body": ("Cette conclusion reste à découvrir.", "This ending is yet to be discovered.", "此结局尚未发现。", "Este final ainda não foi descoberto."),
+        "replay_missing": ("Relecture indisponible pour cette ancienne partie.", "Replay unavailable for this older playthrough.", "旧存档无法重温此结局。", "Reexibição indisponível para esta partida antiga."),
+        "no_collection": ("Aucune conclusion disponible.", "No endings available.", "暂无可用结局。", "Nenhum final disponível."),
         "archives": ("ARCHIVES DES FINS", "ENDING ARCHIVES", "结局档案", "ARQUIVO DE FINAIS"),
         "free": ("JEU DE BASE", "BASE GAME", "本体游戏", "JOGO BASE"),
         "pack": ("L’ORIGINE", "THE ORIGIN", "起源", "A ORIGEM"),
@@ -21,29 +31,10 @@ init -30 python:
         "continue": ("CONTINUER", "CONTINUE", "继续", "CONTINUAR"),
         "no_save": ("Point de reprise indisponible : rejouez cette branche pour le créer.", "Checkpoint unavailable: play this branch to create it.", "暂无检查点，请重新游玩该路线。", "Ponto de retorno indisponível: jogue esta rota para criá-lo."),
         "confirm": ("Charger ce point de reprise ? La partie en cours sera remplacée.", "Load this checkpoint? Your current session will be replaced.", "加载检查点？当前进度将被替换。", "Carregar este ponto? A sessão atual será substituída."),
-        "hint": ("INDICE", "HINT", "提示", "DICA"),
-        "hide_hint": ("MASQUER L’INDICE", "HIDE HINT", "隐藏提示", "OCULTAR DICA"),
-        "hint_generic": ("Explorez une autre décision ou un autre résultat de mini-jeu dans la roadmap.", "Explore a different choice or minigame result in the roadmap.", "在路线图中尝试其他选择或小游戏结果。", "Explore outra escolha ou resultado de minijogo no mapa."),
         "dlc_locked": ("L’extension n’est pas installée.", "The expansion is not installed.", "尚未安装扩展内容。", "A expansão não está instalada."),
         "day": ("JOUR", "DAY", "第", "DIA"),
         "ending": ("FIN", "ENDING", "结局", "FINAL"),
     }
-
-    KD_ENDING_CHECKPOINTS = [
-        ("j20_knife", "J20 — Le couteau", "D20 — The knife", "第20天 — 刀", "D20 — A faca"),
-        ("j20_qte", "J20 — La confrontation", "D20 — Confrontation", "第20天 — 对峙", "D20 — Confronto"),
-        ("j20_kael", "J20 — La décision de partir", "D20 — The decision to leave", "第20天 — 离开的决定", "D20 — A decisão de partir"),
-        ("j21_qte", "J21 — L’épreuve", "D21 — The challenge", "第21天 — 考验", "D21 — O desafio"),
-        ("j24_archives", "J24 — Les archives", "D24 — The archives", "第24天 — 档案", "D24 — Os arquivos"),
-        ("j24_vote", "J24 — Le vote", "D24 — The vote", "第24天 — 投票", "D24 — A votação"),
-        ("j26_camera", "J26 — Une décision difficile", "D26 — A difficult decision", "第26天 — 艰难的决定", "D26 — Uma decisão difícil"),
-        ("j26_trial", "J26 — Dernière réfutation", "D26 — Final refutation", "第26天 — 最后反驳", "D26 — Última refutação"),
-        ("j28_target", "J28 — Le choix", "D28 — The choice", "第28天 — 选择", "D28 — A escolha"),
-        ("j29_syringe", "J29 — Le dilemme", "D29 — The dilemma", "第29天 — 两难", "D29 — O dilema"),
-        ("j29_release", "J29 — La décision", "D29 — The decision", "第29天 — 决定", "D29 — A decisão"),
-        ("j30_escape", "J30 — La sortie", "D30 — The way out", "第30天 — 出路", "D30 — A saída"),
-        ("j30_zero", "J30 — Le dernier choix", "D30 — The final choice", "第30天 — 最后的选择", "D30 — A última escolha"),
-    ]
 
     def kd_ending_local(values):
         return values[{"english": 1, "chinese": 2, "portuguese": 3}.get(preferences.language, 0)]
@@ -66,23 +57,30 @@ init -30 python:
         return next((e for e in KD_ENDINGS.values() if e["node"] == node_id and kd_ending_available(e)), None)
 
     def kd_ending_known(ending_id):
-        return ending_id in (persistent.kd_endings_discovered or [])
+        # The existing persistent death counter is evidence of actually reaching
+        # the asphyxia scene, including before the new registry was introduced.
+        return ending_id in (persistent.kd_endings_discovered or []) or (
+            ending_id == "free_asphyxia" and (getattr(persistent, "succes_day1_asphyxia_deaths", 0) or 0) > 0)
 
     def kd_ending_title(entry):
         return kd_ending_local(entry["titles"])
 
     def kd_ending_code(entry):
-        if not entry["pack"]:
-            return kd_ending_ui("free_code")
         return "%s %02d // %s %d" % (kd_ending_ui("ending"), entry["number"], kd_ending_ui("day"), entry["day"])
 
     def kd_ending_record(ending_id):
         entry = KD_ENDINGS.get(ending_id)
         if not kd_ending_available(entry) or getattr(store, "_in_replay", None):
             return
-        if not kd_ending_known(ending_id):
+        if ending_id not in (persistent.kd_endings_discovered or []):
             persistent.kd_endings_discovered = list(persistent.kd_endings_discovered or []) + [ending_id]
             renpy.save_persistent()
+        if entry["pack"]:
+            counts = dict(persistent.kd_ending_pack_counts or {})
+            counts[entry["pack"]] = sum(1 for item in kd_ending_catalog(entry["pack"]) if kd_ending_known(item["id"]))
+            if counts != (persistent.kd_ending_pack_counts or {}):
+                persistent.kd_ending_pack_counts = counts
+                renpy.save_persistent()
         roadmap_complete(entry["node"])
 
     def kd_ending_migrate():
@@ -90,10 +88,15 @@ init -30 python:
         completed = getattr(store, "roadmap_completed_nodes", []) or []
         known = list(persistent.kd_endings_discovered or [])
         for entry in KD_ENDINGS.values():
-            if kd_ending_available(entry) and entry["node"] in completed and entry["id"] not in known:
+            if kd_ending_available(entry) and (entry["node"] in completed or kd_ending_known(entry["id"])) and entry["id"] not in known:
                 known.append(entry["id"])
-        if known != (persistent.kd_endings_discovered or []):
+        counts = dict(persistent.kd_ending_pack_counts or {})
+        for pack_id in KD_DLC_CATALOG:
+            if kd_dlc_unlocked(pack_id):
+                counts[pack_id] = sum(1 for e in kd_ending_catalog(pack_id) if e["id"] in known)
+        if known != (persistent.kd_endings_discovered or []) or counts != (persistent.kd_ending_pack_counts or {}):
             persistent.kd_endings_discovered = known
+            persistent.kd_ending_pack_counts = counts
             renpy.save_persistent()
 
     def kd_ending_slot(key):
@@ -125,21 +128,36 @@ init -30 python:
             return NullAction()
         return Confirm(kd_ending_ui("confirm"), FileLoad(kd_ending_slot(key), confirm=False, slot=True), confirm_selected=True)
 
-    def kd_ending_checkpoint_title(key):
-        for row in KD_ENDING_CHECKPOINTS:
-            if row[0] == key:
-                return kd_ending_local(row[1:])
-        return ""
-
-    def kd_ending_hint(entry):
-        if kd_ending_has_checkpoint(entry["choice"]):
-            return kd_ending_checkpoint_title(entry["choice"]) + "\n" + kd_ending_ui("hint_generic")
-        return kd_ending_ui("hint_generic")
-
     def kd_ending_art(entry):
         cg = entry.get("cg")
         if cg and renpy.has_image(cg):
             return cg
         return "gui/main_menu_kami/bg_orbit.png"
 
-    kd_ending_register("free_grille", 0, 20, ("Derrière la grille", "Behind the Grille", "格栅之后", "Atrás da grade"), "ending_doppelganger_revelation", "bg_cg053", "j20_knife")
+    kd_ending_register("free_asphyxia", 1, 1, ("L'air vient à manquer", "Running Out of Air", "空气逐渐耗尽", "O ar começa a faltar"), "ending_day1_asphyxia", "cg007", "j1_door")
+    kd_ending_register("free_grille", 2, 20, ("Derrière la grille", "Behind the Grille", "格栅之后", "Atrás da grade"), "ending_doppelganger_revelation", "bg_cg053", "j20_knife")
+
+    def kd_ending_font(display=False):
+        if preferences.language == "chinese":
+            return "fonts/SourceHanSansLite.ttf"
+        return "fonts/Rajdhani-SemiBold.ttf" if display else "fonts/Barlow-Medium.ttf"
+
+    def kd_ending_collections():
+        # Counts live in the public DLC catalogue, not the paid narrative files.
+        result = []
+        packs = [(None, {})] + list(KD_DLC_CATALOG.items())
+        for pack_id, pack in packs:
+            entries = kd_ending_catalog(pack_id)
+            installed = not pack_id or kd_dlc_unlocked(pack_id)
+            total = len(entries) if installed else int(pack.get("ending_count", 0))
+            known = sum(1 for entry in entries if kd_ending_known(entry["id"]))
+            if not installed:
+                known = min(total, int((persistent.kd_ending_pack_counts or {}).get(pack_id, 0)))
+            titles = pack.get("ending_titles")
+            title = kd_ending_ui("free") if pack_id is None else (kd_ending_local(titles) if titles else pack.get("title", pack_id))
+            result.append(dict(id=pack_id, title=title, installed=installed, entries=entries, total=total, known=known, percent=int(100*known/total) if total else 0, accent="#80deeb" if not pack_id else "#f294b0"))
+        return result
+
+    def kd_ending_collection(pack_id):
+        collections = kd_ending_collections()
+        return next((c for c in collections if c["id"] == pack_id), collections[0])

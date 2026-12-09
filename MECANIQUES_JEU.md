@@ -444,7 +444,7 @@ Le splash ne modifie ni les sauvegardes ni la validation persistante de l'éditi
 | Nom | Description | Fichier source | Exemple d'appel |
 |---|---|---|---|
 | Registre des fins | Identifiants stables, numéros, titres localisés, CG et nœuds de roadmap ; les entrées DLC restent dans le pack. | `game/ui/ending_registry.rpy`, `game/dlc/doppelganger_routes/endings.rpy` | `$ kd_ending_record("free_grille")` |
-| Archives des fins | Collection persistante, progression par pack, dossiers classifiés et reprise des conclusions réellement parcourues. | `game/ui/ending_screen.rpy` | `ShowMenu("kd_ending_archive")` |
+| Archives des fins | Collection persistante de deux fins de base et des fins de chaque DLC, compteurs indépendants, dossiers classifiés et relecture des conclusions réellement parcourues. | `game/ui/ending_screen.rpy` | `ShowMenu("kd_ending_archive")` |
 | Point de reprise narratif | Enregistre l'état complet Ren'Py dans un emplacement réservé séparé des sauvegardes manuelles et de l'autre édition. | `game/ui/ending_registry.rpy` | `$ kd_ending_checkpoint("j20_knife")` |
 | Écran de fin enregistré | Affiche le titre du registre, le compteur, les archives et les actions de reprise ; le bouton Continuer de la fin gratuite reste disponible. | `game/ui/ending_screen.rpy` | `call screen kd_ending_reached(ending_id="free_grille")` |
 
@@ -482,3 +482,6 @@ Le moteur de fragments et ses identifiants restent inchangés. Le défilement es
 | Navigation contextuelle | Ouverture sur J0 depuis le menu principal, sinon sur `current_day` (HUD) et le nœud de la branche active ; retour au fragment parent depuis le nœud d'ancrage. | `game/roadmap/roadmap_fragments.rpy`, `game/roadmap/roadmap_interface.rpy` | `ShowMenu("roadmap_menu")` |
 
 Le registre séparé des divergences et les réactions de Kami ont été supprimés. Les avertissements de convergence et le registre des fins restent disponibles. Les anciens enregistrements persistants de divergences ne sont plus lus ni écrits.
+
+
+Les Archives des fins affichent une collection par jeu/extension à partir de `KD_DLC_CATALOG`, avec le total public `ending_count` même si l'extension n'est pas installée. Les deux fins de base sont « L'air vient à manquer » (J1) et « Derrière la grille » (J20). Les indices et la liste des points de reprise sont retirés de la galerie ; les sauvegardes techniques restent utilisées pour la roadmap et la relecture. Le compteur persistant d'asphyxies permet de récupérer la fin J1 des anciennes parties.
