@@ -125,7 +125,8 @@ init python:
         speaker_mode = store.cam_runtime_speaker
         w = float(config.screen_width)
         h = float(config.screen_height)
-        progress = min(1.0, max(0.0, st / max(0.001, duration)))
+        # Une remise à zéro instantanée ne doit pas conserver une frame de l'ancien plan.
+        progress = 1.0 if duration <= 0.0 else min(1.0, max(0.0, st / duration))
         smooth = progress * progress * (3.0 - 2.0 * progress)
         zoom = z0 + (z1 - z0) * smooth
         trans.zoom = zoom
@@ -161,8 +162,15 @@ init python:
         # Pas de zone hors champ, même si le locuteur est sur un bord.
         target_x = max(-edge_x, min(edge_x, target_x))
         target_y = max(-edge_y, min(edge_y, target_y))
-        trans.xoffset += (target_x - trans.xoffset) * 0.23
-        trans.yoffset += (target_y - trans.yoffset) * 0.23
+        # Le lissage peut rester en retard sur le zoom lors d'un dézoom.
+        # Borner aussi la position effectivement rendue, pas seulement la cible.
+        if duration <= 0.0 and not persistent.cinema_mouse_follow:
+            offset_x, offset_y = target_x, target_y
+        else:
+            offset_x = trans.xoffset + (target_x - trans.xoffset) * 0.23
+            offset_y = trans.yoffset + (target_y - trans.yoffset) * 0.23
+        trans.xoffset = max(-edge_x, min(edge_x, offset_x))
+        trans.yoffset = max(-edge_y, min(edge_y, offset_y))
         return 0.016
 
 transform cam_runtime(dx0=0, dy0=0, z0=1.0, dx1=0, dy1=0, z1=1.0, t=0.6, speaker_mode=False):
