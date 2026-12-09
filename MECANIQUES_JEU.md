@@ -469,3 +469,13 @@ Outil réservé à la copie de développement contenant les sources `.rpy` ; exc
 | Roadmap animée | Chronologie verticale, flèches sur les nœuds frontières, retour/avance historique, zoom, découverte et points de reprise. | `game/roadmap/roadmap_interface.rpy` | `call screen roadmap_menu(focus_node_id="day_0")` |
 
 La flèche d'un nœud frontière explore uniquement ses descendants. Les événements du jour frontière sont reportés au fragment suivant ; les fins du dernier jour disponible restent dans le dernier fragment. Les identifiants et dépendances restent dans `ROADMAP_NODES`. Les branches masquées ne sont pas parcourues. Les performances et le rendu doivent être contrôlés en jeu (lint Ren'Py, navigation clavier/manette, sauvegardes, jeu sans DLC).
+
+
+## Les possibles de Kami — habillage de la roadmap
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Projection de Kami | Mascotte originale avec réactions localisées et projection vectorielle ; animations d'entrée de fragment, sélection et apparition des cartes. | `game/roadmap/roadmap_interface.rpy`, `game/gui/roadmap/hologram/` | `call screen roadmap_menu(focus_node_id="day_0")` |
+| Cartes typées | La couleur identifie le type même verrouillé ou terminé ; dimensions et zoom minimum adaptés à la lecture, ascendance locale mise en évidence. | `game/roadmap/roadmap_fragments.rpy` | `$ kd_rm_node_info("vote_commerce")` |
+
+Le moteur de fragments et ses identifiants restent inchangés. Le défilement est volontairement privilégié au dézoom illisible. Les SVG sont des composants d'interface locaux inclus dans le build. Les sprites de Kami proviennent des diffusions existantes. Vérifier la lisibilité et les animations dans le launcher Ren'Py.

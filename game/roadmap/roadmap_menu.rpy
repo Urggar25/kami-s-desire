@@ -2411,8 +2411,8 @@ screen roadmap_legend_item(color_value, label_value):
 screen roadmap_node_details(node):
     frame:
         xsize 500
-        ysize 748
-        background Frame("gui/roadmap/roadmap_panel_side.png", 18, 18)
+        ysize 746
+        background Solid("#122235")
         padding (28, 26)
 
         if node:
@@ -2424,8 +2424,14 @@ screen roadmap_node_details(node):
                 scrollbars "vertical"
                 vbox:
                     spacing 14
-                    text roadmap_display_title(node) style "roadmap_details_title_text"
-                    text roadmap_status_label(node) style "roadmap_status_text"
+                    $ detail_info = kd_rm_node_info(node["id"])
+                    hbox:
+                        spacing 14
+                        add Transform(kd_rm_icon(detail_info), xysize=(48,48), matrixcolor=TintMatrix(detail_info["color"]))
+                        text detail_info["code"] size 34 color detail_info["color"] font kd_rm_font(True) yalign .5
+                    add Solid(detail_info["color"], xsize=420, ysize=3)
+                    text roadmap_display_title(node) style "roadmap_details_title_text" font kd_rm_font(True) size 36
+                    text roadmap_status_label(node) style "roadmap_status_text" font kd_rm_font() color detail_info["color"]
                     if kd_evolution_pending(node) and not roadmap_dev_mode:
                         text kd_evo("unreleased") style "roadmap_body_text"
                     $ evo_key = {"route_trade_accepted": "j03_trade", "day_4_trade": "j03_trade", "day_9_kami_return": "j09_gatherings", "day_12_0_1_1": "j12_debate"}.get(node["id"])
@@ -2434,7 +2440,7 @@ screen roadmap_node_details(node):
                         text kd_evo("recorded_short") style "roadmap_status_text"
                     add Solid("#3a9fca66") xsize 444 ysize 1
 
-                    text roadmap_display_summary(node) style "roadmap_body_text"
+                    text roadmap_display_summary(node) style "roadmap_body_text" font kd_rm_font() size 25
 
                     if not roadmap_is_redacted(node) and node.get("choice"):
                         text kd_tr("Décision / enjeu") style "roadmap_section_text"

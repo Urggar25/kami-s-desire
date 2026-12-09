@@ -30,6 +30,7 @@ init -1 python:
         "route": ("BRANCHE", "BRANCH", "分支", "ROTA"),
         "accepted": ("ADOPTION", "ADOPTED", "通过", "APROVADO"),
         "rejected": ("REJET", "REJECTED", "否决", "REJEITADO"),
+        "debate": ("DÉBAT", "DEBATE", "辩论", "DEBATE"),
         "event": ("SÉQUENCE", "SEQUENCE", "情节", "SEQUÊNCIA"),
         "tip": ("Flèche sur un nœud : explorer ses descendants • Glisser : déplacer", "Arrow on a node: explore its descendants • Drag: pan", "节点箭头：探索后续 • 拖动：移动", "Seta no nó: explorar descendentes • Arrastar: mover"),
         "scope": ("FRAGMENT", "FRAGMENT", "片段", "TRECHO"),
@@ -162,14 +163,14 @@ init -1 python:
         for key in nodes:
             rows.setdefault((KD_RM_DAYS[key], rank(key)), []).append(key)
         # Compact vertical chronology, with a common axis for parallel routes.
-        card_w, card_h = 224, 66
-        lane_step, row_step = 264, 88
-        width = max(1240, max((len(row) for row in rows.values()), default=1) * lane_step + 128)
+        card_w, card_h = 314, 106
+        lane_step, row_step = 378, 137
+        width = max(1280, max((len(row) for row in rows.values()), default=1) * lane_step + 160)
         positions, bands = {}, []
-        y = 22
+        y = 12
         for day in sorted({KD_RM_DAYS[k] for k in nodes}):
             top = y
-            y += 30
+            y += 40
             for rk in sorted(r for d, r in rows if d == day):
                 row = rows[(day, rk)]
                 # Original lane ordering is stable. Parent centers refine ordering when possible.
@@ -183,7 +184,7 @@ init -1 python:
                 y += row_step
             bands.append((day, top, y - top))
             y += 6
-        height = max(716, y + 18)
+        height = max(708, y + 22)
         edges = tuple((p, k) for k in nodes for p in parents[k] if p in positions)
         model = dict(anchor=anchor, start=start, end=max((KD_RM_DAYS[k] for k in nodes), default=start), nodes=nodes, frontiers=tuple(k for k in nodes if k in frontiers), positions=positions, bands=tuple(bands), edges=edges, width=width, height=height, card_w=card_w, card_h=card_h)
         KD_RM_CACHE[cache_key] = model
@@ -210,7 +211,7 @@ init -1 python:
         return ["day_0"]
 
     def kd_rm_fit(fragment):
-        return min(1.0, max(.62, min(1240.0 / fragment["width"], 716.0 / fragment["height"])))
+        return min(1.0, max(0.88, 1280.0 / fragment["width"]))
 
     def kd_rm_open(target=None, zoom=None):
         if target is None:
@@ -228,21 +229,21 @@ init -1 python:
             trail.append((fragment["anchor"], next_anchor, previous_zoom, previous_x, previous_y))
             fragment = kd_rm_fragment(next_anchor)
         selected = target if target in fragment["nodes"] else fragment["anchor"]
-        scale = max(.62, min(1.2, zoom)) if zoom else kd_rm_fit(fragment)
+        scale = max(0.88, min(1.2, zoom)) if zoom else kd_rm_fit(fragment)
         x, y = kd_rm_center(fragment, selected, scale)
-        return dict(fragment=fragment, trail=tuple(trail), forward=(), selected=selected, zoom=scale, direction=0, serial=0, x=x, y=y)
+        return dict(fragment=fragment, trail=tuple(trail), forward=(), selected=selected, zoom=scale, direction=0, serial=0, reaction=0, reaction_direction=0, x=x, y=y)
 
     def kd_rm_center(fragment, selected, zoom):
         nx, ny = fragment["positions"].get(selected, (0, 0))
-        x = max(0.0, min(max(0, fragment["width"]*zoom-1240), (nx+fragment["card_w"]/2)*zoom-620))
-        y = max(0.0, min(max(0, fragment["height"]*zoom-716), (ny+fragment["card_h"]/2)*zoom-358))
+        x = max(0.0, min(max(0, fragment["width"]*zoom-1280), (nx+fragment["card_w"]/2)*zoom-640))
+        y = max(0.0, min(max(0, fragment["height"]*zoom-668), (ny+fragment["card_h"]/2)*zoom-334))
         return x, y
 
     def kd_rm_select(key):
         state = renpy.get_screen_variable("nav", screen="roadmap_menu")
         if state is None:
             return
-        renpy.set_screen_variable("nav", dict(state, selected=key), screen="roadmap_menu")
+        renpy.set_screen_variable("nav", dict(state, selected=key, reaction=state.get("reaction", 0)+1, reaction_direction=0), screen="roadmap_menu")
         store.roadmap_selected_node = key
         renpy.restart_interaction()
 
@@ -254,11 +255,11 @@ init -1 python:
         return (state["fragment"]["anchor"], state["selected"], state["zoom"], float(x.value) if x else 0.0, float(y.value) if y else 0.0)
 
     def kd_rm_apply(state, fragment, trail, forward, selected, zoom, direction, x=0.0, y=0.0):
-        nav = dict(fragment=fragment, trail=tuple(trail), forward=tuple(forward), selected=selected, zoom=zoom, direction=direction, serial=state["serial"]+1, x=x, y=y)
+        nav = dict(fragment=fragment, trail=tuple(trail), forward=tuple(forward), selected=selected, zoom=zoom, direction=direction, serial=state["serial"]+1, reaction=state.get("reaction", 0)+1, reaction_direction=direction, x=x, y=y)
         renpy.set_screen_variable("nav", nav, screen="roadmap_menu")
         # New adjustment instances avoid retaining a stale range from the previous canvas.
-        renpy.set_screen_variable("pan_x", ui.adjustment(range=max(1, int(fragment["width"]*zoom)-1240), value=x), screen="roadmap_menu")
-        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*zoom)-716), value=y), screen="roadmap_menu")
+        renpy.set_screen_variable("pan_x", ui.adjustment(range=max(1, int(fragment["width"]*zoom)-1280), value=x), screen="roadmap_menu")
+        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*zoom)-668), value=y), screen="roadmap_menu")
         store.roadmap_selected_node = selected
         renpy.restart_interaction()
 
@@ -308,15 +309,15 @@ init -1 python:
         state = renpy.get_screen_variable("nav", screen="roadmap_menu")
         if not state:
             return
-        value = max(.62, min(1.2, value))
+        value = max(0.88, min(1.2, value))
         old = state["zoom"]
         x, y = kd_rm_scroll_values()
-        px = max(0.0, (float(x.value)+620.0)*value/old-620.0) if x else 0.0
-        py = max(0.0, (float(y.value)+358.0)*value/old-358.0) if y else 0.0
+        px = max(0.0, (float(x.value)+640.0)*value/old-640.0) if x else 0.0
+        py = max(0.0, (float(y.value)+334.0)*value/old-334.0) if y else 0.0
         renpy.set_screen_variable("nav", dict(state, zoom=value), screen="roadmap_menu")
         fragment = state["fragment"]
-        renpy.set_screen_variable("pan_x", ui.adjustment(range=max(1, int(fragment["width"]*value)-1240), value=px), screen="roadmap_menu")
-        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*value)-716), value=py), screen="roadmap_menu")
+        renpy.set_screen_variable("pan_x", ui.adjustment(range=max(1, int(fragment["width"]*value)-1280), value=px), screen="roadmap_menu")
+        renpy.set_screen_variable("pan_y", ui.adjustment(range=max(1, int(fragment["height"]*value)-668), value=py), screen="roadmap_menu")
         renpy.restart_interaction()
 
     def kd_rm_node_info(key):
@@ -339,6 +340,76 @@ init -1 python:
             code = kd_rm_text("accepted" if key == "route_trade_accepted" else "rejected")
         title = kd_rm_text("sealed") if hidden else roadmap_card_title(node)
         color = "#536a79" if hidden else {"ending":"#ff7189", "vote":"#e4b96c", "divergence":"#c299ff", "route":"#c299ff"}.get(node.get("kind"), "#65d5e6")
-        if not hidden and status == "done" and not roadmap_is_ending(node):
-            color = "#79d6af"
-        return dict(status=status, hidden=hidden, title=title, code=code, color=color)
+        # Type and discovery are orthogonal: unknown endings stay pink,
+        # completed debates stay amber, and completed choices stay violet.
+        if roadmap_is_ending(node):
+            category = "ending"
+        elif node.get("kind") == "vote":
+            category = "vote"
+        elif node.get("kind") == "scene" and roadmap_is_major_event(node):
+            category = "debate"
+            code = kd_rm_text("debate")
+        elif node.get("kind") in ("route", "divergence"):
+            category = "choice"
+        else:
+            category = "day"
+        color = {"ending":"#f48aa8", "vote":"#f4cf85", "debate":"#f4cf85", "choice":"#c8a9ff", "day":"#87e2ee"}[category]
+        if hidden and category == "day":
+            color = "#8299b1"
+        return dict(status=status, hidden=hidden, title=title, code=code, color=color, category=category)
+
+    def kd_rm_local(fr, en, zh, pt):
+        return kd_ending_local((fr, en, zh, pt))
+
+    def kd_rm_font(display=False):
+        if preferences.language == "chinese":
+            return "fonts/SourceHanSansLite.ttf"
+        return "fonts/Rajdhani-SemiBold.ttf" if display else "fonts/Barlow-Medium.ttf"
+
+    def kd_rm_reaction(info, direction, key):
+        # No narrative facts in the mascot's replies; even hidden endings remain spoiler-free.
+        if info and info["category"] == "ending":
+            if info["hidden"]:
+                return "taquin", kd_rm_local("Oh ? Tu veux déjà connaître la fin ?", "Oh? Already curious about the ending?", "哦？这么快就想知道结局？", "Ora? Já quer saber o final?")
+            return "fier", kd_rm_local("Une possibilité de moins à explorer.", "One less possibility to explore.", "又少了一种需要探索的可能。", "Uma possibilidade a menos para explorar.")
+        if info and info["hidden"] and direction == 0:
+            return "gene", kd_rm_local("Pas si vite. Tu ne connais pas encore cette histoire.", "Not so fast. You don't know this story yet.", "别急，你还不知道这段故事。", "Calma. Você ainda não conhece esta história.")
+        if direction == 1:
+            return "fier", kd_rm_local("Voyons où ce choix va nous mener.", "Let's see where this choice leads.", "看看这个选择会把我们带到哪里。", "Vamos ver aonde essa escolha leva.")
+        if direction == -1:
+            return "gene", kd_rm_local("Tu changes déjà d'avis ?", "Changing your mind already?", "这么快就改变主意了？", "Já mudou de ideia?")
+        if info and info["category"] in ("vote", "debate"):
+            return "professeur", kd_rm_local("Un petit vote. De grandes conséquences.", "A small vote. Big consequences.", "小小的投票，巨大的后果。", "Uma pequena votação. Grandes consequências.")
+        if info and info["category"] == "choice":
+            return "taquin", kd_rm_local("Alors ? Tu aurais fait autrement ?", "So? Would you have chosen differently?", "那么？你会做出不同的选择吗？", "Então? Você teria escolhido diferente?")
+        return "fier", kd_rm_local("Toutes ces vies possibles... Amusant, non ?", "All these possible lives... Fun, isn't it?", "这么多可能的人生……有趣吧？", "Todas essas vidas possíveis... Divertido, não?")
+
+    def kd_rm_local_path(fragment, selected):
+        if selected not in fragment["nodes"]:
+            return set(fragment["nodes"])
+        parents = {}
+        for source, target in fragment["edges"]:
+            parents.setdefault(target, []).append(source)
+        found, queue = set(), [selected]
+        while queue:
+            key = queue.pop()
+            if key not in found:
+                found.add(key)
+                queue.extend(parents.get(key, ()))
+        return found
+
+    def kd_rm_icon(info):
+        return "gui/roadmap/icons/roadmap_icon_" + {"ending":"kami", "vote":"vote", "debate":"vote", "choice":"choice", "day":"day"}[info["category"]] + ".png"
+
+    def kd_rm_skin(info):
+        return "gui/roadmap/hologram/card_" + info["category"] + ".svg"
+
+    def kd_rm_card_caption(title):
+        # Two readable lines, with the original complete title in the details panel.
+        limit = 16 if preferences.language == "chinese" else 38
+        if len(title) <= limit:
+            return title
+        text = title[:limit-1]
+        if preferences.language != "chinese" and " " in text:
+            text = text.rsplit(" ", 1)[0]
+        return text + "…"

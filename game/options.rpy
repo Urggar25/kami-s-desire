@@ -307,6 +307,7 @@ init python:
     build.classify('game/**.jpg', 'image')
     build.classify('game/gui/kd_boot/**.svg', 'image')
     build.classify('game/gui/main_menu_kami/**.svg', 'image')
+    build.classify('game/gui/roadmap/hologram/**.svg', 'image')
 
     build.classify('game/**.rpy', 'script')
     build.classify('game/**.rpyc', 'script')
