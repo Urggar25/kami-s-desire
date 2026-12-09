@@ -467,7 +467,7 @@ label _2_APRES_MIDI:
     think "Je peux aussi passer par les dortoirs, la cafétéria ou le couloir de l'infirmerie si je veux écouter les autres avant de le rejoindre."
     menu:
         "Consulter le dossier de vote":
-            call screen day2_current_vote_codex from _call_day2_review_dossier_afternoon
+            call screen day2_current_vote_codex
         "Partir à la rencontre des autres":
             pass
 
@@ -1087,7 +1087,7 @@ label _2_CHAMBRE_SOIR:
 
     menu:
         "Relire mes arguments avant de dormir":
-            call screen day2_current_vote_codex from _call_day2_review_dossier_evening
+            call screen day2_current_vote_codex
         "Mettre la tablette de côté":
             pass
 
