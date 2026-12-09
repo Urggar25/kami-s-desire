@@ -30,5 +30,5 @@ image bg_cg077 = "dlc/doppelganger_routes/images/cg/bg_cg077.png"
 image bg_cg054 = "dlc/doppelganger_routes/images/cg/bg_cg054.png"
 image bg_cg054_1 = "dlc/doppelganger_routes/images/cg/bg_cg054_1.png"
 image bg_cg055 = "dlc/doppelganger_routes/images/cg/bg_cg055.png"
-image bg_laboratoire = "dlc/doppelganger_routes/images/background/bg_laboratoire.png"
-image bg_cavite_technique = "dlc/doppelganger_routes/images/background/bg_cavite_technique.png"
+image bg_laboratoire = DynamicDisplayable(automatic_scene_image_dynamic, "dlc/doppelganger_routes/images/background/bg_laboratoire.png")
+image bg_cavite_technique = DynamicDisplayable(automatic_scene_image_dynamic, "dlc/doppelganger_routes/images/background/bg_cavite_technique.png")

@@ -131,53 +131,77 @@ init python:
         edge = max(0.0, float(dimension) * (max(1.0, zoom) - 1.0) / 2.0 - 1.0)
         return max(-edge, min(edge, offset))
 
-    def cinema_mouse_follow(trans, st, at, params=None):
-        """One immutable parameter set per layer, with a clamp on the actual rendered offsets."""
-        # Fallback for transforms serialised by versions before the per-layer fix.
+    def kd_camera_viewport(width, height, zoom, dx, dy):
+        """Absolute pixel crop on the logical stage; positive dx moves the scene right."""
+        w, h = int(width), int(height)
+        z = max(1.0, float(zoom))
+        cw = max(1, min(w, int(round(w/z))))
+        ch = max(1, min(h, int(round(h/z))))
+        left = int(round((w-cw)/2.0 - dx/z))
+        top = int(round((h-ch)/2.0 - dy/z))
+        return (max(0, min(w-cw, left)), max(0, min(h-ch, top)), cw, ch)
+
+    def cinema_mouse_follow(trans, st, at, params=None, follow_mouse=True, easing="ease"):
         if params is None:
             params = (store.cam_runtime_dx0, store.cam_runtime_dy0, store.cam_runtime_z0,
                       store.cam_runtime_dx1, store.cam_runtime_dy1, store.cam_runtime_z1,
                       store.cam_runtime_duration, store.cam_runtime_speaker)
         dx0, dy0, z0, dx1, dy1, z1, duration, speaker_mode = params
-        w, h = float(config.screen_width), float(config.screen_height)
-        progress = 1.0 if duration <= 0.0 else max(0.0, min(1.0, st / duration))
-        smooth = progress * progress * (3.0 - 2.0 * progress)
-        zoom = max(1.0, z0 + (z1 - z0) * smooth)
-        trans.zoom = zoom
-        base_x = dx0 + (dx1 - dx0) * smooth
-        base_y = dy0 + (dy1 - dy0) * smooth
-        follow = bool(persistent.cinema_mouse_follow)
-        target_x, target_y = base_x, base_y
+        w, h = config.screen_width, config.screen_height
+        progress = 1.0 if duration <= 0.0 else max(0.0, min(1.0, st/duration))
+        if easing == "linear":
+            q = progress
+        elif easing == "easein":
+            q = progress*progress
+        elif easing == "easeout":
+            q = 1.0-(1.0-progress)**2
+        else:
+            q = progress*progress*(3.0-2.0*progress)
+        z = max(1.0, z0+(z1-z0)*q)
+        dx, dy = dx0+(dx1-dx0)*q, dy0+(dy1-dy0)*q
+        follow = bool(follow_mouse and persistent.cinema_mouse_follow)
         if follow and progress >= 1.0:
             mx, my = renpy.get_mouse_pos()
-            mouse_x = (0.5 - max(0.0, min(1.0, float(mx)/w))) * w * (zoom-1.0)
-            mouse_y = (0.5 - max(0.0, min(1.0, float(my)/h))) * h * (zoom-1.0)
-            if speaker_mode:
-                target_x, target_y = base_x + mouse_x*.55, base_y + mouse_y*.55
-            else:
-                target_x, target_y = mouse_x, mouse_y
-        if follow and progress >= 1.0 and duration > 0.0:
-            target_x = trans.xoffset + (target_x - trans.xoffset)*.23
-            target_y = trans.yoffset + (target_y - trans.yoffset)*.23
-        trans.xoffset = kd_camera_safe_offset(target_x, w, zoom)
-        trans.yoffset = kd_camera_safe_offset(target_y, h, zoom)
-        if progress >= 1.0 and (not follow or zoom <= 1.0):
+            mouse_x = (.5-max(0.0,min(1.0,float(mx)/w)))*w*(z-1.0)
+            mouse_y = (.5-max(0.0,min(1.0,float(my)/h)))*h*(z-1.0)
+            dx, dy = (dx+.55*mouse_x, dy+.55*mouse_y) if speaker_mode else (mouse_x,mouse_y)
+        dx = kd_camera_safe_offset(dx,w,z)
+        dy = kd_camera_safe_offset(dy,h,z)
+        # Crop is evaluated before resizing, using the untransformed stage.
+        # Every frame covers the full screen; the camera never translates the layer.
+        trans.crop_relative = False
+        trans.crop = kd_camera_viewport(w,h,z,dx,dy)
+        trans.xysize = (w,h)
+        trans.fit = "fill"
+        trans.zoom = 1.0
+        trans.xzoom = 1.0
+        trans.yzoom = 1.0
+        trans.xpos = 0
+        trans.ypos = 0
+        trans.xanchor = 0
+        trans.yanchor = 0
+        trans.xoffset = 0
+        trans.yoffset = 0
+        trans.rotate = None
+        if progress >= 1.0 and (not follow or z <= 1.0):
             return None
         return .016
 
-    def kd_camera_callback(dx0, dy0, z0, dx1, dy1, z1, duration, speaker_mode):
-        return _kd_camera_partial(cinema_mouse_follow, params=(dx0,dy0,z0,dx1,dy1,z1,duration,speaker_mode))
+    def kd_camera_callback(dx0,dy0,z0,dx1,dy1,z1,duration,speaker_mode,follow_mouse=True,easing="ease"):
+        return _kd_camera_partial(cinema_mouse_follow, params=(dx0,dy0,z0,dx1,dy1,z1,duration,speaker_mode), follow_mouse=follow_mouse, easing=easing)
 
 transform cam_runtime(dx0=0, dy0=0, z0=1.0, dx1=0, dy1=0, z1=1.0, t=0.6, speaker_mode=False):
-    xalign 0.5
-    yalign 0.5
-    transform_anchor True
+    xpos 0
+    ypos 0
+    xanchor 0
+    yanchor 0
+    transform_anchor False
     rotate None
     rotate_pad False
-    zoom z0
-    xoffset dx0
-    yoffset dy0
-    function kd_camera_callback(dx0, dy0, z0, dx1, dy1, z1, t, speaker_mode)
+    crop_relative False
+    fit "fill"
+    xysize (config.screen_width, config.screen_height)
+    function kd_camera_callback(dx0,dy0,z0,dx1,dy1,z1,t,speaker_mode)
 
 init python:
     CHARACTER_REAL_NAMES = {
@@ -640,10 +664,19 @@ init python:
         renpy.show(img, tag=tag, layer=layer, at_list=at_list, zorder=z)
 
 init python:
+    def kd_speaker_center(tag):
+        # get_image_bounds measures the image on its layer, not a guessed sprite width.
+        try:
+            bounds = renpy.get_image_bounds(tag, width=config.screen_width, height=config.screen_height, layer="master")
+            if bounds and bounds[2] > 0:
+                return max(0.0,min(1.0,(bounds[0]+bounds[2]*.5)/float(config.screen_width)))
+        except Exception:
+            pass
+        return max(0.0,min(1.0,float(store.char_state.get(tag,{}).get("x",store.char_pos.get(tag,.5)))))
+
     def cam_x_for_edge_safe_char(tag, zoom=None):
         """Cadre le sprite, en limitant le déplacement pour éviter les bandes vides."""
-        state = store.char_state.get(tag, {})
-        x = state.get("x", store.char_pos.get(tag, 0.5))
+        x = kd_speaker_center(tag)
         try:
             x = max(0.0, min(1.0, float(x)))
         except (ValueError, TypeError):
@@ -725,11 +758,10 @@ init python:
             return
 
         bg_set_blur(False, 2.5, layer="bgcam")
+        cinematic_speaker_lighting(tag)
         target_zoom = cinema_focus_zoom(tag)
         safe_tx = cam_x_for_edge_safe_char(tag, target_zoom)
         cam_move(safe_tx, CINEMA_CAM_Y, target_zoom, t, layers=("bgcam", "master"))
-
-        cinematic_speaker_lighting(tag)
 
 init python:
     def cinematic_hold(t=0.0):
@@ -786,7 +818,7 @@ init python:
         for layer in ("bgcam", "master"):
             for tag in renpy.get_showing_tags(layer=layer):
                 lower = tag.lower()
-                if lower.startswith(("bg_", "scene_")) or tag == "BG" or (lower.startswith("cg") and lower[2:].isdigit()):
+                if kd_is_narrative_background(tag) or lower.startswith("scene_"):
                     visible.append((layer, tag))
         if any(tag == "BG" for _, tag in visible):
             visible.append(("bg_show", store.current_bg_name))

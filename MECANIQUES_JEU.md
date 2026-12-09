@@ -506,3 +506,13 @@ Le menu de choix mineurs adapte sa hauteur au nombre estimé de lignes et permet
 | Focus sans débordement | Centre de transformation commun ; décalages bornés à la surface couverte au zoom courant, marge de filtrage d'un pixel ; rotations sans padding artificiel. | `game/script.rpy`, `game/motion_design/dialogue_direction.rpy` | `$ cam_move(fx=.15, fy=.5, z=1.35)` |
 
 Le mode cover conserve le ratio des images ; aucune rotation fictive à 0 degré ne doit introduire de rembourrage transparent. Les effets de décor avec déplacement ou rotation doivent garder une marge de zoom suffisante. Les fonds Python via `bg_show` et `bg_set_blur` suivent la même politique. Les images de taille volontairement limitée (portraits, cartes, UI, mini-jeux) ne sont pas étirées.
+
+
+## Correctif du cadrage et des ressources déplacées
+
+| Nom | Description | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Caméra à fenêtre bornée | Recadre la couche narrative dans un rectangle intégralement contenu dans la surface écran, puis la remet à la résolution de jeu. Aucun déplacement de couche ni ancrage zoomé. Autofocus et directeur partagent ce calcul. | `game/script.rpy`, `game/motion_design/dialogue_direction.rpy` | `$ cam_move(fx=.85, fy=.5, z=1.35)` |
+| Centre réel du locuteur | Utilise les limites de l'image du sprite sur sa couche, avec repli sur la position de groupe ; respecte les tags distincts noam et dg_noam. | `game/script.rpy` | `$ cinematic_focus("dg_noam")` |
+
+Le pack DLC est l'unique propriétaire des déclarations du laboratoire, de la cavité et des CG 054–077. Les déclarations obsolètes du jeu de base sont retirées. Les quatre textures historiques supprimées de `images/background/scene/` sont restaurées à l'identique.

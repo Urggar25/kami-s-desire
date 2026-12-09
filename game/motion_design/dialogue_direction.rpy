@@ -106,52 +106,56 @@ init python:
 # --- kd_direction_camera ---
 # Existing camera coordinates, but deterministic ATL transitions instead of mouse tracking.
 transform kd_direct_cam_ease(dx0, dy0, z0, dx1, dy1, z1, t):
-    subpixel True
-    xalign 0.5
-    yalign 0.5
-    transform_anchor True
+    xpos 0
+    ypos 0
+    xanchor 0
+    yanchor 0
+    transform_anchor False
     rotate None
     rotate_pad False
-    xoffset dx0
-    yoffset dy0
-    zoom z0
-    ease t xoffset dx1 yoffset dy1 zoom z1
+    crop_relative False
+    fit "fill"
+    xysize (config.screen_width, config.screen_height)
+    function kd_camera_callback(dx0,dy0,z0,dx1,dy1,z1,t,False,False,"ease")
 
 transform kd_direct_cam_linear(dx0, dy0, z0, dx1, dy1, z1, t):
-    subpixel True
-    xalign 0.5
-    yalign 0.5
-    transform_anchor True
+    xpos 0
+    ypos 0
+    xanchor 0
+    yanchor 0
+    transform_anchor False
     rotate None
     rotate_pad False
-    xoffset dx0
-    yoffset dy0
-    zoom z0
-    linear t xoffset dx1 yoffset dy1 zoom z1
+    crop_relative False
+    fit "fill"
+    xysize (config.screen_width, config.screen_height)
+    function kd_camera_callback(dx0,dy0,z0,dx1,dy1,z1,t,False,False,"linear")
 
 transform kd_direct_cam_out(dx0, dy0, z0, dx1, dy1, z1, t):
-    subpixel True
-    xalign 0.5
-    yalign 0.5
-    transform_anchor True
+    xpos 0
+    ypos 0
+    xanchor 0
+    yanchor 0
+    transform_anchor False
     rotate None
     rotate_pad False
-    xoffset dx0
-    yoffset dy0
-    zoom z0
-    easeout t xoffset dx1 yoffset dy1 zoom z1
+    crop_relative False
+    fit "fill"
+    xysize (config.screen_width, config.screen_height)
+    function kd_camera_callback(dx0,dy0,z0,dx1,dy1,z1,t,False,False,"easeout")
 
 transform kd_direct_cam_in(dx0, dy0, z0, dx1, dy1, z1, t):
-    subpixel True
-    xalign 0.5
-    yalign 0.5
-    transform_anchor True
+    xpos 0
+    ypos 0
+    xanchor 0
+    yanchor 0
+    transform_anchor False
     rotate None
     rotate_pad False
-    xoffset dx0
-    yoffset dy0
-    zoom z0
-    easein t xoffset dx1 yoffset dy1 zoom z1
+    crop_relative False
+    fit "fill"
+    xysize (config.screen_width, config.screen_height)
+    function kd_camera_callback(dx0,dy0,z0,dx1,dy1,z1,t,False,False,"easein")
 
 init python:
     def kd_direct_clamp(v, lo=0.0, hi=1.0):
@@ -379,7 +383,7 @@ init python:
             elif kind=="subjective":
                 x,y,z = .5,.46,1.12
             else:
-                positions = [float(store.char_state[a].get("x",.5)) for a in targets]
+                positions = [kd_speaker_center(a) for a in targets]
                 mid = sum(positions)/len(positions)
                 if kind=="two":
                     z = min(1.48,1.0/max(.68,max(positions)-min(positions)+.24))

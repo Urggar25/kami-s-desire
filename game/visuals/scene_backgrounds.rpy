@@ -512,10 +512,8 @@ image noam_salle_bain = DynamicDisplayable(automatic_scene_image_dynamic, "image
 # intégré à l'illustration et ne passe pas par la teinte horaire automatique.
 # Le laboratoire est un PNG unique (bg_laboratoire.png) : sans déclaration
 # dynamique, Ren'Py l'affiche brut, sans l'étalonnage de current_period.
-image bg_laboratoire = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_laboratoire.png")
 image bg_conduit_reseau = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_conduit_reseau.png")
 # J18 : réutilise le conduit existant avec un cadrage resserré.
-image bg_cavite_technique = Transform(DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_conduit_reseau.png"), crop_relative=True, crop=(0.12, 0.12, 0.76, 0.76))
 image bg_salle_goumi_cachee = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/bg_salle_goumi_cachee.png")
 image bg_navette = "images/background/scene/bg_navette.png"
 
@@ -535,12 +533,6 @@ image bg_cg050 = "images/background/cg/bg_cg050.png"
 image bg_cg051 = "images/background/cg/bg_cg051.png"
 image bg_cg052 = "images/background/cg/bg_cg052.png"
 image bg_cg053 = "images/background/cg/bg_cg053.png"
-image bg_cg054 = "images/background/cg/bg_cg054.png"
-image bg_cg055 = "images/background/cg/bg_cg055.png"
-image bg_cg056 = "images/background/cg/bg_cg056.png"
-image bg_cg057 = "images/background/cg/bg_cg057.png"
-image bg_cg058 = "images/background/cg/bg_cg058.png"
-image bg_cg059 = "images/background/cg/bg_cg059.png"
 
 image couloir_cafeteria = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/couloir_cafeteria.png")
 image couloir_dortoir = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/couloir_dortoir.png")
