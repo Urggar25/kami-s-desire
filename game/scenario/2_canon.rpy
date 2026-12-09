@@ -395,8 +395,8 @@ label _2_CAFETERIA_POST_ANNONCE:
     sael neutre "J'y ai grandi. Aujourd'hui, j'en suis responsable."
     elen surpris "Attends... c'est toi la cheffe ?! Mais tu travailles dans les champs !"
     sael sourire "La terre ne se cultive pas depuis une chaise. Et les autres n'auraient aucune raison de m'écouter si je ne faisais rien."
-    noam surpris "Et tu fais ça depuis combien de temps ?"
-    sael reflechit "Depuis quelques années. On s'est longtemps débrouillés seuls. Depuis la fermeture des passages, les bandes armées ne viennent plus jusqu'à nous. Ça, au moins, on ne peut pas le nier."
+    noam surpris "Et les passages fermés, ça a changé quoi pour vous ?"
+    sael reflechit "On s'est longtemps débrouillés seuls. Depuis la fermeture des passages, les bandes armées ne viennent plus jusqu'à nous. Ça, au moins, on ne peut pas le nier."
     $ kd_direct.end()
     stop music fadeout .45
     play sound "audio/sfx_creak.mp3" volume .35
@@ -440,7 +440,7 @@ label _2_CAFETERIA_POST_ANNONCE:
     play sound "audio/sfx_creak.mp3" volume .25
     $ hideGroup()
 
-    think "Je termine mon repas au milieu des reproches et des bruits de couverts. Ryn est parti, mais la dispute a laissé une place vide à table."
+    think "Je termine mon repas. Personne n’a repris la place de Ryn."
 
     stop music fadeout 0.8
     pause 0.6
@@ -1189,7 +1189,7 @@ init 3 python:
 
     def day2_vote_argument_count():
         day2_sync_argument_titles()
-        return len(store.j2_vote_arguments)
+        return sum(1 for arg_id in DAY2_VOTE_ARGUMENTS if arg_id in store.j2_vote_arguments)
 
     def day2_sync_argument_titles():
         changed = False
@@ -1295,7 +1295,7 @@ init 3 python:
         col_index = {"for": 0, "unknown": 1, "against": 2}.get(col, 1)
         items = [cid for cid in DAY2_VOTE_CHARACTER_ORDER if store.j2_vote_positions.get(cid, "unknown") == col]
         idx = items.index(char_id) if char_id in items else 0
-        return (48 + col_index * 340 + (idx % 2) * 154, 72 + (idx // 2) * 132)
+        return (31 + col_index * 340 + (idx % 2) * 154, 90 + (idx // 2) * 118)
 
     def day2_argument_drop(drags, drop, arg_id):
         if drop is not None and getattr(drop, "drag_name", "") == "day2_briefcase_drop":
@@ -1355,37 +1355,42 @@ screen day2_current_vote_codex():
                     yfill True
                     padding (22, 18)
                     background Solid("#0d2230")
-                    vbox:
-                        spacing 12
-                        text _("Vote en cours") size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-                        text _("Ça serait bien qu'on réautorise le commerce comme avant.") size 22 color "#dff8ff"
-                        text _("Moment prévu : Jour 3, 14h00") size 19 color "#9ed8ff"
-                        text _("Résumé neutre") size 21 color "#70c6e8"
-                        text _("Le texte promet une circulation plus libre des biens. Ses effets restent incertains selon les districts, les procédures et les risques locaux.") size 20 color "#b8d8e4"
-                        null height 8
-                        text _("Arguments disponibles") size 24 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-                        text _("Retrouvés durant cette partie : [len(j2_vote_discovered_this_run)] / 5") size 17 color "#9ed8ff"
-                        for arg_id in ["approvisionnement", "rationnement", "orbite", "derogations_complexes", "valeur_travail"]:
-                            if arg_id in j2_vote_arguments:
-                                $ arg = DAY2_VOTE_ARGUMENTS[arg_id]
-                                frame:
-                                    xfill True
-                                    padding (12, 10)
-                                    background Solid("#123044")
-                                    vbox:
-                                        spacing 3
-                                        text kd_tr(arg["title"]) size 21 color "#ffffff" font "fonts/Rajdhani-SemiBold.ttf"
-                                        text kd_tr(arg["summary"]) size 17 color "#b8d8e4"
-                                        if arg_id in j2_vote_discovered_this_run:
-                                            text kd_tr(arg["origin"]) size 15 color "#74a8ba"
-                                        else:
-                                            text _("Déjà débloqué") size 15 color "#74a8ba"
-                            else:
-                                frame:
-                                    xfill True
-                                    padding (12, 12)
-                                    background Solid("#111820")
-                                    text _("Argument non découvert") size 18 color "#526d79"
+                    viewport:
+                        xfill True
+                        yfill True
+                        mousewheel True
+                        scrollbars "vertical"
+                        vbox:
+                            spacing 12
+                            text _("Vote en cours") size 30 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+                            text _("Ça serait bien qu'on réautorise le commerce comme avant.") size 22 color "#dff8ff"
+                            text _("Moment prévu : Jour 3, 14h00") size 19 color "#9ed8ff"
+                            text _("Résumé neutre") size 21 color "#70c6e8"
+                            text _("Le texte promet une circulation plus libre des biens. Ses effets restent incertains selon les districts, les procédures et les risques locaux.") size 20 color "#b8d8e4"
+                            null height 8
+                            text _("Arguments disponibles") size 24 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
+                            text _("Retrouvés durant cette partie : [len(j2_vote_discovered_this_run)] / 5") size 17 color "#9ed8ff"
+                            for arg_id in ["approvisionnement", "rationnement", "orbite", "derogations_complexes", "valeur_travail"]:
+                                if arg_id in j2_vote_arguments:
+                                    $ arg = DAY2_VOTE_ARGUMENTS[arg_id]
+                                    frame:
+                                        xfill True
+                                        padding (12, 10)
+                                        background Solid("#123044")
+                                        vbox:
+                                            spacing 3
+                                            text kd_tr(arg["title"]) size 21 color "#ffffff" font "fonts/Rajdhani-SemiBold.ttf"
+                                            text kd_tr(arg["summary"]) size 17 color "#b8d8e4"
+                                            if arg_id in j2_vote_discovered_this_run:
+                                                text kd_tr(arg["origin"]) size 15 color "#74a8ba"
+                                            else:
+                                                text _("Déjà débloqué") size 15 color "#74a8ba"
+                                else:
+                                    frame:
+                                        xfill True
+                                        padding (12, 12)
+                                        background Solid("#111820")
+                                        text _("Argument non découvert") size 18 color "#526d79"
 
                 fixed:
                     xfill True
@@ -1411,7 +1416,7 @@ screen day2_current_vote_codex():
                                     vbox:
                                         spacing 8
                                         text kd_tr(col_label) xalign 0.5 size 28 color "#dff8ff" font "fonts/Rajdhani-SemiBold.ttf"
-                                        text _("Tes hypothèses, pas les votes réels.") xalign 0.5 size 16 color "#6797aa"
+                                        text _("Glisse les portraits. Ce sont tes hypothèses.") xalign 0.5 size 16 color "#6797aa"
 
                         for cid in DAY2_VOTE_CHARACTER_ORDER:
                             $ card_x, card_y = day2_vote_card_xy(cid)
