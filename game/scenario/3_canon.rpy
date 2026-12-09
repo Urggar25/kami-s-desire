@@ -357,7 +357,9 @@ label _3_CANON:
     play sound "audio/sfx_heartbeat.mp3" volume .20
     think "Un seul non. C'est tout ce qu'il faut pour que ça rate."
     think "Je regarde l'heure. Encore. Elle n'a pas bougé assez vite à mon goût."
-    think "Je saisis ma tablette. J'ai promis de ne pas me décider avant d'avoir lu le texte. J'espère que les autres accepteront d'attendre aussi."
+    think "Je saisis ma tablette. J'aimerais bien que ce vote change quelque chose pour Juliette, mais je vais attendre de voir le texte avant de me décider."
+    if j2_mara_aggression_seen:
+        think "J'ai repensé au dîner une bonne partie de la nuit. Tomas avait tellement peur qu'il s'est même excusé de pas avoir fini son thé. J'espère qu'il viendra manger ce matin."
 
     stop day3_polish_ambience fadeout .25
     play sound sfx_announce volume .8
@@ -740,6 +742,8 @@ label _3_CAFETERIA_ARRIVE:
     ])
 
     think "Mara arrive. Elle inspecte les plateaux, puis les visages. Toujours dans cet ordre."
+    if j2_mara_aggression_seen:
+        think "Elen s'interrompt en la voyant approcher. Je me décale pour lui laisser de la place, mais je garde ma chaise entre nous."
 
     $ showGroup([
         ("elen", "joie"),
@@ -755,10 +759,13 @@ label _3_CAFETERIA_ARRIVE:
 
     elen joie "Oh non, elle nous a démasqués ! Tous mes plans de campagne sont fichus !"
 
-    iris reflechit "Et toi, Mara ? Tu as déjà décidé de faire ton numéro contre tout le monde ?"
-
-    mara taquin "C'est fou, ça. Je dis bonjour et vous m'attribuez déjà un bulletin."
-    mara reflechit "J'ai rien contre le commerce. J'aimerais juste voir ce qu'on va signer avant que vous sortiez les confettis."
+    if j2_mara_aggression_seen:
+        iris reflechit "Avant de repartir sur le vote, évite de t'en prendre aux gens qui ne sont pas d'accord avec toi. J'ai entendu parler de ce qui s'est passé avec Tomas."
+        mara neutre "Je suis venue manger, Iris. Je vais pas recommencer à m'engueuler avec quelqu'un dès le petit-déjeuner."
+    else:
+        iris reflechit "Et toi, Mara ? Tu as déjà décidé de faire ton numéro contre tout le monde ?"
+        mara taquin "C'est fou, ça. Je dis bonjour et vous m'attribuez déjà un bulletin."
+    mara reflechit "Pour le commerce, j'aimerais juste voir ce qu'on va signer avant que vous sortiez les confettis."
 
     elen colere "C'est du commerce, pas un plan pour exterminer les bébés pingouins !"
 
@@ -1047,6 +1054,8 @@ label _3_PAUSE_CHAMBRE:
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("noam", "tomas", duration=.40)
     tomas hesitation "Je lui ai dit non à la discussion. Je sais pas pourquoi c'est plus difficile à comprendre qu'un non au vote."
+    if j2_mara_aggression_seen:
+        tomas inquiet "Hier soir avec Mara, j'ai cru qu'elle allait me frapper. Et aujourd'hui c'est Julian qui me coince dans un couloir. J'aimerais juste pouvoir réfléchir sans que quelqu'un me tombe dessus."
     noam triste "J'étais venu t'aider. J'ai juste crié plus fort que lui. Désolé."
     tomas hesitation "Je veux que les choses changent, moi aussi. Mais si on supprime les rations et que les gens n'ont plus rien, ça va être de ma faute ?"
     $ kd_direct.two_shot("nyra", "tomas", duration=.40)
