@@ -1,5 +1,6 @@
 # Mini-jeu du jour 13 — comparer le dessin original de Juliette à sa copie.
 
+default j13_sd_misses = 0
 default j13_sd_found = []
 
 init -2 python:
@@ -34,6 +35,9 @@ init -2 python:
         center_x = origin_x + int(diff["x"] * scale_x)
         center_y = J13_SD_IMAGE_Y + int(diff["y"] * scale_y)
         return (center_x - width // 2, center_y - height // 2, width, height)
+
+    def j13_sd_record_miss():
+        store.j13_sd_misses += 1
 
     def j13_sd_add_found(diff_id):
         if diff_id not in store.j13_sd_found:
@@ -109,6 +113,15 @@ screen j13_sept_differences_screen(interactive=True, reaction_text=None, reactio
         size 26
         color "#F0C98A"
         font "fonts/Rajdhani-SemiBold.ttf"
+
+    if interactive:
+        for origin in (J13_SD_ORIGINAL_X, J13_SD_COPY_X):
+            button:
+                xpos origin ypos J13_SD_IMAGE_Y
+                xsize J13_SD_IMAGE_W ysize J13_SD_IMAGE_H
+                background None hover_background None
+                keyboard_focus False
+                action Function(j13_sd_record_miss)
 
     for diff in J13_SD_DIFFERENCES:
         if diff["id"] not in j13_sd_found and interactive:
@@ -190,6 +203,7 @@ screen j13_sept_differences_screen(interactive=True, reaction_text=None, reactio
 
 label j13_sept_differences_run:
     $ j13_sd_found = []
+    $ j13_sd_misses = 0
 
     while len(j13_sd_found) < 4:
         call screen j13_sept_differences_screen(interactive=True)
@@ -205,6 +219,8 @@ label j13_sept_differences_run:
         elif _j13_sd_choice == "cicatrice":
             call _j13_sd_reaction_cicatrice from _call__j13_sd_reaction_cicatrice
 
+    if j13_sd_misses == 0:
+        $ unlock_succes("succes030")
     call screen j13_sept_differences_screen(
         interactive=False,
         reaction_text="Quatre détails. Quatre ajouts volontaires."

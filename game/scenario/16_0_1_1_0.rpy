@@ -98,6 +98,8 @@ label _16_0_1_1_CAFETERIA_TENSION:
     jump _16_0_1_1_CAFETERIA_TENSION_ARRIVEE
 
 label KD_ROUTE_J16_JULIAN_WALK:
+    $ succes_ch5_encounter("j16_julian")
+    $ unlock_succes("succes036")
     $ j16_julian_seen = True
     scene couloir_dortoir at adaptive_fullscreen
     $ showGroup([("julian", "sourire", 0.65), ("noam", "fatigue", 0.30)])
@@ -209,6 +211,7 @@ label _16_0_1_1_CAFETERIA_TENSION_ARRIVEE:
     call CORRIDOR_NAVIGATION("cafeteria") from _call_j16_nav_stockage
     $ current_scene_active = None
     call KD_EXTRA_J16_NYRA from _call_kd_extra_j16_nyra
+    $ succes_ch5_encounter("j16_nyra")
     "J'ai encore mal à la tête. Je vais rentrer dans ma chambre et m'allonger un peu. Je chercherai Kael plus tard."
     $ current_scene_active = "_16_ROUTE_KAEL"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_sas") from _call_j16_exit_stockage
@@ -271,6 +274,8 @@ label _16_0_1_1_CORRIDOR_KAEL:
     $ kd_direct.end()
     $ cam_reset(t=0.0)
     call refutation_run("j16_kael_memory") from _call_refutation_j16_kael_memory
+    if succes_ch5_kael_j15 and isinstance(_return, (tuple, list)) and _return[0] == "success":
+        $ unlock_succes("succes035")
     call cutin("kael") from _call_kd_cutin_16_kael
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.shot("medium", "kael", hold=0)

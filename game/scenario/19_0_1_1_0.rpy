@@ -138,6 +138,7 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
     $ kd_direct.two_shot("noam", "mara", duration=.35)
 
     if j19_mara_refutation_success:
+        $ unlock_succes("succes041")
         $ kd_direct.shot("close", "noam", hold=0)
         noam determine "Dans le passage étroit, ma manche s'est coincée. C'est toi qui l'as dégagée avec le tournevis. Tu m'as même dit que tu commençais à pouvoir facturer tes interventions."
         $ kd_direct.shot("reaction", "mara", hold=0)
@@ -783,6 +784,8 @@ label _19_0_1_1_CHASSE:
         show_tutorial=True
     ) from _call_trace_qte_sequence_j19_chasse
     $ j19_chase_trace_result = _return
+    if j19_chase_trace_result.get("success", False):
+        $ unlock_succes("succes042")
     $ flashlight_on()
     $ danger_on()
 

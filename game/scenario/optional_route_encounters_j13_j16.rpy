@@ -53,6 +53,7 @@ default j14_tomas_route_seen = False
 default j14_lysa_route_seen = False
 
 label KD_ROUTE_J14_TOMAS:
+    $ succes_ch5_encounter("j14_tomas")
     $ j14_tomas_route_seen = True
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("tomas", "raison", 0.35), ("noam", "fatigue", 0.65)])
@@ -75,6 +76,8 @@ label KD_ROUTE_J14_TOMAS:
     return
 
 label KD_ROUTE_J14_LYSA:
+    $ succes_ch5_encounter("j14_lysa")
+    $ unlock_succes("succes031")
     $ j14_lysa_route_seen = True
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
@@ -96,6 +99,7 @@ label KD_ROUTE_J14_LYSA:
 default j15_elen_route_seen = False
 
 label KD_ROUTE_J15_ELEN:
+    $ succes_ch5_encounter("j15_elen")
     $ j15_elen_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])

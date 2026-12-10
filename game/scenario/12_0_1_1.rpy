@@ -240,6 +240,8 @@ label _12_0_1_1_recoucher:
     $ renpy.pause(0.45, hard=True)
     window auto
     "J'allume les lumières. Je m'habille et déverrouille la porte."
+    if all(pnc_flags.get(k) for k in ("aeration", "lit", "television", "tiroir_lit", "placard", "salle_de_bain", "brouilleur", "photo_juliette", "tablette")):
+        $ unlock_succes("succes028")
     jump _12_0_1_1_CAFETERIA
 
 label _12_0_1_1_CAFETERIA:
@@ -864,6 +866,8 @@ label _12_0_1_1_DEBAT_VOTE:
     $ kd_direct.end()
     call j12_paradox_phase3 from _call_j12_paradox_phase3
     $ j12011_p3 = _return
+    if j12011_p1.get("rank") == "S" and j12011_p2.get("win") and j12011_p3.get("win") and j12011_p3.get("errors", 1) == 0 and j12011_p3.get("hints", 1) == 0:
+        $ unlock_succes("succes029")
 
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([

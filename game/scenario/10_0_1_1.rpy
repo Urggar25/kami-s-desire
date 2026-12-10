@@ -20,6 +20,7 @@ default j10011_julian_route_seen = False
 # Le mirage thermique et les cadrages sont déclarés dans
 # motion_design/kd_j10_heat.rpy et partagés avec les écrans interactifs.
 
+default j10011_grille_first = 0
 default j10011_relays_checked = []
 default j10011_relay_order = []
 default j10011_relay_archives_checked = False
@@ -39,6 +40,7 @@ label _10_0_1_1_REVEIL_CHAMBRE:
     $ j10011_lysa_route_seen = False
     $ j10011_julian_route_seen = False
     $ j10011_waiting_elias = False
+    $ j10011_grille_first = 0
     $ j10011_relays_checked = []
     $ j10011_relay_order = []
     $ j10011_relay_archives_checked = False
@@ -263,6 +265,7 @@ label _10_0_1_1_RELAIS_ARCHIVES:
             noam desaccord "Ah, bah oui. Parfaitement."
             jump _10_0_1_1_RELAIS_ARCHIVES_SUITE
         "La grille":
+            $ j10011_grille_first += 1
             "Je place la paume contre les lamelles. Rien ne bouge. Même la poussière reste sur place."
             noam taquin "C'est pas censé souffler, ce truc ?"
             "Je me rends compte que je parle à une grille. Je retire la main."
@@ -337,6 +340,7 @@ label _10_0_1_1_RELAIS_GYMNASE:
             "Je me penche davantage. La valeur ne bouge plus."
             jump _10_0_1_1_RELAIS_GYMNASE_SUITE
         "La grille":
+            $ j10011_grille_first += 1
             "La grille est sèche, chaude, immobile. En collant l'oreille à proximité, je perçois pourtant un très léger ronronnement, comme une machine qui tournerait de l'autre côté d'une cloison."
             noam reflexion "Il y a bien quelque chose qui fonctionne..."
             jump _10_0_1_1_RELAIS_GYMNASE_SUITE
@@ -380,6 +384,7 @@ label _10_0_1_1_RELAIS_INFIRMERIE:
             think "J'ai peut-être simplement cligné des yeux."
             jump _10_0_1_1_RELAIS_INFIRMERIE_SUITE
         "La grille":
+            $ j10011_grille_first += 1
             play sound "audio/sfx_metal_clank.mp3" volume .30
             "Je tends la main. Aucun souffle. Puis quelque chose frappe dans la gaine, une seule fois."
             noam hesitation "Elias ?"
@@ -412,6 +417,8 @@ label _10_0_1_1_RELAIS_INFIRMERIE_SUITE:
 
 
 label _10_0_1_1_RETOUR_ELIAS:
+    if j10011_grille_first == 3:
+        $ unlock_succes("succes022")
     scene couloir_infirmerie at adaptive_fullscreen, j10_heat(0.00385) with dissolve
     "J'ai fini. Je vérifie sur ma tablette que j'ai bien noté les trois relevés avant de retourner à la maintenance."
     play sound "audio/sfx_metal_creak.mp3" volume .22
@@ -738,6 +745,7 @@ label _10_0_1_1_2_ANNONCE_KAMI:
 
 label _10_0_1_1_ALIBIS:
     if len(j10011_alibis_checked) >= 5:
+        $ unlock_succes("succes023")
         jump _10_0_1_1_APRES_ALIBIS
     menu:
         "À qui demander ?"

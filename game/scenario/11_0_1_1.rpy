@@ -72,6 +72,7 @@ label _11_0_1_1_REVEIL_CHAMBRE:
 
 
 label noam_parle_doppelganger_iris:
+    $ unlock_succes("succes024")
     scene bg_chambre at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 1.5
     $ showGroup([("noam", "fatigue", 0.25), ("iris", "inquiet", 0.75)])
@@ -450,6 +451,8 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     call cutin("noam") from _call_kd_cutin_j11_noam
     call refutation_run("j11_kami_refus") from _call_refutation_j11_kami_refus
     $ j11011_refutation_result = _return
+    if isinstance(j11011_refutation_result, (tuple, list)) and j11011_refutation_result[0] == "success":
+        $ unlock_succes("succes027")
     $ hideGroup()
     $ cam_reset(t=0.0)
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
