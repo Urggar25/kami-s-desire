@@ -122,9 +122,12 @@ screen j26_preuve_screen():
                 background Solid("#d9b77d") hover_background Solid("#f0cd91")
                 text_size 19 text_color "#142432"
                 sensitive len(selection) == 4
-                action If(tuple(selection) == J26_PREUVE_ORDER, Return(True), SetScreenVariable("error", True))
+                action If(tuple(selection) == J26_PREUVE_ORDER, Return(True), [SetVariable("succes_j26_error", True), SetScreenVariable("error", True)])
 
 label j26_preuve_impossible:
+    $ succes_j26_error = False
     call screen j26_preuve_screen
     $ j26_preuve_success = bool(_return)
+    if j26_preuve_success and not succes_j26_error:
+        $ unlock_succes("succes056")
     return

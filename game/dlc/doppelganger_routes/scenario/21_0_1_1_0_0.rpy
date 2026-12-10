@@ -447,6 +447,8 @@ label _21_0_1_1_0_0_LIVRAISON:
     # Réutilisation du mini-jeu de tri déjà introduit au J7.
     $ cam_reset(t=0.0)
     call rangement_play from _call_rangement_day21_stay
+    if _return.get("wrong") == 0 and _return.get("missed") == 0 and _return.get("correct", 0) > 0:
+        $ unlock_succes("succes046")
 
     scene bg_stockage at adaptive_fullscreen with dissolve
     play music "music/bgm_quiet_routine.mp3" fadein 0.8

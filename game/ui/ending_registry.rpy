@@ -82,6 +82,13 @@ init -30 python:
                 persistent.kd_ending_pack_counts = counts
                 renpy.save_persistent()
         roadmap_complete(entry["node"])
+        if ending_id == "prix":
+            unlock_succes("succes065")
+        elif ending_id == "poids":
+            unlock_succes("succes066")
+        elif ending_id == "ta_place":
+            unlock_succes("succes067")
+        succes_doppel_endings_check()
 
     def kd_ending_migrate():
         # Les nœuds simplement visités ne constituent pas une fin obtenue.

@@ -450,6 +450,7 @@ label _24_0_1_1_0_0_ARCHIVES_PRINCIPE:
 
 
 label _24_0_1_1_0_0_ARCHIVES_PRODUCTION:
+    $ unlock_succes("succes051")
     $ current_period = "Matin"
     scene bg_archive at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 0.8
@@ -812,6 +813,7 @@ label _24_0_1_1_0_0_CONCLAVE:
     noam determine "Ryn, tu lui fais dire ce qu'il n'a pas dit. On va clarifier ça."
     call refutation_run("j24_tomas")
     if _return[0] == "success":
+        $ unlock_succes("succes052")
         call play_noam_interupt
         noam raison "Il ne cherche pas une raison de voter contre. Il cherche à savoir si sa réserve suffit à bloquer le texte."
         tomas fatigue "Merci. C'est exactement ça."
@@ -1157,6 +1159,7 @@ label _24_0_1_1_0_0_VOTE:
 label _24_0_1_1_0_0_RESULTAT:
     if j24_production_inquiry:
         jump _24_0_1_1_0_0_RESULTAT_REJET
+    $ succes_j24_vote_seen("adoption")
 
     stop music fadeout 0.5
     play sound sfx_announce
@@ -1334,6 +1337,7 @@ label _24_0_1_1_0_0_RESULTAT:
 
 
 label _24_0_1_1_0_0_RESULTAT_REJET:
+    $ succes_j24_vote_seen("rejet")
     stop music fadeout 0.5
     play sound sfx_announce
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve

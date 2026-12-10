@@ -220,6 +220,7 @@ label _30_0_1_1_0_0_BARRICADE:
         "Dégager les morceaux un par un en soutenant la plaque du dessus.":
             $ j30_barricade_stage = 4
             $ j30_barricade_success = True
+            $ unlock_succes("succes064")
             jump _30_0_1_1_0_0_BARRICADE_RESULTAT
         "Pousser la plaque du dessus dans le couloir.":
             jump _30_0_1_1_0_0_BARRICADE_ECHEC_IMMEDIAT

@@ -102,6 +102,7 @@ init python:
         store.j25_veste_inspected = store.j25_veste_inspected + [zone_id]
 
     def _j25_veste_bonus(comment):
+        store.succes_j25_bonus = True
         renpy.set_screen_variable("reaction", comment)
         renpy.set_screen_variable("bonus_seen", True)
         renpy.set_screen_variable("locked", True)
@@ -416,8 +417,8 @@ screen _j25_knock_screen():
             background None hover_background Solid("#A9D6C81A")
             text_size 22 text_color "#D4E7E1" text_hover_color "#FFFFFF"
             text_font "fonts/Rajdhani-SemiBold.ttf" text_kerning 2
-            action Function(rhythm.reset)
-        key "K_RETURN" action Function(rhythm.reset)
+            action [SetVariable("succes_j25_retry", True), Function(rhythm.reset)]
+        key "K_RETURN" action [SetVariable("succes_j25_retry", True), Function(rhythm.reset)]
     else:
         text _("ESPACE OU CLIC  ·  RELÂCHE ENTRE CHAQUE COUP"):
             xalign 0.5 ypos 960 size 19 kerning 2 color "#A7BABC"
@@ -425,11 +426,14 @@ screen _j25_knock_screen():
 
 
 label j25_examiner_veste:
+    $ succes_j25_bonus = False
     $ j25_veste_inspected = []
     $ _j25_view = _J25View(zoom=_J25_VESTE_BASE_ZOOM, center=_J25_VESTE_BASE_CENTER)
     show expression _j25_view as j25_inspection_view onlayer master
     call screen _j25_veste_screen(_j25_view)
     $ j25_veste_inspected = _return
+    if len(j25_veste_inspected) == 3 and succes_j25_bonus:
+        $ unlock_succes("succes054")
     hide j25_inspection_view onlayer master
     $ _j25_view = None
     return
@@ -446,7 +450,10 @@ label j25_prendre_photo:
     # Durée : environ 15 secondes.
 
 label j25_toquer_iris:
+    $ succes_j25_retry = False
     call screen _j25_knock_screen
     $ j25_knock_success = _return
+    if j25_knock_success and not succes_j25_retry:
+        $ unlock_succes("succes055")
     return
     # Durée : environ 10 secondes, hors nouvelles tentatives.

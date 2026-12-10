@@ -3,9 +3,33 @@
 ################################################################################
 
 init -1 python:
-    SUCCES_IDS = ["succes001", "succes005", "succes006", "succes007", "succes008", "succes009", "succes010", "succes011", "succes012", "succes013", "succes014", "succes015", "succes016", "succes017", "succes018", "succes019", "succes020", "succes021", "succes022", "succes023", "succes024", "succes025", "succes026", "succes027", "succes028", "succes029", "succes030", "succes031", "succes032", "succes033", "succes034", "succes035", "succes036", "succes037", "succes038", "succes039", "succes040", "succes041", "succes042", "succes043", "succes044", "succes045"]
+    SUCCES_IDS = ["succes001", "succes005", "succes006", "succes007", "succes008", "succes009", "succes010", "succes011", "succes012", "succes013", "succes014", "succes015", "succes016", "succes017", "succes018", "succes019", "succes020", "succes021", "succes022", "succes023", "succes024", "succes025", "succes026", "succes027", "succes028", "succes029", "succes030", "succes031", "succes032", "succes033", "succes034", "succes035", "succes036", "succes037", "succes038", "succes039", "succes040", "succes041", "succes042", "succes043", "succes044", "succes045", "succes046", "succes047", "succes048", "succes049", "succes050", "succes051", "succes052", "succes053", "succes054", "succes055", "succes056", "succes057", "succes058", "succes059", "succes060", "succes061", "succes062", "succes063", "succes064", "succes065", "succes066", "succes067", "succes068", "succes069"]
 
     SUCCES_TITLES = {
+        "succes046": "Livraison express",
+        "succes047": "Pas aujourd'hui",
+        "succes048": "Prendre des nouvelles",
+        "succes049": "Je veux sortir !",
+        "succes050": "Patient exemplaire",
+        "succes051": "Lire les petites lignes",
+        "succes052": "L'argument de trop",
+        "succes053": "Le poids des convictions",
+        "succes054": "Le moindre détail",
+        "succes055": "Le rythme dans la peau",
+        "succes056": "La preuve impossible",
+        "succes057": "Chaque action compte",
+        "succes058": "Procureur de génie",
+        "succes059": "Le détail que personne ne connaissait",
+        "succes060": "Accès non autorisé",
+        "succes061": "Une seconde de plus",
+        "succes062": "Une vie à préserver",
+        "succes063": "Le mauvais choix",
+        "succes064": "Rien ne m'arrêtera",
+        "succes065": "Un prix acceptable ?",
+        "succes066": "Il n'y a qu'un seul foyer",
+        "succes067": "Au-delà de notre monde",
+        "succes068": "Une confiance inattendue",
+        "succes069": "Toutes les vies de Noam",
         "succes022": "On étouffe ici !",
         "succes023": "Personne n'est au-dessus des soupçons",
         "succes024": "Entre toi et moi",
@@ -51,6 +75,30 @@ init -1 python:
     }
 
     SUCCES_BONUS_SCENES = {
+        "succes046": "bonus_succes046",
+        "succes047": "bonus_succes047",
+        "succes048": "bonus_succes048",
+        "succes049": "bonus_succes049",
+        "succes050": "bonus_succes050",
+        "succes051": "bonus_succes051",
+        "succes052": "bonus_succes052",
+        "succes053": "bonus_succes053",
+        "succes054": "bonus_succes054",
+        "succes055": "bonus_succes055",
+        "succes056": "bonus_succes056",
+        "succes057": "bonus_succes057",
+        "succes058": "bonus_succes058",
+        "succes059": "bonus_succes059",
+        "succes060": "bonus_succes060",
+        "succes061": "bonus_succes061",
+        "succes062": "bonus_succes062",
+        "succes063": "bonus_succes063",
+        "succes064": "bonus_succes064",
+        "succes065": "bonus_succes065",
+        "succes066": "bonus_succes066",
+        "succes067": "bonus_succes067",
+        "succes068": "bonus_succes068",
+        "succes069": "bonus_succes069",
         "succes022": "bonus_succes022",
         "succes023": "bonus_succes023",
         "succes024": "bonus_succes024",
@@ -96,6 +144,30 @@ init -1 python:
     }
 
     SUCCES_DESCRIPTIONS = {
+        "succes046": "Terminer le rangement sans erreur ni objet manqué.",
+        "succes047": "Réussir les QTE face au double de Noam.",
+        "succes048": "Parler à Nyra et Tomas au jour 22.",
+        "succes049": "Interrompre l'IRM.",
+        "succes050": "Terminer l'IRM sans interruption.",
+        "succes051": "Vérifier ce que Kami devra produire.",
+        "succes052": "Réussir la réfutation de Tomas.",
+        "succes053": "Découvrir les deux résultats du vote du jour 24.",
+        "succes054": "Examiner les trois zones et le détail facultatif de la veste.",
+        "succes055": "Réussir les cinq coups sans recommencer.",
+        "succes056": "Valider la chronologie sans erreur.",
+        "succes057": "Examiner la grille, interroger Elen et Kael, consulter les notes et la console.",
+        "succes058": "Réussir toutes les déductions de la route du procès empruntée.",
+        "succes059": "Déjouer la déposition de Nyra.",
+        "succes060": "Lire les quatre documents secrets.",
+        "succes061": "Réussir les deux QTE de fuite.",
+        "succes062": "Réussir le sabotage pour sauver Julian.",
+        "succes063": "Découvrir la fin Reus ? après avoir choisi Iris.",
+        "succes064": "Résoudre les quatre étapes de la barricade.",
+        "succes065": "Découvrir Le prix d'une vie.",
+        "succes066": "Découvrir Le poids du retour.",
+        "succes067": "Découvrir À ta place.",
+        "succes068": "Libérer Nyra lors de la crise.",
+        "succes069": "Découvrir les 14 fins du DLC Doppelgänger.",
         "succes022": "Examiner la grille en premier aux trois relais.",
         "succes023": "Interroger tous les groupes lors de la recherche d'alibis.",
         "succes024": "Confier à Iris ce qui s'est passé dans le couloir.",
@@ -143,6 +215,30 @@ init -1 python:
     # Classement explicite : les succès sans chapitre connu restent accessibles
     # dans "AUTRES" et ne faussent pas la progression des neuf chapitres.
     SUCCES_CHAPTERS = {
+        "succes046": 7,
+        "succes047": 7,
+        "succes048": 7,
+        "succes049": 7,
+        "succes050": 7,
+        "succes051": 7,
+        "succes052": 7,
+        "succes053": 7,
+        "succes054": 8,
+        "succes055": 8,
+        "succes056": 8,
+        "succes057": 8,
+        "succes058": 8,
+        "succes059": 8,
+        "succes060": 8,
+        "succes061": 8,
+        "succes062": 9,
+        "succes063": 9,
+        "succes064": 9,
+        "succes065": 9,
+        "succes066": 9,
+        "succes067": 9,
+        "succes068": 9,
+        "succes069": 9,
         "succes022": 4,
         "succes023": 4,
         "succes024": 4,
@@ -233,7 +329,7 @@ init -1 python:
             persistent.succes_day1_asphyxia_deaths = 0
 
     def get_succes_ids():
-        return list(SUCCES_IDS)
+        return [sid for sid in SUCCES_IDS if succes_pack_available(sid)]
 
     def get_succes_bonus_label(succes_id):
         return SUCCES_BONUS_SCENES.get(succes_id)
@@ -248,7 +344,7 @@ init -1 python:
     def unlock_succes(succes_id):
         succes_ensure_state()
 
-        if succes_id not in SUCCES_IDS:
+        if succes_id not in SUCCES_IDS or not succes_pack_available(succes_id) or getattr(store, "_in_replay", None):
             return False
 
         if not persistent.succes_unlocked.get(succes_id, False):

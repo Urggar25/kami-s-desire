@@ -451,6 +451,7 @@ label _23_0_1_1_0_0_IRM:
 
     menu:
         "Appuyer sur le bouton":
+            $ unlock_succes("succes049")
             "J'appuie. La machine s'arrête presque aussitôt."
 
             sael inquiet "Noam ? Qu'est-ce qui se passe ?"
@@ -472,6 +473,7 @@ label _23_0_1_1_0_0_IRM:
             sael raison "D'accord. Ne bouge plus."
 
         "Continuer sans interrompre l'examen":
+            $ unlock_succes("succes050")
             "Je garde le pouce sur le bouton sans appuyer."
 
             sael neutre "Noam ? Tu bouges."

@@ -851,6 +851,8 @@ label _26_0_1_1_0_1_PA_CONSOLE:
 
 
 label _26_0_1_1_0_1_BILAN:
+    if set(("elen", "kael", "grille", "notes", "console")).issubset(investigation_pa_completed):
+        $ unlock_succes("succes057")
     $ exploration_libre_active = False
     $ exploration_libre_allowed_rooms = None
     $ current_period = "Soir"
