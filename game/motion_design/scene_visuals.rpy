@@ -127,21 +127,24 @@ init python:
     from functools import partial as _partial
 
     def _shake_func(trans, st, at, intensity=10, duration=0.30, vertical=0.5):
-        if st > duration:
+        if duration <= 0.0 or st >= duration:
             trans.xoffset = 0
             trans.yoffset = 0
+            trans.zoom = 1.0
             return None
-        # Amortissement progressif
         damp = 1.0 - (st / duration)
-        trans.xoffset = int(_random.uniform(-intensity, intensity) * damp)
-        trans.yoffset = int(_random.uniform(-intensity, intensity) * damp * vertical)
-        return 0.0
+        trans.xoffset = int(_kd_geometry_math.sin(st * 97.0) * intensity * damp)
+        trans.yoffset = int(_kd_geometry_math.sin(st * 131.0) * intensity * damp * vertical)
+        trans.zoom = 1.0 + 2.0 * max(abs(trans.xoffset) / float(config.screen_width),
+                                     abs(trans.yoffset) / float(config.screen_height))
+        return 0.016
 
     def shake(intensity=10, duration=0.30, layers=("bgcam", "master")):
         """Secousse de caméra amortie sur les layers du jeu."""
-        tr = Transform(function=_partial(_shake_func, intensity=intensity, duration=duration))
         for ly in layers:
-            renpy.show_layer_at([tr], layer=ly)
+            tr = Transform(function=_partial(_shake_func, intensity=intensity, duration=duration),
+                           xalign=0.5, yalign=0.5, subpixel=True)
+            renpy.show_layer_at([_dialogue_camera_base(ly), tr], layer=ly)
         # Nettoyage : réapplique la caméra courante après la secousse
         renpy.pause(duration, hard=True)
         for ly in layers:

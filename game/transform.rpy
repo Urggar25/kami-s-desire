@@ -126,7 +126,12 @@ init python:
             raise Exception("showGroup accepte au maximum 12 personnages.")
 
         slots = kd_group_slots(members)
-        normalized = [(m[0],m[1] if len(m)>1 else "neutre",slots[i][0]) for i,m in enumerate(members)]
+        safe_positions = kd_safe_group_positions(slots[i][0] for i in range(len(members)))
+        normalized = [(m[0],m[1] if len(m)>1 else "neutre",safe_positions[i]) for i,m in enumerate(members)]
+        # Un nouveau groupe doit entrer dans un plan large, et non dans le
+        # gros plan hérité d\'un seul personnage.
+        if len(members) >= 4 and not getattr(store, "_cinema_manual_override", False):
+            cam_reset(t=0.0)
 
         next_tags = [tag for tag, expr, x in normalized]
         old_tags = list(getattr(store, "group_members", []))
@@ -160,6 +165,7 @@ init python:
             from_x = store.char_state.get(tag, {}).get("x", x)
             store.char_pos[tag] = x
             scale, depth = slots[idx][1:]
+            scale = min(scale, kd_group_scale_cap(len(members)))
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2)
             if already:

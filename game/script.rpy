@@ -23,14 +23,14 @@ init -2 python:
     CINEMA_CAM_Y = 0.38
     # Le plan de dialogue s'adapte au nombre de personnages visibles.
     # Evite les portraits coupés sur les bords dans les groupes nombreux.
-    CINEMA_GROUP_SPEAKER_ZOOM = 1.46
-    CINEMA_TRIO_SPEAKER_ZOOM = 1.62
-    CINEMA_PAIR_SPEAKER_ZOOM = 1.80
-    CINEMA_GROUP_WIDE_ZOOM = 1.06
+    CINEMA_GROUP_SPEAKER_ZOOM = 1.18
+    CINEMA_TRIO_SPEAKER_ZOOM = 1.35
+    CINEMA_PAIR_SPEAKER_ZOOM = 1.50
+    CINEMA_GROUP_WIDE_ZOOM = 1.0
     # Durée du recadrage sur un nouveau locuteur (nerveux, façon DR/THL).
     CINEMA_FOCUS_TIME = 0.24
     # Seuil au-delà duquel la caméra est considérée cadrée sur un locuteur.
-    CINEMA_SPEAKER_ZOOM_MIN = 1.30  # Inclut les focus adoucis des groupes
+    CINEMA_SPEAKER_ZOOM_MIN = 1.08  # Inclut les focus adoucis des groupes
     CINEMA_SPRITE_ZOOM = 1.0
     CINEMA_SPRITE_YPUSH = -80
 
@@ -90,21 +90,7 @@ default day_id = 0
 # ------------------------------------------------------------
 # Transforms génériques
 # ------------------------------------------------------------
-# Taille explicite : le parent d’un ATL imbriqué peut transmettre la taille
-# native du décor au lieu de celle de l’écran (Ren’Py 8.3).
-transform adaptive_fullscreen:
-    xysize (config.screen_width, config.screen_height)
-    fit "cover"
-    xalign 0.5
-    yalign 0.5
-
-init -2:
-    transform cover_screen:
-        xysize (config.screen_width, config.screen_height)
-        fit "cover"
-        xalign 0.5
-        yalign 0.5
-
+# adaptive_fullscreen et cover_screen sont définis dans visuals/camera_geometry.rpy.
 
 # ------------------------------------------------------------
 # Caméra runtime (appliquée aux layers)
@@ -112,74 +98,52 @@ init -2:
 # Camera interactive : après le travelling (0,6 s), le curseur peut explorer
 # librement le plan large, ou un rayon réduit autour du locuteur.
 init python:
-    def cinema_mouse_follow(trans, st, at):
-        """Callback global sérialisable par Ren'Py (aucune closure locale)."""
-        # Arguments passés via des propriétés ATL standard, sauvegardables.
-        dx0 = store.cam_runtime_dx0
-        dy0 = store.cam_runtime_dy0
-        z0 = store.cam_runtime_z0
-        dx1 = store.cam_runtime_dx1
-        dy1 = store.cam_runtime_dy1
-        z1 = store.cam_runtime_z1
-        duration = store.cam_runtime_duration
-        speaker_mode = store.cam_runtime_speaker
-        w = float(config.screen_width)
-        h = float(config.screen_height)
-        # Une remise à zéro instantanée ne doit pas conserver une frame de l'ancien plan.
-        progress = 1.0 if duration <= 0.0 else min(1.0, max(0.0, st / duration))
-        smooth = progress * progress * (3.0 - 2.0 * progress)
-        zoom = z0 + (z1 - z0) * smooth
-        trans.zoom = zoom
+    from functools import partial as _cinema_partial
 
-        base_x = dx0 + (dx1 - dx0) * smooth
-        base_y = dy0 + (dy1 - dy0) * smooth
-        edge_x = max(0.0, w * (zoom - 1.0) / 2.0)
-        edge_y = max(0.0, h * (zoom - 1.0) / 2.0)
-        mx, my = renpy.get_mouse_pos()
-        mouse_x = (0.5 - max(0.0, min(1.0, float(mx) / w))) * 2.0 * edge_x
-        mouse_y = (0.5 - max(0.0, min(1.0, float(my) / h))) * 2.0 * edge_y
-        # Changement de locuteur : on recadre d'abord le personnage au plus
-        # près du centre pendant le travelling. La souris reprend ensuite la
-        # main, sans annuler l'autofocus dès la première image.
-        if not persistent.cinema_mouse_follow:
-            target_x, target_y = base_x, base_y
-        elif speaker_mode:
-            if st < duration:
-                target_x, target_y = base_x, base_y
+    def _cinema_camera_step(trans, st, at, dx0, dy0, z0, dx1, dy1, z1, duration, speaker_mode):
+        w, h = float(config.screen_width), float(config.screen_height)
+        progress = 1.0 if duration <= 0.0 else st / duration
+        base_x, base_y, zoom = kd_camera_frame(dx0, dy0, z0, dx1, dy1, z1, progress, w, h)
+        edge_x, edge_y = w * (zoom - 1.0) / 2.0, h * (zoom - 1.0) / 2.0
+        target_x, target_y = base_x, base_y
+        # Le suivi optionnel ne prend la main qu'après le travelling.
+        if persistent.cinema_mouse_follow and progress >= 1.0:
+            mx, my = renpy.get_mouse_pos()
+            mouse_x = (0.5 - max(0.0, min(1.0, float(mx) / w))) * 2.0 * edge_x
+            mouse_y = (0.5 - max(0.0, min(1.0, float(my) / h))) * 2.0 * edge_y
+            if speaker_mode:
+                target_x, target_y = base_x + mouse_x * 0.55, base_y + mouse_y * 0.55
             else:
-                # Décalage RELATIF au locuteur : au centre de l'écran, la
-                # souris ne décentre pas le personnage (contrairement à un
-                # mélange de la position absolue de la souris et du focus).
-                # Le joueur peut parcourir le reste du plan en déplaçant
-                # volontairement le curseur vers les bords.
-                pointer_range = 0.55
-                target_x = base_x + mouse_x * pointer_range
-                target_y = base_y + mouse_y * pointer_range
-        else:
-            # Narration : déplacement libre sur l'ensemble de la vue zoomée.
-            target_x, target_y = mouse_x, mouse_y
-
-        # Pas de zone hors champ, même si le locuteur est sur un bord.
-        target_x = max(-edge_x, min(edge_x, target_x))
-        target_y = max(-edge_y, min(edge_y, target_y))
-        # Le lissage peut rester en retard sur le zoom lors d'un dézoom.
-        # Borner aussi la position effectivement rendue, pas seulement la cible.
-        if duration <= 0.0 and not persistent.cinema_mouse_follow:
-            offset_x, offset_y = target_x, target_y
-        else:
-            offset_x = trans.xoffset + (target_x - trans.xoffset) * 0.23
-            offset_y = trans.yoffset + (target_y - trans.yoffset) * 0.23
-        trans.xoffset = max(-edge_x, min(edge_x, offset_x))
-        trans.yoffset = max(-edge_y, min(edge_y, offset_y))
+                target_x, target_y = mouse_x, mouse_y
+        trans.zoom = zoom
+        trans.xoffset = max(-edge_x, min(edge_x, target_x))
+        trans.yoffset = max(-edge_y, min(edge_y, target_y))
+        # Pas de callback toutes les 16 ms lorsque le plan est terminé.
+        if progress >= 1.0 and not persistent.cinema_mouse_follow:
+            return None
         return 0.016
 
+    def _cinema_runtime_function(dx0, dy0, z0, dx1, dy1, z1, t, speaker_mode):
+        # Chaque ATL possède son propre trajet sérialisable. Une restauration
+        # de master ne peut plus écraser les paramètres du décor bgcam.
+        return _cinema_partial(_cinema_camera_step, dx0=dx0, dy0=dy0, z0=z0,
+                               dx1=dx1, dy1=dy1, z1=z1, duration=t, speaker_mode=speaker_mode)
+
+    def cinema_mouse_follow(trans, st, at):
+        # Compatibilité avec les anciens objets ATL présents dans les saves.
+        return _cinema_camera_step(trans, st, at,
+            store.cam_runtime_dx0, store.cam_runtime_dy0, store.cam_runtime_z0,
+            store.cam_runtime_dx1, store.cam_runtime_dy1, store.cam_runtime_z1,
+            store.cam_runtime_duration, store.cam_runtime_speaker)
+
 transform cam_runtime(dx0=0, dy0=0, z0=1.0, dx1=0, dy1=0, z1=1.0, t=0.6, speaker_mode=False):
+    subpixel True
     xalign 0.5
     yalign 0.5
     zoom z0
     xoffset dx0
     yoffset dy0
-    function cinema_mouse_follow
+    function _cinema_runtime_function(dx0, dy0, z0, dx1, dy1, z1, t, speaker_mode)
 
 init python:
     CHARACTER_REAL_NAMES = {
@@ -309,55 +273,35 @@ init python:
         return "_call_day1_trace_wakeup"
 
     def cam_apply(x1, y1, z1, t=0.6, layers=("bgcam", "master")):
-        sw = config.screen_width
-        sh = config.screen_height
+        sw, sh = config.screen_width, config.screen_height
+        x1, y1, z1 = kd_camera_pose(x1, y1, z1)
+        t = 0.0 if renpy.is_skipping() else max(0.0, float(t))
 
         for ly in layers:
-            if ly == "bgcam":
-                x0 = store.bg_cam_x_cur
-                y0 = store.bg_cam_y_cur
-                z0 = store.bg_cam_z_cur
-            else:
-                x0 = store.cam_x_cur
-                y0 = store.cam_y_cur
-                z0 = store.cam_z_cur
-
-            dx0 = int((0.5 - x0) * (sw * (z0 - 1.0)))
-            dy0 = int((0.5 - y0) * (sh * (z0 - 1.0)))
-            dx1 = int((0.5 - x1) * (sw * (z1 - 1.0)))
-            dy1 = int((0.5 - y1) * (sh * (z1 - 1.0)))
-            # Snapshot de la position précédente pour débuter la transition
-            # depuis l'ancienne vue, même après changement de locuteur.
-            mx, my = renpy.get_mouse_pos()
-            prev_edge_x = sw * max(0.0, z0 - 1.0) / 2.0
-            prev_edge_y = sh * max(0.0, z0 - 1.0) / 2.0
-            prev_pointer_x = (0.5 - max(0.0, min(1.0, float(mx) / sw))) * 2.0 * prev_edge_x
-            prev_pointer_y = (0.5 - max(0.0, min(1.0, float(my) / sh))) * 2.0 * prev_edge_y
-            store._cinema_previous_mode = (prev_pointer_x, prev_pointer_y, z0, z0 >= CINEMA_SPEAKER_ZOOM_MIN, dx0, dy0)
-            store.cam_runtime_dx0 = dx0
-            store.cam_runtime_dy0 = dy0
-            store.cam_runtime_z0 = z0
-            store.cam_runtime_dx1 = dx1
-            store.cam_runtime_dy1 = dy1
-            store.cam_runtime_z1 = z1
+            x0, y0, z0 = kd_camera_pose(*cam_current(ly))
+            dx0, dy0 = kd_camera_offsets(x0, y0, z0, sw, sh)
+            dx1, dy1 = kd_camera_offsets(x1, y1, z1, sw, sh)
+            if t == 0.0:
+                dx0, dy0, z0 = dx1, dy1, z1
+            # Conserver les champs historiques pour les anciens ATL sauvegardés.
+            store.cam_runtime_dx0, store.cam_runtime_dy0, store.cam_runtime_z0 = dx0, dy0, z0
+            store.cam_runtime_dx1, store.cam_runtime_dy1, store.cam_runtime_z1 = dx1, dy1, z1
             store.cam_runtime_duration = t
             store.cam_runtime_speaker = z1 >= CINEMA_SPEAKER_ZOOM_MIN
-            tr = cam_runtime(
-                dx0=dx0, dy0=dy0, z0=z0,
-                dx1=dx1, dy1=dy1, z1=z1,
-                t=t, speaker_mode=(z1 >= CINEMA_SPEAKER_ZOOM_MIN)
-            )
-            renpy.show_layer_at([], layer=ly)
-            renpy.show_layer_at([tr], layer=ly)
+            if z1 == 1.0 and t == 0.0:
+                # Un plan fixe ne doit pas laisser un transform de couche
+                # même neutre, ni une ancienne secousse ou inclinaison.
+                renpy.show_layer_at([], layer=ly)
+            else:
+                tr = cam_runtime(dx0=dx0, dy0=dy0, z0=z0, dx1=dx1, dy1=dy1, z1=z1,
+                                 t=t, speaker_mode=(z1 >= CINEMA_SPEAKER_ZOOM_MIN))
+                renpy.show_layer_at([], layer=ly)
+                renpy.show_layer_at([tr], layer=ly)
 
             if ly == "bgcam":
-                store.bg_cam_x_cur = x1
-                store.bg_cam_y_cur = y1
-                store.bg_cam_z_cur = z1
+                store.bg_cam_x_cur, store.bg_cam_y_cur, store.bg_cam_z_cur = x1, y1, z1
             else:
-                store.cam_x_cur = x1
-                store.cam_y_cur = y1
-                store.cam_z_cur = z1
+                store.cam_x_cur, store.cam_y_cur, store.cam_z_cur = x1, y1, z1
 
     def cam_current(layer="master"):
         if layer == "bgcam":
@@ -601,22 +545,23 @@ init python:
         renpy.show(img, tag=tag, layer=layer, at_list=at_list, zorder=z)
 
 init python:
-    def cam_x_for_edge_safe_char(tag, zoom=None):
-        """Cadre le sprite, en limitant le déplacement pour éviter les bandes vides."""
+    def cinema_actor_center(tag):
         state = store.char_state.get(tag, {})
         x = state.get("x", store.char_pos.get(tag, 0.5))
+        scale = state.get("group_scale", 1.0)
+        if getattr(store, "kd_direction_active", False):
+            scale = getattr(store, "kd_direction_poses", {}).get(tag, (scale, 1, 0))[0]
         try:
-            x = max(0.0, min(1.0, float(x)))
+            return kd_actor_center_from_align(x, scale, config.screen_width)
         except (ValueError, TypeError):
-            x = 0.5
-        z = zoom if zoom is not None else CINEMA_ZOOM_BG
-        if z <= 1.0:
             return 0.5
 
-        # Le centre idéal demande un décalage de (0.5 - x) * z * largeur.
-        # La conversion ci-dessous le ramène à la convention de cam_apply.
-        # Aux extrémités, le clamp est inévitable pour ne pas montrer de vide.
-        target = 0.5 + (x - 0.5) * z / (z - 1.0)
+    def cam_x_for_edge_safe_char(tag, zoom=None):
+        """Cadre le centre du sprite, pas sa valeur xalign."""
+        z = zoom if zoom is not None else min(1.67, CINEMA_ZOOM_BG)
+        if z <= 1.0:
+            return 0.5
+        target = 0.5 + (cinema_actor_center(tag) - 0.5) * z / (z - 1.0)
         return max(0.0, min(1.0, target))
 
 
@@ -625,29 +570,33 @@ init python:
 # ------------------------------------------------------------
 init python:
     def cinema_visible_group_count():
-        """Compte les vrais sprites visibles, sans inclure les tags obsoletes."""
-        return sum(1 for tag in getattr(store, "group_members", [])
-                   if renpy.showing(tag, layer="master"))
+        """Compte tous les sprites de personnages visibles, y compris showP."""
+        known = set(store.char_state) | set(store.group_members) | set(CHARACTER_REAL_NAMES)
+        known.update(("dg_noam", "robot", "man"))
+        return sum(1 for tag in known if renpy.showing(tag, layer="master"))
 
-    def cinema_focus_zoom(tag):
-        """Le focus reste lisible sans transformer les plans collectifs en gros plans."""
+    def cinema_focus_zoom(tag=None):
+        """Garder la lisibilité des plans collectifs et limiter le zoom auto."""
         n = cinema_visible_group_count()
+        maximum = min(1.67, CINEMA_ZOOM_BG)
+        if n >= 7:
+            return min(maximum, 1.10)
         if n >= 4:
-            return min(CINEMA_ZOOM_BG, CINEMA_GROUP_SPEAKER_ZOOM)
+            return min(maximum, CINEMA_GROUP_SPEAKER_ZOOM)
         if n == 3:
-            return min(CINEMA_ZOOM_BG, CINEMA_TRIO_SPEAKER_ZOOM)
+            return min(maximum, CINEMA_TRIO_SPEAKER_ZOOM)
         if n == 2:
-            return min(CINEMA_ZOOM_BG, CINEMA_PAIR_SPEAKER_ZOOM)
-        return CINEMA_ZOOM_BG
+            return min(maximum, CINEMA_PAIR_SPEAKER_ZOOM)
+        return maximum
 
     def cinema_wide_zoom():
-        """Les plans de narration doivent montrer le groupe plutot que le couper."""
+        """Pas de zoom sur un décor vide ou un groupe de trois personnes et plus."""
         n = cinema_visible_group_count()
-        if n >= 3:
+        if n == 0 or n >= 3:
             return CINEMA_GROUP_WIDE_ZOOM
         if n == 2:
-            return min(1.18, CINEMA_ZOOM_BG * 0.80)
-        return min(1.32, CINEMA_ZOOM_BG * 0.80)
+            return 1.06
+        return 1.12
 
     def cinematic_reset(t=0.6, cam_layers=("bgcam", "master"), blur_radius=2.0):
         # Reset garanti : cam + blur OFF + restore tous les persos
@@ -726,7 +675,7 @@ init python:
         """
         for layer in ("bgcam", "master"):
             for tag in renpy.get_showing_tags(layer=layer):
-                if tag == "BG" or tag.lower().startswith(("bg_cg", "bg_diffusion")):
+                if tag == "BG" or tag.lower() in ("black", "door_destination_bg", "door_open_fg") or tag.lower().startswith(("bg_cg", "bg_diffusion")):
                     return True
         return False
 
@@ -747,7 +696,9 @@ init python:
         for layer in ("bgcam", "master"):
             for tag in renpy.get_showing_tags(layer=layer):
                 lower = tag.lower()
-                if lower.startswith(("bg_", "scene_")) or tag == "BG":
+                if (lower.startswith(("bg_", "scene_", "couloir_")) or tag == "BG"
+                        or lower in ("black", "door_destination_bg", "door_open_fg")
+                        or re.match(r"^(chambre|cafeteria|archive|canon|gymnase|infirmerie|maintenance|observation|repos|sas|stockage)\d+$", lower)):
                     visible.append((layer, tag))
         if any(tag == "BG" for _, tag in visible):
             visible.append(("bg_show", store.current_bg_name))
@@ -822,7 +773,7 @@ init python:
                 # Seul un changement de lieu ou une caméra jamais cadrée
                 # impose un plan large, posé en coupe sèche.
                 never_framed = not store._focus_last_params
-                if scene_changed or never_framed:
+                if scene_changed or never_framed or (cinema_visible_group_count() == 0 and (store.cam_z_cur != 1.0 or store.bg_cam_z_cur != 1.0)):
                     cinematic_reset(t=0.0)
                     return
                 last_tag = store._focus_last_params.get("tag")
@@ -936,7 +887,7 @@ transform memory_idle:
 # ------------------------------------------------------------
 
 label _init_cinema_params:
-    $ CINEMA_ZOOM_BG = 1.85          # Gros plan solo; zoom réduit automatiquement en groupe
+    $ CINEMA_ZOOM_BG = 1.67          # Limite du zoom automatique, y compris au démarrage
     $ CINEMA_CAM_Y = 0.41            # Cadrage relevé vers le visage
     $ CINEMA_SPRITE_ZOOM = 1.0       # Évite un double grossissement
     $ CINEMA_SPRITE_YPUSH = -80      # Relevé sprite (négatif = vers le haut)
