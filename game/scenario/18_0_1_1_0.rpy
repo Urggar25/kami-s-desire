@@ -230,6 +230,8 @@ label _18_0_1_1_SALLE_ROBOTS:
     if investigation_has("materiel_technique_manquant"):
         $ _investigation_add_link("salle_goumi", "materiel_technique_manquant")
     $ investigation_add("mara_exploration", notify=False)
+    if all(investigation_has(k) for k in ("traces_conduit", "conduits_chambres", "salle_goumi", "batteries_retrouvees", "goumi_demonte", "mara_exploration")):
+        $ unlock_succes("succes040")
 
     play music "audio/music/bgm_cold_metadata.mp3" fadein 1.8 volume 0.45
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve

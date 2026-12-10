@@ -524,6 +524,7 @@ label _15_0_1_1_0_VIDEO_KAEL:
 
     "Kael ramène la vidéo au début de la séquence. À 21h17, la porte de sa chambre s'ouvre."
     tuto "Utilise la timeline, le ralenti et l'avance image par image. Inspecte directement les zones importantes."
+    $ succes_ch5_rewinds = 0
     call investigation_video_run("kael_photo", "bg_chambre", False) from _call_investigation_video_kael
 
     pause 0.8
@@ -761,7 +762,9 @@ label _15_0_1_1_0_CONFRONTATION_KAEL:
 
     think "Je revois les images sur ma tablette. Je ne peux pas le laisser s'en sortir avec trois « je ne sais pas »."
     call refutation_run("j15_kael")
-    if _return[0] == "success":
+    $ succes_ch5_kael_j15 = (_return[0] == "success")
+    if succes_ch5_kael_j15:
+        $ unlock_succes("succes034")
         call play_noam_interupt
         noam determine "Kael, j'ai vu la vidéo. Je ne dis pas que je comprends ce qui s'est passé. Mais arrête de faire comme si elle n'existait pas."
     else:

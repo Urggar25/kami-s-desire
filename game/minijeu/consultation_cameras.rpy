@@ -24,6 +24,7 @@
 # ============================================================
 
 
+default j11_camera_checks = []
 default seen_16h_couloir = False
 
 default camera_selected_time = "14h00"
@@ -88,6 +89,9 @@ init python:
         time_id = store.camera_selected_time
         room_id = store.camera_selected_room
         image_name = camera_lookup_image(time_id, room_id)
+        key = (time_id, room_id)
+        if key not in store.j11_camera_checks:
+            store.j11_camera_checks = store.j11_camera_checks + [key]
 
         store.camera_current_image = image_name
         store.camera_current_timestamp = camera_make_timestamp(time_id)
@@ -160,6 +164,7 @@ style camera_small_text is camera_ui_text:
 
 
 label _11_0_1_3_MINIJEU_CAMERAS:
+    $ j11_camera_checks = []
 
     $ camera_selected_time = "14h00"
     $ camera_selected_room = "cafe"
@@ -173,6 +178,8 @@ label _11_0_1_3_MINIJEU_CAMERAS:
 
     if _return == "doppel":
         $ seen_16h_couloir = True
+        if len(j11_camera_checks) == len(CAMERA_TIMES) * len(CAMERA_ROOMS) - 1:
+            $ unlock_succes("succes026")
         call screen camera_doppel_reveal()
         jump _11_0_1_1_CONFRONTATION_KAMI
 

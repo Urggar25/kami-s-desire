@@ -207,6 +207,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     "La tablette de Nyra vibre."
     $ kd_direct.shot("close", "nyra", hold=0)
     nyra reflexion "Kael vient de me répondre. Il a M16 lui aussi."
+    $ unlock_succes("succes038")
     $ kd_direct.shot("reaction", "elen", hold=0)
     elen peur "Donc... vraiment tous ?"
     nyra neutre "Oui. Mais on ne sait toujours pas si cette procédure modifie réellement les souvenirs."

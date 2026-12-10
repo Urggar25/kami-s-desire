@@ -7,6 +7,7 @@
 #   $ resultat = _return
 # ============================================================
 
+default j11012_mind_errors = 0
 default j11012_mind_selected = []
 default j11012_mind_solved_edges = []
 default j11012_mind_wrong_edge = None
@@ -66,6 +67,7 @@ init python:
     ]
 
     def j11012_mind_reset():
+        store.j11012_mind_errors = 0
         store.j11012_mind_selected = []
         store.j11012_mind_solved_edges = []
         store.j11012_mind_wrong_edge = None
@@ -124,6 +126,7 @@ init python:
                 store.j11012_mind_feedback = "Tout s'aligne. Les sept jours ne sont pas une limite : c'est une arme."
                 renpy.play("audio/sfx_victory.mp3", channel="sound")
         else:
+            store.j11012_mind_errors += 1
             store.j11012_mind_wrong_edge = edge
             store.j11012_mind_feedback = renpy.random.choice(j11012_mind_wrong_lines)
             store.j11012_mind_flash = 0.55
@@ -305,4 +308,6 @@ label _11_0_1_2_MINIJEU_7JOURS:
     think "Là, tout s'éclaire."
     think "Le vol chez Kael a eu lieu au Jour 8. Avec sept jours de brouillage, les images ne deviendont lisibles qu'au Jour 15."
 
+    if _j11012_result and j11012_mind_errors == 0:
+        $ unlock_succes("succes025")
     return _j11012_result

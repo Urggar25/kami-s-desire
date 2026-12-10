@@ -810,7 +810,7 @@ screen investigation_video(sequence="kael_photo", background="bg_chambre", alarm
             # Timeline et commandes.
             bar value ScreenVariableValue("frame_index", total_frames) xpos 80 ypos 680 xsize 1040 ysize 18 left_bar Solid("#5CD3FF") right_bar Solid("#18303D")
             textbutton ("PAUSE" if playing else "LECTURE") xpos 80 ypos 716 xsize 150 ysize 42 action ToggleScreenVariable("playing")
-            textbutton "◀ IMAGE" xpos 245 ypos 716 xsize 140 ysize 42 action SetScreenVariable("frame_index", max(0, frame_index - 1))
+            textbutton "◀ IMAGE" xpos 245 ypos 716 xsize 140 ysize 42 action [Function(succes_ch5_rewind, frame_index), SetScreenVariable("frame_index", max(0, frame_index - 1))]
             textbutton "IMAGE ▶" xpos 400 ypos 716 xsize 140 ysize 42 action SetScreenVariable("frame_index", min(total_frames, frame_index + 1))
             textbutton (kd_tr("VITESSE x%d") % speed) xpos 555 ypos 716 xsize 160 ysize 42 action SetScreenVariable("speed", 2 if speed == 1 else (4 if speed == 2 else 1))
             textbutton (kd_tr("ZOOM x%.2g") % zoom_level) xpos 730 ypos 716 xsize 150 ysize 42 action SetScreenVariable("zoom_level", 1.25 if zoom_level == 1.0 else (1.5 if zoom_level == 1.25 else 1.0))
@@ -1130,6 +1130,8 @@ label investigation_open_dossier:
 
 label investigation_video_run(sequence="kael_photo", background="bg_chambre", alarming=False):
     call screen investigation_video(sequence=sequence, background=background, alarming=alarming)
+    if sequence in ("kael_photo", "noam_room"):
+        $ succes_ch5_video_check()
     return
 
 label investigation_image_run(sequence="juliette_copy"):
@@ -1142,6 +1144,8 @@ label investigation_conduit_run(mode="survey"):
 
 label investigation_room_run:
     call screen investigation_room_inspection
+    if isinstance(_return, (tuple, list)) and set(J18_ROOM_INSPECTION_ORDER).issubset(_return):
+        $ unlock_succes("succes039")
     return
 
 label objection_protocol_run(statement, correct_evidence, relevant_evidence=()):

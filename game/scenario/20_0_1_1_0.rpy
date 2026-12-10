@@ -1066,6 +1066,7 @@ label _20_0_1_1_IRIS_QTE_ECHEC:
 
 
 label _20_0_1_1_IRIS_QTE_REUSSITE:
+    $ unlock_succes("succes043")
     $ kd_ending_checkpoint("replay_free_grille")
 
     $ j20_iris_qte_success = True
@@ -1468,6 +1469,8 @@ label _20_0_1_1_OBSERVER_INFIRMERIE:
             jump _20_0_1_1_OBSERVER_INFIRMERIE
 
         "Arrêter d'observer" if len(_j20_infirmerie_points) >= 1:
+            if len(_j20_infirmerie_points) == 3:
+                $ unlock_succes("succes044")
             jump _20_0_1_1_ATTENTE_INFIRMERIE
 
 
@@ -1529,6 +1532,7 @@ label _20_0_1_1_LYSA_SAEL:
     $ cam_reset(t=0.0)
     call refutation_run("j20_defense")
     if _return[0] == "success":
+        $ unlock_succes("succes045")
         call play_noam_interupt
         noam raison "Je peux vous montrer où j'ai trouvé le corps. C'est au moins un point qu'on peut vérifier."
     else:

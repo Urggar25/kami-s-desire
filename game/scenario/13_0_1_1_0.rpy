@@ -4,6 +4,8 @@ transform j13_observation_sunrise:
 
 
 label _13_0_1_1_0_REVEIL_CHAMBRE:
+    $ succes_ch5_encounters = []
+    $ succes_ch5_kael_j15 = False
     call show_chapter_title("Début du chapitre 5", "Chapitre 5 — Les apparences sont trompeuses") from _call_show_chapter_title_19
 
     $ cafeteria_food_level = "none"
