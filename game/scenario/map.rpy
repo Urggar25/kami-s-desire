@@ -761,6 +761,16 @@ label CORRIDOR_NAVIGATION(start_corridor=None):
 label PLAY_DOOR_OPEN(next_background=None, heat_cafeteria_corridor=False):
     window hide
 
+    # Une porte marque une vraie transition de lieu : aucun verrou de dialogue
+    # ou gros plan ne doit survivre à la nouvelle pièce.
+    if kd_direction_active:
+        $ kd_direct.end(restore=False)
+    $ _cinema_manual_override = False
+    $ _cinema_manual_speaker_focus = False
+    $ _kd_closeup_tag = None
+    $ _focus_last_params = None
+    $ _cinema_last_scene_signature = None
+
     if next_background is not None:
         if current_day == 10 and heat_cafeteria_corridor:
             scene expression next_background as door_destination_bg at adaptive_fullscreen, j10_heat_cafeteria

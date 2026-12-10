@@ -149,20 +149,23 @@ init python:
         return 0.5 if zoom <= 1.001 else kd_direct_clamp(0.5+(x-0.5)*zoom/(zoom-1))
 
     def kd_direct_cam_apply(x, y, z, duration=.4, easing="ease"):
-        x, y, z = kd_direct_clamp(x), kd_direct_clamp(y), kd_direct_clamp(z, 1, 1.85)
+        x, y, z = kd_direct_clamp(x), kd_direct_clamp(y), kd_direct_clamp(z, 1, 1.67)
         t = kd_direct_clamp(duration, 0, 2)
         if renpy.is_skipping() or not persistent.kd_dialogue_direction:
             t = 0
         factory = {"ease": kd_direct_cam_ease, "linear": kd_direct_cam_linear,
                    "easein": kd_direct_cam_in, "easeout": kd_direct_cam_out}.get(easing, kd_direct_cam_ease)
         for layer in ("bgcam", "master"):
-            x0, y0, z0 = cam_current(layer)
+            x0, y0, z0 = kd_camera_pose(*cam_current(layer))
             w, h = config.screen_width, config.screen_height
-            dx0, dy0 = (0.5-x0)*w*(z0-1), (0.5-y0)*h*(z0-1)
-            dx1, dy1 = (0.5-x)*w*(z-1), (0.5-y)*h*(z-1)
+            dx0, dy0 = kd_camera_offsets(x0, y0, z0, w, h)
+            dx1, dy1 = kd_camera_offsets(x, y, z, w, h)
             if not t:
                 dx0, dy0, z0 = dx1, dy1, z
-            renpy.show_layer_at([factory(dx0,dy0,z0,dx1,dy1,z,t)], layer=layer)
+            if not t and z == 1.0:
+                renpy.show_layer_at([], layer=layer)
+            else:
+                renpy.show_layer_at([factory(dx0,dy0,z0,dx1,dy1,z,t)], layer=layer)
             if layer == "bgcam":
                 store.bg_cam_x_cur, store.bg_cam_y_cur, store.bg_cam_z_cur = x,y,z
             else:
@@ -250,7 +253,7 @@ init python:
         active = speaker == tag
         if dim is None:
             dim = -0.28 if speaker is not None and not active else 0.0
-        if active:
+        if active and len(kd_direct_visible()) < 4:
             scale = max(scale, .98)
         # Match historical speaker contrast and foreground ordering.
         # Keep the authored composition and camera untouched.
@@ -361,7 +364,7 @@ init python:
             elif kind=="subjective":
                 x,y,z = .5,.46,1.12
             else:
-                positions = [float(store.char_state[a].get("x",.5)) for a in targets]
+                positions = [cinema_actor_center(a) for a in targets]
                 mid = sum(positions)/len(positions)
                 if kind=="two":
                     z = min(1.48,1.0/max(.68,max(positions)-min(positions)+.24))
@@ -373,6 +376,12 @@ init python:
                     z = max(1.32,solo-.14)
                 else:
                     z = max(1.30,solo-.08)
+                # Les plans ordinaires ne doivent pas éjecter le groupe du
+                # cadre. Les gros plans explicitement demandés restent possibles.
+                if kind in ("two", "medium", "field", "reverse"):
+                    z = min(z, cinema_focus_zoom())
+                else:
+                    z = min(z, 1.67)
                 x,y = kd_direct_center_for(mid,z),(.34 if kind in ("close","reaction","isolate") else .40)
             kd_direct_cam_apply(x,y,z,t,"easeout" if kind=="reaction" else "ease")
             store.kd_direction_plan,store.kd_direction_targets = kind,targets
@@ -522,7 +531,18 @@ init python:
                 if store.kd_direction_locked or tag in store.kd_direction_targets or store.kd_direction_plan in ("wide","retreat","detail","subjective"):
                     return True
                 store.kd_direction_hold = 0
-            if store.kd_direction_locked or store.kd_direction_mode=="manual":
+            if store.kd_direction_locked:
+                return True
+            if store.kd_direction_mode == "manual":
+                # Une coupe manuelle sur A/B ne doit pas laisser un nouveau
+                # locuteur C hors du cadre. Ne pas toucher aux plans verrouillés,
+                # réactions, plans subjectifs ni aux détails explicitement posés.
+                if (store.kd_direction_plan in ("two", "medium", "field", "reverse")
+                        and tag not in store.kd_direction_targets):
+                    x, y, z = cam_current("master")
+                    projected = kd_camera_project_x(cinema_actor_center(tag), x, z)
+                    if projected < 0.23 or projected > 0.77:
+                        self.shot("medium", tag, duration=CINEMA_FOCUS_TIME, hold=0)
                 return True
             gap = KD_DIRECT_PROFILES[store.kd_direction_profile][0]
             if store.kd_direction_mode=="automatic":

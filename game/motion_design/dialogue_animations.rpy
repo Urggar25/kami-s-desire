@@ -82,18 +82,21 @@ init -2 python:
             return None
 
         damp = 1.0 - (st / duration)
-        trans.xoffset = int(_dialogue_random.uniform(-intensity, intensity) * damp)
-        trans.yoffset = int(_dialogue_random.uniform(-intensity, intensity) * damp * vertical)
-        # Ce leger debord evite de montrer le bord du decor pendant la secousse.
-        trans.zoom = 1.008
+        # Même oscillation sur le décor et les sprites ; marge calculée
+        # depuis le déplacement réel plutôt qu\'un overscan fixe insuffisant.
+        trans.xoffset = int(_kd_geometry_math.sin(st * 97.0) * intensity * damp)
+        trans.yoffset = int(_kd_geometry_math.sin(st * 131.0) * intensity * damp * vertical)
+        trans.zoom = 1.0 + 2.0 * max(abs(trans.xoffset) / float(config.screen_width),
+                                     abs(trans.yoffset) / float(config.screen_height))
         return 0.0
 
     def _dialogue_camera_base(layer):
         """Recompose la camera courante avant d'y superposer une secousse."""
         x, y, z = cam_current(layer)
-        dx = int((0.5 - x) * (config.screen_width * (z - 1.0)))
-        dy = int((0.5 - y) * (config.screen_height * (z - 1.0)))
-        return cam_runtime(dx0=dx, dy0=dy, z0=z, dx1=dx, dy1=dy, z1=z, t=0.0)
+        x, y, z = kd_camera_pose(x, y, z)
+        dx, dy = kd_camera_offsets(x, y, z, config.screen_width, config.screen_height)
+        return cam_runtime(dx0=dx, dy0=dy, z0=z, dx1=dx, dy1=dy, z1=z, t=0.0,
+                           speaker_mode=(z >= CINEMA_SPEAKER_ZOOM_MIN))
 
     def start_dialogue_animation(text, speaker=None):
         """Déclenche les effets de ponctuation, sans secouer la caméra pour Kami."""
@@ -119,13 +122,10 @@ init -2 python:
             return
 
         intensity, duration, vertical = shake_settings
-        motion = Transform(function=_dialogue_partial(
-            _dialogue_layer_shake,
-            intensity=intensity,
-            duration=duration,
-            vertical=vertical,
-        ))
         for layer in ("bgcam", "master"):
+            motion = Transform(function=_dialogue_partial(
+                _dialogue_layer_shake, intensity=intensity, duration=duration, vertical=vertical,
+            ), xalign=0.5, yalign=0.5, subpixel=True)
             base = _dialogue_camera_base(layer)
             renpy.show_layer_at([base, motion], layer=layer)
 
