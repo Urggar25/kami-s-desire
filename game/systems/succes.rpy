@@ -3,9 +3,21 @@
 ################################################################################
 
 init -1 python:
-    SUCCES_IDS = ["succes001", "succes005", "succes006", "succes007", "succes008", "succes009"]
+    SUCCES_IDS = ["succes001", "succes005", "succes006", "succes007", "succes008", "succes009", "succes010", "succes011", "succes012", "succes013", "succes014", "succes015", "succes016", "succes017", "succes018", "succes019", "succes020", "succes021"]
 
     SUCCES_TITLES = {
+        "succes010": "Un pont plutôt qu'un mur",
+        "succes011": "Un peu trop curieux",
+        "succes012": "Un café qui coûte cher",
+        "succes013": "Technicien improvisé",
+        "succes014": "Erreur système",
+        "succes015": "La politique attendra",
+        "succes016": "Détective du dimanche",
+        "succes017": "Garde la tête froide",
+        "succes018": "Passagère clandestine",
+        "succes019": "Même Kami peut avoir tort",
+        "succes020": "Le signal est encore vivant",
+        "succes021": "Objection, objection, objection !",
         "succes001": "Troisième essai",
         "succes005": "Les présentations sont faites !",
         "succes006": "Tour du propriétaire",
@@ -15,6 +27,18 @@ init -1 python:
     }
 
     SUCCES_BONUS_SCENES = {
+        "succes010": "bonus_succes010",
+        "succes011": "bonus_succes011",
+        "succes012": "bonus_succes012",
+        "succes013": "bonus_succes013",
+        "succes014": "bonus_succes014",
+        "succes015": "bonus_succes015",
+        "succes016": "bonus_succes016",
+        "succes017": "bonus_succes017",
+        "succes018": "bonus_succes018",
+        "succes019": "bonus_succes019",
+        "succes020": "bonus_succes020",
+        "succes021": "bonus_succes021",
         "succes001": "bonus_succes001",
         "succes005": "bonus_succes005",
         "succes006": "bonus_succes006",
@@ -24,6 +48,18 @@ init -1 python:
     }
 
     SUCCES_DESCRIPTIONS = {
+        "succes010": "Apaiser le débat sur les frontières en réussissant la réfutation.",
+        "succes011": "Examiner les trois objets de la chambre de Sael.",
+        "succes012": "Manquer le gobelet et échouer à réparer le boîtier de secours.",
+        "succes013": "Réparer le boîtier de secours sans erreur.",
+        "succes014": "Obtenir le rang S face à la fausse Kami.",
+        "succes015": "Participer au jeu de la bouteille.",
+        "succes016": "Examiner les neuf zones de la chambre de Noam.",
+        "succes017": "Réussir la réfutation pour stabiliser Kael.",
+        "succes018": "Réussir le piratage et le transfert clandestin sans échec ni nouvelle tentative.",
+        "succes019": "Réussir la réfutation face à Kami au sujet d'Anya.",
+        "succes020": "Obtenir le résultat excellent au minijeu du signal vivant.",
+        "succes021": "Réussir les deux réfutations du jour 9.",
         "succes001": "Survivre à trois échecs du réveil.",
         "succes005": "Échanger avec les onze représentants.",
         "succes006": "Visiter toutes les installations du Conclave.",
@@ -35,6 +71,18 @@ init -1 python:
     # Classement explicite : les succès sans chapitre connu restent accessibles
     # dans "AUTRES" et ne faussent pas la progression des neuf chapitres.
     SUCCES_CHAPTERS = {
+        "succes010": 2,
+        "succes011": 2,
+        "succes012": 2,
+        "succes013": 2,
+        "succes014": 2,
+        "succes015": 2,
+        "succes016": 3,
+        "succes017": 3,
+        "succes018": 3,
+        "succes019": 3,
+        "succes020": 3,
+        "succes021": 3,
         "succes001": 1,  # Trois morts par asphyxie, jour 1.
         "succes005": 1,
         "succes006": 1,

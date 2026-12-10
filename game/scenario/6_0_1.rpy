@@ -876,6 +876,8 @@ label _6_0_1_SIGNAL_INSTABLE:
     $ j601_hack_result = _return if isinstance(_return, dict) else {"success": False}
     $ j601_hack_success = bool(j601_hack_result.get("success", False))
     $ j601_hack_rank = j601_hack_result.get("rank", "D")
+    if j601_hack_success and j601_hack_rank == "S":
+        $ unlock_succes("succes014")
     $ j601_signal_stabilized = j601_hack_success
     $ j601_vote_verification = j601_hack_success
     $ j601_fracture_trace_saved = j601_hack_success

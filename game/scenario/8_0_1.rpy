@@ -257,6 +257,8 @@ label _8_PNC_SORTIE:
 # -------------------------------------------------------
 
 label _8_FIN_RECHERCHE:
+    if all(pnc_flags.get(key) for key in ("aeration", "lit", "television", "tiroir", "armoire", "salle_de_bain", "brouilleur", "tablette", "porte")):
+        $ unlock_succes("succes016")
     $ investigation_add("dessin_juliette_disparu", notify=False)
     $ investigation_add("j8_porte_verrouillee", notify=False)
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -528,6 +530,8 @@ label _8_0_1_APRES_MIDI_KAEL_CRISE:
     $ investigation_add("j8_porte_verrouillee", notify=False)
     call refutation_run("j8_kael_confirmation") from _call_j801_play_stabilisation
     $ j801_stabilisation_result = (_return[0] == "success") if isinstance(_return, (tuple, list)) else bool(_return)
+    if j801_stabilisation_result:
+        $ unlock_succes("succes017")
     jump _8_0_1_APRES_STABILISATION
 
 
