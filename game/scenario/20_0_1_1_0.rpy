@@ -464,6 +464,11 @@ label _20_0_1_1_IRIS_CONFRONTATION:
     $ kd_direct.end()
     $ cam_reset(t=0.0)
     $ kd_ending_checkpoint("j20_knife")
+    # Une seule route jouable : poursuivre sans afficher de faux choix.
+    if cc_option_status("_20_0_1_1_LACHER_COUTEAU", "doppelganger_routes") != "available" and cc_option_status("_20_0_1_1_GARDER_COUTEAU", None) == "available":
+        $ j20_knife_choice = "keep"
+        jump _20_0_1_1_GARDER_COUTEAU
+
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Lâcher le couteau":{"label":"_20_0_1_1_LACHER_COUTEAU","pack":"doppelganger_routes"},"Garder le couteau":{"label":"_20_0_1_1_GARDER_COUTEAU"}}):
         "Que faire du couteau ?"
 
