@@ -1018,6 +1018,10 @@ label _5_1_CHOIX_CHAMBRE:
 
 
     $ cam_reset(t=.25)
+    # Une seule route jouable : poursuivre sans afficher de faux choix.
+    if cc_option_status("_5_1_PHARMACIE", "origine") != "available" and cc_option_status("_5_1_FIN_JOURNEE", "origine") == "available":
+        jump _5_1_FIN_JOURNEE
+
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Aller à la pharmacie.":{"label":"_5_1_PHARMACIE","pack":"origine"},"Aller se coucher.":{"label":"_5_1_FIN_JOURNEE","pack":"origine"}}):
         "Que devrais-je faire ?"
 
