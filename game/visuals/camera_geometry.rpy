@@ -61,6 +61,30 @@ init -3 python:
             return 0.95
         return 1.0
 
+    # Même chemin CPU que les masques de clic des salles. Les textures
+    # de fond sont mises à l'échelle AVANT d'entrer dans un ATL ou une
+    # DynamicDisplayable ; aucun transform de couche ne peut en hériter.
+    _kd_native_cover_cache = {}
+
+    def kd_native_cover_image(path, source_size=None):
+        w, h = int(config.screen_width), int(config.screen_height)
+        key = (path, tuple(source_size) if source_size else None, w, h)
+        if key in _kd_native_cover_cache:
+            return _kd_native_cover_cache[key]
+        sw, sh = source_size or renpy.image_size(path)
+        scale, _, _ = kd_cover_geometry(sw, sh, w, h)
+        nw = max(w, int(round(sw * scale)))
+        nh = max(h, int(round(sh * scale)))
+        image = renpy.display.im.Image(path)
+        if source_size is not None:
+            image = renpy.display.im.Composite((sw, sh), (0, 0), image)
+        if (nw, nh) != (sw, sh):
+            image = renpy.display.im.Scale(image, nw, nh)
+        if (nw, nh) != (w, h):
+            image = renpy.display.im.Crop(image, ((nw - w) // 2, (nh - h) // 2, w, h))
+        _kd_native_cover_cache[key] = image
+        return image
+
     class KDViewport(renpy.Displayable):
         """Un vrai canevas de la résolution virtuelle, pas un ATL fit hérité."""
         def __init__(self, child, **kwargs):
@@ -84,14 +108,18 @@ init -3 python:
             self._cover_geometry = (scale, left, top)
             if sw == w and sh == h:
                 return source
-            # Render.zoom et subsurface(focus=True) existent en Ren'Py 8.3.
-            # Le zoom porte sur les enfants du nouveau Render, jamais sur
-            # l'objet source en cache. Le résultat est exactement w × h.
-            scaled = renpy.Render(int(_kd_geometry_math.ceil(sw * scale)),
-                                  int(_kd_geometry_math.ceil(sh * scale)))
-            scaled.blit(source, (0, 0))
+            # Deux rendus distincts : l'un agrandit la texture, l'autre
+            # découpe le viewport. Ne pas appeler subsurface sur un Render
+            # portant une matrice de zoom : le clipping dépendrait de
+            # l'espace de coordonnées du Render transformé.
+            scaled = renpy.Render(sw * scale, sh * scale)
             scaled.zoom(scale, scale)
-            return scaled.subsurface((left, top, w, h), focus=True, subpixel=True)
+            scaled.blit(source, (0, 0))
+            viewport = renpy.Render(w, h)
+            viewport.subpixel_blit(scaled, (-left, -top))
+            viewport.xclipping = True
+            viewport.yclipping = True
+            return viewport
 
         def event(self, ev, x, y, st):
             scale, left, top = self._cover_geometry

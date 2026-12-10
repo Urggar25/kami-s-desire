@@ -48,12 +48,12 @@ init -2 python:
         return Transform(displayable, matrixcolor=automatic_scene_lighting_matrix(st=st))
 
     def automatic_scene_lighting_dynamic(st, at, displayable):
-        return automatic_scene_lighting(displayable, st), 0.12
+        return automatic_scene_lighting(adaptive_fullscreen(displayable), st), 0.12
 
     def automatic_scene_image_dynamic(st, at, path):
         image = _room_image_cache.get(path)
         if image is None:
-            image = Image(path)
+            image = kd_native_cover_image(path)
             _room_image_cache[path] = image
         return automatic_scene_lighting(image, st), 0.12
 
@@ -182,10 +182,7 @@ init -2 python:
             return (1536, 1024)
 
     def room_scene_frame_displayable(path, alpha=1.0):
-        image = _room_image_cache.get(path)
-        if image is None:
-            image = Image(path)
-            _room_image_cache[path] = image
+        image = kd_native_cover_image(path)
         if alpha == 1.0:
             return image
         return Transform(image, alpha=alpha)
@@ -224,7 +221,7 @@ init -2 python:
 
     def room_scene_composited_frame(frame_path, overlays):
         """Construit une seule fois une frame avec ses calques conditionnels."""
-        cache_key = (frame_path, overlays)
+        cache_key = (frame_path, overlays, config.screen_width, config.screen_height)
         cached = _room_composited_frame_cache.get(cache_key)
         if cached is not None:
             return cached
@@ -233,10 +230,12 @@ init -2 python:
             result = room_scene_frame_displayable(frame_path)
         else:
             sw, sh = room_scene_native_size(frame_path)
+            # Calques et décor partagent la géométrie native du fond, puis
+            # exactement le même cover que les focus_mask de l'exploration.
             parts = [(0, 0), room_scene_frame_displayable(frame_path)]
             for path in overlays:
-                parts.extend(((0, 0), room_scene_frame_displayable(path)))
-            result = LiveComposite((sw, sh), *parts)
+                parts.extend(((0, 0), kd_native_cover_image(path, (sw, sh))))
+            result = LiveComposite((config.screen_width, config.screen_height), *parts)
 
         _room_composited_frame_cache[cache_key] = result
         return result
@@ -261,7 +260,7 @@ init -2 python:
         alpha = min(1.0, max(0.0, (phase - ROOM_SCENE_ANIM_HOLD) / ROOM_SCENE_ANIM_FADE))
         current = room_scene_composited_frame(frames[frame_index], overlays)
         following = room_scene_composited_frame(frames[next_index], overlays)
-        size = room_scene_native_size(frames[frame_index])
+        size = (config.screen_width, config.screen_height)
         crossfade = room_scene_crossfade_displayable(current, following, alpha, size)
         return automatic_scene_lighting(crossfade, st), 0.03
 
@@ -291,14 +290,9 @@ init -2 python:
         # survol non détecté. Résultat caché sur disque par Ren'Py au 1er rendu.
         frames = room_scene_frame_paths(room_name)
         sw, sh = room_scene_native_size(frames[0]) if frames else room_scene_native_size(path)
-        W, H = config.screen_width, config.screen_height
-        scale = max(float(W) / float(sw), float(H) / float(sh))
-        nw, nh = int(round(sw * scale)), int(round(sh * scale))
-        ox, oy = (nw - W) // 2, (nh - H) // 2
-        # Recale sur la taille native du fond (mêmes coords d'origine) puis
-        # scale cover + crop centré = géométrie identique au fond.
-        base = im.Composite((sw, sh), (0, 0), path)
-        return im.Crop(im.Scale(base, nw, nh), (ox, oy, W, H))
+        # Même primitive que le décor lui-même ; l'alpha reste accessible
+        # au focus_mask et le recadrage ne peut plus diverger.
+        return kd_native_cover_image(path, (sw, sh))
 
     # Cache des displayables d'interaction : identité stable -> Ren'Py réutilise
     # le rendu ET le focus_mask (construits une seule fois). Supprime le
