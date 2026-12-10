@@ -52,7 +52,9 @@ label _2_CANON:
 
     think "J'ai dormi trois heures. Quatre, si je compte les moments où je fixais le plafond les yeux fermés."
     think "J'ai proposé un amendement hier. L'idée me paraissait brillante sur le papier. Maintenant, j'aimerais surtout récupérer ce papier."
-    scene bg_cg012 at adaptive_fullscreen, day2_polish_wake with Dissolve(.45)
+    # Cover natif avant l'ATL : aucune matrice de mise à l'échelle du Render
+    # ne peut être perdue lors du flou ou du zoom de réveil.
+    scene expression kd_native_cover_image("images/background/cg/bg_cg012.png") as bg_cg012 at day2_polish_wake with Dissolve(.45)
     $ unlock_gallery_image("bg_cg012")
     $ blink()
     think "Je tends le bras vers l'horloge. Si elle indique encore six heures, je retourne sous la couette. Démocratie ou pas."

@@ -507,3 +507,8 @@ Le moteur et les scripts de mise en scène concernés sont restaurés depuis le 
 ### Durcissement de la couverture des décors
 
 Les PNG de la cafétéria, CG012 et les trois images de porte sont au format 1536 × 1024, différent du canevas 1920 × 1080. Les fonds dynamiques, les calques des salles et les frames de porte sont maintenant normalisés à 1920 × 1080 par `kd_native_cover_image` (im.Scale + im.Crop), avec le même calcul CPU que les masques de clic. Le viewport générique effectue le zoom et la découpe dans deux Render distincts et garde l'alpha. Les ressources d'origine ne changent pas. Une ancienne scène déjà affichée dans une sauvegarde ou durant Shift+R peut conserver ses anciens objets de rendu : tester après un changement de salle ou un nouveau lancement.
+
+
+### Réveil J2 — couverture native de CG012
+
+Le réveil applique son ATL de flou et de zoom à une image préalablement redimensionnée et recadrée par `kd_native_cover_image`, sans passer par le viewport à matrice de rendu. Source : `game/scenario/2_canon.rpy`. Exemple : `scene expression kd_native_cover_image("images/background/cg/bg_cg012.png") as bg_cg012 at day2_polish_wake`. Vérifier visuellement le début, le milieu et la fin du réveil.
