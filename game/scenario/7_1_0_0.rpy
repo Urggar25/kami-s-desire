@@ -1,3 +1,4 @@
+default j710_succes_transfer_retry = False
 default j7_1_0_choice_anya = None
 default j7_1_0_anya_hidden = False
 default j7_1_0_servers_restarted = False
@@ -572,6 +573,7 @@ label _7_1_0_PANNE:
 
     call j710_play_hack_bonus from _call_j710_play_hack_bonus
     $ j710_hack_success = bool(_return)
+    $ j710_succes_transfer_retry = False
 
     scene sas1 at adaptive_fullscreen with dissolve
     play music "music/bgm_calm_not_peace.mp3" fadein 0.4
@@ -700,6 +702,8 @@ label _7_1_0_TRANSFERT_DEBUT:
 
     $ j7_1_0_transfer_active = False
     hide screen j710_transfer_timer
+    if j710_hack_success and not j710_succes_transfer_retry and all(q.get("success", False) for q in (_j710_qte_1, _j710_qte_2, _j710_qte_3)):
+        $ unlock_succes("succes018")
 
     scene bg_dortoir at adaptive_fullscreen
     show expression Solid("#610000") as emergency_red_overlay at j710_emergency_pulse
@@ -796,6 +800,7 @@ label _7_1_0_QTE_ECHEC(qte_index=1):
 
 
 label _7_1_0_TRANSFERT_TIMEOUT:
+    $ j710_succes_transfer_retry = True
 
     $ j7_1_0_transfer_active = False
     hide screen j710_transfer_timer

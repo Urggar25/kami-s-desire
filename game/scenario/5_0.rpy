@@ -557,6 +557,8 @@ label _5_0_CHERCHE_SAEL:
     $ j50_sael_pnc_seen = []
     $ j50_sael_visit_awkward = False
     call _5_0_SAEL_PNC from _call_5_0_SAEL_PNC
+    if set(J50_SAEL_HOTSPOTS).issubset(j50_sael_pnc_seen):
+        $ unlock_succes("succes011")
     $ showGroup([("noam", "neutre", 0.25), ("sael", "neutre", 0.75)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("noam", "sael")
@@ -1026,6 +1028,10 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     "L'écran affiche un décompte. Elias passe derrière la console pour couper les circuits endommagés."
     call screen j50_wire_minigame(failure_has_consequences=True)
     $ j50_wire_completed = bool(_return)
+    if not j50_wire_completed and j50_coffee_trace_score < 0.35:
+        $ unlock_succes("succes012")
+    if j50_wire_completed and j50_wire_errors == 0:
+        $ unlock_succes("succes013")
     if j50_wire_completed:
         $ j50_kamyz_bonus = 40
     elif j50_wire_success >= 5:

@@ -336,6 +336,8 @@ label _9_0_1_CONCLAVE_DEBAT:
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_9_0_1
     call j901_play_signal_vivant from _call_j901_play_signal_vivant
     $ j901_signal_result_tier = _return
+    if j901_signal_result_tier == "excellent":
+        $ unlock_succes("succes020")
     jump _9_0_1_CONCLAVE_DEBAT_PARTIE_2
 
 
@@ -482,6 +484,8 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     $ kd_direct.end()
     call refutation_run("j9_regroupements") from _call_j901_delay_refutation
     $ j901_julian_delay_success = (_return[0] == "success")
+    if j901_nyra_confirmed and j901_julian_delay_success:
+        $ unlock_succes("succes021")
     if j901_julian_delay_success:
         call play_noam_interupt
         $ kd_direct.begin("debate", auto=False)

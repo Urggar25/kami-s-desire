@@ -134,6 +134,7 @@ label _7_1_0_1_KAMI_SAS:
     noam determine "Attends. Tu veux vraiment tuer quelqu'un ici ? Alors on va reprendre tes propres règles."
     call refutation_run("j7_anya")
     if _return[0] == "success":
+        $ unlock_succes("succes019")
         call play_noam_interupt
         nyra raison "Tu viens de le confirmer. Maintenant, explique-nous ce qu'elle a enfreint ici."
     else:

@@ -737,6 +737,7 @@ label _4_1_FETE_IMPROVISEE:
 # Total : 2h 04m 00s
 
 label _4_1_JEU_BOUTEILLE:
+    $ unlock_succes("succes015")
 
     scene bg_repos_fete at adaptive_fullscreen with dissolve
     play music "music/bgm_fallin_love.mp3" fadein 1.5

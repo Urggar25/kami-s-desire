@@ -1120,6 +1120,7 @@ label day4_thread_debate_game:
     return
 
 label day4_thread_debate_success:
+    $ unlock_succes("succes010")
 
     $ j4_frontieres_result = "pont"
     think "Je ne vais pas les mettre d'accord sur un texte en deux phrases. Peut-être qu'ils peuvent au moins arrêter de se parler comme s'ils s'étaient toujours détestés."
