@@ -292,6 +292,10 @@ label _15_0_1_1_0_COULOIR:
 
 label _15_0_1_1_0_CHOIX_VOTE:
 
+    # Une seule route jouable : poursuivre sans afficher de faux choix.
+    if cc_option_status("_15_0_1_1_0_PARTICIPER_VOTE", None) != "available" and cc_option_status("_15_0_1_1_0_ROUTE_KAEL", None) == "available":
+        jump _15_0_1_1_0_ROUTE_KAEL
+
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Participer au vote": {"label": "_15_0_1_1_0_PARTICIPER_VOTE"}, "Rejoindre Kael": {"label": "_15_0_1_1_0_ROUTE_KAEL"}}):
         "Qu'est-ce que je fais ?"
         "Participer au vote":
