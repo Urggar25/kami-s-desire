@@ -80,7 +80,12 @@ class CameraGeometryTests(unittest.TestCase):
         self.assertAlmostEqual(center(1,1,1920),0.84)
         self.assertAlmostEqual(center(.5,.82,1920),.5)
         self.assertAlmostEqual(project(.5,.5,1.67),.5)
-        self.assertTrue(all(scale_cap(n)>=scale_cap(n+1) for n in range(1,12)))
+        self.assertTrue(all(scale_cap(n) == 1.0 for n in range(1,13)))
+        for x in safe:
+            actor = center(x, 1.0, 1920)
+            z = 1.67
+            target = max(0.0, min(1.0, .5 + (actor-.5)*z/(z-1)))
+            self.assertTrue(.25 <= project(actor, target, z) <= .75)
 
 
 if __name__ == "__main__":

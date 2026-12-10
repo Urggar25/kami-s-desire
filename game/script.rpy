@@ -21,10 +21,9 @@ init -2 python:
     # image nette et cadrage buste complet (tête non coupée).
     CINEMA_ZOOM_BG = 1.67
     CINEMA_CAM_Y = 0.38
-    # Le plan de dialogue s'adapte au nombre de personnages visibles.
-    # Evite les portraits coupés sur les bords dans les groupes nombreux.
-    CINEMA_GROUP_SPEAKER_ZOOM = 1.18
-    CINEMA_TRIO_SPEAKER_ZOOM = 1.35
+    # Le locuteur prime sur la visibilité du groupe entier.
+    CINEMA_GROUP_SPEAKER_ZOOM = 1.67
+    CINEMA_TRIO_SPEAKER_ZOOM = 1.67
     CINEMA_PAIR_SPEAKER_ZOOM = 1.50
     CINEMA_GROUP_WIDE_ZOOM = 1.0
     # Durée du recadrage sur un nouveau locuteur (nerveux, façon DR/THL).
@@ -576,11 +575,11 @@ init python:
         return sum(1 for tag in known if renpy.showing(tag, layer="master"))
 
     def cinema_focus_zoom(tag=None):
-        """Garder la lisibilité des plans collectifs et limiter le zoom auto."""
+        """Privilégier le locuteur, même si les autres sortent du cadre."""
         n = cinema_visible_group_count()
         maximum = min(1.67, CINEMA_ZOOM_BG)
         if n >= 7:
-            return min(maximum, 1.10)
+            return min(maximum, CINEMA_GROUP_SPEAKER_ZOOM)
         if n >= 4:
             return min(maximum, CINEMA_GROUP_SPEAKER_ZOOM)
         if n == 3:

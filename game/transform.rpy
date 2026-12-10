@@ -165,7 +165,7 @@ init python:
             from_x = store.char_state.get(tag, {}).get("x", x)
             store.char_pos[tag] = x
             scale, depth = slots[idx][1:]
-            scale = min(scale, kd_group_scale_cap(len(members)))
+            scale = kd_group_scale_cap(len(members))
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2)
             if already:

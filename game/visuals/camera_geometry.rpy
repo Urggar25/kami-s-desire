@@ -51,14 +51,7 @@ init -3 python:
         return tuple(0.02 + 0.96 * (x - lo) / (hi - lo) for x in values)
 
     def kd_group_scale_cap(count):
-        if count >= 10:
-            return 0.76
-        if count >= 8:
-            return 0.82
-        if count >= 6:
-            return 0.88
-        if count >= 4:
-            return 0.95
+        # Un groupe ne doit jamais miniaturiser ses personnages.
         return 1.0
 
     # Même chemin CPU que les masques de clic des salles. Les textures

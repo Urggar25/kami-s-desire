@@ -376,10 +376,10 @@ init python:
                     z = max(1.32,solo-.14)
                 else:
                     z = max(1.30,solo-.08)
-                # Les plans ordinaires ne doivent pas éjecter le groupe du
-                # cadre. Les gros plans explicitement demandés restent possibles.
+                # Les plans ordinaires privilégient les interlocuteurs ciblés,
+                # sans chercher à conserver tous les personnages à l'écran.
                 if kind in ("two", "medium", "field", "reverse"):
-                    z = min(z, cinema_focus_zoom())
+                    z = min(1.67, max(z, cinema_focus_zoom()) if len(targets) == 1 else z)
                 else:
                     z = min(z, 1.67)
                 x,y = kd_direct_center_for(mid,z),(.34 if kind in ("close","reaction","isolate") else .40)
