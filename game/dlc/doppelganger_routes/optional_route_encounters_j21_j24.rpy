@@ -4,6 +4,7 @@ label KD_ROUTE_J22_NYRA:
     "Nyra vérifie une liste sur sa tablette devant les dortoirs. Plusieurs sacs attendent près des portes."
     menu:
         "Discuter des préparatifs avec Nyra.":
+            $ succes_j22_nyra = True
             $ showGroup([("nyra", "neutre", 0.35), ("noam", "neutre", 0.65)])
             nyra "Tu as défait ton sac, finalement ? Je vois que la moitié des gens ont laissé leurs affaires emballées."
             noam "Pas vraiment. J'avais tout préparé pour partir, alors j'ai laissé l'essentiel dedans."

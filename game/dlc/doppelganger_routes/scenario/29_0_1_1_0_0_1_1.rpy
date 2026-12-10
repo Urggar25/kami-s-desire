@@ -133,6 +133,8 @@ label _29_0_1_1_0_0_1_1_SERINGUE_SABOTER:
         $ j29_julian_syringe_qte_success = bool(_return.get("success", False))
     $ j29_julian_syringe_swapped = j29_julian_syringe_qte_success
     if j29_julian_syringe_swapped:
+        $ unlock_succes("succes062")
+    if j29_julian_syringe_swapped:
         "Je finis juste avant d'entendre leurs pas. Je retire les mains et m'écarte de la table."
         think "Putain... J'espère que ça a marché."
     else:

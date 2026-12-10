@@ -280,6 +280,7 @@ label _29_0_1_1_0_0_1_2_REVELATION:
     pause 1.2
 
     $ kd_ending_record("reus")
+    $ unlock_succes("succes063")
     call screen kd_ending_reached(ending_id="reus")
     $ _ending_screen_closed = _return
     return

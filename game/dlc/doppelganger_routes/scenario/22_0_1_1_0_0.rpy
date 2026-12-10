@@ -8,6 +8,7 @@ default j22_elias_replaced = False
 default j22_vote_announced = False
 
 label _22_0_1_1_0_0_REVEIL:
+    $ succes_j22_nyra = False
     $ cafeteria_food_level = "null"
     $ current_day = 22
     $ day_id = 22
@@ -369,6 +370,8 @@ label _22_0_1_1_0_0_ELIAS_REVIENT:
 
 label _22_0_1_1_0_0_ANNONCE_VOTE:
     call KD_EXTRA_J22_TOMAS from _call_kd_extra_j22_tomas
+    if succes_j22_nyra:
+        $ unlock_succes("succes048")
     $ current_period = "Après-midi"
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve

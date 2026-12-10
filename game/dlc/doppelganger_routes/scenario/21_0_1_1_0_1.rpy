@@ -891,6 +891,7 @@ label _21_0_1_1_0_1_QTE:
 
     if j21_leave_trace_result["success"]:
         $ j21_leave_qte_success = True
+        $ unlock_succes("succes047")
         jump _21_0_1_1_0_1_QTE_REUSSITE
 
     jump _21_0_1_1_0_1_QTE_ECHEC

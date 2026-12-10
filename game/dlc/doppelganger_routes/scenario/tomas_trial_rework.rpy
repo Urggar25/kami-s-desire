@@ -866,6 +866,7 @@ label _26_0_1_1_0_1_SECRET_MOBILE:
     nyra fatigue "Et je ne changerai pas ma réponse."
     "Elen pleure derrière Lysa. Je n'arrive plus à la regarder."
     $ kd_tomas_secret = True
+    $ unlock_succes("succes059")
     call _26_0_1_1_0_1_VERDICT_NYRA_DISCOVERED from _call_kdtomas_v2_22
     $ kd_tomas_verdict = "nyra"
     $ j29a_nyra_detained = True
@@ -938,6 +939,8 @@ label kd_tomas_secret_round(refutation_id):
 
 label _26_0_1_1_0_1_TRIAL_CLOSE:
     $ kd_tomas_trial_done = True
+    if (kd_tomas_secret and kd_tomas_trial_successes == 9 and kd_tomas_hidden_successes == 6) or (not kd_tomas_secret and kd_tomas_trial_successes == 11):
+        $ unlock_succes("succes058")
     $ kd_tomas_trial_phase = 7
     $ kd_tomas_b_reopened = False
     $ kd_tomas_all_evacuated = False
@@ -1808,6 +1811,7 @@ label _29_0_1_1_0_1_TOMAS_RELEASE_CHOICE:
     $ kd_ending_checkpoint("j29_release")
     menu (screen="critical_choice", noam_expr="hesitation"):
         "Elen, désolé. Je ne peux pas la laisser mourir ici.":
+            $ unlock_succes("succes068")
             $ kd_tomas_release = True
             $ roadmap_unlock("critical_choice_tomas_release")
             $ roadmap_complete("critical_choice_tomas_release")

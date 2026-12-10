@@ -176,6 +176,8 @@ label _27_0_1_1_0_0_1_REVEIL:
     # QTE de touche : barre Espace dans une fenêtre très courte.
     call screen j27_escape_key_qte
     $ j27_secret_key_success = _return
+    if j27_secret_trace_success and j27_secret_key_success:
+        $ unlock_succes("succes061")
     if j27_secret_key_success:
         "Je bondis vers l'ouverture et me laisse tomber dans le laboratoire, juste derrière Tomas."
     else:
@@ -248,6 +250,8 @@ label _27_0_1_1_0_0_1_DOCUMENTS:
             "Je repense à la manière dont il a parlé de mon remplacement. Il doute de beaucoup de choses, mais il n'a pas l'air de douter de son droit à continuer de vivre."
             jump _27_0_1_1_0_0_1_DOCUMENTS
         "Arrêter la consultation.":
+            if len(j27_secret_archive_read) == 4:
+                $ unlock_succes("succes060")
             if len(j27_secret_archive_read) < 2:
                 "Je m'apprête à fermer le terminal. Je n'ai presque rien lu et je risque de revenir devant les autres sans savoir de quoi ils parlent."
                 jump _27_0_1_1_0_0_1_DOCUMENTS
