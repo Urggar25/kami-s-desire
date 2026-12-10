@@ -512,3 +512,8 @@ Les PNG de la cafétéria, CG012 et les trois images de porte sont au format 153
 ### Réveil J2 — couverture native de CG012
 
 Le réveil applique son ATL de flou et de zoom à une image préalablement redimensionnée et recadrée par `kd_native_cover_image`, sans passer par le viewport à matrice de rendu. Source : `game/scenario/2_canon.rpy`. Exemple : `scene expression kd_native_cover_image("images/background/cg/bg_cg012.png") as bg_cg012 at day2_polish_wake`. Vérifier visuellement le début, le milieu et la fin du réveil.
+
+
+### Restauration du plein écran historique — 10 décembre 2026
+
+Les API `adaptive_fullscreen` et `cover_screen` utilisent de nouveau les transforms ATL natifs `fit "cover"`, centrés, tels que dans le commit `7d5bf62a1316f12ffebbfa003eeda11c2ca32f16`. Le viewport Render personnalisé n'est plus utilisé pour les nouveaux affichages ; sa classe reste disponible pour la désérialisation. Les fonds et masques déjà normalisés par `kd_native_cover_image` ainsi que le focus locuteur sont conservés. Source : `game/visuals/camera_geometry.rpy`. Exemple : `scene bg_cafeteria at adaptive_fullscreen`. Validation visuelle et lint requis après redémarrage, depuis une scène nouvellement affichée.

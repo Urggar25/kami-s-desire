@@ -118,8 +118,15 @@ init -3 python:
             scale, left, top = self._cover_geometry
             return self.child.event(ev, (x + left) / scale, (y + top) / scale, st)
 
-    def adaptive_fullscreen(child):
-        return KDViewport(child, xalign=0.5, yalign=0.5)
+# Retour aux transforms ATL natifs utilisés avant le 10 décembre.
+# KDViewport reste défini uniquement pour les anciennes sauvegardes.
+transform adaptive_fullscreen:
+    fit "cover"
+    xalign 0.5
+    yalign 0.5
 
-    def cover_screen(child):
-        return adaptive_fullscreen(child)
+init -2:
+    transform cover_screen:
+        fit "cover"
+        xalign 0.5
+        yalign 0.5
