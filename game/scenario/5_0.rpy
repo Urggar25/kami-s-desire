@@ -670,6 +670,11 @@ label _5_0_APRES_TEMPS_LIBRE_1:
 
 label _5_0_CRITICAL_CHOICE:
 
+    # Une seule route jouable : poursuivre sans afficher de faux choix.
+    if cc_option_status("_5_0_0_JULIAN", "mystere") != "available" and cc_option_status("_5_0_1_OBSERVATION", "origine") == "available":
+        $ doplleganger = 1
+        jump _5_0_1_OBSERVATION
+
     menu (screen="critical_choice", noam_expr="hesitation", cc_prompt="Qu'est-ce qui compte le plus pour moi aujourd'hui ?", cc_targets={"Vérifier que Julian va bien.":{"label":"_5_0_0_JULIAN","pack":"mystere"},"Chercher des réponses dans les relevés.":{"label":"_5_0_1_OBSERVATION","pack":"origine"}}):
         "Qu'est-ce qui compte le plus pour moi aujourd'hui ?"
 
