@@ -127,6 +127,9 @@ init python:
 
         slots = kd_group_slots(members)
         safe_positions = kd_safe_group_positions(slots[i][0] for i in range(len(members)))
+        # Grands groupes : étendre les centres jusqu’aux bords sans réduire les sprites.
+        if len(members) >= 8:
+            safe_positions = tuple(max(0.0, min(1.0, 0.5 + (x - 0.5) * 1.12)) for x in safe_positions)
         normalized = [(m[0],m[1] if len(m)>1 else "neutre",safe_positions[i]) for i,m in enumerate(members)]
         # Un nouveau groupe doit entrer dans un plan large, et non dans le
         # gros plan hérité d\'un seul personnage.
