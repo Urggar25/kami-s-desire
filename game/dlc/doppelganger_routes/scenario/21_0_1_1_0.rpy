@@ -106,7 +106,7 @@ label _21_0_1_1_0_REVEIL:
 
     scene bg_infirmerie at adaptive_fullscreen, kd_sensory_focus(3.0,1.2) with creep_diss
 
-    play music "audio/music/bgm_low_tension.mp3" fadein 2 volume 0.45
+    play music audio.music_fear fadein 2 fadeout 0.6 volume 0.45 if_changed
     show mara neutre at center with dissolve
 
     "Mara entre."
@@ -201,7 +201,7 @@ label _21_0_1_1_0_REVEIL:
 
     "Mon cœur cogne si fort que j'ai l'impression de l'entendre dans mes oreilles."
 
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.45
+    stop music fadeout 0.15
     play sound "audio/sfx_duct_scrape.wav" volume 0.88
 
     "Puis, derrière elle, la grille d'aération bouge."
@@ -365,7 +365,7 @@ label _21_0_1_1_EPILOGUE:
 
     pause 1.2
 
-    play music "audio/music/bgm_epilogue_cold.mp3" fadein 3.0
+    play music audio.music_despair fadein 3.0 fadeout 0.6 volume 1.0 if_changed
 
     "La navette quitte le Conclave. Dans les hublots, la station rétrécit pendant que la Terre prend toute la place."
 
