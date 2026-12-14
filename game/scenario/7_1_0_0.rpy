@@ -94,7 +94,7 @@ label _7_1_0_CANON:
     $ cafeteria_food_level = "high"
 
     scene black
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     pause 0.5
 
@@ -131,7 +131,7 @@ label _7_1_0_CANON:
 label _7_1_0_CHAMBRE_NOAM:
 
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     play sound sfx_door
 
@@ -225,7 +225,7 @@ label _7_1_0_SAS_DECOUVERTE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("sas_livraison", "sas1") from _call_MAYBE_PLAY_SCRIPTED_DOOR_J710_01
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_mystery_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("nyra", "inquiet"),
@@ -407,7 +407,7 @@ label _7_1_0_CACHER_PLAN:
 label _7_1_0_CHAMBRE_KAEL:
 
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Je frappe deux fois à la porte de Kael."
 
@@ -518,7 +518,7 @@ label _7_1_0_PANNE:
     call MAYBE_PLAY_SCRIPTED_DOOR("sas_livraison", "sas1") from _call_MAYBE_PLAY_SCRIPTED_DOOR_J710_02
     pause 1.0
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_mystery_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("kael", "reflechit"),
@@ -576,7 +576,7 @@ label _7_1_0_PANNE:
     $ j710_succes_transfer_retry = False
 
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.4
+    play music audio.music_anxiety fadein 0.4 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([
         ("kael", "determine"),
         ("nyra", "raison"),
@@ -614,7 +614,7 @@ label _7_1_0_TRANSFERT_DEBUT:
 
     think "Les lumières s'éteignent. Une seconde plus tard, les bandes d'urgence couvrent le sas d'une lumière rouge."
 
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.3
+    play music kd_ost("music_panic", "music_fear") fadein 0.3 fadeout 0.7 volume 1.0 if_changed
 
     noam determine "On y va !"
 
@@ -806,7 +806,7 @@ label _7_1_0_TRANSFERT_TIMEOUT:
     hide screen j710_transfer_timer
     stop music fadeout 0.4
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.5
+    play music audio.music_kami fadein 0.5 fadeout 0.7 volume 1.0 if_changed
 
     kami "Oh."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
@@ -840,7 +840,7 @@ label _7_1_0_APRES_MIDI:
     $ current_period = "Après-midi"
 
     scene bg_cafeteria at adaptive_fullscreen with fade
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "neutre"),
@@ -901,7 +901,7 @@ label _7_1_0_TEMPS_LIBRE_2:
     $ current_period = "Après-midi"
 
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Mon premier temps libre terminé, je repasse par le dortoir."
     think "Je ralentis devant la chambre d'Iris, puis continue sans frapper. Une caméra se trouve à l'autre extrémité du couloir."
@@ -920,7 +920,7 @@ label _7_1_0_APRES_TEMPS_LIBRES:
 
 label _7_1_0_APRES_TEMPS_LIBRES_ARRIVEE:
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Après mon deuxième temps libre, le couloir est enfin vide."
     think "Je frappe doucement à la porte d'Iris : deux coups, une pause, puis un troisième. Le signal convenu."
@@ -1024,7 +1024,7 @@ label _7_1_0_KAEL_PRIS:
 
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Mes chers représentants ! J'aimerais attirer votre attention sur un concept révolutionnaire : l'éducation !"
 
@@ -1091,7 +1091,7 @@ label _7_1_0_KAEL_PRIS:
     stop music fadeout 1.0
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ j7_1_0_kael_caught = True
 
@@ -1136,7 +1136,7 @@ label _7_1_0_SOIR:
     $ current_period = "Soir"
 
     scene bg_dortoir at adaptive_fullscreen with fade
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "La soirée arrive sans que la jeune femme se réveille."
     think "Je croise Kael une seule fois. Il me fait un signe bref, sans s'arrêter. Kami doit encore observer chacun de ses gestes."
@@ -1150,7 +1150,7 @@ label _7_1_0_SOIR:
 
     stop music fadeout 0.8
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Bonsoir, mes chers représentants !"
 
@@ -1189,7 +1189,7 @@ label _7_1_0_SOIR:
     stop music fadeout 1.0
 
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Les écrans s'éteignent."
     think "Plus de vingt personnes réunies avec une autorisation. Sur le papier, la proposition paraît presque raisonnable."
