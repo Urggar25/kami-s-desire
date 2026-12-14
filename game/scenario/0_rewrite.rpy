@@ -540,7 +540,7 @@ label d0_memory_noam:
     hide screen d0_noam_memory_character
     with Dissolve(0.35)
 
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     $ d0_juliette_pose = 1
     show screen d0_juliette_diorama
     with Dissolve(0.8)
@@ -628,7 +628,7 @@ label d0_memory_noam:
 
 label d0_memory_kami:
     scene black with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.5
+    $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
     think "Je suis enfermé dans une sorte de caisson métallique."
     think "Est-ce que j'ai brisé les règles ? Est-ce que j'ai été puni ?"
     think "Non... Ça ne ressemble pas à ce qu'elle fait d'habitude..."
@@ -694,7 +694,7 @@ label d0_memory_conclave:
     think "Mais qu'est-ce que c'était ?! Le Clave ? Non ! Le Conclave !"
     noam triste "Mais... Que disait-elle déjà ?"
     stop music fadeout 0.2
-    play music "music/bgm_system_override.mp3" fadein 0.4
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     scene bg_diffusion_taquin at adaptive_fullscreen,memory_idle with dissolve
     kami "Citoyennes, citoyens… Oh ! Ce silence. Je l'adore."
     kami "Je vous ai manqué ? Oh, je suis sûre que oui !"
@@ -740,7 +740,7 @@ label d0_memory_conclave:
 
 label d0_memory_lysa:
     scene black with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.4
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     think "Attends... Je n'étais pas le seul à avoir été choisi pour Harmonie !"
     noam reflexion "Il y avait quelqu'un d'autre... Une femme. Comment elle s'appelait déjà ?"
     think "Lysa ! Oui, c'est ça. On nous avait conduits ensemble dans une salle, juste après l'annonce."
