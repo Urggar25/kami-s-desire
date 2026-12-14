@@ -16,7 +16,7 @@ label _22_0_1_1_0_0_REVEIL:
     $ noam_has_juliette_drawing = False
 
     scene bg_chambre at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_sadness fadein 1.5 fadeout 0.6 volume 1.0 if_changed
 
     "Quand j'ouvre les yeux, je vois d'abord mon sac contre le bureau."
 
@@ -43,7 +43,7 @@ label _22_0_1_1_0_0_CAFETERIA:
 
 label _22_0_1_1_0_0_CAFETERIA_ARRIVEE:
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "La cafétéria est déjà presque pleine. Je prends quelque chose à manger et m'installe là où il reste de la place."
 
@@ -174,7 +174,7 @@ label _22_0_1_1_0_0_MIDI:
     $ current_period = "Après-midi"
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Après le repas, je repasse par les dortoirs. Pas de perceuse. Le couloir est silencieux."
 
@@ -262,7 +262,7 @@ label _22_0_1_1_0_0_MIDI:
 
 label _22_0_1_1_0_0_ELIAS_REVIENT:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_friendship_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Je retrouve Elias plus tard. Il arrive avec sa caisse à outils et deux plaques de fortune sous le bras."
 
@@ -375,7 +375,7 @@ label _22_0_1_1_0_0_ANNONCE_VOTE:
     $ current_period = "Après-midi"
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_comedy_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "En milieu d'après-midi, tout le monde finit à la cafétéria sans l'avoir décidé. Ryn et Nyra parlent encore de la prolongation. Mara vole dans le dessert d'Elen. Julian occupe une moitié de table avec son téléphone."
 
@@ -413,7 +413,7 @@ label _22_0_1_1_0_0_ANNONCE_VOTE:
 
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     kami "Bon ! Puisque vous avez gagné quelques jours supplémentaires avec moi..."
 
@@ -447,7 +447,7 @@ label _22_0_1_1_0_0_ANNONCE_VOTE:
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_politics fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     # Après une diffusion, la commande scene a effacé les sprites : réafficher
     # le groupe avant toute reprise de dialogue collectif.
@@ -540,7 +540,7 @@ label _22_0_1_1_0_0_ANNONCE_VOTE:
 label _22_0_1_1_0_0_FIN_JOURNEE:
     $ current_period = "Soir"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "En rentrant, je regarde immédiatement la grille. La plaque de fortune a disparu. Elias a tenu parole."
 
