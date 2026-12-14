@@ -4,7 +4,7 @@ label _8_1_0_0_REVEIL:
     $ current_period = "Matin"
 
     scene black with fade
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.5
+    play music audio.music_daily_01 fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     "J’ouvre les yeux avant même que la sonnerie de Kami ne retentisse."
 
@@ -66,7 +66,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
 
     scene bg_cg039 at adaptive_fullscreen with dissolve
     $ unlock_gallery_image("bg_cg039")
-    play music "music/bgm_system_override.mp3" fadein 1.5
+    play music kd_ost("music_panic", "music_fear") fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "La scène devant moi est... compliquée. La fille d’hier est réveillée, complètement réveillée même."
 
@@ -509,7 +509,7 @@ label _8_1_0_0_CHAMBRE_IRIS:
 label _8_1_0_0_APRES_MATIN:
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_02 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     "Quelques minutes plus tard, je quitte la chambre d’Iris seul."
 
@@ -536,7 +536,7 @@ label _8_1_0_0_APRES_MIDI:
     $ current_period = "Après-midi"
 
     scene couloir_principal at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_02 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     "Le reste de la matinée se déroule étonnamment normalement. Personne ne remarque quoi que ce soit, ou du moins, personne ne le montre."
 
@@ -666,7 +666,7 @@ label _8_1_0_0_SOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_8_1_0_0_2
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 3.0
+    play music audio.music_anxiety fadein 3.0 fadeout 0.7 volume 1.0 if_changed
 
     "La soirée finit par tomber sur le Conclave. Après une journée presque trop calme, je retourne vers ma chambre."
 
