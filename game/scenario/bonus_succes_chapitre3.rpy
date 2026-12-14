@@ -1,8 +1,11 @@
 # Scènes bonus indépendantes : aucune variable de route modifiée.
 
 label bonus_succes016:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE FOUILLE EXEMPLAIRE{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "neutre", 0.27), ("lysa", "neutre", 0.73)])
     lysa "Tu as regardé dans la salle de bain ?"
@@ -23,11 +26,14 @@ label bonus_succes016:
     noam "Oui. Désolé. Mais j'étais vraiment content de la retrouver."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes017:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE PAUSE{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("kael", "neutre", 0.27), ("nyra", "neutre", 0.73)])
     nyra "Assieds-toi un peu, Kael. Je t'ai apporté de quoi manger."
@@ -47,11 +53,14 @@ label bonus_succes017:
     nyra "Voilà. Je vais en prendre aussi."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes018:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE CHAMBRE POUR DEUX{/size}"
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("kael", "neutre", 0.73)])
     iris "Il me faut des couvertures propres. Deux, si tu peux en trouver. Et de l'eau."
@@ -73,11 +82,14 @@ label bonus_succes018:
     iris "Oui ! Débrouille-toi !"
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes019:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN ARTICLE DE TROP{/size}"
+    $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Pour information, je n'ai jamais prétendu que le règlement était parfait. Il est parfaitement utilisable, ce qui est une nuance que mes chers représentants semblent avoir du mal à saisir."
     kami "Prenons notre petite invitée, par exemple. On me demande de citer une règle, je cite une règle, et voilà qu'on se met à discuter de la définition des mots."
@@ -90,12 +102,16 @@ label bonus_succes019:
     kami "Enfin... Non. Ils seraient capables de demander un vote."
     kami "Je vais laisser la cuillère tranquille."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes020:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — ON A ENTENDU{/size}"
+    $ kd_music_cue(kd_ost("music_hope", "music_friendship_01"), fadein=1.2, fadeout=0.6)
     scene black
+    play sound "audio/sfx_beep.mp3" volume 0.22
     "Le téléphone vibre sur une table encombrée. Une femme le prend, lit le message et le tend aussitôt à son voisin."
     "« Attends, fais voir. C'est bien une diffusion du Conclave ? »"
     "« Je crois. Il y a un numéro, mais ça coupe dès que j'essaie de rappeler. »"
@@ -103,18 +119,23 @@ label bonus_succes020:
     "« Hé ! Vous pouvez venir deux minutes ? Il y a quelque chose qui vient de passer sur mon téléphone. »"
     "« Si c'est encore une annonce de Kami, j'ai déjà entendu. »"
     "« Non, justement. Écoute. »"
+    play sound "audio/sfx_static.mp3" volume 0.22
     "Le message se répète, couvert par des grésillements. Une autre personne sort son propre téléphone."
     "« J'ai reçu la même chose ! On devrait prévenir ceux qui sont partis chercher du matériel. »"
     "« Tu as le numéro de ta sœur ? »"
     "« Oui, je l'appelle. »"
+    play sound "audio/sfx_creak.mp3" volume 0.3
     "Le voisin ramasse sa veste. Une chaise se renverse derrière lui, mais personne ne s'arrête pour la remettre en place."
     "« Allez, on bouge. On discutera de tout ça après. »"
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes021:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE GRAND DÉBAT{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "neutre", 0.27), ("noam", "neutre", 0.73)])
     julian "Tu as pris ma tasse."
@@ -139,4 +160,5 @@ label bonus_succes021:
     noam "Je vais boire dans ma gourde."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
