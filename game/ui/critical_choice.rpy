@@ -38,7 +38,6 @@ init python:
         "_6_0_0_REVEIL_CHAMBRE",      # Label de secours, pas une route disponible.
         "_5_1_PHARMACIE",             # J6_1_1 absent.
         "_7_1_0_DECLARER_PLACEHOLDER", # Declaration d'Anya : suite apres J7 absente.
-        "_15_0_1_1_0_PARTICIPER_VOTE", # J15 : branche vote a developper.
     }
     CC_UNRELEASED_PACKS = {"mystere"}  # Annonce réservée, aucune date ni achat.
     CC_STORY_PACKS = {"origine": {"title": "L'Origine", "days": "Jours 5 à 30", "endings": "7 fins", "tagline": "Découvrez une des vérités cachées derrière le Conclave."},
