@@ -67,7 +67,7 @@ label j15_vote_archive_begin:
     iris raison "C'est pas grave. Moi non plus, j'ai pas envie de décider avant d'avoir entendu tout le monde."
     "Elle attend que je range ma tablette avant de repartir."
     $ hideGroup()
-scene bg_conclave at adaptive_fullscreen
+    scene bg_conclave at adaptive_fullscreen
     $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("julian", "sourire"), ("nyra", "raison"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("iris", "neutre"), ("noam", "fatigue")], instant=True)
     with dissolve
     play music audio.music_politics fadein 1.0 fadeout .6
@@ -396,7 +396,7 @@ label j15_vote_archive_evening:
             "Elle finit par accepter. On ouvre les paquets et mange en parlant de tout sauf du vote."
         "Garder les provisions pour plus tard.":
             "Je referme le sac. J'ai encore ce drôle de sentiment de ne pas savoir d'où vient tout ça."
-            noam "Je vais garder le reste pour demain. On peut aller voir ce qu'il reste à la cafétéria."
+            noam "Je vais garder le reste pour demain. Désolé."
             iris neutre "Pas de souci. Je passerai prendre quelque chose en repartant."
     iris fatigue "Tu sais ce qui me manque le plus ? Pouvoir rentrer chez moi sans avoir quelqu'un qui me demande ce que je compte faire le lendemain."
     noam "Moi, c'est Juliette qui me manque. Elle me demanderait la même chose, mais au moins ça me ferait plaisir."
@@ -408,7 +408,7 @@ label j15_vote_archive_evening:
     "Elle se lève et remet sa veste en place."
     iris "Allez. Dors un peu. On se voit demain."
     $ hideGroup()
-"Je referme la porte derrière elle et m'assieds sur mon lit. J'ai à peine commencé à retirer mes chaussures que ma tablette vibre."
+    "Je referme la porte derrière elle et m'assieds sur mon lit. J'ai à peine commencé à retirer mes chaussures que ma tablette vibre."
     call messenger_play("nyra", "nyra", [
         ("nyra", "Tu es encore réveillé ?"),
         ("noam", "Oui. Quoi ?"),
