@@ -157,10 +157,9 @@ init -2 python:
         if base:
             frames.append(base)
 
-        # chambre3_1 est un ancien calque lumineux transparent, pas une frame
-        # complète. Le jouer comme une animation faisait pulser le cadre et le
-        # brouilleur. La chambre de Noam reste donc volontairement statique.
-        if room_name == "chambre" and stem == "chambre3":
+        # Les chambres ont des angles fixes, jamais des frames alternatives.
+        # Les anciens PNG suffixés _1 ne doivent pas entrer dans le cycle.
+        if room_name == "chambre":
             result = tuple(frames)
             _room_frame_paths_cache[cache_key] = result
             return result
@@ -544,9 +543,9 @@ image canon1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/backgro
 image canon2 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/canon2.png")
 image chambre1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre1.png")
 image chambre2 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre2.png")
-image chambre2_1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre2_1.png")
+image chambre2_1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre2.png") # Compatibilité sauvegardes
 image chambre3 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre3.png")
-image chambre3_1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre3_1.png")
+image chambre3_1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/chambre3.png") # Compatibilité sauvegardes
 image conclave1 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/conclave1.png")
 image conclave2 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/conclave2.png")
 image conclave3 = DynamicDisplayable(automatic_scene_image_dynamic, "images/background/scene/conclave3.png")
