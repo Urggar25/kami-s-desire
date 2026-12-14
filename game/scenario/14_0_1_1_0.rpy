@@ -15,7 +15,7 @@ label _14_0_1_1_0_REVEIL_CHAMBRE:
 
     pause 1.0
 
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+    play music audio.music_sadness fadein 3.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je finis par me rendormir quelques minutes avant que des coups légers contre ma porte me tirent à nouveau du sommeil."
 
@@ -171,7 +171,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_73
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_quiet_routine.mp3" fadein 1.5 volume 0.85
+    stop music fadeout 0.25
 
     "J'entends les bruits de la cafétéria avant même d'ouvrir la porte."
     "Des couverts claquent, des chaises bougent, quelqu'un rit beaucoup trop fort. Après le silence des derniers jours, ça paraît presque anormal."
@@ -259,7 +259,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
     iris fatigue "Assieds-toi avant qu'elle change d'avis."
 
     $ kd_direct.shot("wide", hold=0)
-    play music "audio/music/bgm_quiet_routine.mp3" fadein 1 volume 0.6
+    stop music fadeout 0.25
     "Je m'installe à distance raisonnable. Personne ne me souhaite la bienvenue, mais personne ne se lève non plus."
     "Pendant quelques minutes, la faim gagne sur tout le reste."
     "On mange sans parler. Ça faisait un moment qu'on avait pas fait ça."
@@ -403,7 +403,7 @@ label _14_0_1_1_0_CAFETERIA_REJET:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_74
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
 
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.8 volume 0.55
+    play music audio.music_suspicion fadein 1.8 fadeout 0.6 volume 0.55 if_changed
     "La porte se referme derrière moi et le bruit de la cafétéria disparaît presque d'un coup."
     "Je reste une seconde dans le couloir, hésitant encore à aller jusqu'à la chambre de Sael."
 
@@ -441,7 +441,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_27
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.6 volume 0.65
+    play music audio.music_suspicion fadein 1.6 fadeout 0.6 volume 0.65 if_changed
 
     "Je rejoins le dortoir quelques minutes plus tard. Plus j'approche de la chambre de Sael, moins son invitation me paraît être une bonne idée, mais si elle sait quelque chose sur ce que j'ai vu, je ne peux pas simplement l'ignorer."
 
@@ -518,7 +518,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     $ kd_direct.two_shot("ryn", "noam", duration=.32)
     $ kd_direct.react("noam", "recoil")
     stop music fadeout .25
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 0.65 volume 0.85
+    play music kd_ost("music_panic", "music_fear") fadein 0.15 fadeout 0.6 volume 0.85 if_changed
 
     ryn colere "Bouge pas."
     noam panique "Ryn ?!"
@@ -753,7 +753,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
     $ kd_listen("ryn", "sael", "hesitate")
     ryn inquiet "Sael, il tremble de partout. On devrait arrêter."
 
-    play music "music/bgm_tense_meeting.mp3" fadein 0.8
+    play music kd_ost("music_anger", "music_suspicion") fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     $ kd_direct.profile("confrontation")
     $ kd_direct.two_shot("sael", "noam", duration=.32)
@@ -868,7 +868,7 @@ label _14_0_1_1_0_CHAMBRE_SAEL:
 label _14_0_1_1_0_MESSAGES_KAEL:
 
     scene bg_chambre at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.5
+    play music audio.music_friendship_02 fadein 2.5 fadeout 0.6 volume 1.0 if_changed
 
     "Je suis toujours dans ma chambre quand ma tablette vibre sur le bureau."
     "Pendant une seconde, je pense l'ignorer. Puis je vois le nom de Kael."
@@ -974,7 +974,7 @@ label _14_0_1_1_0_MESSAGES_KAEL:
     elias sourire "On en a fait un pour chaque chambre. Tout le monde a droit au sien, au moins Kami pourra plus nous regarder à cet endroit quand on voudra se changer."
 
     $ kd_direct.two_shot("elias", "noam", duration=.32)
-    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.5 volume 0.65
+    play music kd_ost("music_hope", "music_friendship_01") fadein 1.5 fadeout 0.6 volume 0.65 if_changed
     "Il m'en tend un."
 
     $ kd_direct.shot("medium", "noam", hold=0)
@@ -1005,7 +1005,7 @@ label _14_0_1_1_0_FIN_JOURNEE:
     $ current_period = "Nuit"
     $ kd_set_light("night")
     scene bg_chambre at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+    play music audio.music_sadness fadein 3.0 fadeout 0.6 volume 1.0 if_changed
 
     "La journée se termine sans que je ressorte de ma chambre. J'ai largement assez vu de monde pour aujourd'hui."
     "Je reste un moment assis au bureau à relire mes notes, puis je finis par tout ranger."

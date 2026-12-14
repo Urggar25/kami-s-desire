@@ -68,7 +68,7 @@ label _16_0_1_1_0_REVEIL_CHAMBRE:
     kami "Et, si possible, de faire un peu moins de bruit dans les couloirs qu'hier. Bonne journée !"
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_introspective_atmosphere.mp3" fadein 2 volume 0.8
+    play music audio.music_anxiety fadein 2 fadeout 0.6 volume 0.8 if_changed
     "Je saisis ma tablette et vérifie la date. Jour seize. Je regarde la date une deuxième fois."
     noam inquiet "Non... Attends, c'est pas possible."
     scene chambre3 at adaptive_fullscreen, kd_cg_frame(.54,.55,1.0,1.045,1.8) with dissolve
@@ -127,7 +127,7 @@ label KD_ROUTE_J16_JULIAN_WALK:
 
 label _16_0_1_1_CAFETERIA_TENSION_ARRIVEE:
     scene bg_cafeteria at adaptive_fullscreen
-    play music "music/bgm_world_decline.mp3" fadein 2.0
+    play music audio.music_suspicion fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     "Je repère Elias près du buffet et plusieurs personnes autour d'une table. Je cherche Kael, mais je ne le vois nulle part."
     $ showGroup([("mara", "agace"), ("ryn", "fatigue"), ("iris", "neutre"), ("lysa", "blase"), ("elen", "joie"), ("nyra", "neutre"), ("elias", "neutre"), ("noam", "fatigue")])
 
@@ -221,7 +221,7 @@ label _16_0_1_1_CAFETERIA_TENSION_ARRIVEE:
 
 label _16_0_1_1_CORRIDOR_KAEL:
     scene couloir_dortoir at adaptive_fullscreen
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.3 volume 0.75
+    play music audio.music_suspicion fadein 1.3 fadeout 0.6 volume 0.75 if_changed
     kael fatigue "Noam ?"
     $ showGroup([("noam", "inquiet", 0.30), ("kael", "fatigue", 0.62)])
     $ kd_direct.begin("intimate", auto=False)
@@ -249,7 +249,7 @@ label _16_0_1_1_CORRIDOR_KAEL:
     noam agace "Merci, j'avais remarqué."
     $ kd_direct.profile("confrontation")
     $ kd_direct.shot("medium", "noam", hold=0)
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 0.8 volume 0.85
+    play music kd_ost("music_anger", "music_suspicion") fadein 0.8 fadeout 0.6 volume 0.85 if_changed
     noam colere "Mais oui ! Dis-moi ce qu'on a fait ! On a regardé les caméras ?"
     kael inquietude "Les enregistrements ne sont plus accessibles. J'ai essayé de les rouvrir ce matin."
     noam surpris "Et ce qu'il y avait dessus ?"
@@ -319,7 +319,7 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
     $ current_period = "Après-midi"
 
     scene bg_archive at adaptive_fullscreen
-    play music "music/bgm_cold_metadata.mp3" fadein 2.0
+    play music audio.music_mystery_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Les Archives sont presque vides à cette heure-ci. Je croise seulement deux terminaux allumés au fond de la salle et personne devant les rayonnages principaux."
     scene archive2 at adaptive_fullscreen, kd_cg_frame(.5,.53,1.0,1.055,2.1) with dissolve
@@ -363,7 +363,7 @@ label _16_0_1_1_ARCHIVES_SAEL_CLIFFHANGER:
     ])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("noam", "sael", duration=.32)
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.5 volume 0.75
+    play music audio.music_mystery_02 fadein 1.5 fadeout 0.6 volume 0.75 if_changed
 
     noam surpris "Tu comptes lire tout ça aujourd'hui ?"
     sael reflechit "J'espère bien que non. J'en ai déjà parcouru deux autres et je commence à en avoir marre."

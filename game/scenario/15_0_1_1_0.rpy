@@ -31,7 +31,7 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
     $ kd_set_sensory("fatigue")
 
     scene bg_cg012 at adaptive_fullscreen, kd_night_cg, kd_sensory_focus(3.0,1.2) with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+    play music audio.music_sadness fadein 3.0 fadeout 0.6 volume 1.0 if_changed
 
     "Quand je me réveille, il fait encore sombre dans ma chambre. Je cherche ma tablette sous la couverture et manque de la faire tomber du lit."
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -111,7 +111,7 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
 label _15_0_1_1_0_RATIONS:
 
     scene bg_chambre at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+    play music audio.music_sadness fadein 3.0 fadeout 0.6 volume 1.0 if_changed
 
     "Vers dix heures, je suis de nouveau assis sur mon lit. J'ai passé une bonne partie de la matinée à relire mes notes sans réussir à me concentrer."
 
@@ -160,7 +160,7 @@ label _15_0_1_1_0_RATIONS:
     "Je relis la phrase. Il n'y a pas de nom."
 
     scene chambre3 at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.7 volume 0.55
+    play music audio.music_sadness fadein 1.7 fadeout 0.6 volume 0.55 if_changed
     "Je vérifie le verso. Rien. Je prends le sac et commence à sortir les provisions sur le bureau."
     "Il y a même une petite boîte de biscuits. Je ne sais pas qui a choisi ça, mais je ne vais pas aller frapper à onze portes pour lui demander."
     scene couloir_dortoir at adaptive_fullscreen with dissolve
@@ -194,7 +194,7 @@ label _15_0_1_1_0_COULOIR:
     $ current_scene_active = None
     $ corridor_current = "cafeteria"
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 1.4 volume 0.85
+    play music audio.music_politics fadein 1.4 fadeout 0.6 volume 0.85 if_changed
 
     "J'entends Mara avant de tourner au bout du couloir. Elle parle assez fort pour que j'entende aussi Ryn lui répondre."
     mara agace "Mais il est où, Kael ? Il devait être là, non ?"
@@ -456,7 +456,7 @@ label _15_0_1_1_0_SOUVENIR_ARCHIVE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_87
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_low_tension.mp3" fadein 2.5
+    play music audio.music_mystery_02 fadein 2.5 fadeout 0.6 volume 1.0 if_changed
 
     "Il n’y a personne d’autre que Kael dans la salle d’observation. Je referme la porte derrière moi."
 
@@ -528,7 +528,7 @@ label _15_0_1_1_0_VIDEO_KAEL:
     call investigation_video_run("kael_photo", "bg_chambre", False) from _call_investigation_video_kael
 
     pause 0.8
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 2.0
+    play music audio.music_suspicion fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     kael surpris "Attends, attends. Reviens au moment où il rentre."
     noam inquiet "Là ?"
     kael inquietude "Regarde comment il marche. Regarde bien ses pieds. Je marche pas du tout comme ça !"
@@ -600,7 +600,7 @@ label _15_0_1_1_0_ARCHIVES_CROISEES:
 label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
 
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_cold_metadata_slow.mp3" fadein 2.0
+    play music audio.music_mystery_02 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je reste seul devant les écrans après son départ. La vidéo de sa chambre est toujours ouverte et son visage figé me regarde depuis le moniteur."
 
@@ -618,7 +618,7 @@ label _15_0_1_1_0_CHAMBRE_NOAM_VIDEO:
     call investigation_video_run("noam_room", "bg_cg041", True) from _call_investigation_video_noam
 
     $ unlock_gallery_image("bg_cg041")
-    play music "audio/music/bgm_horror_pulse.mp3" fadeout 0.25 fadein 1.0
+    stop music fadeout 0.15
     play sound "audio/sfx_static.mp3" volume 0.45
     scene bg_cg041 at adaptive_fullscreen with signal_stutter
     $ cam_move(fx=0.57, fy=0.42, z=1.13, t=6.0)
@@ -741,7 +741,7 @@ label _15_0_1_1_0_CONFRONTATION_KAEL:
 
     $ current_period = "Soir"
 
-    play music "audio/music/bgm_horror_reveal.mp3" fadeout 0.5 fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.5 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "colere", 0.30),

@@ -3,7 +3,7 @@ label _23_0_1_1_0_0_REVEIL:
     $ day_id = 23
     $ current_period = "Matin"
     scene bg_chambre at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    play music audio.music_daily_01 fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     "Je me réveille avant l'alarme et tends aussitôt l'oreille."
     "La chambre est calme. Les conduits aussi."
@@ -27,7 +27,7 @@ label _23_0_1_1_0_0_REVEIL:
 label _23_0_1_1_0_0_PETIT_DEJEUNER:
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_28
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_comedy_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "La cafétéria est déjà bien remplie. Elias se plaint du café, Mara parle trop fort et Iris a l'air de regretter d'être réveillée."
 
@@ -152,7 +152,7 @@ label _23_0_1_1_0_0_PETIT_DEJEUNER:
 label _23_0_1_1_0_0_INFIRMERIE:
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie2", "infirmerie2") from _call_MAYBE_PLAY_SCRIPTED_DOOR_31
     scene infirmerie2 at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_mystery_02 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Quelques minutes plus tard, je suis assis sur un lit pendant que Sael prépare son matériel."
     "Iris reste contre le mur, les bras croisés."
@@ -491,7 +491,7 @@ label _23_0_1_1_0_0_IRM:
     "Le reste de l'examen paraît interminable, mais rien d'autre ne se passe."
 
     scene infirmerie2 at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.6
+    play music audio.music_anxiety fadein 0.6 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("sael", "reflexion", 0.22),
@@ -584,7 +584,7 @@ label _23_0_1_1_0_0_IRM:
 label _23_0_1_1_0_0_APRES_IRM:
     $ current_period = "Après-midi"
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_daily_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "On retourne manger."
 
@@ -715,7 +715,7 @@ label _23_0_1_1_0_0_APRES_IRM:
 
 label _23_0_1_1_0_0_IRIS:
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_friendship_02 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Je retourne dans ma chambre."
 
@@ -867,7 +867,7 @@ label _23_0_1_1_0_0_IRIS:
 label _23_0_1_1_0_0_SOIREE:
     $ current_period = "Soir"
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_friendship_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Le soir, Mara est assise avec Elias et Tomas."
     "Je m'assois en face d'elle avant de changer d'avis."
@@ -1018,7 +1018,7 @@ label _23_0_1_1_0_0_SOIREE:
 
 label _23_0_1_1_0_0_FIN_JOURNEE:
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je vérifie une dernière fois la grille, bien au-dessus du bureau, puis m'assois sur le lit."
 

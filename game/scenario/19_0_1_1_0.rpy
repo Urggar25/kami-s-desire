@@ -14,7 +14,7 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
     $ kd_set_light("night")
 
     scene black
-    play music "music/bgm_cold_metadata.mp3" fadein 2.0
+    play music audio.music_anxiety fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je ne sais pas combien de temps j'ai dormi."
     "Une heure, peut-être deux. Pas davantage."
@@ -189,7 +189,7 @@ label _19_0_1_1_0_REVEIL_CHAMBRE:
 label _19_0_1_1_RESEAU_PUBLIC:
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 2.0
+    play music audio.music_suspicion fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Dix minutes plus tard, toute la cafétéria est au courant."
     "Je suis debout près d'une table. Tout le monde me regarde. Je sais même pas par où commencer."
@@ -372,7 +372,7 @@ label _19_0_1_1_SECURISATION:
     $ current_period = "Après-midi"
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music kd_ost("music_hope", "music_friendship_01") fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Elias passe une bonne partie de l'après-midi à transporter des plaques métalliques depuis la maintenance jusque dans les dortoirs."
     "Je l'aide autant que possible, même si Mara a décrété devant tout le monde que ma présence dans les chambres des filles n'était 'pas forcément l'idée du siècle'."
@@ -609,7 +609,7 @@ label _19_0_1_1_SOIREE:
 
     $ scripted_room_current = "chambre"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     play sound "audio/sfx_drill.mp3" volume .24
     "Depuis ma chambre, j'entends encore la perceuse d'Elias. Il lui reste deux grilles à sécuriser avant d'avoir fini celles des filles."
@@ -692,7 +692,7 @@ label _19_0_1_1_CHASSE:
     $ kd_set_sensory("pain")
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.0
+    play music audio.music_fear fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ danger_on()
 
     "Le couloir est désert. Les lumières nocturnes donnent aux murs une couleur blafarde qui me fait regretter immédiatement d'être sorti."
@@ -882,7 +882,7 @@ label _19_0_1_1_CADAVRE:
 
     $ unlock_gallery_image("bg_cg040")
     $ flashlight_on(pattern=0)
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 2 volume 0.28
+    stop music fadeout 0.25
     scene bg_cg040 at adaptive_fullscreen with creep_diss
     $ cam_move(fx=0.53, fy=0.44, z=1.12, t=6.5)
 
@@ -951,7 +951,7 @@ label _19_0_1_1_CADAVRE:
 
     "Je reste penché sur elle, incapable de lâcher sa main."
 
-    play music "audio/music/bgm_horror_reveal.mp3" fadein 1.3 volume 0.55
+    play music kd_ost("music_panic", "music_fear") fadein 1.3 fadeout 0.6 volume 0.55 if_changed
     $ horror_audio_cut(duration=0.40, restore_volume=0.68)
     play sound "audio/sfx_duct_scrape.wav" volume 0.86
 

@@ -11,7 +11,7 @@ label _27_0_1_1_0_0_REVEIL:
     $ current_period = "Nuit"
 
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ flashlight_on(1)
 
     "Sael referme sa trousse si brusquement que plusieurs instruments s'entrechoquent. Elle en conserve un seul à la main, puis se tourne vers Tomas."
@@ -309,7 +309,7 @@ label _27_0_1_1_0_0_REVEIL:
     "Sael nous fait entrer, puis demande à Julian de l'aider à transporter Nyra dans une pièce séparée."
 
     scene bg_infirmerie at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_grief_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Elen essaie de les suivre. Sael lui explique qu'elle doit d'abord nettoyer le corps, mais Elen secoue la tête avec obstination."
 
@@ -461,7 +461,7 @@ label _27_0_1_1_0_0_REVEIL:
     call show_custom_title("En début de soirée") from _call_show_custom_title_6
 
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "La porte de Ryn est toujours verrouillée. Sael passe régulièrement le voir ; il refuse de manger, mais accepte l'eau qu'elle lui apporte."
     "Elias est revenu de l'atelier avec une paire de menottes artisanales. Il les a laissées à l'infirmerie sans les utiliser."

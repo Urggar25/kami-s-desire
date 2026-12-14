@@ -82,7 +82,7 @@ label _4_0_REVEIL_CHAMBRE:
     $ current_period = "Matin"
     $ cafeteria_food_level = "medium"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     call show_chapter_title("Début du chapitre 2", "Chapitre 2 — Les lignes qui nous séparent") from _call_show_chapter_title_2
 
     play sound sfx_drop
@@ -107,7 +107,7 @@ label _4_0_REVEIL_CHAMBRE:
     scene bg_diffusion_taquin at adaptive_fullscreen with None
     show screen kami_broadcast_ui
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_open_j4_1
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    # Pas de relance musicale : continuité ou silence.
     kami "Bonjour, mes petits perdants ! Félicitations : vous avez tous survécu à votre premier exercice de démocratie."
     kami "Le monde, lui, est resté exactement comme hier. Ce qui est une manière très économique de faire de la politique, il faut le reconnaître."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
@@ -115,7 +115,7 @@ label _4_0_REVEIL_CHAMBRE:
     kami "Elen, mon trésor, un conseil : prends ton petit-déjeuner avant de découvrir les nouveautés. C'est pour ton bien."
     call KAMI_BROADCAST_CLOSE from _call_kami_close_j4_1
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     noam "Si Kami a modifié les règles du petit-déjeuner, j'en connais une qui va être d'une humeur massacrante..."
     "J'enfile ma veste, vérifie une dernière fois que le dessin ne risque pas de glisser et prends ma tablette."
     jump _4_0_NAVIGATION_CAFETERIA
@@ -238,7 +238,7 @@ label _4_0_CAFETERIA_ELEN:
     $ decouverte_cafeteria = True
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_193
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.6)
     "Elen est penchée sur le comptoir. Goumi n'a pas bougé."
     think "Je crois qu'elle a trouvé quelqu'un de plus têtu qu'elle. Ce qui est franchement ambitieux."
     jump _4_0_CAFETERIA_ECRANS
@@ -246,7 +246,7 @@ label _4_0_CAFETERIA_ELEN:
 label _4_0_CAFETERIA_ECRANS:
 
     scene cafeteria2 at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.6)
     pause 0.8
     scene bg_cg022 at adaptive_fullscreen, kd_cg_frame(.50,.40,1.0,1.065,1.8) with Dissolve(0.25)
     $ unlock_gallery_image("bg_cg022")
@@ -274,7 +274,7 @@ label _4_0_CAFETERIA_ECRANS:
     scene bg_diffusion_taquin at adaptive_fullscreen with None
     show screen kami_broadcast_ui
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_open_j4_2
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    # Pas de relance musicale : continuité ou silence.
     kami "Ooooh, Elen ! Tu as réussi à organiser un sommet international sur une épice. Je suis émue."
     kami "Les sacs sont déjà partis vers la Terre. Vous avez conservé les distributions gratuites ; j'ai décidé de les approvisionner davantage. C'est beau, la cohérence."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
@@ -283,7 +283,7 @@ label _4_0_CAFETERIA_ECRANS:
     kami "Et comme je sais à quel point vous adorez discuter de mes décisions, j'ai laissé les images de la distribution sur votre télévision. De rien !"
     call KAMI_BROADCAST_CLOSE from _call_kami_close_j4_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("lysa", "blase", 0.040),
         ("kael", "calme", 0.124),
@@ -764,7 +764,7 @@ label _4_0_TEMPS_LIBRE_1:
 label _4_0_RETOUR_CONCLAVE_ANALYSE:
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     "En revenant vers le dortoir, je croise Elen avec une assiette soigneusement recouverte d'une serviette."
     $ showGroup([
         ("elen", "inquiet", 0.30),
@@ -787,7 +787,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     scene bg_diffusion_zen at adaptive_fullscreen with None
     show screen kami_broadcast_ui
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_open_j4_3
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    # Pas de relance musicale : continuité ou silence.
     kami "Mes petits représentants ! Rendez-vous au Conclave. Votre deuxième proposition vous attend."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Je sais, je sais, vous avez mieux à faire. Personnellement, je trouve votre emploi du temps admirablement vide."
@@ -797,7 +797,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_202
     call KAMI_BROADCAST_CLOSE from _call_kami_close_j4_4
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_trial_intro_kv2_4_0
     $ showGroup([
         ("lysa", "blase", 0.040),
@@ -839,7 +839,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     scene bg_diffusion_zen at adaptive_fullscreen with None
     show screen kami_broadcast_ui
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_open_j4_4
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    # Pas de relance musicale : continuité ou silence.
     kami "Oh ! Un siège vide ! Julian, mon chéri, tu boudes ? Pourtant, j'avais réservé ton meilleur angle de caméra."
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Nous pouvons commencer sans notre vedette. Je lui enverrai une invitation pour le vote. Peut-être avec des fleurs."
@@ -863,7 +863,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     kami "Alors ? Deux possibilités seulement. Ne dites pas que je ne vous facilite jamais les choses."
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     "Ryn se redresse. Sael, au contraire, reste immobile. Elle a serré ses mains sur ses genoux."
     $ showGroup([
         ("lysa", "blase", 0.040),
@@ -949,7 +949,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     ryn triste "Chez moi, les enfants attendent ceux qui ne pourront plus traverser."
     sael triste "Je sais."
     $ kd_direct.unlock()
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
     ryn colere "Non, je crois pas !"
     $ kd_direct.profile("confrontation")
     $ kd_direct.shot("close","sael",duration=.15,hold=1)
@@ -1170,7 +1170,7 @@ label day4_thread_debate_failure:
 label _4_0_APRES_CLASH_PRE_FETE:
 
     # Continuité du débat : le groupe exact est déjà posé par chaque issue.
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
     $ kd_direct.begin("casual")
     if j4_frontieres_result == "pont":
         elen inquiet "Est-ce qu'on peut considérer que ça s'est mieux terminé que prévu ?"
@@ -1214,7 +1214,7 @@ label _4_0_SOIREE_SANS_VOTE:
     $ current_period = "Soir"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_4_0_evening
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
     "Devant la salle de repos, j'entends Elen compter très fort jusqu'à trois, puis demander aux autres de faire comme si elle n'avait rien dit."
     think "Ça commence bien."
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_4_0_lounge
@@ -1343,7 +1343,7 @@ label _4_0_SOIREE_SANS_VOTE:
     $ kd_direct.end()
     $ kd_set_light()
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.6)
     "Goumi nous autorise le comptoir. Lysa émiette le pain sec dans un saladier, puis verse un peu de lait pour l'assouplir. Elle ajoute une pincée de sucre : ce soir, il n'y a ni confiture ni œufs disponibles."
     "Elle mélange, attend que le pain absorbe le lait, puis façonne deux petites galettes à la main. Kael observe les gestes avec une attention qui commence déjà à l'agacer."
     $ showGroup([
@@ -1448,7 +1448,7 @@ label _4_0_FIN_SOIREE:
     $ corridor_current = "cafeteria"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_j4_sortie_cafeteria
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.6)
     "Lysa sort derrière moi avec un petit morceau de miettolune enveloppé dans une serviette."
     lysa neutre "Il en reste, si tu as encore faim."
     noam sourire "Tu gardes les restes pour toi ?"
@@ -1533,7 +1533,7 @@ label _4_0_ROUTE_SOIR_LYSA:
 label _4_0_RETOUR_CHAMBRE:
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     "La porte de Julian est fermée. Une ligne de lumière passe dessous."
     think "Je pourrais frapper. Il m'a demandé de le laisser tranquille, pourtant. Pour une fois, je vais essayer de l'écouter."
     "Un peu plus loin, un morceau de tissu sombre est noué à une poignée. Sael est déjà rentrée."

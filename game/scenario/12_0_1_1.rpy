@@ -25,7 +25,7 @@ label _12_0_1_1_REVEIL_CHAMBRE:
     $ j12011_julian_route_seen = False
     $ noam_has_juliette_drawing = False
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(3.0,1.0) with fade
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.0 volume .45
+    stop music fadeout 0.25
     play sound sfx_creak volume 0.6
     "Un frottement me réveille. Ça vient de la chambre, tout près du lit."
     $ investigation_add("bruits_chambre")
@@ -246,7 +246,7 @@ label _12_0_1_1_recoucher:
 
 label _12_0_1_1_CAFETERIA:
     $ current_period = "Matin"
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_52
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Je vais à la cafétéria. Un café me fera du bien."
@@ -322,7 +322,7 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     $ showGroup([("noam", "fatigue", 0.55), ("elen", "rire", 0.25)])
     $ kd_direct.begin("comedy", auto=False)
     $ kd_direct.two_shot("noam", "elen", duration=.32)
-    play music "music/bgm_fallin_love.mp3" fadein 2.0
+    play music audio.music_comedy_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     elen joie "Noam ?! Mais tu fais quoi debout à cette heure ?"
     noam fatigue "Je mange."
     elen taquin "Je vois ça ! Je veux dire : VOLONTAIREMENT ?"
@@ -386,7 +386,7 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     noam sourire "Ouais. Ça, je sais faire."
 
     $ kd_direct.profile("casual")
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.4
+    play music audio.music_comedy_02 fadein 1.4 fadeout 0.6 volume 1.0 if_changed
     elen taquin "Au fait, tu sais ce que j'ai rêvé cette nuit ?"
     noam fatigue "Je vais regretter de demander ?"
     elen rire "Kami était un cupcake géant. Elle nous faisait voter pour choisir qui aurait le droit de la manger."
@@ -420,7 +420,7 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     stop music fadeout 0.7
     play sound sfx_announce
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    stop music fadeout 0.25
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
     kami "BONJOUR, mes petits représentants ! Debout, debout. Nous avons une liberté individuelle à disséquer."
@@ -439,7 +439,7 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     kami "Quatorze heures. Soyez à l'heure, soyez beaux et essayez de ne pas vous détester avant le scrutin. Gardez-en un peu pour après."
     hide screen kami_broadcast_ui
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_sadness fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     think "Quatorze heures. Il faut que j'arrive à me concentrer d'ici là."
     $ kd_set_sensory("pain")
     "La douleur derrière mes yeux revient. Je prends le couloir de l'infirmerie."
@@ -512,7 +512,7 @@ label _12_0_1_1_ATTENTE_VOTE:
     $ j12011_debate_stance = "neutral"
     $ j12011_debate_first = "neutral"
     scene bg_conclave at adaptive_fullscreen with fade
-    play music "music/bgm_world_decline.mp3" fadein 2.0
+    play music audio.music_politics fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_12_0_1_1
     "Il reste une place entre Mara et Lysa. Julian a posé sa tablette dessus."
     $ showGroup([
@@ -562,7 +562,7 @@ label _12_0_1_1_ATTENTE_VOTE:
     $ hideGroup()
     show screen kami_broadcast_ui
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    stop music fadeout 0.25
     kami "Bonjour, mes petits représentants ! Je vois que vous êtes tous là. Même Elias, qui a encore du café sur le menton."
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
     kami "Aujourd'hui, vous vous prononcerez sur la libre possession, fabrication et utilisation des dispositifs de brouillage, dans les limites des autres Commandements."
@@ -571,7 +571,7 @@ label _12_0_1_1_ATTENTE_VOTE:
     kami "Je vous laisse en discuter. Essayez de ne pas me rappeler toutes les deux minutes, je suis occupée."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("elias", "fatigue"), ("mara", "stress"),
         ("noam", "fatigue"), ("lysa", "inquiet"),
@@ -675,7 +675,7 @@ label _12_0_1_1_DEBAT_VOTE:
     stop music fadeout 0.5
     scene bg_diffusion_champagne at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     kami "Toc toc ! J'ai fini ce que j'avais à faire. Et vous, toujours pas ?"
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
     kami "Je vous ai préparé un petit exercice. Trois manches, toutes en rapport avec votre vote. Il n'y a aucun risque pour vos personnes, même si vous perdez."
@@ -693,7 +693,7 @@ label _12_0_1_1_DEBAT_VOTE:
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.0
+    play music kd_ost("music_refutation", "music_politics") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("elias", "fatigue"), ("mara", "stress"),
         ("noam", "fatigue"), ("lysa", "inquiet"),
@@ -921,7 +921,7 @@ label _12_0_1_1_DEBAT_VOTE:
     stop music fadeout 0.5
     scene bg_diffusion_fier at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    stop music fadeout 0.25
     if j12011_wire_result == "security":
         kami "D'après PARADOX, tu privilégies la sécurité, Noam. Je te montrerai le détail si tu veux vérifier."
         scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
@@ -942,7 +942,7 @@ label _12_0_1_1_DEBAT_SECURITE:
     # Compatibilité des anciennes sauvegardes : les débats alternatifs
     # rejoignent désormais la confrontation commune.
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.5
+    play music audio.music_politics fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("noam", "fatigue", 0.18), ("kael", "calme", 0.42),
         ("mara", "stress", 0.66), ("nyra", "raison", 0.88),
@@ -964,7 +964,7 @@ label _12_0_1_1_DEBAT_SECURITE:
 label _12_0_1_1_DEBAT_LIBERTE:
     # Compatibilité des anciennes sauvegardes : conserver ce label.
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.5
+    play music audio.music_politics fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("noam", "fatigue", 0.18), ("ryn", "colere", 0.42),
         ("sael", "mefiant", 0.66), ("lysa", "inquiet", 0.88),
@@ -983,7 +983,7 @@ label _12_0_1_1_DEBAT_LIBERTE:
 
 
 label _12_0_1_1_DEBAT_TRAITRE:
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("elias", "fatigue"), ("mara", "stress"),
         ("noam", "fatigue"), ("lysa", "inquiet"),
@@ -1110,7 +1110,7 @@ label _12_0_1_1_DEBAT_TRAITRE:
     sael determine "Recule de la table, Noam."
     $ kd_direct.end()
     call cutin("noam") from _call_kd_cutin_12_noam
-    play music "music/bgm_fatal_assembly.mp3" fadein .4
+    play music kd_ost("music_anger", "music_suspicion") fadein .4 fadeout 0.6 volume 1.0 if_changed
     noam colere "Il y a un traître parmi nous ! Quelqu'un a effacé ces images et je suis censé croire que c'est un putain de hasard ?!"
     pause 0.6
     call reactions([("mara", "stress"), ("ryn", "colere"), ("julian", "inquiet")]) from _call_kd_reactions_12_accusation
@@ -1160,7 +1160,7 @@ label _12_0_1_1_DEBAT_TRAITRE:
 
 
 label _12_0_1_1_APRES_EXPLOSION:
-    stop music fadeout 1.0
+    stop music fadeout 0.25
     # Vote secret : l'absence de Noam compte comme une abstention.
     # La route historique ne comporte qu'un vote contre. Le dernier argument
     # de Noam peut faire basculer le représentant encore hésitant.
@@ -1203,7 +1203,7 @@ label _12_0_1_1_APRES_EXPLOSION:
     $ current_period = "Soir"
     scene bg_chambre at adaptive_fullscreen with dissolve
     # La période est fixée avant le chargement du décor.
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.0 volume .65
+    play music audio.music_sadness fadein 2.0 fadeout 0.6 volume .65 if_changed
     scene bg_chambre at adaptive_fullscreen, kd_cg_frame(.50,.50,1.0,1.035,2.0) with dissolve
     "La chambre est comme je l'ai laissée. Je reste une seconde dans l'entrée avant de refermer."
     noam fatigue "Quel abruti..."

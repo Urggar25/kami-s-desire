@@ -19,7 +19,7 @@ label _11_0_1_1_REVEIL_CHAMBRE:
     $ j11011_nyra_route_seen = False
     $ noam_has_juliette_drawing = False
     scene black
-    play music "music/bgm_fallin_love.mp3" fadein 3.0 volume .7
+    play music audio.music_friendship_02 fadein 3.0 fadeout 0.6 volume .7 if_changed
     play sound sfx_heartbeat volume .5
 
     iris fatigue "Noam ? Hé, tu m'entends ?"
@@ -74,7 +74,7 @@ label _11_0_1_1_REVEIL_CHAMBRE:
 label noam_parle_doppelganger_iris:
     $ unlock_succes("succes024")
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_friendship_02 fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([("noam", "fatigue", 0.25), ("iris", "inquiet", 0.75)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("noam", "iris", duration=.32)
@@ -101,7 +101,7 @@ label noam_parle_doppelganger_iris:
 
 label noam_garde_secret:
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_suspicion fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([("noam", "fatigue", 0.25), ("iris", "inquiet", 0.75)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.shot("close", "noam", hold=0)
@@ -131,7 +131,7 @@ label noam_garde_secret:
 
 label _11_0_1_1_APRES_REVEIL:
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(3.0,1.5) with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_anxiety fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     "Une fois seul, je pose les pieds au sol. La pièce tourne légèrement, alors je me rallonge."
     "Je remarque la place vide sur mon bureau, là où se trouvait le dessin de Juliette."
     think "Pas aujourd'hui. Il faut déjà que j'arrive à me lever."
@@ -213,7 +213,7 @@ label _11_0_1_1_APRES_REVEIL:
     $ kd_set_sensory()
     scene bg_diffusion_professeur at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music kd_ost("music_anger", "music_suspicion") fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     kami "Je te l'ai déjà expliqué, Kael. Je ne peux pas te donner ces images avant sept jours."
     $ bc_show("kael", "colere", reaction="anger")
     kael colere "Mais j'ai besoin de celles de ma chambre ! De la nuit où ma photo a disparu. Ça devrait prendre deux minutes de les chercher !"
@@ -230,7 +230,7 @@ label _11_0_1_1_APRES_REVEIL:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_42
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("noam", "fatigue", 0.05), ("iris", "inquiet", 0.22),
         ("sael", "neutre", 0.39), ("kael", "colere", 0.56),
@@ -264,7 +264,7 @@ label _11_0_1_1_APRES_REVEIL:
     hide screen kami_broadcast_ui
 
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 0.8
+    play music audio.music_suspicion fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([
         ("noam", "fatigue", 0.05), ("iris", "inquiet", 0.22),
         ("sael", "neutre", 0.39), ("kael", "triste", 0.56),
@@ -340,7 +340,7 @@ label _11_0_1_2_CHAMBRE_INTROSPECTION:
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ kd_set_sensory()
 
-    play music "music/bgm_world_decline.mp3" fadein 2.0
+    play music audio.music_mystery_02 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     "Si les caméras du couloir fonctionnaient, je devrais pouvoir savoir si quelqu'un était là."
     "Je regarde l'heure. Je suis resté allongé un bon moment et j'ai moins mal à la tête. Je me rassois, puis me lève doucement."
     noam fatigue "Je vais à l'Observation, je demande les images et je reviens."
@@ -368,7 +368,7 @@ label _11_0_1_3_SALLE_COMMUNICATION:
     $ current_scene_active = None
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_44
     scene bg_observation at adaptive_fullscreen, kd_cg_frame(.50,.64,1.0,1.04,1.8) with dissolve
-    play music "music/bgm_system_override.mp3" fadein 2.0
+    play music audio.music_mystery_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     "Je m'installe devant une console."
     noam fatigue "Kami ? Tu es là ?"
     pause 0.6
@@ -416,7 +416,7 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     "Je clique à nouveau sur la vidéo. Le même message s'affiche."
     noam colere "Non, c'est pas vrai... Kami !"
 
-    play music "music/bgm_low_tension.mp3" fadein 1.2
+    play music audio.music_suspicion fadein 1.2 fadeout 0.6 volume 1.0 if_changed
     play sound sfx_announce
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
@@ -489,7 +489,7 @@ label _11_0_1_1_RETOUR_CHAMBRE:
     $ current_period = "Soir"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_47
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 3.0
+    play music audio.music_anxiety fadein 3.0 fadeout 0.6 volume 1.0 if_changed
     "J'entends Julian et Iris se disputer dans la salle commune. Je continue jusqu'au dortoir."
     "Au croisement, Lysa passe la tête par sa porte."
     $ showGroup([("noam", "fatigue", 0.25), ("lysa", "neutre", 0.75)])

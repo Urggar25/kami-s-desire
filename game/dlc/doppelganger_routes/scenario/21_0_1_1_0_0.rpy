@@ -23,7 +23,7 @@ label _21_0_1_1_0_0_REVEIL:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(2.0,1.0) with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music kd_ost("music_hope", "music_friendship_01") fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     "Je me réveille avant l'annonce de Kami avec l'impression d'avoir raté quelque chose."
     "Puis je vois le sac contre le bureau."
     think "On rentre."
@@ -81,7 +81,7 @@ label _21_0_1_1_0_0_SAS:
     $ current_period = "Midi"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "sas1") from _call_j21_stay_door_couloir_sas
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Quand j'arrive au sas, presque tout le monde est déjà là."
     "Une capsule est déjà amarrée derrière la baie. Mon cœur accélère avant que je voie les marquages sur sa coque."
@@ -172,7 +172,7 @@ label _21_0_1_1_0_0_SAS:
 
     scene bg_diffusion_amour at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     kami "Oooh... vous êtes tous là."
 
@@ -336,7 +336,7 @@ label _21_0_1_1_0_0_SAS:
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("ryn", "fatigue"),
@@ -415,7 +415,7 @@ label _21_0_1_1_0_0_SAS:
 label _21_0_1_1_0_0_LIVRAISON:
     $ current_period = "Après-midi"
     scene bg_stockage at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Une demi-heure plus tard, les sacs ont quitté le sas. Les caisses, non."
     "Nyra répartit les tâches sans demander l'avis de personne : transport, ouverture, puis tri vers la cafétéria, l'infirmerie, la maintenance ou le stockage. Personne ne proteste."
@@ -451,7 +451,7 @@ label _21_0_1_1_0_0_LIVRAISON:
         $ unlock_succes("succes046")
 
     scene bg_stockage at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_daily_02 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("elen", "content"),
@@ -586,7 +586,7 @@ label _21_0_1_1_0_0_LIVRAISON:
 
 label _21_0_1_1_0_0_MANIFESTE:
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Quand je reviens au sas, Elias et Tomas sont penchés sur le bordereau de livraison."
 
@@ -705,7 +705,7 @@ label _21_0_1_1_0_0_MANIFESTE:
 
 label _21_0_1_1_0_0_RECUPERATION:
     scene bg_maintenance at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     "L'après-midi se transforme en chasse au métal. Pas aux plaques disparues : Elias veut d'abord finir ce qu'il a commencé."
     $ showGroup([
         ("elias", "ecoute", 0.20),
@@ -841,7 +841,7 @@ label _21_0_1_1_0_0_RECUPERATION:
 
 label _21_0_1_1_0_0_DORTOIRS:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     "En fin d'après-midi, Elias reprend son travail dans les dortoirs."
     "Je l'aide à tenir les plaques improvisées pendant qu'il perce. Tomas reste à côté avec les fixations et un air de contrôleur technique."
     $ showGroup([
@@ -914,7 +914,7 @@ label _21_0_1_1_0_0_SOIR:
     $ current_period = "Nuit"
     $ kd_set_light("night")
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     "Le soir, la cafétéria est plus silencieuse que d'habitude."
     "Les sacs ont disparu du sas. Ils sont retournés dans les chambres, souvent sans être défaits."
     "Je m'assois avec Lysa et Tomas. Elias n'est pas là ; une perceuse résonne encore de temps en temps dans les dortoirs."
@@ -1040,7 +1040,7 @@ label _21_0_1_1_0_0_FIN_JOURNEE:
     $ kd_direct.end()
     $ hideGroup()
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     "Mon sac est toujours contre le bureau. Je prends un tee-shirt propre à l'intérieur, puis je referme la fermeture sans le défaire."
     "Ce matin, je pensais ne passer que quelques heures de plus dans cette pièce. Maintenant, il me reste neuf jours."
     "Je m'allonge sans me changer complètement."

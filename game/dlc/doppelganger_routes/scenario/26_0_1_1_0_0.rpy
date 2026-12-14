@@ -15,7 +15,7 @@ label _26_0_1_1_0_0_REVEIL:
     $ cafeteria_food_level = "null"
 
     scene black
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.5
+    play music audio.music_friendship_02 fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     $ blink()
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
 
@@ -71,7 +71,7 @@ label _26_0_1_1_0_0_REVEIL:
 
 label _26_0_1_1_0_0_CAFETERIA:
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "La cafétéria est déjà animée lorsque nous arrivons."
     "Julian tente de convaincre Goumi de lui donner une deuxième portion, tandis qu'Elen se penche au-dessus des cartes du jeu d'hier pour en relire les règles."
@@ -146,7 +146,7 @@ label _26_0_1_1_0_0_DECISION:
     $ current_period = "Après-midi"
     call show_custom_title("Un peu plus tard") from _call_j26_00_custom_title_1
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_mystery_02 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "De retour dans la chambre d'Iris, nous affichons la photographie sur sa tablette. Le visage de Mara est parfaitement reconnaissable."
     "À côté du corps, on distingue une partie de la cloison que nous avons déplacée ainsi que la carcasse d'un Goumi."
@@ -186,7 +186,7 @@ label _26_0_1_1_0_0_SECRET:
     $ j26_photo_revealed = False
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([("iris", "inquiet", 0.36), ("noam", "reflexion", 0.65)])
 
     "Je verrouille la tablette. Le visage de Mara disparaît de l'écran, mais je continue de le voir chaque fois que je baisse les yeux."
@@ -202,7 +202,7 @@ label _26_0_1_1_0_0_SECRET:
     call show_custom_title("En fin d'après-midi") from _call_j26_secret_late_afternoon
     $ current_period = "Après-midi"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_suspicion fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([("iris", "fatigue", 0.36), ("noam", "reflexion", 0.65)])
 
     "Iris termine de consulter les accès disponibles sur sa tablette. J'ai passé une partie de l'après-midi à comparer nos photographies, sans trouver quoi que ce soit qui explique la présence des deux Mara."
@@ -231,7 +231,7 @@ label _26_0_1_1_0_0_SECRET:
     "Je déverrouille ma chambre et entre."
 
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_anxiety fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     "Je laisse la porte se refermer derrière moi et pose mon sac sur le lit. L'armoire est toujours entrouverte."
     "Je prends un pantalon, plusieurs tee-shirts et commence à fouiller un tiroir pour retrouver des chaussettes propres."
     "Un bruit léger vient de derrière le bureau."
@@ -342,7 +342,7 @@ label _26_0_1_1_0_0_SECRET:
     $ flashlight_off()
 
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     "Je passe la grille et débouche dans une salle aménagée derrière les conduits. Des appareils sont installés contre les parois. Une longue table occupe le centre, couverte de tasses, de documents et de terminaux."
     "Mara, Elias et Tomas sont installés autour."
     $ showGroup([("mara", "taquin", 0.15), ("elias", "fatigue", 0.37), ("tomas", "reflexion", 0.60), ("noam", "inquiet", 0.85)])
@@ -419,7 +419,7 @@ label _26_0_1_1_0_0_SECRET:
 
 label _26_0_1_1_0_0_CAMERA:
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "La salle du Conclave est vide. Iris referme la porte pendant que je branche ma tablette au terminal de présentation."
     "Le terminal reconnaît ma tablette et ouvre ses dossiers. Je retrouve la photographie que nous avons prise hier."
@@ -548,7 +548,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
     $ current_period = "Soir"
     call show_custom_title("En début de soirée") from _call_j26_00_custom_title_2
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music kd_ost("music_revelation", "music_mystery_02") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Les représentants entrent par petits groupes. Ryn arrive avec Nyra, suivis de Sael et d'Elen."
     "Lysa me lance un regard interrogateur avant même d'avoir vu l'écran."
@@ -713,7 +713,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
 label _26_0_1_1_0_0_EXPEDITION:
     $ current_period = "Nuit"
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Nous quittons la salle du Conclave en direction des dortoirs. À cette heure, le couloir est désert, mais nous sommes assez nombreux pour y faire un vacarme considérable."
     "Elias transporte une caisse de lampes et d'outils. Derrière lui, les autres discutent encore de l'intérêt de cette expédition, sans parvenir à se mettre d'accord sur ce qu'ils comptent faire en arrivant."

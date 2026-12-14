@@ -82,7 +82,7 @@ label _18_0_1_1_0_REVEIL_CHAMBRE:
     $ showP("mara", "rire", 0.72)
     mara rire "Eh bah, t'es vraiment à cran."
     $ danger_off()
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.8 volume 0.45
+    play music audio.music_mystery_01 fadein 1.8 fadeout 0.6 volume 0.45 if_changed
 
     noam colere "Tu pouvais prévenir avant de gueuler dans le conduit !"
 
@@ -233,7 +233,7 @@ label _18_0_1_1_SALLE_ROBOTS:
     if all(investigation_has(k) for k in ("traces_conduit", "conduits_chambres", "salle_goumi", "batteries_retrouvees", "goumi_demonte", "mara_exploration")):
         $ unlock_succes("succes040")
 
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.8 volume 0.45
+    play music audio.music_mystery_02 fadein 1.8 fadeout 0.6 volume 0.45 if_changed
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
     $ showGroup([
         ("noam", "surpris", 0.34),
@@ -282,7 +282,7 @@ label _18_0_1_1_RESEAU_CONCLAVE:
     $ current_period = "Matin"
     $ kd_set_light("night")
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with dissolve
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.5 volume 0.5
+    play music audio.music_mystery_01 fadein 1.5 fadeout 0.6 volume 0.5 if_changed
     $ flashlight_on()
 
     # Vue subjective : aucun sprite debout dans le conduit.
@@ -435,7 +435,7 @@ label _18_0_1_1_ZONE_ETROITE:
 
 
 
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 2 volume 0.3
+    play music audio.music_anxiety fadein 2 fadeout 0.6 volume 0.3 if_changed
     "Le nouveau passage se resserre rapidement. Je dois avancer presque à plat ventre, les bras tendus devant moi pour pousser la lampe."
 
     noam desaccord "Tu pouvais pas choisir le conduit le plus large ?"
@@ -644,7 +644,7 @@ label _18_0_1_1_RETOUR_RESEAU:
 
 
     "Le conduit principal me paraît immense quand nous le retrouvons enfin. Je m'assois quelques secondes contre la paroi et prends une longue inspiration."
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.6 volume 0.38
+    play music audio.music_mystery_01 fadein 1.6 fadeout 0.6 volume 0.38 if_changed
 
     mara "Ça va mieux ?"
 
@@ -705,7 +705,7 @@ label _18_0_1_1_SORTIE_CHAMBRE:
     $ flashlight_off()
     $ hideGroup()
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(5.0,1.5) with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_friendship_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je descends maladroitement sur mon bureau et manque de faire tomber la lampe. Quand mes pieds touchent enfin le sol de ma chambre, j'ai presque envie de m'allonger directement par terre."
 
@@ -842,7 +842,7 @@ label _18_0_1_1_CAFETERIA_MIDI:
     "Je m'habille et décide d'aller manger avant de chercher Elias."
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_130
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     "En sortant, je vérifie que ma porte est verrouillée."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_131
@@ -968,7 +968,7 @@ label _18_0_1_1_CHERCHE_ELIAS_ARRIVEE:
 
     $ scripted_room_current = "maintenance"
     scene bg_maintenance at adaptive_fullscreen
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_daily_02 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "La salle est vide. Je fais le tour des établis et vérifie derrière les machines, mais Elias n'est pas là."
     "Je retourne dans le couloir, en espérant le croiser près des chambres."
@@ -1133,7 +1133,7 @@ label _18_0_1_1_OBSERVATION_ARRIVEE:
 
     $ scripted_room_current = "observation"
     scene bg_observation at adaptive_fullscreen
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_friendship_02 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je choisis un fauteuil assez loin des murs et regarde la Terre. Lysa vient s'asseoir à côté de moi quelques minutes plus tard."
 
@@ -1233,7 +1233,7 @@ label _18_0_1_1_SOIR_CHAMBRE:
     $ kd_polish_reset()
     $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     scene chambre3 at adaptive_fullscreen, kd_cg_frame(.52,.30,1.0,1.04,2.0) with dissolve
     "De retour dans ma chambre, je verrouille la porte et regarde aussitôt la grille. Elle est toujours bien fixée."

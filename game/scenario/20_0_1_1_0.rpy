@@ -38,7 +38,7 @@ label _20_0_1_1_0_REVEIL:
     $ unlock_gallery_image("bg_cg040")
     scene bg_cg040 at adaptive_fullscreen
     $ flashlight_on(pattern=0)
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1 volume 0.7
+    play music kd_ost("music_panic", "music_fear") fadein 1 fadeout 0.6 volume 0.7 if_changed
     $ danger_on()
 
     "Je braque la lampe vers l'ouverture du conduit. Je ne vois rien d'autre que la grille entrouverte."
@@ -84,7 +84,7 @@ label _20_0_1_1_0_REVEIL:
     scene bg_cafeteria at adaptive_fullscreen with vpunch
 
     stop music fadeout 0.5
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 1.0
+    stop music fadeout 0.25
 
     "La porte frappe le mur."
 
@@ -292,7 +292,7 @@ label _20_0_1_1_0_REVEIL:
 label _20_0_1_1_SALLE_GOUMI:
 
     scene bg_conduit_reseau at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.5
+    play music audio.music_mystery_02 fadein 1.5 fadeout 0.6 volume 1.0 if_changed
     $ flashlight_on()
 
     # Vue subjective : les voix restent audibles, sans sprite debout.
@@ -979,7 +979,7 @@ label _20_0_1_1_LACHER_FIN_JOURNEE:
     $ current_period = "Nuit"
     $ kd_set_light("night")
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_suspicion fadein 1.5 fadeout 0.6 volume 1.0 if_changed
 
     "Des heures plus tard, je n'ai toujours rien compris."
     think "Mara est vivante. J'ai vu son corps. Les deux ne peuvent pas être vrais."
@@ -1168,7 +1168,7 @@ label _20_0_1_1_IRIS_QTE_REUSSITE:
 
     $ renpy.music.set_volume(0.34, delay=1.0, channel="music")
 
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.4 volume 0.48
+    play music kd_ost("music_panic", "music_fear") fadein 1.4 fadeout 0.6 volume 0.48 if_changed
     show kael neutre at j20_kael_approach(0.96) with dissolve
     pause 1.0
 
@@ -1360,7 +1360,7 @@ label _20_0_1_1_INFIRMERIE:
     $ cam_reset(t=0.0)
     $ kd_set_sensory("pain")
     scene bg_infirmerie at adaptive_fullscreen, kd_sensory_focus(7.0,1.5) with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_anxiety fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je reviens à moi avec une douleur sourde sur le côté de la tête. Pendant quelques secondes, je reste complètement immobile, incapable de remettre les événements dans l'ordre."
 
@@ -1776,7 +1776,7 @@ label _20_0_1_1_FIN:
     $ kd_set_light("night")
 
     scene bg_infirmerie at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 2.0
+    play music audio.music_despair fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je reste seul dans l'infirmerie, toujours attaché au lit."
     call KD_EXTRA_J20_ELEN from _call_kd_extra_j20_elen

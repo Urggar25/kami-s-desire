@@ -37,7 +37,7 @@ label _21_0_1_1_0_1_REVEIL:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene black
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music kd_ost("music_hope", "music_friendship_01") fadein 1.5 fadeout 0.6 volume 1.0 if_changed
 
     "Je me réveille avant l'annonce de Kami et je reste allongé dans le noir."
 
@@ -63,7 +63,7 @@ label _21_0_1_1_0_1_REVEIL:
 
     scene bg_diffusion_amour at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     kami "Ooooh... Regardez-moi ces petites têtes."
     kami "Vous avez presque l'air heureux ce matin."
@@ -108,7 +108,7 @@ label _21_0_1_1_0_1_REVEIL:
     stop music fadeout 0.8
 
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music kd_ost("music_hope", "music_friendship_01") fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Je reste debout au milieu de ma chambre."
 
@@ -128,7 +128,7 @@ label _21_0_1_1_0_1_REVEIL:
     "Rien que ça me paraît irréel."
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_soft_neon_morning.mp3" fadein 1.2
+    play music audio.music_daily_01 fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "fatigue", 0.12),
@@ -369,7 +369,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
 
     scene bg_diffusion_fier at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.7
+    play music audio.music_kami fadein 0.7 fadeout 0.6 volume 1.0 if_changed
 
     kami "Bonne nouvelle, mes petits voyageurs."
     kami "Votre navette est bien arrivée."
@@ -436,7 +436,7 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
     "Avant, je pouvais au moins faire confiance à mes propres yeux. Maintenant, une grille mal fermée suffit à me faire douter."
 
     show bg_chambre at adaptive_fullscreen
-    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.8 volume 0.55
+    play music audio.music_friendship_02 fadein 1.8 fadeout 0.6 volume 0.55 if_changed
     play sound sfx_door
 
     $ showGroup([("iris","neutre",.67),("noam","fatigue",.33)])
@@ -590,7 +590,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     "Il se redresse."
 
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.55
+    stop music fadeout 0.15
     $ doppelganger_reveal(screamer=False, duration=0.85, restore_volume=0.65, show_smile=False)
 
     show bg_chambre at adaptive_fullscreen
@@ -665,7 +665,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam "Pourquoi ? Parce que c'est ta sœur ?"
 
-    play music "audio/music/bgm_calm_not_peace.mp3" fadein 1.8 volume 0.38
+    play music audio.music_suspicion fadein 1.8 fadeout 0.6 volume 0.38 if_changed
     noam colere "Oui. MA sœur."
 
     dg_noam colere "Et tu crois que, quand je pense à elle, je vois quoi ? Un fichier ?"
@@ -737,7 +737,7 @@ label _21_0_1_1_0_1_DOPPELGANGER:
 
     dg_noam inquiet "Je veux pas te tuer."
 
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2 volume 0.55
+    play music kd_ost("music_panic", "music_fear") fadein 1.2 fadeout 0.6 volume 0.55 if_changed
     noam "Arrête. T'as un couteau dans la main."
 
     dg_noam "Parce que si je viens sans rien, tu fais quoi ? Tu m'offres ton badge et ta place ?"
@@ -1007,7 +1007,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_chambre at adaptive_fullscreen with creep_diss
-    play music "audio/music/bgm_epilogue_cold.mp3" fadein 2.0
+    play music audio.music_despair fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     "Noam reste assis au sol. Il regarde le corps devant lui, puis le sang sur ses doigts."
 
@@ -1497,7 +1497,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
 
     play sound "audio/sfx_door.mp3" volume .3
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_epilogue_cold.mp3" fadein 1.5
+    play music audio.music_grief_01 fadein 1.5 fadeout 0.6 volume 1.0 if_changed
 
     "Je ferme la porte derrière nous."
 
@@ -1596,7 +1596,7 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
     stop sound fadeout .3
     $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     scene bg_navette at adaptive_fullscreen, shuttle_background with fade
-    play music "audio/music/bgm_epilogue_cold.mp3" fadein 1.8 volume 0.65
+    play music audio.music_grief_01 fadein 1.8 fadeout 0.6 volume 0.65 if_changed
     show iris inquiet at left with dissolve
     show noam fatigue at right with dissolve
 

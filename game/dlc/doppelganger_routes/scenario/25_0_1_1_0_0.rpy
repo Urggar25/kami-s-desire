@@ -6,7 +6,7 @@ label _25_0_1_1_0_0_REVEIL:
     $ current_period = "Matin"
 
     scene black
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
     $ blink()
 
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -30,7 +30,7 @@ label _25_0_1_1_0_0_REVEIL:
     stop music fadeout 1.0
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "couloir_dortoir") from _call_j25_door_1
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Je commence à avoir vraiment faim, direction la cafétéria !"
 
@@ -41,7 +41,7 @@ label _25_0_1_1_0_0_CAFETERIA:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j25_door_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_comedy_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Quand j'entre dans la cafétéria, Elen me fait signe de les rejoindre. Julian raconte sa partie d'hier soir, mais les autres ne semblent pas avoir le même souvenir que lui."
 
@@ -132,7 +132,7 @@ label _25_0_1_1_0_0_CAFETERIA:
     pause 1.0
     scene bg_diffusion_professeur at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     kami "Bonjour, mes chers représentants. Après votre belle unanimité d'hier, voyons si vous pouvez recommencer."
 
@@ -152,7 +152,7 @@ label _25_0_1_1_0_0_CAFETERIA:
     stop music fadeout 0.8
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_daily_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "neutre", 0.05),
@@ -384,7 +384,7 @@ label _25_0_1_1_0_0_BRUIT:
 label _25_0_1_1_0_0_CONDUITS:
 
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ flashlight_on(pattern=2)
 
     $ showGroup([
@@ -461,7 +461,7 @@ label _25_0_1_1_0_0_CONDUITS:
 label _25_0_1_1_0_0_SALLE_GOUMI:
 
     scene bg_salle_goumi_cachee at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ flashlight_on(pattern=1)
 
     "Je descends sur l'établi, puis au sol puis Iris se laisse glisser à son tour ; je lui tiens le bras jusqu'à ce qu'elle trouve un appui."
@@ -547,7 +547,7 @@ label _25_0_1_1_0_0_SALLE_GOUMI:
     call kd_vn_cg_impact("#e4f0ff")
     scene bg_cg040 at adaptive_fullscreen with signal_stutter
     $ doppelganger_reveal(screamer=False, duration=0.80, restore_volume=0.65, show_smile=False)
-    play music "music/bgm_horror_pulse.mp3" fadein 0.6
+    stop music fadeout 0.15
     $ danger_on()
 
     "Mara est là, repliée derrière la cloison. Sa veste est prise sous son bras et contre le bord de l'ouverture."
@@ -690,7 +690,7 @@ label _25_0_1_1_0_0_SALLE_GOUMI:
 label _25_0_1_1_0_0_RETOUR:
 
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_suspicion fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Iris avance devant moi jusqu'au premier embranchement. Là, elle attend que je lui indique le chemin, puis reste à genoux sans repartir."
 
@@ -738,7 +738,7 @@ label _25_0_1_1_0_0_RETOUR:
 label _25_0_1_1_0_0_CHAMBRE:
 
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
     $ flashlight_off()
 
     "Iris sort du conduit et s'écarte pour me laisser passer. Je remets la grille pendant qu'elle vérifie la porte, puis nous poussons le bureau contre l'ouverture."
@@ -847,7 +847,7 @@ label _25_0_1_1_0_0_APRES_MIDI:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j25_door_6
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Elen a installé les cartes sur une table de la cafétéria. Mara est assise près d'Elias, occupée à lire les règles pendant que Julian lui parle."
 
@@ -991,7 +991,7 @@ label _25_0_1_1_0_0_APRES_MIDI:
     call show_custom_title("Quelques minutes plus tard") from _call_show_custom_title_j25_2
 
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_friendship_02 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "inquiet", 0.36),
@@ -1065,7 +1065,7 @@ label _25_0_1_1_0_0_SOIR:
     $ current_period = "Soir"
 
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Après le repas, Iris reste avec Elen pendant que je retourne à ma chambre. Nous avons convenu de nous retrouver demain avant que les autres se lèvent."
 
@@ -1126,7 +1126,7 @@ label _25_0_1_1_0_0_SOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "bg_chambre") from _call_j25_door_5
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Une fois à l'intérieur, je ferme la porte et lève les yeux vers la grille d'aération. Elle reste inaccessible sans grimper et rien dans la chambre ne permet de la condamner."
     "Je prends ma tablette dans le tiroir. La photographie est toujours là ; je la regarde assez longtemps pour me rappeler que le corps derrière la cloison porte bien le même visage que la fille qui vient de me parler."
@@ -1189,7 +1189,7 @@ label _25_0_1_1_0_0_SOIR:
 
     $ current_period = "Nuit"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Iris referme aussitôt derrière moi. Elle attend le bruit du verrou avant de retourner vers son bureau, sur lequel elle a laissé deux verres d'eau et une couverture pliée."
     "Sa chambre est à peine plus grande que la mienne. Son lit occupe presque toute la place entre le mur et la petite table, et mes affaires ont déjà l'air de gêner alors que je n'ai encore rien posé."

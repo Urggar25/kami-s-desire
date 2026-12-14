@@ -11,7 +11,7 @@ label _17_0_1_1_0_ANNONCE_KAMI:
     $ kd_polish_reset()
     $ cam_reset(t=0.0)
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_introspective_atmosphere.mp3" fadein 1.5 volume 0.75
+    play music audio.music_anxiety fadein 1.5 fadeout 0.6 volume 0.75 if_changed
 
     "Je n'ai presque pas dormi. Chaque fois que je fermais les yeux, je revoyais la même ligne dans ce vieux livre des Archives."
 
@@ -44,7 +44,7 @@ label _17_0_1_1_CAFETERIA_M16:
 
 label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     scene bg_cafeteria at adaptive_fullscreen
-    play music "music/bgm_world_decline.mp3" fadein 2.0
+    play music audio.music_mystery_02 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     if j17_lysa_seen:
         "Lysa a dû transmettre mon message. Presque tout le monde est là. Kael manque à l'appel."
@@ -165,7 +165,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     elias colere "Attends, attends... accès à quoi ?"
 
     $ kd_direct.shot("close", "tomas", hold=0)
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.3 volume 0.7
+    play music audio.music_politics fadein 1.3 fadeout 0.6 volume 0.7 if_changed
     tomas inquiet "Mnésique. La mémoire."
 
 
@@ -680,7 +680,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 label _17_0_1_1_APRES_PROTESTATION:
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 2.0
+    play music audio.music_friendship_02 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([("noam", "hesitation"), ("lysa", "blase"), ("ryn", "colere"), ("mara", "neutre"), ("tomas", "inquiet"), ("elen", "inquiet"), ("julian", "hesitation"), ("iris", "colere"), ("nyra", "fatigue"), ("elias", "neutre"), ("sael", "neutre")])
 
@@ -783,7 +783,7 @@ label _17_0_1_1_CHAMBRE_BRUIT:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_106
     scene chambre1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 2.0
+    stop music fadeout 0.25
 
     "Je referme la porte derrière moi et laisse tomber ma tablette sur le bureau."
 
@@ -831,7 +831,7 @@ label _17_0_1_1_CHAMBRE_BRUIT:
 
     noam peur "... Il y a quelque chose là-dedans."
 
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.4 volume 0.6
+    play music audio.music_mystery_01 fadein 1.4 fadeout 0.6 volume 0.6 if_changed
     "La première personne à laquelle je pense est Elias. Puis je repense au matin. M16 dans tous les dossiers qu'on a pu consulter. Des règles que Kami refuse de révéler. Kael barricadé dans sa chambre."
     "Je n'ai aucune envie de courir dans le couloir en criant que quelque chose se déplace dans les murs."
 
@@ -1020,7 +1020,7 @@ label _17_0_1_1_OUVERTURE_VENTILATION:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_111
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.4 volume 0.7
+    play music audio.music_mystery_01 fadein 1.4 fadeout 0.6 volume 0.7 if_changed
 
     $ showGroup([
         ("noam", "neutre", 0.34),
@@ -1088,7 +1088,7 @@ label _17_0_1_1_OUVERTURE_VENTILATION:
     mara "Ça ressemble surtout à quelque chose qui a frotté là-dedans. Je vais éviter de décider tout de suite que c'était un humain."
 
     $ kd_direct.two_shot("noam", "mara", duration=.32)
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.4 volume 0.45
+    play music audio.music_anxiety fadein 1.4 fadeout 0.6 volume 0.45 if_changed
     mara mefiant "Tu vas quand même pas t'arrêter là."
 
     noam surpris "Tu veux que j'aille dedans ?"
@@ -1154,7 +1154,7 @@ label _17_0_1_1_DANS_VENTILATION:
     $ cam_reset(t=0.0)
     $ kd_set_light("night")
     scene bg_conduit_reseau at adaptive_fullscreen, haunted_background with dissolve
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 2 volume 0.48
+    play music audio.music_anxiety fadein 2 fadeout 0.6 volume 0.48 if_changed
     $ flashlight_on()
 
     $ investigation_add("traces_conduit")
@@ -1270,7 +1270,7 @@ label _17_0_1_1_DANS_VENTILATION:
 
     mara colere "Noam, reviens maintenant."
 
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.8 volume 0.36
+    play music audio.music_fear fadein 1.8 fadeout 0.6 volume 0.36 if_changed
     "Je m'approche malgré tout."
 
     "La treizième grille donne sur une pièce plongée presque entièrement dans le noir. Je distingue des câbles, des conduits, des panneaux métalliques et quelque chose qui ressemble à un ancien support fixé au sol."

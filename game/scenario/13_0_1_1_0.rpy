@@ -24,7 +24,7 @@ label _13_0_1_1_0_REVEIL_CHAMBRE:
     call kd_vn_cg_impact("#dbe9ff")
     scene bg_cg032 at adaptive_fullscreen, kd_night_cg, kd_cg_frame(.54,.46,1.0,1.065,2.1) with dissolve
     $ unlock_gallery_image("bg_cg032")
-    play music "music/bgm_fatal_assembly.mp3" fadein 2.0
+    stop music fadeout 0.25
 
     noam panique "Hé ! Qu'est-ce que tu fais dans ma chambre ?!"
     robot "Bonjour. Je viens récupérer votre brouilleur."
@@ -97,7 +97,7 @@ label _13_0_1_1_0_REVEIL_CHAMBRE:
 label _13_0_1_1_0_OBSERVATION:
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation")
     scene bg_observation at adaptive_fullscreen, kd_cg_frame(.50,.40,1.0,1.035,3.0) with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 3.0
+    play music audio.music_sadness fadein 3.0 fadeout 0.6 volume 1.0 if_changed
 
     "Il n'y a personne devant les consoles. Je prends un siège près de la baie vitrée et m'y installe de travers, une jambe repliée sous l'autre."
     "Je n'avais encore jamais pris le temps de venir ici au milieu de la nuit. J'essaie de reconnaître les continents sur la partie éclairée de la Terre, mais je suis incapable de dire ce que je regarde."
@@ -363,7 +363,7 @@ label _13_0_1_1_CAFETERIA_ARRIVEE:
     elen triste "Mais j'aime pas le cafééé !"
 
     with vpunch
-    play music "music/bgm_world_decline.mp3" fadein 2.0
+    play music audio.music_sadness fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     $ kd_direct.two_shot("elen", "iris", duration=.32)
     "Ses sanglots redoublent. Je regarde Iris, qui ne semble pas plus avancée que moi."
@@ -466,7 +466,7 @@ label _13_0_1_1_DISCUSSION_ECOUTEE:
     "Je suis sur le point de tourner au prochain croisement quand j'entends Ryn prononcer mon nom. Je m'arrête avant de passer l'angle."
 
     stop music fadeout 1.0
-    play music "audio/music/bgm_low_tension.mp3" fadein 1.3 volume 0.5
+    play music audio.music_suspicion fadein 1.3 fadeout 0.6 volume 0.5 if_changed
 
     ryn colere "Non, mais tu te souviens de ce qu'il nous a dit hier ? Il nous balance que ça pourrait être n'importe lequel d'entre nous et après il se casse. Et là on devrait faire comme si c'était normal ?"
     tomas inquiet "J'ai pas dit que c'était normal. J'ai juste dit qu'il avait l'air vraiment mal."
@@ -505,7 +505,7 @@ label _13_0_1_1_CHAMBRE_PAPIER:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_71
     scene chambre3 at adaptive_fullscreen, kd_cg_frame(.53,.55,1.0,1.055,2.0) with fade
-    play music "music/bgm_cold_metadata.mp3" fadein 2.5
+    play music audio.music_mystery_02 fadein 2.5 fadeout 0.6 volume 1.0 if_changed
 
     "Je ferme la porte derrière moi. Le brouilleur n'est plus sur le bureau ; j'ai maintenant suffisamment de place pour y étaler mes affaires."
     play sound "audio/sfx_paper.mp3" volume .25
