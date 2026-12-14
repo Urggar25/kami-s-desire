@@ -199,6 +199,7 @@ screen stat_dialogue_choice(dialogue):
                         at minor_choice_enter(0.07 + idx * 0.055)
                         textbutton caption:
                             action Return(option["id"])
+                            activate_sound "audio/sfx_beep.mp3"
                             sensitive unlocked
                             style "choice_button"
                             xsize stat_width
