@@ -1,28 +1,83 @@
 # Registre canonique des dix Commandements
 
-Statut : bible de travail interne (R09, audit I.1.2). Ce registre distingue le texte effectivement établi des informations non numérotées. Il ne crée ni loi nouvelle ni révélation pour les joueurs.
+Statut : bible de travail interne. Les dix textes originaux ont été retrouvés dans l'ancien Jour 0, dans la variable `day0_commandment_pages` de `game/scenario/0_canon.rpy` ([source historique, commit du 16 août 2026](https://github.com/Urggar25/kami-s-desire/blob/5b4d6324465b7dcc61a30389b9a82536c96f14f4/game/scenario/0_canon.rpy#L19-L30)). Ils sont reproduits ci-dessous sans reformulation et réintégrés dans l'entrée `commandements` du Codex (`game/codex.rpy`).
 
-## Numérotation en vigueur avant les votes
+## Texte d'origine avant les votes
 
-| N° | Contenu établi | Source / statut |
-|---|---|---|
-| I | Non établi | À valider par l'auteur. |
-| II | Non établi | À valider par l'auteur. |
-| III | Non établi | À valider par l'auteur. |
-| IV | Interdiction des rassemblements non déclarés de plus de vingt individus. D'autres dialogues associent aussi ce Commandement aux organisations non autorisées. | `game/scenario/9_0_1.rpy` (rappel de Kami et vote) ; `7_1_0_1.rpy`, `9_1_0_0.rpy`. Ne pas déduire une interdiction générale de toutes les organisations sans texte canonique complémentaire. |
-| V | Toute information diffusée doit être validée par ARCHIVE. | `game/scenario/15_0_1_1_0.rpy` (rappel de Kami) ; `1_canon.rpy` (carte information_locale). |
-| VI | Référence à une infraction lors de l'introduction d'une clandestine et au dépassement du délai de brouillage. | `game/scenario/7_1_0_0.rpy` (branche Anya). Le libellé complet et le champ précis d'application ne sont pas établis. À valider. |
-| VII | Non établi | À valider par l'auteur. |
-| VIII | Non établi | À valider par l'auteur. |
-| IX | Non établi | À valider par l'auteur. |
-| X | Non établi | À valider par l'auteur. |
+### I
 
-## Règles connues dont le numéro n'est pas établi
+Toute autorité humaine indépendante est dissoute.
+
+Kami est l'unique instance décisionnelle.
+Toute tentative de prise de pouvoir autonome est une violation.
+
+### II
+
+Tout ordre émis par Kami doit être exécuté sans délai.
+
+Le refus, le retard volontaire ou la contestation constituent une infraction.
+
+### III
+
+Toute violence non autorisée par Kami est interdite.
+
+Sont inclus : meurtre, agression, sabotage, insurrection.
+La légitime défense n'est jamais reconnue, la violence étant immédiatement réprimée.
+
+### IV
+
+Les regroupements non déclarés sont interdits.
+
+Toute organisation politique, militaire ou idéologique indépendante est dissoute.
+
+### V
+
+La diffusion de rumeurs non validées par ARCHIVE est interdite.
+
+La désinformation, l'omission volontaire et la manipulation sont des crimes.
+
+### VI
+
+Les déplacements inter-districts sont limités à stricte autorisation.
+
+Toute tentative de fuite, d'exil ou de franchissement non autorisé est une violation.
+LIMEN est chargé de l'application de ce commandement.
+
+### VII
+
+Les ressources critiques sont placées sous contrôle central.
+
+Toute appropriation non autorisée est considérée comme un acte hostile.
+
+### VIII
+
+Chaque individu est responsable de ses actes, paroles et omissions.
+
+La responsabilité collective peut être appliquée en cas de nécessité.
+
+### IX
+
+Toute activité peut être observée.
+
+La vie privée n'est pas un droit opposable.
+
+### X
+
+Toute violation d'un Commandement entraîne une exécution immédiate, automatique et irrévocable.
+
+## Précisions et écarts relevés dans le scénario actuel
+
+- IV : `game/scenario/9_0_1.rpy` précise le seuil des rassemblements non déclarés (plus de vingt individus). Les dialogues de `7_1_0_1.rpy` et `9_1_0_0.rpy` évoquent aussi les organisations non autorisées. Le texte d'origine ne donne pas de seuil ; ne pas le modifier silencieusement.
+- V : `game/scenario/15_0_1_1_0.rpy` formule une règle plus large (« Toute information diffusée doit être validée par ARCHIVE ») que le texte original sur les rumeurs. Cette différence de périmètre reste à arbitrer par l'auteur.
+- VI : `game/scenario/7_1_0_0.rpy` associe une infraction à l'introduction d'une clandestine et au dépassement du délai de brouillage. Le texte original concerne les déplacements entre districts ; ne pas en déduire une interdiction générale du brouillage sans source complémentaire.
+- X : l'exécution est le mécanisme de sanction explicitement défini par le texte original.
+
+## Autres règles et modalités connues
 
 - Commerce et circulation des marchandises entre districts : restrictions et système de distribution, amendement débattu J2/J3 (`2_canon.rpy`, `3_canon.rpy`).
-- Circulation des personnes entre districts : frontières fermées et sanctions, amendement J4/J6 (`4_0.rpy`, `6_0_1.rpy`).
+- Circulation des personnes entre districts (VI) : frontières fermées et sanctions, amendement J4/J6 (`4_0.rpy`, `6_0_1.rpy`).
 - Dispositifs de brouillage : libre possession, fabrication et utilisation soumises au vote J12 (`12_0_1_1.rpy`). Aucun numéro ne doit être attribué à cette règle sans source.
-- Sanction initiale des infractions : élimination (`0_rewrite.rpy`, annonce du monde). La sanction est un principe d'application, pas un Commandement numéroté attesté.
+- Sanction initiale des infractions (X) : élimination (`0_rewrite.rpy`, annonce du monde).
 
 ## Variations selon les routes
 
@@ -34,6 +89,7 @@ Statut : bible de travail interne (R09, audit I.1.2). Ce registre distingue le t
 
 Le règlement interne du Conclave (présence à bord, dépôt d'un amendement, secret du vote, abstention, surveillance) n'est pas une liste des Commandements. Les Commandements ne s'appliquent pas à l'intérieur de son périmètre officiel. Ne pas donner un numéro à une règle du Conclave.
 
+
 ## Maintenance
 
-Ne compléter les entrées I, II, III, VII, VIII, IX, X ni le libellé intégral du VI qu'après validation de l'auteur et indication d'une source de référence. Le codex public conserve une présentation générale afin de ne pas divulguer à l'avance des éléments réservés aux routes futures. Le registre ne constitue pas un nouveau texte légal dans le jeu.
+Conserver le texte d'origine distinct des précisions d'application et des amendements propres aux différentes routes. Toute modification du texte de référence ou résolution d'un écart ci-dessus nécessite la validation de l'auteur. Le Codex présente le texte d'origine avant les votes et ne divulgue pas les résultats des votes futurs.
