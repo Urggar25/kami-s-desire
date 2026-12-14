@@ -1,8 +1,11 @@
 # Scènes bonus indépendantes, sans modification de route.
 
 label bonus_succes038:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — CONFIDENTIEL{/size}"
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("sael", "neutre", 0.73)])
     iris "Ils ont noté une chute que j'ai faite il y a des années. Je me souviens même plus de la date."
@@ -22,11 +25,14 @@ label bonus_succes038:
     iris "Merci."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes039:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN ROBOT RÉCALCITRANT{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elias", "neutre", 0.27), ("kael", "neutre", 0.73)])
     elias "Je te jure qu'il faisait ce bruit quand je suis arrivé."
@@ -49,11 +55,14 @@ label bonus_succes039:
     elias "Bah, au moins, on sait que Goumi fonctionne."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes040:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN PASSAGE UN PEU ÉTROIT{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("mara", "neutre", 0.27), ("noam", "neutre", 0.73)])
     mara "La prochaine fois qu'on descend là-dedans, tu passes devant."
@@ -75,11 +84,14 @@ label bonus_succes040:
     mara "Promis. Sauf si c'est vraiment drôle."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes041:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE CONVERSATION ORDINAIRE{/size}"
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("mara", "neutre", 0.27), ("noam", "neutre", 0.73)])
     mara "T'as pris les deux derniers morceaux de pain ?"
@@ -103,30 +115,39 @@ label bonus_succes041:
     mara "Profite, ça va pas durer."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes042:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — DERRIÈRE LA CLOISON{/size}"
     scene black
     "La lumière n'atteint pas le fond du conduit."
+    play sound "audio/sfx_duct_scrape.wav" volume 0.3
     "Un bruit résonne dans la tôle, puis un deuxième, plus éloigné."
+    play sound "audio/sfx_door.mp3" volume 0.18
     "Quelqu'un vient de fermer une porte dans une pièce voisine. Des voix traversent les parois, trop faibles pour qu'on puisse distinguer les mots."
     "Une ombre passe devant les lamelles de la grille."
     "Les voix se rapprochent. L'une d'elles éclate de rire."
     "Le bruit cesse presque aussitôt."
+    play sound "audio/sfx_metal_creak.mp3" volume 0.2
     "De l'autre côté de la cloison, une main se pose sur le métal."
     "Personne ne parle."
     "Les pas reprennent. Ils s'éloignent lentement."
     "Il faut encore attendre."
+    play sound "audio/sfx_duct_scrape.wav" volume 0.38
     "Quand le couloir redevient silencieux, un léger frottement se fait entendre à l'intérieur du conduit."
     "Puis plus rien."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes043:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN COMBAT AMICAL{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("ryn", "neutre", 0.73)])
     ryn "Tu peux faire ça un peu plus vite, si tu veux. Je suis prêt."
@@ -147,11 +168,14 @@ label bonus_succes043:
     iris "Les deux, Ryn !"
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes044:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — AVANT LE PREMIER PATIENT{/size}"
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("sael", "neutre", 0.73)])
     iris "Tu as déplacé les compresses ?"
@@ -173,11 +197,14 @@ label bonus_succes044:
     iris "... Ça aussi, ça me va."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes045:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE BÉNÉFICE DU DOUTE{/size}"
+    $ kd_music_cue(audio.music_suspicion, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "neutre", 0.27), ("sael", "neutre", 0.73)])
     sael "Tu crois qu'il nous a dit tout ce qu'il savait ?"
@@ -198,4 +225,5 @@ label bonus_succes045:
     lysa "Passe-moi une feuille. Je vais prendre mes propres notes."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
