@@ -52,7 +52,7 @@ label _10_0_1_1_REVEIL_CHAMBRE:
     $ current_period = "Matin"
     $ kd_polish_reset()
     $ noam_has_juliette_drawing = False
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
     $ blink()
 
     play sound "audio/sfx_laser_canon.mp3" volume .24
@@ -75,7 +75,7 @@ label _10_0_1_1_REVEIL_CHAMBRE:
     stop music fadeout 1.0
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_25
     scene couloir_dortoir at adaptive_fullscreen, j10_heat with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
     "Le couloir est presque aussi chaud que la chambre. Une silhouette disparaît au coin du mur avant que je puisse reconnaître qui que ce soit."
     noam neutre "Hé !"
     "Les pas ne s'arrêtent pas."
@@ -110,7 +110,7 @@ label _10_0_1_1_CAFETERIA_ELIAS:
     $ exploration_libre_allowed_rooms = None
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_26
     scene bg_cafeteria at adaptive_fullscreen, j10_heat with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("noam", "inquiet"), ("elias", "fatigue"),
         ("mara", "stress"), ("ryn", "colere"), ("nyra", "reflechit"),
@@ -150,7 +150,7 @@ label _10_0_1_1_CAFETERIA_ELIAS:
     $ kd_direct.leave("nyra", fast=True)
     $ kd_direct.leave("ryn", fast=True)
     $ kd_direct.two_shot("elias", "noam", duration=.32)
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     "Ryn la prend et suit Nyra. Elias attend qu'ils soient partis avant de me tendre sa tasse."
     elias fatigue "Tiens. J'en ai fait un peu trop."
     noam neutre "C'est du café ? Je croyais qu'il n'y en avait presque plus."
@@ -180,7 +180,7 @@ label _10_0_1_1_MARCHE_APRES_TABLE:
     stop music fadeout 1.5
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_29
     scene couloir_cafeteria at adaptive_fullscreen, j10_heat_cafeteria with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.0, fadeout=0.6)
     "Dans le couloir, je tire sur le col de ma chemise. La chaleur s'est aggravée depuis ce matin."
     think "Rester assis à me demander combien de gens sont morts ne va pas me donner la réponse. Et je crois qu'Elias a besoin de parler à quelqu'un, même s'il affirme le contraire."
     $ current_scene_active = "_10_0_1_1_ROUTE_MAINTENANCE"
@@ -494,7 +494,7 @@ label _10_0_1_1_2_ANNONCE_KAMI:
     show screen kami_broadcast_ui
     pause 0.6
     scene bg_diffusion_zen at adaptive_fullscreen, j10_heat with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     kami "Alors, vous supportez bien la chaleur ?"
     scene bg_diffusion_meteo at adaptive_fullscreen, j10_heat with Dissolve(.10)
     kami "Le Canon est très sollicité depuis hier. Son refroidissement mobilise une partie des ressources de la station. Vous allez donc avoir un peu chaud."
