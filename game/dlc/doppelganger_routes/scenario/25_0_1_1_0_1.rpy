@@ -14,7 +14,7 @@ label _25_0_1_1_0_1_REVEIL:
     $ j25_01_contact_tomas = False
     $ j25_01_discussion = None
     scene black
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     $ blink()
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Je me réveille un peu avant l'alarme. Ma tablette est encore ouverte sur le résultat d'hier."
@@ -30,7 +30,7 @@ label _25_0_1_1_0_1_REVEIL:
     stop music fadeout 0.7
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "couloir_dortoir") from _call_j25_01_door_1
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_daily_01 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Je croise Elias, avec deux cafés dans les mains."
     $ showGroup([("elias", "fatigue", 0.35), ("noam", "neutre", 0.65)])
     noam surpris "Deux cafés ?"
@@ -48,7 +48,7 @@ label _25_0_1_1_0_1_REVEIL:
 label _25_0_1_1_0_1_CAFETERIA:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j25_01_door_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.7
+    play music audio.music_anxiety fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "La cafétéria est pleine, mais personne ne mange vraiment. Les autres regardent l'écran."
     $ showGroup([("tomas", "fatigue", 0.20), ("julian", "inquiet", 0.42), ("nyra", "neutre", 0.64), ("noam", "neutre", 0.86), ("elen", "inquiet", 1.08), ("ryn", "colere", -0.03)])
     noam inquiet "Qu'est-ce qu'il y a ?"
@@ -58,7 +58,7 @@ label _25_0_1_1_0_1_CAFETERIA:
     stop music fadeout 0.5
     scene bg_diffusion_professeur at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     kami "Bonjour, mes chers représentants ! Bien dormi ?"
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Il paraît que certains sur Terre n'ont pas eu cette chance. Mais je suppose que vous savez pourquoi !"
@@ -72,7 +72,7 @@ label _25_0_1_1_0_1_CAFETERIA:
     hide screen kami_broadcast_ui
     stop music fadeout 0.7
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.8
+    play music kd_ost("music_anger", "music_suspicion") fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("tomas", "stress", 0.15), ("julian", "colere", 0.36), ("nyra", "neutre", 0.57), ("noam", "inquiet", 0.77), ("elen", "inquiet", 0.98), ("ryn", "colere", -0.04), ("iris", "blase", 1.16), ("lysa", "blase", 0.05)])
     julian colere "Voilà. Vous êtes contents ?"
     noam agace "Bonjour à toi aussi."
@@ -120,7 +120,7 @@ label _25_0_1_1_0_1_ARCHIVES:
     "Je fais un détour par les archives. Si Tomas a disparu après le petit-déjeuner, c'est probablement là qu'il est allé."
     call MAYBE_PLAY_SCRIPTED_DOOR("archive", "bg_archive") from _call_j25_01_door_3
     scene bg_archive at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.7
+    play music audio.music_mystery_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("tomas", "reflexion", 0.35), ("noam", "neutre", 0.65)])
     tomas reflexion "Non, ça peut pas être la bonne référence..."
     noam neutre "Salut."
@@ -167,7 +167,7 @@ label _25_0_1_1_0_1_ARCHIVES:
 label _25_0_1_1_0_1_PAUSE:
     $ current_period = "Après-midi"
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_friendship_01 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Dans la salle commune, Julian marche devant le canapé, Elen range des jeux, Lysa essaie de lire et Nyra consulte sa tablette."
     $ showGroup([("julian", "agace", 0.06), ("elen", "inquiet", 0.28), ("lysa", "blase", 0.50), ("nyra", "neutre", 0.72), ("noam", "neutre", 0.94)])
     julian agace "Je dis juste qu'il devrait expliquer son vote correctement."
@@ -245,7 +245,7 @@ label _25_0_1_1_0_1_LYSA:
 label _25_0_1_1_0_1_OBSERVATION:
     $ hideGroup()
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_mystery_02 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Je rejoins la salle d'observation. Tomas est déjà devant les pupitres."
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_j25_01_door_4
     scene bg_observation at adaptive_fullscreen with dissolve
@@ -292,7 +292,7 @@ label _25_0_1_1_0_1_SOIR:
     $ current_period = "Soir"
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j25_01_door_5
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.7
+    play music audio.music_sadness fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Je retrouve les autres à la cafétéria. Tomas mange un peu, assis loin de Julian."
     $ showGroup([("tomas", "fatigue", 0.18), ("elen", "neutre", 0.40), ("noam", "neutre", 0.62), ("nyra", "neutre", 0.84), ("julian", "agace", 1.06), ("mara", "taquin", -0.04)])
     mara taquin "Bon. On peut peut-être réussir à manger sans se balancer les assiettes à la gueule aujourd'hui."
@@ -309,7 +309,7 @@ label _25_0_1_1_0_1_SOIR:
     stop music fadeout 0.5
     scene bg_diffusion_champagne at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     kami "Bonsoir, mes petits représentants ! J'ai de nouvelles images pour vous."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Les manifestations ont continué. Certaines ont dégénéré en affrontements avec les forces de sécurité."
@@ -330,7 +330,7 @@ label _25_0_1_1_0_1_SOIR:
     hide screen kami_broadcast_ui
     stop music fadeout 0.7
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.7
+    play music kd_ost("music_anger", "music_suspicion") fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("tomas", "stress", 0.17), ("elen", "inquiet", 0.38), ("noam", "inquiet", 0.59), ("nyra", "neutre", 0.80), ("julian", "colere", 1.01), ("ryn", "colere", -0.05), ("iris", "blase", 1.16)])
     elen peur "Des morts..."
     tomas peur "..."
@@ -370,7 +370,7 @@ label _25_0_1_1_0_1_SOIR:
 label _25_0_1_1_0_1_DORTOIRS:
     $ current_period = "Nuit"
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Quand je rejoins les dortoirs, j'aperçois Elen et Tomas, au loin, près des chambres."
     "Elle parle avec les mains comme elle le fait toujours. Tomas répond à voix basse. Je n'entends pas un seul mot."
     "J'hésite à aller les voir, puis je me ravise. Tomas a suffisamment eu droit à nos questions aujourd'hui."
@@ -394,7 +394,7 @@ label _25_0_1_1_0_1_DORTOIRS:
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j25_01_door_6
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.7
+    play music audio.music_anxiety fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Je pose mon téléphone près du lit. Le rappel du vote du jour 27 s'affiche une nouvelle fois."
     think "Interdire les sanctions pour un vote..."
     "Peut-être que ce serait utile. Peut-être qu'on arriverait quand même à se disputer à son sujet."
