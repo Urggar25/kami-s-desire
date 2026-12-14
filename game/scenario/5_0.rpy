@@ -404,7 +404,7 @@ label _5_0_REVEIL_CHAMBRE:
     $ kd_polish_reset()
 
     scene bg_cg012 at adaptive_fullscreen, kd_cg_frame(.5,.5,1.035,1.0,1.5) with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     $ current_day = 5
     $ noam_has_juliette_drawing = True
     $ current_period = "Matin"
@@ -470,7 +470,7 @@ label _5_0_REVEIL_CHAMBRE:
     scene bg_diffusion_taquin at adaptive_fullscreen
     show screen kami_broadcast_ui
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_broadcast_wait_open_j50
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    # Pas de relance musicale : continuité ou silence.
     kami "BOOOONJOUR ! Quel bonheur de vous savoir si actifs dès le matin !"
     kami "Petit rappel : la prochaine livraison est prévue au jour 7. Jusque-là, inutile de marchander avec Goumi."
     kami "Et oui, Elen, je parle aussi de la cannelle."
@@ -483,7 +483,7 @@ label _5_0_REVEIL_CHAMBRE:
     kami "Personnellement, j'apprécie les deux spectacles."
     call KAMI_BROADCAST_CLOSE from _call_kami_broadcast_close_j50
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
 
     "Ma tablette vibre : rappel du vote de demain."
     think "Sael a dit non. Ryn n'a pas arrêté d'en parler. Et Julian... ça fait un moment que personne ne l'a vraiment vu."
@@ -497,7 +497,7 @@ label _5_0_CHERCHE_SAEL:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_231
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.4
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     think "Un morceau de tissu noir est noué à sa poignée. Je n'avais jamais remarqué."
     play sound sfx_knock
     pause 0.4
@@ -663,7 +663,7 @@ label _5_0_APRES_TEMPS_LIBRE_1:
     $ current_period = "Après-midi"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_234
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.0, fadeout=0.6)
     think "Il est déjà l'après-midi. Je n'ai toujours pas revu Julian."
     "Je consulte ma tablette. Pas de message de lui. Je pourrais aller voir s'il est vraiment enfermé dans sa chambre."
     "La salle d'observation est aussi ouverte. J'aimerais regarder les relevés sur Limen sans devoir interrompre Sael toutes les deux minutes."
@@ -692,7 +692,7 @@ label _5_0_0_JULIAN:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_235
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     $ doplleganger = 0
     play sound sfx_knock
     noam "Julian ? C'est Noam."
@@ -890,7 +890,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     # ne pas relancer les portes/couloirs une seconde fois.
     $ doplleganger = 1
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.4
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.6)
     $ showGroup([("elias", "neutre", 0.75), ("noam", "neutre", 0.25)])
     $ kd_direct.begin("comedy", auto=False)
     $ kd_direct.two_shot("elias", "noam")
@@ -999,7 +999,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     noam "C'est grave ?"
     elias "Je... recule, s'il te plaît."
     stop music fadeout 0.3
-    play music "music/bgm_horror_pulse.mp3" fadein 0.6
+    $ kd_music_cue(kd_ost("music_panic", "music_fear"), fadein=1.0, fadeout=0.6)
     $ kd_set_light("emergency")
     play sound sfx_beep
     $ shake(8, .26)
@@ -1142,7 +1142,7 @@ label _5_0_1_OBSERVATION_ARRIVEE:
     hide screen j50_emergency_lighting
     $ kd_set_light()
     stop music fadeout 0.5
-    play music "music/bgm_low_tension.mp3" fadein 1.1
+    $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
     scene bg_observation at adaptive_fullscreen with dissolve
     $ showGroup([("kael", "calme", 0.23), ("nyra", "reflechit", 0.48), ("elias", "gene", 0.74), ("noam", "reflexion", 0.91)])
     kael inquiet "Vous avez respiré de la fumée ? Quelqu'un est blessé ?"
@@ -1226,7 +1226,7 @@ label _5_0_FIN_JOURNEE:
     else:
         call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_240_observation
         scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    # Pas de relance musicale : continuité ou silence.
     if doplleganger == 0:
         think "Julian a essayé de me faire jouer dans son discours. Ça aurait presque été amusant s'il n'avait pas l'air si fatigué."
     else:
