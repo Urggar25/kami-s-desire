@@ -17,7 +17,7 @@ label _30_0_1_1_0_0_REVEIL:
     $ current_period = "Matin"
 
     scene black
-    play music "music/bgm_cold_metadata.mp3" fadein 1.5
+    play music audio.music_anxiety fadein 1.5 fadeout 0.6 volume 1.0 if_changed
 
     "Je ne sais pas si j'ai dormi. Je me souviens d'avoir fermé les yeux, puis d'avoir passé une éternité à écouter le silence derrière la porte."
     "Une voix joyeuse éclate soudain au-dessus de notre tête, si forte que je me redresse d'un bond."
@@ -102,7 +102,7 @@ label _30_0_1_1_0_0_VOTE:
     scene bg_diffusion_fier at adaptive_fullscreen with dissolve
     kami "Et... c'est terminé !"
 
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    stop music fadeout 0.15
 
     $ j30_final_vote = "adopted"
     kami "Pas une seule voix contre ! Votre dernière proposition est donc ADOPTÉE ! Désormais, toute transgression des Commandements entraînera un effacement de mémoire plutôt qu'une élimination."
@@ -138,6 +138,7 @@ label _30_0_1_1_0_0_VOTE:
     "Iris attend, sans essayer de choisir à ma place."
 
 label _30_0_1_1_0_0_SORTIE:
+    $ kd_music_cue(kd_ost("music_panic", "music_fear"), fadein=0.8, fadeout=0.5)
     $ kd_ending_checkpoint("j30_escape")
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Tenter de démanteler la barricade devant la porte.":{"label":"_30_0_1_1_0_0_BARRICADE","pack":"origine"},"Ouvrir la ventilation et passer par les conduits.":{"label":"_30_0_1_1_0_0_VENTILATION","pack":"origine"}}):
         "Comment rejoindre la navette avant son départ ?"
@@ -157,6 +158,7 @@ label _30_0_1_1_0_0_SORTIE:
 # =============================================================================
 
 label _30_0_1_1_0_0_BARRICADE:
+    $ kd_music_cue(kd_ost("music_panic", "music_fear"), fadein=0.8, fadeout=0.5)
     $ current_period = "Matin"
     $ j30_barricade_success = False
     $ j30_barricade_stage = 0
@@ -254,7 +256,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
 
     $ hideGroup()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music kd_ost("music_panic", "music_fear") fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Nous courons. Iris me dépasse dans le premier virage, glisse sur le sol lisse et se rattrape au mur sans s'arrêter."
     "Les lumières du dortoir sont allumées. Les portes des autres chambres sont grandes ouvertes ; je ne vois ni bagages, ni vêtements abandonnés, ni quelqu'un pour nous appeler."
@@ -362,6 +364,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
 # =============================================================================
 
 label _30_0_1_1_0_0_FIN_PRODUCTION:
+    $ kd_music_cue(audio.music_despair, fadein=0.8, fadeout=0.5)
     $ kd_ending_checkpoint("replay_destination")
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
     $ showGroup([
@@ -511,7 +514,7 @@ label _30_0_1_1_0_0_VENTILATION:
     $ kd_ending_checkpoint("replay_liberer")
     $ current_period = "Matin"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_fear fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("iris", "determine", 0.35),
