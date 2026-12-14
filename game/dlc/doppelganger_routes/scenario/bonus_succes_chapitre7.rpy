@@ -1,8 +1,11 @@
 # Bonus du DLC, indépendants de la progression narrative.
 
 label bonus_succes046:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES RÉSERVES{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elen", "neutre", 0.27), ("elias", "neutre", 0.73)])
     elen "Attends, ne mets pas les pommes avec les autres fruits. J'ai fait une petite catégorie pour ce qu'on peut manger sans avoir besoin de couteau."
@@ -20,11 +23,14 @@ label bonus_succes046:
     elen "À oublier pour le moment."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes047:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES DEUX POINGS{/size}"
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.6)
     scene black
     "Juliette avait déplacé les coussins du canapé jusque sur le tapis."
     "« Montre-moi comment on fait quand quelqu'un veut nous embêter. »"
@@ -42,11 +48,14 @@ label bonus_succes047:
     "« C'est toi le monstre ! »"
     noam "Ah. Ça change tout."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes048:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES RESPONSABILITÉS{/size}"
+    $ kd_music_cue(audio.music_politics, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("nyra", "neutre", 0.27), ("tomas", "neutre", 0.73)])
     tomas "Quand tu étais sur Orbite, on te demandait souvent de prendre des décisions pour des personnes que tu ne connaissais pas ?"
@@ -64,11 +73,14 @@ label bonus_succes048:
     tomas "... Je n'avais jamais envisagé ça."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes049:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE BOUTON{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("sael", "neutre", 0.73)])
     iris "Une fois, j'avais un patient qui refusait de faire son examen tant qu'on lui avait pas expliqué à quoi servait chaque bouton de la machine."
@@ -86,11 +98,14 @@ label bonus_succes049:
     iris "Oui, mais j'aurais préféré qu'il me la donne après l'examen."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes050:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES RÉSULTATS{/size}"
+    $ kd_music_cue(audio.music_anxiety, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("sael", "neutre", 0.73)])
     iris "Tu peux me laisser les images de l'examen ? J'aimerais les regarder à nouveau avant de lui en parler."
@@ -106,11 +121,14 @@ label bonus_succes050:
     iris "... Oui. Au moins, il saura qu'on ne l'a pas laissé tomber."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes051:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE SIMPLE PHRASE{/size}"
+    $ kd_music_cue(audio.music_politics, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("tomas", "neutre", 0.27), ("julian", "neutre", 0.73)])
     julian "On pourrait écrire que les documents sont rendus accessibles dans un délai raisonnable. Tout le monde comprend ce que ça veut dire."
@@ -128,11 +146,14 @@ label bonus_succes051:
     julian "Je veux que tu manges aussi."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes052:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — VOTER CONTRE{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("tomas", "neutre", 0.27), ("noam", "neutre", 0.73)])
     noam "Ça t'arrive de regretter un vote avant même de connaître le résultat ?"
@@ -148,15 +169,19 @@ label bonus_succes052:
     noam "Merci de me prévenir."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes053:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — APRÈS LE SCRUTIN{/size}"
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.6)
     scene black
     "Dans une version des événements, Elen avait apporté des boissons à la table où les représentants s'étaient réunis après le vote. Elle en avait gardé une pour Tomas, qui était arrivé le dernier."
     "« Tu veux t'asseoir ? On parlait justement du texte. »"
     "Tomas avait accepté et s'était installé près de Nyra. Julian avait proposé de noter les premières questions à transmettre à Kami."
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.8)
     "Dans une autre version, la même table était restée presque vide. Elen avait posé les boissons sans parvenir à trouver un endroit où s'asseoir."
     "« Tomas, tu viens manger avec nous ? »"
     "Il lui avait répondu qu'il devait finir un document. Elle n'avait pas insisté, mais elle était revenue quelques minutes plus tard pour déposer un verre près de sa tablette."
@@ -164,4 +189,5 @@ label bonus_succes053:
     "Il avait levé les yeux pour la remercier. Elen était déjà repartie."
     "Dans les deux cas, le lendemain, les représentants devaient encore se retrouver autour de la même table."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return

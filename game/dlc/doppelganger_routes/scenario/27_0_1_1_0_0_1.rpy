@@ -50,7 +50,7 @@ label _27_0_1_1_0_0_1_REVEIL:
     think "Les autres doivent être là-bas..."
 
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("tomas", "reflexion", 0.22), ("elias", "fatigue", 0.49), ("noam", "fatigue", 0.78)])
     elias fatigue "Ah, le voilà. Je commençais à croire qu'il t'était arrivé quelque chose."
     noam fatigue "J'ai passé la nuit dans les conduits. Franchement, je le recommande vraiment pas."
@@ -216,7 +216,7 @@ label _27_0_1_1_0_0_1_REVEIL:
     kami "Chers représentants, il est quatorze heures ! Le vote va commencer. Rejoignez vos places, s'il vous plaît !"
     $ j27_secret_vote_done = True
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Tomas repart. Je reste seul. Quelque part dans la station, mon double est assis sur ma chaise, face à Iris."
     think "Et si elle trouvait qu'il la comprend mieux que moi ?"
     "Je chasse cette pensée et ouvre les copies laissées par Tomas."
@@ -262,7 +262,7 @@ label _27_0_1_1_0_0_1_APRES_VOTE:
     "Je ferme les fichiers. Je regarde plusieurs fois ma tablette, mais Iris m'a rien écrit."
     call show_custom_title("En fin d'après-midi") from _call_j27_secret_late_afternoon
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.7
+    play music audio.music_friendship_01 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Des voix approchent par le conduit. Je range la tablette juste avant que Kael, Mara et Sael n'entrent."
     $ showGroup([("kael", "sourire", 0.14), ("mara", "taquin", 0.35), ("sael", "neutre", 0.57), ("noam", "reflexion", 0.80)])
     mara sourire "Ah, t'es toujours là ? Je commençais à croire que tu t'étais encore perdu dans les conduits !"

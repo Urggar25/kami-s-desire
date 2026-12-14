@@ -1,8 +1,11 @@
 # Bonus du DLC, indépendants de la progression narrative.
 
 label bonus_succes062:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — CE QU'IL RESTE À FAIRE{/size}"
+    $ kd_music_cue(kd_ost("music_hope", "music_friendship_01"), fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "neutre", 0.27), ("noam", "neutre", 0.73)])
     noam "Tu comptes reprendre exactement la même vie quand on sera rentrés ?"
@@ -19,11 +22,14 @@ label bonus_succes062:
     julian "J'espère bien."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes063:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — AVANT LE CONCLAVE{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.5)])
     "Iris avait laissé le formulaire ouvert sur son écran pendant toute la soirée."
@@ -38,11 +44,14 @@ label bonus_succes063:
     "Le formulaire est envoyé peu avant minuit."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes064:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE MONTAGE{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("kael", "neutre", 0.17), ("elias", "neutre", 0.52), ("noam", "neutre", 0.87)])
     kael "On va commencer avec quelque chose de simple. Tu vois les différentes pièces sur l'établi ? Je voudrais que tu les ranges dans l'ordre où tu les as retirées."
@@ -61,11 +70,14 @@ label bonus_succes064:
     elias "Attends, je vais chercher un papier."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes065:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE CAFÉ DE JULIAN{/size}"
+    $ kd_music_cue(audio.music_grief_02, fadein=1.2, fadeout=0.6)
     scene black
     "Julian reste devant sa tasse jusqu'à ce que le café ait refroidi."
     julian "Je lui avais dit qu'on irait en boire un ensemble. C'est idiot, je ne me souviens même plus de la dernière fois où on a eu une conversation normale."
@@ -73,14 +85,18 @@ label bonus_succes065:
     julian "Il va falloir que je leur explique ce qui s'est passé. Je ne peux pas leur raconter seulement la partie qui m'arrange."
     "Il laisse une ligne vide avant de reprendre sa liste."
     julian "Je ne sais pas encore comment je vais m'y prendre. Mais je vais essayer."
+    play sound "audio/sfx_beep.mp3" volume 0.2
     "Un message arrive. Il regarde le nom de l'expéditeur et repose la tasse."
     "Cette fois, il répond immédiatement."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes066:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LA MAISON{/size}"
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.6)
     scene black
     "Juliette avait décidé de déplacer une petite plante du rebord de la fenêtre jusque sur la table."
     noam "Pourquoi tu la mets là ? Elle va plus avoir autant de lumière."
@@ -96,11 +112,14 @@ label bonus_succes066:
     "Elle avait accepté et s'était installée avec son assiette."
     "J'avais oublié cette histoire pendant longtemps. Ce n'est que plus tard que je me suis souvenu de la petite plante, de sa chaise et de la lumière qui entrait par la fenêtre."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes067:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN JOUR SUR KEYPER{/size}"
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.2, fadeout=0.6)
     scene black
     "Extrait d'un journal de service — Keyper-IIB."
     "La relève a été retardée ce matin. Plusieurs personnes ont attendu dans le réfectoire alors que leur secteur était encore fermé."
@@ -111,11 +130,14 @@ label bonus_succes067:
     "Un commentaire est resté lisible au bas de la page : « Prévenir les personnes concernées avant de modifier leur affectation. »"
     "Fin de l'enregistrement."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes068:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE ANCIENNE DISCUSSION{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene black
     "Nyra relit un message reçu avant son départ pour le Conclave."
     "« Tu pourrais au moins me dire ce que tu comptes faire si tu ne parviens pas à obtenir ce que tu veux. »"
@@ -124,16 +146,20 @@ label bonus_succes068:
     nyra "Quand leur accord est nécessaire, oui. Je voudrais aussi comprendre ce qu'ils attendent de cette réunion."
     "« Et si leurs intérêts sont incompatibles avec les tiens ? »"
     nyra "Alors je devrai déterminer ce que je peux accepter et ce que je ne peux pas accepter. Je n'ai pas prévu de leur demander de me faire confiance sans raison."
+    play sound "audio/sfx_beep.mp3" volume 0.18
     "Elle relit sa réponse avant de l'envoyer. Un second message arrive presque immédiatement."
     "« Fais attention à toi, quand même. »"
     nyra "... Je sais."
     "Elle ferme la conversation, puis la rouvre quelques secondes plus tard pour ajouter une réponse plus longue."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes069:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES AUTRES VIES{/size}"
+    $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Quatorze fins. Tu as vraiment pris le temps de retourner voir ce qui se passait lorsque tu changeais une décision."
     kami "J'imagine que tu as une version de cette histoire que tu préfères. Peut-être celle où tu as obtenu ce que tu voulais, peut-être celle qui t'a donné le plus de mal."
@@ -145,4 +171,5 @@ label bonus_succes069:
     kami "Relancer une partie ? Revoir une scène ? Ou simplement fermer cette tablette et aller chercher quelque chose à manger ?"
     kami "Personnellement, je vote pour une petite pause. Tu m'as donné beaucoup de travail."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return

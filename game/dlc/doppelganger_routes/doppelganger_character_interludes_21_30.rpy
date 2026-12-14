@@ -1,6 +1,8 @@
 # Exclusif au DLC « Les autres vies ».
 label KD_EXTRA_J22_TOMAS:
+    $ kd_secondary_music_begin()
     scene bg_archive at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.8)
     $ showGroup([("tomas", "reflexion", 0.35), ("noam", "fatigue", 0.65)])
     "Tomas a étalé plusieurs notes autour du terminal d'archives."
     noam reflexion "Tu as trouvé quelque chose ?"
@@ -18,10 +20,12 @@ label KD_EXTRA_J22_TOMAS:
     noam fatigue "Je vais essayer."
     tomas sourire "Bon. C'est à peu près tout ce qu'on peut se promettre, pour le moment."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_EXTRA_J24_LYSA:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.8)
     $ showGroup([("lysa", "blase", 0.35), ("noam", "neutre", 0.65)])
     "Lysa sort de sa chambre au moment où je passe. Je m'approche, mais elle s'arrête à plusieurs pas de moi."
     noam sourire "Salut. Ça fait longtemps qu'on a pas parlé tranquillement."
@@ -43,10 +47,12 @@ label KD_EXTRA_J24_LYSA:
     lysa neutre "Déjà, arrête de me demander de faire comme si rien ne s'était passé."
     "Elle passe devant moi sans me frôler."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_EXTRA_J28_ELEN:
+    $ kd_secondary_music_begin()
     scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_grief_02, fadein=1.2, fadeout=0.8)
     $ showGroup([("elen", "triste", 0.35), ("noam", "fatigue", 0.65)])
     "Elen est seule à la cafétéria. Sur une table, elle a aligné plusieurs assiettes et distribué les couverts."
     noam inquiet "Tu prépares à manger pour tout le monde ?"
@@ -54,6 +60,7 @@ label KD_EXTRA_J28_ELEN:
     "Elle compte rapidement les assiettes, puis recommence."
     noam "Elen..."
     elen reflexion "Attends, j'en ai mis trop. C'est idiot."
+    play sound "audio/sfx_creak.mp3" volume 0.12
     "Elle reprend une assiette, hésite, puis en récupère une autre."
     elen triste "Je fais ça tous les jours. J'ai encore préparé leurs places."
     "Son regard s'arrête sur deux chaises vides."
@@ -65,4 +72,5 @@ label KD_EXTRA_J28_ELEN:
     noam "On va compter ensemble."
     "Elle hoche la tête. Nous rangeons les couverts en silence."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return

@@ -2,7 +2,9 @@
 # Chaque label revient à son appelant. Les scènes ne modifient aucun état d'enquête.
 
 label KD_EXTRA_J8_JULIAN:
+    $ kd_secondary_music_begin()
     scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "sourire", 0.35), ("noam", "neutre", 0.65)])
     "Julian est seul près du comptoir. Il salue une rangée de chaises vides avec une révérence exagérée."
     julian sourire "Chers concitoyens, merci d'être venus aussi nombreux."
@@ -21,10 +23,12 @@ label KD_EXTRA_J8_JULIAN:
     noam taquin "Commence par obtenir les applaudissements de la chaise."
     julian rire "Elle est difficile, mais je sens que je progresse."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_EXTRA_J13_LYSA:
+    $ kd_secondary_music_begin()
     scene bg_observation at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("lysa", "blase", 0.35), ("noam", "fatigue", 0.65)])
     "Lysa regarde la Terre derrière la vitre. Elle se retourne lorsque j'arrive."
     lysa blase "Oh, tiens. T'as perdu Iris ou Mara ?"
@@ -43,10 +47,12 @@ label KD_EXTRA_J13_LYSA:
     noam sourire "À râler devant la Terre ?"
     lysa taquin "Exactement. C'est un travail à plein temps."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_EXTRA_J16_NYRA:
+    $ kd_secondary_music_begin()
     scene bg_stockage at adaptive_fullscreen
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("nyra", "reflexion", 0.35), ("noam", "fatigue", 0.65)])
     "Nyra est penchée sur le terminal. Elle me fait signe de venir regarder."
     nyra raison "Regarde la colonne de droite. J'ai repris les registres de la livraison d'avant-hier : on est censés avoir de quoi tenir toute la semaine. Sauf que les quantités baissent beaucoup plus vite que prévu."
@@ -69,10 +75,12 @@ label KD_EXTRA_J16_NYRA:
     nyra reflexion "D'accord. Ça peut expliquer une partie des écarts. Je vais le noter. Si tu apprends qui te l'a apporté, préviens-moi."
     noam "Ouais."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_EXTRA_J19_JULIAN:
+    $ kd_secondary_music_begin()
     scene bg_repos at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "rire", 0.35), ("noam", "neutre", 0.65)])
     $ kd_direct.begin("comedy", auto=False)
     $ kd_direct.two_shot("julian", "noam", duration=.32)
@@ -102,19 +110,23 @@ label KD_EXTRA_J19_JULIAN:
     noam desaccord "Arrête."
     julian inquiet "Noam, je plaisantais. Je fais ça avec tout le monde."
     noam fatigue "Je sais. C'est juste... arrête."
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     "Julian retire lentement sa cape ridicule."
     julian neutre "D'accord. Désolé."
     $ kd_direct.end()
     $ cam_reset(t=0.0)
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_EXTRA_J20_ELEN:
+    $ kd_secondary_music_begin()
     scene bg_infirmerie at adaptive_fullscreen with dissolve
     # Noam est attaché au lit : point de vue subjectif.
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.7)
     $ showGroup([("elen", "inquiet", 0.55)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.shot("medium", "elen", hold=0)
+    play sound "audio/sfx_door.mp3" volume 0.22
     "La porte s'ouvre de nouveau. Elen entre avec deux gobelets, puis aperçoit les attaches à mes poignets."
     elen inquiet "Je... Je voulais apporter quelque chose à boire. Je savais pas qu'ils t'avaient laissé comme ça."
     noam fatigue "Pose ça là. Merci."
@@ -141,5 +153,5 @@ label KD_EXTRA_J20_ELEN:
     $ kd_direct.end()
     $ cam_reset(t=0.0)
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-

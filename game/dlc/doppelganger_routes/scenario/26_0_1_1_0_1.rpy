@@ -28,7 +28,7 @@ label _26_0_1_1_0_1_REVEIL:
     $ j26_alt_nyra = False
     $ j26_alt_boycott = False
     scene black
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     $ blink()
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Ma tablette s'allume sur un message de Tomas, envoyé hier soir. « Merci pour tout à l'heure. On se voit demain. »"
@@ -44,7 +44,7 @@ label _26_0_1_1_0_1_REVEIL:
 label _26_0_1_1_0_1_CAFETERIA:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j26_alt_door_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_daily_01 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("julian", "neutre", 0.080), ("iris", "fatigue", 0.220), ("mara", "taquin", 0.360), ("elen", "fatigue", 0.500), ("lysa", "blase", 0.640), ("noam", "neutre", 0.780), ("nyra", "neutre", 0.920)])
     "Julian tapote la table avec sa cuillère. Mara a déjà piqué une tartine dans l'assiette d'Iris."
     julian reflexion "Vous avez lu le texte de demain ?"
@@ -82,7 +82,7 @@ label _26_0_1_1_0_1_CAFETERIA:
 
 label _26_0_1_1_0_1_PORTE:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_anxiety fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("elen", "inquiet", 0.25), ("lysa", "neutre", 0.49), ("noam", "neutre", 0.73)])
     "Elen s'arrête devant sa porte. Elle frappe deux petits coups, puis attend en souriant encore."
     elen neutre "Tomas ? Allez, debout. C'est moi."
@@ -108,7 +108,7 @@ label _26_0_1_1_0_1_PORTE:
 
 label _26_0_1_1_0_1_DECOUVERTE:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.7
+    stop music fadeout 0.15
     "Elias arrive avec Kael et sa boîte à outils. Sael les suit d'un pas pressé. Elle comprend à nos têtes que quelque chose ne va pas."
     $ showGroup([("kael", "reflexion", 0.070), ("elias", "fatigue", 0.242), ("elen", "inquiet", 0.414), ("sael", "inquiet", 0.586), ("noam", "inquiet", 0.758), ("lysa", "inquiet", 0.930)])
     kael reflexion "Il a mis le verrou intérieur ?"
@@ -208,7 +208,7 @@ label _26_0_1_1_0_1_DECOUVERTE:
 
 label _26_0_1_1_0_1_APRES_CHOC:
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_grief_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     "Lysa a installé Elen sur une banquette. Elias est resté près de la porte, les yeux fixés sur son outil."
     $ showGroup([("elen", "triste", 0.20), ("lysa", "inquiet", 0.44), ("noam", "fatigue", 0.69)])
     elen triste "J'ai laissé toutes mes affaires là-dedans. Même mes vieilles chaussettes..."
@@ -451,7 +451,7 @@ init 10 python:
 label _26_0_1_1_0_1_INSPECTION_INTRO:
     $ current_period = "Après-midi"
     scene j26_elen_vide at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.7
+    play music audio.music_mystery_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Sael me laisse revenir dans la chambre. Le lit est vide. Ça ne devrait pas me surprendre, et pourtant je m'arrête net."
     $ showGroup([("sael", "fatigue", 0.27), ("noam", "inquiet", 0.69)])
     sael raison "Tu peux regarder, mais on ne touche à rien sans me prévenir."
@@ -513,7 +513,7 @@ label _26_0_1_1_0_1_DECOUVERTE_FLACON:
 
 label _26_0_1_1_0_1_ENQUETE:
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.7
+    play music audio.music_grief_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Je retrouve Lysa dans la salle commune. Elle tient une tasse de café qu'elle n'a pas touchée. Nyra est en face, la tablette posée sur ses genoux."
     $ showGroup([("nyra", "neutre", 0.22), ("lysa", "inquiet", 0.46), ("noam", "fatigue", 0.71)])
     lysa fatigue "Elen dort enfin. Si quelqu'un la réveille pour lui poser des questions, je lui casse les jambes."
@@ -579,7 +579,7 @@ label _26_0_1_1_0_1_PA_ROOM:
 
 label _26_0_1_1_0_1_PA_FLACON:
     scene j26_elen_flacon at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_mystery_02 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("sael", "fatigue", 0.34), ("noam", "neutre", 0.68)])
     noam reflexion "Tu ne l'as toujours pas emporté ?"
     sael raison "Je voulais le photographier de près avant. Ne le touche pas."
@@ -600,7 +600,7 @@ label _26_0_1_1_0_1_PA_FLACON:
 
 label _26_0_1_1_0_1_PA_GRILLE:
     scene j26_elen_vide at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_mystery_02 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("lysa", "neutre", 0.35), ("noam", "reflexion", 0.69)])
     noam reflexion "Tu vois la tôle, là-haut ?"
     lysa raison "Ouais. C'est Elias qui avait mis ces protections, non ?"
@@ -623,7 +623,7 @@ label _26_0_1_1_0_1_PA_GRILLE:
 label _26_0_1_1_0_1_PA_IRIS:
     # Identifiant de label historique conservé pour les sauvegardes.
     scene infirmerie2 at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.7
+    play music audio.music_grief_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Le lit de Tomas est dissimulé derrière un rideau. Sael est penchée sur ses notes."
     $ showGroup([("sael", "fatigue", 0.34), ("noam", "inquiet", 0.68)])
     sael fatigue "Si tu viens chercher une cause de décès, je n'en ai pas encore."
@@ -643,7 +643,7 @@ label _26_0_1_1_0_1_PA_IRIS:
 
 label _26_0_1_1_0_1_PA_ELEN:
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Elen est recroquevillée sous une couverture. Lysa lève les yeux vers moi avec une expression qui me fait comprendre que je ferais mieux d'avoir une très bonne raison d'être là."
     $ showGroup([("elen", "triste", 0.23), ("lysa", "inquiet", 0.46), ("noam", "fatigue", 0.71)])
     noam neutre "Elen... Tu préfères que je revienne ?"
@@ -691,7 +691,7 @@ label _26_0_1_1_0_1_PA_ELEN:
 
 label _26_0_1_1_0_1_PA_SAEL:
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.7
+    play music audio.music_suspicion fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("sael", "neutre", 0.35), ("noam", "neutre", 0.69)])
     sael reflexion "Tu viens pour Tomas ?"
     noam fatigue "Ouais. Tu te rappelles où t'étais hier soir ?"
@@ -714,7 +714,7 @@ label _26_0_1_1_0_1_PA_SAEL:
 
 label _26_0_1_1_0_1_PA_JULIAN:
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.7
+    play music audio.music_suspicion fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Julian tourne sa cuillère dans un café froid. Quand je m'assois en face de lui, il arrête aussitôt."
     $ showGroup([("julian", "agace", 0.35), ("noam", "neutre", 0.70)])
     julian agace "Vas-y. Pose ta question."
@@ -752,7 +752,7 @@ label _26_0_1_1_0_1_PA_JULIAN:
 
 label _26_0_1_1_0_1_PA_NYRA:
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.7
+    play music audio.music_suspicion fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("nyra", "neutre", 0.36), ("noam", "neutre", 0.70)])
     nyra reflexion "Assieds-toi, Noam. Je viens de me faire du café, il en reste."
     noam fatigue "Je voulais te demander..."
@@ -776,7 +776,7 @@ label _26_0_1_1_0_1_PA_NYRA:
 
 label _26_0_1_1_0_1_PA_KAEL:
     scene bg_maintenance at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.7
+    play music audio.music_mystery_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("kael", "calme", 0.21), ("elias", "fatigue", 0.45), ("noam", "neutre", 0.70)])
     "Elias a gardé l'outil dont il s'est servi ce matin sur l'établi. Il le fait tourner entre ses doigts sans s'en rendre compte."
     noam raison "La porte d'Elen... elle était vraiment verrouillée de l'intérieur ?"
@@ -801,7 +801,7 @@ label _26_0_1_1_0_1_PA_KAEL:
 
 label _26_0_1_1_0_1_PA_RYN:
     scene bg_gymnase at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.7
+    play music audio.music_suspicion fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Ryn frappe dans un sac sans y mettre de force. Quand il me voit, il donne un dernier coup plus violent et se retourne."
     $ showGroup([("ryn", "agace", 0.35), ("noam", "neutre", 0.69)])
     ryn agace "Quoi ?"
@@ -828,7 +828,7 @@ label _26_0_1_1_0_1_PA_RYN:
 
 label _26_0_1_1_0_1_PA_NOTES:
     scene bg_archive at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.7
+    play music audio.music_mystery_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Je retrouve le terminal que Tomas utilisait. Il a laissé une page de chiffres à moitié ouverte, comme s'il comptait revenir dessus après le dîner."
     noam reflexion "Keyper-IIB..."
     "Des quotas, des effectifs, des codes que je n'arrive toujours pas à comprendre. Hier, Tomas aurait déjà commencé à m'expliquer pourquoi une colonne ne collait pas."
@@ -839,7 +839,7 @@ label _26_0_1_1_0_1_PA_NOTES:
 
 label _26_0_1_1_0_1_PA_CONSOLE:
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.7
+    play music audio.music_mystery_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "La salle d'observation est vide. Je retrouve la console où Tomas m'avait montré la carte de Keyper et, pendant une seconde, je m'attends à le voir arriver derrière moi."
     "Les derniers réglages datent de sa visite. Rien ne saute aux yeux."
     "Je repense au petit truc métallique qu'il tenait hier. Je l'avais vu le reposer en me parlant, mais j'ai passé la suite de la conversation à regarder la carte."
@@ -857,7 +857,7 @@ label _26_0_1_1_0_1_BILAN:
     $ exploration_libre_allowed_rooms = None
     $ current_period = "Soir"
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Quand je reviens dans la salle commune, Lysa est toujours devant son café de ce matin. J'ai parlé à plein de gens, et tout ce que j'ai envie de faire, c'est m'asseoir."
     $ showGroup([("lysa", "fatigue", 0.21), ("nyra", "neutre", 0.46), ("noam", "fatigue", 0.70)])
     lysa reflexion "T'as trouvé quelque chose ?"
@@ -917,7 +917,7 @@ label _26_0_1_1_0_1_REUNION:
 
     # Ancienne réunion conservée pour la compatibilité des sauvegardes.
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.7
+    play music audio.music_grief_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "La place de Tomas est vide. J'ai beau le savoir, je regarde quand même sa chaise avant de m'asseoir."
     $ showGroup([("julian", "fatigue", 0.080), ("elen", "triste", 0.185), ("noam", "fatigue", 0.290), ("iris", "fatigue", 0.395), ("ryn", "agace", 0.500), ("sael", "neutre", 0.605), ("nyra", "neutre", 0.710), ("lysa", "neutre", 0.815), ("mara", "fatigue", 0.920)])
     julian reflexion "On est tous là ?"
@@ -974,7 +974,7 @@ label _26_0_1_1_0_1_REUNION:
     stop music fadeout 0.5
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     kami "Oh ! Un boycott collectif ? Vous êtes adorables !"
     scene bg_diffusion_triste at adaptive_fullscreen with dissolve
     kami "Moi qui avais préparé un beau débat sur le droit d'exprimer son opinion..."
@@ -998,7 +998,7 @@ label _26_0_1_1_0_1_REUNION:
 label _26_0_1_1_0_1_NUIT:
     $ current_period = "Nuit"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_anxiety fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "J'ai enfin fermé ma porte. Je pose la tablette sur mon lit sans même prendre le temps d'enlever mes chaussures."
     "Dans le couloir, quelqu'un passe en parlant à voix basse. J'entends une porte se refermer. Tout est normal. Et c'est ça qui me donne envie de hurler."
     "Hier, Tomas était là. Il aurait pu venir me demander si je savais comment trier ses dossiers ou s'il avait droit à une deuxième portion de café."

@@ -3,8 +3,11 @@
 # Aucune variable de route n'est altérée ; les dialogues peuvent être rejoués.
 
 label bonus_succes001:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE DRÔLE DE SENSATION{/size}"
+    $ kd_music_cue(audio.music_anxiety, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
 
     "Je suis toujours devant cette fichue porte, les doigts posés sur mon cou. J'ai beau inspirer profondément, la brûlure que je viens de ressentir refuse de disparaître complètement."
@@ -58,11 +61,14 @@ label bonus_succes001:
 
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes005:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES PREMIÈRES IMPRESSIONS{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     "Une conversation qui aurait très bien pu avoir lieu pendant notre première attente dans la salle du Conclave."
     $ showGroup([("ryn", "neutre", -0.08), ("iris", "neutre", 0.17), ("noam", "neutre", 0.43), ("mara", "taquin", 0.73), ("elen", "neutre", 1.06)])
@@ -92,11 +98,14 @@ label bonus_succes005:
     "Le pire, c'est que pendant quelques secondes, je crois presque qu'elle a raison."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes006:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — VISITE GUIDÉE, OU PRESQUE{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     "Je repense à ce qu'Elias et Kael auraient pu me dire si j'avais demandé une visite commentée."
     $ showGroup([("elias", "neutre", 0.17), ("noam", "neutre", 0.52), ("kael", "neutre", 0.87)])
@@ -125,11 +134,14 @@ label bonus_succes006:
     noam neutre "Je sens que ces trente jours vont être interminables."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes007:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE BONNE QUESTION{/size}"
+    $ kd_music_cue(audio.music_politics, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     "Je m'imagine soumettre une dernière fois mon dossier d'arguments à Tomas et Nyra, loin du vacarme des débats."
     $ showGroup([("tomas", "reflechit", 0.16), ("noam", "neutre", 0.52), ("nyra", "neutre", 0.87)])
@@ -156,11 +168,14 @@ label bonus_succes007:
     nyra sourire "Alors tu as peut-être appris quelque chose."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes008:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE CHRONOMÈTRE{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     "Cette course dans les couloirs me revient en mémoire, surtout le moment où Nyra a enfin décidé de ralentir."
     $ showGroup([("nyra", "neutre", 0.17), ("noam", "neutre", 0.52), ("tomas", "neutre", 0.87)])
@@ -191,11 +206,14 @@ label bonus_succes008:
     noam neutre "Alors je ne viens pas."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes009:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — PEU ATTENTIF{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "blase", 0.50)])
     camera master at day1_wake_close
@@ -204,4 +222,5 @@ label bonus_succes009:
     camera master
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return

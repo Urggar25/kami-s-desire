@@ -114,7 +114,7 @@ label decouverte_salle_archive:
 
     $ decouverte_salle_archive = True
 
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.8)
     think "Des archives, ça devrait au moins nous permettre de comprendre un peu mieux où on a atterri. Enfin, si Kami a prévu de nous laisser lire quelque chose."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("archive", "bg_archive") from _call_MAYBE_PLAY_SCRIPTED_DOOR_325

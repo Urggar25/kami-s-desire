@@ -9,7 +9,7 @@ label _5_1_REVEIL_CHAMBRE:
     $ kd_polish_reset()
 
     scene bg_cg012 at adaptive_fullscreen, kd_sensory_focus(7.0, 2.3), kd_cg_frame(.5,.5,1.04,1.0,2.3) with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
     $ current_day = 5
     $ noam_has_juliette_drawing = True
     $ current_period = "Matin"
@@ -75,7 +75,7 @@ label _5_1_REVEIL_CHAMBRE:
 
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Bonjour, mes petits diablotins ! Alors, comment vous sentez-vous ce matin ?"
     kami "Quelques maux de crâne ? Des souvenirs un peu gênants qui commencent à revenir ?"
@@ -129,7 +129,7 @@ label _5_1_REVEIL_CHAMBRE:
 
     scene bg_chambre at adaptive_fullscreen with dissolve
     hide screen kami_broadcast_ui
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    play music audio.music_anxiety fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([("noam", "fatigue", 0.50)])
 
@@ -167,7 +167,7 @@ label _5_1_REVEIL_CHAMBRE:
 label _5_1_KAEL_NYRA:
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.0
+    play music audio.music_sadness fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Kael est assis contre le mur, les yeux fixés sur sa tablette. Nyra reste debout près de lui."
 
@@ -360,7 +360,7 @@ label _5_1_CAFETERIA_MATIN_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_248
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_02 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "fatigue"),
@@ -587,7 +587,7 @@ label _5_1_INFIRMERIE_KAEL:
     $ current_period = "Après-midi"
 
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    play music audio.music_anxiety fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("elias", "panique", 0.70),
@@ -626,7 +626,7 @@ label _5_1_INFIRMERIE_KAEL:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "bg_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_251
     scene bg_infirmerie at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("kael", "triste"),
@@ -892,7 +892,7 @@ label _5_1_INFIRMERIE_KAEL:
     $ kd_direct.end()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_infirmerie", "couloir_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_252
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_friendship_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([("mara", "stress", 0.35), ("noam", "neutre", 0.65), ("elias", "fatigue", 0.15)])
 

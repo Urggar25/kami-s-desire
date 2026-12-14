@@ -18,7 +18,7 @@ label _7_1_0_DECLARER_PLACEHOLDER:
     $ cafeteria_food_level = "high"
 
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     $ cafeteria_food_level = "high"
 
     $ showGroup([
@@ -79,7 +79,7 @@ label _7_1_0_DECLARER_PLACEHOLDER:
 label _7_1_0_1_KAMI_SAS:
 
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Bonjour, Noam. Moi aussi, je suis ravie de te voir."
 
@@ -264,7 +264,7 @@ label _7_1_0_1_KAMI_SAS:
 label _7_1_0_1_TRANSPORT_INFIRMERIE:
 
     scene sas1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("nyra", "inquiet"),
@@ -430,7 +430,7 @@ label _7_1_0_1_INFIRMERIE_MATIN:
 label _7_1_0_1_ANNONCE_INVITEE:
 
     scene bg_cafeteria at adaptive_fullscreen with fade
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "mefiant"),
@@ -473,7 +473,7 @@ label _7_1_0_1_ANNONCE_INVITEE:
     stop music fadeout 0.5
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Maintenant que tout le monde connaît la nouvelle, permettez-moi de vous présenter officiellement votre invitée indésirable !"
 
@@ -561,7 +561,7 @@ label _7_1_0_1_ANNONCE_INVITEE:
     stop music fadeout 0.8
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "mefiant"),
@@ -613,7 +613,7 @@ label _7_1_0_1_APRES_MIDI:
     $ current_period = "Après-midi"
 
     scene bg_dortoir at adaptive_fullscreen with fade
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "L'après-midi commence sans nouvelle de l'infirmerie."
     think "Sael nous a demandé de ne pas venir toutes les cinq minutes. Pour une fois, la meilleure manière d'aider consiste à la laisser travailler."
@@ -628,7 +628,7 @@ label _7_1_0_1_APRES_TEMPS_LIBRE:
     $ current_period = "Fin d'après-midi"
 
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Mon temps libre terminé, je retourne vers l'infirmerie."
     think "Cette fois, personne ne m'arrête devant la porte."
@@ -647,7 +647,7 @@ label _7_1_0_1_INFIRMERIE_APRES_MIDI_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "infirmerie2") from _call_MAYBE_PLAY_SCRIPTED_DOOR_J7101_02
     scene infirmerie2 at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("sael", "fatigue"),
@@ -742,7 +742,7 @@ label _7_1_0_1_ANNONCE_VOTE:
     $ current_period = "Soir"
 
     scene bg_conclave at adaptive_fullscreen with fade
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_7_1_0_1
 
     $ showGroup([
@@ -806,7 +806,7 @@ label _7_1_0_1_ANNONCE_VOTE:
     stop music fadeout 0.8
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "mefiant"),
@@ -851,7 +851,7 @@ label _7_1_0_1_SOIR:
     $ current_period = "Nuit"
 
     scene bg_dortoir at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Je retourne vers ma chambre. La porte de l'infirmerie reste fermée, mais sa lumière est encore allumée."
     think "La jeune femme n'a toujours pas ouvert les yeux. Pourtant, elle a déjà obtenu une semaine de sursis et changé le prochain débat."

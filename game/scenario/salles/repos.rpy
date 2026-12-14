@@ -169,7 +169,7 @@ label decouverte_salle_repos:
 
     $ decouverte_salle_repos = True
 
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.8)
     think "J'entends quelqu'un célébrer une victoire derrière la porte de la salle de repos. Visiblement, certains ont trouvé comment s'occuper."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_346

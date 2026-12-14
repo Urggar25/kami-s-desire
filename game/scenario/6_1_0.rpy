@@ -32,7 +32,7 @@ label _6_1_0_REVEIL_CHAMBRE:
     $ cafeteria_food_level = "low"
 
     scene black
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     pause 0.6
 
@@ -68,7 +68,7 @@ label _6_1_0_CAFETERIA:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_J6_02
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     call play_stat_dialogue("d6_1_0") from _call_stat_dialogue_d6_1_0
 
@@ -220,7 +220,7 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "repos1") from _call_MAYBE_PLAY_SCRIPTED_DOOR_24
     scene repos1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_friendship_01 fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("elias", "neutre"),
@@ -355,7 +355,7 @@ label _6_1_0_SALLE_REPOS_ARRIVEE:
 label _6_1_0_RYN_SAEL:
 
     scene bg_dortoir at adaptive_fullscreen, j610_tension_push with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music kd_ost("music_anger", "music_suspicion") fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("ryn", "colere"),
@@ -505,7 +505,7 @@ label _6_1_0_RYN_SAEL:
 
     $ kd_set_sensory("pain")
     stop sound fadeout 0.8
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    play music audio.music_anxiety fadein 1.2 fadeout 0.7 volume 1.0 if_changed
 
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.fixed_close("noam", duration=.25)
@@ -603,7 +603,7 @@ label _6_1_0_DEBAT:
     $ current_period = "Soir"
 
     scene bg_conclave at adaptive_fullscreen, j610_vote_breathe with fade
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_6_1_0
 
     $ showGroup([
@@ -722,7 +722,7 @@ label _6_1_0_DEBAT:
 
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Quoi ?! C'est tout ?!"
 
@@ -745,7 +745,7 @@ label _6_1_0_DEBAT:
     stop music fadeout 1.0
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    stop music fadeout 0.4
 
     think "Mon terminal s'allume. Le résultat est déjà décidé, mais mon vote m'appartient encore."
 
@@ -796,7 +796,7 @@ label _6_1_0_DEBAT:
     play sound sfx_announce
     pause 1.0
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     if j6_noam_vote == "against":
         kami "Résultat définitif : huit voix pour, deux abstentions et deux voix contre."
@@ -829,7 +829,7 @@ label _6_1_0_DEBAT:
 label _6_1_0_FIN:
 
     scene bg_dortoir at adaptive_fullscreen, kd_sensory_pain with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     think "Je retourne vers ma chambre. Ma lèvre me brûle et ma mâchoire lance à chacun de mes pas."
     think "Les marchandises pourront franchir les frontières. Les personnes, non."

@@ -245,6 +245,8 @@ init python:
 
 label START_FREE_TIME(next_label=None, start_corridor="dortoir"):
 
+    $ kd_secondary_music_begin()
+
     $ free_time_active = True
     $ free_time_next_label = next_label
     $ conclave_lock = False
@@ -255,6 +257,8 @@ label START_FREE_TIME(next_label=None, start_corridor="dortoir"):
     jump START_FREE_TIME_MAP
 
 label START_FREE_TIME_MAP:
+
+    $ kd_exploration_music()
 
     call CORRIDOR_NAVIGATION(corridor_current) from _call_CORRIDOR_NAVIGATION
 
@@ -291,6 +295,8 @@ label START_FREE_TIME_MAP:
 
 label FREE_TIME_END:
 
+    $ kd_secondary_music_end()
+
     $ free_time_active = False
 
     $ next_label = free_time_next_label
@@ -307,6 +313,8 @@ label FREE_TIME_END:
 # -----------------------------------------------------------------------
 
 label START_EXPLORATION_LIBRE(next_label=None, required_visits=0, allowed_rooms=None, title="Exploration libre", destination_room=None):
+
+    $ kd_secondary_music_begin()
 
     $ sync_character_links_from_persistent()
     $ free_time_active = False
@@ -331,6 +339,8 @@ label START_EXPLORATION_LIBRE(next_label=None, required_visits=0, allowed_rooms=
     jump START_EXPLORATION_LIBRE_MAP
 
 label START_EXPLORATION_LIBRE_MAP:
+
+    $ kd_exploration_music()
 
     call CORRIDOR_NAVIGATION(corridor_current) from _call_CORRIDOR_NAVIGATION_1
     $ exploration_libre_last_room = _return
@@ -378,6 +388,8 @@ label START_EXPLORATION_LIBRE_MAP:
 
 label EXPLORATION_LIBRE_END:
 
+    $ kd_secondary_music_end()
+
     $ exploration_libre_active = False
     $ next_label = exploration_libre_next_label
     $ exploration_libre_next_label = None
@@ -394,6 +406,7 @@ label EXPLORATION_LIBRE_END:
 label REPLAY_CHARACTER_LINK(character_id, memory_index):
 
     $ _replay_label = character_link_memory_label(character_id, memory_index)
+    $ kd_secondary_music_begin()
     $ link_replay_mode = True
     $ _replay_previous_free_time = free_time_active
     $ _replay_previous_exploration = exploration_libre_active
@@ -402,6 +415,7 @@ label REPLAY_CHARACTER_LINK(character_id, memory_index):
 
     call expression _replay_label from _call_expression_1
 
+    $ kd_secondary_music_end()
     $ link_replay_mode = False
     $ free_time_active = _replay_previous_free_time
     $ exploration_libre_active = _replay_previous_exploration
@@ -442,6 +456,7 @@ label REPLAY_FREE_TIME_SCENE(scene_id):
     if _replay_scene is None or not free_time_scene_unlocked(scene_id):
         return
 
+    $ kd_secondary_music_begin()
     $ link_replay_mode = True
     $ _replay_previous_free_time = free_time_active
     $ _replay_previous_exploration = exploration_libre_active
@@ -451,6 +466,7 @@ label REPLAY_FREE_TIME_SCENE(scene_id):
 
     call expression _replay_label from _call_replay_free_time_scene
 
+    $ kd_secondary_music_end()
     $ link_replay_mode = False
     $ free_time_active = _replay_previous_free_time
     $ exploration_libre_active = _replay_previous_exploration

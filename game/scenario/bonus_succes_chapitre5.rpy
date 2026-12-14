@@ -1,8 +1,11 @@
 # Scènes bonus indépendantes, sans modification de route.
 
 label bonus_succes030:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE DESSIN DE JULIETTE{/size}"
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.6)
     scene black
     "Le papier était déjà couvert de traits quand Juliette me l'avait tendu."
     "« Regarde bien. J'ai changé quelque chose depuis tout à l'heure. »"
@@ -15,6 +18,7 @@ label bonus_succes030:
     noam "Tu lui as mis deux chaussettes différentes !"
     "« Voilà ! Tu vois que t'es pas nul. »"
     noam "Merci, c'est très gentil."
+    play sound "audio/sfx_paper.mp3" volume 0.2
     "Elle avait repris son crayon et commencé à ajouter quelque chose au bord de la feuille."
     noam "Tu comptes me faire recommencer ?"
     "« Oui, mais attends que j'aie fini. »"
@@ -22,11 +26,14 @@ label bonus_succes030:
     "Je m'étais retourné vers la fenêtre. Elle avait continué à dessiner en fredonnant."
     "« Maintenant tu peux ! »"
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes031:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES PETITES HISTOIRES{/size}"
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "neutre", 0.27), ("noam", "neutre", 0.73)])
     noam "Comment tu savais que Mara s'était disputée avec Ryn ?"
@@ -47,11 +54,14 @@ label bonus_succes031:
     lysa "Non. Mais j'ai passé un bon moment avec elle. Ça compte aussi."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes032:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE ARCHIVE ORDINAIRE{/size}"
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("kael", "neutre", 0.27), ("elias", "neutre", 0.73)])
     kael "Tu vois ce curseur ? Il permet de choisir le moment que tu veux regarder."
@@ -72,11 +82,14 @@ label bonus_succes032:
     elias "Oui, mais maintenant je veux savoir."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes033:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — REVIENS EN ARRIÈRE{/size}"
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elias", "neutre", 0.27), ("kael", "neutre", 0.73)])
     elias "Stop ! Là. Remets deux secondes en arrière."
@@ -99,12 +112,16 @@ label bonus_succes033:
     kael "Parce que tu m'as répondu que c'était la mode."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes034:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LA PHOTOGRAPHIE{/size}"
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.6)
     scene black
+    play sound "audio/sfx_paper.mp3" volume 0.22
     "Kael pose la photographie à plat sur son bureau, puis la rapproche de la lampe."
     kael "Bon. Je l'avais prise avant de partir, ça, j'en suis certain."
     "Il ouvre sa tablette et cherche parmi les anciennes images."
@@ -120,11 +137,14 @@ label bonus_succes034:
     "Il range la photographie, éteint la lampe, puis revient sur ses pas."
     "Cette fois, il laisse la photographie sur le bureau."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes035:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — CE DONT ON SE SOUVIENT{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("nyra", "neutre", 0.27), ("kael", "neutre", 0.73)])
     kael "Tu te rappelles du premier jour où on a travaillé ensemble ?"
@@ -147,11 +167,14 @@ label bonus_succes035:
     nyra "... On vérifiera."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes036:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN EMPLOI DU TEMPS{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "neutre", 0.17), ("elen", "neutre", 0.52), ("tomas", "neutre", 0.87)])
     julian "Aujourd'hui, je compte travailler tranquillement jusqu'à midi. Je vous le précise parce que j'aimerais éviter d'être interrompu."
@@ -173,11 +196,14 @@ label bonus_succes036:
     julian "Non."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes037:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — IL A CHANGÉ{/size}"
+    $ kd_music_cue(audio.music_suspicion, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elen", "neutre", 0.17), ("lysa", "neutre", 0.52), ("mara", "neutre", 0.87)])
     elen "Vous avez vu Noam ce matin ? Il m'a répondu, mais j'ai pas vraiment l'impression qu'il m'écoutait."
@@ -198,4 +224,5 @@ label bonus_succes037:
     mara "Merci, Elen. Passe-moi la fourchette."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return

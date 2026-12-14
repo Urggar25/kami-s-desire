@@ -2,8 +2,10 @@
 # Dialogues courts, sans indice indispensable et sans effet sur l'intrigue.
 
 label KD_ROUTE_J17_LYSA:
+    $ kd_secondary_music_begin()
     $ j17_lysa_seen = True
     scene couloir_dortoir at adaptive_fullscreen
+    $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.7)
     $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("lysa", "noam", duration=.32)
@@ -21,13 +23,16 @@ label KD_ROUTE_J17_LYSA:
     noam "Merci."
     $ kd_direct.end()
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
 
 default j18_julian_seen = False
 
 label KD_ROUTE_J18_JULIAN:
+    $ kd_secondary_music_begin()
     $ j18_julian_seen = True
     scene couloir_cafeteria at adaptive_fullscreen
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "neutre", 0.35), ("noam", "fatigue", 0.65)])
     $ kd_direct.begin("debate", auto=False)
     $ kd_direct.two_shot("julian", "noam", duration=.32)
@@ -46,11 +51,13 @@ label KD_ROUTE_J18_JULIAN:
     julian "Très bien. Mais réfléchis à ce que je viens de te dire."
     $ kd_direct.end()
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J19_ELEN:
+    $ kd_secondary_music_begin()
     $ j19_elen_seen = True
     scene couloir_cafeteria at adaptive_fullscreen
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])
 
     elen "Noam, t'as une minute ? J'ai l'impression que Mara t'en veut vraiment."
@@ -61,5 +68,5 @@ label KD_ROUTE_J19_ELEN:
     noam "Merci, Elen."
 
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-

@@ -336,7 +336,7 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     $ j29a_nyra_detained = False
     $ current_period = "Après-midi"
     scene bg_maintenance at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.6
+    play music audio.music_mystery_02 fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("kael", "reflexion", 0.20), ("lysa", "inquiet", 0.48), ("noam", "fatigue", 0.78)])
     kael raison "J'ai regardé la photo de la grille. On peut inspecter le réseau depuis la maintenance."
     lysa reflexion "Et si quelqu'un a fait quelque chose dans le conduit, on pourra le voir ?"
@@ -406,7 +406,7 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     $ hideGroup()
     $ current_period = "Soir"
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.7
+    play music kd_ost("music_refutation", "music_politics") fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_3
     $ showGroup([("julian", "fatigue", 0.07), ("elen", "triste", 0.155), ("iris", "fatigue", 0.24), ("noam", "inquiet", 0.325), ("ryn", "agace", 0.41), ("sael", "neutre", 0.495), ("nyra", "neutre", 0.58), ("kael", "calme", 0.665), ("lysa", "neutre", 0.75), ("elias", "fatigue", 0.835), ("mara", "fatigue", 0.92)])
     julian determine "On va rester ici jusqu'à ce qu'on ait pris une décision. Je veux pas qu'on retrouve quelqu'un d'autre demain matin."
@@ -980,7 +980,7 @@ label _27_0_1_1_0_1_TOMAS_NEW:
     $ current_period = "Matin"
     $ roadmap_set_current("day_tomas_nyra_27" if kd_tomas_verdict == "nyra" else "day_27_0_1_1_0_1")
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ blink()
     "Je me réveille avant l'annonce. J'ai laissé ma tablette allumée sur le lit et le dossier de Tomas est encore ouvert. Je le ferme, puis je vais me laver."
     "À mon retour, le rappel du vote s'affiche. Je me demande si quelqu'un a vraiment envie de participer aujourd'hui."
@@ -1029,7 +1029,7 @@ label _27_0_1_1_0_1_TOMAS_NEW:
         $ hideGroup()
         $ current_period = "Après-midi"
         scene bg_repos at adaptive_fullscreen with dissolve
-        play music "music/bgm_calm_not_peace.mp3" fadein 0.6
+        play music audio.music_friendship_02 fadein 0.6 fadeout 0.7 volume 1.0 if_changed
         $ showGroup([("lysa", "neutre", 0.24), ("iris", "fatigue", 0.50), ("noam", "inquiet", 0.76)])
         iris raison "Si vous voulez vous relayer, faites des tours de deux heures. Kael est incapable de se reposer si on lui dit qu'il manque quelqu'un."
         lysa blase "Et Julian va arriver avec un tableau de vingt colonnes. Je le connais."
@@ -1145,7 +1145,7 @@ label _27_0_1_1_0_1_TOMAS_NEW:
         $ hideGroup()
         $ current_period = "Soir"
         scene bg_observation at adaptive_fullscreen with dissolve
-        play music "music/bgm_calm_not_peace.mp3" fadein 0.6
+        play music audio.music_suspicion fadein 0.6 fadeout 0.7 volume 1.0 if_changed
         $ showGroup([("nyra", "neutre", 0.35), ("noam", "fatigue", 0.68)])
         nyra reflexion "Tu veux boire quelque chose ? J'ai pris deux bouteilles, j'en ai ouvert qu'une."
         noam neutre "Ouais. Merci."
@@ -1186,7 +1186,7 @@ label _28_0_1_1_0_1_TOMAS_NEW:
     $ roadmap_set_current("day_tomas_nyra_28" if kd_tomas_verdict == "nyra" else "day_28_0_1_1_0_1")
     hide screen kd_tomas_alarm_overlay
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.6
+    play music audio.music_mystery_02 fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     if kd_tomas_verdict == "nyra":
         $ showGroup([("kael", "reflexion", 0.22), ("elias", "fatigue", 0.47), ("noam", "neutre", 0.76)])
         kael raison "Elias, tu m'envoies les derniers relevés quand t'as fini ?"
@@ -1264,7 +1264,7 @@ label _28_0_1_1_0_1_TOMAS_NEW:
         $ hideGroup()
         $ current_period = "Soir"
         scene bg_conclave at adaptive_fullscreen with dissolve
-        play music "music/bgm_tense_meeting.mp3" fadein 0.6
+        play music audio.music_politics fadein 0.6 fadeout 0.7 volume 1.0 if_changed
         call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_endpolish_1
         $ showGroup([("julian", "agace", 0.12), ("kael", "inquiet", 0.31), ("mara", "neutre", 0.50), ("lysa", "inquiet", 0.69), ("noam", "neutre", 0.88)])
         julian determine "On nous a interdit d'entrer dans l'observation. Kael, tu peux nous expliquer ce que t'as vu ?"
@@ -1491,7 +1491,7 @@ label _29_0_1_1_0_1_TOMAS_NEW:
     "J'ai dormi par périodes de quelques minutes. Je n'arrête pas de revoir la salle d'observation et la chambre de Nyra. Les deux souvenirs sont très nets."
     "Iris m'a demandé de venir au Conclave dès que je serai prêt. Je m'habille sans prendre de petit-déjeuner."
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.7
+    play music kd_ost("music_refutation", "music_politics") fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_endpolish_8
     $ showGroup([("julian", "fatigue", 0.08), ("ryn", "agace", 0.19), ("elen", "triste", 0.30), ("iris", "inquiet", 0.41), ("noam", "fatigue", 0.52), ("kael", "reflexion", 0.63), ("lysa", "inquiet", 0.74), ("elias", "fatigue", 0.85), ("mara", "fatigue", 0.94)])
     iris raison "J'ai revérifié ce matin. Je ne peux pas vous donner une heure exacte. Mais d'après l'état du corps, Nyra était déjà morte avant notre réunion du jour vingt-six."
@@ -1527,7 +1527,7 @@ label _29_0_1_1_0_1_TOMAS_NEW:
     elias surpris "Il y a un deuxième nom. Celui de la personne qui a reçu le récipient."
     ryn colere "Et ?"
     elias inquiet "Nyra."
-    play music "music/bgm_cold_metadata.mp3" fadein 0.6
+    play music audio.music_mystery_02 fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     $ investigation_add("j29_trial_relecture")
     $ investigation_add("j29_trial_cession", notify=False)
     $ investigation_add("j26_trial_scelle", notify=False)
@@ -1626,7 +1626,7 @@ label _29_0_1_1_0_1_TOMAS_ASSAULT:
     $ kd_tomas_all_evacuated = False
     $ kd_tomas_release = False
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.5
+    play music audio.music_anxiety fadein 0.5 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("kael", "fatigue", 0.22), ("elias", "neutre", 0.49), ("noam", "neutre", 0.77)])
     elias raison "J'ai récupéré l'accès à une partie de l'observation ce matin. Kami a laissé les consoles en lecture seule."
     kael reflexion "Enfin. Je vais aller voir ça."
@@ -1652,7 +1652,7 @@ label _29_0_1_1_0_1_TOMAS_ASSAULT:
     kael raison "Je veux savoir ce qui se passe. On regardera les consoles, pas les hublots."
     $ hideGroup()
     scene bg_observation at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.4
+    play music kd_ost("music_panic", "music_fear") fadein 0.4 fadeout 0.7 volume 1.0 if_changed
     $ showGroup([("kael", "inquiet", 0.24), ("elias", "surpris", 0.49), ("noam", "inquiet", 0.77)])
     "Les moniteurs affichent plusieurs contacts extérieurs. Certains disparaissent au moment où Kael essaie de les sélectionner."
     elias surpris "C'est des vaisseaux ?"
@@ -1895,7 +1895,7 @@ label _30_0_1_1_0_1_BOUC_NEW:
     $ kd_tomas_b_reopened = True
     $ kd_tomas_transport = ""
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Je vérifie mes affaires une dernière fois. Le dossier de Tomas est prêt à être transmis. J'y ai ajouté une rectification du verdict et les documents originaux."
     "J'hésite avant de fermer la tablette. La note sur Nyra est toujours ouverte. Je la range dans mon sac."
     scene bg_cafeteria at adaptive_fullscreen with dissolve
@@ -1956,7 +1956,7 @@ label _30_0_1_1_0_1_PRINCESSE_NEW:
     $ kd_tomas_verdict = "nyra"
     $ kd_tomas_release = True
     scene black
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_anxiety fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Je reprends connaissance en entendant des voix inconnues. J'ai la tête qui tourne et quelqu'un m'empêche de me relever."
     scene bg_navette at adaptive_fullscreen with dissolve
     $ blink()
@@ -2036,7 +2036,7 @@ label _30_0_1_1_0_1_KEYPER_NEW:
     # Le décor de production existant est réemployé sans nouvelle illustration.
     scene bg_laboratoire at adaptive_fullscreen with dissolve
     $ blink()
-    play music "music/bgm_cold_metadata.mp3" fadein 0.7
+    play music audio.music_despair fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Le plafond n'a rien à voir avec celui du Conclave. Il y a des équipements que je ne reconnais pas et une lumière inhabituelle derrière les installations."
     "???" "Ne te relève pas trop vite. Attends."
     "Je reconnais la voix. Je ne comprends pas d'où elle vient."

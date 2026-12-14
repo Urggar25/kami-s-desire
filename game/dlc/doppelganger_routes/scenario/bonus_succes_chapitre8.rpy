@@ -1,8 +1,11 @@
 # Bonus du DLC, indépendants de la progression narrative.
 
 label bonus_succes054:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LA VESTE{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("mara", "neutre", 0.27), ("noam", "neutre", 0.73)])
     mara "Tu peux me tenir ça deux secondes ? Il y a un fil qui dépasse et si je tire dessus, je vais sûrement faire un trou."
@@ -20,11 +23,14 @@ label bonus_succes054:
     mara "Ouais, bah tiens le fil."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes055:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE CODE SECRET{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.17), ("noam", "neutre", 0.52), ("elias", "neutre", 0.87)])
     iris "Non, Elias. Les trois premiers coups doivent être rapprochés, sinon je vais croire que quelqu'un frappe normalement."
@@ -35,6 +41,7 @@ label bonus_succes055:
     elias "Oui, oui. Je peux le noter sur ma tablette ?"
     iris "Elias."
     elias "Je plaisante ! Bon, attends, je vais essayer sur la table."
+    play sound "audio/sfx_knock.mp3" volume 0.32
     "Elias frappe trois fois, s'arrête pour regarder Iris, puis recommence."
     noam "Tu viens d'en faire six."
     elias "Je voulais savoir si elle avait entendu les trois premiers."
@@ -44,11 +51,14 @@ label bonus_succes055:
     iris "Et ensuite on arrête. J'ai pas envie que tout le Conclave apprenne notre code avant nous."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes056:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE DONNÉE ABSENTE{/size}"
+    $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Voyons. Le rapport contient une photographie, une localisation et une série de témoignages. Jusque-là, tout va bien."
     kami "La date est cohérente. L'identification déclarée par les représentants est cohérente avec l'image qu'ils ont fournie. En revanche, la conclusion ne correspond pas à certaines données disponibles."
@@ -59,11 +69,14 @@ label bonus_succes056:
     kami "Oh, Noam. Tu aurais vraiment pu choisir une question plus facile."
     "L'écran revient à son affichage habituel."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes057:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LES INFORMATIONS UTILES{/size}"
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("tomas", "neutre", 0.27), ("noam", "neutre", 0.73)])
     tomas "Quand tu cherches une information aux Archives, tu peux passer une journée entière à lire des documents qui parlent de la même personne sans avoir avancé d'un pouce."
@@ -79,11 +92,14 @@ label bonus_succes057:
     tomas "... Ah, mince. Je savais que tu allais me demander ça."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes058:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE DERNIER DESSERT{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "neutre", 0.17), ("elias", "neutre", 0.52), ("noam", "neutre", 0.87)])
     julian "Nous disposons d'un témoin qui affirme avoir vu Elias ouvrir le réfrigérateur peu avant la disparition du dessert."
@@ -105,11 +121,14 @@ label bonus_succes058:
     elias "Je peux en avoir un morceau, au moins ?"
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes059:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN DOCUMENT À VÉRIFIER{/size}"
+    $ kd_music_cue(audio.music_suspicion, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("nyra", "neutre", 0.27), ("tomas", "neutre", 0.73)])
     tomas "Je vais demander à Kael de regarder ce que j'ai trouvé. Je n'arrive pas à retrouver la même référence dans les documents publics."
@@ -127,11 +146,14 @@ label bonus_succes059:
     "Tomas range sa tablette. Nyra attend qu'il ait quitté la pièce avant de reprendre son travail."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes060:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — ARCHIVE PARTIELLE{/size}"
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.2, fadeout=0.6)
     scene black
     "KEYPER-IIB — Extrait d'un registre de service."
     "Le document contient plusieurs demandes de maintenance, classées par secteur. Certaines dates ont été retirées de la copie."
@@ -143,11 +165,14 @@ label bonus_succes060:
     "Le dernier paragraphe indique que les anomalies de distribution doivent être signalées au responsable local."
     "Fin de l'extrait accessible."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes061:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE SIGNAL{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elias", "neutre", 0.27), ("tomas", "neutre", 0.73)])
     elias "Si je t'envoie juste un point dans un message, ça veut dire que tu dois venir me chercher. C'est assez discret, non ?"
@@ -165,4 +190,5 @@ label bonus_succes061:
     elias "... On va choisir un autre mot."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return

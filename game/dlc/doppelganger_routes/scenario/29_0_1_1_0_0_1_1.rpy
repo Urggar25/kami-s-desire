@@ -23,7 +23,7 @@ label _29_0_1_1_0_0_1_1_REVEIL:
     $ j29_julian_syringe_qte_success = False
     $ j29_julian_syringe_swapped = False
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     "Je regarde encore ma tablette. Iris a dit oui à mon double. J'ai essayé de lui répondre au moins quatre fois, mais j'ai tout effacé."
     "Je la pose sur la banquette. Un bruit me fait lever la tête. La grille du laboratoire vient de s'ouvrir."
     $ showGroup([("mara", "fatigue", 0.18), ("sael", "mefiant", 0.43), ("noam", "inquiet", 0.79)])
@@ -293,7 +293,7 @@ label _29_0_1_1_0_0_1_1_JULIAN:
 
 label _29_0_1_1_0_0_1_1_RETOUR_NUIT:
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.6
+    play music audio.music_despair fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     "On revient au laboratoire avec Julian. Mara et Sael conduisent son corps derrière une cloison, auprès des autres corps. Elias s'est assoupi sur sa chaise. Kael et Nyra attendent près de la machine."
     $ showGroup([("kael", "calme", 0.17), ("sael", "triste", 0.39), ("mara", "fatigue", 0.61), ("noam", "colere", 0.85)])
     kael inquietude "C'est fait ?"
@@ -335,7 +335,7 @@ label _29_0_1_1_0_0_1_1_RETOUR_NUIT:
 label _29_0_1_1_0_0_1_1_MATIN:
     $ current_period = "Matin"
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_daily_02 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Quand je relève la tête, il fait jour. Je me suis assoupi assis, sans même enlever mes chaussures."
     "Mara parle avec Elias devant la machine. Sael n'est plus là."
     $ showGroup([("mara", "fatigue", 0.20), ("elias", "reflechit", 0.46), ("noam", "fatigue", 0.80)])
@@ -418,7 +418,7 @@ label _29_0_1_1_0_0_1_1_PREPARATION_MACHINE:
 label _29_0_1_1_0_0_1_1_NAISSANCE:
     $ current_period = "Après-midi"
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.7
+    play music audio.music_mystery_02 fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Kael nous appelle en début d'après-midi. La première phase est terminée."
     $ showGroup([("kael", "calme", 0.12), ("nyra", "reflexion", 0.35), ("mara", "inquiet", 0.58), ("noam", "inquiet", 0.83)])
     call play_stat_dialogue("j29") from _call_play_stat_dialogue_8
@@ -544,7 +544,7 @@ label _29_0_1_1_0_0_1_1_NAISSANCE:
 
 label _29_0_1_1_0_0_1_1_APRES_NAISSANCE:
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.7
+    play music audio.music_anxiety fadein 0.7 fadeout 0.7 volume 1.0 if_changed
     "Dans un coin du laboratoire, Tomas me rejoint. Il a suivi toute la scène sans intervenir."
     $ showGroup([("tomas", "fatigue", 0.32), ("noam", "inquiet", 0.69)])
     tomas raison "Noam, tu peux venir deux minutes ?"
@@ -777,7 +777,7 @@ label _29_0_1_1_0_0_1_1_SOIR:
 label _29_0_1_1_0_0_1_1_FIN:
     $ current_period = "Nuit"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Une fois Zero parti, je m'assois sur mon lit. Ça fait plusieurs jours que je n'ai pas dormi ici."
     "Je sors ma tablette. Le dernier message d'Iris est toujours là."
     "Je commence à lui écrire que je vais bien, puis j'efface. Elle ne m'écrit que quand elle est loin de mon double : il n'a pas de tablette, et elle ne le sait même pas."

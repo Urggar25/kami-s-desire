@@ -16,7 +16,7 @@ label _30_0_1_1_0_0_1_0_REVEIL:
     $ j30_julian_saved_exiled = False
     $ j30_julian_saved_ending = None
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.6
+    play music audio.music_sadness fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     "Je suis réveillé depuis un moment, et la seule chose à laquelle j'arrive à penser, c'est la main de Julian qui bougeait encore."
     "J'ai remplacé le produit. Je l'ai fait. Mais personne ne m'a dit ce qu'il était devenu après qu'on l'a ramené au laboratoire."
     "Sur le bureau, le dessin de Juliette est posé à côté de ma tablette. Je le prends, puis je le glisse dans ma poche."
@@ -39,7 +39,7 @@ label _30_0_1_1_0_0_1_0_REVEIL:
 
 label _30_0_1_1_0_0_1_0_CONDUIT:
     scene bg_conduit_reseau at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.4
+    play music audio.music_fear fadein 0.4 fadeout 0.7 volume 1.0 if_changed
     "À quelques mètres de moi, quelqu'un s'arrête de ramper. Ses vêtements sont froissés, son visage couvert de sueur."
     "Julian. Enfin... son double, forcément. L'original a été emmené au laboratoire, et je l'ai vu cesser de bouger."
     $ showGroup([("noam", "surpris", 0.25), ("julian", "peur", 0.77)])
@@ -238,7 +238,7 @@ label _30_0_1_1_0_0_1_0_EXCLUSION:
     # Durée : 2m
 
 label _30_0_1_1_0_0_1_0_LIBERATION:
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music kd_ost("music_hope", "music_friendship_01") fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "J'ai perdu la notion du temps quand j'entends quelqu'un essayer d'ouvrir la porte. Je me redresse."
     noam inquiet "Qui est là ?"
     scene bg_chambre at adaptive_fullscreen with dissolve

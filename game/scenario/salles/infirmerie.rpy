@@ -145,7 +145,7 @@ label decouverte_infirmerie:
 
     $ decouverte_infirmerie = True
 
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2, fadeout=0.8)
     think "Je préfère savoir où se trouve l'infirmerie avant que quelqu'un ait réellement besoin d'y venir."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "bg_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_340
@@ -210,7 +210,7 @@ label decouverte_infirmerie:
     noam inquiet "Tu penses qu'elle s'attend à ce qu'on se tue entre nous ?"
     sael reflechit "Je sais pas ce qu'elle attend. Et je vais pas inventer une réponse pour te rassurer."
 
-    play music "music/bgm_cold_metadata.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     "Elle revient vers l'armoire médicale et prépare une petite pochette."
 
     noam reflexion "Tu fais quoi, maintenant ?"
