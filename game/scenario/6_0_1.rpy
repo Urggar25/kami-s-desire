@@ -29,7 +29,7 @@ label _6_0_1_REVEIL_CHAMBRE:
 
     $ elias_cafe_harness_enabled = True
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     $ current_day = 6
     $ noam_has_juliette_drawing = True
     $ current_period = "Matin"
@@ -59,7 +59,7 @@ label _6_0_1_REVEIL_CHAMBRE:
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     $ kd_set_kami_glitch(1)
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Debout, bande de pri... pri... privilégiés ! Dans quelques heures, vous déciderez si..."
     play sound "audio/sfx_glitch.mp3"
     kami "Si des millions de personnes ont le droit de rendre visite à leurs voisins !"
@@ -78,7 +78,7 @@ label _6_0_1_REVEIL_CHAMBRE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
     noam inquiet "Elle avait pas l'air pressée. Elle avait surtout l'air... bizarre."
     "Je me prépare, vérifie ma tablette et sors de la chambre."
     $ current_scene_active = "_6_0_1_ROUTE_CAFETERIA"
@@ -93,7 +93,7 @@ label _6_0_1_CAFETERIA:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_263
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("elias", "fatigue"),
         ("mara", "neutre"),
@@ -241,7 +241,7 @@ label _6_0_1_CAFETERIA:
     "Goumi s'arrête au milieu de son trajet. Les couverts continuent de tinter quelques secondes."
     call _6_0_1_TV_FRONTIERES from _call_6_0_1_TV_FRONTIERES_matinale
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.6)
     $ showGroup([("sael", "neutre"), ("elen", "triste"), ("mara", "neutre"), ("noam", "inquiet"), ("elias", "fatigue"), ("iris", "inquiet"), ("lysa", "blase")])
     sael neutre "Moi non plus."
     mara fatigue "Moi non plus, franchement."
@@ -320,7 +320,7 @@ label _6_0_1_TV_FRONTIERES:
 label _6_0_1_TRANSITION_CONCLAVE:
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     $ current_period = "Après-midi"
     $ showGroup([("elen", "neutre", 0.25), ("tomas", "inquiet", 0.60), ("noam", "neutre", 0.85)])
     "Tomas est planté au milieu du couloir, tablette à la main."
@@ -340,7 +340,7 @@ label _6_0_1_TRANSITION_CONCLAVE:
     show screen kami_broadcast_ui
     $ kd_set_kami_glitch(1)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Eh bien, quelle jolie réunion ! Vous avez l'heure, vous avez vos jambes, alors utilisez-les !"
     $ bc_show("tomas", "inquiet")
     tomas inquiet "Kami, certaines tablettes indiquent treize heures cinquante et d'autres quatorze heures."
@@ -362,7 +362,7 @@ label _6_0_1_TRANSITION_CONCLAVE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 0.9
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     tomas "Bon. J'ai encore une alarme à quatorze heures."
     elen "Garde-la. On verra si elle sonne."
     "Il la désactive tout de même."
@@ -376,7 +376,7 @@ label _6_0_1_CONCLAVE_START:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_267
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_6_0_1
 
     "Le débat commence avant même que tout le monde ait atteint sa chaise. Ryn tient sa tablette à bout de bras devant Sael ; Mara essaie de l'écarter du passage."
@@ -486,7 +486,7 @@ label _6_0_1_CONCLAVE_START:
     show screen kami_broadcast_ui
     $ kd_set_kami_glitch(2)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.9
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Vous avez l'air particulièrement... particulièrement en forme ! J'avais prévu un discours d'ouverture, mais je vais... je vais..."
     $ bc_show("julian", "taquin")
     julian taquin "J'avais justement préparé..."
@@ -503,7 +503,7 @@ label _6_0_1_CONCLAVE_START:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
     $ showGroup([("mara", "mefiant"), ("ryn", "colere"), ("sael", "neutre"), ("iris", "inquiet"), ("nyra", "reflechit"), ("kael", "reflechit"), ("elen", "inquiet"), ("lysa", "blase"), ("noam", "surpris")])
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.two_shot("iris", "kael")
@@ -563,7 +563,7 @@ label _6_0_1_CONCLAVE_START:
     show screen kami_broadcast_ui
     $ kd_set_kami_glitch(3)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.7
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Quelle ambiance ! Vous m'avez manqué pendant ces... ces trente secondes."
     $ bc_show("iris", "colere")
     iris colere "Kami. Arrête de faire des blagues. Écoute-moi."
@@ -725,7 +725,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     show screen kami_broadcast_ui
     $ kd_set_kami_glitch(3)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.5
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Merci de votre patience ! Un simple ajustement de connexion. Ça arrive même aux meilleurs."
     $ bc_show("julian", "taquin")
     julian taquin "Tu vas nous dire qu'on doit redémarrer la station ?"
@@ -959,7 +959,7 @@ label _6_0_1_APRES_COUPURE:
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.9
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Merci de votre patience. L'incident est terminé. Nous allons procéder au vote."
     $ bc_show("iris", "surpris")
     iris surpris "Kami ?!"
@@ -989,7 +989,7 @@ label _6_0_1_APRES_COUPURE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.3
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     $ showGroup([("ryn", "colere"), ("nyra", "raison"), ("elen", "peur"), ("iris", "inquiet"), ("elias", "peur"), ("tomas", "inquiet"), ("mara", "stress"), ("julian", "neutre"), ("noam", "inquiet")])
     elias peur "C'est pas possible. Elle peut pas juste revenir et demander qu'on vote !"
     tomas inquiet "Elle a même pas expliqué ce qui s'est passé."
@@ -1142,7 +1142,7 @@ label _6_0_1_VOTE:
     $ j601_vote_pressure = player_vote
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     "Les résultats défilent. Le premier « CONTRE » apparaît, puis un deuxième."
     "Tomas se penche en avant pour compter. La chaise de Julian est toujours vide."
     "Le nombre de votes contre augmente encore."
@@ -1166,7 +1166,7 @@ label _6_0_1_VOTE:
     "Les haut-parleurs s'allument sans grésillement. Kami a retrouvé sa voix habituelle, jusque dans ses intonations."
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.6
+    $ renpy.music.stop(channel="music", fadeout=0.3)
     kami "Résultat du scrutin. Onze bulletins comptabilisés sur douze représentants."
     kami "Unanimité non atteinte. La libre circulation entre les districts est rejetée."
     $ interject("REJETÉ", color="#FF4D6D")
@@ -1184,7 +1184,7 @@ label _6_0_1_VOTE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
 
     $ showGroup([
         ("ryn", "triste"),
@@ -1276,7 +1276,7 @@ label _6_0_1_FIN_JOURNEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_274
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     $ showGroup([("lysa", "fatigue"), ("mara", "doute"), ("elen", "inquiet"), ("iris", "fatigue"), ("tomas", "inquiet")])
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.shot("wide", hold=0)
@@ -1321,7 +1321,7 @@ label _6_0_1_SOIREE_CARTES:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j601_soiree_cafeteria
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.6)
     $ showGroup([("elen", "sourire", 0.18), ("tomas", "sourire", 0.39), ("lysa", "blase", 0.61), ("mara", "taquin", 0.81)])
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.shot("wide", hold=0)
@@ -1371,7 +1371,7 @@ label _6_0_1_DORTOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("dortoir", "bg_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_275
     scene bg_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     $ showGroup([("julian", "decu", 0.23), ("elias", "fatigue", 0.53), ("ryn", "triste", 0.80)])
     "Julian et Elias discutent à voix basse près des chambres. Ryn arrive dans le couloir et cherche ses clés."
     julian decu "Ryn. Tu veux que je..."
@@ -1396,7 +1396,7 @@ label _6_0_1_DORTOIR:
     "Ils restent là une seconde sans trouver quoi dire. Elias finit par lui souhaiter bonne nuit."
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_276
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     "Je m'assieds sur le lit et dégage une place sur le bureau pour ma tablette."
     "L'écran indique simplement le résultat de l'après-midi. Je le ferme."
     if player_vote == "pour":
