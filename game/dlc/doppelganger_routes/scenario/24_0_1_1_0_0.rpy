@@ -11,7 +11,7 @@ label _24_0_1_1_0_0_REVEIL:
     $ current_period = "Matin"
 
     scene black
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.6 volume 1.0 if_changed
 
     $ blink()
 
@@ -55,7 +55,7 @@ label _24_0_1_1_0_0_REVEIL:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_j24_door_1
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_daily_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Le dortoir est plus animé que ces derniers jours. Une porte reste ouverte, quelqu'un rit derrière une autre et la voix d'Elen porte depuis la cafétéria."
 
@@ -71,7 +71,7 @@ label _24_0_1_1_0_0_PETIT_DEJEUNER:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_j24_door_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
 
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_comedy_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     "Presque tout le monde est déjà installé. Les conversations se croisent sans que personne baisse la voix."
 
@@ -314,7 +314,7 @@ label _24_0_1_1_0_0_ARCHIVES_ARRIVEE:
     call show_custom_title("Un peu plus tard") from _call_show_custom_title_j24_1
 
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_mystery_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Après le petit-déjeuner, je tourne quelques minutes dans les couloirs. Retourner dans ma chambre signifie retrouver la grille et le rapport de Sael. Je continue tout droit."
 
@@ -453,7 +453,7 @@ label _24_0_1_1_0_0_ARCHIVES_PRODUCTION:
     $ unlock_succes("succes051")
     $ current_period = "Matin"
     scene bg_archive at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_mystery_01 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([("tomas", "reflexion", 0.35), ("noam", "neutre", 0.65)])
     noam reflexion "Attends. On regarde tout du mauvais côté."
     tomas surpris "Comment ça ?"
@@ -499,7 +499,7 @@ label _24_0_1_1_0_0_AVANT_VOTE:
     $ current_period = "Après-midi"
 
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_comedy_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Avant le vote, une bonne partie du groupe s'est retrouvée dans la salle commune. Julian et Elen jouent au baby-foot, Ryn commente chaque action et Iris essaie de lire sur le canapé."
 
@@ -646,7 +646,7 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_j24_door_4
     scene bg_conclave at adaptive_fullscreen with fade
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.2
+    play music audio.music_politics fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     "Lorsque nous arrivons dans la Salle du Conclave, Tomas est déjà installé et relit encore la proposition sur sa tablette. Tout le monde prend progressivement sa place, dans une ambiance presque détendue par rapport aux derniers votes."
 
@@ -672,7 +672,7 @@ label _24_0_1_1_0_0_CONCLAVE:
     pause 1.0
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     kami "Mes chers représentants, nous voici déjà au vingt-quatrième jour."
 
@@ -706,7 +706,7 @@ label _24_0_1_1_0_0_CONCLAVE:
     stop music fadeout 0.6
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 1.0
+    play music kd_ost("music_anger", "music_suspicion") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("elias", "neutre", -0.11),
@@ -991,7 +991,7 @@ label _24_0_1_1_0_0_CONCLAVE:
     pause 1.0
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    stop music fadeout 0.15
 
     kami "Eh bien."
 
@@ -1080,7 +1080,7 @@ label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
     stop music fadeout 0.5
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    stop music fadeout 0.15
     kami "Ah ! Voilà qui est nettement plus amusant."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Vous avez suffisamment parlé. Place au vote."
@@ -1093,7 +1093,7 @@ label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
 label _24_0_1_1_0_0_VOTE:
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.2
+    play music audio.music_politics fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     "Le texte réapparaît sur l'écran central. Les pupitres s'allument."
 
@@ -1151,7 +1151,7 @@ label _24_0_1_1_0_0_VOTE:
     $ amendement_passe = (vote_phase3_counts["contre"] == 0)
     $ vote_phase3_amendment_override = None
 
-    play music "music/bgm_fatal_assembly.mp3" fadein 0.8
+    stop music fadeout 0.15
 
     jump _24_0_1_1_0_0_RESULTAT
 
@@ -1168,7 +1168,7 @@ label _24_0_1_1_0_0_RESULTAT:
     pause 1.0
     scene bg_diffusion_champagne at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    stop music fadeout 0.15
 
     if j24_vital_vote == "for":
 
@@ -1222,7 +1222,7 @@ label _24_0_1_1_0_0_RESULTAT:
     stop music fadeout 0.8
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    play music kd_ost("music_hope", "music_friendship_01") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     $ showGroup([
         ("elias", "joie", -0.11),
@@ -1342,7 +1342,7 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
     play sound sfx_announce
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    stop music fadeout 0.15
     if j24_vital_vote == "for":
         kami "Onze voix pour. Une voix contre."
     else:
@@ -1356,7 +1356,7 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_tense_meeting.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     $ showGroup([("tomas", "fatigue", 0.15), ("julian", "colere", 0.36), ("elen", "inquiet", 0.57), ("noam", "inquiet", 0.79)])
     elen inquiet "Non... C'est pas possible."
     julian colere "T'as vraiment fait ça."
@@ -1385,7 +1385,7 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
 label _24_0_1_1_0_0_SOIR_REJET:
     $ current_period = "Soir"
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    play music audio.music_grief_02 fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     "Tomas s'est enfermé dans sa chambre. Les autres se dispersent sans vraiment se dire au revoir."
     $ showGroup([("elen", "inquiet", 0.36), ("noam", "fatigue", 0.64)])
     elen inquiet "Il a même pas voulu que je lui apporte à manger."
@@ -1396,7 +1396,7 @@ label _24_0_1_1_0_0_SOIR_REJET:
     noam neutre "Bonne nuit, Elen."
     $ hideGroup()
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_sadness fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     "Je regarde un instant ma tablette. Le Commandement n'a pas été ajouté."
     think "Keyper-IIB..."
     "Je me demande si j'ai bien fait de pousser Tomas à fouiller ces archives. Je voulais juste qu'il comprenne ce qui le gênait."
@@ -1413,7 +1413,7 @@ label _24_0_1_1_0_0_APRES_VOTE:
     $ current_period = "Après-midi"
 
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    play music audio.music_friendship_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Personne ne propose officiellement de célébrer le vote, mais une heure plus tard presque tout le monde est réuni dans la salle commune avec des boissons, quelques biscuits récupérés à la cafétéria et Julian qui a décrété qu'une victoire politique devait obligatoirement être suivie d'une victoire à la machine d'arcade."
 
@@ -1554,7 +1554,7 @@ label _24_0_1_1_0_0_SOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_j24_door_5
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Il est tard quand je quitte les autres. Julian conteste toujours sa défaite, Elen lui propose une nouvelle revanche et Mara rit au bout du couloir."
 
@@ -1568,7 +1568,7 @@ label _24_0_1_1_0_0_SOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j24_door_6
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "En entrant dans ma chambre, je retrouve le bureau à sa place et la grille d'aération toujours dégagée. Cela ne m'empêche pas de regarder le conduit avec méfiance."
 
