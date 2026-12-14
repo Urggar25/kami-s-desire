@@ -13,7 +13,7 @@ label _30_0_1_1_0_0_1_1_REVEIL:
     if j29_julian_syringe_swapped:
         jump _30_0_1_1_0_0_1_0_REVEIL
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.6
+    play music audio.music_sadness fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     "Je regarde l'heure sur ma tablette. 7 h 02. Je suis réveillé depuis un moment, mais j'ai pas réussi à sortir de mon lit."
     "Sur mon bureau, je retrouve le dessin de Juliette. Elle me l'avait donné avant mon départ. Je le garde un instant dans les mains, puis le repose soigneusement."
     scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
