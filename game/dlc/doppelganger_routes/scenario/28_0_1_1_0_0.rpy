@@ -14,7 +14,7 @@ label _28_0_1_1_0_0_REVEIL:
     $ current_period = "Matin"
 
     scene bg_chambre_iris at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    stop music fadeout 0.15
 
     "Je me réveille en sursaut lorsque quelque chose tombe sur le sol. Pendant quelques secondes, je cherche la lampe que j'avais gardée près de moi dans les conduits, avant de reconnaître la chambre d'Iris."
     "Elle vient de renverser sa tasse en essayant de poser sa tablette sur le bureau. Elle reste immobile devant la flaque, comme si elle ne comprenait pas ce qu'elle venait de faire."
@@ -48,7 +48,7 @@ label _28_0_1_1_0_0_REVEIL:
 
     $ hideGroup()
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Le couloir de l'infirmerie est désert lorsque nous arrivons. La lumière est encore réglée sur le cycle du matin, bien que je n'aie aucune idée du nombre d'heures que nous avons réellement dormi."
     "Sael sort d'une petite pièce, une trousse à la main. Elle nous voit approcher et ralentit aussitôt."
@@ -151,7 +151,7 @@ label _28_0_1_1_0_0_REVEIL:
 label _28_0_1_1_0_0_ANNONCE:
     $ current_period = "Matin"
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_grief_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "À la cafétéria, Julian n'a pratiquement pas touché à son plateau. Elen est assise près de lui et tourne lentement une cuillère dans un verre vide."
     "Quand je leur demande s'ils ont vu les autres, Julian me répond qu'ils viennent de partir chercher Sael. Elen ne lève même pas la tête."
@@ -244,7 +244,7 @@ label _28_0_1_1_0_0_APRES_MIDI:
     $ current_period = "Après-midi"
     call show_custom_title("Dans l'après-midi") from _call_show_custom_title_7
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_mystery_01 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Iris refuse de retourner à l'infirmerie. Après l'annonce de Kami, elle m'a entraîné dans les couloirs, sous prétexte de récupérer quelques affaires avant le prochain vote."
     "Je crois surtout qu'elle ne supporte plus de rester dans une pièce où chacun attend que quelqu'un d'autre décide de ce qu'il faut faire."
@@ -330,7 +330,7 @@ label _28_0_1_1_0_0_APRES_MIDI:
 
 label _28_0_1_1_0_0_MAINTENANCE:
     scene bg_maintenance at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "La salle de maintenance est presque vide. Les outils sont rangés dans leurs casiers, et une lampe laissée sur l'établi éclaire un tas de pièces détachées."
     "Iris vérifie la porte avant de s'avancer vers les armoires. Elle ne prend rien au hasard : elle teste un tournevis, repose une pince trop encombrante et finit par sortir une petite clé réglable."
@@ -372,7 +372,7 @@ label _28_0_1_1_0_0_CHAMBRE:
     $ current_period = "Soir"
     call show_custom_title("En début de soirée") from _call_show_custom_title_8
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_friendship_02 fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Iris ferme la porte dès que nous sommes entrés. Je pose les outils sur le bureau, puis l'aide à déplacer une commode pour la caler contre l'entrée."
     "Nous passons ensuite plusieurs minutes à vérifier la ventilation. La grille est fixée, mais Iris insiste pour maintenir une pièce de métal contre son bord inférieur."
@@ -440,7 +440,7 @@ label _28_0_1_1_0_0_CHAMBRE:
 label _28_0_1_1_0_0_LYSA:
     $ current_period = "Nuit"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.5
+    play music audio.music_fear fadein 1.5 fadeout 0.6 volume 1.0 if_changed
 
     "Nous avons éteint l'éclairage principal. Iris est assise sur son lit et regarde sa tablette sans vraiment lire ce qu'elle affiche ; de mon côté, j'essaie de comprendre pourquoi ni Lysa ni Elen ne répondent à nos derniers messages."
     "Un coup discret retentit contre la porte."
