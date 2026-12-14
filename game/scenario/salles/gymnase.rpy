@@ -154,7 +154,7 @@ label decouverte_gymnase:
 
     $ decouverte_gymnase = True
 
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.8)
     elias "Mais c’est quoi ce réglage à la con ?!"
 
     call MAYBE_PLAY_SCRIPTED_DOOR("gymnase", "bg_gymnase") from _call_MAYBE_PLAY_SCRIPTED_DOOR_338
