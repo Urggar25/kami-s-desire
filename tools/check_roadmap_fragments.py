@@ -23,7 +23,9 @@ def is_day(node):
 def is_timeline(node):
     return is_day(node) or node.get("kind") in ("ending", "divergence", "vote", "route", "event", "scene")
 
-def allowed(node, dlc=True, secret=True):
+def allowed(node, dlc=True, secret=True, devoures=True):
+    if node.get("pack") == "devoures_routes" and not devoures:
+        return False
     if node.get("dev_only") or (node.get("hidden_until_discovered") and not secret):
         return False
     label = node.get("label") or ""
@@ -34,9 +36,9 @@ def allowed(node, dlc=True, secret=True):
 env = dict(ROADMAP_NODES=nodes, ROADMAP_NODE_BY_ID=by_id, roadmap_is_day=is_day,
            roadmap_is_timeline_node=is_timeline, roadmap_should_show=lambda n: True)
 engine = (folder / "roadmap_fragments.rpy").read_text(encoding="utf-8")
-exec(compile(textwrap.dedent(engine.split("init -1 python:\n", 1)[1].split("\ninit 100 python:", 1)[0]), "roadmap_fragments.rpy", "exec"), env)
-for dlc, secret in ((False, False), (True, False), (True, True)):
-    env["roadmap_should_show"] = lambda n: allowed(n, dlc, secret)
+exec(compile(textwrap.dedent(engine.split("init -1 python:\n", 1)[1].split("\n# Ren'Py 8.3 uses", 1)[0].split("\ninit 100 python:", 1)[0]), "roadmap_fragments.rpy", "exec"), env)
+for dlc, secret, devoures in ((False, False, False), (True, False, False), (False, False, True), (True, True, True)):
+    env["roadmap_should_show"] = lambda n: allowed(n, dlc, secret, devoures)
     pending = ["day_0"]
     fragments = {}
     all_nodes = set()
@@ -50,7 +52,7 @@ for dlc, secret in ((False, False), (True, False), (True, True)):
         assert anchor in model["nodes"]
         assert anchor not in model["frontiers"]
         assert len(model["positions"]) == len(set(model["positions"].values()))
-        assert all(allowed(by_id[k], dlc, secret) for k in model["nodes"])
+        assert all(allowed(by_id[k], dlc, secret, devoures) for k in model["nodes"])
         assert all(p in model["nodes"] and k in model["nodes"] for p, k in model["edges"])
         all_nodes.update(model["nodes"])
         pending.extend(model["frontiers"])
@@ -60,9 +62,13 @@ for dlc, secret in ((False, False), (True, False), (True, True)):
     assert "day_6_incident" not in fragments["day_5_trade"]["nodes"]
     assert "ending_day1_asphyxia" in all_nodes
     assert "ending_doppelganger_revelation" in all_nodes
-    assert ("ending_tomas_princesse" in all_nodes) == (dlc and secret)
+    assert ("ending_tomas_princesse" in all_nodes) == (dlc)
     assert ("ending_j30_julian_return" in all_nodes) == dlc
-    print("DLC=%s secret=%s: %d fragments, max %d nodes, %d distinct nodes" % (dlc, secret, len(fragments), max(len(f["nodes"]) for f in fragments.values()), len(all_nodes)))
+    assert all(f"day_devoures_{d}" in all_nodes for d in range(16, 23))
+    assert "ending_devoures_free" in all_nodes
+    assert all((f"day_devoures_{d}" in all_nodes) == devoures for d in range(23, 31))
+    assert all((f"ending_devoures_{k}" in all_nodes) == devoures for k in ("collectif", "autorite", "rupture"))
+    print("Origine=%s secret=%s Devoures=%s: %d fragments, max %d nodes, %d distinct nodes" % (dlc, secret, devoures, len(fragments), max(len(f["nodes"]) for f in fragments.values()), len(all_nodes)))
 print("OK — local graph contracts")
 
 # UI entry contracts: active day rather than previously seen labels, exact boundary navigation.

@@ -1,5 +1,5 @@
 # J15 — Le prix de la transparence.
-# Branche gratuite : refus de l'ouverture d'ARCHIVE. J16 reste à écrire.
+# Branche gratuite : refus de l'ouverture d'ARCHIVE, puis Les Dévorés.
 # Kael est absent du débat et n'est jamais rencontré après la bifurcation.
 default j15_archives_open = None
 default j15_vote_refuted = False
@@ -433,8 +433,11 @@ label j15_vote_archive_evening:
     $ roadmap_complete("j15_archive_rejected")
     $ roadmap_complete("day_15_0_1_1_0")
     # Ne pas converger vers J16 de L'Origine : ce jour suppose l'ouverture d'ARCHIVE.
-    call screen j15_archive_end_preview
-    return
+    $ devoures_provisions = 4 if j15_vote_shared_provisions else 6
+    $ devoures_choice = "refuser"
+    $ devoures_policy = "collectif"
+    call end_day("16", sleeping=True) from _call_end_day_devoures_j15
+    jump devoures_j16
 
 screen j15_archive_end_preview():
     modal True
@@ -449,5 +452,5 @@ screen j15_archive_end_preview():
         vbox:
             spacing 25
             text _("JOUR 15 — TERMINÉ") size 42 color "#91DDF3" xalign .5
-            text _("Vous avez découvert une nouvelle chronologie. La suite à partir du jour 16 est en cours de développement.") size 27 color "#E1EDF5" xmaximum 900
+            text _("Cette chronologie se poursuit désormais à partir du jour 16. Rechargez votre sauvegarde avant la fin de la journée pour continuer.") size 27 color "#E1EDF5" xmaximum 900
             textbutton _("RETOURNER AU MENU PRINCIPAL") style "kd_evolution_button" xalign .5 action MainMenu(confirm=False)

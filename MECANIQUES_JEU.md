@@ -517,3 +517,15 @@ Le réveil applique son ATL de flou et de zoom à une image préalablement redim
 ### Restauration du plein écran historique — 10 décembre 2026
 
 Les API `adaptive_fullscreen` et `cover_screen` utilisent de nouveau les transforms ATL natifs `fit "cover"`, centrés, tels que dans le commit `7d5bf62a1316f12ffebbfa003eeda11c2ca32f16`. Le viewport Render personnalisé n'est plus utilisé pour les nouveaux affichages ; sa classe reste disponible pour la désérialisation. Les fonds et masques déjà normalisés par `kd_native_cover_image` ainsi que le focus locuteur sont conservés. Source : `game/visuals/camera_geometry.rpy`. Exemple : `scene bg_cafeteria at adaptive_fullscreen`. Validation visuelle et lint requis après redémarrage, depuis une scène nouvellement affichée.
+
+## DLC 2 — Les Dévorés (chronologie après le rejet d'ARCHIVE)
+
+| Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
+|---|---|---|---|
+| Chronologie gratuite « Les Dévorés » | Enchaîne J16–22 depuis le rejet du J15, indépendamment de L’Origine. | `game/scenario/15_archive_rejet.rpy`, `game/scenario/devoures_common.rpy`, `game/scenario/16_devoures.rpy` à `22_devoures.rpy` | `jump devoures_j16` |
+| Provisions individuelles | Compte les petits paquets restants selon le partage J15 et leurs consommations J17–19 ; état local à cette partie. | `game/scenario/devoures_common.rpy`, `game/scenario/16_devoures.rpy` à `19_devoures.rpy` | `$ devoures_provisions -= 1` |
+| Fin de journée dédiée | Valide le nœud de la chronologie, nettoie le groupe et utilise la transition de journée existante. | `game/scenario/devoures_common.rpy` | `call devoures_day_end(16)` |
+| Recherche des douze chambres | J21, quatre parcours de visite choisis dans l'ordre souhaité ; tous nécessaires avant le rapport, sans blocage par statistique. | `game/scenario/21_devoures.rpy` | `jump devoures_j21_search` |
+| Distribution indépendante du DLC 2 | Detection par le label propre au pack ; J23–30 classifiés séparément de L’Origine et de la base. | `game/dlc/catalog.rpy`, `game/dlc/devoures_routes/pack.rpy` | `if kd_dlc_unlocked("devoures_routes"):` |
+| Conclusion de la chronologie | Enregistre l'identifiant d'une fin et ouvre l'écran d'archives existant. | `game/scenario/devoures_common.rpy`, `game/ui/ending_registry.rpy`, `game/dlc/devoures_routes/endings.rpy` | `call devoures_finish("devoures_free")` |
+| Contrôle des repères du cadenas J17 | Mini-jeu facultatif de trois comparaisons de pictogrammes, reprise sans pénalité et sortie accessible vers la suite narrative. | `game/minijeu/devoures_lock.rpy` | `call devoures_lock_calibration` |

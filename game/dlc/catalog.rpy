@@ -7,6 +7,9 @@ init python:
     build.classify("game/dlc/doppelganger_routes/**", "kd_doppelganger_routes")
     build.package("doppelganger-routes", "zip", "kd_doppelganger_routes",
         description="Kami's Desires — Les autres vies (DLC)", dlc=True, update=False)
+    build.classify("game/dlc/devoures_routes/**", "kd_devoures_routes")
+    build.package("devoures-routes", "zip", "kd_devoures_routes",
+        description="Kami's Desires — Les Dévorés (DLC)", dlc=True, update=False)
 
 
 # --- dlc_manager ---
@@ -25,6 +28,14 @@ init -40 python:
             "subtitle": "Un autre regard sur les derniers jours du Conclave",
             "description": "Après la première fin gratuite, découvrez les autres choix et leurs conséquences.",
             "entry_label": "kd_doppelganger_pack_ready",
+        },
+        "devoures_routes": {
+            "title": "Les Dévorés",
+            "ending_count": 3,
+            "ending_titles": ("Les Dévorés", "The Devoured", "被吞噬者", "Os devorados"),
+            "subtitle": "Une chronologie née du rejet d’ARCHIVE",
+            "description": "Jours 23 à 30 : trois conclusions, selon les décisions prises face à la pénurie.",
+            "entry_label": "kd_devoures_pack_ready",
         },
     }
 
@@ -81,7 +92,8 @@ screen kd_dlc_menu():
     tag menu
     modal True
     zorder 220
-    $ _installed = kd_dlc_unlocked("doppelganger_routes")
+    default _pack = "doppelganger_routes"
+    $ _installed = kd_dlc_unlocked(_pack)
     $ _accent = "#8AE7CA" if _installed else "#FB8C9D"
 
     add Solid("#02070D")
@@ -95,71 +107,112 @@ screen kd_dlc_menu():
         xpos 108 ypos 65 spacing 3
         text "KAMI.CORE  /  EXTENSIONS" font "fonts/Rajdhani-SemiBold.ttf" size 19 color "#7CB8C9" kerning 3
         text "DOSSIERS ADDITIONNELS" font "fonts/Rajdhani-SemiBold.ttf" size 49 color "#EDF8FB" kerning 1
-    text "01  /  01" xpos 1680 ypos 78 font "fonts/Rajdhani-SemiBold.ttf" size 24 color "#88AABC"
+    hbox:
+        xpos 1240 ypos 68 spacing 10
+        textbutton "01  L’Origine" style "kd_dlc_secondary" action SetScreenVariable("_pack", "doppelganger_routes")
+        textbutton "02  Les Dévorés" style "kd_dlc_secondary" action SetScreenVariable("_pack", "devoures_routes")
 
-    # Carte principale : visuel cinématographique à gauche, informations à droite.
-    fixed at kd_dlc_fade:
-        xpos 77 ypos 176 xsize 1764 ysize 748
-        add Solid("#4A7C905C") xsize 1764 ysize 748
-        add Solid("#07131EF8") xpos 2 ypos 2 xsize 1760 ysize 744
+    if _pack == "doppelganger_routes":
+        # Carte principale : visuel cinématographique à gauche, informations à droite.
+        fixed at kd_dlc_fade:
+            xpos 77 ypos 176 xsize 1764 ysize 748
+            add Solid("#4A7C905C") xsize 1764 ysize 748
+            add Solid("#07131EF8") xpos 2 ypos 2 xsize 1760 ysize 744
 
-        # Zone trailer avec une vraie image du jeu et non une carte vide.
-        fixed:
-            xpos 22 ypos 22 xsize 970 ysize 704
-            clipping True
-            add "bg_cg030" at kd_dlc_hero_drift
-            add Solid("#03101A6A")
-            add Solid("#02070DE2") ypos 472 xsize 970 ysize 232
-            add Solid("#D24464") xpos 0 ypos 0 xsize 7 ysize 704
-            text "STORY PACK 01" xpos 38 ypos 36 font "fonts/Rajdhani-SemiBold.ttf" size 27 color "#FFFFFF" kerning 4
-            text "DOSSIER CLASSIFIÉ  //  J20–J30" xpos 38 ypos 76 font "fonts/Rajdhani-SemiBold.ttf" size 19 color "#F1A6B6" kerning 2
-            vbox:
-                xpos 40 ypos 501 spacing 6
-                text "UNE SEULE" font "fonts/Rajdhani-SemiBold.ttf" size 49 color "#F3F9FF"
-                text "VERSION DES FAITS." font "fonts/Rajdhani-SemiBold.ttf" size 67 color "#FB718B"
-                text "Toutes les réponses ne se trouvent pas au même endroit." font "fonts/Barlow-Light.ttf" size 23 color "#B9CBD6"
-            button:
-                xpos 385 ypos 224 xsize 202 ysize 148
-                background Solid("#050C18BC")
-                hover_background Solid("#B52F51ED")
-                action Function(renpy.call_in_new_context, "kd_dlc_doppelganger_trailer")
+            # Zone trailer avec une vraie image du jeu et non une carte vide.
+            fixed:
+                xpos 22 ypos 22 xsize 970 ysize 704
+                clipping True
+                add "bg_cg030" at kd_dlc_hero_drift
+                add Solid("#03101A6A")
+                add Solid("#02070DE2") ypos 472 xsize 970 ysize 232
+                add Solid("#D24464") xpos 0 ypos 0 xsize 7 ysize 704
+                text "STORY PACK 01" xpos 38 ypos 36 font "fonts/Rajdhani-SemiBold.ttf" size 27 color "#FFFFFF" kerning 4
+                text "DOSSIER CLASSIFIÉ  //  J20–J30" xpos 38 ypos 76 font "fonts/Rajdhani-SemiBold.ttf" size 19 color "#F1A6B6" kerning 2
                 vbox:
-                    align (0.5, 0.5) spacing 7
-                    text "▶" xalign 0.5 font "fonts/Rajdhani-SemiBold.ttf" size 70 color "#FFFFFF"
-                    text "VOIR LE TRAILER" xalign 0.5 font "fonts/Rajdhani-SemiBold.ttf" size 19 color "#FFFFFF"
+                    xpos 40 ypos 501 spacing 6
+                    text "UNE SEULE" font "fonts/Rajdhani-SemiBold.ttf" size 49 color "#F3F9FF"
+                    text "VERSION DES FAITS." font "fonts/Rajdhani-SemiBold.ttf" size 67 color "#FB718B"
+                    text "Toutes les réponses ne se trouvent pas au même endroit." font "fonts/Barlow-Light.ttf" size 23 color "#B9CBD6"
+                button:
+                    xpos 385 ypos 224 xsize 202 ysize 148
+                    background Solid("#050C18BC")
+                    hover_background Solid("#B52F51ED")
+                    action Function(renpy.call_in_new_context, "kd_dlc_doppelganger_trailer")
+                    vbox:
+                        align (0.5, 0.5) spacing 7
+                        text "▶" xalign 0.5 font "fonts/Rajdhani-SemiBold.ttf" size 70 color "#FFFFFF"
+                        text "VOIR LE TRAILER" xalign 0.5 font "fonts/Rajdhani-SemiBold.ttf" size 19 color "#FFFFFF"
 
-        # Fiche DLC — grande typographie, hiérarchie claire, vrais boutons.
-        fixed:
-            xpos 1014 ypos 22 xsize 724 ysize 704
-            add Solid("#0C1C29") xsize 724 ysize 704
-            add Solid("#D24464") xpos 33 ypos 36 xsize 56 ysize 4
-            text "EXTENSION NARRATIVE" xpos 106 ypos 22 font "fonts/Rajdhani-SemiBold.ttf" size 22 color "#E3879C" kerning 2
-            text "L'ORIGINE" xpos 35 ypos 76 font "fonts/Rajdhani-SemiBold.ttf" size 62 color "#F5FAFD"
-            text "UN DOSSIER RESTÉ OUVERT" xpos 38 ypos 159 font "fonts/Rajdhani-SemiBold.ttf" size 27 color "#9ED7E6" kerning 2
-            add Solid("#4C718360") xpos 37 ypos 212 xsize 646 ysize 2
-            hbox:
-                xpos 38 ypos 235 spacing 14
-                frame:
-                    background Solid("#173445") padding (17, 10)
-                    text "JOURS 20–30" size 20 color "#D6EFF5" font "fonts/Rajdhani-SemiBold.ttf"
-                frame:
-                    background Solid("#173445") padding (17, 10)
-                    text "FINS ALTERNATIVES" size 20 color "#D6EFF5" font "fonts/Rajdhani-SemiBold.ttf"
-            text "Vous connaissez une fin. Pas toute l'histoire." xpos 38 ypos 321 font "fonts/Rajdhani-SemiBold.ttf" size 34 color "#EFF8FB"
-            text "Retrouvez les décisions que vous n'avez pas prises, explorez les autres branches et découvrez ce qui se cache derrière les événements du Conclave.":
-                xpos 38 ypos 379 xmaximum 639
-                font "fonts/Barlow-Light.ttf" size 25 color "#BDD0DA" line_spacing 4
-            add Solid("#4C718360") xpos 37 ypos 509 xsize 646 ysize 2
-            add Solid(_accent) xpos 39 ypos 539 xsize 10 ysize 10
-            text ("EXTENSION INSTALLÉE" if _installed else "EXTENSION NON INSTALLÉE") xpos 65 ypos 527 font "fonts/Rajdhani-SemiBold.ttf" size 26 color _accent
-            if _installed:
-                text "Contenu disponible dans votre partie." xpos 38 ypos 563 font "fonts/Barlow-Light.ttf" size 20 color "#91B6C4"
-            else:
-                text "Les routes supplémentaires sont verrouillées dans cette édition." xpos 38 ypos 563 font "fonts/Barlow-Light.ttf" size 20 color "#91B6C4"
-            hbox:
-                xpos 38 ypos 615 spacing 14
-                textbutton "▶  BANDE-ANNONCE" style "kd_dlc_action" action Function(renpy.call_in_new_context, "kd_dlc_doppelganger_trailer")
-                textbutton "STEAM  ↗" style "kd_dlc_secondary" action Function(renpy.open_url, KD_DLC_STEAM_URL)
+            # Fiche DLC — grande typographie, hiérarchie claire, vrais boutons.
+            fixed:
+                xpos 1014 ypos 22 xsize 724 ysize 704
+                add Solid("#0C1C29") xsize 724 ysize 704
+                add Solid("#D24464") xpos 33 ypos 36 xsize 56 ysize 4
+                text "EXTENSION NARRATIVE" xpos 106 ypos 22 font "fonts/Rajdhani-SemiBold.ttf" size 22 color "#E3879C" kerning 2
+                text "L'ORIGINE" xpos 35 ypos 76 font "fonts/Rajdhani-SemiBold.ttf" size 62 color "#F5FAFD"
+                text "UN DOSSIER RESTÉ OUVERT" xpos 38 ypos 159 font "fonts/Rajdhani-SemiBold.ttf" size 27 color "#9ED7E6" kerning 2
+                add Solid("#4C718360") xpos 37 ypos 212 xsize 646 ysize 2
+                hbox:
+                    xpos 38 ypos 235 spacing 14
+                    frame:
+                        background Solid("#173445") padding (17, 10)
+                        text "JOURS 20–30" size 20 color "#D6EFF5" font "fonts/Rajdhani-SemiBold.ttf"
+                    frame:
+                        background Solid("#173445") padding (17, 10)
+                        text "FINS ALTERNATIVES" size 20 color "#D6EFF5" font "fonts/Rajdhani-SemiBold.ttf"
+                text "Vous connaissez une fin. Pas toute l'histoire." xpos 38 ypos 321 font "fonts/Rajdhani-SemiBold.ttf" size 34 color "#EFF8FB"
+                text "Retrouvez les décisions que vous n'avez pas prises, explorez les autres branches et découvrez ce qui se cache derrière les événements du Conclave.":
+                    xpos 38 ypos 379 xmaximum 639
+                    font "fonts/Barlow-Light.ttf" size 25 color "#BDD0DA" line_spacing 4
+                add Solid("#4C718360") xpos 37 ypos 509 xsize 646 ysize 2
+                add Solid(_accent) xpos 39 ypos 539 xsize 10 ysize 10
+                text ("EXTENSION INSTALLÉE" if _installed else "EXTENSION NON INSTALLÉE") xpos 65 ypos 527 font "fonts/Rajdhani-SemiBold.ttf" size 26 color _accent
+                if _installed:
+                    text "Contenu disponible dans votre partie." xpos 38 ypos 563 font "fonts/Barlow-Light.ttf" size 20 color "#91B6C4"
+                else:
+                    text "Les routes supplémentaires sont verrouillées dans cette édition." xpos 38 ypos 563 font "fonts/Barlow-Light.ttf" size 20 color "#91B6C4"
+                hbox:
+                    xpos 38 ypos 615 spacing 14
+                    textbutton "▶  BANDE-ANNONCE" style "kd_dlc_action" action Function(renpy.call_in_new_context, "kd_dlc_doppelganger_trailer")
+                    textbutton "STEAM  ↗" style "kd_dlc_secondary" action Function(renpy.open_url, KD_DLC_STEAM_URL)
+
+    else:
+        fixed at kd_dlc_fade:
+            xpos 77 ypos 176 xsize 1764 ysize 748
+            add Solid("#4A7C905C") xsize 1764 ysize 748
+            add Solid("#07131EF8") xpos 2 ypos 2 xsize 1760 ysize 744
+            fixed:
+                xpos 22 ypos 22 xsize 970 ysize 704
+                clipping True
+                add Transform("images/background/scene/cafeteria1.png", fit="cover", xysize=(970,704))
+                add Solid("#11100BC0")
+                add Solid("#030507E0") ypos 472 xsize 970 ysize 232
+                add Solid("#C59A58") xpos 0 ypos 0 xsize 7 ysize 704
+                text "STORY PACK 02" xpos 38 ypos 36 font "fonts/Rajdhani-SemiBold.ttf" size 27 color "#FFFFFF" kerning 4
+                text _("CHRONOLOGIE ALTERNATIVE  //  J23–J30") xpos 38 ypos 76 font "fonts/Rajdhani-SemiBold.ttf" size 19 color "#E7C88D" kerning 2
+                vbox:
+                    xpos 40 ypos 501 spacing 6
+                    text _("LES DÉVORÉS") font "fonts/Rajdhani-SemiBold.ttf" size 66 color "#EFE0BE"
+                    text _("Les archives n’ont jamais été ouvertes.") font "fonts/Barlow-Light.ttf" size 28 color "#DDD1B7"
+            fixed:
+                xpos 1014 ypos 22 xsize 724 ysize 704
+                add Solid("#0C1C29") xsize 724 ysize 704
+                add Solid("#C59A58") xpos 33 ypos 36 xsize 56 ysize 4
+                text _("EXTENSION NARRATIVE") xpos 106 ypos 22 font "fonts/Rajdhani-SemiBold.ttf" size 22 color "#E7C88D" kerning 2
+                text _("LES DÉVORÉS") xpos 35 ypos 76 font "fonts/Rajdhani-SemiBold.ttf" size 62 color "#F5FAFD"
+                text _("UNE AUTRE CHRONOLOGIE") xpos 38 ypos 159 font "fonts/Rajdhani-SemiBold.ttf" size 27 color "#9ED7E6"
+                add Solid("#4C718360") xpos 37 ypos 212 xsize 646 ysize 2
+                text _("JOURS 23–30  •  TROIS FINS") xpos 38 ypos 235 size 27 color "#D6EFF5" font "fonts/Rajdhani-SemiBold.ttf"
+                text _("Après le rejet d’ARCHIVE, une crise alimentaire bouleverse le quotidien du Conclave.") xpos 38 ypos 310 xmaximum 639 font "fonts/Barlow-Light.ttf" size 29 color "#EDF2F5"
+                text _("Accédez aux décisions alternatives à partir du jour 22. Le parcours gratuit possède sa propre conclusion.") xpos 38 ypos 404 xmaximum 639 font "fonts/Barlow-Light.ttf" size 25 color "#BDD0DA"
+                add Solid("#4C718360") xpos 37 ypos 509 xsize 646 ysize 2
+                add Solid(_accent) xpos 39 ypos 539 xsize 10 ysize 10
+                text (_("EXTENSION INSTALLÉE") if _installed else _("EXTENSION NON INSTALLÉE")) xpos 65 ypos 527 font "fonts/Rajdhani-SemiBold.ttf" size 26 color _accent
+                if _installed:
+                    text _("Contenu disponible dans votre partie.") xpos 38 ypos 563 font "fonts/Barlow-Light.ttf" size 20 color "#91B6C4"
+                else:
+                    text _("La suite sera accessible lorsque l’extension sera installée.") xpos 38 ypos 563 font "fonts/Barlow-Light.ttf" size 20 color "#91B6C4"
 
     hbox:
         xpos 78 ypos 960 spacing 20
