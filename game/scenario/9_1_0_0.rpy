@@ -5,7 +5,7 @@ label _9_1_0_0_REVEIL:
     $ cafeteria_food_level = "high"
 
     scene black with fade
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.5
+    play music audio.music_daily_01 fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     pause 1.0
 
@@ -15,7 +15,7 @@ label _9_1_0_0_REVEIL:
 
     show screen kami_broadcast_ui
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Booonjour, mes chers représentants ! J'espère que vous avez bien dormi, parce que certains d'entre vous semblent avoir eu une nuit particulièrement... active."
 
@@ -42,7 +42,7 @@ label _9_1_0_0_REVEIL:
     hide screen kami_broadcast_ui
 
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     $ blink()
 
@@ -172,7 +172,7 @@ label _9_1_0_0_CAFETERIA:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_9_1_0_0_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_daily_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "La cafétéria est déjà bien remplie lorsque j'entre. Plusieurs conversations se superposent autour des tables, assez pour que personne ne remarque réellement ceux qui arrivent ou repartent."
 
@@ -410,7 +410,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_9_1_0_0_3
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_politics fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "Lorsque nous nous retrouvons dans la salle du Conclave quelques heures plus tard, l'ambiance n'a presque rien à voir avec celle des votes précédents."
 
@@ -496,7 +496,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Puisque vous avez visiblement commencé le débat sans moi, je vais éviter de vous interrompre trop longtemps."
 
@@ -521,7 +521,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     hide screen kami_broadcast_ui
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("elen", "joie", 0.08),
@@ -603,7 +603,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     show screen kami_broadcast_ui
     scene bg_diffusion_triste at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
 
     kami "C'est tout ?"
 
@@ -628,7 +628,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
 
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    stop music fadeout 0.4
 
     "Aucun débat supplémentaire n'est nécessaire. Les choix s'enchaînent sans hésitation particulière et lorsque mon tour arrive, j'appuie directement sur « Pour »."
 
@@ -676,7 +676,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     stop music fadeout 0.8
     show screen kami_broadcast_ui
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Pas si vite."
 
@@ -727,7 +727,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     hide screen kami_broadcast_ui
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    play music audio.music_anxiety fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "reflexion", 0.10),
@@ -783,7 +783,7 @@ label _9_1_0_0_APRES_DEBAT:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_9_1_0_0_4
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_mystery_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "La séance terminée, tout le monde commence à se disperser. Je repère Nyra avant même qu'elle atteigne le bout du couloir et accélère immédiatement le pas."
 
@@ -941,7 +941,7 @@ label _9_1_0_0_ANYA:
     anya fatigue "{i}Je vais finir par connaître cette pièce mieux que le reste de la station.{/i}"
 
     scene bg_salle_de_bain_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_friendship_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "reflexion", 0.18),
@@ -1455,7 +1455,7 @@ label _9_1_0_0_SOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_9_1_0_0_6
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 3.0
+    play music audio.music_anxiety fadein 3.0 fadeout 0.7 volume 1.0 if_changed
 
     "La soirée se termine sans nouvel incident. Après avoir mangé, je retourne vers ma chambre en croisant quelques représentants qui parlent encore du vote et de tout ce que l'assouplissement du Commandement IV pourrait permettre."
 
