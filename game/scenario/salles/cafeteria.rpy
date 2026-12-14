@@ -213,7 +213,7 @@ label decouverte_cafeteria:
 
     $ decouverte_cafeteria = True
 
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.2, fadeout=0.8)
     think "Une cafétéria. Après tout ce qui vient de se passer, je mangerais bien quelque chose de normal."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_328
