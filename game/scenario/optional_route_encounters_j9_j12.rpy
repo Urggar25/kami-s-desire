@@ -2,9 +2,11 @@
 # Aucun changement d'indice, de vote ou de relation. Un seul passage par trajet.
 
 label KD_ROUTE_J9_ELEN:
+    $ kd_secondary_music_begin()
     $ j901_elen_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     # Rencontre courte : conserver la musique du trajet.
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("elen", "inquiet", 0.32), ("noam", "neutre", 0.68)])
     "Elen arrive en trottinant derrière moi. Elle me prend par le poignet."
     elen "Noam ! Viens, vite ! J'ai FAIM !"
@@ -20,13 +22,15 @@ label KD_ROUTE_J9_ELEN:
     noam "Moi aussi. On aurait pu en avoir une troisième."
     elen "Bon, on entre et on règle ça vite. Après, je prends deux petits-déjeuners."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J9_TOMAS:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Tomas consulte sa tablette près d'un croisement. Il relève les yeux quand j'approche."
     menu:
         "Écouter Tomas.":
+            $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.7)
             $ showGroup([("tomas", "reflexion", 0.35), ("noam", "neutre", 0.65)])
             tomas reflexion "Noam, tu peux me dire si cette formulation est claire ?"
             noam "Tu travailles encore sur le texte ?"
@@ -39,11 +43,13 @@ label KD_ROUTE_J9_TOMAS:
             $ hideGroup()
         "Continuer vers la salle du Conclave.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J10_LYSA:
+    $ kd_secondary_music_begin()
     $ j10011_lysa_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen, j10_heat with dissolve
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("lysa", "blase", 0.35), ("noam", "fatigue", 0.65)])
     "Lysa est arrêtée près d'une bouche d'aération. Elle a relevé ses cheveux d'une main et tend l'autre sous la grille."
     noam neutre "Salut. Tu sens quelque chose ?"
@@ -63,11 +69,13 @@ label KD_ROUTE_J10_LYSA:
     noam neutre "Je passe à la cafétéria. Je te garde une bouteille si j'en trouve."
     lysa sourire "Merci. Et bois aussi, hein. T'as vraiment pas une bonne tête."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J10_JULIAN:
+    $ kd_secondary_music_begin()
     $ j10011_julian_route_seen = True
     scene couloir_cafeteria at adaptive_fullscreen, j10_heat_cafeteria with dissolve
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
     julian sourire "Noam ! Tu as vu le communiqué de ce matin ? La majorité des campements a été dispersée. Je pense qu'on peut dire que mon intervention d'hier a été utile."
     noam neutre "On n'a pas de chiffres."
@@ -79,11 +87,13 @@ label KD_ROUTE_J10_JULIAN:
     noam "J'y penserai. Je vais voir Elias, il essaie de réparer la ventilation."
     julian "Ah, excellent. Dis-lui qu'il a tout mon soutien."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J11_NYRA:
+    $ kd_secondary_music_begin()
     $ j11011_nyra_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("nyra", "raison", 0.35), ("noam", "fatigue", 0.65)])
     nyra raison "Noam, attends. Comment tu te sens depuis ce matin ?"
     noam fatigue "Mieux. J'ai plus de vertiges."
@@ -98,11 +108,13 @@ label KD_ROUTE_J11_NYRA:
     noam neutre "D'accord. Je te le promets."
     nyra neutre "Je compte sur toi."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J12_SAEL:
+    $ kd_secondary_music_begin()
     $ j12011_sael_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("sael", "neutre", 0.35), ("noam", "fatigue", 0.65)])
     sael neutre "Bonjour, Noam. Comment tu te sens aujourd'hui ?"
     noam sourire "Beaucoup mieux. J'ai encore un peu la tête lourde, mais je tiens debout sans problème."
@@ -112,11 +124,13 @@ label KD_ROUTE_J12_SAEL:
     sael neutre "Très bien. Pense à boire régulièrement, et ne force pas si tu te sens fatigué."
     noam sourire "Promis. Merci, Sael."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J12_JULIAN:
+    $ kd_secondary_music_begin()
     $ j12011_julian_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
     julian sourire "Ah, Noam ! Tu tombes bien. J'ai réfléchi à ce qu'on pourrait dire pour que le vote se passe un peu mieux cette fois. Si ça commence à dégénérer, je pense que je devrais prendre la parole assez tôt."
     noam taquin "Tu te vois encore en sauveur du vote, toi ? Ton talent pour les tirades va pas nous sauver à chaque fois, tu sais."
@@ -126,4 +140,5 @@ label KD_ROUTE_J12_JULIAN:
     noam reflexion "J'en sais rien. On verra ce qu'ils en pensent."
     julian neutre "Oui. Allez, viens, on va être en retard."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
