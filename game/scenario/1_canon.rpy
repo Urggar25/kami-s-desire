@@ -466,7 +466,7 @@ label _1_CANON:
         ("elias", "neutre", 1.08),
         ("sael", "raison", 1.20),
     ])
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.0, fadeout=0.6)
 
     $ blink ()
     think "Douze sièges disposés en cercle. Certains reprennent leurs esprits, d'autres discutent déjà à voix basse. Mon regard passe de l'un à l'autre, sans que je reconnaisse la plupart de ces visages."
@@ -678,7 +678,7 @@ label _1_CHOICE_DEATH:
         scene bg_conclave at adaptive_fullscreen with glitch_diss
     else:
         scene bg_conclave at adaptive_fullscreen with fade
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
 
     $ showGroup([
         ("lysa", "neutre", -0.11),
@@ -1752,7 +1752,7 @@ label _1_KAMI_APPARITION:
     $ cam_reset(t=0.0)
     $ _cinema_manual_speaker_focus = False
     $ _cinema_manual_override = False
-    play music "music/bgm_system_override.mp3" fadein 0.4
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     scene bg_diffusion_amour at adaptive_fullscreen
     $ bc_off()
     show screen kami_broadcast_ui
@@ -2085,7 +2085,7 @@ label _1_KAMI_APPARITION:
     # --------------------------------------------------------------------------
 
     $ bc_off()
-    play music "music/bgm_quiet_routine.mp3" fadein 0.4
+    $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.6)
     hide screen kami_broadcast_ui
     hide screen day1_kami_pair
     hide screen day1_kami_rule
@@ -2235,7 +2235,7 @@ label KAMI_MESSAGE_APRES_VISITE:
     $ _first_conclave_origin_room = room_key_from_pnc_room(getattr(store, "pnc_room", None))
 
     scene expression door_room_background(_first_conclave_origin_room) at adaptive_fullscreen with fade
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.6)
 
     $ current_period = "Après-midi"
 
@@ -2440,7 +2440,7 @@ label _1_CONCLAVE_DEBAT_DEPOT:
 # =============================================================================
 
     scene bg_conclave at adaptive_fullscreen
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
     # --- Timer synchronisé avec le système day0 ---
     $ day0_timer_init(m=31, s=0)
@@ -2548,7 +2548,7 @@ label _1_proposition_amendement:
 
     scene bg_cg009 at adaptive_fullscreen
     $ unlock_gallery_image("bg_cg009")
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
     think "Bon. Très bien. Si je continue à regarder la page, elle ne va pas s'écrire toute seule."
     think "Il faut que je me grouille. C'est à moi."
@@ -2597,7 +2597,7 @@ label _1_proposition_amendement:
 label _1_AMENDEMENT_DEPOSE:
 # =============================================================================
 
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     $ day0_timer_active = False
     hide screen day1_amendment_timer
 
@@ -2685,7 +2685,7 @@ label _1_SALLE_DE_REPOS_OPTIONNELLE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_133
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.6)
 
     think "Lumière douce, canapés presque vides. La salle de repos mérite presque son nom."
 
@@ -2965,7 +2965,7 @@ label _1_FIN_JOURNEE_DORTOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_134
     scene couloir_cafeteria at adaptive_fullscreen with fade
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
 
     think "Le couloir s'est vidé à une vitesse suspecte. Visiblement, personne n'a envie de poursuivre le débat."
 
