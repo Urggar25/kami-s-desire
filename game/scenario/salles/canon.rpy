@@ -93,7 +93,7 @@ label decouverte_salle_canon:
 
     $ decouverte_salle_canon = True
 
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.2, fadeout=0.8)
     think "J'ai aperçu cette salle sur le plan. J'aimerais bien comprendre pourquoi Kami tient à garder son canon aussi près de nous."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("canon", "bg_canon") from _call_MAYBE_PLAY_SCRIPTED_DOOR_331
@@ -125,7 +125,7 @@ label decouverte_salle_canon:
 
     noam surpris "C'est toi qui as fait quelque chose ?"
     ryn colere "Non ! Bouge pas, laisse-moi lire."
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_anxiety, fadein=1.2, fadeout=0.8)
     play sound "audio/sfx_kami_alert.wav" volume 0.65
     show screen day1_polish_emergency(_("SANCTION EN PRÉPARATION"))
     $ kd_queue_character_motion("ryn", "surprise")
@@ -158,6 +158,7 @@ label decouverte_salle_canon:
     play sound sfx_gresillement
     "La vitre s'assombrit d'un coup. Le sol tremble sous nos pieds."
     show screen day1_polish_emergency(_("SANCTION EN COURS"))
+    stop music fadeout 0.1
     play sound sfx_laser_canon volume 1.0
     with vpunch
     pause 0.6
@@ -178,7 +179,7 @@ label decouverte_salle_canon:
     "Il lâche enfin la console et se passe une main sur le visage."
     ryn reflechit "Tu sais ce qui me fait le plus peur ? Même si c'était pas près de chez moi, ça voudrait dire que c'est tombé chez quelqu'un d'autre."
     noam triste "Je sais."
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.8)
     ryn fatigue "Je vais sortir. J'en ai assez vu."
     noam neutre "Je viens avec toi."
     "Je jette un dernier regard à l'écran. La machine est déjà revenue à son état initial, prête à recommencer."
