@@ -3,10 +3,12 @@
 # le joueur peut continuer immédiatement. Aucun effet sur les votes ou indices.
 
 label KD_ROUTE_J5_NYRA:
+    $ kd_secondary_music_begin()
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     "Nyra consulte sa tablette près du croisement. Elle relève la tête quand je passe."
     menu:
         "Échanger quelques mots avec Nyra.":
+            $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.7)
             $ showGroup([("nyra", "neutre", 0.35), ("noam", "neutre", 0.65)])
             nyra "Tu vas à l'Observation ? J'ai une demande à te faire si tu y passes."
             noam "Je voudrais voir ce qui se passe en bas."
@@ -20,13 +22,15 @@ label KD_ROUTE_J5_NYRA:
             $ hideGroup()
         "Continuer vers l'Observation.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J5_LYSA:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Lysa est adossée au mur. Elle me voit arriver de l'autre côté du couloir."
     menu:
         "Parler à Lysa.":
+            $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
             $ showGroup([("lysa", "blase", 0.35), ("noam", "neutre", 0.65)])
             lysa "C'était quoi, cette réunion de crise avec Kael et Nyra ?"
             noam reflexion "Kael avait besoin de parler."
@@ -40,6 +44,7 @@ label KD_ROUTE_J5_LYSA:
             $ hideGroup()
         "Rejoindre la cafétéria.":
             pass
+    $ kd_secondary_music_end()
     return
 
 screen j601_elen_clic_couloir():
@@ -60,9 +65,11 @@ screen j601_elen_clic_couloir():
         text "Clique sur Elen pour lui parler" size 26 color "#ffffff"
 
 label KD_ROUTE_J6_ELEN:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Elen sort des dortoirs au moment où je prends la direction de la cafétéria. Elle me fait de grands signes."
     call screen j601_elen_clic_couloir
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("elen", "content", 0.35), ("noam", "fatigue", 0.65)])
     elen content "Noam ! Hé ! T'as dormi ?"
     noam fatigue "Un peu. Enfin... pas beaucoup."
@@ -76,13 +83,15 @@ label KD_ROUTE_J6_ELEN:
     elen rire "Je sais ! Mais là, tu marches pas assez vite."
     $ hideGroup()
     $ j601_with_elen = True
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J6_JULIAN:
+    $ kd_secondary_music_begin()
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     "Julian attend près de la porte de la salle de repos. Il me fait un grand signe."
     menu:
         "Écouter Julian.":
+            $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.7)
             $ showGroup([("julian", "sourire", 0.35), ("noam", "neutre", 0.65)])
             julian "Avant d'entrer, une question stratégique : tu comptes défendre quoi ?"
             noam "Je vais surtout écouter les autres."
@@ -96,12 +105,14 @@ label KD_ROUTE_J6_JULIAN:
             $ hideGroup()
         "Entrer dans la salle de repos.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J7_ELIAS:
+    $ kd_secondary_music_begin()
     $ kd_j78_mark_seen("j7_elias")
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     "Elias transporte une caisse de matériel. Il la pose par terre pour reprendre son souffle."
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("elias", "fatigue", 0.35), ("noam", "neutre", 0.65)])
     elias "Ah, merci ! Prends ce côté, ça glisse un peu. Je l'avais mise sur le chariot, mais Nyra en avait besoin."
     noam "Tu vas où avec tout ça ?"
@@ -116,12 +127,15 @@ label KD_ROUTE_J7_ELIAS:
     noam "Ça me ferait plaisir."
     elias sourire "Cool. Va manger, je vais me prendre un café après."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
 label KD_ROUTE_J7_LYSA_SECRET:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Lysa apparaît au croisement des dortoirs. Je ralentis malgré moi."
     menu:
         "Répondre à Lysa.":
+            $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.7)
             $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
             lysa "Encore par ici ? Tu cherches ta chambre ou celle d'Iris ?"
             noam hesitation "Pourquoi tu me demandes ça ?"
@@ -135,13 +149,15 @@ label KD_ROUTE_J7_LYSA_SECRET:
             $ hideGroup()
         "Passer sans s'arrêter.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J7_NYRA_GUEST:
+    $ kd_secondary_music_begin()
     scene couloir_infirmerie at adaptive_fullscreen with dissolve
     "Nyra sort d'un couloir adjacent avec ses relevés de rationnement."
     menu:
         "Discuter avec Nyra.":
+            $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
             $ showGroup([("nyra", "neutre", 0.35), ("noam", "inquiet", 0.65)])
             nyra "Tu vas à l'infirmerie ? Demande à Iris si elle a tout ce qu'il lui faut, s'il te plaît."
             noam "Oui. Je voulais savoir si son état s'améliore."
@@ -155,12 +171,14 @@ label KD_ROUTE_J7_NYRA_GUEST:
             $ hideGroup()
         "Aller directement à l'infirmerie.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J8_JULIAN:
+    $ kd_secondary_music_begin()
     $ kd_j78_mark_seen("j8_julian_morning")
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Julian passe devant moi, s'arrête et revient sur ses pas."
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
     julian "Tu sais que tu fais une tête absolument catastrophique ?"
     noam "Bonjour à toi aussi."
@@ -173,6 +191,7 @@ label KD_ROUTE_J8_JULIAN:
     julian neutre "Bon. Si tu changes d'avis, je serai là."
     noam sourire "Je note."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
 
 # Rencontres locales J7_0_1 / J8_0_1 : indépendantes des scènes de lien.
@@ -238,8 +257,10 @@ screen kd_j78_room_actor(encounter_id, actor, idle_expr, hover_expr, target, act
             action Jump(target)
 
 label KD_J701_FREE_KAEL:
+    $ kd_secondary_music_begin()
     $ kd_j78_mark_seen("j7_kael")
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("kael", "reflechit", 0.31), ("noam", "neutre", 0.72)])
     "Kael a posé une feuille sur une caisse et essaie de noter quelque chose en mangeant son pain."
     noam "Je peux m'asseoir ? J'ai pas envie de retourner dans ma chambre tout de suite."
@@ -274,45 +295,51 @@ label KD_J701_FREE_KAEL:
     kael "Possible. Je termine cette colonne et je vais m'allonger."
     "Je le laisse à ses papiers."
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_J701_FREE_IRIS:
+    $ kd_secondary_music_begin()
     $ kd_j78_mark_seen("j7_iris")
     if j701_table_choice == "aucun":
         $ j701_table_choice = "inquietude"
     $ j701_iris_defense = True
     scene bg_infirmerie at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("iris", "reflechit", 0.35), ("noam", "neutre", 0.65)])
     noam "Iris, attends. Je peux t'aider à regarder les terminaux."
     iris "Tu vas surtout me poser des questions pendant que j'essaie de bosser. Laisse-moi faire, d'accord ? Si tu entends quelque chose sur ta tablette, tu me le dis."
     noam "D'accord. Je t'ai gardé un bout de gâteau."
     $ hideGroup()
+    $ kd_secondary_music_end()
     jump INFIRMERIE_TP
-
 label KD_J701_FREE_ELEN:
+    $ kd_secondary_music_begin()
     $ kd_j78_mark_seen("j7_elen")
     if j701_table_choice == "aucun":
         $ j701_table_choice = "complicite"
     scene bg_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("elen", "neutre", 0.35), ("noam", "neutre", 0.65)])
     elen "Je voulais juste qu'on passe un bon moment. J'ai peut-être choisi le mauvais jour."
     noam "Viens, montre-moi les cartes. On peut préparer le jeu quand même."
     "Elle étale les cartes sur la table et me demande de l'aider à les trier."
     $ hideGroup()
+    $ kd_secondary_music_end()
     jump CAFETERIA_TP
-
 label KD_J701_FREE_JULIAN:
+    $ kd_secondary_music_begin()
     $ kd_j78_mark_seen("j7_julian")
     if j701_table_choice == "aucun":
         $ j701_table_choice = "julian"
     scene bg_repos at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("julian", "sourire", 0.35), ("noam", "neutre", 0.65)])
     noam "Julian, si tu veux vraiment faire quelque chose d'utile, aide Elen à organiser sa soirée."
     julian "Très bien. Mais je refuse qu'on me rende responsable de la mauvaise humeur générale."
     "Il récupère le paquet de cartes sans attendre ma réponse."
     $ hideGroup()
+    $ kd_secondary_music_end()
     jump REPOS_TP
-
 label KD_J801_FREE_JULIAN:
     $ kd_j78_mark_seen("j8_julian_afternoon")
     call KD_EXTRA_J8_JULIAN from _call_kd_extra_j8_julian
