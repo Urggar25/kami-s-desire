@@ -631,7 +631,7 @@ label j701_play_console:
 label _7_0_1_REVEIL_CHAMBRE:
     call show_chapter_title("Début du chapitre 3", "Chapitre 3 — La confiance ne suffit pas") from _call_show_chapter_title_25
     scene black
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     $ current_day = 7
     $ noam_has_juliette_drawing = True
     $ j701_table_choice = "aucun"
@@ -760,7 +760,7 @@ label _7_0_1_CAFETERIA:
 label _7_0_1_CAFETERIA_ARRIVEE:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_282
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("iris", "fatigue"), ("julian", "sourire"), ("lysa", "neutre"),
         ("elias", "neutre"), ("mara", "neutre"), ("kael", "fatigue"), ("elen", "joie")
@@ -845,7 +845,7 @@ label _7_0_1_TEMPS_LIBRE_1:
 label _7_0_1_APRES_MIDI_TOMAS_CANON:
     $ current_period = "Après-midi"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     "Je suis retourné dans ma chambre. Je viens à peine de m'allonger quand quelqu'un frappe."
     play sound sfx_knock
     tomas "Noam ? Tu es disponible ?"
@@ -861,7 +861,7 @@ label _7_0_1_APRES_MIDI_TOMAS_CANON:
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("canon", "bg_canon") from _call_MAYBE_PLAY_SCRIPTED_DOOR_286
     scene bg_canon at adaptive_fullscreen with dissolve
-    play music "music/bgm_low_tension.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.0, fadeout=0.6)
     $ showGroup([("tomas", "inquiet", 0.30), ("noam", "neutre", 0.70)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("tomas", "noam", duration=.32)
@@ -889,7 +889,7 @@ label _7_0_1_APRES_MIDI_TOMAS_CANON:
     noam "Donc depuis ce qu'on a vu hier... plus aucune exécution enregistrée ?"
     tomas "Aucune sur les quatre flux que nous pouvons consulter. Mais je n'ai pas accès à l'archive complète. Ça peut être un problème de transmission, une interruption des sanctions, ou autre chose que nous ne voyons pas."
     $ kd_direct.two_shot("tomas", "noam", duration=.32)
-    play music "music/bgm_low_tension.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.6)
     noam "Zéro... Ça fait bizarre de voir ça. J'espère vraiment que le chiffre est bon."
     "Tomas remonte quelques lignes et agrandit le graphique."
     tomas "Moi aussi. Mais regarde, les enregistrements se sont arrêtés alors que les terminaux présentent encore des anomalies. Si on ne reçoit plus certaines données, un total de zéro ne veut pas forcément dire qu'il ne s'est rien passé."
@@ -920,7 +920,7 @@ label _7_0_1_SOIREE_TENSION_LEGERE:
     $ current_period = "Soir"
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_287
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.6)
     "Elen a rapproché deux tables. Des cartes sont étalées au milieu."
     $ showGroup([
         ("iris", "fatigue"), ("julian", "neutre"), ("lysa", "neutre"),
@@ -1021,7 +1021,7 @@ label _7_0_1_FIN_JOURNEE:
     "Après avoir laissé Elias ranger ses outils, je retourne vers les chambres."
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_288
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     $ showGroup([("elen", "inquiet", 0.35), ("noam", "neutre", 0.70)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("elen", "noam", duration=.32)
@@ -1056,7 +1056,7 @@ label _7_0_1_FIN_JOURNEE:
     noam "Non, attends... Je l'ai pas rangé là."
     "Ce matin, je l'ai déplacé pour récupérer ma chaussette. Je l'ai remis à sa place. J'en suis sûr."
     "Je sors la boîte dans laquelle je l'avais transporté jusqu'au Conclave. Elle est vide."
-    play music "music/bgm_low_tension.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     think "Putain. Non."
     "Je revois Juliette me faire répéter que je serais là pour son anniversaire. Elle avait insisté pour que je fasse attention au dessin pendant le voyage. C'est bizarre, au réveil dans le caisson, je n'arrivais même pas à me souvenir de mon départ. Pourquoi est-ce que je me rappelle de ça maintenant ?"
     scene bg_chambre at adaptive_fullscreen with dissolve
