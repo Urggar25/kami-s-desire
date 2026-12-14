@@ -170,36 +170,61 @@ define config.window = "auto"
 define config.window_show_transition = Dissolve(0.2)
 define config.window_hide_transition = Dissolve(0.2)
 
-## Remappage audio : corrige les chemins "music/x.mp3" -> "audio/music/x.mp3"
-## (de nombreux scripts pointent vers music/ et sfx/ alors que les fichiers
-## sont sous audio/ ; Ren'Py ignorait silencieusement ces fichiers manquants)
+# Catalogue officiel OST — identifiants utilisables par play music.
+define audio.music_daily_01 = "audio/music/Another Day Above Earth.ogg"
+define audio.music_daily_02 = "audio/music/Ordinary Days, Extraordinary Place.ogg"
+define audio.music_comedy_01 = "audio/music/Twelve Unusual People.ogg"
+define audio.music_comedy_02 = "audio/music/Questionable Intelligence.ogg"
+define audio.music_friendship_01 = "audio/music/A Little Closer.ogg"
+define audio.music_friendship_02 = "audio/music/Between Us.ogg"
+define audio.music_romance_01 = "audio/music/Unexpected Feelings.ogg"
+define audio.music_romance_02 = "audio/music/Something I Can't Explain.ogg"
+define audio.music_mystery_01 = "audio/music/Behind Closed Doors.ogg"
+define audio.music_mystery_02 = "audio/music/Beyond the Obvious.ogg"
+define audio.music_suspicion = "audio/music/Who Can I Trust.ogg"
+define audio.music_revelation = "audio/music/The Truth Was Always There.ogg"
+define audio.music_kami = "audio/music/A God Who Laughs.ogg"
+define audio.music_politics = "audio/music/A Million Lives at Stake.ogg"
+define audio.music_anger = "audio/music/No Common Ground.ogg"
+define audio.music_refutation = "audio/music/Against All Arguments.ogg"
+define audio.music_anxiety = "audio/music/Beyond My Sight.ogg"
+define audio.music_fear = "audio/music/Someone Is Here.ogg"
+define audio.music_panic = "audio/music/Nowhere to Run.ogg"
+define audio.music_sadness = "audio/music/Silent Memories.ogg"
+define audio.music_grief_01 = "audio/music/What We Have Lost.ogg"
+define audio.music_grief_02 = "audio/music/An Empty Chair.ogg"
+define audio.music_despair = "audio/music/Beyond Salvation.ogg"
+define audio.music_hope = "audio/music/One More Reason to Believe.ogg"
+
+# Compatibilité transitoire des appels historiques et des sauvegardes.
 init python:
-    ## Pistes référencées dans le scénario mais jamais composées :
-    ## on les remappe vers la piste existante la plus proche en ambiance.
-    ## Remplace ces alias par de vraies pistes quand elles existeront.
     _KD_MUSIC_ALIASES = {
-        "bgm_victory_bitter.mp3":        "bgm_calm_not_peace.mp3",
-        "bgm_romantic_atmosphere.mp3":   "bgm_introspective_atmosphere.mp3",
-        "bgm_calm_sad.mp3":              "bgm_introspective_atmosphere.mp3",
-        "bgm_debate_low.mp3":            "bgm_world_decline.mp3",
-        "bgm_quiet_tension.mp3":         "bgm_world_decline.mp3",
-        "bgm_tension_low.mp3":           "bgm_world_decline.mp3",
-        "bgm_tension_phase3.mp3":        "bgm_fatal_assembly.mp3",
-        "bgm_stabilisation_tension.mp3": "bgm_world_decline.mp3",
-        "bgm_tension_debate.mp3": "bgm_fatal_assembly.mp3",
+        "bgm_victory_bitter.mp3": "One More Reason to Believe.ogg",
+        "bgm_romantic_atmosphere.mp3": "Something I Can't Explain.ogg",
+        "bgm_calm_sad.mp3": "Silent Memories.ogg",
+        "bgm_debate_low.mp3": "A Million Lives at Stake.ogg",
+        "bgm_quiet_tension.mp3": "Beyond My Sight.ogg",
+        "bgm_tension_low.mp3": "Who Can I Trust.ogg",
+        "bgm_tension_phase3.mp3": "Nowhere to Run.ogg",
+        "bgm_stabilisation_tension.mp3": "Beyond My Sight.ogg",
+        "bgm_tension_debate.mp3": "Against All Arguments.ogg",
+        "bgm_calm_not_peace.mp3": "One More Reason to Believe.ogg",
+        "bgm_introspective_atmosphere.mp3": "Silent Memories.ogg",
+        "bgm_world_decline.mp3": "A Million Lives at Stake.ogg",
+        "bgm_fatal_assembly.mp3": "Against All Arguments.ogg",
     }
 
     def _kd_audio_filename_fix(fn):
-        if renpy.loadable(fn):
-            return fn
-        alt = "audio/" + fn
-        if renpy.loadable(alt):
-            return alt
-        base = fn.rsplit("/", 1)[-1]
+        base = fn.rsplit('/', 1)[-1]
         if base in _KD_MUSIC_ALIASES:
-            alias = "audio/music/" + _KD_MUSIC_ALIASES[base]
+            alias = 'audio/music/' + _KD_MUSIC_ALIASES[base]
             if renpy.loadable(alias):
                 return alias
+        if renpy.loadable(fn):
+            return fn
+        alt = 'audio/' + fn
+        if renpy.loadable(alt):
+            return alt
         return fn
     config.audio_filename_callback = _kd_audio_filename_fix
 
@@ -316,6 +341,7 @@ init python:
     build.classify('game/**.avi', 'video')
     build.classify('game/**.webm', 'video')
     
+    build.classify('game/**.ogg', 'audio')
     build.classify('game/**.mp3', 'audio')
     build.classify('game/**.wav', 'audio')
 
