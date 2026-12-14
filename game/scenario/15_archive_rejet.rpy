@@ -11,9 +11,9 @@ init python:
     refutation_register(
         "j15_archive_privacy", title=_("ARCHIVE — LE PRIX DE LA TRANSPARENCE"), bg="bg_conclave",
         statements=[
-            ("julian", "determine", _("Si on ouvre ARCHIVE, tout le monde pourra enfin vérifier les décisions de Kami.")),
+            ("julian", "sourire", _("Pour une fois, mes amis, nous pourrions enfin vérifier les décisions de Kami !")),
             ("tomas", "raison", _("On pourra comparer les rapports avec ce que les districts ont réellement vécu.")),
-            ("julian", "raison", _("On ne change pas les sanctions. Et puisque Kami possède déjà ces données, [[personne n'obtiendra de nouveau moyen de pression sur les autres]].")),
+            ("julian", "determine", _("Kami possède déjà ces données. Ses sanctions restent les mêmes. [[Personne n'obtiendra de nouveau moyen de pression sur les autres]].")),
             ("ryn", "agace", _("Si on avait pu lire le dossier de Noam hier, on aurait peut-être compris ce qui lui arrive.")),
             ("nyra", "raison", _("Le texte porte sur toutes les informations détenues par ARCHIVE, pas uniquement sur les actes de Kami.")),
         ],
@@ -48,7 +48,7 @@ label j15_vote_archive_begin:
     $ unlock_dossier_arg("p5_validation")
     $ unlock_dossier_arg("p5_index_complet")
     scene couloir_cafeteria at adaptive_fullscreen
-    $ showGroup([("noam", "fatigue", .22), ("iris", "inquiet", .48), ("nyra", "raison", .76)])
+    $ showGroup([("noam", "fatigue", .22), ("iris", "inquiet", .48), ("nyra", "raison", .76)], instant=True)
     noam fatigue "Bon. Je viens avec vous. Mais laissez-moi prévenir Kael avant qu'il m'attende pour rien."
     nyra raison "Très bien. On se retrouve au Conclave."
     iris neutre "Je t'attends, moi."
@@ -61,20 +61,38 @@ label j15_vote_archive_begin:
         ("noam", "Merci."),
     ]) from _call_j15_archive_message
     "Je garde ma tablette en main un moment. Kael ne m'en veut pas ouvertement, mais j'aurais pu le prévenir plus tôt."
-    $ showGroup([("iris", "neutre", .33), ("noam", "fatigue", .71)])
+    $ showGroup([("iris", "neutre", .33), ("noam", "fatigue", .71)], instant=True)
     iris "Tu viens ?"
     noam "Ouais. Je sais même pas encore pour quoi je vais voter."
     iris raison "C'est pas grave. Moi non plus, j'ai pas envie de décider avant d'avoir entendu tout le monde."
     "Elle attend que je range ma tablette avant de repartir."
     $ hideGroup()
-    scene bg_conclave at adaptive_fullscreen with dissolve
+scene bg_conclave at adaptive_fullscreen
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("julian", "sourire"), ("nyra", "raison"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("iris", "neutre"), ("noam", "fatigue")], instant=True)
+    with dissolve
     play music audio.music_politics fadein 1.0 fadeout .6
-    "La salle est presque pleine. Je repère immédiatement le siège vide de Kael. Elias regarde sa tablette, puis le siège à côté de lui, avant de la ranger."
-    $ showGroup([("ryn", "agace", .18), ("elias", "fatigue", .43), ("tomas", "raison", .68), ("nyra", "raison", .88)])
-    ryn colere "Il est vraiment pas venu. Sérieusement, Elias, vous êtes incapables de vous organiser tous les deux pour qu'il soit là une heure ?"
-    elias fatigue "Je suis pas son père. Il avait un truc à faire et il m'a rien demandé."
-    tomas raison "On va arrêter de faire le procès de quelqu'un qui n'est pas là pour répondre. Il sait que son absence compte comme une abstention."
-    nyra raison "On est onze. Ça suffit pour délibérer et voter. Asseyez-vous."
+    "Julian est debout derrière son siège. Il parle déjà à Tomas, qui essaie de brancher sa tablette. Iris me fait une place entre elle et Lysa."
+    elen joie "Noam ! T'es venu ! Attends, t'étais où ce midi ? J'ai gardé une place à table pendant dix minutes."
+    noam fatigue "Dans ma chambre. Désolé, je savais pas que tu m'attendais."
+    elen neutre "Oh, c'est pas grave. J'ai fini par mettre mon verre dessus, sinon Ryn me le prenait."
+    ryn agace "Je t'ai demandé si la place était libre. J'ai pas essayé de te voler ton siège."
+    elen taquin "C'est exactement ce que dirait quelqu'un qui veut voler un siège."
+    "Je m'assieds. Kael n'est pas là. Elias pose son pied sur la barre du siège vide pour le remettre droit."
+    julian sourire "Mes chers amis ! Je vois que nous avons presque réussi l'exploit de réunir douze personnes dans une seule pièce."
+    mara agace "Assieds-toi, Julian. On t'entend aussi quand t'es assis."
+    julian taquin "Mais Mara, comment veux-tu que je contemple convenablement ce magnifique spectacle de la démocratie depuis le fond de mon fauteuil ?"
+    elias fatigue "En tournant la tête."
+    "Elen pouffe. Julian s'incline vers Elias, la main sur le cœur, puis recule son siège."
+    ryn colere "Kael, il compte venir ou pas ? Elias, t'étais avec lui tout à l'heure."
+    elias agace "Oui, et ? On a fixé un cache, on a discuté cinq minutes. Il m'a pas demandé de tenir son agenda. Tu veux que je lui envoie un message ?"
+    ryn agace "Non, laisse tomber. De toute façon, quand ça l'arrange, il sait très bien nous trouver."
+    nyra raison "Il ne vient pas. Noam l'a prévenu. Son absence sera comptée comme une abstention."
+    tomas raison "On pourrait commencer par ouvrir le texte. J'ai toujours la version d'hier sur ma tablette, mais j'aimerais qu'on lise tous la même."
+    elen surpris "Il y en a une nouvelle ?"
+    tomas reflexion "Non, enfin... je ne crois pas. Je veux juste vérifier que ce qu'on affiche correspond à ce qu'on va voter."
+    "Tomas tapote deux fois sur son écran. Julian se penche au-dessus de son épaule."
+    tomas agace "Julian, tu me fais de l'ombre."
+    julian rire "Pardon, monsieur l'archiviste."
     $ hideGroup()
     play sound sfx_announce
     show screen kami_broadcast_ui
@@ -82,41 +100,90 @@ label j15_vote_archive_begin:
     kami "Bonjour à mes onze représentants présents ! Le douzième a apparemment trouvé une occupation plus intéressante."
     kami "Cinquième scrutin. Rendre consultables par tous les citoyens toutes les informations détenues par ARCHIVE."
     kami "Le Commandement V impose actuellement la validation d'ARCHIVE pour toute information diffusée. Vous connaissez le règlement : au moins un suffrage favorable et aucun suffrage défavorable."
-    kami "Je vous laisse en débattre. Ce serait dommage de voter sans même avoir imaginé ce que les autres pourraient apprendre sur vous."
+    kami "Vous pouvez commencer. Ne vous pressez pas trop, j'adore quand vous vous disputez pour des choses dont vous ne connaissez pas encore le contenu."
     hide screen kami_broadcast_ui
-    scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("julian", "determine", .16), ("tomas", "raison", .40), ("elen", "inquiet", .65), ("lysa", "blase", .86)])
-    julian determine "Pour moi c'est le premier texte depuis qu'on est arrivés qui nous permet de contrôler réellement ce qu'elle fait. On a discuté du commerce, des frontières, des rassemblements. À chaque fois, on devait se contenter des chiffres que Kami acceptait de nous montrer. Vous voyez bien qu'on ne peut pas continuer comme ça."
-    tomas raison "Il y a des comptes rendus dont je connais l'existence sans pouvoir les consulter. Si les citoyens obtiennent les documents d'origine, ils pourront confronter les décisions aux témoignages. On ne sera plus obligés de débattre à partir de trois tableaux incomplets."
-    elen inquiet "Alors on pourrait savoir ce qui est arrivé aux gens des campements ? Même à ceux dont on n'a jamais eu de nouvelles ?"
-    tomas raison "Si ARCHIVE conserve les rapports, oui. Mais il faudra aussi apprendre à les lire."
-    lysa blase "Et à vérifier ce qu'il y a dedans. Si un rapport est faux, le fait que tout le monde puisse le lire va pas le rendre vrai."
-    julian raison "Au moins, quelqu'un d'autre pourra le contester. Aujourd'hui on n'a même pas cette possibilité."
-    $ hideGroup()
-    $ showGroup([("ryn", "colere", .16), ("sael", "raison", .39), ("mara", "neutre", .64), ("elias", "reflechit", .86)])
-    ryn colere "J'ai des noms de Gardiens dont on m'a jamais expliqué la mort. On nous a juste dit qu'ils avaient enfreint une règle ou qu'ils avaient disparu de leur secteur. Si je peux enfin lire leurs dossiers, je vois pas ce que j'ai à hésiter."
-    sael raison "Il y a aussi les décisions prises à la frontière. Les familles ont le droit de savoir ce qui est arrivé aux leurs."
-    mara "D'accord. Mais on parle des rapports sur les morts, ou aussi de tout ce qu'ARCHIVE garde sur les vivants ? Parce que c'est pas la même chose."
-    elias reflechit "On a déjà du mal à vérifier une panne dans cette station. Moi, si on me donne les données complètes, je prends. Mais j'ai pas besoin de savoir ce que Mara a raconté à son médecin."
-    $ hideGroup()
-    $ showGroup([("nyra", "raison", .18), ("julian", "raison", .40), ("noam", "reflexion", .64), ("iris", "inquiet", .86)])
-    nyra raison "C'est précisément ce qui me pose problème. Le texte ne prévoit aucune exception. Je veux les rapports autant que vous, mais relisez la phrase. Il n'est pas écrit que seules les décisions de Kami deviennent consultables."
-    julian raison "On ne change ni les sanctions ni les pouvoirs de Kami. Elle possède déjà ces informations. Personne n'obtiendra de nouveau moyen de pression sur les autres, on aura juste accès à ce qu'elle sait."
-    $ hideGroup()
-    $ showGroup([("ryn", "agace", .20), ("sael", "raison", .46), ("noam", "inquiet", .76)])
-    ryn agace "Ça nous aurait bien aidés hier. Si on avait pu lire ton dossier, Noam, on aurait peut-être compris ce qui t'arrive au lieu de demander à tout le monde."
-    sael raison "Des antécédents auraient permis d'écarter certaines hypothèses. Je n'aurais pas eu à partir de rien."
-    "Je regarde Sael. J'ai encore en tête la main de Ryn sur ma mâchoire. Elle parle de mon dossier comme si j'étais pas dans la pièce."
-    think "Julian dit qu'on ne donnerait aucun pouvoir nouveau aux gens. Pourtant Ryn vient de dire exactement ce qu'il ferait de ces informations."
+    scene bg_conclave at adaptive_fullscreen
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("julian", "sourire"), ("nyra", "raison"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("iris", "neutre"), ("noam", "fatigue")], instant=True)
+    with dissolve
+    "Julian attend que l'écran s'éteigne. Il se lève de nouveau et pose les deux mains sur la table."
+    julian determine "Il y a un an, à Nexus, nous avons laissé une machine décider de ce que nous avions le droit de savoir. Un an ! Et maintenant, devant nous, une proposition de quelques mots pourrait rendre aux habitants une partie de ce qu'on leur a pris. Je ne sais pas ce que vous faites, vous, quand vous regardez la Terre par le hublot, mais moi, j'aimerais pouvoir leur annoncer autre chose qu'un quatrième, un cinquième échec."
+    lysa blase "Tu parles à nous ou à la caméra derrière toi ?"
+    julian sourire "Aux deux, ma chère Lysa. Je n'ai pas la chance de pouvoir rentrer dans un studio après cette réunion."
+    mara agace "Tu pourrais essayer de nous parler normalement, déjà."
+    julian taquin "Très bien. Je recommence. On vote pour, et pour une fois, on ne passe pas trois heures à chercher qui nous en empêchera. C'est mieux ?"
+    noam agace "C'est surtout plus court."
+    "Il me pointe du doigt, amusé, comme si je venais de lui donner raison. Tomas lève la main sans attendre qu'il se rassoit."
+    tomas raison "J'ai une demande qui est en attente depuis avant le Conclave. Un rapport sur les changements de distribution à Harmonie. J'ai la référence, je peux voir qu'il existe, mais on me renvoie vers un résumé de trois paragraphes. Il y a des tableaux cités dans ce résumé que je n'ai jamais vus."
+    elias reflexion "Attends, t'as demandé le rapport entier ou juste les tableaux ?"
+    tomas "Les deux. Pourquoi ?"
+    elias raison "Parce que dans les fiches de maintenance, parfois tu retrouves un tableau sous une autre référence. Il faudrait que je te montre. Enfin, si c'est le même système de classement."
+    tomas surpris "Ah... non, je n'y ai pas pensé. Tu pourras regarder avec moi ?"
+    julian agace "Vous allez chercher vos tableaux après, non ? Ce qui importe, c'est qu'il n'aurait pas dû passer des semaines à les réclamer."
+    elias fatigue "Je répondais à Tomas. C'est bon."
+    elen inquiet "Moi, j'aimerais bien savoir ce qu'il s'est passé aux campements. Je sais qu'on en a déjà parlé, mais... on a reçu des chiffres, et après plus rien. Je suis presque sûre d'avoir vu une femme avec un petit garçon sur une des vidéos. Depuis, chaque fois que je vois un rapport sur Limen, je cherche s'il y a quelque chose."
+    ryn fatigue "Tu retrouveras pas une personne juste avec ça, Elen. Il y en avait des milliers."
+    elen triste "Je sais. C'est juste que j'aimerais bien essayer."
+    "Ryn se gratte la nuque. Il baisse les yeux et laisse Tomas lui montrer quelque chose sur la tablette."
+    sael raison "Il faudrait aussi pouvoir retrouver les décisions prises à la frontière. Les familles des Gardiens n'ont pas toutes reçu les mêmes explications. J'aimerais savoir à qui elles peuvent s'adresser quand elles veulent faire rectifier un rapport."
+    ryn agace "Et les familles des gens qui essayaient de traverser, elles, elles attendent quoi depuis tout ce temps ?"
+    sael colere "Je n'ai pas dit qu'elles devaient attendre ! Je parlais des Gardiens parce que ce sont les dossiers que je connais."
+    ryn raison "Ouais, ben chaque fois que tu parles de la frontière, c'est quand même ceux-là que tu connais le mieux."
+    mara colere "Ça va, vous deux. Je vous jure, si on repart sur le vote des frontières, je vais me coucher. On a déjà passé une journée entière à vous écouter."
+    sael fatigue "Je n'ai pas l'intention de recommencer ce débat."
+    "Ryn fait glisser son verre vers lui. Sael regarde le mouvement, mais ne dit plus rien."
+    nyra raison "Tomas, fais défiler jusqu'à la formulation. Pas ton rapport."
+    tomas reflexion "Attends. J'ai fermé le document par erreur... Voilà."
+    lysa reflexion "C'est tout ? Il y a même pas de page suivante ?"
+    tomas "Non."
+    lysa blase "Ça a dû prendre cinq secondes à écrire."
+    julian rire "Une excellente mesure n'a pas besoin de cinquante pages pour être comprise !"
+    nyra raison "Ça dépend de ce qu'on oublie dans les cinquante pages. Je vous ai déjà montré le texte hier. Il n'y a pas de distinction entre les rapports dont parle Tomas et les dossiers individuels."
+    mara "Individuels comment ? Les trucs d'identité ?"
+    nyra raison "Entre autres. Ce qu'ARCHIVE conserve sur votre famille, votre travail, votre santé. Je ne sais pas jusqu'où ça va, justement."
+    elen surpris "Même les notes qu'on envoie à Goumi ?"
+    elias reflexion "Je crois pas que Goumi envoie toutes ses conversations à ARCHIVE."
+    elen inquiet "Tu crois ou tu sais ? Parce que je lui ai posé des questions vraiment débiles."
+    elias hesitation "Ben... je crois."
+    mara rire "Qu'est-ce que tu lui as encore demandé ?"
+    elen colere "Rien ! Je vais pas vous le raconter maintenant, c'est pas la question !"
+    "Je souris malgré moi. Elen essaie de refermer son verre alors que le bouchon est à côté. Iris le lui tend."
+    julian sourire "Je suis prêt à risquer que l'humanité découvre mes conversations avec un robot ménager si c'est le prix de la liberté."
+    lysa blase "Je suis sûre qu'elle t'en sera reconnaissante."
+    iris reflexion "Mais pour les renseignements vraiment personnels, Nyra, tu sais si on peut en retirer certains nous-mêmes ?"
+    nyra raison "Je n'ai trouvé aucune disposition qui le permette. On pourra poser la question à Kami."
+    julian determine "Attendez. On est en train de discuter de ce qu'un voisin pourrait hypothétiquement lire, alors que nous avons des gens qui sont réellement morts. Ryn vient de vous dire qu'il n'a même pas de réponses sur ses camarades. Je n'ai pas envie de lui expliquer en rentrant que nous avions peur qu'on lise nos dossiers."
+    ryn raison "Ben là-dessus, je suis d'accord. Moi, si quelqu'un veut fouiller dans ma vie, qu'il fouille. Ça m'est égal."
+    iris agace "Tant mieux pour toi. Tu peux pas répondre à la place des autres."
+    ryn "J'ai pas dit que je répondais à votre place."
+    tomas inquiet "Il faut peut-être distinguer les fichiers que les administrations ont réellement le droit de conserver et ceux qui..."
+    julian agace "Tomas, tu veux vérifier leur droit de conserver les fichiers avant de nous autoriser à les lire ? On ne va jamais en sortir !"
+    tomas colere "Non, laisse-moi finir ! Je voulais dire qu'on ne peut même pas savoir ce qu'elles conservent tant qu'on n'a pas accès à l'index."
+    "Julian ouvre les bras, satisfait. Tomas a l'air de regretter de lui avoir donné un argument."
+    julian determine "Eh bien voilà ! On tourne autour de la même chose depuis vingt minutes. Vous avez peur d'informations dont vous ignorez la nature, et pour connaître leur nature, il faudrait y avoir accès. À un moment, il va falloir prendre un risque."
+    noam reflexion "On pourrait demander une liste des catégories. Pas les dossiers eux-mêmes."
+    nyra raison "C'est ce que j'aurais préféré. Mais ce n'est pas la proposition devant nous."
+    mara fatigue "On peut peut-être voter demain, après avoir regardé ça ? J'en sais rien, moi. On a le droit de demander."
+    lysa blase "Tu veux vraiment que Kami nous fasse un sixième discours sur les horaires ?"
+    elen "Moi je veux bien une pause, surtout."
+    "Il n'y a pas de réponse. Elias regarde l'horloge et vide son verre. Julian se rassoit, puis remet son siège en place avec un bruit qui fait sursauter Elen."
+    julian reflexion "Écoutez. Je ne vous demande pas de prétendre que le texte est parfait. Je dis que Kami possède déjà ces données, qu'elle ne va pas en acquérir une seule de plus et que ses sanctions resteront exactement les mêmes. Personne n'obtiendra de nouveau moyen de pression sur les autres. Le seul changement, c'est qu'on pourra enfin vérifier ce qu'elle fait."
+    ryn raison "Et parfois ça peut même aider. Regarde hier, Noam. Si on avait pu lire ton dossier, on aurait peut-être compris ce que t'avais sans aller demander à la moitié du Conclave."
+    noam surpris "Quoi ?"
+    ryn agace "Bah quoi ? Je parle d'avoir des renseignements fiables. Tu nous aurais pas envoyés chier si on avait su exactement quoi te demander."
+    sael reflexion "Il y a certaines choses que j'aurais pu vérifier autrement, effectivement. Je ne prétends pas que ça aurait tout résolu."
+    iris colere "Sérieusement ? On est encore là-dessus ?"
+    "Je regarde d'abord Ryn, puis Julian. Ce dernier hoche la tête, comme si la remarque de Ryn confirmait son discours. Je sens ma gorge se serrer."
+    think "Pas de nouveau moyen de pression ? Ryn vient littéralement de dire ce qu'il ferait de mon dossier."
     $ hideGroup()
     jump j15_vote_archive_refutation
+
 
 label j15_vote_archive_refutation:
     call refutation_run("j15_archive_privacy") from _call_j15_archive_refutation
     $ j15_vote_refuted = isinstance(_return, (tuple, list)) and _return[0] == "success"
     if not j15_vote_refuted:
         scene bg_conclave at adaptive_fullscreen
-        $ showGroup([("noam", "reflexion", .30), ("nyra", "raison", .70)])
+        $ showGroup([("noam", "reflexion", .30), ("nyra", "raison", .70)], instant=True)
         nyra raison "Noam. Ne confonds pas le droit de consulter les décisions de Kami avec l'accès au dossier de ton voisin. C'est cette distinction qu'il faut établir."
         $ hideGroup()
         menu:
@@ -140,51 +207,92 @@ label j15_vote_archive_accessible:
             jump j15_vote_archive_accessible
 
 label j15_vote_archive_response:
-    scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("noam", "determine", .18), ("julian", "reflexion", .43), ("nyra", "raison", .68), ("iris", "inquiet", .88)])
+    scene bg_conclave at adaptive_fullscreen
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("julian", "sourire"), ("nyra", "raison"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("iris", "neutre"), ("noam", "fatigue")], instant=True)
+    with dissolve
     call play_noam_interupt
-    noam determine "Non. Tu viens de dire qu'on ne donnerait à personne de nouveau moyen de pression. Le texte dit toutes les informations, Julian. Si ça passe, Ryn pourra lire mon dossier alors qu'hier il en était incapable. Lui, il y gagne quelque chose. Moi, je perds le droit de choisir ce que je lui raconte."
-    julian raison "Attends, je ne dis pas que c'est souhaitable. Je dis qu'on a une occasion de rendre publiques les décisions de Kami."
-    noam colere "Mais c'est pas uniquement ça qu'on vote ! Nyra nous l'a dit hier. On ne sait même pas ce qu'il y a dans ces dossiers et tu nous demandes de les mettre à disposition de tout le monde."
-    $ hideGroup()
-    $ showGroup([("noam", "colere", .17), ("sael", "raison", .42), ("ryn", "agace", .65), ("iris", "inquiet", .87)])
-    noam colere "Sael, si t'avais lu un truc suspect sur moi hier, tu m'aurais laissé sortir de ta chambre quand je te l'ai demandé ? Ou ça t'aurait donné une raison de plus de me retenir ?"
-    sael raison "Je voulais savoir si tu faisais une crise. Je n'avais pas l'intention de te blesser. Avec des renseignements fiables, j'aurais peut-être procédé autrement."
-    noam colere "Mais c'était à moi de décider si je voulais te parler de ma santé ! Je t'ai dit non. Plusieurs fois. Tu t'es arrêtée seulement quand Ryn m'a lâché."
-    ryn colere "Tu veux qu'on recommence toute cette histoire ? On essayait de t'aider, putain."
-    iris colere "Et il vous a demandé d'arrêter. Vous l'avez entendu. Ce n'est pas parce qu'on pense savoir ce qui arrive à quelqu'un qu'on peut décider à sa place."
-    "Sael baisse un instant les yeux. Ryn ouvre la bouche, mais Iris se tourne déjà vers l'écran."
+    noam determine "Attends, Julian. Tu dis que personne ne va obtenir de nouveau moyen de pression. Mais Ryn vient de te dire qu'il aurait lu mon dossier hier. Il pouvait pas le faire hier ! Qu'est-ce qu'on lui donne, alors ?"
+    julian reflexion "Je pense que Ryn voulait dire qu'il aurait pu t'aider plus efficacement."
+    noam colere "Je sais très bien ce qu'il voulait faire. J'étais là."
+    ryn colere "Oh, ça va. J'ai pas demandé qu'on mette ta photo sur les écrans de la station."
+    noam colere "Non, t'as préféré me plaquer contre un mur. Sael, si t'avais trouvé quelque chose dans mon dossier, tu m'aurais lâché ? Ou tu te serais dit que t'avais raison de faire ce que tu faisais ?"
+    sael inquiet "Noam, je ne peux pas te répondre sans savoir ce que j'aurais trouvé. Je n'avais pas envie de te faire de mal. Tu le sais."
+    noam colere "Mais je t'ai demandé d'arrêter ! J'avais pas besoin que tu regardes un document pour décider si j'avais le droit de sortir !"
+    sael colere "Je t'ai entendu !"
+    "Sael a élevé la voix bien plus fort qu'elle ne le voulait. Elle ramène sa tablette contre elle. Ryn se redresse et Iris repousse son propre siège."
+    iris colere "Alors pourquoi t'as pas arrêté ? Je vous avais dit de le laisser tranquille. Je vais pas vous le répéter tous les matins quand même."
+    ryn colere "Mais on a compris ! Il a fallu que je me prenne un coup dans le ventre aussi, je te rappelle. T'aurais préféré qu'on le laisse seul alors qu'il faisait n'importe quoi ?"
+    mara agace "Vous êtes obligés de régler vos comptes maintenant ? Il y a huit autres personnes dans cette salle."
+    elen inquiet "Moi, j'avais même pas compris ce que vous lui aviez fait hier..."
+    noam fatigue "Laisse, Elen. C'est pas grave."
+    elen triste "Mais si tu cries comme ça, c'est que c'est grave, non ?"
+    "Je m'en veux de lui avoir répondu sur ce ton. J'essaie de lui adresser un signe de la main, mais Julian intervient déjà."
+    julian determine "Mes amis, nous sommes au cinquième scrutin, pas à l'audience disciplinaire de Ryn ! On est tous épuisés, on a tous fait des choses stupides ici. Essayons de ne pas transformer une décision qui concerne la Terre entière en règlement de comptes personnel."
+    lysa reflexion "Sauf qu'il a pas complètement tort. C'est bien toi qui disais que rien ne changeait entre les gens."
+    elias raison "Il a juste dit que Kami aurait pas plus de pouvoir. Non ?"
+    nyra raison "Il a dit les deux. Noam a raison sur ce point précis."
+    julian agace "D'accord ! Je retire la phrase si elle vous déplaît. Mais vous n'allez pas me faire croire que vous avez vécu jusqu'à aujourd'hui sans entendre de rumeurs sur quelqu'un. Avec ou sans ARCHIVE, les gens se parlent. Les informations circulent déjà."
+    noam raison "Une rumeur, tu peux la contester. Un document avec ton nom dessus, les gens vont croire qu'il est vrai. Surtout s'il vient de Kami."
+    tomas reflexion "Je ne suis pas certain que ce soit toujours le cas. Il existe des erreurs dans les registres, et les gens le savent. Mais, oui, beaucoup feront confiance à l'origine du document."
+    julian reflexion "Et l'accès aux pièces permettra de démontrer que certaines informations sont fausses. C'est précisément pour ça que Tomas veut les rapports."
+    tomas hesitation "Oui. Sur les décisions administratives, c'est ce que je souhaite."
+    mara raison "Et celui qui n'a pas envie de passer deux semaines à expliquer à son voisin pourquoi son nom apparaît dans un dossier ? Il fait quoi ?"
+    elias "Il peut... enfin, non, ça dépend du dossier."
+    "Elias se renfrogne. Il fixe le verre vide devant lui. Nyra l'éloigne du bord de la table sans commentaire."
+    iris reflexion "Et les gens qui n'ont rien demandé ? Je pense pas à moi ou à Ryn. Je pense à un gamin dont tout le monde pourrait savoir ce qui est arrivé à sa famille. On peut pas lui dire qu'il a qu'à démentir les gens."
+    julian inquiet "Je ne suis pas favorable à ce qu'on aille raconter la vie d'un enfant, Iris."
+    iris raison "Je sais, Julian. Mais est-ce que le texte l'empêche ?"
+    "Julian regarde Nyra. Elle fait un petit mouvement de tête en direction de l'écran."
     $ hideGroup()
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     $ bc_show("iris", "raison")
-    iris raison "Kami. Les dossiers médicaux des enfants, les renseignements sur leurs parents, les traitements qu'ils suivent : ils sont concernés eux aussi ?"
+    iris raison "Kami, est-ce que les informations personnelles sur les enfants et leurs familles seraient consultables par n'importe qui ? Même si les gens concernés ne donnent pas leur accord ?"
     $ bc_hide()
     kami "L'amendement ne contient aucune exception pour les informations médicales ou celles des mineurs détenues par ARCHIVE."
     $ bc_show("iris", "inquiet")
-    iris inquiet "Alors est-ce qu'on peut exclure ces données du texte ? On garde l'accès aux décisions publiques, mais les informations médicales restent protégées."
+    iris inquiet "Alors... est-ce qu'on peut ajouter une exception ? On ouvre les rapports sur tes décisions, mais pas les données personnelles. Ça nous éviterait de nous disputer sur un truc que personne ici ne veut."
     $ bc_hide()
-    kami "Non. Les propositions déposées le premier jour sont définitives. Vous votez sur celle qui a été tirée au sort."
+    kami "Non. Vous ne pouvez pas réécrire aujourd'hui les propositions déposées le premier jour."
+    $ bc_show("iris", "agace")
+    iris agace "Même pas retirer une partie ? On est onze ici, on pourrait se mettre d'accord."
+    $ bc_hide()
+    kami "Vous votez sur le texte qui a été tiré au sort. Je vous rappelle que ce n'est pas moi qui l'ai rédigé."
     $ bc_show("iris", "colere")
-    iris colere "Tu nous demandes donc de choisir entre les deux alors qu'on pourrait très bien les séparer."
+    iris colere "Oui, bon, on a compris."
     $ bc_hide()
-    kami "Je vous demande de voter sur votre propre proposition. Ce n'est pas moi qui ai écrit cette phrase."
     hide screen kami_broadcast_ui
-    scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("iris", "inquiet", .20), ("julian", "raison", .43), ("mara", "neutre", .66), ("tomas", "raison", .87)])
-    julian raison "Iris, attends. Pense aussi aux familles qui attendent des réponses depuis des mois. On ne va peut-être pas avoir une autre occasion de leur donner les documents."
-    iris fatigue "Je sais. Et ça m'emmerde. Mais je vois des gens qui m'ont confié des choses justement parce que personne d'autre n'était censé les apprendre. Je peux pas décider aujourd'hui que leurs voisins auront le droit de tout lire."
-    mara neutre "Je voudrais quand même qu'on sache ce qu'elle nous cache. Mais j'aimerais aussi qu'on arrête de parler comme si quelqu'un qui veut garder une partie de sa vie pour lui avait forcément quelque chose à se reprocher."
-    tomas raison "Les deux positions sont défendables. Le problème, c'est que le texte ne nous permet pas de choisir séparément. Il faut prendre une décision sur ce texte précis, pas sur celui qu'on aurait aimé avoir."
-    "Iris reste devant son pupitre sans répondre. Julian la regarde encore quelques secondes, puis se rassoit."
-    $ hideGroup()
-    $ showGroup([("elen", "inquiet", .25), ("lysa", "neutre", .52), ("noam", "reflexion", .79)])
-    elen inquiet "On peut vraiment pas faire un deuxième vote après ? Un truc juste sur les rapports ?"
-    lysa neutre "Pas si personne l'a proposé le premier jour. Ça aurait été bien de le savoir avant."
-    "Elen relit la proposition en silence. Pour la première fois depuis le début du débat, personne ne cherche à remplir le silence."
+    scene bg_conclave at adaptive_fullscreen
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("julian", "sourire"), ("nyra", "raison"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("iris", "neutre"), ("noam", "fatigue")], instant=True)
+    with dissolve
+    "Iris récupère sa tablette. Elle reste debout, le regard fixé sur le texte. Elen se penche vers elle."
+    elen inquiet "Tu veux qu'on lui demande quand même pour un autre jour ? Il en reste quinze. On peut peut-être lui proposer de remplacer un vote qui sert à rien."
+    nyra raison "On ne connaît pas les textes des prochains votes, Elen."
+    elen hesitation "Ah. Oui. Mais on peut toujours lui demander, non ?"
+    lysa fatigue "Elle vient de dire non trois fois. Si tu veux, on lui redemandera demain, mais là je crois qu'elle s'amuse."
+    julian determine "Je ne veux pas que cette réunion se termine encore une fois sur une promesse pour demain. Iris, regarde-moi. On aura peut-être plus jamais la possibilité d'ouvrir ces fichiers. J'ai passé quinze jours à entendre que nous n'avions pas les informations nécessaires pour décider. Maintenant, on nous donne la possibilité de les avoir et on va nous-mêmes les refermer ?"
+    iris fatigue "Arrête, Julian. J'ai pas dit que je voulais les refermer."
+    julian inquiet "Alors qu'est-ce que tu veux faire ?"
+    iris colere "J'en sais rien ! J'étais venue pour voter pour, moi ! Je m'étais dit que pour une fois on aurait pas besoin de se demander si un rapport était caché. Puis Ryn a parlé de Noam et... ça m'a gonflée. Je me suis imaginée à sa place. J'ai pas envie que vous vous passiez mon dossier quand je suis pas dans la pièce."
+    ryn agace "Mais j'ai jamais demandé à voir ton dossier."
+    iris agace "Je sais. C'est un exemple."
+    "Ryn lève une main, puis renonce. Iris s'assied. Julian se penche un peu vers elle, mais il garde la voix plus basse."
+    julian reflexion "Je comprends ce que tu dis. Vraiment. Mais il y a des familles qui attendent depuis des mois. On leur dit quoi, à elles ?"
+    iris triste "Je sais pas. Tu veux que je te réponde quoi ?"
+    "Elen ouvre la bouche. Elle regarde Sael, qui lui fait signe d'attendre, puis rabat son bouchon sur son verre."
+    tomas fatigue "Si on pouvait consulter les rapports et protéger les dossiers personnels, je pense qu'on ne serait plus en train de discuter. Mais ce n'est pas le choix qu'on nous donne."
+    mara fatigue "Merci, Tomas, on a bien compris."
+    tomas agace "Je sais, Mara. J'essaie de faire avancer la réunion."
+    mara raison "Ben fais-nous voter, alors. On changera plus d'avis en se répétant ça pendant une heure."
+    elias fatigue "On peut avoir deux minutes ? J'ai envie de réfléchir sans que quelqu'un me dise quoi penser."
+    julian neutre "Très bien. Deux minutes."
+    "Il se rassoit enfin. Je regarde Iris. Elle ne me regarde pas. Au bout d'un moment, Lysa cherche quelque chose sous la table et Elias lui ramasse son stylet. Je n'ai aucune idée de ce que les autres vont faire."
+    pause 0.6
+    "La salle finit par se taire. Nyra consulte l'heure, puis fait signe à l'écran."
     $ hideGroup()
     jump j15_vote_archive_ballot
+
 
 label j15_vote_archive_ballot:
     $ vote_phase3_amendment_override = DOSSIER_PROPOSITIONS["p5_vote_archive"]["formulation"]
@@ -222,7 +330,7 @@ label j15_vote_archive_ballot:
     kami "Merci pour votre participation. Vous pouvez disposer."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("julian", "agace", .18), ("ryn", "colere", .43), ("tomas", "raison", .66), ("nyra", "raison", .87)])
+    $ showGroup([("julian", "agace", .18), ("ryn", "colere", .43), ("tomas", "raison", .66), ("nyra", "raison", .87)], instant=True)
     julian agace "On y était presque. Je sais même pas quand on aura une autre occasion pareille."
     ryn colere "Bon, qui a voté contre ? On a passé une heure à discuter, j'aimerais au moins savoir qui nous a bloqués."
     nyra raison "Non. Les bulletins sont secrets. Si quelqu'un veut expliquer son vote, il le fera de lui-même. Je ne veux pas d'interrogatoire."
@@ -233,10 +341,10 @@ label j15_vote_archive_ballot:
     "Je préfère ne pas traîner dans la salle. Je consulte l'heure, puis range ma tablette sans ouvrir la conversation avec Kael."
     "Je ne sais pas ce qu'il a trouvé. Après le débat, je n'ai plus envie de lui courir après pour lui demander des comptes."
     "Iris me rejoint dans le couloir."
-    $ showGroup([("iris", "fatigue", .30), ("noam", "reflexion", .70)])
+    $ showGroup([("iris", "fatigue", .30), ("noam", "reflexion", .70)], instant=True)
     iris fatigue "Noam. T'as un moment ce soir ? J'aimerais qu'on parle, mais pas ici."
     noam "Ouais. Dans ma chambre ?"
-    iris neutre "D'accord. Je viendrai après avoir rangé deux trucs à l'infirmerie."
+    iris neutre "D'accord. Je vais d'abord passer dans ma chambre. Je te rejoins tout à l'heure."
     $ hideGroup()
     scene bg_chambre at adaptive_fullscreen with fade
     "Je rentre me reposer. J'ai encore des arguments qui tournent dans ma tête, mais pour une fois je n'ai pas perdu une partie de mon après-midi."
@@ -247,7 +355,7 @@ label j15_vote_archive_evening:
     scene bg_chambre at adaptive_fullscreen with fade
     play music audio.music_friendship_02 fadein 1.5 fadeout .6
     "Quelqu'un frappe à la porte. Je reconnais Iris avant même d'avoir fini de l'ouvrir."
-    $ showGroup([("iris", "fatigue", .30), ("noam", "neutre", .70)])
+    $ showGroup([("iris", "fatigue", .30), ("noam", "neutre", .70)], instant=True)
     iris fatigue "Je peux entrer ? J'ai pas envie que Ryn me tombe dessus."
     noam "Bien sûr. Assieds-toi."
     "Elle regarde le cache devant la caméra."
@@ -258,7 +366,9 @@ label j15_vote_archive_evening:
         noam surpris "Toi aussi ?"
     else:
         noam surpris "Ah... C'était toi."
-    iris raison "Je pensais que je pourrais voter pour. Même ce matin. Mais quand tu as demandé à Sael ce qu'elle aurait fait de ton dossier, j'ai compris que j'aurais pas pu expliquer mon vote aux gens que j'ai soignés. J'en connais qui auraient eu honte de sortir de chez eux si leurs voisins avaient appris certaines choses."
+    iris fatigue "J'avais vraiment l'intention de voter pour, tu sais. Quand Ryn a parlé de ton dossier, j'ai eu envie de lui dire d'aller se faire foutre. Et après je me suis dit que j'aurais peut-être été curieuse, moi aussi, de lire des trucs sur les autres. Même si j'avais pas le droit de leur demander."
+    noam reflexion "Sur moi ?"
+    iris hesitation "Peut-être. J'en sais rien. C'est ça qui me plaît pas. J'ai pas envie qu'on devienne comme ça. Et je voudrais pas que quelqu'un puisse lire des trucs sur moi juste parce qu'il s'ennuie."
     iris fatigue "En même temps, j'arrête pas de penser aux familles dont Tomas parlait. Ça me paraît injuste de leur demander d'attendre encore."
     menu:
         "La rassurer.":
@@ -298,24 +408,26 @@ label j15_vote_archive_evening:
     "Elle se lève et remet sa veste en place."
     iris "Allez. Dors un peu. On se voit demain."
     $ hideGroup()
-    scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    "Je sors chercher un verre d'eau avant de me coucher. Il y a encore de la lumière derrière le comptoir de la cafétéria."
-    scene cafeteria2 at adaptive_fullscreen with dissolve
-    $ showGroup([("nyra", "reflexion", .28), ("noam", "neutre", .70)])
-    nyra raison "Goumi, tu peux me redonner la quantité restante, s'il te plaît ? Pas celle de la livraison. Celle du stock actuel."
-    goumi vide "Les quantités affichées correspondent à mon dernier relevé."
-    nyra reflexion "Tu as bien intégré ce qu'on a reçu hier ?"
-    goumi vide "Oui."
-    noam reflexion "Un problème ?"
-    nyra raison "Je pensais qu'on avait davantage de marge. Je vais reprendre l'inventaire demain matin avec les bordereaux. Ça peut attendre."
-    noam "D'accord. Bonne nuit."
-    nyra neutre "Bonne nuit, Noam."
-    $ hideGroup()
-    scene bg_chambre at adaptive_fullscreen with fade
+"Je referme la porte derrière elle et m'assieds sur mon lit. J'ai à peine commencé à retirer mes chaussures que ma tablette vibre."
+    call messenger_play("nyra", "nyra", [
+        ("nyra", "Tu es encore réveillé ?"),
+        ("noam", "Oui. Quoi ?"),
+        ("nyra", "Tu as mangé à la cafétéria ce soir ?"),
+        ("noam", "Non, pourquoi ?"),
+        ("nyra", "Goumi me donne des quantités qui ne correspondent pas à ce que j'avais prévu après la livraison d'hier."),
+        ("noam", "Il manque des trucs ?"),
+        ("nyra", "Je préfère vérifier avant de dire ça. Tu pourrais venir au stockage demain matin ? J'aimerais qu'on recompte à deux."),
+        ("noam", "Oui, si tu veux. Tu me diras quand."),
+        ("nyra", "Merci. Bonne nuit."),
+        ("noam", "Bonne nuit."),
+    ], objective_text="Lire les messages de Nyra") from _call_j15_archive_nyra_stock
+    "Je repose ma tablette. Nyra avait déjà fait garder une portion pour moi hier. Je suppose qu'elle veut simplement s'assurer qu'on en a assez pour les prochains jours."
     stop music fadeout 2.0
     $ current_period = "Nuit"
-    "Je pose le verre sur mon bureau, à côté du sac. Je me dis que je devrais essayer de retrouver celui qui me l'a laissé."
-    "Demain. Pour l'instant, j'ai juste envie de dormir."
+    "Le sac est toujours sur mon bureau. Je le replie du mieux que je peux avant d'éteindre la lumière."
+    "Demain, j'essaierai de savoir qui me l'a laissé."
+
+
     scene black with dissolve
     $ j15_vote_completed = True
     $ roadmap_complete("j15_archive_rejected")
