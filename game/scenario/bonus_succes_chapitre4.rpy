@@ -1,8 +1,11 @@
 # Scènes bonus indépendantes, sans modification de route.
 
 label bonus_succes022:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UN PEU D'AIR{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elias", "neutre", 0.27), ("kael", "neutre", 0.73)])
     elias "Avant que tu dises quoi que ce soit, ça fonctionne."
@@ -23,11 +26,14 @@ label bonus_succes022:
     kael "Deux minutes, Elias."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes023:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — À TON TOUR{/size}"
+    $ kd_music_cue(audio.music_suspicion, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "neutre", 0.17), ("mara", "neutre", 0.52), ("lysa", "neutre", 0.87)])
     mara "Bon, monsieur l'enquêteur. Et toi, t'étais où ?"
@@ -49,11 +55,14 @@ label bonus_succes023:
     noam "Je vous déteste."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes024:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE NUIT TRANQUILLE{/size}"
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "neutre", 0.27), ("noam", "neutre", 0.73)])
     iris "Tu bois du café avant d'aller te coucher ?"
@@ -75,11 +84,14 @@ label bonus_succes024:
     iris "Va te coucher."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes025:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE CALENDRIER D'ELEN{/size}"
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("elen", "neutre", 0.27), ("tomas", "neutre", 0.73)])
     elen "Le jour où Mara a essayé de déplacer la table, c'était mardi ou mercredi ?"
@@ -101,11 +113,14 @@ label bonus_succes025:
     elen "C'est pour ça que je m'y retrouve plus !"
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes026:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE ACTIVITÉ PALPITANTE{/size}"
+    $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Ah ! La cafétéria, quinze heures. Notre cher Tomas vient de s'asseoir avec sa tablette."
     kami "Il a ouvert un document. Il tourne une page. Il tourne une deuxième page."
@@ -120,11 +135,14 @@ label bonus_succes026:
     kami "Ah, il l'a trouvé."
     kami "Bon. Il reste encore combien de minutes avant le prochain vote ?"
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes027:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — SERVICE DES RÉCLAMATIONS{/size}"
+    $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Bienvenue au service des réclamations du Conclave. Que puis-je faire pour vous aujourd'hui ?"
     noam "C'est nouveau, ça ?"
@@ -144,11 +162,14 @@ label bonus_succes027:
     noam "Zéro !"
     kami "Malheureusement, il n'est pas possible de sélectionner zéro. Je vais considérer que vous êtes très satisfait."
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes028:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — UNE PORTE DE PLUS{/size}"
+    $ kd_music_cue(audio.music_anxiety, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "neutre", 0.27), ("kael", "neutre", 0.73)])
     noam "Tu pourrais ajouter un verrou à ma porte ?"
@@ -169,11 +190,14 @@ label bonus_succes028:
     kael "Je n'ai pas de cloche, Noam."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
-
 label bonus_succes029:
+    $ kd_secondary_music_begin()
+    stop music fadeout 0.4
     scene black with dissolve
     centered "{size=38}BONUS — LE DROIT DE S'ASSEOIR{/size}"
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.6)
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("lysa", "neutre", 0.27), ("julian", "neutre", 0.73)])
     julian "Tu sais très bien que je m'assois toujours à cette place."
@@ -192,4 +216,5 @@ label bonus_succes029:
     lysa "Ah, finalement tu l'as trouvée tout seul."
     $ hideGroup()
     scene black with dissolve
+    $ kd_secondary_music_end()
     return
