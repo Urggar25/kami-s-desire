@@ -17,7 +17,7 @@ label _28_0_1_1_0_0_1_REVEIL:
     $ j28_secret_zero_contact = False
     call show_chapter_title("Début du chapitre 9", "Chapitre 9 — Le dernier départ") from _call_show_chapter_title_12
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     "Je me réveille avec un mal de dos horrible. J'ai encore dormi sur la banquette du labo."
     "Je cherche ma tablette entre les coussins. Je finis par la retrouver."
@@ -64,7 +64,7 @@ label _28_0_1_1_0_0_1_REVEIL:
 
 label _28_0_1_1_0_0_1_REUNION:
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.9
+    play music audio.music_mystery_02 fadein 0.9 fadeout 0.7 volume 1.0 if_changed
     "Mara arrive avec deux tasses. Elias la suit avec un sac et sa caisse à outils."
     $ showGroup([("mara", "rire", 0.13), ("elias", "fatigue", 0.37), ("tomas", "fatigue", 0.61), ("noam", "neutre", 0.84)])
     elias fatigue "La prochaine fois, tu portes ton sac toute seule."
@@ -322,7 +322,7 @@ label _28_0_1_1_0_0_1_EXPEDITION:
     $ current_period = "Après-midi"
     # L’indicateur de période du HUD gère la transition.
     scene bg_conduit_reseau at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.6
+    play music audio.music_anxiety fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     $ flashlight_on(0)
     "Elias pousse son sac dans le conduit. Il se coince régulièrement et il commence à s'énerver."
     $ showGroup([("elias", "fatigue", 0.30), ("noam", "neutre", 0.70)])
@@ -407,7 +407,7 @@ label _28_0_1_1_0_0_1_EXPEDITION:
 
 label _28_0_1_1_0_0_1_RETOUR:
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 0.8
+    play music audio.music_friendship_01 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Nyra et Kael sont devant le terminal. Tomas a sorti ses notes. Elias pose le sac par terre."
     $ showGroup([("nyra", "reflexion", 0.14), ("kael", "calme", 0.34), ("elias", "fatigue", 0.54), ("noam", "inquiet", 0.80)])
     elias joie "Bon, j'ai trouvé les pièces."
@@ -449,7 +449,7 @@ label _28_0_1_1_0_0_1_OBSERVATION:
     $ current_period = "Soir"
     # L’indicateur de période du HUD gère la transition.
     scene bg_conduit_reseau at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    play music audio.music_suspicion fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     $ flashlight_on(0)
     "Je passe par les conduits pour retourner vers les dortoirs. En passant au-dessus de la cafétéria, j'entends des gens discuter."
     $ flashlight_off()
@@ -494,7 +494,7 @@ label _28_0_1_1_0_0_1_OBSERVATION:
 
 label _28_0_1_1_0_0_1_FIN:
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.8
+    play music audio.music_mystery_02 fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     "Il reste Kael dans le laboratoire. Il range les documents, les pièces sont toujours sur la table."
     $ showGroup([("kael", "calme", 0.33), ("noam", "fatigue", 0.69)])
     kael calme "Ah, t'es revenu. Je savais pas si tu dormirais ici ce soir."
