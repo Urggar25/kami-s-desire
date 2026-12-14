@@ -121,7 +121,7 @@ label decouverte_stockage:
 
     $ decouverte_stockage = True
 
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2, fadeout=0.8)
     think "J'imaginais une petite réserve, mais la porte de la salle de stockage est presque aussi large que celle d'un entrepôt."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("stockage", "bg_stockage") from _call_MAYBE_PLAY_SCRIPTED_DOOR_351
