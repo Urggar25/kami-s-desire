@@ -115,7 +115,7 @@ init python:
         x = member[2] if len(member) > 2 else _group_auto_x(count, index)
         return tag, expr, x
 
-    def showGroup(members, y=1.0, layer="master", zorder=0):
+    def showGroup(members, y=1.0, layer="master", zorder=0, instant=False):
         """
         members : liste de tuples (tag, expr) ou (tag, expr, x)
         ex: showGroup([("lysa","neutre",0.15), ("julian","sourire",0.5)])
@@ -146,13 +146,17 @@ init python:
             old_layer = state.get("layer", layer)
             if not renpy.showing(tag, layer=old_layer):
                 continue
+            if instant:
+                renpy.hide(tag, layer=old_layer)
+                continue
             x = state.get("x", store.char_pos.get(tag, 0.5))
             expr = state.get("expr", "neutre")
             old_y = state.get("y", y)
             renpy.show(f"{tag} {expr}", tag=tag, at_list=[char_group_exit(x, old_y, state.get('group_scale',1.0))], layer=old_layer)
 
         if any(tag not in next_tags for tag in old_tags):
-            renpy.pause(GROUP_EXIT_TIME, hard=True)
+            if not instant:
+                renpy.pause(GROUP_EXIT_TIME, hard=True)
             for tag in old_tags:
                 if tag not in next_tags:
                     old_layer = store.char_state.get(tag, {}).get("layer", layer)
@@ -171,14 +175,16 @@ init python:
             scale = kd_group_scale_cap(len(members))
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2)
-            if already:
+            if instant:
+                at = char_group_place(x, y, scale)
+            elif already:
                 at = char_group_move(x, y, from_x, scale, old_scale)
             else:
                 at = char_group_enter(x, y, scale)
                 entered = True
             renpy.show(f"{tag} {expr}", tag=tag, at_list=[at], layer=layer, zorder=zorder + depth)
 
-        if entered:
+        if entered and not instant:
             renpy.pause(GROUP_ENTER_TIME, hard=True)
         store.group_members = next_tags
         # Force l'autofocus à recadrer au prochain locuteur / à la prochaine narration.
