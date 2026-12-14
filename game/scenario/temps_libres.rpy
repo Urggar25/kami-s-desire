@@ -1,5 +1,5 @@
 label lysa_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_356
     scene bg_repos at adaptive_fullscreen with fade
     "En passant devant la salle de repos, j'aperçois Lysa seule. Elle ne me remarque pas, alors je poursuis discrètement jusqu'à la cafétéria."
@@ -57,7 +57,7 @@ label lysa_link_1:
     jump FREE_TIME_END
 
 label lysa_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_359
     scene bg_observation at adaptive_fullscreen with fade
     "Dans la salle d'observation, Lysa garde le visage si près de la baie vitrée qu'elle semble vouloir passer au travers."
@@ -106,7 +106,7 @@ label lysa_link_2:
     jump FREE_TIME_END
 
 label lysa_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_anxiety, fadein=1.2, fadeout=0.8)
     scene black
     "Un choc sourd traverse le couloir de la cafétéria. Lorsque j'entre dans la salle du canon, l'air y est encore brûlant."
     call MAYBE_PLAY_SCRIPTED_DOOR("canon", "bg_canon") from _call_MAYBE_PLAY_SCRIPTED_DOOR_360
@@ -162,7 +162,7 @@ label lysa_link_3:
 # TEMPS LIBRES JULIAN :
 
 label julian_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_361
     scene bg_repos at adaptive_fullscreen with fade
     "Julian attend devant le baby-foot, une main posée sur les poignées."
@@ -224,7 +224,7 @@ label julian_link_1:
     jump FREE_TIME_END
 
 label julian_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "bg_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_362
     scene bg_infirmerie at adaptive_fullscreen with fade
     "Julian est penché sur le set de chirurgie. Il tient une aiguille entre ses doigts et sa veste est posée sur la table d'examen."
@@ -273,7 +273,7 @@ label julian_link_2:
     jump FREE_TIME_END
 
 label julian_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_363
     scene bg_observation at adaptive_fullscreen with fade
     "Julian est installé près de la baie vitrée, un carnet posé sur ses genoux. Il le referme légèrement dès qu'il m'aperçoit."
@@ -345,7 +345,7 @@ label julian_link_3:
 # Temps libres ELEN :
 
 label elen_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_364
     scene bg_cafeteria at adaptive_fullscreen with fade
     "Elen se tient devant Goumi et lui donne des instructions en agitant les mains. Sur le comptoir, une pâte trop liquide tourne dans un récipient."
@@ -406,7 +406,7 @@ label elen_link_1:
     jump FREE_TIME_END
 
 label elen_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_365
     scene bg_repos at adaptive_fullscreen with fade
     "Lorsque j'entre dans la salle de repos, Elen traîne un fauteuil d'un bout à l'autre de la pièce."
@@ -465,7 +465,7 @@ label elen_link_2:
     jump FREE_TIME_END
 
 label elen_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_366
     scene bg_observation at adaptive_fullscreen with fade
     "Elen regarde la planète derrière la baie vitrée. Son visage paraît épuisé, mais elle sourit dès qu'elle remarque ma présence."
@@ -528,7 +528,7 @@ label elen_link_3:
 # Temps libres Iris :
 
 label iris_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_367
     scene bg_repos at adaptive_fullscreen with fade
     "Iris se tient devant la borne d'arcade, les bras croisés. L'écran affiche le début d'une partie, mais elle ne touche pas aux commandes."
@@ -589,7 +589,7 @@ label iris_link_1:
     jump FREE_TIME_END
 
 label iris_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "bg_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_368
     scene bg_infirmerie at adaptive_fullscreen with fade
     "J'essaie de fixer un pansement autour de mon doigt lorsque Iris entre dans l'infirmerie."
@@ -656,7 +656,7 @@ label iris_link_2:
     jump FREE_TIME_END
 
 label iris_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_369
     scene bg_cafeteria at adaptive_fullscreen with fade
     "À peine Iris pose-t-elle son verre sur la table que celui-ci se met à trembler."
@@ -729,7 +729,7 @@ label iris_link_3:
 # Temps libres Tomas :
 
 label tomas_link_1:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("archive", "bg_archive") from _call_MAYBE_PLAY_SCRIPTED_DOOR_370
     scene bg_archive at adaptive_fullscreen with fade
     "Tomas observe une ancienne carte couverte de frontières. Aucun des six districts actuels n'y apparaît."
@@ -782,7 +782,7 @@ label tomas_link_1:
     jump FREE_TIME_END
 
 label tomas_link_2:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_371
     scene bg_repos at adaptive_fullscreen with fade
     "Tomas est assis devant une feuille divisée en plusieurs catégories : nourriture, musique, loisirs et souvenirs amusants."
@@ -838,7 +838,7 @@ label tomas_link_2:
     jump FREE_TIME_END
 
 label tomas_link_3:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_372
     scene bg_cafeteria at adaptive_fullscreen with fade
     "Tomas reste planté devant Goumi tandis qu'une longue liste de boissons défile sur son écran."
@@ -903,7 +903,7 @@ label tomas_link_3:
 # Temps libres Nyra :
 
 label nyra_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("stockage", "bg_stockage") from _call_MAYBE_PLAY_SCRIPTED_DOOR_373
     scene bg_stockage at adaptive_fullscreen with fade
     "Nyra examine les caisses de la dernière livraison pendant que j'essaie de les ranger sur les étagères."
@@ -960,7 +960,7 @@ label nyra_link_1:
     jump FREE_TIME_END
 
 label nyra_link_2:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_374
     scene bg_observation at adaptive_fullscreen with fade
     "Sur un écran secondaire, Nyra compare d'anciennes trajectoires orbitales. Plusieurs lignes s'interrompent brusquement autour de la planète."
@@ -1014,7 +1014,7 @@ label nyra_link_2:
     jump FREE_TIME_END
 
 label nyra_link_3:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("archive", "bg_archive") from _call_MAYBE_PLAY_SCRIPTED_DOOR_375
     scene bg_archive at adaptive_fullscreen with fade
     "Nyra relit le même dossier lorsque j'entre dans la salle des archives."
@@ -1075,7 +1075,7 @@ label nyra_link_3:
 # Temps libres Kael :
 
 label kael_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("maintenance", "bg_maintenance") from _call_MAYBE_PLAY_SCRIPTED_DOOR_376
     scene bg_maintenance at adaptive_fullscreen with fade
     "Kael est accroupi devant une machine ouverte. Plusieurs lignes de code défilent sur le terminal posé à côté de lui."
@@ -1134,7 +1134,7 @@ label kael_link_1:
     jump FREE_TIME_END
 
 label kael_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_377
     scene bg_repos at adaptive_fullscreen with fade
     "Kael est assis près du lecteur musical. Je prends la commande et fais défiler les morceaux disponibles."
@@ -1194,7 +1194,7 @@ label kael_link_2:
     jump FREE_TIME_END
 
 label kael_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(kd_ost("music_hope", "music_friendship_01"), fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_378
     scene bg_cafeteria at adaptive_fullscreen with fade
     "La télévision diffuse les images d'une forte pluie. Kael reste debout devant l'écran, son repas à peine touché."
@@ -1249,7 +1249,7 @@ label kael_link_3:
 # Temps libres Elias :
 
 label elias_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("gymnase", "bg_gymnase") from _call_MAYBE_PLAY_SCRIPTED_DOOR_379
     scene bg_gymnase at adaptive_fullscreen with fade
     "Elias remplit un sac avec plusieurs poids de tailles différentes."
@@ -1308,7 +1308,7 @@ label elias_link_1:
     jump FREE_TIME_END
 
 label elias_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_380
     scene bg_cafeteria at adaptive_fullscreen with fade
     "Elias est allongé sous la machine à boissons. Une petite flaque s'étend près de son épaule."
@@ -1370,7 +1370,7 @@ label elias_link_2:
     jump FREE_TIME_END
 
 label elias_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("maintenance", "bg_maintenance") from _call_MAYBE_PLAY_SCRIPTED_DOOR_381
     scene bg_maintenance at adaptive_fullscreen with fade
     "Elias assemble plusieurs morceaux de métal sur un établi. Il recouvre aussitôt son travail lorsque j'approche."
@@ -1434,7 +1434,7 @@ label elias_link_3:
 # temps libres Mara :
 
 label mara_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("gymnase", "bg_gymnase") from _call_MAYBE_PLAY_SCRIPTED_DOOR_382
     scene bg_gymnase at adaptive_fullscreen with fade
     "Mara me regarde tenir en position de gainage avec un sourire beaucoup trop satisfait."
@@ -1495,7 +1495,7 @@ label mara_link_1:
     jump FREE_TIME_END
 
 label mara_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_383
     scene bg_cafeteria at adaptive_fullscreen with fade
     "Mara fixe ma main pendant que je coupe mon repas."
@@ -1550,7 +1550,7 @@ label mara_link_2:
     jump FREE_TIME_END
 
 label mara_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_384
     scene bg_repos at adaptive_fullscreen with fade
     "Je reste assis sur le canapé, encore préoccupé par la dernière discussion du groupe."
@@ -1618,7 +1618,7 @@ label mara_link_3:
 # Temps libres Ryn :
 
 label ryn_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_385
     scene bg_repos at adaptive_fullscreen with fade
     "Lorsque Ryn entre dans la salle de repos, je suis installé dans le fauteuil placé face à la porte."
@@ -1674,7 +1674,7 @@ label ryn_link_1:
     jump FREE_TIME_END
 
 label ryn_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("gymnase", "bg_gymnase") from _call_MAYBE_PLAY_SCRIPTED_DOOR_386
     scene bg_gymnase at adaptive_fullscreen with fade
     "Ryn m'observe frapper maladroitement dans le vide depuis plusieurs secondes."
@@ -1737,7 +1737,7 @@ label ryn_link_2:
     jump FREE_TIME_END
 
 label ryn_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("stockage", "bg_stockage") from _call_MAYBE_PLAY_SCRIPTED_DOOR_387
     scene bg_stockage at adaptive_fullscreen with fade
     "Ryn examine une pelle pliable trouvée parmi le matériel de maintenance."
@@ -1796,7 +1796,7 @@ label ryn_link_3:
 # Temps libres Sael :
 
 label sael_link_1:
-    play music "music/bgm_fallin_love.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("infirmerie", "bg_infirmerie") from _call_MAYBE_PLAY_SCRIPTED_DOOR_388
     scene bg_infirmerie at adaptive_fullscreen with fade
 
@@ -1847,7 +1847,7 @@ label sael_link_1:
     jump FREE_TIME_END
 
 label sael_link_2:
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_389
     scene bg_observation at adaptive_fullscreen with fade
 
@@ -1898,7 +1898,7 @@ label sael_link_2:
     jump FREE_TIME_END
 
 label sael_link_3:
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_sadness, fadein=1.2, fadeout=0.8)
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_390
     scene bg_cafeteria at adaptive_fullscreen with fade
 
