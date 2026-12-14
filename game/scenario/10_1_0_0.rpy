@@ -5,7 +5,7 @@ label _10_1_0_0_REVEIL:
     $ cafeteria_food_level = "high"
 
     scene black with fade
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.5
+    play music audio.music_daily_01 fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     $ blink()
 
@@ -40,7 +40,7 @@ label _10_1_0_0_REVEIL:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_10_1_0_0_1
     scene couloir_dortoir at adaptive_fullscreen with dissolve
 
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     "Le Conclave est déjà bien réveillé. Quelques portes sont ouvertes, plusieurs voix résonnent dans le couloir et quelqu'un passe devant moi avec une tasse beaucoup trop pleine."
 
@@ -53,7 +53,7 @@ label _10_1_0_0_CAFETERIA:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_10_1_0_0_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    play music audio.music_daily_01 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "La cafétéria est déjà bien remplie."
 
@@ -140,7 +140,7 @@ label _10_1_0_0_CAFETERIA:
 
     show screen kami_broadcast_ui
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Oh, quelle adorable petite scène ! Le petit-déjeuner en famille."
 
@@ -220,7 +220,7 @@ label _10_1_0_0_CAFETERIA:
     hide screen kami_broadcast_ui
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_politics fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("mara", "reflexion", 0.10),
@@ -262,7 +262,7 @@ label _10_1_0_0_CAFETERIA:
 label _10_1_0_0_NYRA:
 
     scene couloir_principal at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_suspicion fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "inquiet", 0.32),
@@ -383,7 +383,7 @@ label _10_1_0_0_TEMPS_LIBRE:
     $ current_period = "Après-midi"
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.5
+    play music audio.music_daily_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "Le reste de la matinée passe lentement et, à l'heure du déjeuner, les conversations tournent déjà presque toutes autour du prochain vote."
 
@@ -401,7 +401,7 @@ label _10_1_0_0_DEBAT_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("salle_commune", "bg_repos") from _call_MAYBE_PLAY_SCRIPTED_DOOR_10_1_0_0_3
     scene bg_repos at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_politics fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "En milieu d'après-midi, plusieurs représentants se retrouvent naturellement dans la salle commune. Personne n'avait réellement prévu de débat ; il commence simplement lorsque Tomas pose une question."
 
@@ -513,7 +513,7 @@ label _10_1_0_0_ARCHIVES:
     $ current_period = "Fin d'après-midi"
 
     scene couloir_principal at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_sadness fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "En fin d'après-midi, je traverse les couloirs sans destination particulière."
 
@@ -534,7 +534,7 @@ label _10_1_0_0_ARCHIVES:
     # Remplacer bg_archives si l'identifiant exact de la salle diffère dans le projet.
     call MAYBE_PLAY_SCRIPTED_DOOR("archives", "bg_archive") from _call_MAYBE_PLAY_SCRIPTED_DOOR_10_1_0_0_4
     scene bg_archive at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_mystery_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "La salle est presque vide ; des rangées de terminaux longent les murs, mais un seul est allumé, celui devant lequel Ryn est assis."
 
@@ -1007,7 +1007,7 @@ label _10_1_0_0_ARCHIVES:
 label _10_1_0_0_AIDER_RYN:
 
     scene bg_archive at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    play music kd_ost("music_hope", "music_friendship_01") fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "determine", 0.30),
@@ -1084,7 +1084,7 @@ label _10_1_0_0_AIDER_RYN:
 label _10_1_0_0_REFUSER_RYN:
 
     scene bg_archive at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    play music audio.music_anxiety fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("noam", "inquiet", 0.30),
@@ -1146,7 +1146,7 @@ label _10_1_0_0_SOIR:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_10_1_0_0_5
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.5
+    play music audio.music_sadness fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     "Lorsque je quitte finalement les archives, le Conclave est déjà beaucoup plus calme."
 
