@@ -172,7 +172,7 @@ label decouverte_salle_observation:
 
     $ decouverte_salle_observation = True
 
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2, fadeout=0.8)
     think "La salle d'observation doit donner sur l'extérieur. J'ai presque peur de découvrir à quoi ressemble la Terre depuis ici."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("observation", "bg_observation") from _call_MAYBE_PLAY_SCRIPTED_DOOR_344
