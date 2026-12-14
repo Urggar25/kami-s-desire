@@ -346,7 +346,7 @@ label _3_CANON:
 
     scene black
     play day3_polish_ambience "audio/sfx_clim.mp3" loop volume .12 fadein .45
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
 
     pause 0.5
 
@@ -369,7 +369,7 @@ label _3_CANON:
     stop music fadeout 1.0
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    # Pas de relance musicale : continuité ou silence.
 
     kami "Booooonjour, mes douze petites consciences ! Vous avez une mine à faire pâlir mes caméras."
     kami "Pas dormi ? Tant mieux ! Une décision historique mérite quelques cernes. C'est plus photogénique."
@@ -395,7 +395,7 @@ label _3_CANON:
 
     think "J'aimerais bien qu'on réussisse ce premier vote. Mais je ne veux pas voter pour une règle dont on ignore les conséquences."
     scene bg_chambre at adaptive_fullscreen with Dissolve(.35)
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     think "Je m'habille et vérifie que ma tablette est chargée."
     think "D'abord manger. Ensuite, il faudra voir ce que Kami a vraiment écrit."
 
@@ -522,7 +522,7 @@ label _3_CAFETERIA_ARRIVE:
     think "Ça parle fort à une table, pas du tout à l'autre. On dirait que personne n'a dormi."
     think "J'avais envie d'un petit-déjeuner tranquille. Manifestement, ce n'est pas aujourd'hui."
 
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
 
     $ showGroup([
         ("noam", "neutre", 0.82),
@@ -612,7 +612,7 @@ label _3_CAFETERIA_ARRIVE:
         ("elias", "neutre"),
     ])
 
-    play music "music/bgm_quiet_routine.mp3" fadein 1.1
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("elen", "elias", duration=.40)
     elias sourire "Salut ! Euh... tu as perdu un pari, Elen ?"
@@ -838,7 +838,7 @@ label _3_PAUSE_CHAMBRE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_161
     scene bg_chambre at adaptive_fullscreen with fade
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
 
     $ current_period = "Après-midi"
 
@@ -882,7 +882,7 @@ label _3_PAUSE_CHAMBRE:
     $ kd_direct.end()
     $ hideGroup()
     stop music fadeout 0.5
-    play music "music/bgm_world_decline.mp3" fadein 0.6
+    $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
 
     # Effet de course : le décor tremble tant qu'on court (secousse day3_run_shake).
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_163
@@ -1049,7 +1049,7 @@ label _3_PAUSE_CHAMBRE:
     play sound sfx_door volume .35
 
     stop music fadeout 0.6
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.6
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
 
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("noam", "tomas", duration=.40)
@@ -1076,7 +1076,7 @@ label _3_TRANSITION_CONCLAVE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_166
     scene couloir_dortoir at adaptive_fullscreen, day3_polish_walk with Dissolve(.3)
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
     think "Le groupe avance vers la salle du Conclave. Pas de grandes discussions, plus de plaisanteries. On dirait une classe qui rejoint une salle d'examen."
 
@@ -1132,7 +1132,7 @@ label _3_TRANSITION_CONCLAVE:
     sael sourire "Je t'en devrai deux si tu cesses de râler."
     lysa blase "Impossible. Tu me connais vraiment mal."
 
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.1
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_167
     scene bg_conclave at adaptive_fullscreen with dissolve
 
@@ -1144,7 +1144,7 @@ label _3_TRANSITION_CONCLAVE:
 
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
     kami "Douze représentants ! Douze sièges ! Pas un seul absent ! Vous voyez que vous êtes capables de vous entendre sur quelque chose : être à l'heure !"
     kami "J'aurais été tellement triste de devoir montrer une chaise vide au public. Quelle catastrophe pour la réalisation !"
@@ -1303,7 +1303,7 @@ label _3_DEBAT1_PHASE1:
 label _3_DEBAT1_PHASE2:
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
     $ showGroup([
         ("kael", "calme", -0.11),
@@ -1353,7 +1353,7 @@ label _3_DEBAT1_PHASE2:
 
     # ── Mini-jeu buzzer (Objection Protocol) : influence l'adhésion des PNJ ──
     pause 0.4
-    play music "music/bgm_system_override.mp3" fadein .6
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     show screen kami_broadcast_ui
 
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
@@ -1397,7 +1397,7 @@ label day3_before_objection_protocol_minigame:
     # ── CLIFFHANGER 1 : Kami rend la conséquence humaine, en direct ──
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 0.6
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
 
     $ showGroup([
         ("noam", "neutre", 0.30),
@@ -1466,7 +1466,7 @@ label day3_before_objection_protocol_minigame:
     $ kd_direct.shot("medium", "ryn", duration=.55, hold=2)
     ryn triste "Elle nous met le couteau sous la gorge avec des vrais visages."
     pause .5
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
     $ kd_direct.two_shot("elen", "ryn", duration=.40)
     elen inquiet "Mais… du coup, c'est pire de ne rien faire, non ? Ils souffrent déjà."
@@ -1489,7 +1489,7 @@ label _3_DEBAT1_PHASE3:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.5
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
 
     pause 0.6
 
@@ -1681,7 +1681,7 @@ label _3_DEBAT1_PHASE3:
     play sound "audio/trailer/trl_impact_deep.wav"
     stop music fadeout .45
     call j3_persuasion_run from _call_j3_persuasion_run
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.2
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
 
     play sound sfx_announce
     show screen kami_broadcast_ui
@@ -1775,7 +1775,7 @@ label _3_VOTE_POUR:
     
     scene bg_conclave at adaptive_fullscreen with dissolve
     stop music fadeout 1.0
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.0
+    $ kd_music_cue(kd_ost("music_hope", "music_friendship_01"), fadein=1.0, fadeout=0.6)
 
     pause 1.2
 
@@ -1851,7 +1851,7 @@ label _3_VOTE_POUR:
     think "Il est dix-sept heures dix. Julian parle déjà de la prochaine réforme. Ryn passe devant lui sans un mot."
     think "Derrière moi, Julian essaie encore de faire trinquer quelqu'un. Je n'entends personne accepter."
 
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.6
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_184
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Dans le couloir, les voix de la fête se perdent derrière moi. Je n'arrive pas à décider si je devrais être fier ou inquiet."
@@ -1936,7 +1936,7 @@ label _3_VOTE_CONTRE:
 
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.shot("medium", "julian", duration=.22, hold=1)
-    play music "music/bgm_world_decline.mp3" fadein 1.5
+    $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
     $ kd_queue_character_motion("julian", "shock")
     julian colere "NON ! On avait une chance ! Une vraie chance de changer quelque chose !"
 
@@ -1999,7 +1999,7 @@ label _3_VOTE_CONTRE:
     scene bg_chambre at adaptive_fullscreen with dissolve
     stop day3_polish_ambience fadeout .4
     scene bg_cg012 at adaptive_fullscreen, day3_polish_sleep with Dissolve(.55)
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.6
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
     think "Je m'effondre sur le lit, encore habillé. Je n'ai même pas la force de poser ma tablette."
     think "La voix de Julian me revient. Puis celle de Tomas dans la salle de repos."
     think "J'ai encore la voix de Tomas dans les oreilles. Et celle de Julian, juste après."
