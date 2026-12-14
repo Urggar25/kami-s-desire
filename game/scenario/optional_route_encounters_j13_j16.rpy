@@ -2,10 +2,12 @@
 # Courtes, contournables et sans modification de l'enquête.
 
 label KD_ROUTE_J13_JULIAN:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Julian me rattrape avant le croisement qui mène à la cafétéria."
     menu:
         "Échanger quelques mots avec Julian.":
+            $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.7)
             $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
             $ kd_direct.begin("casual", auto=False)
             $ kd_direct.two_shot("julian", "noam", duration=.32)
@@ -23,13 +25,15 @@ label KD_ROUTE_J13_JULIAN:
             $ hideGroup()
         "Continuer vers la cafétéria.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J13_ELIAS:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Elias passe dans le couloir, une boîte de petites pièces sous le bras."
     menu:
         "Parler à Elias.":
+            $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
             $ showGroup([("elias", "neutre", 0.35), ("noam", "fatigue", 0.65)])
             $ kd_direct.begin("casual", auto=False)
             $ kd_direct.two_shot("elias", "noam", duration=.32)
@@ -47,15 +51,18 @@ label KD_ROUTE_J13_ELIAS:
             $ hideGroup()
         "Retourner directement dans sa chambre.":
             pass
+    $ kd_secondary_music_end()
     return
 
 default j14_tomas_route_seen = False
 default j14_lysa_route_seen = False
 
 label KD_ROUTE_J14_TOMAS:
+    $ kd_secondary_music_begin()
     $ succes_ch5_encounter("j14_tomas")
     $ j14_tomas_route_seen = True
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("tomas", "raison", 0.35), ("noam", "fatigue", 0.65)])
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("tomas", "noam", duration=.32)
@@ -73,13 +80,15 @@ label KD_ROUTE_J14_TOMAS:
     "Je m'éloigne discrètement. Il continue à parler."
     $ kd_direct.end()
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J14_LYSA:
+    $ kd_secondary_music_begin()
     $ succes_ch5_encounter("j14_lysa")
     $ unlock_succes("succes031")
     $ j14_lysa_route_seen = True
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.7)
     $ showGroup([("lysa", "blase", 0.35), ("noam", "inquiet", 0.65)])
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.two_shot("lysa", "noam", duration=.32)
@@ -94,14 +103,17 @@ label KD_ROUTE_J14_LYSA:
     noam "Ouais. À plus tard."
     $ kd_direct.end()
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
 
 default j15_elen_route_seen = False
 
 label KD_ROUTE_J15_ELEN:
+    $ kd_secondary_music_begin()
     $ succes_ch5_encounter("j15_elen")
     $ j15_elen_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_01, fadein=1.0, fadeout=0.7)
     $ showGroup([("elen", "inquiet", 0.35), ("noam", "fatigue", 0.65)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("elen", "noam", duration=.32)
@@ -120,13 +132,15 @@ label KD_ROUTE_J15_ELEN:
     noam sourire "Je vais essayer."
     $ kd_direct.end()
     $ hideGroup()
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J16_JULIAN:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Julian s'arrête à ma hauteur et m'observe avec une curiosité peu discrète."
     menu:
         "Écouter Julian.":
+            $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.7)
             $ showGroup([("julian", "sourire", 0.35), ("noam", "fatigue", 0.65)])
             julian "Tu fais cette tête depuis combien de temps ?"
             noam "Quelle tête ?"
@@ -140,13 +154,15 @@ label KD_ROUTE_J16_JULIAN:
             $ hideGroup()
         "Rejoindre la cafétéria.":
             pass
+    $ kd_secondary_music_end()
     return
-
 label KD_ROUTE_J16_TOMAS:
+    $ kd_secondary_music_begin()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Tomas sort des Archives, sa tablette serrée contre lui."
     menu:
         "Répondre à Tomas.":
+            $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.7)
             $ showGroup([("tomas", "reflexion", 0.35), ("noam", "inquiet", 0.65)])
             tomas "Tu viens consulter les dossiers sur M16 ?"
             noam hesitation "Pourquoi cette question ?"
@@ -160,4 +176,5 @@ label KD_ROUTE_J16_TOMAS:
             $ hideGroup()
         "Entrer directement aux Archives.":
             pass
+    $ kd_secondary_music_end()
     return
