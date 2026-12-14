@@ -120,7 +120,7 @@ label decouverte_salle_maintenance:
 
     $ decouverte_salle_maintenance = True
 
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.2, fadeout=0.8)
     think "La salle de maintenance ressemble davantage à l'intérieur d'une vraie station spatiale que les autres pièces. Ici, il y a enfin des outils, des câbles et des machines."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("maintenance", "bg_maintenance") from _call_MAYBE_PLAY_SCRIPTED_DOOR_342
