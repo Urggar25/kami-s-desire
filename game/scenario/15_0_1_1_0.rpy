@@ -292,9 +292,7 @@ label _15_0_1_1_0_COULOIR:
 
 label _15_0_1_1_0_CHOIX_VOTE:
 
-    # Une seule route jouable : poursuivre sans afficher de faux choix.
-    if cc_option_status("_15_0_1_1_0_PARTICIPER_VOTE", None) != "available" and cc_option_status("_15_0_1_1_0_ROUTE_KAEL", None) == "available":
-        jump _15_0_1_1_0_ROUTE_KAEL
+    $ roadmap_set_current("critical_choice_j15_vote")
 
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Participer au vote": {"label": "_15_0_1_1_0_PARTICIPER_VOTE"}, "Rejoindre Kael": {"label": "_15_0_1_1_0_ROUTE_KAEL"}}):
         "Qu'est-ce que je fais ?"
@@ -305,11 +303,13 @@ label _15_0_1_1_0_CHOIX_VOTE:
 
 
 label _15_0_1_1_0_PARTICIPER_VOTE:
-    # Route non développée : verrouillée dans critical_choice.
-    jump _15_0_1_1_0_CHOIX_VOTE
+    jump j15_vote_archive_begin
 
 
 label _15_0_1_1_0_ROUTE_KAEL:
+    $ roadmap_complete("critical_choice_j15_vote")
+    $ roadmap_set_current("j15_kael_route")
+    $ j15_archives_open = True
 
     $ kd_direct.begin("confrontation", auto=False)
     $ kd_direct.shot("close", "noam", hold=0)
@@ -826,5 +826,6 @@ label _15_0_1_1_0_CONFRONTATION_KAEL:
 
     "Puis plus rien."
 
+    $ roadmap_complete("j15_kael_route")
     call end_day("16") from _call_end_day_16
     jump _16_0_1_1_0_REVEIL_CHAMBRE
