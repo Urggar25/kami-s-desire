@@ -36,7 +36,7 @@ label kd_dlc_la_peau_des_autres:
 
     pause 0.8
 
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.2
+    stop music fadeout 0.15
 
     "Noam sort du conduit."
 
@@ -119,7 +119,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Faiblement."
 
-    play music "audio/music/bgm_cold_metadata.mp3" fadein 1.6 volume 0.5
+    play music audio.music_mystery_02 fadein 1.6 fadeout 0.7 volume 0.5 if_changed
     "Kael s'approche de la machine."
 
     "Il ouvre un compartiment, retire plusieurs pièces, en ajoute d'autres."
@@ -231,7 +231,7 @@ label kd_dlc_la_peau_des_autres:
 
     "Le vrai Kael."
 
-    play music "audio/music/bgm_horror_pulse.mp3" fadein 1.8 volume 0.35
+    play music audio.music_despair fadein 1.8 fadeout 0.7 volume 0.35 if_changed
     $ horror_audio_cut(duration=0.42, restore_volume=0.45)
 
     "Kael traîne le Noam inconscient dans la pièce."
