@@ -3,7 +3,7 @@ label _4_1_REVEIL_CHAMBRE:
     call show_chapter_title("Début du chapitre 2", "Chapitre 2 — Les lignes qui nous séparent") from _call_show_chapter_title_24
 
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.5
+    play music audio.music_daily_01 fadein 2.5 fadeout 0.7 volume 1.0 if_changed
     $ current_day = 4
     $ noam_has_juliette_drawing = True
     $ current_period = "Matin"
@@ -26,7 +26,7 @@ label _4_1_REVEIL_CHAMBRE:
     $ hideGroup()
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Huit heures pile, mes petits pionniers du chaos ! Debout, la révolution n'attend pas !"
 
@@ -43,7 +43,7 @@ label _4_1_REVEIL_CHAMBRE:
 
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.5
+    play music audio.music_anxiety fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([("noam", "inquiet", 0.50)])
 
@@ -62,7 +62,7 @@ label _4_1_CAFETERIA_ECRANS:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_208
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.8
+    play music audio.music_daily_02 fadein 1.8 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", "determine", 0.040),
@@ -161,7 +161,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_210
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.8
+    play music audio.music_anxiety fadein 1.8 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([("noam", "neutre", 0.50)])
 
@@ -173,7 +173,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     stop music fadeout 1.0
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Attention, mes petits représentants adorés ! Rassemblement immédiat dans la salle principale."
 
@@ -189,7 +189,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
 
     scene bg_conclave at adaptive_fullscreen with dissolve
     hide screen kami_broadcast_ui
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_trial_intro_kv2_4_1
 
     $ showGroup([
@@ -239,7 +239,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     stop music fadeout 1.0
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Maintenant que tout le monde est enfin installé, nous pouvons annoncer le prochain vote !"
     kami "Et cette fois, j'ai choisi quelque chose de parfaitement simple. Roulement de tambour !"
@@ -263,7 +263,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
 
     scene bg_conclave at adaptive_fullscreen with dissolve
     hide screen kami_broadcast_ui
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", kd_current_expr("lysa", "blase"), 0.040),
@@ -432,7 +432,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
 label _4_1_APRES_CLASH_PRE_FETE:
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.5
+    play music audio.music_friendship_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", kd_current_expr("lysa", "blase"), 0.040),
@@ -572,7 +572,7 @@ label _4_1_APRES_CLASH_PRE_FETE:
     $ repos_party_active = True
     call MAYBE_PLAY_SCRIPTED_DOOR("repos", "bg_repos_fete") from _call_MAYBE_PLAY_SCRIPTED_DOOR_220
     scene bg_repos_fete at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", "blase", 0.040),
@@ -606,7 +606,7 @@ label _4_1_FETE_IMPROVISEE:
     $ kd_set_light("party")
 
     scene bg_repos_fete at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.5
+    play music audio.music_comedy_01 fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", "blase", 0.040),
@@ -654,7 +654,7 @@ label _4_1_FETE_IMPROVISEE:
     $ hideGroup()
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
 
     kami "Vous n'alliez quand même pas organiser une fête sans m'inviter ? Moi qui fournis l'alcool, la salle et même la surveillance !"
     scene bg_diffusion_fier at adaptive_fullscreen with dissolve
@@ -663,7 +663,7 @@ label _4_1_FETE_IMPROVISEE:
 
     hide screen kami_broadcast_ui
     scene bg_repos_fete at adaptive_fullscreen with dissolve
-    play music "music/bgm_soft_neon_morning.mp3" fadein 2.5
+    play music audio.music_comedy_01 fadein 2.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", "blase", 0.040),
@@ -740,7 +740,7 @@ label _4_1_JEU_BOUTEILLE:
     $ unlock_succes("succes015")
 
     scene bg_repos_fete at adaptive_fullscreen with dissolve
-    play music "music/bgm_fallin_love.mp3" fadein 1.5
+    play music audio.music_comedy_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([
         ("lysa", "blase", 0.040),
@@ -944,7 +944,7 @@ label _4_1_FIN_SOIREE:
     $ kd_set_sensory("drunk")
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_cafeteria", "couloir_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_227
     scene couloir_cafeteria at adaptive_fullscreen, kd_sensory_drift() with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    play music audio.music_daily_01 fadein 2.0 fadeout 0.7 volume 1.0 if_changed
 
     $ showGroup([("noam", "fatigue", 0.50)])
 
