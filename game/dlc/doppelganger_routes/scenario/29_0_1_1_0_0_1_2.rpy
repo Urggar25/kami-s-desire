@@ -14,7 +14,7 @@ label _29_0_1_1_0_0_1_2_REVEIL:
     $ j29_iris_double_created = False
     $ j29_iris_pov_double = False
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    play music audio.music_sadness fadein 1.0 fadeout 0.7 volume 1.0 if_changed
     "Je me réveille sur la banquette du labo. J'ai la bouche pâteuse et j'ai presque pas dormi."
     "La dernière chose que j'ai vue avant de dormir, c'est le message d'Iris. Elle a dit oui à mon double."
     "C'est moi qui ai dit Iris. J'arrête pas d'y repenser. Si je fais rien, mon double va peut-être rentrer à ma place."
@@ -64,7 +64,7 @@ label _29_0_1_1_0_0_1_2_DOUBLE:
     # celui qu'Iris prend pour l'original. Aucun appel à think, volontairement.
     $ current_period = "Après-midi"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    play music audio.music_friendship_02 fadein 1.5 fadeout 0.7 volume 1.0 if_changed
     "Iris me pousse doucement du pied pour que je lui fasse de la place sur le lit."
     $ showGroup([("dg_noam", "sourire", 0.30), ("iris", "agace", 0.70)])
     iris agace "Eh, pousse-toi un peu ! Tu prends tout le lit !"
@@ -132,7 +132,7 @@ label _29_0_1_1_0_0_1_2_DOUBLE:
 
 label _29_0_1_1_0_0_1_2_MAINTENANCE:
     scene maintenance1 at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 0.5
+    play music audio.music_anxiety fadein 0.5 fadeout 0.7 volume 1.0 if_changed
     "Dans la salle de maintenance, plusieurs bacs sont renversés. Une armoire métallique est couchée devant les étagères."
     $ showGroup([("elias", "fatigue", 0.28), ("dg_noam", "neutre", 0.75)])
     dg_noam surpris "Mais qu'est-ce que t'as foutu ?"
@@ -198,7 +198,7 @@ label _29_0_1_1_0_0_1_2_LABO:
     # Retour au véritable Noam : pas de narration du double après ce point.
     $ current_period = "Soir"
     scene bg_laboratoire at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata_slow.mp3" fadein 1.0
+    stop music fadeout 0.15
     "La grille du laboratoire s'ouvre. Mara entre la première, suivie de Tomas et d'Elias."
     "Je me lève pour voir ce qu'ils ramènent."
     "Deux corps."
