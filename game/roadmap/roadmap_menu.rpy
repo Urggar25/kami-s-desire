@@ -1861,10 +1861,10 @@ init -2 python:
     def roadmap_is_major_event(node):
         title = node.get("title", "").lower()
         label = node.get("label", "").upper()
-        return bool(node.get("kind") in ("vote", "route")
+        return bool(node.get("kind") == "vote"
                     or title.startswith(("critical choice", "choix critique", "débat"))
                     or "DEBAT" in label
-                    or node.get("id") in ("choice_day1_door", "split_day_5", "split_noam_iris"))
+                    or node.get("id") in ("choice_day1_door", "split_day_5", "split_noam_iris", "j15_kael_route"))
 
     def roadmap_auto_layout(nodes):
         import re
