@@ -46,7 +46,7 @@ label _2_CANON:
 
     scene black
     play day2_polish_ambience "audio/sfx_clim.mp3" loop volume .12 fadein .6
-    play music "music/main_menu.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
 
     pause 0.6
 
@@ -70,7 +70,7 @@ label _2_CANON:
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
 
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    # Pas de relance musicale : continuité ou silence.
 
     kami "Debout ! À neuf heures, je veux tout le monde à la cafétéria. Vous vous souvenez de votre petite urne ? Eh bien, on va enfin pouvoir s'en servir !"
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
@@ -84,7 +84,7 @@ label _2_CANON:
     # Réveil réel
     scene bg_chambre at adaptive_fullscreen with Dissolve(.45)
     play day2_polish_ambience "audio/sfx_clim.mp3" loop volume .09 fadein .6
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
 
     think "Juliette serait déjà debout. Elle se moquerait sûrement de mes cheveux avant de me demander ce qu'on mange."
     think "Est-ce qu'elle a vu l'annonce ? Est-ce qu'elle me regarde maintenant ?"
@@ -112,7 +112,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_145
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
 
     pause 0.4
 
@@ -198,7 +198,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     scene bg_diffusion_taquin at adaptive_fullscreen with fade
     show screen kami_broadcast_ui
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
     kami "Ah, vous êtes là ! J'ai failli attendre. Quoiqu'en vous regardant manger, je me demande si je ne devrais pas revenir dans une heure."
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
@@ -220,7 +220,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     kami "Je cite : « ça serait bien qu'on réautorise le commerce comme avant. »"
     pause .65
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     kami "Alors. Je ne vais pas vous demander lequel d'entre vous a écrit ça. L'anonymat, c'est sacré ! Mais je recommande vivement un dictionnaire à l'auteur."
@@ -248,7 +248,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
     kami "JE PEUX TERMINER MA PHRASE, OU VOUS AVEZ DÉJÀ OUVERT VOTRE PROPRE PARLEMENT ?!"
     think "Le silence s'abat sur la salle. Même le bruit des couverts s'arrête. C'est impressionnant, tout ce qu'on peut obtenir en hurlant depuis un écran."
     pause 0.4
-    play music "music/bgm_system_override.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Vote demain, quatorze heures ! Oui, c'est court. Vous avez perdu une journée à vous réveiller et à vous demander où étaient les toilettes."
@@ -272,7 +272,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
 
     pause .35
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
     $ showGroup([
         ("elias", "neutre", -0.11),
@@ -430,7 +430,7 @@ label _2_CAFETERIA_POST_ANNONCE:
     $ kd_direct.end()
     think "Personne n'élève plus la voix. Le silence n'a rien réglé."
     pause .65
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.8
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     play sound "audio/sfx_creak.mp3" volume .35
     "Ryn repousse légèrement sa chaise. Je crois qu'il va partir, mais il reprend sa tasse et reste assis."
     $ kd_direct.begin("casual", auto=False)
@@ -477,7 +477,7 @@ label _2_APRES_MIDI:
     $ current_scene_active = "_2_ROUTE_OBSERVATION"
     $ corridor_current = "dortoir"
 
-    play music "music/bgm_quiet_routine.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.6)
 
     think "Kael connaît les installations orbitales mieux que moi. Je vais essayer de le trouver en salle d'observation."
     think "Je peux aussi passer par les dortoirs, la cafétéria ou le couloir de l'infirmerie si je veux écouter les autres avant de le rejoindre."
@@ -710,7 +710,7 @@ label _2_SALLE_OBSERVATION:
     window hide
     pause 1.0
     window auto
-    play music "music/bgm_quiet_routine.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.6)
     think "Je n'avais pas pensé à ce qui se passerait si quelqu'un profitait du commerce pour enfreindre un Commandement à bord d'un module. Kael a de bonnes raisons de s'en inquiéter."
     think "Au détour du couloir, j'entends Elias compter, puis Iris lui aboyer dessus. Pour une fois, une dispute serait presque rassurante."
 
@@ -802,7 +802,7 @@ label _2_ROUTE_GYMNASE_ELEN_SAEL:
 
 label _2_GYMNASE:
 
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
     call MAYBE_PLAY_SCRIPTED_DOOR("gymnase", "bg_gymnase") from _call_MAYBE_PLAY_SCRIPTED_DOOR_150
     scene bg_gymnase at adaptive_fullscreen with dissolve
 
@@ -993,7 +993,7 @@ label _2_CAFETERIA_SOIR:
         ("elen", "content", 0.70),
         ("nyra", "neutre", 0.90),
     ])
-    play music "music/bgm_quiet_routine.mp3" fadein .8
+    $ kd_music_cue(audio.music_comedy_01, fadein=1.0, fadeout=0.6)
     $ kd_direct.begin("casual", auto=False)
     think "Je retrouve Kael, Tomas, Elen et Nyra à une table. Kael me fait de la place à côté de lui."
     elen joie "Noam, viens ! Kael était en train de nous expliquer comment ils mangent dans l'espace. Apparemment, on peut perdre son repas juste en lâchant son plateau au mauvais endroit."
