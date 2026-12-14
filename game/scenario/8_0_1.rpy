@@ -17,7 +17,7 @@ label _8_0_1_REVEIL_CHAMBRE:
     $ kd_polish_reset()
     $ kd_set_sensory("fatigue")
     $ cafeteria_food_level = "high"
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.5
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.0, fadeout=0.6)
 
     $ blink()
     pause 1.0
@@ -290,7 +290,7 @@ label _8_0_1_CAFETERIA:
 label _8_0_1_CAFETERIA_ARRIVEE:
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_293
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_daily_01, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("iris", "sourire"), ("julian", "decontracte"), ("lysa", "neutre"),
         ("noam", "fatigue"), ("elias", "detendu"), ("mara", "rire"),
@@ -431,7 +431,7 @@ label _8_0_1_APRES_MIDI_KAEL_CRISE:
     $ current_period = "Après-midi"
     call MAYBE_PLAY_SCRIPTED_DOOR("cafeteria", "bg_cafeteria") from _call_MAYBE_PLAY_SCRIPTED_DOOR_295
     scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music "music/bgm_quiet_routine.mp3" fadein 1.5
+    $ kd_music_cue(audio.music_daily_02, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("lysa", "neutre", 0.15), ("ryn", "decontracte", 0.35),
         ("elias", "fatigue", 0.65), ("noam", "neutre", 0.85)
@@ -524,7 +524,7 @@ label _8_0_1_APRES_MIDI_KAEL_CRISE:
     scene bg_cg050 at adaptive_fullscreen, kd_cg_frame(.50,.40,1.0,1.09,2.1) with vpunch
     kael colere "Si quelqu'un ici l'a prise, qu'il me la rende ! Je m'en fiche de savoir pourquoi, je veux juste récupérer ma photo !"
     stop music fadeout 0.3
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_suspicion, fadein=1.0, fadeout=0.6)
     # Rattrapage silencieux pour les sauvegardes antérieures à l'ajout des preuves.
     $ investigation_add("dessin_juliette_disparu", notify=False)
     $ investigation_add("j8_porte_verrouillee", notify=False)
@@ -563,7 +563,7 @@ label _8_0_1_APRES_STABILISATION:
         noam "Parce que je pensais l'avoir perdu. Maintenant que tu me parles de ta photo, je commence à en douter."
         "Je lui montre mes notes. Kael les lit sans rien dire."
     $ kd_direct.shot("wide", hold=0)
-    play music "music/bgm_calm_not_peace.mp3" fadein 1.6
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     "Kael accepte finalement de s'asseoir. Lysa pose un verre d'eau devant lui et recule pour lui laisser un peu de place."
     $ kd_direct.two_shot("elias", "kael", duration=.32)
     elias inquiet "Désolé pour ce que j'ai dit tout à l'heure. Je voulais pas te donner l'impression que je te prenais pas au sérieux. J'ai juste pensé que quelqu'un avait pu la retrouver sans faire exprès."
@@ -613,7 +613,7 @@ label _8_0_1_SOIREE:
     $ kd_set_light("night")
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_MAYBE_PLAY_SCRIPTED_DOOR_299
     scene bg_chambre at adaptive_fullscreen with dissolve
-    play music "music/bgm_calm_not_peace.mp3" fadein 3.0
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.0, fadeout=0.6)
     scene chambre3 at adaptive_fullscreen, kd_cg_frame(.50,.55,1.0,1.065,2.2) with dissolve
     "De retour dans ma chambre, je rouvre les notes de ce matin et j'ajoute ce que Kael nous a raconté. Je précise qu'il avait encore la photo hier soir, alors que je n'ai pas vu mon dessin depuis hier matin."
     think "Il faudrait savoir si d'autres personnes sont dans le même cas. J'espère que Kael a réussi à se reposer un peu depuis tout à l'heure."
