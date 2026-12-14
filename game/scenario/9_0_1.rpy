@@ -43,7 +43,7 @@ label _9_0_1_REVEIL_CHAMBRE:
     $ current_period = "Matin"
     play sound sfx_announce
     $ blink()
-    play music "music/bgm_system_override.mp3" fadein 0.7
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Bonjour, mes chéris ! Tout le monde au Conclave. Maintenant, s'il vous plaît."
@@ -70,7 +70,7 @@ label _9_0_1_CONCLAVE_ANNONCE:
     $ exploration_libre_next_label = None
     $ exploration_libre_destination_room = None
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     $ showGroup([("elen", "inquiet", 0.10), ("iris", "fatigue", 0.27), ("nyra", "neutre", 0.43), ("kael", "fatigue", 0.57), ("lysa", "blase", 0.73), ("noam", "inquiet", 0.90)])
     $ kd_direct.begin("casual", auto=False)
     $ kd_direct.shot("wide", hold=0)
@@ -120,7 +120,7 @@ label _9_0_1_CONCLAVE_ANNONCE:
     nyra raison "Assieds-toi. Tu vas nous expliquer ce que tu as trouvé."
     tomas gene "Oui, pardon. J'aurais dû vous prévenir. Je suis désolé de vous avoir fait attendre."
     noam "C'est bon, Tomas. Respire."
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_mystery_02, fadein=1.0, fadeout=0.6)
     tomas inquiet "Ça concerne Limen. J'ai trouvé des mouvements de population près des frontières, mais il me manque encore des chiffres."
     nyra reflechit "Garde tes données ouvertes. On en parle dès que Kami a fini."
     $ kd_direct.end()
@@ -129,7 +129,7 @@ label _9_0_1_CONCLAVE_ANNONCE:
     $ hideGroup()
     show screen kami_broadcast_ui
     scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "Ah ! Vous voilà tous. Bien, on commence."
     $ bc_show("iris", "colere", px=-70, py=-50, pz=0.85)
     iris "Deux jours ! Tu nous as laissés deux jours sans la moindre explication ! Qu'est-ce qui s'est passé ?"
@@ -163,7 +163,7 @@ label _9_0_1_CONCLAVE_ANNONCE:
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     # La diffusion est fermée avant le retour au plan collectif.
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("tomas", "inquiet"), ("lysa", "blase"),
         ("ryn", "fatigue"), ("sael", "inquiet"),
@@ -210,7 +210,7 @@ label _9_0_1_CONCLAVE_ANNONCE:
     stop music fadeout 0.6
     show screen kami_broadcast_ui
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "Oh, vous avez trouvé ! Je commençais à croire que vous aviez perdu la capacité de relier deux informations."
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
     kami "Plusieurs campements limenois dépassent largement le seuil autorisé. Aucun n'a été déclaré."
@@ -229,7 +229,7 @@ label _9_0_1_CONCLAVE_ANNONCE:
     kami "Vous avez donc toutes les cartes en main. Essayez de ne pas les manger."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("ryn", "colere"), ("sael", "peur"), ("tomas", "inquiet"),
         ("lysa", "triste"), ("noam", "inquiet"), ("nyra", "fatigue"),
@@ -343,7 +343,7 @@ label _9_0_1_CONCLAVE_DEBAT:
 
 label _9_0_1_CONCLAVE_DEBAT_PARTIE_2:
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_world_decline.mp3" fadein 1.0
+    $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("ryn", "colere", 0.10), ("sael", "determine", 0.27),
         ("tomas", "culpabilite", 0.43), ("noam", "inquiet", 0.57),
@@ -376,7 +376,7 @@ label _9_0_1_CONCLAVE_DEBAT_PARTIE_2:
     stop music fadeout 0.6
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "EH BIEN ! Quelle magnifique émission spéciale ! Vous avez presque réussi à me voler mon propre public !"
     scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
     kami "Des ordres criés, des petits humains qui courent, des grands gestes désespérés... Tout ce que j'aime dans une bonne téléréalité."
@@ -406,7 +406,7 @@ label _9_0_1_CONCLAVE_DEBAT_PARTIE_2:
     kami "LE DÉBAT EST TERMINÉ."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.2
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("ryn", "colere"), ("sael", "determine"), ("noam", "reflechit"),
         ("tomas", "culpabilite"), ("lysa", "blase"), ("nyra", "stress"),
@@ -526,7 +526,7 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     stop music fadeout 0.5
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.0
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
     $ showGroup([
         ("ryn", "colere"), ("sael", "determine"), ("noam", "reflechit"),
         ("tomas", "culpabilite"), ("lysa", "blase"), ("elen", "peur"),
@@ -593,7 +593,7 @@ label _9_0_1_VOTE:
     pause 0.4
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    play music "music/bgm_fatal_assembly.mp3" fadein 1.0
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
     $ showGroup([("noam", "inquiet", 0.50)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.shot("close", "noam", hold=0)
@@ -645,7 +645,7 @@ label _9_0_1_VOTE:
     $ vote_phase3_tally_index = 0
     $ vote_phase3_tally_done = False
 
-    play music "music/bgm_fatal_assembly.mp3" fadein .8
+    $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
     $ renpy.call_screen("vote_phase3_tally_screen")
 
     pause 0.8
@@ -676,7 +676,7 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.2
+    $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     kami "Douze bulletins. Aucun vote défavorable. Unanimité !"
     $ interject("ADOPTÉ", color="#5DFF9A")
     scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
@@ -746,7 +746,7 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     $ hideGroup()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_319
     scene couloir_dortoir at adaptive_fullscreen with fade
-    play music "music/bgm_calm_not_peace.mp3" fadein 2.0
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.0, fadeout=0.6)
     $ showGroup([("julian","inquietude",.35), ("noam","neutre",.7)])
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.two_shot("julian", "noam", duration=.32)
@@ -789,7 +789,7 @@ label _9_0_1_FIN_JOURNEE_VOTE_REFUSE:
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    play music "music/bgm_system_override.mp3" fadein 0.8
+    $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "Dépouillement terminé."
     pause 0.6
     scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
