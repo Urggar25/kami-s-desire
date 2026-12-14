@@ -10,7 +10,7 @@ label _29_0_1_1_0_0_REVEIL:
     $ current_period = "Matin"
 
     scene black
-    play music "music/bgm_cold_metadata.mp3" fadein 1.5
+    stop music fadeout 0.15
 
     "Un coup sec me réveille. Je ne sais pas depuis combien de temps je dors, mais j'ai encore les chaussures aux pieds et le dos douloureux d'avoir dormi recroquevillé sur le bord du lit."
     "Un second coup résonne contre le mur. Cette fois, j'entends aussi le frottement d'un objet lourd que l'on traîne sur le sol."
@@ -161,6 +161,7 @@ label _29_0_1_1_0_0_REVEIL:
 
 
 label _29_0_1_1_0_0_SORTIE:
+    $ kd_music_cue(kd_ost("music_panic", "music_fear"), fadein=0.8, fadeout=0.5)
     $ current_period = "Midi"
     call show_custom_title("Un peu plus tard") from _call_show_custom_title_9
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
@@ -214,7 +215,7 @@ label _29_0_1_1_0_0_VOIX:
     $ current_period = "Après-midi"
     call show_custom_title("Dans l'après-midi") from _call_show_custom_title_10
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music "music/bgm_cold_metadata.mp3" fadein 1.0
+    stop music fadeout 0.15
 
     "Au début, nous croyons que le couloir est redevenu désert. Puis quelqu'un frappe trois coups légers contre les planches."
     "Iris se redresse aussitôt et récupère le tournevis qu'elle avait posé près de sa chaussure."
@@ -282,6 +283,7 @@ label _29_0_1_1_0_0_VOIX:
 
 
 label _29_0_1_1_0_0_JULIAN:
+    $ kd_music_cue(audio.music_suspicion, fadein=0.8, fadeout=0.5)
     "Je commence à somnoler malgré moi lorsqu'un choc violent retentit dans le couloir."
     "Quelqu'un court. Je reconnais le bruit des semelles qui dérapent sur le sol lisse, puis une voix éclate tout près de nous."
 
@@ -356,6 +358,7 @@ label _29_0_1_1_0_0_JULIAN:
 
 
 label _29_0_1_1_0_0_SOIR:
+    $ kd_music_cue(audio.music_despair, fadein=0.8, fadeout=0.5)
     $ current_period = "Soir"
     call show_custom_title("En début de soirée") from _call_show_custom_title_11
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
@@ -412,6 +415,7 @@ label _29_0_1_1_0_0_SOIR:
 
 
 label _29_0_1_1_0_0_ANNONCE:
+    $ kd_music_cue(audio.music_kami, fadein=0.8, fadeout=0.5)
     $ current_period = "Nuit"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
 
