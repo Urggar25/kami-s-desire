@@ -166,7 +166,7 @@ label decouverte_sas:
 
     $ decouverte_sas = True
 
-    play music "music/bgm_soft_neon_morning.mp3" fadein 1.0
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.2, fadeout=0.8)
     think "Si une navette doit nous apporter de la nourriture chaque semaine, elle passera forcément par le sas. Je veux au moins voir à quoi ressemble notre seule porte vers l'extérieur."
 
     call MAYBE_PLAY_SCRIPTED_DOOR("sas", "bg_sas") from _call_MAYBE_PLAY_SCRIPTED_DOOR_349
