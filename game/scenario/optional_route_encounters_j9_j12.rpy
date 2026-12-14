@@ -4,7 +4,7 @@
 label KD_ROUTE_J9_ELEN:
     $ j901_elen_route_seen = True
     scene couloir_dortoir at adaptive_fullscreen with dissolve
-    play music "music/bgm_introspective_atmosphere.mp3" fadein 0.6
+    # Rencontre courte : conserver la musique du trajet.
     $ showGroup([("elen", "inquiet", 0.32), ("noam", "neutre", 0.68)])
     "Elen arrive en trottinant derrière moi. Elle me prend par le poignet."
     elen "Noam ! Viens, vite ! J'ai FAIM !"
