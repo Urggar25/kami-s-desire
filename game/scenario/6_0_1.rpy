@@ -376,13 +376,14 @@ label _6_0_1_CONCLAVE_START:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_267
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_6_0_1
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_kd_trial_intro_6_0_1
 
     "Le débat commence avant même que tout le monde ait atteint sa chaise. Ryn tient sa tablette à bout de bras devant Sael ; Mara essaie de l'écarter du passage."
-    $ showGroup([("ryn", "colere"), ("sael", "mefiant"), ("mara", "agace"), ("julian", "inquiet"), ("lysa", "blase"), ("tomas", "inquiet"), ("noam", "neutre"), ("elen", "inquiet"), ("iris", "reflechit")])
+    $ trial_session_group([("ryn", "colere"), ("sael", "mefiant"), ("mara", "agace"), ("julian", "inquiet"), ("lysa", "blase"), ("tomas", "inquiet"), ("noam", "neutre"), ("elen", "inquiet"), ("iris", "reflechit")])
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "ryn", hold=0)
+    $ trial_session_shot("medium", "ryn", hold=0)
     $ kd_listen("ryn", "sael", "suspicion")
     $ kd_queue_character_motion("ryn", "anger")
     ryn colere "Lis ça ! Ils continuent de s'entasser en espérant pouvoir passer la frontière !"
@@ -396,7 +397,7 @@ label _6_0_1_CONCLAVE_START:
     tomas inquiet "Attention, le coin est fissuré..."
     ryn "J'en ai rien à foutre du coin !"
     elen inquiet "Ryn ! Arrête, s'il te plaît !"
-    $ kd_direct.shot("reaction", "iris", hold=0)
+    $ trial_session_shot("reaction", "iris", hold=0)
     iris reflechit "Quelqu'un a remarqué que l'écran central affiche deux horaires différents ?"
     mara "Pas maintenant, Iris !"
     iris "Si. Maintenant. On nous demande de voter avec ce truc !"
@@ -420,21 +421,21 @@ label _6_0_1_CONCLAVE_START:
         lysa blase "On aimerait voir ça."
     elen inquiet "S'il vous plaît. On peut commencer avant de se chamailler ?"
     $ kd_direct.end()
-    $ showGroup([("ryn", "neutre", 0.10), ("sael", "neutre", 0.40), ("elen", "inquiet", 0.70), ("nyra", "neutre", 1.00)])
+    $ trial_session_group([("ryn", "neutre", 0.10), ("sael", "neutre", 0.40), ("elen", "inquiet", 0.70), ("nyra", "neutre", 1.00)])
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.shot("field", "ryn", duration=.20, hold=0)
+    $ trial_session_shot("field", "ryn", duration=.20, hold=0)
     ryn neutre "Sael. Tu m'as dit non hier."
     sael "Oui."
     ryn "Tu me le dirais encore aujourd'hui ?"
-    $ kd_direct.shot("reverse", "sael", duration=.20, hold=0)
+    $ trial_session_shot("reverse", "sael", duration=.20, hold=0)
     sael "Oui. Je te l'ai dit, je ne changerai pas d'avis."
     ryn "T'es... T'es sérieuse ?! Putain !"
     "Il s'assied. Elen regarde tour à tour Ryn et Sael."
-    $ kd_direct.shot("reaction", "elen", duration=.20, hold=0)
+    $ trial_session_shot("reaction", "elen", duration=.20, hold=0)
     elen inquiet "C'est... tout ?"
     ryn neutre "Qu'est-ce que tu veux que je dise ?"
     elen "Je ne sais pas. Quelque chose."
-    $ kd_direct.shot("field", "ryn", duration=.20, hold=0)
+    $ trial_session_shot("field", "ryn", duration=.20, hold=0)
     ryn colere "Hier, je lui ai crié dessus. Ça n'a servi à rien."
     sael mefiant "Non, ça c'est sûr."
     ryn "Alors... Fais chier !"
@@ -444,7 +445,7 @@ label _6_0_1_CONCLAVE_START:
     ryn "Et les gens qu'on laisse dehors ?"
     sael "On trouvera toujours l'herbe plus verte ailleurs. Est-ce que ça veut dire qu'il faut tout abandonner ?"
     ryn "Je ne t'ai pas demandé ça..."
-    $ kd_direct.shot("reverse", "sael", duration=.20, hold=0)
+    $ trial_session_shot("reverse", "sael", duration=.20, hold=0)
     sael colere "Si, c'est exactement ça le problème. Changer de district quand ça va mal, ça revient à fuir !"
     ryn "Tu n'as pas besoin d'être agressive."
     sael colere "Pardon ?! Tu es sérieux ?"
@@ -463,7 +464,7 @@ label _6_0_1_CONCLAVE_START:
     elen triste "Tu... Tu ne veux pas que les familles séparées puissent se rejoindre ?"
     sael neutre "Ce n'est pas le débat. On peut toujours demander des dérogations pour traverser..."
     nyra reflechit "Les dérogations peuvent prendre des mois, Sael. Pour quelqu'un qui a besoin de partir maintenant, ce n'est pas une solution."
-    $ showGroup([("mara", "neutre"), ("ryn", "colere"), ("sael", "neutre"), ("iris", "reflechit"), ("noam", "inquiet"), ("nyra", "raison"), ("kael", "reflechit"), ("elen", "inquiet")])
+    $ trial_session_group([("mara", "neutre"), ("ryn", "colere"), ("sael", "neutre"), ("iris", "reflechit"), ("noam", "inquiet"), ("nyra", "raison"), ("kael", "reflechit"), ("elen", "inquiet")])
     mara neutre "Ce qui me gêne, c'est le mot « libre ». On enlève les interdictions, mais qui surveille les routes le lendemain ?"
     ryn "Tu crois que Kami n'a pas les moyens de tout surveiller ? Elle surveille déjà le monde entier !"
     mara "Comme d'hab, on dépend d'elle quoi..."
@@ -503,10 +504,11 @@ label _6_0_1_CONCLAVE_START:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(audio.music_anxiety, fadein=1.0, fadeout=0.6)
-    $ showGroup([("mara", "mefiant"), ("ryn", "colere"), ("sael", "neutre"), ("iris", "inquiet"), ("nyra", "reflechit"), ("kael", "reflechit"), ("elen", "inquiet"), ("lysa", "blase"), ("noam", "surpris")])
+    $ trial_session_group([("mara", "mefiant"), ("ryn", "colere"), ("sael", "neutre"), ("iris", "inquiet"), ("nyra", "reflechit"), ("kael", "reflechit"), ("elen", "inquiet"), ("lysa", "blase"), ("noam", "surpris")])
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.two_shot("iris", "kael")
+    $ trial_session_two_shot("iris", "kael")
     iris inquiet "Elle a recommencé. C'est exactement ce qu'elle a fait ce matin."
     kael "Je vais vérifier le flux."
     iris "Pas seulement le flux ! Elle a répété Julian mot pour mot, avec le même délai !"
@@ -530,7 +532,7 @@ label _6_0_1_CONCLAVE_START:
     iris "Pas les heures de réponse."
     kael "Les heures, non. Mais on ne peut pas ouvrir son noyau."
     iris colere "Je ne veux pas ouvrir son noyau ! Je veux savoir si elle comprend ce qu'on lui dit !"
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
     "Elias éloigne son gobelet du bord de la table."
     elias "Pourquoi tu dis ça comme si elle risquait de ne plus nous comprendre ?"
     iris "Parce que c'est peut-être ce qui est en train d'arriver !"
@@ -705,7 +707,8 @@ label _6_0_1_CONCLAVE_START:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("mara", "colere"), ("ryn", "inquiet"), ("sael", "mefiant"), ("iris", "peur"), ("nyra", "raison"), ("kael", "inquiet"), ("elen", "peur"), ("elias", "inquiet"), ("noam", "peur")])
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([("mara", "colere"), ("ryn", "inquiet"), ("sael", "mefiant"), ("iris", "peur"), ("nyra", "raison"), ("kael", "inquiet"), ("elen", "peur"), ("elias", "inquiet"), ("noam", "peur")])
     stop music fadeout 0.25
     "Les lumières restent allumées. Le ventilateur au-dessus de la table continue de tourner."
     "Puis les douze tablettes vibrent ensemble."
@@ -802,7 +805,8 @@ label _6_0_1_SIGNAL_INSTABLE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("mara", "mefiant"), ("ryn", "colere"), ("sael", "mefiant"), ("iris", "peur"), ("nyra", "inquiet"), ("kael", "reflechit"), ("elias", "inquiet"), ("lysa", "blase"), ("noam", "inquiet")])
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([("mara", "mefiant"), ("ryn", "colere"), ("sael", "mefiant"), ("iris", "peur"), ("nyra", "inquiet"), ("kael", "reflechit"), ("elias", "inquiet"), ("lysa", "blase"), ("noam", "inquiet")])
     kael reflechit "Elias. Tu vois ce que je vois ?"
     elias inquiet "Deux signatures sur le canal de diffusion. Une à elle. L'autre..."
     elias "L'autre, je sais pas."
@@ -831,7 +835,8 @@ label _6_0_1_SIGNAL_INSTABLE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("ryn", "colere"), ("kael", "reflechit"), ("sael", "mefiant"), ("mara", "agace"), ("nyra", "raison"), ("julian", "taquin"), ("lysa", "blase"), ("iris", "inquiet"), ("noam", "inquiet")])
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([("ryn", "colere"), ("kael", "reflechit"), ("sael", "mefiant"), ("mara", "agace"), ("nyra", "raison"), ("julian", "taquin"), ("lysa", "blase"), ("iris", "inquiet"), ("noam", "inquiet")])
     ryn colere "On la débranche, et c'est réglé."
     kael reflechit "On ne débranche pas l'IA d'une station comme un grille-pain."
     ryn "Pourquoi pas ?"
@@ -872,6 +877,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     play sound "audio/sfx_glitch.mp3" volume 0.75
     window hide
 
+    $ trial_end()
     call fausse_kami_run from _call_fausse_kami_run_j601
     $ j601_hack_result = _return if isinstance(_return, dict) else {"success": False}
     $ j601_hack_success = bool(j601_hack_result.get("success", False))
@@ -889,13 +895,15 @@ label _6_0_1_APRES_COUPURE:
     stop music fadeout 0.3
     if j601_hack_success:
         scene bg_conclave at adaptive_fullscreen with Dissolve(.45)
+        $ trial_session_resume(KDTS_RING[:12])
     else:
         scene bg_conclave at adaptive_fullscreen with cut_black
+        $ trial_session_resume(KDTS_RING[:12])
         play sound "audio/sfx_static.mp3" volume 0.3
     window show
-    $ showGroup([("iris", "peur"), ("elias", "peur"), ("tomas", "inquiet"), ("elen", "peur"), ("kael", "fatigue"), ("noam", "fatigue"), ("nyra", "inquiet"), ("lysa", "neutre"), ("mara", "inquiet"), ("ryn", "inquiet"), ("sael", "mefiant"), ("julian", "inquiet")])
+    $ trial_session_group([("iris", "peur"), ("elias", "peur"), ("tomas", "inquiet"), ("elen", "peur"), ("kael", "fatigue"), ("noam", "fatigue"), ("nyra", "inquiet"), ("lysa", "neutre"), ("mara", "inquiet"), ("ryn", "inquiet"), ("sael", "mefiant"), ("julian", "inquiet")])
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
     "Personne ne dit rien. J'entends seulement les ventilateurs et quelqu'un qui respire trop vite derrière moi."
     "Ma tablette est toujours ouverte sur le filtre du canal. J'ai beau regarder les chiffres, je ne sais même plus à quoi ils correspondent."
     noam fatigue "C'est... terminé ?"
@@ -989,8 +997,9 @@ label _6_0_1_APRES_COUPURE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
-    $ showGroup([("ryn", "colere"), ("nyra", "raison"), ("elen", "peur"), ("iris", "inquiet"), ("elias", "peur"), ("tomas", "inquiet"), ("mara", "stress"), ("julian", "neutre"), ("noam", "inquiet")])
+    $ trial_session_group([("ryn", "colere"), ("nyra", "raison"), ("elen", "peur"), ("iris", "inquiet"), ("elias", "peur"), ("tomas", "inquiet"), ("mara", "stress"), ("julian", "neutre"), ("noam", "inquiet")])
     elias peur "C'est pas possible. Elle peut pas juste revenir et demander qu'on vote !"
     tomas inquiet "Elle a même pas expliqué ce qui s'est passé."
     elen peur "Elle parle normalement, au moins."
@@ -1045,7 +1054,7 @@ label _6_0_1_APRES_COUPURE:
     "La porte s'ouvre. Il sort. Personne ne le retient."
     $ kd_direct.begin("intimate", auto=False)
     $ kd_direct.leave("julian", fast=True)
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
     $ kd_direct.end()
     play sound sfx_door volume 0.55
     $ j601_julian_left_vote = True
@@ -1101,6 +1110,7 @@ label _6_0_1_VOTE:
     $ vote_phase3_player_choice = None
 
     stop music fadeout 1.0
+    $ trial_end()
     $ _vote_result = renpy.call_screen("vote_screen")
 
     # Jour 6 : Julian a quitté la salle, il ne dépose aucun bulletin.
@@ -1142,6 +1152,7 @@ label _6_0_1_VOTE:
     $ j601_vote_pressure = player_vote
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     "Les résultats défilent. Le premier « CONTRE » apparaît, puis un deuxième."
     "Tomas se penche en avant pour compter. La chaise de Julian est toujours vide."
@@ -1184,9 +1195,10 @@ label _6_0_1_VOTE:
     hide screen kami_broadcast_ui
     $ bc_off()
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
 
-    $ showGroup([
+    $ trial_session_group([
         ("ryn", "triste"),
         ("sael", "neutre"),
         ("iris", "inquiet"),
@@ -1200,7 +1212,7 @@ label _6_0_1_VOTE:
         ("nyra", "raison"),
     ])
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
     "Ryn ne bouge pas. Les autres commencent à ranger leurs tablettes."
     elen triste "Ils vont tous voir ça, là-bas."
     "Personne ne répond."
@@ -1222,7 +1234,7 @@ label _6_0_1_VOTE:
     ryn "Et ils sont toujours là-bas."
     "Il passe une main sur ses yeux avant de se lever."
     $ kd_direct.unlock()
-    $ kd_direct.two_shot("ryn", "sael")
+    $ trial_session_two_shot("ryn", "sael")
     sael neutre "Je peux venir avec toi, si tu veux."
     ryn colere "Non."
     "Sael hoche la tête. Il attend peut-être une réplique. Elle n'en donne pas."
@@ -1250,7 +1262,7 @@ label _6_0_1_VOTE:
     iris colere "Je sais !"
     "Elle range sa tablette sans ajouter un mot."
     $ kd_direct.unlock()
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
     nyra reflechit "Il faut conserver les relevés locaux avant de rentrer. Kael, dis-moi si tu as besoin d'aide."
     if j601_fracture_trace_saved:
         kael calme "Noam, transfère-moi la trace quand tu pourras. Je veux comparer les horaires."
@@ -1268,6 +1280,7 @@ label _6_0_1_VOTE:
     "Mara l'observe quelques secondes, puis acquiesce."
     "Les chaises raclent le sol. La table se vide sans que personne ait vraiment déclaré la réunion terminée."
     $ kd_direct.end()
+    $ trial_end()
     jump _6_0_1_FIN_JOURNEE
 
 
