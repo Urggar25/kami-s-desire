@@ -138,3 +138,51 @@ translate english strings:
 
     old "Je suis déjà dans la salle d'observation. C'est quoi le bordel ? Il y a un problème ?"
     new "I'm already in the observation room. What the hell? Is something wrong?"
+
+    old "Jour [day_label]"
+    new "Day [day_label]"
+
+    old "EXPRIMEZ VOTRE VOTE"
+    new "CAST YOUR VOTE"
+
+    old "Ouvrir ARCHIVE"
+    new "Open ARCHIVE"
+
+    old "Ne pas bloquer le texte"
+    new "Do not block the amendment"
+
+    old "Bloquer l’ouverture"
+    new "Block access"
+
+    old "Désactiver le chronomètre"
+    new "Disable the timer"
+
+    old "SANS CHRONOMÈTRE"
+    new "NO TIMER"
+
+    old "VETO — AMENDEMENT REJETÉ"
+    new "VETO — AMENDMENT REJECTED"
+
+    old "Données privées : accès intégral"
+    new "Private data: full access"
+
+    old "ARCHIVE / RAPPORT DE DISTRIBUTION"
+    new "ARCHIVE / DISTRIBUTION REPORT"
+
+    old "Rapport : district Harmonie"
+    new "Report: Harmonie District"
+
+    old "Annexe — tableau de répartition"
+    new "Appendix — distribution table"
+
+    old "ANNEXE — ACCÈS REFUSÉ"
+    new "APPENDIX — ACCESS DENIED"
+
+    old "ARCHIVE / AMENDEMENT"
+    new "ARCHIVE / AMENDMENT"
+
+    old "Rendre consultables par tous les citoyens {color=#84D8FA}toutes les informations{/color} détenues par ARCHIVE."
+    new "Allow all citizens to access {color=#84D8FA}all information{/color} held by ARCHIVE."
+
+    old "DÉPÔT CLÔTURÉ — MODIFICATION INDISPONIBLE"
+    new "SUBMISSIONS CLOSED — EDITING UNAVAILABLE"

@@ -94,7 +94,7 @@ init python:
         store.vote_phase3_counts[rep_vote] += 1
         store.vote_phase3_tally_index += 1
 
-        if getattr(store, "current_day", 0) == 3 and rep_vote == "contre" and store.vote_phase3_counts["contre"] == 1:
+        if (getattr(store, "current_day", 0) == 3 or (getattr(store, "current_day", 0) == 15 and getattr(store, "vote_phase3_amendment_override", None))) and rep_vote == "contre" and store.vote_phase3_counts["contre"] == 1:
             store.j3_vote_first_against_hold = True
 
         if rep_vote == "pour":
@@ -226,7 +226,7 @@ transform j3_vote_verdict_in:
     zoom .97
     easeout .3 alpha 1.0 zoom 1.0
 
-screen vote_screen(allowed_choices=None):
+screen vote_screen(allowed_choices=None, duration=10, archive_vote=False):
     modal True
     zorder 220
 
@@ -234,7 +234,8 @@ screen vote_screen(allowed_choices=None):
     # Les journées qui imposent un sous-ensemble (ex. J24 : POUR / ABSTENTION)
     # peuvent le préciser sans dupliquer toute l'interface.
     $ _vote_allowed_choices = allowed_choices if allowed_choices is not None else ("pour", "abstention", "contre")
-    $ timer_ratio = float(vote_phase3_time_left) / 10.0
+    default timer_disabled = False
+    $ timer_ratio = float(vote_phase3_time_left) / float(duration)
     $ j3_urgent = current_day == 3 and vote_phase3_time_left <= 3
 
     add "bg_conclave" at adaptive_fullscreen
@@ -268,7 +269,7 @@ screen vote_screen(allowed_choices=None):
                     xalign 0.5
                     spacing 72
                     text "VOTE EN COURS" size 34 color "#D7D2C8" font "fonts/Rajdhani-SemiBold.ttf" kerning 5
-                    text "[vote_phase3_time_left]s" size 34 color ("#FF8792" if j3_urgent else "#D7D2C8") font "fonts/Rajdhani-SemiBold.ttf" kerning 4
+                    text (_("SANS CHRONOMÈTRE") if timer_disabled else "[vote_phase3_time_left]s") size 34 color ("#FF8792" if j3_urgent else "#D7D2C8") font "fonts/Rajdhani-SemiBold.ttf" kerning 4
                 bar:
                     xalign 0.5
                     xsize 900
@@ -282,7 +283,7 @@ screen vote_screen(allowed_choices=None):
             ypos 205
             xsize 1920
             spacing 20
-            text "CHOISISSEZ L’ISSUE DU VOTE" xalign 0.5 size 62 color "#E7E2D8" font "fonts/Rajdhani-SemiBold.ttf" kerning 4
+            text _("EXPRIMEZ VOTRE VOTE") xalign 0.5 size 62 color "#E7E2D8" font "fonts/Rajdhani-SemiBold.ttf" kerning 4
             hbox:
                 xalign 0.5
                 spacing 0
@@ -295,22 +296,28 @@ screen vote_screen(allowed_choices=None):
             ypos 388
             spacing 46
             if "pour" in _vote_allowed_choices:
-                use vote_phase3_choice_card("pour", "+", "VOTE POUR", "Changer les règles", "#5DFF9A" if current_day == 3 else "#A7BE83", "#162016DD")
+                use vote_phase3_choice_card("pour", "+", "VOTE POUR", _("Ouvrir ARCHIVE") if archive_vote else "Changer les règles", "#5DFF9A" if current_day == 3 else "#A7BE83", "#162016DD")
             if "abstention" in _vote_allowed_choices:
-                use vote_phase3_choice_card("abstention", "=", "ABSTENTION", "Laisser le système trancher", "#F2B63E" if current_day == 3 else "#A9AAA6", "#1A1A1ADD")
+                use vote_phase3_choice_card("abstention", "=", "ABSTENTION", _("Ne pas bloquer le texte"), "#F2B63E" if current_day == 3 else "#A9AAA6", "#1A1A1ADD")
             if "contre" in _vote_allowed_choices:
-                use vote_phase3_choice_card("contre", "-", "VOTE CONTRE", "Maintenir le cadre", "#FF4D6D" if current_day == 3 else "#B96455", "#221211DD")
+                use vote_phase3_choice_card("contre", "-", "VOTE CONTRE", _("Bloquer l’ouverture") if archive_vote else "Maintenir le cadre", "#FF4D6D" if current_day == 3 else "#B96455", "#221211DD")
 
-    timer 1.0 repeat True action If(
-        vote_phase3_time_left > 0,
-        true=SetVariable("vote_phase3_time_left", vote_phase3_time_left - 1),
-        false=NullAction()
-    )
+    if archive_vote and not timer_disabled:
+        textbutton _("Désactiver le chronomètre"):
+            xalign .5
+            ypos 850
+            action SetScreenVariable("timer_disabled", True)
 
-    timer 10.0 action [
-        SetVariable("vote_phase3_player_choice", "abstention"),
-        Return("timeout")
-    ]
+    if not timer_disabled:
+        timer 1.0 repeat True action If(
+            vote_phase3_time_left > 0,
+            true=SetVariable("vote_phase3_time_left", vote_phase3_time_left - 1),
+            false=NullAction()
+        )
+        timer duration action [
+            SetVariable("vote_phase3_player_choice", "abstention"),
+            Return("timeout")
+        ]
 
 screen vote_phase3_choice_card(choice_id, icon, label, subtitle, color, fill):
     $ hovered = (vote_phase3_hover_side == choice_id)
@@ -382,6 +389,7 @@ screen vote_phase3_tally_screen():
     $ progress_ratio = float(vote_phase3_tally_index) / float(total_votes)
     $ current_label = kd_tr(vote_phase3_current_vote.upper()) if vote_phase3_current_vote else "..."
     $ j3_tally = current_day == 3
+    $ dramatic_tally = j3_tally or (current_day == 15 and vote_phase3_amendment_override is not None)
     $ pour_color = "#5DFF9A" if j3_tally else "#43A8FF"
     $ contre_color = "#FF4D6D" if j3_tally else "#FF4747"
     $ current_color = {"pour": pour_color, "abstention": "#F2B63E", "contre": contre_color}.get(vote_phase3_current_vote, "#9BA7B4")
@@ -480,14 +488,16 @@ screen vote_phase3_tally_screen():
             right_bar Solid("#1A2339")
 
     timer 0.9 repeat True action If(
-        vote_phase3_tally_done or (j3_tally and j3_vote_first_against_hold),
+        vote_phase3_tally_done or (dramatic_tally and j3_vote_first_against_hold),
         true=NullAction(),
         false=Function(vote_phase3_tally_step)
     )
 
-    if j3_tally:
+    if dramatic_tally:
         if j3_vote_first_against_hold:
             add Solid("#FF4D6D") at j3_vote_verdict_flash
+            if not j3_tally:
+                text _("VETO — AMENDEMENT REJETÉ") xalign .5 ypos 325 size 46 color "#FF8792" outlines [(3, "#02060D", 0, 0)]
             timer 1.65 action SetVariable("j3_vote_first_against_hold", False)
         elif vote_phase3_tally_done:
             add Solid(pour_color if vote_phase3_counts["contre"] == 0 else contre_color) at j3_vote_verdict_flash

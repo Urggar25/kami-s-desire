@@ -534,3 +534,12 @@ Les API `adaptive_fullscreen` et `cover_screen` utilisent de nouveau les transfo
 
 - `game/scenario/devoures_direction.rpy` : décors exclusifs, CG078–080, canal d'ambiance et terminal de ravitaillement.
 - J21 : consultation obligatoire du calendrier et des réceptions avant d'enregistrer l'anomalie ; ordre choisi librement.
+
+### Polissage du débat ARCHIVE (J15)
+
+| Mécanique | Description | Source | Exemple |
+| --- | --- | --- | --- |
+| Formation Conclave | Deux rangées décalées, taille réduite et contraste secondaire plus doux ; opt-in aux onze représentants présents au J15. | `game/transform.rpy`, `game/motion_design/dialogue_direction.rpy` | `$ showGroup(j15_archive_cast(), instant=True, layout="conclave")` |
+| Insert documentaire ARCHIVE | Affiche le rapport inaccessible, le texte du scrutin ou le verrouillage de la rédaction au-dessus de la scène, sans modifier le dossier. | `game/scenario/15_archive_rejet.rpy` | `show screen j15_archive_document("rapport")` puis `hide screen j15_archive_document` |
+| Vote ARCHIVE | Délai de 20 secondes, option locale sans chronomètre, premier veto dramatisé ; bulletins secrets. | `game/vote_phase3_final.rpy` | `$ renpy.call_screen("vote_screen", duration=20, archive_vote=True)` |
+| Réfutation ARCHIVE | Cinq affirmations, fragment d'accès aux données privées, interface adaptée et alternative narrative après échec. | `game/scenario/15_archive_rejet.rpy`, `game/minijeu/refutation.rpy` | `call refutation_run("j15_archive_privacy")` |

@@ -115,7 +115,7 @@ init python:
         x = member[2] if len(member) > 2 else _group_auto_x(count, index)
         return tag, expr, x
 
-    def showGroup(members, y=1.0, layer="master", zorder=0, instant=False):
+    def showGroup(members, y=1.0, layer="master", zorder=0, instant=False, layout=None):
         """
         members : liste de tuples (tag, expr) ou (tag, expr, x)
         ex: showGroup([("lysa","neutre",0.15), ("julian","sourire",0.5)])
@@ -130,6 +130,12 @@ init python:
         # Grands groupes : étendre les centres jusqu’aux bords sans réduire les sprites.
         if len(members) >= 8:
             safe_positions = tuple(max(0.0, min(1.0, 0.5 + (x - 0.5) * 1.12)) for x in safe_positions)
+        # Séance : deux rangées décalées, laissant respirer les visages.
+        # Un emplacement arrière reste volontairement vide (Kael).
+        conclave_layout = layout == "conclave" and len(members) == 11
+        if conclave_layout:
+            # Première rangée de six, seconde rangée de cinq + siège vide côté droit.
+            safe_positions = (.04,.12,.23,.31,.42,.50,.61,.69,.80,.88,.96)
         normalized = [(m[0],m[1] if len(m)>1 else "neutre",safe_positions[i]) for i,m in enumerate(members)]
         # Un nouveau groupe doit entrer dans un plan large, et non dans le
         # gros plan hérité d\'un seul personnage.
@@ -173,14 +179,20 @@ init python:
             store.char_pos[tag] = x
             scale, depth = slots[idx][1:]
             scale = kd_group_scale_cap(len(members))
+            member_y = y
+            if conclave_layout:
+                rear = idx % 2 == 1
+                scale = .68 if rear else .78
+                member_y = .25 if rear else 1.0
+                depth = 0 if rear else 20
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
-            store.char_state[tag] = dict(expr=expr, x=x, y=y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2)
+            store.char_state[tag] = dict(expr=expr, x=x, y=member_y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2, group_conclave=conclave_layout)
             if instant:
-                at = char_group_place(x, y, scale)
+                at = char_group_place(x, member_y, scale)
             elif already:
-                at = char_group_move(x, y, from_x, scale, old_scale)
+                at = char_group_move(x, member_y, from_x, scale, old_scale)
             else:
-                at = char_group_enter(x, y, scale)
+                at = char_group_enter(x, member_y, scale)
                 entered = True
             renpy.show(f"{tag} {expr}", tag=tag, at_list=[at], layer=layer, zorder=zorder + depth)
 
@@ -354,7 +366,7 @@ screen day_transition_card(day_label):
             font "fonts/Rajdhani-SemiBold.ttf"
             kerning 10
 
-        text "Day [day_label]" at day_card_slam:
+        text _("Jour [day_label]") at day_card_slam:
             xalign 0.5
             size 110
             color "#FFFFFF"
@@ -482,7 +494,7 @@ screen day_transition(day_label):
             spacing 12
             xalign 0.5
 
-            text "Day [day_label]":
+            text _("Jour [day_label]"):
                 size 84
                 color "#FFFFFF"
                 font "fonts/day_font.ttf"
