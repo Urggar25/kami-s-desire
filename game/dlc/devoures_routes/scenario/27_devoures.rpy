@@ -121,8 +121,12 @@ label devoures_j27:
     tomas reflexion "Et personne ne demande à son voisin ce qu'il a choisi."
     $ hideGroup()
     play sound sfx_announce
-    show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "La proposition du jour : toute personne privée de liberté doit être informée du motif de sa détention et disposer d’un moyen de la contester."
     kami "Vous avez le droit de voter contre. Vous avez le droit de ne pas voter. Ce serait bien que vous choisissiez quelque chose avant l'arrivée des prochaines caisses."
     hide screen kami_broadcast_ui
