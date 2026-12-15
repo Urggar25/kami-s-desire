@@ -90,6 +90,87 @@ label devoures_j23:
             lysa inquiet "D'accord. Je lui dis de venir. Pour le reste, c'est toi qui parles."
             noam hesitation "Oui."
     $ hideGroup()
+    if devoures_choice == "denoncer":
+        scene couloir_dortoir at adaptive_fullscreen with dissolve
+        $ showGroup([("ryn","colere"),("sael","raison"),("mara","agace"),("noam","fatigue")], instant=True)
+        "Devant la chambre d'Elen, Sael s'est interposée entre Ryn et la porte."
+        ryn colere "Je veux juste qu'elle nous dise la même chose qu'à Noam. C'est compliqué, ça ?"
+        sael raison "Elle va nous parler à la cafétéria. Tu ne rentres pas."
+        mara agace "Ça fait combien de temps qu'il est là ?"
+        sael fatigue "Depuis avant que je me lève. Il a fait deux allers-retours."
+        noam raison "Ryn. On y va tous cet après-midi. Je t'ai dit ce que je savais, j'ai pas demandé qu'on l'empêche de sortir."
+        ryn colere "T'aurais préféré que je l'invite à boire un coup ?"
+        mara colere "Arrête de faire le con. Si tu lui rentres dedans, on aura deux personnes dont il faudra s'occuper."
+        ryn colere "Il y a déjà une personne dont vous vous êtes pas occupés !"
+        pause .6
+        call reactions([("sael","triste"),("mara","colere"),("noam","triste")]) from _call_devoures23_door_accusation
+        sael triste "Tu n'as pas le droit de me dire ça."
+        ryn fatigue "C'était pas... J'ai pas parlé de toi."
+        sael colere "Tu étais où, toi, quand j'étais avec elle à l'infirmerie ?"
+        ryn agace "Sael..."
+        noam fatigue "Viens avec moi. On va attendre ailleurs."
+        ryn colere "Pourquoi ? Tu veux encore décider à qui je parle ?"
+        noam colere "NON ! J'essaie de t'éviter de faire une connerie ! Tu veux qu'on commence à se battre devant sa porte ?"
+        "Ryn recule enfin."
+        mara raison "Sael, va boire un coup. Je reste ici, s'il faut. Je ne rentrerai pas dans sa chambre."
+        sael fatigue "D'accord. Mais tu lui demandes pas de te raconter quoi que ce soit."
+        mara fatigue "J'en ai pas envie."
+        noam triste "Je vous retrouverai à la cafétéria."
+        $ hideGroup()
+    elif devoures_choice == "proteger":
+        scene couloir_dortoir at adaptive_fullscreen with dissolve
+        $ showGroup([("noam","fatigue",.32),("elen","triste",.68)], instant=True)
+        "Elen m'attend devant sa porte. Je lui avais promis que je trouverais quelque chose à dire."
+        elen triste "T'as parlé à quelqu'un ?"
+        noam hesitation "Pas encore. Lysa se doute qu'il y a quelque chose. Nyra veut qu'on se réunisse."
+        elen fatigue "J'ai essayé de m'entraîner. J'ai dit le nom d'Iris et après j'ai commencé à expliquer pourquoi j'étais descendue. J'ai pas réussi à finir."
+        noam raison "On peut y aller ensemble. Je commence en expliquant que je t'ai trouvée hier."
+        elen triste "Et tu vas leur dire que j'ai pas réussi à parler ?"
+        noam hesitation "Non. Enfin... je vais leur dire ce qui s'est passé."
+        elen triste "Mais tu viens de me dire que je devais parler."
+        noam fatigue "Oui. Merde. Je sais pas comment faire."
+        elen colere "Moi non plus !"
+        pause .45
+        elen triste "J'ai passé la nuit à attendre que tu frappes. J'avais envie que tu me dises que je devais aller parler à Sael. Et maintenant j'ai envie que tu me laisses tranquille. Je sais même pas pourquoi je t'attends."
+        noam triste "Je peux pas te promettre qu'ils vont comprendre."
+        elen fatigue "Je te demande pas ça."
+        noam hesitation "Alors qu'est-ce que tu veux que je fasse ?"
+        elen triste "Viens avec moi. Mais je veux que tu me laisses finir, même si je raconte des trucs qui servent à rien."
+        noam raison "D'accord."
+        elen fatigue "Et s'ils te demandent pourquoi tu leur as rien dit ?"
+        noam culpabilite "Je leur dirai que c'était mon choix. Je vais pas leur dire que tu m'as obligé."
+        elen triste "Merci."
+        "Nous partons ensemble. Au bout de quelques mètres, elle me demande de marcher devant."
+        $ hideGroup()
+    else:
+        scene couloir_dortoir at adaptive_fullscreen with dissolve
+        $ showGroup([("noam","fatigue",.32),("elen","triste",.68)], instant=True)
+        "Elen ouvre sa porte au moment où je passe. Elle me regarde comme si elle allait me demander quelque chose."
+        elen triste "Noam... tu te sens bien ?"
+        noam culpabilite "Non. Toi ?"
+        elen fatigue "Non."
+        pause .5
+        noam fatigue "J'ai essayé de me laver les dents. J'ai recommencé trois fois."
+        elen triste "Moi aussi."
+        noam colere "Ne me dis pas ça comme si on venait de découvrir qu'on avait un truc en commun."
+        elen triste "Pardon."
+        noam culpabilite "Non, c'est pas... putain. Je suis désolé."
+        elen fatigue "Tu vas leur dire ce que t'as fait ?"
+        noam fatigue "Oui. Je sais pas encore comment."
+        elen triste "Je peux leur dire que je t'ai proposé. Je peux leur dire que c'était moi qui..."
+        noam colere "Non. J'ai accepté. J'ai eu le temps de réfléchir et j'ai accepté. Je veux pas que tu dises que j'étais pas au courant."
+        $ close_up("elen")
+        elen triste "Je sais."
+        $ release_cam(t=.16)
+        noam culpabilite "Je voulais que tu me dises non. Hier, quand j'ai pris la cuillère. Je voulais que tu m'arrêtes."
+        elen triste "Je voulais que tu partes."
+        pause .65
+        noam fatigue "D'accord."
+        elen triste "Je peux m'asseoir à côté de toi tout à l'heure ?"
+        noam hesitation "Je sais pas. J'ai peur de te regarder quand je vais leur parler."
+        elen fatigue "Moi aussi."
+        "Elle ferme sa porte. Nous rejoignons la cafétéria séparément."
+        $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     $ showGroup([("sael","fatigue"),("elias","inquiet"),("nyra","raison"),("noam","fatigue"),("ryn","agace"),("lysa","neutre"),("elen","triste")], instant=True)
