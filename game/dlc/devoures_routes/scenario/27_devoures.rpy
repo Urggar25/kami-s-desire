@@ -72,9 +72,10 @@ label devoures_j27:
     $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(["noam", "nyra", "julian", "tomas", "kael", "sael", "lysa"])
     play music audio.music_politics fadein .7 volume .45
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_j27_intro
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("lysa","blase")], instant=True)
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_devoures_j27_intro
+    $ trial_session_group([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("lysa","blase")], instant=True)
     tomas reflexion "Il est quatorze heures. On peut déjà lire le texte, et après on décide si on reste pour le vote. Ça ne nous engage à rien."
     julian agace "Quel luxe. Je me demandais à quel moment cette journée allait nous offrir le droit de nous asseoir pour décider si nous avons le droit de nous asseoir."
     lysa reflexion "T'es resté debout parce que tu voulais raconter ça ?"
@@ -126,7 +127,8 @@ label devoures_j27:
     kami "Vous avez le droit de voter contre. Vous avez le droit de ne pas voter. Ce serait bien que vous choisissiez quelque chose avant l'arrivée des prochaines caisses."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","reflexion"),("sael","raison"),("lysa","blase")], instant=True)
+    $ trial_session_resume(["noam", "nyra", "julian", "tomas", "kael", "sael", "lysa"])
+    $ trial_session_group([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","reflexion"),("sael","raison"),("lysa","blase")], instant=True)
     stop music fadeout .5
     call reactions([("kael","reflexion"), ("sael","inquiet"), ("nyra","raison")]) from _call_devoures_27_droit_react
     kael reflexion "Et là, quand quelqu'un veut pas laisser Elen sortir de sa chambre, on lui dit quoi ? C'est une question, hein. Je cherche où ça s'arrête parce que ça m'intéresse."
@@ -192,6 +194,7 @@ label devoures_j27:
     $ vote_phase3_hover_side = None
     $ vote_phase3_player_choice = None
     $ renpy.block_rollback()
+    $ trial_end()
     $ _devoures_j27_ballot = renpy.call_screen("vote_screen")
     $ _devoures_j27_ballot = _devoures_j27_ballot if _devoures_j27_ballot in ("pour","contre","abstention") else "abstention"
     # 7 présents (dont Noam), 4 absents ; 4 votes pour et 2 abstentions parmi les six autres présents.
@@ -214,7 +217,8 @@ label devoures_j27:
         kami "Aucun vote défavorable. Le texte est adopté."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","reflexion"),("sael","raison"),("lysa","blase")], instant=True)
+    $ trial_session_resume(["noam", "nyra", "julian", "tomas", "kael", "sael", "lysa"])
+    $ trial_session_group([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","reflexion"),("sael","raison"),("lysa","blase")], instant=True)
     if _devoures_j27_ballot == "contre":
         sael triste "Il y a encore quelqu'un qui a voté contre."
         julian fatigue "Quelqu'un a choisi de ne pas donner ce droit. Je vais essayer de ne pas passer la soirée à me demander pourquoi."
@@ -232,6 +236,7 @@ label devoures_j27:
     nyra raison "Personne n'a dit ça."
     kael fatigue "Je sais. J'aimerais que personne le dise après."
     "Nous quittons la salle."
+    $ trial_end()
     $ hideGroup()
     "L'écran de mon pupitre s'éteint. Je quitte la salle."
     stop music fadeout 1.1
