@@ -1790,6 +1790,7 @@ label _3_VOTE_POUR:
     $ current_period = "Soir"
     
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     stop music fadeout 1.0
     $ kd_music_cue(kd_ost("music_hope", "music_friendship_01"), fadein=1.0, fadeout=0.6)
 
@@ -1799,6 +1800,7 @@ label _3_VOTE_POUR:
     $ interject("ADOPTÉ", color="#5DFF9A")
 
     show screen kami_broadcast_ui
+    $ trial_end()
     scene bg_diffusion_taquin at adaptive_fullscreen with vpunch
     kami "VEEEEERT !"
     kami "ADOPTÉ ! Aucun vote contre ! Vous avez réussi à vous mettre d'accord ! Je... je crois que je vais pleurer. Enfin, si j'avais des glandes lacrymales."
@@ -1811,13 +1813,14 @@ label _3_VOTE_POUR:
     kami "Désormais, vous marcherez sans filet. Oh, comme j'ai hâte de voir qui saura tenir debout !"
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     hide screen kami_broadcast_ui
 
     think "Vert."
     think "Elen pousse un cri. Julian bondit de son siège. Pendant une seconde, j'ai presque envie de les rejoindre."
     think "Puis je remarque que Kael n'a pas bougé."
 
-    $ showGroup([
+    $ trial_session_group([
         ("julian", "sourire", 0.15),
         ("ryn", "jaloux", 0.38),
         ("elen", "joie", 0.61),
@@ -1825,12 +1828,12 @@ label _3_VOTE_POUR:
     ])
 
     $ kd_direct.begin("comedy", auto=False)
-    $ kd_direct.two_shot("julian", "elen", duration=.40)
+    $ trial_session_two_shot("julian", "elen", duration=.40)
     julian joie "ON A RÉUSSI ! VOUS VOUS RENDEZ COMPTE ?! C'est notre premier amendement !"
     elen joie "OUAAAAAIS ! Personne a dit non ! C'est pareil que tout le monde oui, hein ?"
     $ kd_queue_character_motion("julian", "laugh")
     julian rire "Elen, viens là ! Ryn ! Vous avez vu ? On a réussi !"
-    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
+    $ trial_session_shot("medium", "ryn", duration=.4, hold=2)
     ryn jaloux "Me touche pas."
     julian surpris "Oh, allez ! Même toi, tu peux être content cinq minutes !"
     ryn inquiet "Content ? Chez moi, y en a qui vont se retrouver sans rien à bouffer demain."
@@ -1839,19 +1842,19 @@ label _3_VOTE_POUR:
     mara rire_profond "Je me moque pas ! Je demande si on a encore des bons pour les petits fours."
     elen inquiet "Hé... Ryn ? Tu crois vraiment que ça va être aussi dur ?"
     ryn inquiet "J'en sais rien. C'est ça le pire."
-    $ kd_direct.shot("wide", duration=.45, hold=0)
+    $ trial_session_shot("wide", duration=.45, hold=0)
     noam inquiet "Julian... laisse-le. On pourra fêter ça quand on saura ce qui se passe dehors."
     julian hesitation "Vous êtes incroyables. On a gagné, et j'ai l'impression d'être le seul à avoir le droit d'être heureux."
     mara taquin "T'as le droit d'être content. Arrête juste d'aller le faire chier avec ça."
     $ kd_direct.end()
 
-    $ showGroup([
+    $ trial_session_group([
         ("elen", "joie", 0.30),
         ("kael", "mefiant", 0.70),
     ])
 
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("medium", "kael", duration=.55, hold=3)
+    $ trial_session_shot("medium", "kael", duration=.55, hold=3)
     stop music fadeout .8
     kael mefiant "Il faut que les livraisons continuent. Même une seule cargaison perdue..."
     kael triste "Non. Ça va aller. Il le faut."
@@ -1868,6 +1871,7 @@ label _3_VOTE_POUR:
     think "Derrière moi, Julian essaie encore de faire trinquer quelqu'un. Je n'entends personne accepter."
 
     $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
+    $ trial_end()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_184
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Dans le couloir, les voix de la fête se perdent derrière moi. Je n'arrive pas à décider si je devrais être fier ou inquiet."
@@ -1911,6 +1915,7 @@ label _3_VOTE_CONTRE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_187
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     stop music fadeout 1.0
     pause .65
 
@@ -1918,6 +1923,7 @@ label _3_VOTE_CONTRE:
     $ interject("REJETÉ", color="#FF4D6D")
 
     show screen kami_broadcast_ui
+    $ trial_end()
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     kami "ROOOOOUGE !"
     kami "REJETÉ ! Un seul vote contre ! Une toute petite voix a suffi pour anéantir votre belle unanimité."
@@ -1932,6 +1938,7 @@ label _3_VOTE_CONTRE:
     kami "C'est beaucoup moins amusant pour moi, évidemment. Mais rassurez-vous : nous avons encore de nombreux votes pour nous détester."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     hide screen kami_broadcast_ui
 
     think "Rouge."
@@ -1941,7 +1948,7 @@ label _3_VOTE_CONTRE:
     with hpunch
     think "Puis Julian repousse sa chaise si violemment que tout le monde sursaute."
 
-    $ showGroup([
+    $ trial_session_group([
         ("julian", "colere", 0.02),
         ("ryn", "fatigue", 0.26),
         ("mara", "colere", 0.50),
@@ -1951,50 +1958,50 @@ label _3_VOTE_CONTRE:
     ])
 
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.shot("medium", "julian", duration=.22, hold=1)
+    $ trial_session_shot("medium", "julian", duration=.22, hold=1)
     $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
     $ kd_queue_character_motion("julian", "shock")
     julian colere "NON ! On avait une chance ! Une vraie chance de changer quelque chose !"
 
     $ kd_queue_character_motion("ryn", "exhausted")
-    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
+    $ trial_session_shot("medium", "ryn", duration=.4, hold=2)
     ryn fatigue "On pouvait aussi condamner des gens à crever sans rations. C'est pas si simple."
 
     mara colere "Fantastique. On garde les pénuries, les formulaires et les files d'attente. On a sauvé notre petite routine !"
 
-    $ kd_direct.shot("close", "elen", duration=.55, hold=3)
+    $ trial_session_shot("close", "elen", duration=.55, hold=3)
     elen triste "Je... j'étais sûre qu'on y arriverait. Même juste pour une fois."
     elen triste "Je l'avais presque promis aux gens qui nous regardent..."
 
-    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
+    $ trial_session_shot("medium", "kael", duration=.4, hold=2)
     kael doute "Je suis soulagé pour les livraisons. Enfin... non, pas vraiment. Les pénuries sont toujours là."
 
-    $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
+    $ trial_session_shot("medium", "nyra", duration=.4, hold=2)
     nyra raison "Julian, arrête. Tu n'as aucune idée de qui a voté non. Si tu veux qu'on puisse encore discuter demain, laisse les autres tranquilles."
 
     play sound "audio/sfx_metal_clank.mp3" volume .55
     with vpunch
     think "Julian frappe brusquement la table. Elen sursaute et Tomas lui demande de se calmer, mais il ne l’écoute pas."
 
-    $ kd_direct.shot("field", "julian", duration=.20, hold=0)
+    $ trial_session_shot("field", "julian", duration=.20, hold=0)
     julian colere "Et ça, c'est censé être une décision responsable ?! On n'a même pas essayé !"
     julian colere "On va continuer à rationner des miettes pendant que les gens manquent de tout ! On avait une ouverture, et quelqu'un l'a refermée !"
 
-    $ kd_direct.shot("reverse", "ryn", duration=.20, hold=0)
+    $ trial_session_shot("reverse", "ryn", duration=.20, hold=0)
     ryn colere "C'est la règle ! Tu voulais convaincre tout le monde. Tu n'as pas réussi !"
     ryn colere "Et celui qui a dit non avait peut-être des raisons ! Tu sais ce que Limen risquait de perdre ?!"
 
-    $ kd_direct.shot("field", "julian", duration=.18, hold=0)
+    $ trial_session_shot("field", "julian", duration=.18, hold=0)
     julian colere "ET TU SAIS CE QU'ON RISQUE EN CONTINUANT COMME AVANT ?!"
 
-    $ kd_direct.shot("reverse", "ryn", duration=.18, hold=0)
+    $ trial_session_shot("reverse", "ryn", duration=.18, hold=0)
     ryn colere "BAISSE D'UN TON, OU JE VAIS TE FAIRE ASSEOIR !"
     mara colere "Pendant ce temps, ceux qui ont les moyens de contourner les règles continueront à se débrouiller. Quelle surprise."
     noam colere "Julian, arrête ! On ne peut pas refaire le scrutin en hurlant plus fort que les autres !"
-    $ kd_direct.shot("medium", "nyra", duration=.5, hold=3)
+    $ trial_session_shot("medium", "nyra", duration=.5, hold=3)
     nyra neutre "La séance est terminée. Je vous propose qu'on rentre chacun de notre côté. Si vous avez encore quelque chose à régler, faites-le quand vous serez calmés."
 
-    $ kd_direct.shot("wide", duration=.5, hold=0)
+    $ trial_session_shot("wide", duration=.5, hold=0)
     $ kd_direct.end()
     think "Julian examine les visages un à un. Personne ne soutient son regard longtemps."
 
@@ -2003,6 +2010,7 @@ label _3_VOTE_CONTRE:
     $ hideGroup()
 
     stop music fadeout 1.2
+    $ trial_end()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_189
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Le couloir est vide. J'entends encore Julian crier derrière la porte."
