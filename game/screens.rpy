@@ -94,6 +94,7 @@ screen say(who, what):
         window:
             id "window"
             style "kd_trial_window"
+            background kd_trial_dialogue_background()
             $ kd_trial_card_name = kd_display_name(kd_trial_card_tag) if kd_trial_card_tag else None
             if who is not None and str(who) != str(kd_trial_card_name):
                 text (who.upper() if isinstance(who, str) else who) id "who" style "kd_trial_who"
