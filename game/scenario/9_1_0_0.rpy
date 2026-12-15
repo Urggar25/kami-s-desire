@@ -495,27 +495,43 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     play sound sfx_announce
     stop music fadeout 0.8
 
-    show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Puisque vous avez visiblement commencé le débat sans moi, je vais éviter de vous interrompre trop longtemps."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("einstein")
+    else:
+        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
 
     kami "Le texte soumis aujourd'hui est simple : autoriser les regroupements de plus de vingt personnes, idéalement après déclaration préalable auprès des autorités locales."
     $ unlock_dossier_chapter(3)
     $ unlock_dossier_arg("p3_declaration")
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
 
     kami "À l'heure actuelle, le Commandement IV interdit les rassemblements dépassant cette limite lorsqu'ils ne sont pas autorisés."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
 
     kami "En d'autres termes, si vous votez pour, vos chers citoyens pourront de nouveau se réunir à vingt-et-un sans risquer de provoquer une crise existentielle de l'administration."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("amour")
+    else:
+        scene bg_diffusion_amour at adaptive_fullscreen with dissolve
 
     kami "Quelle avancée historique."
 
@@ -603,27 +619,43 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     play sound sfx_announce
     stop music fadeout 0.6
 
-    show screen kami_broadcast_ui
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("triste")
+    else:
+        scene bg_diffusion_triste at adaptive_fullscreen with dissolve
     play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
 
     kami "C'est tout ?"
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("colere")
+    else:
+        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
 
     kami "Personne ne veut expliquer que les festivals sont une menace contre l'ordre public ? Personne ne souhaite dénoncer le risque de révolte, de débauche ou d'effondrement moral ?"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
 
     kami "Même pas une petite dispute ?"
 
     pause 0.5
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("triste")
+    else:
+        scene bg_diffusion_triste at adaptive_fullscreen with dissolve
 
     kami "Vous me décevez."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
 
     kami "Très bien. Puisque vous insistez pour vous comporter comme des adultes raisonnables, procédons au vote."
 
