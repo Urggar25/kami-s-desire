@@ -14,10 +14,32 @@ label devoures_j30:
         "Je mets la main dans ma poche sans réfléchir. Elle est vide. J'espère que Nyra ne gardera pas la clé une fois qu'on aura fermé le dernier stock."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    mara fatigue "Tu crois qu'on va nous laisser manger dans la navette ?"
+    kael neutre "Si tu prends ton paquet, oui."
+    mara raison "Je pensais à un vrai repas. Je sais même plus ce qu'ils servaient en venant."
+    elias fatigue "Tu te rappelles pas du truc avec la sauce ?"
+    lysa blase "La description est très précise, Elias."
+    elias agace "Le truc dans le bol ! Ça avait un goût de..."
+    "Il s'interrompt. Personne ne lui demande de finir."
+    kael fatigue "On mangera chez moi. Un jour. Quand on aura tous envie de venir."
+    mara raison "Je veux bien. Mais si t'as pas mon panini, je repars."
+    kael sourire "Oui, chef."
+    julian reflexion "Je me permets de rappeler que je n'ai reçu aucune invitation."
+    lysa blase "Il n'a que quatre chaises."
+    julian agace "J'apporterai la mienne !"
+    tomas fatigue "Vous avez vraiment prévu d'emporter des chaises ?"
+    mara sourire "Ah, Tomas."
+    julian fatigue "Pour une fois, j'essayais de faire une plaisanterie."
+    noam neutre "C'était presque réussi."
+    nyra raison "Il nous reste un vote et un départ à organiser. Après, vous pourrez vous disputer sur les chaises autant que vous voulez."
+    kael fatigue "Promis."
+    sael raison "Il faut que tout le monde entende le dernier texte. Même ceux qui ont déjà fait leurs affaires."
+    ryn agace "Je suis là. Je vais l'entendre."
+    elen fatigue "Moi aussi."
     play music audio.music_politics fadein .7 volume .43
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_j30_intro
     $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
-    "Personne ne cherche à fermer la porte. Je vois deux sacs laissés dehors contre la cloison. Lysa a gardé le sien sur ses genoux."
+    "Les sacs sont prêts. Onze représentants assistent au dernier scrutin."
     julian reflexion "On sait si les chaussures sont comprises dans ce qu'on oublie, ou si on peut encore reconnaître les nôtres après ?"
     lysa blase "Ne leur pose pas la question. Ils vont te demander de les laisser ici pour aller plus vite."
     julian agace "Ah. Sans chaussures et sans mémoire, magnifique sortie. J'aurais cru qu'au moins un de ces deux éléments était nécessaire pour rentrer chez moi."
@@ -26,6 +48,54 @@ label devoures_j30:
     tomas reflexion "Ce n'est pas écrit. On a demandé, mais ça ne fait pas partie du texte."
     elen fatigue "Ah. D'accord. Je demandais juste."
     $ hideGroup()
+    noam reflexion "Attends. Effacer la mémoire, ça veut dire toute la mémoire ? Ou ce que la personne a fait pour enfreindre un Commandement ?"
+    tomas raison "On n'a pas cette précision."
+    mara raison "Alors on est censés voter sur quoi exactement ?"
+    nyra raison "Le remplacement d'une sanction par une autre. Le texte ne détaille pas son fonctionnement."
+    ryn agace "Je préfère me réveiller sans savoir comment je m'appelle plutôt que de pas me réveiller."
+    kael raison "Tu sais pas si tu préférerais. Tu peux pas te mettre à la place du type qui va se réveiller."
+    ryn colere "Bah si ! Au moins il est vivant !"
+    sael raison "Il pourrait ne plus reconnaître ses enfants."
+    ryn colere "Et mort, il les reconnaît ?"
+    pause .45
+    mara fatigue "Putain."
+    julian reflexion "Je voudrais poser le problème autrement. Est-ce que l'on considère que la personne qui sort de cette procédure est la même que celle qui y entre ?"
+    lysa blase "Tu vas lui demander de signer un papier ?"
+    julian agace "Non, Lysa. Je pose une question que je trouve importante."
+    lysa raison "Moi aussi. Qui va décider de ce qu'on a oublié ? Si quelqu'un revient chez lui et qu'on lui raconte n'importe quoi sur ce qu'il a fait, il pourra même pas répondre."
+    elias inquiet "Et ce qu'il sait faire ? Si j'oublie comment démonter un moteur, ça veut dire que je dois tout réapprendre ?"
+    tomas reflexion "On ne sait pas si les savoir-faire seraient affectés."
+    elias agace "D'accord. Donc on ne sait rien."
+    nyra raison "On sait ce qui est actuellement prévu. La mort. Ce n'est pas une hypothèse."
+    mara raison "C'est vrai."
+    kael raison "On peut avoir peur des deux."
+    noam fatigue "J'ai peur des deux, oui."
+    sael raison "Je pense à quelqu'un qui a fait une erreur une fois dans sa vie. Je voudrais qu'il puisse revenir chez lui. Mais je voudrais aussi qu'il sache chez qui il revient."
+    elen triste "Et si on lui dit qu'il a fait quelque chose de terrible, il va être obligé de nous croire ?"
+    ryn fatigue "Tu parles de toi ?"
+    elen triste "Je me pose la question."
+    ryn agace "Les Commandements sont pas appliqués ici, Elen."
+    elen fatigue "Je sais."
+    $ close_up("elen")
+    elen triste "Mais si quelqu'un me proposait d'oublier ce que j'ai fait, je crois que j'aurais envie de dire oui. Et je crois pas que ça ferait du bien à la famille d'Iris."
+    $ release_cam(t=.16)
+    "Personne ne répond tout de suite."
+    sael triste "Non."
+    julian fatigue "Il faudrait pouvoir réparer une faute sans être obligé de l'oublier."
+    mara raison "Et il faudrait pouvoir vivre sans qu'on te demande de mériter le droit de continuer à vivre."
+    tomas raison "Je ne crois pas que ce texte règle cette question. Je crois qu'il en change une partie."
+    kael reflexion "Et si on vote contre parce qu'on veut une meilleure solution, elle va nous donner quand, la meilleure solution ?"
+    nyra raison "Ce ne sera pas nous qui voterons la prochaine fois."
+    noam fatigue "C'est notre dernier bulletin."
+    lysa fatigue "Ouais."
+    ryn raison "Alors moi, j'aimerais qu'on arrête de parler comme si on avait une deuxième chance de choisir."
+    julian reflexion "Et moi, j'aimerais qu'on ne prenne pas la première proposition qu'on nous donne sous prétexte que c'est la dernière."
+    ryn colere "T'as mieux à proposer ?"
+    julian agace "Pas sur cet écran, Ryn !"
+    call reactions([("tomas","inquiet"),("sael","triste"),("nyra","raison")]) from _call_devoures30_debat_react
+    tomas fatigue "On n'a pas de troisième proposition. On peut en parler pendant dix minutes de plus, elle n'apparaîtra pas."
+    mara fatigue "Je déteste ce truc."
+    noam raison "Moi aussi. Mais je vais voter."
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
@@ -34,6 +104,24 @@ label devoures_j30:
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
+    if devoures_policy == "collectif":
+        sael raison "Noam, je veux te demander un truc avant que tu votes. Tu t'es engagé à ce que personne ne perde son repas à cause d'une faute. Je voudrais qu'on se rappelle de ça après."
+        noam raison "On s'en rappellera."
+        tomas fatigue "Il faut aussi se rappeler que nous avions besoin de nous mettre d'accord chaque fois. Ce n'était pas facile."
+        mara raison "Non. Et je préfère quand même ça."
+    elif devoures_policy == "autorite":
+        kael raison "Tu sais ce qui me fait bizarre ? Tu nous dis que le droit de contester est important et depuis deux jours, tu nous demandes d'attendre avant de contester tes décisions."
+        noam raison "On a distribué les repas sans perdre une seule portion."
+        kael colere "C'est pas la question !"
+        nyra raison "Kael. On ne va pas discuter de sa façon de voter."
+        kael fatigue "Je sais. Je voulais qu'il l'entende."
+    else:
+        julian fatigue "Je suppose que nous allons chacun voter et chacun raconter pourquoi. Comme le reste."
+        noam raison "Oui. Si on a envie de le raconter."
+        julian agace "J'aurais apprécié de savoir ce que nous aurions voulu défendre ensemble."
+        sael raison "On ne défend pas tous la même chose. C'est pour ça que chacun a son bulletin."
+        kael fatigue "Et c'est peut-être la seule décision qui nous appartient encore."
+    $ wide_shot(t=.14)
     $ hideGroup()
     $ vote_phase3_amendment_override = _("Quiconque transgresse un Commandement verra désormais sa mémoire effacée, plutôt que d’être éliminé.")
     $ vote_phase3_time_left = 10
@@ -69,7 +157,38 @@ label devoures_j30:
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     stop music fadeout 1.0
-    "Je prends ma tablette. Il y a encore sur l'écran d'accueil la discussion avec Iris du quinze. Je cherche Elen. Je la retrouve dans le couloir, penchée sur un sac ouvert. Elle cherche son chargeur."
+    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
+    if devoures_final_ballot == "contre":
+        ryn colere "On n'a pas réussi. Même ça, on n'a pas réussi."
+        mara fatigue "Ryn, on ne sait pas pourquoi."
+        ryn colere "Je sais que les gens vont continuer à mourir !"
+        julian fatigue "Je sais."
+        noam fatigue "On avait le droit de refuser. Je pensais que c'était important de le garder."
+        sael triste "Oui. Et maintenant, il faudra vivre avec ce résultat."
+    else:
+        ryn fatigue "C'est passé."
+        elias inquiet "Donc c'est fini, les exécutions ?"
+        tomas raison "Le texte est adopté. Il faudra voir comment il sera appliqué."
+        ryn agace "Tu peux pas me laisser deux secondes pour être content ?"
+        tomas fatigue "Si. Pardon."
+        elen triste "J'espère qu'ils pourront rentrer chez eux."
+    nyra raison "Il reste les affaires d'Iris. Je veux qu'on les emporte avec nous, et qu'on ne laisse rien dans cette salle."
+    julian fatigue "Je voudrais dire quelque chose."
+    lysa blase "On a combien de temps avant le départ ?"
+    julian neutre "Très peu. C'est pour cela que je serai bref."
+    mara fatigue "Vas-y."
+    julian fatigue "Je suis heureux que vous soyez encore là. Voilà. Je n'avais rien préparé de plus."
+    pause .5
+    elias neutre "Ah."
+    lysa neutre "C'est vrai que c'était bref."
+    julian fatigue "Oui. Ne t'y habitue pas."
+    ryn fatigue "Allez. Je veux sortir d'ici."
+    sael raison "Attendez. On a commencé à onze aujourd'hui. On devrait au moins prendre le temps de penser à celle qui n'est pas là."
+    noam triste "Iris."
+    "Sa place est vide. Il n'y aura pas de douzième bulletin."
+    nyra fatigue "On y va."
+    $ hideGroup()
+    "Je prends ma tablette. La discussion avec Iris du quinze est encore dans mes messages. Je retrouve Elen dans le couloir."
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("noam","fatigue"),("elen","inquiet")], instant=True)
     elen reflexion "Tu peux regarder devant toi ? Je crois que je l'ai laissé par terre tout à l'heure. J'en ai emprunté un à Iris et maintenant je voulais le remettre avec ses affaires, mais je sais pas si c'est bien celui-là. Je sais même pas pourquoi je fais ça."
@@ -87,6 +206,20 @@ label devoures_j30:
         noam fatigue "Non. Je suis encore là."
     pause .65
     "Je pose le chargeur dans la poche extérieure de son sac. Elle me regarde faire, puis garde la main sur la fermeture sans la tirer."
+    elen fatigue "Tu sais, j'ai encore le carton que tu m'avais donné le vingt. Celui avec les trucs qu'on voulait manger."
+    noam reflexion "T'as gardé ça ?"
+    elen triste "Oui. Je pensais le jeter. Et puis je l'ai repris."
+    noam fatigue "Tu peux le garder si tu veux."
+    elen triste "Je sais. Je sais que je peux."
+    pause .45
+    noam triste "Je voulais juste dire que je te demanderai pas de le donner à quelqu'un."
+    elen fatigue "D'accord. Et toi, t'as tout ?"
+    noam reflexion "Je crois. J'ai laissé le sac vide dans ma chambre."
+    elen inquiet "Tu vas pas revenir le chercher ?"
+    noam fatigue "Non."
+    elen triste "Bon. On devrait y aller."
+    noam neutre "Ouais."
+    "Elle prend son sac. Je l'accompagne jusqu'au sas."
     if devoures_policy == "collectif":
         jump devoures_final_collectif
     elif devoures_policy == "autorite":
@@ -114,6 +247,31 @@ label devoures_final_collectif:
     mara raison "Je sais pas. Je peux pas te dire que je te crois juste parce que la navette est là. Mais je vais pas brûler ta page non plus."
     $ close_up("elen")
     "Elen hoche la tête et écrit debout. Elle gomme trois fois le même mot. Nyra lui pousse le registre un peu plus près. Mon nom est déjà en bas, à côté de la correction sur l'heure."
+    julian fatigue "Excusez-moi. Est-ce que j'ai le droit d'ajouter quelque chose avant que vous fermiez ce dossier ?"
+    "Julian rejoint le groupe, suivi de Sael."
+    $ showGroup([("noam","fatigue"),("nyra","raison"),("tomas","raison"),("elen","neutre"),("mara","neutre"),("julian","fatigue"),("sael","raison")], instant=True)
+    nyra raison "Oui. Quoi ?"
+    julian reflexion "Je voudrais qu'on mette la preuve du changement de calendrier avec la première page. Pas uniquement dans le dossier d'Elias."
+    tomas raison "Elle y est. La modification et l'absence de notification visible."
+    julian fatigue "Et il est écrit qu'on ne sait pas où étaient les caisses ?"
+    noam raison "Oui."
+    julian fatigue "D'accord. Je vais signer ça."
+    mara reflexion "Tu signes parce que tu crois qu'on a trouvé la vérité ?"
+    julian neutre "Non. Je signe parce que je crois qu'on a le droit de savoir ce qu'on n'a pas pu établir."
+    sael raison "Je voudrais aussi un document qui n'ait rien à voir avec les provisions. La liste des affaires d'Iris. Ce que nous lui avons demandé, ce qu'elle nous a dit."
+    nyra raison "Elle part avec la boîte. Sa famille décidera."
+    elen triste "Je voudrais qu'ils sachent qu'elle était drôle."
+    noam triste "Oui."
+    mara fatigue "Je sais pas si on a le droit de leur parler comme si on était ses amis."
+    sael raison "On peut leur dire ce qu'on a connu d'elle. Ils n'ont pas à nous répondre."
+    tomas raison "Je vais laisser ma version à côté de la tienne. Je ne vais pas les fusionner."
+    noam fatigue "Merci."
+    julian reflexion "On va vraiment repartir avec quatre versions ?"
+    mara raison "Au moins quatre."
+    julian fatigue "Très bien. Je vais essayer de ne pas être vexé que la mienne ne soit pas la seule."
+    elen triste "Je veux aussi garder la mienne."
+    nyra raison "Tu la gardes."
+    "Je dépose la clé du frigo avec le dernier relevé. Je n'ai plus à l'emporter."
     play sound "audio/sfx_door.mp3" volume .24
     "Quand la porte s'ouvre, personne ne prend le registre. Il faut que je demande qui l'emporte. Cette fois, quatre personnes me répondent. Quatre copies. La mienne va à Juliette d'abord. Je ne sais pas comment je vais m'y prendre pour lui en parler."
     scene bg_navette at adaptive_fullscreen with dissolve
@@ -165,6 +323,29 @@ label devoures_final_autorite:
     "Je regarde le tableau. La place qu'on lui a réservée est près de la sortie, avec quelqu'un chargé de l'accompagner."
     noam fatigue "Non. Tu sais pourquoi."
     "Sael nous entend. Elle s'avance, mais je lui fais signe d'attendre aussi."
+    "Sael rejoint Elen, malgré mon signe."
+    $ showGroup([("noam","fatigue"),("nyra","raison"),("tomas","raison"),("julian","agace"),("elen","neutre"),("sael","raison")], instant=True)
+    sael raison "Je ne vois pas ce qui m'empêche de m'asseoir à côté d'elle."
+    noam raison "La répartition a été faite. On ne va pas changer toutes les places maintenant."
+    sael colere "Il y a onze personnes dans cette navette !"
+    julian reflexion "Je suis disposé à lui céder mon siège."
+    noam fatigue "Non, Julian. On ne va pas recommencer à négocier avec chaque personne."
+    nyra raison "Noam. Les restrictions concernaient le stock. Nous quittons le Conclave."
+    noam raison "Et je suis responsable de la restitution des affaires et de l'embarquement. J'aimerais qu'on le fasse correctement."
+    sael raison "Qui t'a donné ce droit ?"
+    pause .6
+    noam determine "On a décidé que je serais chargé de l'organisation. Si tu veux contester, tu le feras une fois qu'on sera rentrés."
+    sael colere "Alors tu décides aussi quand j'ai le droit de contester ?"
+    noam raison "Sael. On part."
+    "Elle me fixe. Puis elle prend son sac et rejoint l'embarquement sans répondre."
+    $ showGroup([("noam","fatigue"),("nyra","raison"),("tomas","raison"),("julian","agace"),("elen","neutre")], instant=True)
+    julian fatigue "Je me demande à quel moment nous avons cessé de te demander de l'aide."
+    noam raison "On a réussi à distribuer chaque portion. Tu le sais."
+    julian fatigue "Oui. Je le sais."
+    elen triste "Je peux monter, maintenant ?"
+    noam raison "Oui."
+    "Elle attend que je m'écarte. Je ne comprends qu'après quelques secondes que c'est moi qui bloque le passage."
+    $ hideGroup()
     scene bg_navette at adaptive_fullscreen with dissolve
     play music audio.music_despair fadein 1.2 volume .48
     "J'avais une liste de personnes à appeler en rentrant. Je la plie en deux pour laisser de la place à la nouvelle."
@@ -183,6 +364,14 @@ label devoures_final_autorite:
     else:
         "Les gens veulent savoir s'ils pourront contester la sanction décidée par Kami. Je leur réponds que le formulaire comporte une procédure de recours."
     "Juliette m'écrit qu'elle a déjà préparé le repas."
+    "Le responsable du service m'a laissé un commentaire sur la procédure : il demande si l'on peut retirer une mesure lorsque la personne concernée n'a plus besoin d'être surveillée."
+    "Je lui réponds que l'on pourra revoir chaque cas individuellement. Il me demande qui doit valider la levée."
+    "Je commence à écrire « le responsable du service ». Je remplace par mon nom."
+    "Une notification arrive de Juliette."
+    "« Noam, tu viens ? »"
+    "Je regarde le dossier. Il me reste seulement deux décisions à valider."
+    "« J'arrive. »"
+    "Je n'envoie pas le message."
     "Je ferme son message pour examiner la dernière contestation. Le formulaire ne prévoit pas de date de fin pour les restrictions. Je le valide quand même."
     stop music fadeout 1.0
     call devoures_finish("devoures_autorite") from _call_finish_devoures_autorite
@@ -209,6 +398,30 @@ label devoures_final_rupture:
     sael raison "Je vais appeler quelqu'un à Limen avant de savoir ce que tu as dit, Nyra. Je préfère te prévenir."
     nyra raison "D'accord. Évite de dire que j'ai essayé de t'en empêcher si je ne l'ai pas fait."
     sael raison "D'accord."
+    lysa raison "Attendez. Je viens de voir une phrase qui dit qu'on a tous accepté de rester dans nos chambres le vingt-trois."
+    nyra reflexion "C'est une première version. On peut la corriger."
+    lysa fatigue "Non. Je veux pas passer les cinq prochaines années à vérifier ce que t'écris sur moi."
+    kael raison "On peut lui donner les éléments qu'on a. Pas lui demander de parler pour nous."
+    sael fatigue "Et si la famille d'Iris reçoit onze lettres différentes ?"
+    noam fatigue "Elle recevra ce qu'on choisira de lui donner. Elle n'est pas obligée de les lire."
+    elen triste "J'ai peur que quelqu'un lui envoie ma lettre avant que je puisse lui parler."
+    nyra raison "Tu peux la garder avec toi jusqu'à ce que tu sois prête."
+    kael reflexion "Et si quelqu'un raconte que c'était Noam qui dirigeait la garde ?"
+    noam raison "Je pourrai dire que j'ai rendu la clé. Elias a vu qui l'avait au dernier inventaire."
+    lysa fatigue "Oui. Mais s'il raconte ça à des gens qui te connaissent pas, tu pourras pas leur répondre à tous."
+    noam fatigue "Je sais."
+    sael raison "Il y aura des gens qui ne voudront entendre qu'une version. On ne pourra rien y faire."
+    nyra fatigue "J'aimerais que vous me préveniez si quelqu'un publie des informations sur Iris. Pas pour vous demander de les retirer. Pour que sa famille ne le découvre pas par hasard."
+    elen triste "D'accord."
+    kael raison "Moi aussi."
+    lysa raison "On peut faire ça. Sans signer ton papier."
+    nyra fatigue "Très bien."
+    "Nyra conserve sa déclaration sans chercher de nouvelles signatures."
+    noam fatigue "Et la clé ?"
+    nyra raison "Je l'ai laissée au frigo. Elle ne sert plus à rien."
+    kael neutre "Tant mieux."
+    "Pour la première fois, nous avançons vers la porte sans attendre qu'une personne nous dise de le faire."
+    $ hideGroup()
     scene bg_navette at adaptive_fullscreen with dissolve
     "Kael s'assied derrière moi. Elen a pris le siège contre le hublot et tient son sac sur ses genoux. Lysa traverse pour lui demander si elle peut s'asseoir à côté. Elle ne me regarde pas pour savoir quoi faire quand Elen lui dit oui."
     "Je rouvre ma déclaration. Il y a mon nom en haut et aucun autre en bas. Je n'ajoute personne."
@@ -223,6 +436,11 @@ label devoures_final_rupture:
         "Je leur explique que j'ai attendu le lendemain pour dire ce que j'avais vu. Je ne leur demande pas de comprendre pourquoi."
     else:
         "Je leur dis que j'ai parlé, mais qu'Iris était déjà morte quand je l'ai fait."
+    "Un journaliste m'envoie une citation qui m'est attribuée. Je ne l'ai jamais prononcée. Je lui transmets mon récit et il me répond qu'il a déjà publié l'article."
+    "Le lendemain, une autre publication contredit la première. Ni l'une ni l'autre n'explique ce que le journal du sas permet réellement d'établir."
+    "Je reçois une demande des proches d'Iris. Ils veulent savoir pourquoi la livraison a été avancée. Je leur transmets les éléments d'Elias. Je ne leur invente pas la réponse que nous n'avons pas obtenue."
+    "Le lendemain, je reçois un message d'Elen. Elle me demande si je peux lui envoyer l'adresse à laquelle j'ai écrit. Je lui réponds. Je ne lui demande pas de me montrer sa lettre."
+    "Je ne sais pas ce qu'ils lui diront."
     "Elen a trouvé quelqu'un à qui parler de son côté. Elle ne me dit pas ce qu'elle lui a raconté. Je ne lui demande pas de relire son témoignage."
     "Je n'ai plus accès au registre du Conclave. Si quelqu'un doit me poser une question, il a mon numéro."
     "Kael m'envoie une photo d'une table. Quatre chaises mal rangées, aucun carton avec un nom dessus. Il me demande si je viens manger chez lui un dimanche."
