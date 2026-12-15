@@ -676,21 +676,27 @@ screen j15_archive_end_preview():
 # Insert documentaire : aucune donnée nouvelle, uniquement ce que le débat établit.
 screen j15_archive_document(kind):
     zorder 80
+    # Insert plein cadre au-dessus de la boîte de dialogue : aucun visage
+    # ne reste à moitié masqué derrière une fenêtre flottante.
+    add Solid("#07111F"):
+        xysize (config.screen_width, int(config.screen_height * .79))
     frame:
         xalign .5
-        ypos 110
-        xsize 1180
-        padding (42, 30)
-        background Solid("#081523F7")
+        yalign .34
+        xsize 1260
+        padding (54, 42)
+        background Solid("#112638")
         vbox:
             spacing 20
             if kind == "rapport":
                 text _("ARCHIVE / RAPPORT DE DISTRIBUTION") size 30 color "#84D8FA"
+                add Solid("#4185A1") xysize (1152, 2)
                 text _("Rapport : district Harmonie") size 25 color "#E7EEF4"
                 text _("Annexe — tableau de répartition") size 33 color "#E7EEF4"
                 text _("ANNEXE — ACCÈS REFUSÉ") size 27 color "#FF8D94"
             else:
                 text _("ARCHIVE / AMENDEMENT") size 30 color "#84D8FA"
+                add Solid("#4185A1") xysize (1152, 2)
                 text _("Rendre consultables par tous les citoyens {color=#84D8FA}toutes les informations{/color} détenues par ARCHIVE.") size 36 text_align .5 xalign .5
                 if kind == "verrou":
                     text _("DÉPÔT CLÔTURÉ — MODIFICATION INDISPONIBLE") size 27 color "#FF8D94"

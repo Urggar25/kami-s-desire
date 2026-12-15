@@ -21,7 +21,8 @@ transform char_group_fade_in(xpos):
 transform char_group_enter(xpos, ypos=1.0, scale=1.0):
     subpixel True
     xalign xpos
-    yalign ypos
+    ypos ypos
+    yanchor min(1.0, ypos)
     zoom scale
     yoffset 0
     matrixcolor TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0)
@@ -37,14 +38,16 @@ transform char_group_move(xpos, ypos=1.0, from_x=None, scale=1.0, from_scale=Non
     zoom (scale if from_scale is None else from_scale)
     yoffset 0
     xoffset 0
-    yalign ypos
+    ypos ypos
+    yanchor min(1.0, ypos)
     matrixcolor TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0)
     easeout 0.17 xalign xpos zoom scale
 
 transform char_group_exit(xpos, ypos=1.0, scale=1.0):
     subpixel True
     xalign xpos
-    yalign ypos
+    ypos ypos
+    yanchor min(1.0, ypos)
     alpha 1.0
     zoom scale
     yoffset 0
@@ -54,7 +57,8 @@ transform char_group_exit(xpos, ypos=1.0, scale=1.0):
 transform char_group_place(xpos, ypos=1.0, scale=1.0):
     subpixel True
     xalign xpos
-    yalign ypos
+    ypos ypos
+    yanchor min(1.0, ypos)
     alpha 1.0
     zoom scale
     yoffset 0
@@ -182,8 +186,11 @@ init python:
             member_y = y
             if conclave_layout:
                 rear = idx % 2 == 1
-                scale = .68 if rear else .78
-                member_y = .25 if rear else 1.0
+                # Sprites coupés aux cuisses : leur bord inférieur ne doit
+                # JAMAIS remonter dans le cadre. Décaler le premier rang vers
+                # le bas avec un ancrage bas fixe, au lieu de suspendre l'arrière.
+                scale = .98 if rear else 1.02
+                member_y = 1.04 if rear else 1.24
                 depth = 0 if rear else 20
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=member_y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2, group_conclave=conclave_layout)

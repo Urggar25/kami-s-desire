@@ -91,12 +91,13 @@ init python:
         scale = st.get("group_scale", 1.0)
         mode = st.get("mode")
         z = st.get("zorder", 0)
-        base = [Position(xalign=x, yalign=y)]
+        base = [Position(xalign=x, ypos=y, yanchor=min(1.0, y))]
         if mode == "focus":
             base.append(char_focus(scale))
-            z = 500
+            if not st.get("group_conclave"):
+                z = 500
         elif mode == "dim":
-            base.append(char_dim(.35, scale))
+            base.append(char_dim(.35, scale, st.get("group_conclave", False)))
         else:
             base.append(char_restore_scaled(scale))
         renpy.show(tag + " " + expr, tag=tag, layer="master",
@@ -177,7 +178,8 @@ init python:
 transform kd_direct_pose(x, y, scale=1.0, facing=1, dim=0.0, dx=0, dy=0, t=.22, active=False):
     subpixel True
     xalign x
-    yalign y
+    ypos y
+    yanchor min(1.0, y)
     zoom scale
     xzoom facing
     alpha 1.0
@@ -190,7 +192,8 @@ transform kd_direct_pose(x, y, scale=1.0, facing=1, dim=0.0, dx=0, dy=0, t=.22, 
 transform kd_direct_move(x0, x, y, scale=1.0, facing=1, t=.35, dim=0.0):
     subpixel True
     xalign x0
-    yalign y
+    ypos y
+    yanchor min(1.0, y)
     zoom scale
     xzoom facing
     alpha 1.0
@@ -200,7 +203,8 @@ transform kd_direct_move(x0, x, y, scale=1.0, facing=1, t=.35, dim=0.0):
 transform kd_direct_arrive(x, y, scale=1.0, facing=1, dx=90, t=.3):
     subpixel True
     xalign x
-    yalign y
+    ypos y
+    yanchor min(1.0, y)
     zoom scale
     xzoom facing
     alpha 0.0
@@ -210,7 +214,8 @@ transform kd_direct_arrive(x, y, scale=1.0, facing=1, dx=90, t=.3):
 transform kd_direct_depart(x, y, scale=1.0, facing=1, dx=160, t=.3):
     subpixel True
     xalign x
-    yalign y
+    ypos y
+    yanchor min(1.0, y)
     zoom scale
     xzoom facing
     alpha 1.0
@@ -253,7 +258,7 @@ init python:
         active = speaker == tag
         if dim is None:
             dim = (-0.12 if st.get("group_conclave") else -0.28) if speaker is not None and not active else 0.0
-        if active and len(kd_direct_visible()) < 4 and store.kd_direction_profile != "casual":
+        if active and not st.get("group_conclave") and len(kd_direct_visible()) < 4 and store.kd_direction_profile != "casual":
             scale = max(scale, .98)
         # Match historical speaker contrast and foreground ordering.
         # Keep the authored composition and camera untouched.
@@ -269,7 +274,11 @@ init python:
             tr = kd_direct_move(x if skip else old_x,x,y,scale,facing,0 if skip else .22,dim)
         else:
             tr = kd_direct_pose(x,y,scale,facing,dim,0,0,0 if skip else .13,active and not skip)
-        renpy.show(tag+" "+expr,tag=tag,layer="master",at_list=(tr if isinstance(tr,list) else [tr]),zorder=(500 if active else st.get("zorder",0)+depth))
+        # Un locuteur ne doit pas traverser les personnages du premier rang.
+        z = st.get("zorder", 0) + depth
+        if active and not st.get("group_conclave"):
+            z = 500
+        renpy.show(tag+" "+expr,tag=tag,layer="master",at_list=(tr if isinstance(tr,list) else [tr]),zorder=z)
 
 
 # --- kd_direction_core ---
@@ -386,7 +395,7 @@ init python:
                 if targets and all(store.char_state[a].get("group_conclave") for a in targets):
                     rows = [store.char_state[a].get("y", 1.0) for a in targets]
                     # Recentrer la hauteur sur la rangée effectivement filmée.
-                    y = .20 if max(rows) < .5 else (.46 if min(rows) > .5 else .34)
+                    y = .24 if max(rows) < 1.14 else (.65 if min(rows) >= 1.14 else .44)
             kd_direct_cam_apply(x,y,z,t,"easeout" if kind=="reaction" else "ease")
             store.kd_direction_plan,store.kd_direction_targets = kind,targets
             store.kd_direction_age = 0
@@ -454,7 +463,7 @@ init python:
             x,y = st.get("x",.5),st.get("y",1.0)
             scale,facing,depth = store.kd_direction_poses.get(tag,(1.0,1,0))
             t = 0 if renpy.is_skipping() else (.16 if fast else .30)
-            renpy.show(tag+" "+kd_direct_expression(tag),tag=tag,layer="master",at_list=[kd_direct_depart(x,y,scale,facing,-160 if x<.5 else 160,t)])
+            renpy.show(tag+" "+kd_direct_expression(tag),tag=tag,layer="master",at_list=[kd_direct_depart(x,y,scale,facing,-160 if x<.5 else 160,t)],zorder=st.get("zorder",0)+depth)
             if t:
                 renpy.pause(t)
             renpy.hide(tag,layer="master")
@@ -515,6 +524,9 @@ init python:
                 self.end(restore=False)
                 return False
             if tag=="__NARRATOR__":
+                if store.kd_direction_speaker is not None and any(store.char_state[a].get("group_conclave") for a in visible):
+                    store.kd_direction_speaker = None
+                    kd_direct_refresh_focus()
                 return True
             if tag not in visible:
                 if store.kd_direction_speaker is not None:
