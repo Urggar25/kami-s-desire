@@ -535,8 +535,8 @@ init python:
         scale = st.get("group_scale",1.0)
         if st.get("group_conclave"):
             x,y,scale,_ = kd_conclave_frame_pose(tag)
-            dim = -.07 if mode == "dim" else 0.0
-            renpy.show(img, tag=tag, layer=layer, at_list=[kd_conclave_group_pose(x,y,scale,dim)], zorder=base_z)
+            dim = -.16 if mode == "dim" else (.025 if mode == "focus" else 0.0)
+            renpy.show(img, tag=tag, layer=layer, at_list=[kd_conclave_group_pose(x,y,scale,dim,mode == "focus")], zorder=st.get("zorder",base_z))
             return
         if mode == "dim":
             at_list.append(char_dim(0.35, scale, st.get("group_conclave", False)))
@@ -644,7 +644,8 @@ init python:
         safe_tx = cam_x_for_edge_safe_char(tag, target_zoom)
         st = store.char_state.get(tag, {})
         if st.get("group_conclave"):
-            cam_reset(t=0.0)
+            x,y,z = kd_conclave_camera_pose(tag)
+            cam_move(x,y,z,t,layers=("bgcam", "master"))
         else:
             cam_move(safe_tx, CINEMA_CAM_Y, target_zoom, t, layers=("bgcam", "master"))
 
