@@ -19,12 +19,12 @@ label devoures_j20:
     noam reflexion "Ah ! Alors, six lettres, V et E. Qu'est-ce qu'il y avait autour ?"
     lysa neutre "Un T, je crois. Attends."
     "Elle ouvre la grille sur sa tablette."
-    noam reflexion "« Laisse passer la lumière »... V, I, T... Vitrée ?"
+    noam reflexion "« Comme une porte qui laisse passer la lumière »... V, I, T... Vitrée ?"
     lysa blase "Tu me l'as déjà dit hier. Ça donne un E à la place du T dans l'autre mot."
     noam raison "Et si t'avais faux dans l'autre mot ?"
-    lysa agace "Mais non, c'est un animal ! Regarde."
+    lysa colere "Mais non, c'est un animal ! Regarde."
     noam surpris "T'as écrit « chat » en cinq cases."
-    lysa agace "J'ai écrit « chats »."
+    lysa colere "J'ai écrit « chats »."
     noam sourire "L'animal au singulier ?"
     lysa neutre "Ah. Ça explique des choses."
     noam sourire "Tu vas me laisser le dire à Iris ?"
@@ -41,7 +41,7 @@ label devoures_j20:
     elen neutre "Tu peux écrire ce que t'aimerais manger demain. Même si c'est pas dans la livraison. Surtout si c'est pas dans la livraison, en fait, sinon on peut attendre demain et regarder ce qu'il y a."
     mara raison "Il y a une contrainte de taille ? J'ai envie d'une pizza et je sais pas si je dois dessiner la boîte."
     elen neutre "Mais c'est pas un bon de commande. Tu peux mettre trois pizzas, je vais pas aller te dénoncer."
-    "Mara tire un bout de carton vers elle. Elle écrit de la main gauche : le feutre crisse. À la fin elle met le point du i avec le capuchon, qui n'écrit évidemment pas."
+    "Mara s'applique à dessiner sa pizza."
     tomas fatigue "Moi, ce serait juste des œufs. Il y a un endroit où je passais en rentrant tard. Ils me gardaient une assiette, alors que je les avais jamais payés à l'heure. J'avais toujours des pièces noires au fond de la poche, ça les faisait rire."
     sael raison "Noires ?"
     tomas fatigue "Pleines de graisse. Si j'oubliais d'enlever mon pantalon avant de le mettre au linge, ma mère les retrouvait. Elle les astiquait. J'étais jamais certain que c'étaient les mêmes après."
@@ -51,7 +51,7 @@ label devoures_j20:
     $ wide_shot(t=.18)
     "Mara se penche pour retourner son carton et rajoute deux mots. Julian essaie de le lire à l'envers. Elle le fait pivoter juste assez pour qu'il voie qu'elle a écrit « pomme ordinaire »."
     play music audio.music_friendship_02 fadein 1.5 volume .36 if_changed
-    "Il veut lui prendre le feutre mais c'est Sael qui l'a déjà. Ils rient tous les deux, sans beaucoup de bruit."
+    "Sael récupère le feutre avant lui."
     elen neutre "Moi, ce serait des fraises, mais ça va être compliqué de me regarder croquer dedans sans me demander d'en donner. Je peux donner la première. Pas la deuxième."
     mara reflexion "Vous connaissez ces espèces de sandwichs qu'on fait griller dans un truc en fer ? Quand le fromage déborde de tous les côtés."
     tomas raison "Un croque-monsieur ?"
@@ -70,7 +70,7 @@ label devoures_j20:
     mara neutre "Je veux qu'on me le fasse. C'est tout. Avec du fromage partout, même sur le papier."
     elen sourire "Je peux essayer. Si on a du fromage, demain."
     julian reflexion "Si nous avons du fromage, j'exige une inspection préalable. Il existe des fromages dont la présence dans un sandwich devrait faire l'objet d'un Commandement."
-    sael agace "Oh, commence pas."
+    sael desaccord "Oh, commence pas."
     julian neutre "Je me suis vu servir, un jour, un fromage tellement liquide qu'il a fallu incliner l'assiette dans l'autre sens. Et le cuisinier attendait que je lui donne mon avis."
     noam neutre "Tu lui as dit quoi ?"
     julian sourire "Que c'était audacieux."
@@ -78,7 +78,7 @@ label devoures_j20:
     julian reflexion "Non. Parfois je demande la recette."
     elen surpris "Mais pourquoi ?!"
     julian neutre "Pour savoir quelle erreur il faut éviter."
-    sael agace "T'es insupportable."
+    sael desaccord "T'es insupportable."
     julian sourire "J'aurais aimé le lui dire à lui, mais il avait fait beaucoup d'efforts."
     tomas reflexion "Je me souviens d'un plat de mon enfance que je détestais. Je l'ai refait des années après pour comprendre pourquoi. Finalement j'ai adoré. C'est moi qui le faisais mal dans mes souvenirs."
     mara neutre "C'était quoi ?"
@@ -119,27 +119,28 @@ label devoures_j20:
     kael neutre "Noam."
     mara surpris "Quoi, Noam ?"
     noam neutre "Y a pas de klaxon."
-    "Kael ferme les yeux."
+    pause .35
+    call reactions([("kael","gene"),("mara","surpris"),("elias","agace")]) from _call_devoures20_klaxon_reaction
     mara colere "...Je vais te tuer."
     kael sourire "Mais ça fait trois jours que j'attends que tu me poses la question !"
     mara colere "Ça fait trois jours que je cherche le bouton !"
     elias agace "Et c'est ça qui vous a fait appuyer n'importe comment dessus ?!"
     julian sourire "Je tiens à assister à cette revanche. La dignité de Kael est en jeu."
-    kael agace "Ma dignité va très bien."
+    kael colere "Ma dignité va très bien."
     noam fatigue "On y va maintenant ? Je vais m'asseoir et je vous regarde."
     mara raison "D'accord. Et cette fois tu me montres tous les boutons."
     kael sourire "Évidemment."
     $ hideGroup()
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
-    "Je m'apprête à suivre les autres, mais je dois m'arrêter. Ça tourne un peu trop."
+    "Je m'apprête à suivre les autres, mais ma vue se brouille. Je m'appuie contre la table."
     $ showGroup([("mara","inquiet",.32),("noam","fatigue",.68)], instant=True)
     mara inquiet "Noam ?"
     noam fatigue "Allez-y. Je vais voir Iris après."
     mara raison "Non, attends. Assieds-toi."
     noam agace "Je vais bien."
-    mara raison "J'ai pas demandé ton avis. Je viens d'avoir le même truc que toi en me levant du lit. T'attends une minute et tu y vas."
+    mara raison "J'ai pas demandé ton avis. Je viens d'avoir le même truc que toi en me levant du lit. On va reporter notre partie, j'en peux plus non plus."
     noam fatigue "D'accord."
-    mara neutre "Je te raconterai comment je l'ai explosé."
+    mara neutre "Demain, je vais l'exploser."
     noam sourire "Je compte sur toi."
     $ hideGroup()
     $ hideGroup()
@@ -148,7 +149,7 @@ label devoures_j20:
     $ current_period = "Après-midi"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "fatigue", .32), ("noam", "inquiet", .7)], instant=True)
-    "Iris a rapproché la chaise elle-même. La carafe est à moitié pleine. Le gobelet est mouillé juste au bord."
+    "Iris est toujours au lit."
     iris fatigue "T'as frappé ? J'ai pas entendu. J'étais en train de compter les trous dans le cache de la caméra. Chaque fois que j'arrive en bas, j'oublie celui du haut."
     noam inquiet "Ça t'intéresse encore, même quand t'arrives pas à te lever ?"
     iris fatigue "C'est pas la caméra qui m'intéresse. Si elle sait ce que je fais, j'aimerais savoir combien de temps elle attend avant de décider que ça compte. Au bout de combien de fois où j'essaie de boire... Non, laisse, j'arrive pas à expliquer."
@@ -203,8 +204,9 @@ label devoures_j20:
     noam inquiet "T'as eu une réponse, pour elle ? Une vraie réponse ?"
     nyra raison "Non. Elias a regardé ce qu'il pouvait faire. J'ai envoyé plusieurs demandes, en demandant à ce qu'une personne intervienne. Je recommencerai après."
     noam colere "Mais on va faire quoi si elle est encore plus mal cette nuit ?"
-    nyra agace "Je ne sais pas. Tu veux que je te dise autre chose ?"
+    nyra raison "Je ne sais pas. Tu veux que je te dise autre chose ?"
     noam colere "Je veux qu'on fasse quelque chose !"
+    call cutin("nyra") from _call_devoures20_nyra_colere
     nyra colere "Et qu'est-ce que tu crois que je fais depuis ce matin ? Je ne vais pas te promettre une assistance que je n'ai aucun moyen de faire venir !"
     "Je recule d'un pas."
     noam fatigue "Pardon. J'en ai marre."
@@ -220,14 +222,14 @@ label devoures_j20:
     nyra raison "Fais pas une liste des places. Demain on aura des boîtes, même si on ne sait pas lesquelles. Il y a des gens qui attendent leur tour depuis trois jours. Je veux pas que leur premier vrai repas commence par le moment où quelqu'un leur dit d'aller se mettre dans la mauvaise file."
     noam inquiet "On a déjà dit de noter qui prenait quoi. Je pensais juste qu'on pouvait le faire sans que tout le monde regarde par-dessus l'épaule."
     nyra fatigue "Oui. Désolée, j'ai entendu autre chose. Je passe mes journées à essayer de trouver la façon de faire qui ne va pas provoquer une dispute, je commence à en entendre avant qu'elles arrivent."
-    "Je garde la note ouverte. Nyra se cale contre la cloison à côté de moi. On reste là suffisamment longtemps pour que le capteur du couloir coupe la lumière. Elle la rallume en levant la main."
+    "La lumière du couloir s'éteint automatiquement. Nyra la rallume."
     nyra fatigue "J'avais toujours quelqu'un pour me rappeler mon café quand j'avais pas pris de pause. Pas parce qu'il pensait à moi. Il le posait à côté de sa tasse et ça lui donnait une raison de s'en faire un autre."
     noam neutre "Il te le mettait de quel côté ?"
     nyra reflexion "À droite. Pourquoi ?"
     noam neutre "J'ai commencé à mettre les bols d'Iris à droite et je crois qu'elle peut mieux les prendre à gauche. Je sais même pas pourquoi je te raconte ça. J'avais jamais fait attention à la main qu'elle utilisait."
     nyra raison "Demande-lui. Elle aimera bien avoir une question où c'est elle qui sait mieux que toi."
     "Elle entrouvre sa porte, hésite, puis me demande si je veux encore lui montrer la note. Je lui tends la tablette. Elle écrit trois mots : « compter, puis servir ». Elle efface « puis » avant de me la rendre."
-    "Nyra repart sans avoir rien écrit sur sa main. Je ne la rappelle pas."
+    "Nyra retourne dans sa chambre."
     $ hideGroup()
     $ showGroup([("noam","fatigue",.32),("ryn","fatigue",.68)], instant=True)
     "Ryn me dépasse au moment où je m'apprête à rentrer."
@@ -263,4 +265,4 @@ label devoures_j20:
     call devoures_day_end(20) from _call_devoures20_day_end
     jump devoures_j21
 
-# Durée estimée : 6 à 8 minutes.
+# Durée minimale des répliques communes : environ 7m15 (2,5 s/réplique).
