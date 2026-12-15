@@ -548,6 +548,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
     $ current_period = "Soir"
     call show_custom_title("En début de soirée") from _call_j26_00_custom_title_2
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music kd_ost("music_revelation", "music_mystery_02") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
     "Les représentants entrent par petits groupes. Ryn arrive avec Nyra, suivis de Sael et d'Elen."
@@ -556,7 +557,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
     "Tomas leur a visiblement expliqué qu'il s'agissait d'une découverte importante, mais il a évité de prononcer le nom de Mara devant tout le monde."
     "Lorsque celle-ci reconnaît son propre visage sur la photographie, elle s'arrête devant sa chaise."
 
-    $ showGroup([
+    $ trial_session_group([
         ("mara", "doute", 0.18),
         ("ryn", "colere", 0.39),
         ("tomas", "raison", 0.61),
@@ -594,7 +595,8 @@ label _26_0_1_1_0_0_CONFRONTATION:
 
     $ hideGroup()
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([
         ("mara", "doute", 0.25),
         ("elen", "inquiet", 0.48),
         ("iris", "colere", 0.72),
@@ -642,7 +644,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
 
 
     $ hideGroup()
-    $ showGroup([
+    $ trial_session_group([
         ("lysa", "desaccord", 0.19),
         ("tomas", "raison", 0.39),
         ("nyra", "reflexion", 0.61),
@@ -659,7 +661,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
     "Sael approuve immédiatement, en précisant qu'elle veut vérifier elle-même l'état du cadavre. Mara relève la tête."
 
     $ hideGroup()
-    $ showGroup([
+    $ trial_session_group([
         ("mara", "triste", 0.22),
         ("sael", "raison", 0.45),
         ("elias", "fatigue", 0.66),
@@ -708,6 +710,7 @@ label _26_0_1_1_0_0_CONFRONTATION:
     "Je ne sais pas si les autres acceptent sa présence parce qu'ils ont confiance en elle, ou parce qu'ils auraient autant de mal que moi à lui demander de rester à l'écart."
 
     $ hideGroup()
+    $ trial_end()
     jump _26_0_1_1_0_0_EXPEDITION
 
 label _26_0_1_1_0_0_EXPEDITION:
