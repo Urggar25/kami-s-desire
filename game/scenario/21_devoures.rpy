@@ -13,6 +13,17 @@ label devoures_j21:
     "Elen a apporté son feutre pour écrire sur les caisses. Elle tend la main derrière Nyra vers l'endroit où on laisse d'habitude le chariot, puis elle la remet dans sa poche."
     elen neutre "Les trucs froids, faut les attendre près de la porte ou ils sont avec le reste ? La dernière fois vous aviez déjà tout descendu quand je suis arrivée."
     nyra raison "Tout passe ici. Attendez avant de remonter, je vérifie le créneau."
+    mara neutre "Si on reçoit les pizzas en kit, je vous préviens, je prends personne dans mon équipe."
+    tomas fatigue "On avait dit qu'on vérifierait les quantités avant d'ouvrir quoi que ce soit."
+    mara agace "Tomas, je parle de pizzas qui n'existent pas."
+    ryn raison "T'as pris les cartons d'hier, Elen ?"
+    elen sourire "Oui ! J'ai celui d'Iris aussi. Elle voulait une clémentine. J'ai cherché un feutre orange mais je crois que Julian les a tous pris."
+    noam neutre "Tu lui feras une clémentine bleue."
+    elen reflexion "Elle va croire que c'est une myrtille."
+    mara sourire "Ah, quelle terrible nouvelle."
+    ryn agace "Bon, on attend combien de temps devant cette porte ? J'ai entendu le sas faire du bruit cette nuit. Ça devrait pas tarder."
+    noam reflexion "Toi aussi ?"
+    tomas raison "C'est peut-être la ventilation. Le terminal va nous le dire."
     "Sur le terminal, la ligne en haut indique bien le jour vingt et un. En dessous il y en a une autre, plus petite, avec une flèche vers le bas."
     play devoures_ambience "audio/sfx_clim.mp3" loop volume .10 fadein .5
     call screen devoures_delivery_terminal
@@ -33,6 +44,23 @@ label devoures_j21:
     "Elen tient son feutre par la pointe. Elle ne s'en rend compte qu'après avoir posé le doigt contre l'écran. Il reste une marque noire."
     tomas raison "Réception confirmée par qui ? Est-ce qu'il y a un nom, en descendant ? Une initiale, même celle de la personne chargée de l'amener jusqu'à nous."
     nyra raison "Il n'y a pas de champ pour ça. L'heure, le numéro du lot, et zéro colis en attente. Je vais demander le détail. Je peux pas te donner un nom que je ne vois pas."
+    ryn inquiet "Hier soir ? Mais on était tous debout à cette heure-là !"
+    tomas raison "Pas tous. Et on n'était pas devant le sas."
+    mara colere "Pourquoi on a changé l'heure sans nous prévenir ?"
+    nyra raison "Je cherche une notification. Laissez-moi finir."
+    elen inquiet "Mais il y avait un vingt et un hier sur l'écran. Je l'ai montré à Iris."
+    noam inquiet "Je sais. On en a parlé ensemble."
+    ryn colere "Putain, mais ça a dû passer devant nos chambres ! Douze personnes ! Comment on a pu le rater ?"
+    tomas raison "Il n'y a pas de preuve que les caisses ont quitté le sas pour nos chambres."
+    ryn colere "Bah alors ouvre-moi la porte, on va aller les chercher !"
+    nyra raison "Il n'y a plus rien en attente."
+    mara inquiet "Tu peux pas refaire le truc ? Actualiser, je sais pas..."
+    nyra colere "Mara, je l'ai déjà fait."
+    $ punch_in()
+    noam inquiet "Il reste le stockage. On a fermé le frigo. Si quelqu'un s'est occupé de ranger la livraison, il a forcément dû nous le dire ou nous demander la clé."
+    ryn agace "Tu l'as toujours ?"
+    noam raison "Oui. Elle a pas quitté ma poche."
+    elen inquiet "Alors il y a peut-être quelque chose à côté. Des caisses par terre. On va voir, non ?"
     ryn colere "Le frigo. Noam, sors la clé. On sait jamais, un de nous a peut-être enfin fait quelque chose d'utile sans venir le raconter à tout le monde."
     $ hideGroup()
     scene bg_devoures_cafeteria_locked at adaptive_fullscreen with dissolve
@@ -55,6 +83,22 @@ label devoures_j21:
     mara inquiet "Y a vraiment personne qui l'a ouvert avant nous ?"
     noam inquiet "J'avais la clé."
     ryn fatigue "Je sais. Laisse ouvert, Noam. Laisse-moi encore regarder."
+    mara colere "NON ! On va pas nous refaire le même coup !"
+    tomas inquiet "Attendez. On a juste vérifié le réfrigérateur. Il reste les rayonnages."
+    nyra raison "Je les ai vérifiés en passant. Rien. Pas même une caisse vide."
+    elen inquiet "Mais... on leur avait dit. On avait envoyé des messages tous les jours."
+    noam colere "Elle est au courant. Elle sait très bien qu'on attend depuis une semaine."
+    ryn colere "C'est qui ?!"
+    mara agace "Qui quoi ?"
+    ryn colere "Qui a pris la bouffe ?! On est douze, pas deux cents !"
+    tomas raison "On ne sait même pas si la livraison est arrivée physiquement."
+    ryn colere "Alors pourquoi c'est écrit qu'elle est arrivée ?!"
+    $ close_up("tomas")
+    tomas colere "PARCE QUE C'EST UN ÉCRAN, RYN ! Ce n'est pas moi qui l'ai réceptionnée !"
+    $ release_cam(t=.16)
+    elen inquiet "Je vais aller dire quoi à Iris ?"
+    noam fatigue "Attends-moi. Je viens avec toi."
+    mara colere "Non, avant ça, on va obtenir une réponse."
     stop devoures_ambience fadeout .4
     stop music fadeout .4
     play sound sfx_announce
@@ -68,6 +112,22 @@ label devoures_j21:
     $ bc_show("mara", "colere")
     mara colere "On a quelqu'un qui ne tient pas debout. Je m'en fous de savoir comment ta fiche est remplie. Ce que je veux, c'est que tu fasses quelque chose avant le vingt-huit."
     $ bc_hide()
+    $ bc_show("noam","colere")
+    noam colere "On ne te demande pas un repas supplémentaire ! On te demande d'envoyer quelqu'un. Iris n'arrive même plus à boire normalement !"
+    $ bc_hide()
+    kami "Oh, Noam. Tu sembles confondre deux demandes. Une livraison est une livraison. Une demande d'assistance est une demande d'assistance."
+    $ bc_show("nyra","colere")
+    nyra colere "Alors réponds à la deuxième !"
+    $ bc_hide()
+    kami "Votre demande a bien été enregistrée. Je constate que vous avez aussi consacré beaucoup de temps à m'écrire à ce sujet."
+    $ bc_show("ryn","colere")
+    ryn colere "Tu te fous de nous ?! Regarde le frigo !"
+    $ bc_hide()
+    kami "J'adore votre réfrigérateur. Très joli cadenas, d'ailleurs !"
+    $ bc_show("tomas","raison")
+    tomas raison "Donne-nous les images de la réception. On pourra au moins vérifier ce qui est arrivé."
+    $ bc_hide()
+    kami "Je ne prévois pas de modifier vos droits d'accès pour cette occasion."
     kami "Je ne procéderai pas à un second envoi. Je vous recommande de déterminer où se trouve le premier."
     hide screen kami_broadcast_ui
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
@@ -79,6 +139,18 @@ label devoures_j21:
     noam raison "Ça va durer des heures. Et chez Iris, je veux pas que vous en profitiez pour monter à six. Je l'ai vue hier, elle ne devrait même pas avoir à se lever pour ouvrir."
     nyra raison "Alors je vais chez elle avec toi. Les autres, attendez qu'on revienne. Si vous croisez quelqu'un, prévenez-le de ce qu'on cherche. Ne lui dites pas que vous savez déjà qu'il a quelque chose à cacher."
     "Ryn se met à parler à Mara au lieu de répondre. À côté du frigo il y a le carton d'Elen avec une fraise dessinée dessus. Le feutre a traversé."
+    ryn colere "Et celui qui refuse d'ouvrir sa porte ?"
+    nyra raison "Il refuse. Tu ne défonces aucune porte."
+    ryn colere "Alors il suffit de dire non pour garder toutes les caisses ?"
+    mara raison "Tu sais quoi ? J'ai envie de les trouver autant que toi. Mais si t'entres chez moi en me poussant, je te pousse aussi."
+    tomas raison "Il faut noter les refus séparément des résultats. Un refus ne prouve rien, mais il ne faut pas écrire qu'on a vérifié une pièce si on ne l'a pas fait."
+    noam agace "Je veux pas passer trois heures à compter les affaires des autres pendant qu'Iris est toute seule."
+    nyra raison "Sael est avec elle. On ira la voir. Et on ne commence pas par ouvrir ses placards."
+    elen fatigue "Je peux aider Sael. Je veux pas aller regarder sous les lits des gens."
+    mara raison "Viens avec moi, Elen. On va prévenir les autres, puis on verra."
+    ryn colere "Je veux être là quand vous ouvrez les chambres."
+    nyra colere "Tu commences par ouvrir la tienne. Tu ne donnes pas les ordres."
+    "Ryn s'éloigne en jurant."
     $ hideGroup()
 
     $ current_period = "Après-midi"
@@ -138,6 +210,20 @@ label devoures_j21_elias:
             elias fatigue "Propose-le-moi quand on aura de quoi manger. Là, j'arrive même pas à te dire oui sans avoir mal au ventre."
     kael raison "Venez voir chez moi. Vous pouvez aussi regarder sous le bureau ; évitez d'appuyer sur ma tablette. Et toi, Elias, ferme la boîte. Tu crois m'aider en me laissant sentir ça ?"
     "On voit ses affaires depuis le seuil. Aucun colis. Il a dormi avec sa chaise contre la porte et doit la pousser du pied pour qu'on puisse voir le dessous du lit."
+    kael agace "Ça vous suffit ? Je peux vous montrer mes affaires dans le sac aussi, mais je vous préviens, j'ai des sous-vêtements qui traînent."
+    noam fatigue "On cherche des cartons, pas tes sous-vêtements."
+    elias fatigue "C'est incroyable. Il y a quatre jours, tu venais me demander si j'avais réparé une manette. Aujourd'hui tu veux savoir ce que j'ai sous mon lit."
+    nyra raison "Tu peux me dire non. Je ne veux pas mettre le café dans le registre comme si c'était la livraison."
+    elias agace "Tu vas quand même le dire aux autres."
+    nyra raison "Oui. Parce que s'ils apprennent demain qu'on l'a trouvé et que je n'en ai parlé à personne, ils vont croire qu'on leur cache des choses."
+    kael raison "Et s'ils apprennent que j'ai gardé une bouteille de shampoing, ils vont vouloir la boire ?"
+    elias fatigue "Ne leur donne pas des idées."
+    noam reflexion "Elias, le journal indique bien que la livraison est sortie du sas. Tu peux confirmer ça ?"
+    elias raison "Je peux confirmer que le système affiche « réception ». Je ne peux pas transformer cette phrase en vidéo. Si Kami ne nous donne pas les images, on est coincés."
+    nyra raison "Très bien. Je vais le noter exactement comme ça."
+    kael fatigue "Et vous pouvez noter qu'on a ouvert nos deux chambres ? Je veux pas qu'on revienne ce soir."
+    noam raison "Oui."
+    elias agace "Écris-le en gros."
     $ hideGroup()
     return
     # Durée estimée : 1 à 2 minutes.
@@ -159,6 +245,22 @@ label devoures_j21_elen:
     nyra raison "Je note que ça ne correspond pas au lot d'hier. On ne va pas remettre du pain sur la table avec le nom d'Elen écrit à côté."
     "Mara nous ouvre ensuite son placard, puis Sael laisse Nyra vérifier le sien. La robe de Sael est rangée soigneusement sur la chaise. En la soulevant, je ne trouve que le dessous de la chaise."
     elen fatigue "Vous pourriez refermer, en partant ? Je sais qu'elle est ouverte pour montrer que j'ai rien, mais il fait froid."
+    elen inquiet "Vous allez dire quoi aux autres ?"
+    noam raison "Qu'on a trouvé du vieux pain et rien d'autre."
+    mara raison "Et que j'en ai mangé un morceau. Ryn pourra venir me poser toutes ses questions, ça me fera plaisir."
+    sael fatigue "Elen, tu peux garder le dernier. T'as pas besoin de le donner aussi."
+    elen fatigue "J'avais oublié que je l'avais. Si je l'avais retrouvé hier, je l'aurais donné à Iris."
+    noam inquiet "Elle arrivait déjà plus à manger grand-chose hier."
+    elen inquiet "Je sais. Mais j'aurais au moins pu lui proposer."
+    mara agace "Arrête. Tu vas pas refaire tous tes repas depuis le premier jour pour savoir si t'as fait une connerie."
+    elen colere "Mais j'ai pas demandé qu'on vienne regarder dans ma chambre !"
+    pause .45
+    sael inquiet "Elen..."
+    elen fatigue "Pardon. J'en ai marre. Je veux que vous partiez, maintenant."
+    nyra raison "On a terminé. On ferme derrière nous."
+    mara fatigue "Je reste un peu avec toi ?"
+    elen fatigue "Non. Je voudrais dormir."
+    noam triste "D'accord."
     $ hideGroup()
     return
     # Durée estimée : 1 à 2 minutes.
@@ -173,6 +275,21 @@ label devoures_j21_group:
     "Lysa attend qu'on ait fini de regarder les verres. Chez elle, la moitié de ses affaires sont déjà dans un sac."
     lysa fatigue "Je sais pas si je partirai avec ça un jour. Mais au moins, je retrouve ce que je cherche sans vider tous mes tiroirs."
     "Il n’y a pas de colis dans son sac. Elle me laisse le refermer moi-même et remonte la fermeture d’un doigt quand j’oublie le dernier centimètre."
+    julian agace "Je propose qu'on se mette tous nus devant le frigo. Cela nous économisera peut-être la prochaine inspection."
+    lysa blase "Non merci."
+    ryn colere "Tu te crois drôle ?"
+    julian colere "Je me crois humilié, Ryn ! J'ai passé la moitié de la matinée à attendre qu'une porte s'ouvre. Je ne vais pas passer l'autre à vous faire l'inventaire de mes caleçons !"
+    tomas raison "Personne n'a demandé ça."
+    julian agace "Il y a encore cinq jours, j'étais censé discuter de l'avenir de plusieurs millions de personnes. Aujourd'hui mon pantalon est devenu une pièce à conviction."
+    noam fatigue "Tu peux t'en prendre à Kami quand tu veux. Nous, on cherche les mêmes caisses que toi."
+    lysa raison "Sauf que vous les trouverez pas sous mon matelas. Vous venez de le voir."
+    ryn fatigue "Si vous trouvez quelqu'un, prévenez-moi."
+    nyra raison "Si on trouve quelque chose. Ce n'est pas une chasse à quelqu'un."
+    ryn agace "Oui, oui."
+    tomas reflexion "Il reste une possibilité : on a cherché dans les chambres, mais pas partout ailleurs. On peut encore vérifier les zones communes accessibles."
+    lysa fatigue "Si vous voulez, moi je retourne m'asseoir. Je vois des points noirs dès que je me lève."
+    noam inquiet "Tu veux que je t'accompagne ?"
+    lysa raison "Non. Occupe-toi de ta liste."
     $ hideGroup()
     return
     # Durée estimée : 1 minute.
@@ -192,6 +309,16 @@ label devoures_j21_iris:
     nyra inquiet "Reste au lit. On vérifiait les chambres et on est venus prendre de tes nouvelles. Je peux regarder le coin du bureau d'ici. Je ne touche à rien."
     iris fatigue "Le papier sous le verre, c'est pour Elen. Si elle demande ce que je veux, c'est écrit. Je crois. J'ai mis du temps à tenir le stylo."
     "Je ne lui dis pas ce qu'il y a dans le sas. Elle voit que je ne le dis pas."
+    noam inquiet "Iris... La livraison est indiquée comme reçue hier soir. On n'a retrouvé aucune caisse."
+    iris fatigue "Ah."
+    nyra raison "Je vais refaire une demande d'assistance. On ne va pas attendre le vingt-huit pour te faire aider."
+    iris fatigue "Ça, tu me l'as déjà dit."
+    nyra fatigue "Oui."
+    iris agace "J'aimerais que vous arrêtiez de venir me raconter que vous allez essayer. Vous pouvez essayer sans venir me le dire, hein."
+    noam triste "D'accord."
+    iris fatigue "Et Noam ? La clémentine, tu peux la laisser à Elen. Je veux plus la voir dessinée."
+    noam inquiet "Je lui dirai."
+    iris fatigue "Merci."
     iris fatigue "Ah. D'accord."
     $ hideGroup()
     return
@@ -204,8 +331,22 @@ label devoures_j21_report:
     ryn colere "On est vraiment sûrs de la date, pour le pain ? Je veux dire, à part qu'Elen nous l'a dit. J'aurais dû vous suivre jusque dans sa chambre."
     call cutin("elen") from _call_devoures21_elen_accused
     elen colere "Bah viens ! Je suis là. Tu peux sentir le torchon, tu peux t'allonger sur mon lit et fouiller dessous. Tu veux que je rote pour que tu décides ce que j'ai mangé ?"
-    "Je n'ai jamais entendu Elen parler aussi bas. Elle bouge sa chaise vers le fond de la pièce avant de se rasseoir."
+    "Je n'avais jamais entendu Elen lui parler comme ça."
     sael raison "Je l'ai vu, le pain. Si tu veux dire qu'elle a emporté des caisses et qu'on n'a retrouvé que trois croûtes, tu le dis en entier. Tu vas peut-être entendre ce que tu racontes."
+    julian agace "Vous avez vérifié tout le monde et vous n'avez rien trouvé. Il faut arrêter de recommencer la même discussion."
+    ryn colere "Bah alors donne-moi une autre idée !"
+    elias fatigue "J'ai plus envie de répondre à tes questions. Même si t'en trouves une nouvelle."
+    kael raison "Il y a peut-être un problème entre le système et le sas. Ça fait des heures qu'on en parle et on n'a toujours pas les images."
+    tomas raison "Les deux livraisons sont déclarées complètes. On ne peut pas exclure que le relevé soit faux."
+    mara colere "Elle nous ment, quoi."
+    nyra raison "On ne peut pas l'affirmer. On peut affirmer qu'elle refuse de nous laisser vérifier."
+    ryn colere "C'est bien beau, ça nous fait une belle jambe !"
+    elen fatigue "Je peux plus. J'ai mal à la tête depuis ce matin. Je vous entends même quand je ferme la porte."
+    sael raison "Va t'allonger, Elen. Il n'y a rien d'autre à vérifier chez toi."
+    julian fatigue "Et si quelqu'un trouve un carton demain, je veux qu'on m'appelle avant qu'on le fasse disparaître de nouveau."
+    noam colere "Julian, personne n'a trouvé de carton ! Personne !"
+    call reactions([("julian","inquiet"),("elen","triste"),("mara","fatigue")]) from _call_devoures21_repas_impossible
+    noam fatigue "Excusez-moi. J'en peux plus de vous entendre dire ça."
     lysa inquiet "Ryn, on peut remettre ça à plus tard ? Iris vient de m'envoyer un message sans phrase et elle répond pas à mes questions."
     noam inquiet "Un point ?"
     lysa raison "Oui. Tu sais ce que ça veut dire ?"
@@ -219,6 +360,20 @@ label devoures_j21_report:
     "Iris a les yeux ouverts. Quand je lui parle, elle met longtemps à tourner la tête. Lysa rapproche sa chaise et va chercher Nyra pour qu'elle demande encore de l'aide."
     $ showGroup([("noam", "inquiet", .7), ("iris", "fatigue", .32)], instant=True)
     iris fatigue "Pose ta tablette. La lumière me gêne quand tu la regardes."
+    noam inquiet "J'ai reçu ton message. Je suis désolé d'avoir mis autant de temps."
+    iris fatigue "T'es là, maintenant."
+    noam inquiet "Tu veux que je te raconte ce qu'on a fait ?"
+    iris fatigue "Non. Pas les chambres."
+    noam triste "D'accord."
+    iris fatigue "Dis-moi juste si Lysa a retrouvé son mot."
+    noam fatigue "Oui. Elle l'a trouvé. Elle avait mal rempli la grille."
+    iris fatigue "Je le savais."
+    noam triste "Je lui avais promis de pas te le dire."
+    iris faible "T'es nul pour garder les secrets."
+    "Elle ne rit pas. Je me rapproche du lit."
+    noam inquiet "Iris ?"
+    iris faible "Je t'entends."
+    noam triste "Je reste."
     "Je retourne la tablette sur la chaise. Iris me demande de rester. Je reste."
     call devoures_day_end(21) from _call_devoures21_day_end
     jump devoures_j22
