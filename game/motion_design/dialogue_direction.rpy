@@ -286,7 +286,7 @@ init python:
         if st.get("group_conclave"):
             x, y, scale, opacity = kd_conclave_frame_pose(tag, store.kd_direction_targets, store.kd_direction_plan)
             # Contraste discret, sans désaturer fortement les autres.
-            dim = -.07 if speaker and not active else 0.0
+            dim = -.11 if speaker and not active else 0.0
             skip = renpy.is_skipping() or not persistent.kd_dialogue_direction
             tr = [kd_conclave_group_pose(x,y,scale,dim)]
             if reaction and not skip:
@@ -597,9 +597,13 @@ init python:
             store.kd_direction_history = hist
             if store.char_state[tag].get("group_conclave"):
                 # Aucune coupe automatique ni zoom sur un sous-groupe.
-                # Rafraîchir aussi une sauvegarde issue de l'ancien système.
+                # Sur une ancienne sauvegarde, rétablir les onze sprites.
+                # Sinon, ne redessiner que le locuteur si son expression change.
                 if previous_speaker == tag:
-                    kd_direct_refresh_focus()
+                    if any(store.char_state[a].get("conclave_seat_version") != 2 for a in visible):
+                        kd_direct_refresh_focus()
+                    elif kd_direct_expression(tag) != store.char_state[tag].get("expr"):
+                        kd_direct_draw(tag)
                 if store.kd_direction_hold:
                     store.kd_direction_hold -= 1
                 return True
