@@ -6,7 +6,7 @@ label devoures_j19:
     $ cafeteria_food_level = "empty"
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(6.0,1.3) with dissolve
 
-    "J'ai cassé le bord de mon gobelet en dormant. Je l'avais laissé par terre à côté du lit. Je mets le doigt dessus trois fois en buvant, comme si à la troisième le plastique allait être moins coupant."
+    "J'ai mal dormi. J'ai soif et mon gobelet est cassé."
     "J'entends deux personnes rire dans le couloir. J'essaie de reconnaître l'une des voix en reposant le gobelet."
     play sound "audio/sfx_door.mp3" volume .24
     "La porte claque avant que j'y arrive."
@@ -18,7 +18,7 @@ label devoures_j19:
     iris fatigue "T'as une gueule affreuse. J'aurais aimé que ça vienne de l'éclairage, mais t'es encore pire avec la porte ouverte."
     noam neutre "On peut fermer la porte si ça t'aide à supporter ma gueule."
     iris fatigue "Non, laisse. Ça fait du bien, un peu d'air. Tu peux mettre la carafe là ? Pas dessous, Noam. Sur la chaise. Si je me penche, j'ai envie de vomir."
-    "Je dépose la carafe sur la chaise. Les manches de son pull dépassent sous la couverture. Elle n'a même pas défait ses lacets."
+    "Je pose la carafe. Elle n'a même pas défait ses lacets."
     noam inquiet "Ça t'a réveillée cette nuit ? Le truc au ventre."
     iris fatigue "Toute la nuit. J'ai réussi à m'endormir quand je me suis dit que j'allais devoir me lever. Ça, mon cerveau sait très bien faire."
     iris colere "Et non, je veux pas que tu demandes à Elen de venir. Elle était là à six heures avec un bol vide, elle savait plus quoi mettre dedans. Ça lui a fait du mal de me voir et j'ai pas su quoi lui dire."
@@ -95,6 +95,7 @@ label devoures_j19:
     elias reflexion "On peut parler d'une pièce à l'autre avec le réseau local. Pour parler dehors, il faut passer par un relais, et j'ai pas accès au service qui gère ça."
     kael raison "Même dans la salle d'observation ?"
     elias raison "On peut recevoir des données. Je peux pas promettre qu'on peut envoyer un message dans l'autre sens. Et si j'avais un appareil qui le faisait, je saurais pas quel interlocuteur est joignable."
+    $ close_up("noam")
     noam colere "Mais on est dans une station orbitale. Y a forcément des gens censés répondre si elle tombe en panne !"
     elias agace "Je te dis pas qu'il n'y en a pas. Je te dis que je sais pas les joindre !"
     "Je me tais. Elias évite mon regard."
@@ -134,7 +135,7 @@ label devoures_j19:
     ryn agace "Ça dépend où il l'a trouvé."
     lysa blase "Dans sa bouche, avec un peu de chance."
     ryn colere "Tu veux pas fermer ta gueule, cinq secondes ?"
-    lysa agace "Non. T'as commencé à faire le tour des gens ce matin. T'as frappé à ma porte et t'as pas dit bonjour. Si tu viens me voir demain pour me demander de te montrer mes poches, je t'ouvre pas."
+    lysa colere "Non. T'as commencé à faire le tour des gens ce matin. T'as frappé à ma porte et t'as pas dit bonjour. Si tu viens me voir demain pour me demander de te montrer mes poches, je t'ouvre pas."
     ryn raison "J'étais venu te demander si t'avais vu quelqu'un près du stockage !"
     lysa raison "Tu m'as demandé si j'avais vu quelqu'un, puis si j'étais sortie pendant la nuit, puis si j'avais dormi. Et tu m'as demandé deux fois si j'étais sûre."
     sael raison "Tu fais vraiment ça, Ryn ?"
@@ -146,11 +147,13 @@ label devoures_j19:
     ryn colere "Je saurai !"
     $ close_up("noam")
     noam colere "Mais tu sauras rien, putain !"
+    call reactions([("elen","inquiet"),("sael","inquiet"),("mara","surpris")]) from _call_devoures19_noam_reactions
     "Elen recule. C'est moi qu'elle regarde."
     $ release_cam(t=.16)
     sael raison "Noam, baisse d'un ton."
     noam agace "Je veux pas me faire réveiller demain matin par quelqu'un qui a entendu un bruit dans ma chambre."
     ryn colere "T'as quelque chose à cacher ?"
+    call cutin("noam") from _call_devoures19_noam_accuse
     noam colere "Va te faire foutre."
     nyra colere "Tu arrêtes immédiatement, Ryn. Tu veux des informations ? Tu viens me voir et tu me dis exactement ce que tu as vu. Je ne veux plus entendre de questions de ce genre."
     mara agace "Moi, j'ai vu Ryn prendre de l'eau ce matin. Il y a quelque chose de suspect ?"
@@ -174,14 +177,14 @@ label devoures_j19:
     ryn colere "Et si c'est toi qui en trouves ? On vient te voir avec ton prénom ?"
     call cutin("nyra") from _call_devoures19_nyra_rule
     nyra colere "Oui. S'il y a un endroit où je planque à manger, tu me le montres devant tout le monde. Tu me laisses pas partir dormir en pensant que t'as réglé le problème parce que tu m'as insultée."
-    "Elen replie le tablier en quatre. Puis elle le déplie pour remettre les coins à la même hauteur."
+    "Elen ne dit plus rien."
     mara fatigue "Est-ce qu'on peut sortir d'ici ? J'arrête pas d'ouvrir la bouche comme si j'allais demander un verre. J'ai de l'eau dans ma chambre. Je sais même pas pourquoi je reste assise devant ces trucs."
     lysa fatigue "Parce que dans ta chambre personne ne t'empêche d'y penser."
     "Ryn ouvre la bouche. Il se frotte les yeux à la place."
     ryn fatigue "Le vingt et un au matin. On va ouvrir le frigo et vous allez m'entendre dire pardon à la casserole. Ça vous va ?"
     elen fatigue "Pas à la casserole. À moi, ce serait bien."
     ryn fatigue "D'accord. À toi."
-    "Il ne le fait pas tout de suite. Il rentre son tabouret sous la table et attend que quelqu'un d'autre bouge."
+    "Ryn n'ajoute rien."
     mara agace "Non. Je vais pas attendre que tu me fasses des excuses demain si tu recommences ce soir."
     ryn agace "J'ai dit d'accord."
     mara raison "Non, t'as dit que tu t'excuserais devant le frigo. Je veux pas que tu m'expliques que j'ai le droit de te trouver chiant seulement quand on aura à manger."
@@ -197,7 +200,7 @@ label devoures_j19:
     elen fatigue "Je sais plus quoi leur dire. Mara, elle est gentille avec moi d'habitude. Et Ryn aussi, quand il est pas..."
     lysa blase "Quand il est pas Ryn."
     sael raison "Lysa."
-    lysa agace "Quoi ? Je vais pas lui inventer des qualités juste parce qu'il est parti."
+    lysa colere "Quoi ? Je vais pas lui inventer des qualités juste parce qu'il est parti."
     elen fatigue "Je voulais pas que vous vous engueuliez à cause de moi."
     noam raison "C'est pas à cause de toi. On a commencé avant même que tu sois là."
     nyra raison "Elen, tu viens me voir si Ryn te redemande quoi que ce soit. Tu ne lui dois pas une inspection de tes affaires."
@@ -234,7 +237,7 @@ label devoures_j19:
     noam reflexion "Tu l'as trouvé ?"
     lysa blase "Non. Je peux pas la regarder en face avant de l'avoir trouvé."
     noam sourire "Donne."
-    lysa neutre "« Laisse passer la lumière. » Six lettres, un V au début et un E à la fin."
+    lysa neutre "« Comme une porte qui laisse passer la lumière. » Six lettres, un V au début et un E à la fin."
     noam reflexion "Vit... vitre ? Ça en fait cinq."
     lysa blase "Bravo, Tomas."
     noam neutre "On peut mettre vitrée."
@@ -253,4 +256,4 @@ label devoures_j19:
     call devoures_day_end(19) from _call_devoures19_day_end
     jump devoures_j20
 
-# Durée estimée : 6 à 8 minutes.
+# Durée minimale des répliques communes : environ 6m55 (2,5 s/réplique).
