@@ -129,6 +129,7 @@ label j15_vote_archive_begin:
     play music audio.music_politics fadein 1.0 fadeout .6
     call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_j15_archive_trial_intro
     $ j15_trial_open()
+    $ trial_tension(0)
     with dissolve
     "Je regarde les terminaux avant de rejoindre les autres. Celui de Kael est encore éteint."
     pause .55
@@ -228,6 +229,7 @@ label j15_vote_archive_begin:
     show screen j15_archive_document("texte")
     julian agace "« Rendre consultables par tous les citoyens toutes les informations détenues par ARCHIVE. » Voilà. J'espère que l'interprétation était suffisamment captivante."
     hide screen j15_archive_document
+    $ trial_tension(1)
     $ j15_trial_plan("close", "lysa")
     lysa reflexion "Toutes."
     tomas raison "Oui. C'est ce qui est écrit."
@@ -266,6 +268,7 @@ label j15_vote_archive_begin:
     noam reflexion "Mais ce que quelqu'un fait d'une information, c'est pas nécessairement une sanction de Kami."
     ryn raison "Ça dépend de ce qu'il trouve."
     noam reflexion "Quoi ?"
+    $ trial_tension(2)
     $ j15_trial_plan("dutch", "ryn")
     ryn agace "Bah regarde hier. Si on avait pu lire ton dossier, on aurait peut-être compris ce qui t'arrivait avant que tout le monde se foute sur la gueule."
     $ j15_trial_plan("close", "noam")
@@ -340,6 +343,7 @@ label j15_vote_archive_response:
     $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
     $ j15_trial_open(resume=True, establish=False)
+    $ trial_tension(2)
     if j15_vote_refuted:
         $ j15_trial_view("close", "noam", "determine")
         call play_noam_interupt from _call_j15_archive_noam_objection
@@ -362,6 +366,7 @@ label j15_vote_archive_response:
     ryn hesitation "Bah... ça dépend de ce que je trouve !"
     stop music fadeout .25
     pause .3
+    $ trial_tension(3)
     call cutin("noam", _("ÇA DÉPEND ?"), expr="colere") from _call_j15_archive_noam_cutin
     $ j15_trial_plan("impact", "noam")
     noam colere "Mais c'est MON dossier ! Et c'est toi qui vas décider, en le lisant, si j'ai le droit de m'en aller ?!"
@@ -378,6 +383,7 @@ label j15_vote_archive_response:
     "Pendant quelques secondes, plus personne ne s'écoute. Elias essaie de dire quelque chose ; Julian parle par-dessus lui. Ryn et Mara s'engueulent sur ce que je viens de dire."
     $ j15_trial_plan("impact", "nyra")
     nyra colere "ASSEZ !"
+    $ trial_tension(2)
     $ j15_trial_plan("medium", "nyra")
     pause .45
     nyra raison "Ryn. Ce que tu aurais fait hier, tu ne le sais pas. Noam n'a pas à te montrer son dossier. Ce n'est pas négociable ici."
@@ -386,6 +392,7 @@ label j15_vote_archive_response:
     iris raison "Noam. Laisse. Il a entendu."
     lysa raison "Et Julian, t'as toujours pas répondu à sa question."
     $ kd_music_cue(kd_ost("music_politics", "music_politics"), fadein=1.0, fadeout=.4)
+    $ trial_tension(1)
     julian fatigue "D'accord. J'ai dit une connerie. Noam, je retire ce que j'ai dit sur ton dossier."
     julian determine "Mais les autres rapports ? J'y ai pensé bien avant de venir ici. On n'aura peut-être jamais une autre occasion de les obtenir."
     noam fatigue "J'en sais rien. C'est pas moi qui ai écrit ce texte."
@@ -400,6 +407,7 @@ label j15_vote_archive_response:
     elen triste "Ah."
     mara raison "Et s'il est vivant et qu'il veut surtout pas qu'on le retrouve ?"
     ryn agace "On va pas passer notre vie à inventer des gens qui veulent pas qu'on les retrouve !"
+    $ trial_tension(2)
     $ j15_trial_plan("close", "iris")
     iris raison "Je peux t'en donner, des exemples. Des enfants dont les parents ne vivent plus ensemble, et à qui on demande de ne pas donner leur adresse à quelqu'un. Tu rends l'adresse accessible, et tu viens d'annuler tout ce qu'on fait pour les protéger."
     ryn fatigue "C'est pas ce que je veux, Iris."
@@ -463,6 +471,7 @@ label j15_vote_archive_response:
     mara raison "Bon. Et toi, t'es prêt à ce qu'on lise les dossiers des gamins ?"
     julian agace "Non ! Et j'aimerais que tu arrêtes de me poser la question comme si j'allais personnellement les distribuer dans la rue."
     mara raison "Mais tu vas voter pour."
+    $ trial_tension(1)
     $ j15_trial_plan("close", "julian")
     julian fatigue "Oui. Ça ne me plaît pas, Mara. Mais si quelqu'un me donne une autre façon d'obtenir le rapport de la personne qui a disparu, je prends. Je veux pas sortir d'ici avec les mêmes trois lignes qu'avant."
     sael reflexion "Il est possible que ce soit la seule chance que nous ayons d'obtenir certains rapports."
@@ -497,6 +506,7 @@ label j15_vote_archive_response:
     elen fatigue "Pardon. J'arrive même plus à réfléchir."
     elias fatigue "Moi non plus. On peut avoir une minute sans parler ?"
     julian neutre "Je ne pensais pas que ce serait toi qui demanderais une interruption à cette assemblée, mais je suis d'accord."
+    $ trial_tension(0)
     $ j15_trial_plan("medium", "nyra")
     nyra raison "Une minute. Puis on vote. Aucun de vous n'a à annoncer ce qu'il fera de son bulletin."
     $ j15_trial_view("close", "iris", "fatigue")
@@ -546,6 +556,7 @@ label j15_vote_archive_ballot:
     play sound sfx_announce
     scene bg_conclave at adaptive_fullscreen
     $ j15_trial_open(resume=True, establish=False)
+    $ trial_tension(1)
     if not kd_trial_live():
         $ j15_trial_close()
         show screen kami_broadcast_ui
