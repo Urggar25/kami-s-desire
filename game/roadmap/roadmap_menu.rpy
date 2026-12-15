@@ -11,6 +11,7 @@ default roadmap_selected_category = "all"
 default roadmap_dev_mode = False
 default roadmap_target_node_id = None
 default roadmap_target_label = None
+default persistent.kd_devoures_roadmap_states = {}
 
 init -2 python:
     ROADMAP_CATEGORIES = [
@@ -620,7 +621,7 @@ init -2 python:
             "consequence": "Les archives s'ouvrent en leur absence.",
             "requires": ["critical_choice_j15_vote"],
             "required_variables": {"day_id": 15, "current_day": 15, "current_period": "Après-midi"},
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "j15_archive_debate",
@@ -636,7 +637,7 @@ init -2 python:
             "consequence": "La position d'une représentante bascule.",
             "requires": ["critical_choice_j15_vote"],
             "required_variables": {"day_id": 15, "current_day": 15, "current_period": "Après-midi"},
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "j15_archive_rejected",
@@ -651,7 +652,7 @@ init -2 python:
             "choice": "Partager ou conserver les provisions.",
             "consequence": "Les archives restent fermées.",
             "requires": ["j15_archive_debate"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_16_0_1_1_0",
@@ -1867,7 +1868,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["j15_archive_rejected"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_devoures_17",
@@ -1882,7 +1883,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_16"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_devoures_18",
@@ -1897,7 +1898,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_17"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_devoures_19",
@@ -1912,7 +1913,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_18"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_devoures_20",
@@ -1927,7 +1928,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_19"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_devoures_21",
@@ -1942,7 +1943,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_20"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "day_devoures_22",
@@ -1957,7 +1958,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_21"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "devoures_choice_j22",
@@ -1972,7 +1973,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_22"],
-            "teleportable": False,
+            "teleportable": True,
         },
         {
             "id": "ending_devoures_free",
@@ -2002,7 +2003,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["devoures_choice_j22"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2018,7 +2019,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_23"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2034,7 +2035,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_24"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2050,7 +2051,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_25"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2066,7 +2067,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_26"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2082,7 +2083,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["devoures_policy_j26"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2098,7 +2099,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_27"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2114,7 +2115,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_28"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2130,7 +2131,7 @@ init -2 python:
             "choice": "",
             "consequence": "",
             "requires": ["day_devoures_29"],
-            "teleportable": False,
+            "teleportable": True,
             "pack": "devoures_routes",
         },
         {
@@ -2335,11 +2336,54 @@ init -2 python:
             store.roadmap_completed_nodes.append(node_id)
         renpy.restart_interaction()
 
-    def roadmap_set_current(node_id):
+    def roadmap_set_current(node_id, record_state=True):
         if node_id in ROADMAP_NODE_BY_ID:
+            if record_state:
+                roadmap_capture_devoures_state(node_id)
             roadmap_unlock(node_id, set_current=False)
             store.roadmap_current_node = node_id
             renpy.restart_interaction()
+
+    def roadmap_is_devoures_node(node_id):
+        return node_id.startswith("day_devoures_") or node_id in ("devoures_choice_j22", "devoures_policy_j26")
+
+    KD_DEVOUR_REPLAY_FIELDS = (
+        "j15_vote_choice", "j15_vote_refuted", "j15_vote_shared_provisions",
+        "devoures_provisions", "devoures_reported_provisions", "devoures_choice",
+        "devoures_policy", "devoures_j24_vote_for", "devoures_j24_record",
+        "devoures_j25_witness",
+    )
+
+    def roadmap_capture_devoures_state(node_id):
+        if not roadmap_is_devoures_node(node_id) or store.roadmap_dev_mode:
+            return
+        states = dict(persistent.kd_devoures_roadmap_states or {})
+        state = {key: getattr(store, key) for key in KD_DEVOUR_REPLAY_FIELDS if hasattr(store, key)}
+        if states.get(node_id) != state:
+            states[node_id] = state
+            persistent.kd_devoures_roadmap_states = states
+            renpy.save_persistent()
+
+    def roadmap_prepare_devoures_state(node_id):
+        # Clean jumps recreate all defaults; never carry over the other timeline.
+        node = ROADMAP_NODE_BY_ID[node_id]
+        day = int(node_id.rsplit("_", 1)[-1].lstrip("j"))
+        store.day_id = store.current_day = day
+        store.current_period = "Matin" if node.get("kind") == "day" else ("Soir" if day == 22 else "Après-midi")
+        store.j15_archives_open = False
+        store.amendement_passe = False
+        store.j15_vote_completed = True
+        store.cafeteria_food_level = "low" if day == 16 or day >= 29 else "empty"
+        # Fallback for pre-patch saves: coherent stocks, without claiming to
+        # reconstruct choices which were not saved. DLC choices are asked below.
+        store.j15_vote_choice = "abstention"
+        store.devoures_provisions = {16: 6, 17: 6, 18: 5, 19: 4}.get(day, 0)
+        state = (persistent.kd_devoures_roadmap_states or {}).get(node_id, {})
+        for key in KD_DEVOUR_REPLAY_FIELDS:
+            if key in state and hasattr(store, key):
+                setattr(store, key, state[key])
+        store.kd_roadmap_needs_meal_choice = day >= 23 and store.devoures_choice not in ("denoncer", "proteger", "manger")
+        store.kd_roadmap_needs_policy_choice = day >= 27 and not state
 
     def roadmap_label_seen(node):
         label = node.get("label")
@@ -2354,6 +2398,8 @@ init -2 python:
             or node_id in store.roadmap_unlocked_nodes
             or node_id in store.roadmap_discovered_nodes
             or roadmap_label_seen(node)
+            or ((roadmap_is_devoures_node(node_id) or node_id in ("critical_choice_j15_vote", "j15_archive_debate", "j15_archive_rejected", "j15_kael_route"))
+                and node_id in (persistent.kd_evolution_seen_nodes or []))
         )
 
     def roadmap_required_met(node):
@@ -2663,7 +2709,7 @@ init -2 python:
         renpy.save_persistent()
         node_id = transfer.get("target")
         node = ROADMAP_NODE_BY_ID.get(node_id)
-        if not node or not renpy.has_label(node.get("label", "")):
+        if not node or not roadmap_should_show(node) or not renpy.has_label(node.get("label", "")):
             return None
 
         store.roadmap_unlocked_nodes = list(transfer.get("unlocked", []))
@@ -2671,7 +2717,9 @@ init -2 python:
         store.roadmap_completed_nodes = list(transfer.get("completed", []))
         store.roadmap_dev_mode = bool(transfer.get("dev_mode", False))
         roadmap_apply_node_setup(node_id)
-        roadmap_set_current(node_id)
+        if roadmap_is_devoures_node(node_id):
+            roadmap_prepare_devoures_state(node_id)
+        roadmap_set_current(node_id, record_state=False)
 
         # Node-specific story setup: important when jumping directly into
         # a mid-J20 label (which bypasses the beginning of the day).
@@ -2697,6 +2745,15 @@ init -2 python:
             return "roadmap_resume_day5_choice"
         if node_id == "critical_choice_j15_vote":
             return "roadmap_resume_j15_choice"
+        if node_id == "j15_kael_route":
+            return "roadmap_resume_j15_kael"
+        if node_id == "j15_archive_debate":
+            return "roadmap_resume_j15_debate"
+        if node_id == "j15_archive_rejected":
+            return "roadmap_resume_j15_ballot"
+        if roadmap_is_devoures_node(node_id):
+            store.kd_roadmap_devoures_target = "roadmap_resume_devoures_policy" if node_id == "devoures_policy_j26" else label
+            return "roadmap_resume_devoures"
         return label
 
     def roadmap_jump_to_node(node_id):
@@ -2996,11 +3053,75 @@ style roadmap_legend_text:
     color "#7f9dad"
 
 # Rejouer le choix du J15 avec sa scène et ses messages, pas sur un écran vide.
-label roadmap_resume_j15_choice:
+label roadmap_prepare_j15_scene:
+    $ current_day = day_id = 15
+    $ current_period = "Après-midi"
+    $ cafeteria_food_level = "medium"
     $ j15_restore_kael_history()
     $ corridor_current = "cafeteria"
     $ scripted_room_current = "couloir_cafeteria"
     scene couloir_cafeteria at adaptive_fullscreen
-    play music "audio/music/bgm_tense_meeting.mp3" fadein 1.0
-    $ showGroup([("mara", "agace", 0.12), ("iris", "inquiet", 0.30), ("nyra", "raison", 0.52), ("ryn", "colere", 0.72), ("tomas", "raison", 0.89)])
+    play music audio.music_politics fadein .4
+    $ showGroup([("noam","agace"), ("mara","agace"), ("iris","inquiet"), ("lysa","blase"), ("sael","mefiant"), ("nyra","raison"), ("ryn","colere"), ("tomas","raison")], instant=True)
+    return
+
+label roadmap_resume_j15_choice:
+    call roadmap_prepare_j15_scene from _call_roadmap_j15_prepare_choice
     jump _15_0_1_1_0_CHOIX_VOTE
+
+label roadmap_resume_j15_kael:
+    call roadmap_prepare_j15_scene from _call_roadmap_j15_prepare_kael
+    jump _15_0_1_1_0_ROUTE_KAEL
+
+label roadmap_resume_j15_debate:
+    $ j15_restore_kael_history()
+    $ cafeteria_food_level = "medium"
+    jump j15_vote_archive_begin
+
+label roadmap_resume_j15_ballot:
+    $ current_day = day_id = 15
+    $ current_period = "Après-midi"
+    $ cafeteria_food_level = "medium"
+    $ j15_restore_kael_history()
+    $ unlock_dossier_chapter(5)
+    $ unlock_dossier_prop("p5_vote_archive")
+    $ unlock_dossier_arg("p5_transparence")
+    $ unlock_dossier_arg("p5_donnees_privees")
+    $ unlock_dossier_arg("p5_validation")
+    $ unlock_dossier_arg("p5_index_complet")
+    jump j15_vote_archive_ballot
+
+# Old saves lack the branch-specific flags. Ask for the missing major
+# decisions instead of silently assigning the DLC an impossible "refuser".
+default kd_roadmap_needs_meal_choice = False
+default kd_roadmap_needs_policy_choice = False
+default kd_roadmap_devoures_target = None
+
+label roadmap_resume_devoures:
+    if kd_roadmap_needs_meal_choice:
+        menu:
+            "Pour reprendre cette chronologie, quel choix retenir au jour 22 ?"
+            "Dénoncer Elen devant les autres.":
+                $ devoures_choice = "denoncer"
+            "Protéger Elen pour l'instant.":
+                $ devoures_choice = "proteger"
+            "Accepter le repas en sachant ce qu'il contient.":
+                $ devoures_choice = "manger"
+    if kd_roadmap_needs_policy_choice:
+        menu:
+            "Quel choix retenir au jour 26 ?"
+            "Distribution commune.":
+                $ devoures_policy = "collectif"
+            "Contrôle des accès par la garde.":
+                $ devoures_policy = "autorite"
+            "Entraide dans le dortoir.":
+                $ devoures_policy = "rupture"
+    $ kd_roadmap_needs_meal_choice = False
+    $ kd_roadmap_needs_policy_choice = False
+    jump expression kd_roadmap_devoures_target
+
+label roadmap_resume_devoures_policy:
+    scene bg_repos at adaptive_fullscreen
+    $ showGroup([("mara","agace"),("nyra","raison"),("julian","determine"),("sael","fatigue"),("kael","raison"),("noam","reflexion"),("elen","triste")], instant=True)
+    $ close_up("elen")
+    jump expression "devoures_j26_policy"
