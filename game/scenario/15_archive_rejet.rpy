@@ -33,6 +33,8 @@ init python:
     )
 
 label j15_vote_archive_begin:
+    $ kd_direct.end(restore=False)
+    $ release_cam(t=0.0)
     $ current_day = 15
     $ day_id = 15
     $ current_period = "Après-midi"
@@ -74,7 +76,9 @@ label j15_vote_archive_begin:
     call PLAY_DOOR_OPEN(renpy.displayable("bg_conclave")) from _call_j15_archive_conclave_door
     $ scripted_room_current = "conclave"
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("noam", "fatigue"), ("julian", "sourire"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_j15_archive_trial_intro
+    $ release_cam(t=0.0)
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
     with dissolve
     play music audio.music_politics fadein 1.0 fadeout .6
     $ kd_direct.begin("debate", auto=True)
@@ -118,8 +122,9 @@ label j15_vote_archive_begin:
     kami "Le Commandement V impose actuellement la validation d'ARCHIVE pour toute information diffusée. Vous connaissez le règlement : au moins un suffrage favorable et aucun suffrage défavorable."
     kami "Vous pouvez commencer. Ne vous pressez pas trop, j'adore quand vous vous disputez pour des choses dont vous ne connaissez pas encore le contenu."
     hide screen kami_broadcast_ui
+    $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("noam", "fatigue"), ("julian", "sourire"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
     with dissolve
     $ kd_direct.begin("debate", auto=True)
     $ kd_direct.shot("wide", hold=0)
@@ -215,11 +220,13 @@ label j15_vote_archive_begin:
 
 label j15_vote_archive_refutation:
     $ kd_polish_reset()
+    $ release_cam(t=0.0)
     $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=.35, fadeout=.4)
     call refutation_run("j15_archive_privacy") from _call_j15_archive_refutation
     $ j15_vote_refuted = isinstance(_return, (tuple, list)) and _return[0] == "success"
     if not j15_vote_refuted:
         $ kd_polish_reset()
+        $ release_cam(t=0.0)
         scene bg_conclave at adaptive_fullscreen
         $ showGroup([("noam", "reflexion", .30), ("nyra", "raison", .70)], instant=True)
         nyra raison "Noam. Ne confonds pas le droit de consulter les décisions de Kami avec l'accès au dossier de ton voisin. C'est cette distinction qu'il faut établir."
@@ -246,12 +253,15 @@ label j15_vote_archive_accessible:
 
 label j15_vote_archive_response:
     $ kd_polish_reset()
+    $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("noam", "fatigue"), ("julian", "sourire"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
     with dissolve
     $ kd_direct.begin("confrontation", auto=True)
     $ kd_direct.shot("close", "noam", hold=0)
     call play_noam_interupt from _call_j15_archive_noam_objection
+    $ kd_music_cue(kd_ost("music_politics", "music_politics"), fadein=.35, fadeout=.4)
+    $ kd_direct.shot("close", "noam", hold=0)
     noam determine "Attends, Julian ! Tu viens de dire que personne n'obtiendra de nouveau moyen de pression. Mais Ryn vient de dire ce qu'il aurait fait de mon dossier s'il avait pu le lire !"
     julian reflexion "Il aurait peut-être compris ce qui t'arrivait."
     noam colere "Il y avait pas besoin de mon dossier pour comprendre que j'avais envie qu'il me lâche !"
@@ -322,8 +332,9 @@ label j15_vote_archive_response:
     iris colere "Oui, bon, on a compris."
     $ bc_hide()
     hide screen kami_broadcast_ui
+    $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("noam", "fatigue"), ("julian", "sourire"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
     with dissolve
     $ kd_direct.begin("debate", auto=True)
     $ kd_direct.shot("wide", hold=0)
@@ -382,6 +393,7 @@ label j15_vote_archive_response:
 
 label j15_vote_archive_ballot:
     $ kd_polish_reset()
+    $ release_cam(t=0.0)
     $ vote_phase3_amendment_override = DOSSIER_PROPOSITIONS["p5_vote_archive"]["formulation"]
     $ vote_phase3_time_left = 10
     $ vote_phase3_hover_side = None
@@ -416,8 +428,10 @@ label j15_vote_archive_ballot:
     kami "Et voilà ! Au moins un vote défavorable. L'amendement est rejeté. Les droits d'accès à ARCHIVE demeurent inchangés."
     kami "Merci pour votre participation. Vous pouvez disposer."
     hide screen kami_broadcast_ui
-    scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("noam", "fatigue"), ("julian", "sourire"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ release_cam(t=0.0)
+    scene bg_conclave at adaptive_fullscreen
+    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    with dissolve
     $ kd_direct.begin("debate", auto=True)
     julian agace "On y était presque. Je sais même pas quand on aura une autre occasion pareille."
     ryn colere "Bon, qui a voté contre ? On a passé une heure à discuter, j'aimerais au moins savoir qui nous a bloqués."
@@ -458,6 +472,8 @@ label j15_vote_archive_ballot:
     jump j15_vote_archive_evening
 
 label j15_vote_archive_evening:
+    $ kd_direct.end(restore=False)
+    $ release_cam(t=0.0)
     $ current_period = "Soir"
     scene bg_chambre at adaptive_fullscreen with fade
     play music audio.music_friendship_02 fadein 1.5 fadeout .6
@@ -505,6 +521,12 @@ label j15_vote_archive_evening:
             "Je referme le sac. J'ai encore ce drôle de sentiment de ne pas savoir d'où vient tout ça."
             noam "Je vais garder le reste pour demain. Désolé."
             iris neutre "Pas de souci. Je passerai prendre quelque chose en repartant."
+    iris reflexion "Au fait, regarde. J’avais commencé à préparer un exercice pour les enfants avant de venir ici. Un petit débat. Si je leur propose d’ouvrir toutes les archives, tu crois qu’ils vont trouver le même problème que nous ?"
+    noam neutre "Si tu leur dis qu’ils pourront lire les secrets de leurs copains, je pense qu’ils vont voter pour avant que tu termines ta phrase."
+    iris sourire "C’est bien pour ça que je veux leur faire défendre l’autre avis après. Ils sont très forts pour se donner raison. Beaucoup moins pour essayer de comprendre celui qu’ils viennent d’engueuler."
+    noam sourire "Tu veux venir leur donner des cours au Conclave ?"
+    iris sourire "Non merci. J’ai déjà assez de boulot avec les vrais enfants."
+    "Elle me montre quelques exemples sur sa tablette. On se dispute gentiment sur celui qui serait le plus drôle à proposer."
     iris fatigue "Tu sais ce qui me manque le plus ? Pouvoir rentrer chez moi sans avoir quelqu'un qui me demande ce que je compte faire le lendemain."
     noam "Moi, c'est Juliette qui me manque. Elle me demanderait la même chose, mais au moins ça me ferait plaisir."
     iris sourire "Tu vas avoir trente jours de retard dans ses histoires. Prépare-toi."
