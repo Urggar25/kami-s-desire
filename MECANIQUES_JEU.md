@@ -169,7 +169,9 @@ Activé automatiquement par `call trial_intro(...)` tant que `bg_conclave` est a
 | Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
 |---|---|---|---|
 | Ouvrir le plateau | Active le plateau, plan d'ensemble d'ouverture, cadre néon et emblème ; `cast` limite les voisins visibles (sinon : locuteurs déjà entendus + groupe affiché + Noam). | `game/motion_design/kd_trial_stage.rpy` | `$ trial_begin(cast=["noam", "lysa", "mara", "ryn"])` |
-| Fermer le plateau | Vide le calque `kdtrial` et rend la main à l'autofocus classique. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_end()` |
+| Fermer le plateau | Vide le calque `kdtrial` et rend la main à l'autofocus classique ; appel sûr avant initialisation. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_end()` |
+| Plan silencieux du plateau | Cadre immédiatement un représentant ou la salle, sans déclencher de réplique ; accepte une expression. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_view("close", "iris", "inquiet")` |
+| Départ d'un représentant | Retire le siège du casting présent et de la liste des voisins sans changer l'ordre spatial. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_leave("ryn")` |
 | Caméra orbitale automatique | Chaque locuteur a un siège sur l'anneau ; un changement de locuteur fait pivoter la caméra dans le sens le plus court (whip pan, traînées, flou de vitesse, parallaxe décor/typo/perso/pupitre), puis travelling lent pendant la réplique. | `game/motion_design/kd_trial_stage.rpy` | `ryn colere "Tu mens."` |
 | Forcer un plan | Impose le plan de la prochaine réplique (de `tag` si précisé) : `medium`, `medium_l`, `medium_r`, `close`, `low`, `dutch`, `impact`, `trio`, `room`. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_shot("low", "kael")` |
 | Impact de cri | Gros plan, burst radial, aberration chromatique, flash, secousse et carte rejouée ; automatique sur `{shout}` et les répliques criées. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_impact("mara")` |

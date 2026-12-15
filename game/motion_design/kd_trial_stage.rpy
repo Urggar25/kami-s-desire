@@ -63,8 +63,11 @@ init -1 python:
     KDTS_SHOTS = tuple(KDTS_FRAMES.keys()) + ("trio", "room", "monitor")
 
     # ---------------------------------------------------------- utilitaires
+    def _kdts_enabled():
+        return bool(getattr(persistent, "kd_trial_stage", True))
+
     def _kdts_skip():
-        return renpy.is_skipping() or not persistent.kd_trial_stage
+        return renpy.is_skipping() or not _kdts_enabled()
 
     def _kdts_face(tag):
         try:
@@ -162,16 +165,16 @@ init -1 python:
         for layer in ("master", "bgcam"):
             if renpy.showing("bg_conclave", layer=layer):
                 return True
-        if renpy.showing("BG", layer="bgcam") and "conclave" in str(store.current_bg_name or ""):
+        if renpy.showing("BG", layer="bgcam") and "conclave" in str(getattr(store, "current_bg_name", "") or ""):
             return True
         return False
 
     def kd_trial_say_active():
-        return store.kd_trial_active and persistent.kd_trial_stage and kd_trial_conclave_visible()
+        return kd_trial_live()
 
     # ---------------------------------------------------------- calque : porte + secousses + roulis
     def _kdts_layer_fx(trans, st, at, kind="none", amp=0.0, dur=0.0, roll=0.0):
-        visible = persistent.kd_trial_stage and kd_trial_conclave_visible()
+        visible = kd_trial_live()
         trans.alpha = 1.0 if visible else 0.0
         trans.xpos = 0.5
         trans.ypos = 0.5
@@ -465,12 +468,12 @@ init -1 python:
     # ---------------------------------------------------------- moteur
     def kd_trial_on_line(tag, what=""):
         """Appelé par les callbacks de personnages. True = plan géré ici."""
-        if not store.kd_trial_active:
+        if not getattr(store, "kd_trial_active", False):
             return False
-        if store.current_day != store.kd_trial_day:
+        if getattr(store, "current_day", None) != getattr(store, "kd_trial_day", None):
             trial_end()
             return False
-        if not persistent.kd_trial_stage or not kd_trial_conclave_visible():
+        if not _kdts_enabled() or not kd_trial_conclave_visible():
             return False
         skip = _kdts_skip()
         if tag == "__NARRATOR__":
@@ -530,13 +533,15 @@ init -1 python:
         return True
 
     # ---------------------------------------------------------- API publique
-    def trial_begin(cast=None, establish=True):
-        """Active le plateau de débat. cast : liste de tags présents (sinon déduit)."""
-        if not persistent.kd_trial_stage:
+    def trial_begin(cast=None, establish=True, expressions=None):
+        """Active le plateau ; cast = tags présents, expressions = poses initiales."""
+        if not _kdts_enabled():
             return
         store.kd_trial_active = True
-        store.kd_trial_day = store.current_day
-        store.kd_trial_cast = list(cast) if cast else []
+        store.kd_trial_day = getattr(store, "current_day", None)
+        store.kd_trial_cast = list(dict.fromkeys(cast)) if cast else []
+        store.kd_trial_exprs = dict(expressions or {})
+        store.kd_trial_kami_expr = "professeur"
         store.kd_trial_seen = []
         store.kd_trial_extra_seats = []
         store.kd_trial_last_tag = None
@@ -556,8 +561,12 @@ init -1 python:
 
     def trial_end():
         """Désactive le plateau et rend la main à la mise en scène classique."""
+        if not getattr(store, "kd_trial_active", False):
+            return
         store.kd_trial_active = False
         store.kd_trial_next_shot = None
+        store.kd_trial_card_tag = None
+        store.kd_trial_pending_punch = False
         store.kd_trial_roll = 0.0
         store.kd_trial_user_roll = 0.0
         renpy.scene(layer="kdtrial")
@@ -578,11 +587,64 @@ init -1 python:
         """Pose de Kami sur l'écran géant pour ses prochaines répliques."""
         store.kd_trial_kami_expr = kami_diffusion_normalize(expression)
 
+    def trial_view(kind="room", tag=None, expression=None):
+        """Plan immédiat sans réplique : regard, silence, réaction."""
+        if not kd_trial_live():
+            return False
+        if kind not in KDTS_SHOTS:
+            raise ValueError("Plan de procès inconnu : %r" % kind)
+        if kind == "monitor":
+            tag = "kami"
+        elif kind != "room" and (not tag or not _kdts_has_sprite(tag)):
+            return False
+        skip = _kdts_skip()
+        prev = store.kd_trial_last_tag
+        d = _kdts_orbit_dir(prev, tag) if tag else 1
+        whip = bool(tag and prev and prev != tag and not skip)
+        store.kd_trial_next_shot = None
+        store.kd_trial_roll = -5.0 if kind == "dutch" else 0.0
+        if kind == "room":
+            _kdts_shot_room(False, d, skip, drift=12.0)
+        elif kind == "monitor":
+            if expression:
+                trial_kami(expression)
+            _kdts_shot_monitor(whip, d, skip)
+        else:
+            expr = expression if expression and renpy.has_image("%s %s" % (tag, expression)) else _kdts_expr_soft(tag)
+            store.kd_trial_exprs[tag] = expr
+            if kind == "trio":
+                _kdts_shot_trio(tag, expr, whip, d, skip)
+            else:
+                _kdts_shot_actor(tag, expr, kind, whip, d, skip, None)
+        _kdts_hide_card()
+        if whip:
+            _kdts_whip_fx(d, vertical=(kind == "monitor"))
+        if kind == "impact":
+            _kdts_set_layer("impact", 18.0, .42)
+        else:
+            _kdts_set_layer()
+        store.kd_trial_last_tag = tag
+        store.kd_trial_last_shot = kind
+        return True
+
+    def trial_leave(tag):
+        """Retire un représentant qui quitte réellement son siège."""
+        if not getattr(store, "kd_trial_active", False):
+            return
+        store.kd_trial_cast = [a for a in store.kd_trial_cast if a != tag]
+        store.kd_trial_seen = [a for a in store.kd_trial_seen if a != tag]
+        if store.kd_trial_last_tag == tag:
+            trial_view("room")
+
     def kd_trial_live():
-        return store.kd_trial_active and persistent.kd_trial_stage and kd_trial_conclave_visible()
+        return bool(getattr(store, "kd_trial_active", False) and _kdts_enabled() and kd_trial_conclave_visible())
 
     def _kdts_label_cb(name, abnormal):
-        if store.kd_trial_active and name and str(name).startswith(KDTS_END_LABEL_PREFIXES):
+        # Ren'Py peut appeler les label_callbacks avant les variables default,
+        # notamment dans _errorhandling. Ne jamais masquer l'erreur initiale.
+        if not getattr(store, "kd_trial_active", False) or not name:
+            return
+        if str(name).startswith(KDTS_END_LABEL_PREFIXES):
             trial_end()
 
     KDTS_END_LABEL_PREFIXES = ("temps_libre", "free_time", "map_")
