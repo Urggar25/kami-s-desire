@@ -410,13 +410,14 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_9_1_0_0_3
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_politics fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "Lorsque nous nous retrouvons dans la salle du Conclave quelques heures plus tard, l'ambiance n'a presque rien à voir avec celle des votes précédents."
 
     "Personne ne semble particulièrement tendu et, pour une fois, les conversations ne s'arrêtent même pas lorsque les derniers représentants prennent place."
 
-    $ showGroup([
+    $ trial_session_group([
         ("elen", "joie", 0.10),
         ("julian", "taquin", 0.27),
         ("mara", "neutre", 0.43),
@@ -521,9 +522,10 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     hide screen kami_broadcast_ui
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
-    $ showGroup([
+    $ trial_session_group([
         ("elen", "joie", 0.08),
         ("mara", "neutre", 0.25),
         ("julian", "neutre", 0.42),
@@ -627,6 +629,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
 
     stop music fadeout 0.4
 
@@ -640,7 +643,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     "L'amendement est adopté."
 
-    $ showGroup([
+    $ trial_session_group([
         ("elen", "joie", 0.20),
         ("julian", "sourire", 0.40),
         ("mara", "neutre", 0.60),
@@ -727,9 +730,10 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     hide screen kami_broadcast_ui
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_anxiety fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
-    $ showGroup([
+    $ trial_session_group([
         ("mara", "reflexion", 0.10),
         ("tomas", "reflexion", 0.27),
         ("elen", "neutre", 0.43),
@@ -776,6 +780,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     $ hideGroup()
 
+    $ trial_end()
     jump _9_1_0_0_APRES_DEBAT
 
 
