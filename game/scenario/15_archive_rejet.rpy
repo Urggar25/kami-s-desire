@@ -189,7 +189,7 @@ label j15_vote_archive_begin:
     sael raison "Ryn, je ne conteste pas ce que tu dis. Mais il y a aussi des familles de Gardiens auxquelles on a donné des explications différentes. J'aimerais qu'on puisse enfin comparer les rapports."
     ryn agace "Ah bah oui, évidemment, les Gardiens..."
     mara agace "Oh, non. Ne recommencez pas."
-    $ j15_trial_plan("low", "sael")
+    $ j15_trial_plan("medium", "sael")
     sael colere "Laisse-moi au moins terminer avant de décider que tu n'es pas d'accord !"
     ryn colere "Mais je suis d'accord ! Je veux les rapports aussi !"
     julian joie "Attendez, attendez ! J'aimerais qu'on note la date. Ryn et Sael sont d'accord."
@@ -266,7 +266,7 @@ label j15_vote_archive_begin:
     noam reflexion "Mais ce que quelqu'un fait d'une information, c'est pas nécessairement une sanction de Kami."
     ryn raison "Ça dépend de ce qu'il trouve."
     noam reflexion "Quoi ?"
-    $ j15_trial_plan("dutch", "ryn")
+    $ j15_trial_plan("medium_r", "ryn")
     ryn agace "Bah regarde hier. Si on avait pu lire ton dossier, on aurait peut-être compris ce qui t'arrivait avant que tout le monde se foute sur la gueule."
     $ j15_trial_plan("close", "noam")
     noam surpris "Tu veux dire mon dossier personnel ?"
@@ -363,7 +363,7 @@ label j15_vote_archive_response:
     stop music fadeout .25
     pause .3
     call cutin("noam", _("ÇA DÉPEND ?"), expr="colere") from _call_j15_archive_noam_cutin
-    $ j15_trial_plan("impact", "noam")
+    $ j15_trial_plan("close", "noam")
     noam colere "Mais c'est MON dossier ! Et c'est toi qui vas décider, en le lisant, si j'ai le droit de m'en aller ?!"
     ryn colere "T'es en train de me faire dire n'importe quoi !"
     iris colere "C'est toi qui viens de lui répondre, Ryn !"
@@ -374,7 +374,7 @@ label j15_vote_archive_response:
     mara colere "JE T'ÉCOUTE !"
     $ j15_trial_reactions([("elen","inquiet"),("elias","surpris"),("tomas","inquiet")])
     call reactions([("elen","inquiet"),("elias","surpris"),("tomas","inquiet")]) from _call_j15_archive_breakdown
-    $ j15_trial_view("trio", "julian", "agace")
+    $ j15_trial_view("room")
     "Pendant quelques secondes, plus personne ne s'écoute. Elias essaie de dire quelque chose ; Julian parle par-dessus lui. Ryn et Mara s'engueulent sur ce que je viens de dire."
     $ j15_trial_plan("impact", "nyra")
     nyra colere "ASSEZ !"
@@ -573,7 +573,7 @@ label j15_vote_archive_ballot:
     $ j15_trial_plan("close", "julian")
     julian decu "On y était presque. Je sais même pas quand on aura une autre occasion pareille."
     ryn colere "Bon, qui a voté contre ? On a passé une heure à discuter, j'aimerais au moins savoir qui nous a bloqués."
-    $ j15_trial_plan("low", "nyra")
+    $ j15_trial_plan("medium", "nyra")
     nyra raison "Non. Les bulletins sont secrets. Si quelqu'un veut expliquer son vote, il le fera de lui-même. Je ne veux pas d'interrogatoire."
     tomas fatigue "On peut être déçus sans recommencer ce qui s'est passé après le dernier scrutin. Rentrez, on en reparlera quand on sera moins énervés."
     $ j15_trial_plan("close", "ryn")
@@ -749,29 +749,53 @@ screen j15_archive_end_preview():
             textbutton _("RETOURNER AU MENU PRINCIPAL") style "kd_evolution_button" xalign .5 action MainMenu(confirm=False)
 
 # Insert documentaire : aucune donnée nouvelle, uniquement ce que le débat établit.
+transform j15_archive_insert_in:
+    alpha 0.0
+    yoffset 12
+    easeout .16 alpha 1.0 yoffset 0
+
 screen j15_archive_document(kind):
     zorder 80
-    # Insert plein cadre au-dessus de la boîte de dialogue : aucun visage
-    # ne reste à moitié masqué derrière une fenêtre flottante.
-    add Solid("#07111F"):
-        xysize (config.screen_width, config.screen_height - 330 if kd_trial_say_active() else int(config.screen_height * .79))
-    frame:
-        xalign .5
-        yalign .34
-        xsize 1260
-        padding (54, 42)
-        background Solid("#112638")
-        vbox:
-            spacing 20
-            if kind == "rapport":
-                text _("ARCHIVE / RAPPORT DE DISTRIBUTION") size 30 color "#84D8FA"
-                add Solid("#4185A1") xysize (1152, 2)
-                text _("Rapport : district Harmonie") size 25 color "#E7EEF4"
-                text _("Annexe — tableau de répartition") size 33 color "#E7EEF4"
-                text _("ANNEXE — ACCÈS REFUSÉ") size 27 color "#FF8D94"
-            else:
-                text _("ARCHIVE / AMENDEMENT") size 30 color "#84D8FA"
-                add Solid("#4185A1") xysize (1152, 2)
-                text _("Rendre consultables par tous les citoyens {color=#84D8FA}toutes les informations{/color} détenues par ARCHIVE.") size 36 text_align .5 xalign .5
-                if kind == "verrou":
-                    text _("DÉPÔT CLÔTURÉ — MODIFICATION INDISPONIBLE") size 27 color "#FF8D94"
+    # Plan de coupe entièrement opaque, jusque sous le HUD de dialogue.
+    $ doc_height = config.screen_height - (KDTS_DIALOGUE_HEIGHT if kd_trial_say_active() else gui.textbox_height)
+    fixed:
+        xysize (1920, doc_height)
+        add Solid("#07111f")
+        add Solid("#152638", xysize=(1920, 2)) ypos (doc_height-2)
+        fixed at j15_archive_insert_in:
+            xpos 250
+            ypos 122
+            xysize (1420, 540)
+            add Solid("#101f30", xysize=(1420,540))
+            add Solid("#3b627b", xysize=(1420,2))
+            add Solid("#5cd3ff", xysize=(5,540))
+            add Solid("#192e40", xysize=(1408,84)) xpos 6 ypos 4
+            add Solid("#30485d", xysize=(1308,1)) xpos 56 ypos 130
+            add Solid("#30485d", xysize=(1308,1)) xpos 56 ypos 424
+            vbox:
+                xpos 56
+                ypos 26
+                xsize 1308
+                spacing 36
+                if kind == "rapport":
+                    text _("ARCHIVE / RAPPORT DE DISTRIBUTION") font "fonts/Rajdhani-SemiBold.ttf" size 34 color "#9cd9f1"
+                    text _("Rapport : district Harmonie") size 31 color "#c3d6e4"
+                    text _("Annexe — tableau de répartition") size 42 color "#edf4fa"
+                    null height 8
+                    frame:
+                        background Solid("#331d2b")
+                        padding (24, 16)
+                        xfill True
+                        text _("ANNEXE — ACCÈS REFUSÉ") size 31 color "#ff9aa1"
+                else:
+                    text _("ARCHIVE / AMENDEMENT") font "fonts/Rajdhani-SemiBold.ttf" size 34 color "#9cd9f1"
+                    null height 12
+                    text _("Rendre consultables par tous les citoyens {color=#84D8FA}toutes les informations{/color} détenues par ARCHIVE.") size 45 color "#edf4fa" xmaximum 1220
+                    if kind == "verrou":
+                        frame:
+                            background Solid("#331d2b")
+                            padding (24,16)
+                            xfill True
+                            text _("DÉPÔT CLÔTURÉ — MODIFICATION INDISPONIBLE") size 29 color "#ff9aa1"
+            add Solid("#5cd3ff", xysize=(90,3)) xpos 56 ypos 485
+            text "05" font "fonts/Rajdhani-SemiBold.ttf" size 31 color "#7895ab" xpos 1290 ypos 470

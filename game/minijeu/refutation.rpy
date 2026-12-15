@@ -541,6 +541,9 @@ screen refutation_screen(refutation_id):
     $ speaker, speaker_expr = statement[0], statement[1]
     $ speaker_color = kd_char_color(speaker)
     $ shot_kind = getattr(rf, "shot_kind", "refute")
+    $ use_trial_art = refutation_id == "j15_archive_privacy" and getattr(persistent, "kd_trial_stage", True)
+    $ trial_rf_tag = data.get("enemy_speaker") if rf.enemy_counter_active() and data.get("enemy_speaker") else speaker
+    $ trial_rf_expr = data.get("enemy_expression", "colere") if trial_rf_tag != speaker else speaker_expr
 
     timer 0.04 repeat True action Function(rf.tick, 0.04)
 
@@ -561,29 +564,34 @@ screen refutation_screen(refutation_id):
     key "pad_rightshoulder_press" action Function(rf.cycle, 1)
 
     fixed at (rf_shake if rf.shot == "miss" else rf_still):
-        # --- Décor du lieu, assombri et balayé par un scan holographique.
-        add data.get("bg", "bg_observation") at adaptive_fullscreen
-        add Solid("#040914c4")
-        add "gui/main_menu_kami/vignette.png"
-        add "gui/main_menu_kami/scanlines.png" alpha 0.35
-        add Solid(RF_CYAN, xysize=(1920, 2)) at rf_scan
+        # J15 : conserver le mobilier, l'étalonnage et les axes de la séance.
+        if use_trial_art:
+            add kd_trial_refutation_scene(trial_rf_tag, trial_rf_expr)
+            add Solid("#04091435")
+        else:
+            # --- Décor du lieu, assombri et balayé par un scan holographique.
+            add data.get("bg", "bg_observation") at adaptive_fullscreen
+            add Solid("#040914c4")
+            add "gui/main_menu_kami/vignette.png"
+            add "gui/main_menu_kami/scanlines.png" alpha 0.35
+            add Solid(RF_CYAN, xysize=(1920, 2)) at rf_scan
 
-        # --- Locuteur, cadré à droite. Kami n'a pas de sprite humain :
-        # afficher son écran de diffusion plutôt qu'une image inexistante.
-        for index, entry in enumerate(data["statements"]):
-            if rf.line == index and rf.intro <= 0:
-                if rf.enemy_counter_active() and data.get("enemy_speaker"):
-                    add Transform(character_image(data["enemy_speaker"], data.get("enemy_expression", "colere")), zoom=(1.25 if refutation_id == "j15_archive_privacy" else 1.5)) at rf_speaker_in:
-                        xpos (1160 if refutation_id == "j15_archive_privacy" else 1060)
-                        ypos (270 if refutation_id == "j15_archive_privacy" else -10)
-                elif entry[0] == "kami":
-                    add Transform(("bg_diffusion_" + entry[1]) if renpy.has_image("bg_diffusion_" + entry[1]) else "bg_diffusion_professeur", zoom=0.55) at rf_speaker_in:
-                        xpos 1050
-                        ypos 110
-                else:
-                    add Transform(character_image(entry[0], entry[1]), zoom=(1.25 if refutation_id == "j15_archive_privacy" else 1.5)) at rf_speaker_in:
-                        xpos (1160 if refutation_id == "j15_archive_privacy" else 1060)
-                        ypos (270 if refutation_id == "j15_archive_privacy" else -10)
+            # --- Locuteur, cadré à droite. Kami n'a pas de sprite humain :
+            # afficher son écran de diffusion plutôt qu'une image inexistante.
+            for index, entry in enumerate(data["statements"]):
+                if rf.line == index and rf.intro <= 0:
+                    if rf.enemy_counter_active() and data.get("enemy_speaker"):
+                        add Transform(character_image(data["enemy_speaker"], data.get("enemy_expression", "colere")), zoom=(1.25 if refutation_id == "j15_archive_privacy" else 1.5)) at rf_speaker_in:
+                            xpos (1160 if refutation_id == "j15_archive_privacy" else 1060)
+                            ypos (270 if refutation_id == "j15_archive_privacy" else -10)
+                    elif entry[0] == "kami":
+                        add Transform(("bg_diffusion_" + entry[1]) if renpy.has_image("bg_diffusion_" + entry[1]) else "bg_diffusion_professeur", zoom=0.55) at rf_speaker_in:
+                            xpos 1050
+                            ypos 110
+                    else:
+                        add Transform(character_image(entry[0], entry[1]), zoom=(1.25 if refutation_id == "j15_archive_privacy" else 1.5)) at rf_speaker_in:
+                            xpos (1160 if refutation_id == "j15_archive_privacy" else 1060)
+                            ypos (270 if refutation_id == "j15_archive_privacy" else -10)
 
         # --- Bandeau supérieur : locuteur et chrono.
         frame:

@@ -425,9 +425,9 @@ transform kd_trial_band_in(delay=0.0, y=230, angle=-7):
 
 transform kd_trial_title:
     alpha 0.0
-    zoom 2.4
-    pause 0.45
-    easeout 0.14 alpha 1.0 zoom 1.0
+    zoom 1.06
+    pause .18
+    easeout .20 alpha 1.0 zoom 1.0
 
 transform kd_trial_subtitle:
     alpha 0.0
@@ -436,45 +436,25 @@ transform kd_trial_subtitle:
 
 screen kd_trial_intro(title, subtitle=""):
     zorder 460
-    add Solid("#05060a")
-
-    fixed at kd_trial_band_in(0.0, 215):
-        xysize (2600, 170)
-        add Solid(KD_TRIAL_ACCENT)
-        hbox at kd_trial_marquee(1):
-            spacing 14
-            ypos 10
-            for c in KD_CAST_ORDER + KD_CAST_ORDER:
-                add kd_portrait(c, 150)
-
-    fixed at kd_trial_band_in(0.1, 865):
-        xysize (2600, 170)
-        add Solid("#e8edf6")
-        hbox at kd_trial_marquee(-1):
-            spacing 14
-            ypos 10
-            for c in reversed(KD_CAST_ORDER + KD_CAST_ORDER):
-                add kd_portrait(c, 150)
-
+    add Solid("#071321")
+    add Solid("#26455c", xysize=(1520,2)) xalign .5 ypos 340
+    add Solid("#26455c", xysize=(1520,2)) xalign .5 ypos 750
+    add Solid("#73c7e9", xysize=(140,4)) xalign .5 ypos 340
     text title at kd_trial_title:
         font "fonts/Rajdhani-SemiBold.ttf"
-        size 150
-        color "#ffffff"
-        outlines [(6, KD_TRIAL_ACCENT, 0, 0)]
-        kerning 8
-        xalign 0.5
-        yalign 0.47
-
+        size 112
+        color "#eef6fa"
+        kerning 5
+        xalign .5
+        yalign .46
     if subtitle:
         text subtitle at kd_trial_subtitle:
             font "fonts/Rajdhani-SemiBold.ttf"
-            size 44
-            color "#e8edf6"
-            kerning 4
-            xalign 0.5
-            yalign 0.62
-
-    add Solid("#ffffff") at kd_flash_once
+            size 40
+            color "#86b6cf"
+            kerning 3
+            xalign .5
+            yalign .60
 
 
 # Usage : call trial_intro(_("SÉANCE DU CONCLAVE"), _("Vote : abolition des rations"))
@@ -487,7 +467,7 @@ label trial_intro(title=None, subtitle="", stage=True):
     $ _kd_title = title or _("SÉANCE DU CONCLAVE")
     play kd_fx "audio/trailer/trl_braam.wav"
     show screen kd_trial_intro(_kd_title, subtitle)
-    $ renpy.pause(2.5)
+    $ renpy.pause(1.65)
     hide screen kd_trial_intro
     with Dissolve(0.15)
     return
