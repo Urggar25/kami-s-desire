@@ -64,9 +64,10 @@ label devoures_j18:
     $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
     play music audio.music_politics fadein .8 if_changed
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_j18_trial
-    $ showGroup([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_devoures_j18_trial
+    $ trial_session_group([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
     "La salle est presque pleine. La chaise d'Iris est vide. Le terminal devant sa place est allumé, comme tous les autres. J'avais prévu de m'asseoir à côté d'elle."
     tomas reflexion "On laisse les écrans ouverts. Si quelqu'un veut s'exprimer, il doit pouvoir le faire sans nous demander l'autorisation."
     mara neutre "Deux heures plus tôt, on disait qu'on laisserait les écrans éteints. Tu as changé d'avis ?"
@@ -142,7 +143,8 @@ label devoures_j18:
     pause .35
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
+    $ trial_session_group([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
     "Je retourne ma tablette. Tomas laisse la sienne dans le bon sens et se frotte les yeux des deux mains."
     "Tout à l'heure, j'aurais juré qu'on allait faire du bruit. Taper sur la table, essayer encore de se faire entendre. On reste assis. Le ventilateur couvre le bruit des pouces sur les écrans."
     $ wide_shot(t=.14)
@@ -164,7 +166,8 @@ label devoures_j18:
     pause .45
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
+    $ trial_session_group([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
     stop music fadeout 1.0
     ryn colere "Quoi ?! C'est tout ?"
     julian agace "Kami ! Je n'ai pas fini !"
@@ -196,6 +199,7 @@ label devoures_j18:
     "Elen se lève et appuie sur la tablette de la chaise vide pour l'éteindre."
     elen fatigue "C'est allumé depuis qu'on est arrivés. Elle va retrouver ça sans batterie. Je lui ramène en passant ?"
     nyra raison "Non, c'est le terminal de la salle. Tu peux prendre de ses nouvelles si tu veux. Laisse ça ici."
+    $ trial_end()
     $ hideGroup()
     $ current_period = "Soir"
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
