@@ -721,22 +721,35 @@ label _6_1_0_DEBAT:
     play sound sfx_announce
     stop music fadeout 1.0
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("colere")
+    else:
+        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
     play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Quoi ?! C'est tout ?!"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
 
     kami "Une menace, un coup au visage, une salle entière prête à s'étriper... et vous interrompez déjà le débat ?"
     kami "J'avais préparé plusieurs angles de caméra. J'espérais des arguments, des larmes, peut-être même une seconde droite !"
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("colere")
+    else:
+        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
 
     kami "Vous pourriez faire un effort ! La démocratie mérite de meilleurs débats que cette catastrophe expédiée en quelques minutes."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("fier")
+    else:
+        scene bg_diffusion_fier at adaptive_fullscreen with dissolve
 
     kami "Mais soit. Une représentante s'est exprimée. La démocratie a parlé !"
     kami "Son vote contre condamne déjà la proposition, mais les autres représentants doivent encore enregistrer leur choix."
