@@ -300,6 +300,7 @@ label _15_0_1_1_0_COULOIR:
 label _15_0_1_1_0_CHOIX_VOTE:
 
     $ roadmap_set_current("critical_choice_j15_vote")
+    $ kd_ending_checkpoint("j15_archive_choice")
 
     menu (screen="critical_choice", noam_expr="hesitation", cc_targets={"Participer au vote": {"label": "_15_0_1_1_0_PARTICIPER_VOTE"}, "Rejoindre Kael": {"label": "_15_0_1_1_0_ROUTE_KAEL"}}):
         "Qu'est-ce que je fais ?"
