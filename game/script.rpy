@@ -533,6 +533,13 @@ init python:
         at_list = [Position(xalign=x, ypos=y, yanchor=min(1.0, y))] if st.get("group_conclave") else [Position(xalign=x, yalign=y)]
         z = base_z
         scale = st.get("group_scale",1.0)
+        if st.get("group_conclave"):
+            if mode == "focus":
+                x,y,scale,opacity = kd_conclave_frame_pose(tag, (tag,), "medium")
+            else:
+                opacity = 0.0 if mode == "dim" else 1.0
+            renpy.show(img, tag=tag, layer=layer, at_list=[kd_direct_pose(x,y,scale,1,0,0,0,0,False,opacity)], zorder=base_z)
+            return
         if mode == "dim":
             at_list.append(char_dim(0.35, scale, st.get("group_conclave", False)))
         elif mode == "focus":
@@ -638,8 +645,10 @@ init python:
         target_zoom = cinema_focus_zoom(tag)
         safe_tx = cam_x_for_edge_safe_char(tag, target_zoom)
         st = store.char_state.get(tag, {})
-        cam_y = (.24 if st.get("y", 1.0) < 1.14 else .65) if st.get("group_conclave") else CINEMA_CAM_Y
-        cam_move(safe_tx, cam_y, target_zoom, t, layers=("bgcam", "master"))
+        if st.get("group_conclave"):
+            cam_reset(t=0.0)
+        else:
+            cam_move(safe_tx, CINEMA_CAM_Y, target_zoom, t, layers=("bgcam", "master"))
 
         cinematic_speaker_lighting(tag)
 
