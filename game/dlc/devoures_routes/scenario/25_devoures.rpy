@@ -7,7 +7,7 @@ label devoures_j25:
     $ current_period = "Matin"
     $ cafeteria_food_level = "empty"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    "Je me réveille avec un cheveu coincé entre les dents. Je reste sur le bord du lit le temps de l'enlever. Puis je reste assis parce que je me suis levé trop vite hier et que j'ai dû m'accrocher au mur devant Elias. C'est lui qui m'apprend qu'on peut avoir les jambes molles et se vexer en même temps."
+    "Je reste assis au bord du lit. Hier, j'ai failli tomber en me levant devant Elias. J'attends que les vertiges passent."
     "Je bois. Il reste encore assez d'eau pour que je laisse couler le robinet le temps qu'elle refroidisse un peu. Puis je l'arrête et je remets le verre dessous, comme si on venait de m'apprendre qu'il fallait le compter."
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     play music audio.music_mystery_01 fadein 1.0 volume 0.53
@@ -80,7 +80,6 @@ label devoures_j25:
     elias fatigue "Mais si quelqu'un te demande où je suis, tu lui dis pas que je me cache."
     noam raison "Promis."
     $ hideGroup()
-    $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     play music audio.music_suspicion fadein 0.7 volume 0.55
@@ -97,7 +96,7 @@ label devoures_j25:
     mara colere "Tu t'es mis devant la porte !"
     julian colere "J'étais DEBOUT ! Cela m'arrive encore, malgré vos efforts pour me convaincre du contraire !"
     kael raison "Tu lui as demandé de répondre avant de le laisser passer."
-    julian raison "Je lui ai demandé de patienter. C'est différent."
+    julian reflexion "Je lui ai demandé de patienter. C'est différent."
     noam fatigue "De quoi tu veux nous protéger, exactement ?"
     julian determine "De ce qui s'est passé le vingt et un ! Nous sommes arrivés devant le sas et personne ne savait rien. Nous avons fouillé des chambres et chacun a raconté une histoire différente. Vous voulez recommencer ?"
     mara agace "Tu sais quoi ? La prochaine fois je vais écrire que je suis fatiguée, que j'ai mal au bide et que j'ai envie de dormir. Tu pourras mettre une croix dans les trois cases."
@@ -123,7 +122,7 @@ label devoures_j25:
         noam raison "Alors arrête de lui donner une colonne."
     elif devoures_choice == "proteger":
         noam culpabilite "Je sais ce que c'est de garder une information pour soi et de prétendre qu'on protège quelqu'un."
-        julian raison "C'est différent. Je voulais empêcher les gens de faire exactement ce que tu as fait."
+        julian reflexion "C'est différent. Je voulais empêcher les gens de faire exactement ce que tu as fait."
         noam colere "Eh bien tu te trompes de personne. Elias n'a rien à voir avec mon histoire."
     else:
         noam culpabilite "Tu pourrais demander à tout le monde ce qu'il a mangé et tu trouverais peut-être mon nom. Qu'est-ce que tu ferais après ?"
@@ -156,7 +155,7 @@ label devoures_j25:
     mara agace "J'en ai rien à foutre de la feuille. Je veux savoir ce qu'il a raconté sur moi."
     julian fatigue "Rien !"
     noam fatigue "Laisse-la regarder."
-    julian raison "Et après ? On va vérifier chaque phrase que j'écris ? Vous allez venir dans ma chambre pour voir si j'ai gardé un brouillon ?"
+    julian reflexion "Et après ? On va vérifier chaque phrase que j'écris ? Vous allez venir dans ma chambre pour voir si j'ai gardé un brouillon ?"
     kael raison "Non. Mais là c'est une feuille sur laquelle t'as écrit des informations sur les autres."
     julian fatigue "D'accord."
     "Il pousse le feuillet vers Mara."
@@ -216,7 +215,6 @@ label devoures_j25:
     lysa blase "Non. Je vais vous faire perdre."
     kael sourire "Ça me convient."
     $ hideGroup()
-    $ hideGroup()
     $ current_period = "Nuit"
     scene bg_observation at adaptive_fullscreen with dissolve
     stop music fadeout 0.5
@@ -247,7 +245,7 @@ label devoures_j25:
         noam fatigue "Je l'ai croisé en premier. J'aurais dû attendre Nyra."
         sael raison "Oui. Mais maintenant, fais attention à ce que tu racontes. Elen a pas besoin d'entendre dix versions de ce qu'elle a dit."
     elif devoures_choice == "proteger":
-        sael triste "Je suis toujours en colère contre toi. Pour hier. Je voulais que tu le saches."
+        sael triste "Je suis toujours en colère contre toi. Pour le vingt-deux. Je voulais que tu le saches."
         noam culpabilite "Je sais."
         sael raison "Je te le dis pas pour que tu t'excuses encore. Je voudrais juste pas que tu fasses comme si on avait réglé ça."
     else:
