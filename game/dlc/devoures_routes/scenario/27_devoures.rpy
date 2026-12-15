@@ -144,6 +144,7 @@ label devoures_j27:
     nyra raison "Ça oblige au moins à donner un motif. Aujourd'hui, on ne le fait pas forcément."
     noam raison "Et qu'est-ce qui arrive si le motif est faux ?"
     tomas raison "Il faudrait pouvoir présenter des éléments pour le contester. Le texte ne garantit pas qu'on les obtiendra."
+    call cutin("sael") from _call_devoures27_sael_objection
     sael colere "Mais on va pas rejeter un autre texte parce qu'il ne règle pas tout !"
     tomas fatigue "Je n'ai pas dit que j'allais le rejeter, Sael."
     sael fatigue "D'accord. Pardon. J'en ai marre de ce qu'on a fait le vingt-quatre."
@@ -232,12 +233,18 @@ label devoures_j27:
     kael fatigue "Je sais. J'aimerais que personne le dise après."
     "Nous quittons la salle."
     $ hideGroup()
-    "L'écran de mon pupitre s'éteint. Personne ne nous demande de rester. On a encore deux tours de garde à répartir avant d'aller se coucher."
+    "L'écran de mon pupitre s'éteint. Je quitte la salle."
     stop music fadeout 1.1
     $ current_period = "Soir"
     scene bg_sas at adaptive_fullscreen with dissolve
     $ showGroup([("lysa","blase"),("noam","fatigue")], instant=True)
-    lysa blase "T'es en avance. Pose ton gobelet ailleurs. Si tu le fais tomber sous la grille, je vais l'entendre rouler pendant deux heures."
+    if devoures_policy == "rupture":
+        "Je suis venu prendre des nouvelles, pas assurer un tour de garde. Lysa attend sa relève."
+    elif devoures_policy == "autorite":
+        "Julian m'a transmis l'horaire. Je viens vérifier que la garde se déroule comme prévu."
+    else:
+        "J'ai proposé de tenir compagnie à Lysa jusqu'à sa relève."
+    lysa blase "Ah, c'est toi. Pose ton gobelet ailleurs. Si tu le fais tomber sous la grille, je vais l'entendre rouler pendant deux heures."
     noam reflexion "T'en as un ?"
     lysa blase "J'en ai deux. Je sais même plus lequel est à moi. Tiens, prends celui avec un trait."
     lysa fatigue "Tu sais ce qui m'énerve ? Si la livraison arrive vraiment, tout le monde va dire que c'était pas la peine de s'en faire autant."
