@@ -727,7 +727,10 @@ init -1 python:
             if cast is not None:
                 store.kd_trial_cast = members
             return
-        trial_begin(cast=members, establish=False, expressions={tag: expr for tag, expr in previous.items() if not members or tag in members})
+        previous_tag = getattr(store, "kd_trial_last_tag", None) if same_day else None
+        trial_begin(cast=members, establish=True, expressions={tag: expr for tag, expr in previous.items() if not members or tag in members})
+        if kd_trial_live() and previous_tag in members and _kdts_has_sprite(previous_tag):
+            trial_view("medium", previous_tag)
 
     def trial_session_group(members, *args, **kwargs):
         """Conserve la mise en scène historique comme secours, synchronise
@@ -739,16 +742,25 @@ init -1 python:
             tag, expr = member[:2]
             if _kdts_has_sprite(tag, expr) and renpy.has_image("%s %s" % (tag, expr)):
                 store.kd_trial_exprs[tag] = expr
+        # Dès la composition initiale, ne pas laisser une salle vide ou
+        # l'écran de Kami pendant une narration sur les représentants.
+        if store.kd_trial_last_tag in (None, "kami"):
+            present = _kdts_present()
+            anchor = "noam" if "noam" in present and _kdts_has_sprite("noam") else next((a for a in store.kd_trial_cast if _kdts_has_sprite(a)), None)
+            if anchor:
+                trial_view("trio", anchor)
 
-    def trial_session_shot(kind, tags=None, *args, **kwargs):
+    def trial_session_shot(kind, target=None, *args, **kwargs):
         """Adapte les indications de caméra anciennes au plateau actif."""
         if not kd_trial_live():
-            return kd_direct.shot(kind, tags, *args, **kwargs) if tags is not None else kd_direct.shot(kind, *args, **kwargs)
-        tag = tags if isinstance(tags, str) else None
+            return kd_direct.shot(kind, target, *args, **kwargs)
+        tag = target if isinstance(target, str) else None
         # Un plan large ancien est un rappel du contexte, pas une salle vide.
         if kind in ("wide", "retreat"):
             trial_shot("trio")
-        elif tag and kind in ("close", "reaction", "isolate"):
+        elif tag and kind == "reaction":
+            trial_view("close", tag)
+        elif tag and kind in ("close", "isolate"):
             trial_shot("close", tag)
         elif tag and kind in ("medium", "field", "reverse"):
             trial_shot("medium", tag)
