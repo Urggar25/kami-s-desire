@@ -119,39 +119,52 @@ init python:
         x = member[2] if len(member) > 2 else _group_auto_x(count, index)
         return tag, expr, x
 
-    # Centres visés à l'écran, échelle et ancrage bas. Les sprites ont un
-    # canevas 1024x1536 déjà réduit à 60 %. Les têtes du rang arrière sont
-    # placées au-dessus du rang avant, jamais derrière ses visages.
+    # Composition ARCHIVE : trois ensembles, Nyra et Noam au centre.
+    # Calibrage sur les visages du rendu J15, pas sur la seule hauteur
+    # théorique du canevas (les personnages ont des marges alpha différentes).
+    # Valeurs : centre écran, échelle, bas du sprite, profondeur.
+    KD_CONCLAVE_SEAT_VERSION = 3
     KD_CONCLAVE_SEATS = (
-        (.075,.96,1.22), (.160,1.15,1.02),
-        (.235,.94,1.22), (.325,1.16,1.02),
-        (.400,.96,1.23), (.500,1.16,1.02),
-        (.600,.97,1.23), (.675,1.18,1.02),
-        (.765,.95,1.22), (.840,1.12,1.07),
-        (.925,.94,1.24),
+        (.105,1.03,1.19,20), # Mara
+        (.170,1.10,1.00,0),  # Elias
+        (.250,1.04,1.21,20), # Elen
+        (.305,1.10,1.015,0),# Tomas
+        (.490,1.11,1.00,0),  # Iris
+        (.895,1.02,1.20,20), # Julian
+        (.570,1.05,1.20,20), # Noam
+        (.680,1.12,1.00,0),  # Ryn
+        (.745,1.04,1.21,20), # Sael
+        (.835,1.12,1.005,0), # Lysa
+        (.415,1.08,1.15,20), # Nyra
     )
 
     def kd_conclave_seat(index):
-        center, scale, bottom = KD_CONCLAVE_SEATS[index]
+        center, scale, bottom, depth = KD_CONCLAVE_SEATS[index]
         width_ratio = (1024.0 * .60 * scale) / config.screen_width
         # xalign n'est pas le centre du sprite : il dépend de sa largeur.
         x = (center - width_ratio / 2.0) / max(.01, 1.0 - width_ratio)
-        return x, bottom, scale, (0 if index % 2 else 20)
+        return x, bottom, scale, depth
 
     def kd_conclave_restore_geometry(tag):
         # Reprise d'une sauvegarde créée avant le changement de composition.
         st = store.char_state[tag]
-        if st.get("group_conclave") and st.get("conclave_seat_version") != 2:
+        if st.get("group_conclave") and st.get("conclave_seat_version") != KD_CONCLAVE_SEAT_VERSION:
             members = list(store.group_members)
             if len(members) == 11 and tag in members:
                 index = members.index(tag)
-                x, y, scale, _ = kd_conclave_seat(index)
-                st.update(x=x, y=y, group_scale=scale, conclave_seat_version=2)
+                x, y, scale, depth = kd_conclave_seat(index)
+                # Les versions antérieures utilisaient la parité de l'index.
+                base_z = st.get("zorder", 0) - (0 if index % 2 else 20)
+                st.update(x=x, y=y, group_scale=scale, zorder=base_z+depth,
+                          conclave_seat_version=KD_CONCLAVE_SEAT_VERSION)
                 store.char_pos[tag] = x
-                # Le directeur ne doit pas restaurer l'ancien placement à sa sortie.
                 original = getattr(store, "kd_direction_original", {}).get(tag)
                 if original is not None:
-                    original.update(x=x, y=y, group_scale=scale, conclave_seat_version=2)
+                    original.update(st)
+                poses = getattr(store, "kd_direction_poses", {})
+                if tag in poses:
+                    _, facing, extra_depth = poses[tag]
+                    store.kd_direction_poses = dict(poses, **{tag:(scale,facing,extra_depth)})
         return st
 
     def showGroup(members, y=1.0, layer="master", zorder=0, instant=False, layout=None):
@@ -222,7 +235,7 @@ init python:
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=member_y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2, group_conclave=conclave_layout)
             if conclave_layout:
-                store.char_state[tag]["conclave_seat_version"] = 2
+                store.char_state[tag]["conclave_seat_version"] = KD_CONCLAVE_SEAT_VERSION
             if instant:
                 at = char_group_place(x, member_y, scale)
             elif already:
