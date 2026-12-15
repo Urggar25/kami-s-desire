@@ -646,11 +646,12 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_j24_door_4
     scene bg_conclave at adaptive_fullscreen with fade
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_politics fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     "Lorsque nous arrivons dans la Salle du Conclave, Tomas est déjà installé et relit encore la proposition sur sa tablette. Tout le monde prend progressivement sa place, dans une ambiance presque détendue par rapport aux derniers votes."
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "neutre", -0.11),
         ("mara", "neutre", 0.01),
         ("noam", "neutre", 0.13),
@@ -706,9 +707,10 @@ label _24_0_1_1_0_0_CONCLAVE:
     stop music fadeout 0.6
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music kd_ost("music_anger", "music_suspicion") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "neutre", -0.11),
         ("mara", "neutre", 0.01),
         ("noam", "neutre", 0.13),
@@ -811,7 +813,9 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     ryn desaccord "Ça fait depuis ce matin que tu cherches une raison de pas voter pour."
     noam determine "Ryn, tu lui fais dire ce qu'il n'a pas dit. On va clarifier ça."
+    $ trial_end()
     call refutation_run("j24_tomas")
+    $ trial_session_resume(KDTS_RING[:12])
     if _return[0] == "success":
         $ unlock_succes("succes052")
         call play_noam_interupt
@@ -1016,10 +1020,12 @@ label _24_0_1_1_0_0_CONCLAVE:
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
 
+    $ trial_end()
     jump _24_0_1_1_0_0_VOTE
 
 
 label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
+    $ trial_session_resume(KDTS_RING[:12])
     julian sourire "Pour une fois, on peut être tous d'accord en moins de cinq minutes ?"
     elen joie "Oui !"
     ryn neutre "Pareil."
@@ -1086,6 +1092,7 @@ label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
     kami "Vous avez suffisamment parlé. Place au vote."
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
+    $ trial_end()
     jump _24_0_1_1_0_0_VOTE
 
 # Durée : environ 3m30.
@@ -1116,6 +1123,7 @@ label _24_0_1_1_0_0_VOTE:
     stop music fadeout 0.8
 
     $ kd_ending_checkpoint("j24_vote")
+    $ trial_end()
     $ _j24_vote_ui_result = renpy.call_screen("vote_screen", allowed_choices=("pour", "abstention"))
 
     if vote_phase3_player_choice == "pour":
