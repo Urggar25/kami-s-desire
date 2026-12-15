@@ -135,8 +135,12 @@ label devoures_j18:
     stop music fadeout .3
     play sound "audio/sfx_beep.mp3"
     $ hideGroup()
-    show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins."
     kami "Oh ? Vous avez l'air particulièrement studieux aujourd'hui. Vous avez préparé une surprise ?"
     kami "Eh bien, ne me la gâchez pas. Je meurs d'impatience."
@@ -157,8 +161,12 @@ label devoures_j18:
     pause .6
     play sound "audio/sfx_beep.mp3"
     $ hideGroup()
-    show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Ah, c'est donc ça ! Vous avez organisé quelque chose. C'est formidable, j'aurais aimé que vos débats soient toujours aussi courts."
     kami "Le scrutin est clos. Aucun suffrage exprimé. L'amendement n'est donc pas adopté."
     kami "Si vous comptiez obtenir un changement du programme en ne votant pas, je suis ravie de vous apprendre que le programme n'a pas changé."
