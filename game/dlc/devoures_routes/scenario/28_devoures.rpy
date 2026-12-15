@@ -5,6 +5,7 @@ label devoures_j28:
     $ roadmap_set_current("day_devoures_28")
     $ current_period = "Matin"
     scene bg_sas at adaptive_fullscreen
+    play music audio.music_mystery_01 fadein .5 volume .24
     $ showGroup([("noam","fatigue"),("elias","fatigue"),("tomas","raison"),("nyra","raison"),("ryn","agace")], instant=True)
     "Elias a calé une feuille dans le cadre du terminal. Une ligne à la main : « Ne pas confondre l'heure annoncée avec l'ouverture de la porte. » En dessous il y a un dessin qui pourrait être un chien. Je ne lui demande pas."
     elias fatigue "Ça fait dix minutes que je fais des colonnes et il m'en manque encore une. Si y a des caisses de dimensions différentes, vous allez me dire que c'est ma faute."
@@ -20,8 +21,11 @@ label devoures_j28:
     pause .7
     nyra raison "Personne ne passe encore. Attendez l'ouverture complète."
     "Je cherche où je dois aller. Ça fait tellement de fois que j'attends devant un endroit vide que je ne suis même pas sûr d'avoir compris qu'il y a vraiment quelque chose de l'autre côté."
+    play sound "audio/sfx_metal_open.mp3" volume .31
     $ punch_in()
     "La première caisse apparaît. Ryn avance un pied, puis le retire. Elias me tend son crayon et passe les mains sous la poignée, avec Tomas."
+    call reactions([("ryn","surpris"), ("elias","inquiet"), ("nyra","inquiet")]) from _call_devoures_28_caisses
+    play sound "audio/sfx_metal_clank.mp3" volume .16
     tomas reflexion "Pose-la. Par terre, ça va. Doucement. Non, de ce côté-là. L'étiquette est dessous."
     elias fatigue "Six caisses. Attends. Ouais, six. Je vois la dernière. Quatre besoins immédiats, ici. Deux avec une étiquette de stockage."
     ryn agace "C'est pas des besoins, c'est de la nourriture. Tu peux dire nourriture. T'as le droit maintenant."
@@ -35,6 +39,9 @@ label devoures_j28:
             tomas reflexion "Oui. Merci. Tu peux prendre le coin du bas, si tu veux. C'est moins lourd à deux."
     nyra raison "Trente-trois portions scellées dans les quatre premières. Trois services de onze. Les deux autres caisses restent scellées jusqu'au prochain inventaire, je ne peux pas vous dire combien il y en a dedans."
     tomas inquiet "Quand on ouvre, mangez doucement. J'ai avalé deux bouchées de pain avant-hier et j'ai passé le reste de la soirée à serrer les dents. Gardez une partie de votre portion si ça ne passe pas."
+    elias ecoute "Garde ton doigt dessus. Là, sur les trente-trois. J'ai peur de recommencer à compter juste parce qu'il y a rien qui m'empêche de le faire."
+    tomas inquiet "Je le garde. Tu veux lire à côté ou tu préfères regarder autre chose ?"
+    elias fatigue "Regarde ailleurs, toi, deux secondes. On verra si ça se remet à bouger quand on a le dos tourné."
     ryn inquiet "Je pensais que j'allais pouvoir tout manger dès que je le verrais. Là, j'arrive même pas à décider ce que je prends en premier."
     $ close_up("ryn")
     ryn triste "Iris aurait voulu du sucré."
@@ -66,10 +73,14 @@ label devoures_j28:
     else:
         sael raison "On m'a demandé de choisir une file. J'ai pris la plus courte. Il n'y en aura peut-être plus demain."
         lysa blase "C'est fou. Onze personnes et l'occasion de faire deux queues."
+    stop music fadeout .65
     $ close_up("elen")
     elen inquiet "Je vais manger quand elles seront parties. C'est pas à elles que je dois demander, hein ? C'est juste… Je suis pas très bien quand les gens me regardent ouvrir un truc."
     noam fatigue "Personne ne te demande de le faire ici."
     elen fatigue "D'accord. Je vais le faire ailleurs, alors. Je pense que je peux."
+    pause .7
+    lysa fatigue "Si la porte de ta chambre se ferme pas, tu la laisses comme ça. J'ai plus envie de savoir à qui appartient chaque porte."
+    elen triste "Elle se ferme. Mais… merci."
     "Elle emporte le bol bleu. Sael ouvre la bouche, puis renonce. Je pensais qu'elle allait le lui réclamer malgré tout."
     $ hideGroup()
     scene bg_repos at adaptive_fullscreen with dissolve

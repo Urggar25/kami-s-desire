@@ -81,6 +81,9 @@ label devoures_j24:
     $ showGroup([("mara","fatigue"),("elias","fatigue"),("elen","triste"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
     call reactions([("ryn","colere"),("tomas","fatigue"),("elen","triste")]) from _call_devoures_24_reactions
     ryn colere "Putain. J'ai même pas envie de demander."
+    "Ryn est debout. Il ne part pas. Le bord du pupitre lui laisse une marque rouge sur la paume et il desserre les doigts un par un."
+    $ close_up("tomas")
+    pause 0.55
     tomas fatigue "Je vais pas t'attendre dans le couloir pour te dire que c'était moi. C'était moi. Je suis d'accord avec la moitié de ce que vous avez dit, et je vais encore y penser en me couchant. Je voulais que vous l'appreniez de moi si vous deviez l'apprendre."
     if devoures_j24_vote_for:
         noam fatigue "J'ai voté pour. Je pense encore que c'était la bonne chose à faire. Mais j'ai pas l'intention de te demander la permission d'être en désaccord avec toi."
@@ -88,10 +91,14 @@ label devoures_j24:
     else:
         noam hesitation "Je voulais entendre autre chose de Kami aussi. On lui pose une question sur les gens, elle nous répond sur l'heure à laquelle on va recevoir des cartons."
         tomas fatigue "Ouais. On n'a pas tous voté pareil et elle a réussi à ne répondre à aucun de nous."
+    ryn fatigue "J'allais passer te voir après le vote. T'avais laissé ton chargeur au repos."
+    tomas inquiet "Tu veux que je te laisse tranquille ?"
+    ryn agace "Je veux pas que tu changes d'avis maintenant que ça sert plus à rien. Le chargeur est à gauche du baby-foot."
+    "Tomas regarde sa tablette. Elle est à plat. Il appuie quand même sur le bouton."
     "Elen reste le temps de remettre sa chaise en place. Elle regarde celle d'Iris, puis ressort sans rien toucher."
     $ hideGroup()
     $ current_period = "Soir"
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     play music audio.music_suspicion fadein 0.8 volume 0.48
     $ showGroup([("nyra","raison"),("julian","neutre"),("elias","fatigue"),("mara","fatigue"),("noam","reflexion")], instant=True)
     nyra raison "Il n'y a rien à distribuer ce soir. J'ai besoin de deux personnes pour préparer une liste de ce qu'on viendra chercher au sas le 28. Une personne lit les quantités. L'autre les écrit. Aucun changement de chiffre sans que les deux le voient."

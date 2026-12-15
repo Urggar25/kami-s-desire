@@ -6,6 +6,7 @@ default devoures_choice = "refuser"
 default devoures_policy = "collectif"
 
 label devoures_day_end(day):
+    stop devoures_ambience fadeout .25
     $ roadmap_complete("day_devoures_%d" % day)
     $ hideGroup()
     $ current_period = "Nuit"
@@ -20,6 +21,7 @@ label devoures_dlc_entry:
     jump expression "devoures_j23"
 
 label devoures_finish(ending_id):
+    stop devoures_ambience fadeout .25
     $ roadmap_complete("day_devoures_%d" % int(current_day))
     $ hideGroup()
     stop music fadeout 2.0

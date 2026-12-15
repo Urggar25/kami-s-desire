@@ -21,9 +21,15 @@ label devoures_j25:
     "Elle va pour passer. Ryn la retient par le coude, puis se retire comme s'il s'était brûlé."
     ryn inquiet "Je voulais juste dire que t'as laissé ta tablette par terre. Regarde."
     lysa neutre "Merci. Tu peux dire ça autrement, la prochaine fois. Tu peux commencer par « ta tablette »."
+    play sound "audio/sfx_knock.mp3"
+    "Au bout du couloir, quelqu'un vient de frapper à une porte. Elias fait un pas pour se mettre devant la sienne. Ça n'a rien à voir avec lui. La porte plus loin s'ouvre, on entend quelqu'un dire bonjour, et Elias ne bouge toujours pas."
+    $ close_up("elias")
+    elias fatigue "Je sais que c'est pas chez moi. Je suis juste très bien où je suis."
+    lysa neutre "Bon. Reste là. J'ai besoin de relacer ma chaussure de toute façon."
+    "Elle n'a pas de lacets. Je me baisse quand même pour refaire les miens."
     $ hideGroup()
     $ current_period = "Après-midi"
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     play music audio.music_suspicion fadein 0.7 volume 0.55
     $ showGroup([("julian","determine"),("mara","agace"),("kael","fatigue"),("nyra","raison"),("noam","fatigue")], instant=True)
     if devoures_j24_record:
@@ -46,6 +52,11 @@ label devoures_j25:
     call cutin("mara") from _call_devoures_25_cutin_mara
     mara colere "Tu veux vraiment que je passe mon prochain tour à demander à chacun si on peut lui faire confiance pour boire la bonne quantité d'eau ? Ça a commencé par un truc qui était censé nous aider à savoir qui était fatigué. Là, je te dis que je suis fatiguée, et tu viens de regarder ton papier."
     "Julian tourne le feuillet face contre table. Il ne me semble pas fâché ; il a surtout l'air surpris qu'on le regarde encore une fois le papier retourné."
+    play sound "audio/sfx_paper.mp3"
+    "Mara tire la feuille vers elle. Julian appuie le plat de la main dessus. Aucun des deux ne tire une seconde fois. On voit seulement le papier se déformer entre eux."
+    pause 0.65
+    nyra colere "Mara. Lâche. Julian, toi aussi. Je suis juste là, vous n'avez pas besoin de vous battre avec une feuille entre les mains."
+    "Julian la relâche le premier. Mara en garde un petit bout sous l'ongle et le frotte jusqu'à ce qu'il tombe. Je repense à la façon dont je regardais les mains des autres au début des repas, pour savoir s'il restait quelque chose à emporter."
     nyra raison "La même liste ne sert pas à soigner les gens et à vérifier ce qu'ils déclarent. Tu peux demander à quelqu'un s'il a besoin d'aide. Tu ne peux pas le noter pour t'en servir contre lui ensuite."
     julian inquiet "J'aurais dû aller voir Elias sans ça. D'accord. Je sais à peu près le dire. Je ne sais pas comment aller le voir maintenant."
     kael fatigue "Attends qu'il ait envie de te parler. Essaie déjà de lui foutre la paix le temps qu'il se rende compte que t'es capable de le faire."

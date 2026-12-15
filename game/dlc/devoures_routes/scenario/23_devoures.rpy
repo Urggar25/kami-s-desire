@@ -44,7 +44,7 @@ label devoures_j23:
             noam hesitation "Non, je veux dire... ouais. Fais comme tu le sens."
     $ hideGroup()
     $ current_period = "Après-midi"
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     $ showGroup([("sael","fatigue"),("elias","inquiet"),("nyra","raison"),("noam","fatigue"),("ryn","agace"),("lysa","neutre"),("elen","triste")], instant=True)
     "Elen tient un tablier plié sur ses genoux. Je pensais qu'elle resterait dans sa chambre. Elle s'est assise à l'angle de la table, là où mon pied accroche toujours une traverse quand je passe."
     nyra raison "Je veux qu'on parle ici plutôt que dans le couloir. On entend tout dans les chambres de toute façon, et la moitié des gens qui parlent dans le couloir pensent que l'autre moitié est en train d'écouter à la porte."
@@ -65,6 +65,15 @@ label devoures_j23:
         noam inquiet "Comment ça ?"
         elen triste "Comme si je t'avais demandé de m'aider à porter quelque chose. Tu pouvais partir, Noam. Je voulais que tu partes, après."
     call reactions([("elias","choc"),("sael","inquiet"),("ryn","fatigue")]) from _call_devoures_j23_reactions
+    stop music fadeout 0.4
+    play sound "audio/sfx_drop.mp3"
+    "Le verre de Sael tombe sur la table. Il ne casse pas. Elen se lève aussitôt et cherche autour d'elle de quoi essuyer."
+    elen inquiet "J'ai le tablier. Attends, je vais..."
+    ryn colere "Laisse-le, ton putain de tablier."
+    $ close_up("elen")
+    elen triste "Je peux essuyer la table. Je te demande pas de me laisser faire autre chose."
+    pause 0.65
+    "Sael reprend son verre et l'essuie contre son pantalon. Elen attend que quelqu'un lui dise de se rasseoir. Ça m'énerve de voir ça et je mets une seconde à comprendre que je suis aussi en train d'attendre."
     "Elias recule sa chaise. Elle accroche le rebord d'une dalle et il doit s'y reprendre à deux fois pour se mettre debout."
     elias inquiet "Pardon. C'est pas... C'est pas une façon de vous répondre. Je veux m'asseoir de l'autre côté parce que j'ai la lumière dans les yeux, et si je dis que je veux sortir, vous allez me suivre."
     nyra raison "Personne ne te suit. Ne prends pas la chaise, il y en a une de l'autre côté."
@@ -80,6 +89,16 @@ label devoures_j23:
     sael fatigue "Je fais des mots croisés sur ma tablette. Je mets très longtemps parce que j'essaie toutes les mauvaises réponses avant d'accepter que je connais pas la bonne."
     elen fatigue "Je peux regarder ?"
     sael neutre "Oui. Évidemment."
+    if devoures_choice == "denoncer":
+        ryn fatigue "Je vais pas entrer chez toi. Ça t'intéresse peut-être pas de le savoir, mais je vais pas le faire."
+        elen fatigue "D'accord. Merci. J'ai pas envie de te remercier, je sais pas pourquoi j'ai dit merci."
+    elif devoures_choice == "proteger":
+        sael raison "Noam. Si Elen veut que je vienne, je viens. Si elle veut te parler, laisse-la te le demander. T'as pas besoin de décider de ça pour elle aussi."
+        noam culpabilite "D'accord. J'allais te dire que j'avais compris mais je crois que j'allais justement lui demander si elle avait besoin de moi."
+    else:
+        lysa fatigue "Je vais pas rester pour surveiller ton bol, Noam. Je vais juste rentrer. Si t'essaies de venir me raconter une deuxième fois pourquoi tu l'as fait, je te ferme la porte."
+        noam triste "Je te demandais pas de l'écouter une deuxième fois."
+        lysa raison "Pas encore."
     "Ryn passe dans le couloir. Il ne dit pas au revoir mais revient prendre le verre d'Elias pour le rapporter à sa nouvelle place."
     $ hideGroup()
     $ current_period = "Soir"

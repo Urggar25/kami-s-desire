@@ -7,7 +7,7 @@ label devoures_j26:
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Je retrouve un petit morceau de papier coincé dans la doublure du sac. C'est une partie de l'emballage avec le mot « salé » écrit dessus. Je le retourne pour vérifier si c'est tout ce qu'il dit. C'est tout. J'avais gardé le sac sur le bureau parce que je pensais trouver une raison à sa présence."
     "Je voudrais le jeter. Je le replie et je le range sous les chaussettes d'Iris. Je sais que je vais le ressortir pour vérifier un détail qui a rien à voir."
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     play music audio.music_suspicion fadein 0.8 volume 0.58
     $ showGroup([("ryn","inquiet"),("elias","fatigue"),("lysa","blase"),("noam","fatigue"),("tomas","raison")], instant=True)
     "Il y a deux chaises contre le réfrigérateur. Ryn en a mis une de côté pour qu'Elias puisse s'asseoir sans prendre celle de la garde. Le cadenas, lui, n'a pas bougé."
@@ -17,7 +17,16 @@ label devoures_j26:
     noam reflexion "Pourquoi ?"
     ryn inquiet "Parce qu'on m'a demandé où elle était. J'ai dit que t'étais censé l'avoir, et le gars m'a répondu « censé ». Il avait raison, j'en sais rien. Moi, ce matin, j'ai envie de vérifier un truc et d'avoir une réponse."
     noam fatigue "Elle est dans ma poche. C'est bien moi qui l'ai. Regarde."
-    "Je la pose dans ma paume et Ryn la regarde sans tendre la main. Le temps que je la remette dans ma poche, je vois deux autres regards suivre le mouvement."
+    stop music fadeout 0.4
+    play sound "audio/sfx_metal_clank.mp3"
+    "Je rate le bord de ma poche. La clé tombe et glisse sous la chaise. Ryn se baisse avant moi ; le pied de Tomas a déjà poussé la chaise vers l'arrière."
+    pause 0.65
+    $ close_up("ryn")
+    ryn colere "Quoi ? Je la ramasse ! Qu'est-ce que tu crois que je vais en faire ?"
+    tomas inquiet "J'ai bougé la chaise. C'est tout. Elle était sur ton pied."
+    "Elle ne l'était pas. Je vois Tomas le comprendre en même temps que moi. Ryn se redresse et ouvre la main. Je reprends la clé."
+    play music audio.music_suspicion fadein 1.0 volume 0.44
+    "Je la remets dans ma poche. Deux autres personnes suivent le mouvement des yeux."
     tomas raison "On essaie de résoudre la mauvaise question. Il y a un cadenas parce qu'on voulait empêcher une perte. Il ne décide pas à la place du groupe. On peut en faire ce qu'on veut quand les cartons arrivent."
     ryn colere "C'est ça, le truc. J'ai entendu que deux personnes voulaient attendre au sas et pas nous laisser rentrer. Tu crois qu'il faut combien de temps pour décider qu'ils nous doivent rien quand ils sont derrière une porte avec toute la livraison ?"
     elias fatigue "J'allais proposer un tour dans le couloir juste à côté pour qu'on n'ait pas à faire le même trajet jusqu'au dortoir quand quelqu'un a besoin d'eau. On m'a demandé si c'était pour créer ma propre garde."
@@ -55,6 +64,9 @@ label devoures_j26:
     "Sael pose les mains sur ses genoux pour se lever. Elle reste finalement assise."
     sael raison "Le premier jour où j'ai dû demander qu'on donne quelque chose à manger à des gens de Limen, j'étais censée venir avec un nombre et aucun nom. J'ai fait ça. Quand je suis retournée vérifier, il y en avait un de moins à table et je ne savais pas lequel. Je veux bien qu'on réfléchisse avant de refaire ça."
     elen triste "Est-ce que je pourrai en prendre, quand ça arrivera ? Je peux attendre après les autres. Je vais pas vous demander de venir me chercher."
+    stop music fadeout 0.55
+    $ close_up("elen")
+    pause 0.75
     "Personne ne se précipite pour répondre. Un instant, j'attends que Nyra donne son avis. Je réalise qu'Elen m'a posé la question à moi."
     jump devoures_j26_policy
 
@@ -70,6 +82,7 @@ label devoures_j26_policy:
             noam fatigue "Ouais. Si tu fais pas semblant d'être en désaccord juste pour m'empêcher de finir."
             mara fatigue "J'ai pas la force de faire semblant."
             "Quand Elen demande s'il faut qu'elle signe quelque chose, j'ai du mal à lui expliquer qu'il ne faut rien signer."
+            "Je pose la clé sur la table. Je ne la donne à personne ; je la laisse là le temps que Nyra me demande comment on s'y prendra pour faire entrer quelqu'un qu'on a oublié. Quand je la reprends, Elen n'a toujours pas bougé son verre."
         "Donner à la garde le pouvoir de contrôler les accès et d'exclure.":
             $ devoures_policy = "autorite"
             noam determine "Tu pourras en prendre. Mais une seule file, un contrôle, et ceux qui décident de passer outre attendent dehors. On note les noms. S'il faut refuser l'accès, je le ferai moi."
@@ -77,6 +90,9 @@ label devoures_j26_policy:
             noam raison "Jusqu'à ce que le reste soit fait. Après je verrai. Je veux pas me retrouver à courir dans le couloir pendant que trois personnes essaient de reprendre un carton."
             nyra inquiet "Tu dis « je verrai ». Dis-le devant Elen, pas à côté d'elle."
             "Je répète exactement la phrase. Je la regarde quand je la dis, et je remarque que la seule chose qui a changé, c'est que j'ai parlé moins fort."
+            "Julian pousse de la pointe du pied une chaise vers la porte. Elle accroche le tapis. Elen attend qu'il recommence et s'aperçoit qu'il a réussi : elle devra demander à quelqu'un de la déplacer pour sortir."
+            elen fatigue "Enlève-la. Maintenant. Je t'en prie."
+            "Julian baisse les yeux, puis la range contre le mur. Je n'aurais pas eu besoin qu'elle le demande si c'était arrivé hier."
         "Quitter leur garde et organiser l'entraide dans le dortoir.":
             $ devoures_policy = "rupture"
             noam fatigue "Je ne ferai pas la garde devant la porte. Je resterai dans le dortoir avec qui veut. Je peux t'apporter ta part si on en reçoit. Sinon, je viendrai te le dire et je resterai un moment, si tu préfères."

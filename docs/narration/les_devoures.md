@@ -36,3 +36,10 @@ Le dernier scrutin du J30 (effacement de mémoire au lieu de l'élimination) res
 Les décors et sons existants sont réutilisés ; le niveau de nourriture visible suit progressivement le stock. Réveil et discussions quotidiennes persistent malgré la crise. La musique se raréfie autour du décès d'Iris et de la révélation ; les sons de porte, de métal et les silences gardent leur place. Les groupes entrent en plan instantanément et la caméra native retrouve le locuteur. Le mini-jeu facultatif de contrôle des repères au J17 et l'ordre libre de fouille au J21 n'empêchent jamais la progression.
 
 Les fins ne révèlent pas les Éidons ni ne résolvent le mystère à leur place. Les choix portent sur les décisions humaines, pas sur la lutte contre un monstre.
+
+### Passe de réalisation
+
+- Deux décors exclusifs à la pénurie (stockage et cafétéria verrouillée), trois illustrations non graphiques (frigo, repas, lit vide) et déblocage de galerie au moment de la découverte.
+- J21 : terminal local interactif, deux registres à consulter ; la première piste détermine la réaction de Noam sans modifier les faits.
+- Réemploi des ambiances de ventilation et de métal, avec canal dédié et arrêt à la fin de chaque journée et de chaque fin. Le bruit nocturne du J20 ne montre ni livraison ni responsable.
+- Les plans de groupe restent instantanés ; la mise en scène utilise les mouvements de caméra existants. Les décors de L'Origine ne sont pas modifiés.

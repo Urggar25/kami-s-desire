@@ -17,6 +17,7 @@ label devoures_j29:
     kael reflexion "J'ai rien contre lui. Dès que je lui pose une question, par contre, il parle comme si j'étais les trois premiers rangs."
     julian agace "Les trois premiers rangs auraient pris le sac avant la fin de ma phrase. Tiens, je te laisse le bout de ficelle, avec. Je sais pas à quoi ça sert."
     $ hideGroup()
+    stop music fadeout .65
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("noam","fatigue"),("nyra","raison"),("elias","fatigue"),("mara","neutre"),("tomas","reflexion"),("kael","neutre"),("julian","agace")], instant=True)
     "Nyra a essayé les sorties du compte rendu sur le terminal. On peut enregistrer un texte dans sa tablette et le montrer à qui on veut après l'atterrissage. On ne peut pas faire sortir les vidéos du Conclave avec. Elias lui montre le bouton grisé pour la troisième fois."
@@ -38,8 +39,10 @@ label devoures_j29:
     else:
         noam fatigue "Je vais l'écrire moi-même, pour le repas. J'ai pas envie que tu prennes ma phrase et que tu la rendes moins moche pour me faire plaisir."
         tomas reflexion "Je ne vais pas la corriger. Il faudra quand même que tu la signes, si tu veux qu'elle soit dans le dossier sous ton nom."
+    play sound "audio/sfx_paper.mp3" volume .18
     $ close_up("noam")
     noam fatigue "Mets juste qu'Iris est morte ici. Pas au milieu d'un paragraphe sur les pertes du Conclave. Pas avec « il s'est passé des choses ». J'en ai assez entendu, des choses."
+    pause .75
     "On attend un peu. Elias fait rouler son crayon, le rattrape, puis le pose au bord de la table sans le lâcher."
     if devoures_policy == "collectif":
         tomas reflexion "Chaque personne écrit ce qu'elle a vu, puis on joint les oppositions au même document. Pas d'accord final obligatoire. Il peut aussi n'y avoir rien sous certains noms."
@@ -67,6 +70,7 @@ label devoures_j29:
     noam inquiet "Vous rangez les affaires d'Iris ?"
     elen triste "J'ai retrouvé un truc dans la salle de repos. Le petit élastique qu'elle mettait au bout de ses notes. C'est bête, il y a plein d'élastiques ici, mais je sais que celui-là vient d'elle."
     sael raison "On va le laisser avec le reste si personne n'a d'objection."
+    $ close_up("elen")
     "Elen soulève le couvercle. Elle s'arrête. Elle le repose sans déposer l'élastique."
     elen triste "J'ai un peu peur qu'on dise que je l'ai volé aussi."
     if devoures_choice == "denoncer":
@@ -76,6 +80,7 @@ label devoures_j29:
     else:
         noam culpabilite "Tu sais que je vais pas te demander de t'expliquer encore devant moi."
     sael raison "On met l'élastique dans la boîte si tu le souhaites, Elen. Ce n'est pas un interrogatoire."
+    pause .55
     "Elle souffle un coup et s'accroupit pour le faire tomber dedans. Sael pose la boîte à côté de ses pieds, attend qu'elle se relève, puis la reprend."
     elen fatigue "Vous savez quoi ? J'aimerais bien qu'on me demande autre chose quand on va rentrer."
     noam hesitation "Quoi, par exemple ?"

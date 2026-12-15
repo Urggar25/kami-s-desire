@@ -529,3 +529,8 @@ Les API `adaptive_fullscreen` et `cover_screen` utilisent de nouveau les transfo
 | Distribution indépendante du DLC 2 | Detection par le label propre au pack ; J23–30 classifiés séparément de L’Origine et de la base. | `game/dlc/catalog.rpy`, `game/dlc/devoures_routes/pack.rpy` | `if kd_dlc_unlocked("devoures_routes"):` |
 | Conclusion de la chronologie | Enregistre l'identifiant d'une fin et ouvre l'écran d'archives existant. | `game/scenario/devoures_common.rpy`, `game/ui/ending_registry.rpy`, `game/dlc/devoures_routes/endings.rpy` | `call devoures_finish("devoures_free")` |
 | Contrôle des repères du cadenas J17 | Mini-jeu facultatif de trois comparaisons de pictogrammes, reprise sans pénalité et sortie accessible vers la suite narrative. | `game/minijeu/devoures_lock.rpy` | `call devoures_lock_calibration` |
+
+### Réalisation — Les Dévorés
+
+- `game/scenario/devoures_direction.rpy` : décors exclusifs, CG078–080, canal d'ambiance et terminal de ravitaillement.
+- J21 : consultation obligatoire du calendrier et des réceptions avant d'enregistrer l'anomalie ; ordre choisi librement.

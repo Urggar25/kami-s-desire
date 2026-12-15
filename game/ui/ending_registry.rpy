@@ -146,7 +146,7 @@ init -30 python:
 
     kd_ending_register("free_asphyxia", 1, 1, ("L'air vient à manquer", "Running Out of Air", "空气逐渐耗尽", "O ar começa a faltar"), "ending_day1_asphyxia", "cg007", "j1_door")
     kd_ending_register("free_grille", 2, 20, ("Derrière la grille", "Behind the Grille", "格栅之后", "Atrás da grade"), "ending_doppelganger_revelation", "bg_cg053", "j20_knife")
-    kd_ending_register("devoures_free", 3, 22, ("Une place vide", "An Empty Seat", "空着的座位", "Um lugar vazio"), "ending_devoures_free", "bg_cafeteria", "devoures_j22")
+    kd_ending_register("devoures_free", 3, 22, ("Une place vide", "An Empty Seat", "空着的座位", "Um lugar vazio"), "ending_devoures_free", "bg_cg080", "devoures_j22")
 
     def kd_ending_font(display=False):
         if preferences.language == "chinese":

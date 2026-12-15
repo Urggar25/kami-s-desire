@@ -71,10 +71,21 @@ label devoures_j30:
     stop music fadeout 1.0
     "Je prends ma tablette. Il y a encore sur l'écran d'accueil la discussion avec Iris du quinze. Je cherche Elen. Je la retrouve dans le couloir, penchée sur un sac ouvert. Elle cherche son chargeur."
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
-    $ showGroup([("noam","fatigue"),("elen","neutre")], instant=True)
+    $ showGroup([("noam","fatigue"),("elen","inquiet")], instant=True)
     elen reflexion "Tu peux regarder devant toi ? Je crois que je l'ai laissé par terre tout à l'heure. J'en ai emprunté un à Iris et maintenant je voulais le remettre avec ses affaires, mais je sais pas si c'est bien celui-là. Je sais même pas pourquoi je fais ça."
     noam fatigue "Il est là. Il est dans ma poche depuis hier. Je l'avais pris parce que j'avais plus de batterie."
     elen fatigue "Tu peux le garder. Enfin, non, c'est pas à moi de dire que tu peux. Je suis fatiguée. Désolée, je te dis des trucs et au bout de trois secondes ils ont changé."
+    if devoures_choice == "denoncer":
+        elen inquiet "Quand on va arriver, laisse-moi répondre la première si quelqu'un me parle. Même si je mets du temps. L'autre jour, quand t'as parlé, je me rappelle surtout que je savais plus où mettre mes mains."
+        noam fatigue "D'accord. Je reste à côté ?"
+        elen hesitation "Si je te le demande, oui."
+    elif devoures_choice == "proteger":
+        elen triste "Si je te demande de pas regarder mon sac, tu le regardes pas. Mais si quelqu'un demande ce que j'ai fait, je veux répondre, Noam. Tu dis pas oui à ma place pendant que je cherche mes mots."
+        noam fatigue "J'allais pas… Si, peut-être. Je ferai attention."
+    else:
+        elen triste "Je te demanderai pas d'en reparler aujourd'hui. Je veux juste que tu me laisses dire que je t'ai vu. T'as pas disparu après que t'as mangé."
+        noam fatigue "Non. Je suis encore là."
+    pause .65
     "Je pose le chargeur dans la poche extérieure de son sac. Elle me regarde faire, puis garde la main sur la fermeture sans la tirer."
     if devoures_policy == "collectif":
         jump devoures_final_collectif
@@ -89,6 +100,7 @@ label devoures_final_collectif:
     $ kd_ending_checkpoint("replay_devoures_collectif")
     scene bg_sas at adaptive_fullscreen with dissolve
     $ showGroup([("noam","fatigue"),("nyra","raison"),("tomas","raison"),("elen","neutre"),("mara","neutre")], instant=True)
+    play sound "audio/sfx_paper.mp3" volume .22
     "Tomas a posé le registre ouvert sur une caisse vide. Il y a quelque chose d'écrit sous le témoignage de Mara. Je lis « Pas d'accord » et un nom. Mara remarque que je regarde."
     mara raison "Je suis pas d'accord avec Tomas, pas avec moi. Le texte passait de « on ne sait pas » à « on peut exclure », et j'ai pas vu à quel moment on avait appris quelque chose entre les deux."
     tomas reflexion "Tu as raison sur ça. J'avais voulu faire tenir l'arrivée de mercredi sur une seule page. On peut en prendre une autre."
@@ -134,18 +146,19 @@ label devoures_final_autorite:
     julian agace "Moi, je veux juste savoir pourquoi mon sac est devenu un cas particulier. J'ai deux cahiers. Il y a quatre jours, ça vous aurait fait plaisir que quelqu'un ait encore le courage d'écrire."
     nyra raison "Tu peux prendre tes cahiers. C'est l'attestation de restitution qu'on attend, pas ton sac. Recule un peu, laisse Tomas la place de finir."
     tomas reflexion "La caisse des effets d'Iris est dedans. Il faut choisir qui certifie la liste après l'atterrissage."
-    elen reflexion "Est-ce que je peux récupérer le chargeur, avant ? Je peux écrire que je l'ai pris. Ou dire pourquoi. Je sais pas comment il faut faire."
+    elen reflexion "Est-ce que je peux garder le chargeur qu'il y a dans mon sac ? Je peux écrire que je l'ai pris. Ou dire pourquoi. Je sais pas comment il faut faire."
     "Je m'entends lui répondre de patienter. C'est sorti sans aucune difficulté, comme si elle était arrivée en retard à un guichet où je travaillais depuis des années."
     $ close_up("noam")
     noam fatigue "Mets mon nom. Pour la liste, et pour le reste aussi. Les chambres, les portions, les gens qu'on a obligé à venir s'expliquer. Je ne vais pas rentrer et laisser Nyra se débrouiller avec ça."
     nyra raison "Je ne te demande pas de me remplacer. Si tu signes, tu signes que c'étaient des décisions communes. Tu ne t'en serviras pas pour prétendre que tu as tout vu."
     noam fatigue "Je sais. Sauf que s'ils nous demandent qui doit continuer à vérifier les déclarations, c'est moi qu'il faut qu'ils rappellent. Sinon ils vont les perdre avant d'avoir fini de lire."
-    julian reflexion "Et si quelqu'un voudrait ne plus apparaître du tout dans ton cahier ?"
+    julian reflexion "Et si quelqu'un voulait ne plus apparaître du tout dans ton cahier ?"
     noam fatigue "Il peut demander une correction."
     "Silence. Je pourrais encore dire que je plaisantais. Je regarde Julian, qui sait très bien que je ne plaisantais pas."
     tomas reflexion "Il n'y a pas de champ pour effacer une ligne, Noam. Tu veux que j'en ajoute un ?"
     "Je regarde la caisse. Puis je demande à Tomas de ne pas toucher au modèle avant qu'on soit rentrés."
-    "Je vois qu'Elen ouvre la bouche. Elle ne demande plus son chargeur."
+    call reactions([("elen","inquiet"), ("julian","agace"), ("tomas","inquiet")]) from _call_devoures_30_registre_react
+    "Elen ouvre la bouche. Elle n'insiste pas pour le chargeur."
     elen triste "Je peux m'asseoir à côté de Sael ?"
     noam raison "Attends, je vais t'indiquer ta place."
     elen inquiet "Mais elle est là, Sael. Je la vois."
@@ -191,6 +204,7 @@ label devoures_final_rupture:
     nyra reflexion "Et si deux districts publient deux versions qui s'annulent ?"
     noam fatigue "Quelqu'un nous demandera peut-être de leur parler. Cette fois, on pourra leur répondre sans tenir la porte du stock."
     pause .7
+    play sound "audio/sfx_paper.mp3" volume .15
     "Sael repousse la feuille vers Nyra. Elle ne s'arrache pas, elle ne disparaît pas. Ça reste un texte qu'une personne a écrit et que d'autres n'ont pas signé."
     sael raison "Je vais appeler quelqu'un à Limen avant de savoir ce que tu as dit, Nyra. Je préfère te prévenir."
     nyra raison "D'accord. Évite de dire que j'ai essayé de t'en empêcher si je ne l'ai pas fait."

@@ -4,14 +4,13 @@ label devoures_j20:
     $ roadmap_set_current("day_devoures_20")
     $ current_period = "Matin"
     $ cafeteria_food_level = "empty"
-    scene bg_chambre at adaptive_fullscreen with dissolve
+    scene couloir_dortoir at adaptive_fullscreen, kd_sensory_focus(6.0,1.3) with dissolve
 
-    "J'ai mis mes chaussures aux mauvais pieds. Je m'en rends compte dans le couloir en essayant d'enfoncer le pied dans la gauche. J'ai la force de jurer, pas celle de retourner m'asseoir."
+    "J'ai mis mes chaussures aux mauvais pieds. Je m'en rends compte au milieu du couloir. J'ai la force de jurer, pas celle de retourner m'asseoir."
     "Je m'adosse au mur et je les échange. Une fois que j'ai fini, je reste là parce que la dalle est fraîche dans mon dos."
     "Demain matin. Je me le dis avant de me décoller du mur. Ça fait quelques heures que j'arrive à ne penser qu'à ça."
 
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
-    play music audio.music_friendship_02 fadein 1.5 volume .38 if_changed
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "fatigue"), ("elen", "neutre"), ("tomas", "fatigue"), ("mara", "neutre"), ("julian", "neutre"), ("sael", "fatigue")], instant=True)
     "Elen a trouvé un feutre assez gras pour écrire sur des bouts de carton. Il y en a déjà trois retournés sur la table."
     elen neutre "Tu peux écrire ce que t'aimerais manger demain. Même si c'est pas dans la livraison. Surtout si c'est pas dans la livraison, en fait, sinon on peut attendre demain et regarder ce qu'il y a."
@@ -24,7 +23,10 @@ label devoures_j20:
     julian neutre "Je veux une pomme. Une bien ferme, servie dans un plat assez grand pour que quelqu'un traverse toute la salle en la tenant des deux mains. Et j'aimerais qu'on arrête de parler le temps que je croque dedans."
     mara neutre "Tu vas faire venir trois personnes pour te regarder manger une pomme ?"
     julian neutre "Quatre. Il en faut une chargée d'empêcher Mara de dire qu'elle n'a jamais vu de pomme aussi ordinaire."
-    "Mara le regarde par-dessus le morceau de carton. Elle écrit quelque chose au dos."
+    $ wide_shot(t=.18)
+    "Mara se penche pour retourner son carton et rajoute deux mots. Julian essaie de le lire à l'envers. Elle le fait pivoter juste assez pour qu'il voie qu'elle a écrit « pomme ordinaire »."
+    play music audio.music_friendship_02 fadein 1.5 volume .36 if_changed
+    "Il veut lui prendre le feutre mais c'est Sael qui l'a déjà. Ils rient tous les deux, sans beaucoup de bruit."
     elen neutre "Moi, ce serait des fraises, mais ça va être compliqué de me regarder croquer dedans sans me demander d'en donner. Je peux donner la première. Pas la deuxième."
     menu:
         "Écrire « du pain frais ».":
@@ -39,7 +41,9 @@ label devoures_j20:
             noam raison "Tu m'en donnes un qui soit pas gras ? Je lui monte celui-là. Elle est capable de se réveiller juste pour nous expliquer comment on fait mal les œufs."
             tomas neutre "Elle aura raison, probablement. Moi je les fais trop cuire. Il suffit que quelqu'un m'adresse la parole et j'oublie qu'ils sont dans la poêle."
             elen neutre "Je lui en laisse un deuxième. Si elle veut écrire que nos idées sont nulles, il faut lui laisser de la place."
-    "Pour une fois, personne ne demande quand le frigo a été vérifié. Je passe la main sur le cadenas en récupérant mon carton. La clé est dans ma poche. Les autres la voient, mais personne ne tend la main."
+    "Je récupère le dernier carton au bord du frigo. Mon poignet frôle le cadenas."
+    play sound "audio/sfx_metal_clank.mp3" volume .17
+    "Tout le monde regarde. Je sors la clé pour leur montrer que c'est moi. Tomas est le premier à se remettre à écrire."
     elen fatigue "Vous pourriez tous laisser vos cartons ici ? Même si vous voulez pas que je les lise. J'aimerais bien qu'ils soient encore là demain."
     $ hideGroup()
     stop music fadeout 1.0
@@ -56,7 +60,7 @@ label devoures_j20:
     noam raison "Je prends. Mais si t'as besoin de moi cette nuit, envoie un point, même pas un mot. Je regarderai."
     iris fatigue "Je vais pas te réveiller parce que j'ai renversé un verre."
     noam inquiet "J'ai pas dit d'attendre que ça soit important. Envoie juste le point."
-    $ close_up("iris")
+    $ close_up("iris", z=1.62)
     iris fatigue "D'accord. Mais ouvre la porte sans cogner quand t'arrives. Hier tu l'as poussée tellement fort que j'ai essayé de me lever pour rien."
     "Elle ferme les yeux. Je mets le carton sur la chaise, à plat, sous le bord de la carafe."
     $ hideGroup()
@@ -87,7 +91,14 @@ label devoures_j20:
     $ current_period = "Nuit"
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Chez moi j'attache la clé au passant de mon pantalon, puis je pose le pantalon au bord du lit. Ça fait un tout petit bruit quand la clé touche le cadre."
-    "J'écris « clémentine » sur ma tablette. Je mets une alarme vingt minutes plus tôt que prévu. J'ai le doigt au-dessus de l'heure pour changer encore, et je décide de laisser comme ça."
+    "J'écris « clémentine » sur ma tablette. Je mets une alarme vingt minutes plus tôt que prévu."
+    play sound "audio/sfx_beep.mp3" volume .12
+    "J'ai le doigt au-dessus de l'heure pour changer encore, et je décide de laisser comme ça."
+    stop music fadeout .6
+    scene black with dissolve
+    pause .6
+    play sound "audio/sfx_metal_creak.mp3" volume .09
+    "Il y a un grincement quelque part. J’attends un peu, puis je laisse ma tablette allumée au cas où Iris m’écrirait."
     call devoures_day_end(20) from _call_devoures20_day_end
     jump devoures_j21
 

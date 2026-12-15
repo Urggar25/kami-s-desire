@@ -7,6 +7,7 @@ label devoures_j27:
     $ current_period = "Matin"
     scene bg_chambre at adaptive_fullscreen
     play music audio.music_mystery_01 fadein 1.0 volume .42
+    play sound "audio/sfx_paper.mp3" volume .19
     "Il y a un mot sous la porte. Je le retourne, parce que je crois que le texte est de l'autre côté. Non. « L'eau de droite a meilleur goût. » Pas de signature."
     "Je vais au lavabo. L'eau a le même goût des deux côtés."
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
@@ -30,6 +31,9 @@ label devoures_j27:
             mara reflexion "Et si les deux mentent ?"
             noam fatigue "Au moins il faudra écrire deux noms avant de les accuser."
             mara raison "Ouais. Bon, t'as pas tort."
+    "Mara veut plier son gobelet pour qu'il tienne dans sa poche. Il se fend. Ryn lui tend le sien sans lever les yeux."
+    mara surpris "Mais non, je voulais juste… Bon. Je te le rends en descendant."
+    ryn fatigue "T'oblige pas à le casser aussi pour qu'on soit quittes."
     $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -68,6 +72,8 @@ label devoures_j27:
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","reflexion"),("sael","raison"),("lysa","blase")], instant=True)
+    stop music fadeout .5
+    call reactions([("kael","reflexion"), ("sael","inquiet"), ("nyra","raison")]) from _call_devoures_27_droit_react
     kael reflexion "Et là, quand quelqu'un veut pas laisser Elen sortir de sa chambre, on lui dit quoi ? C'est une question, hein. Je cherche où ça s'arrête parce que ça m'intéresse."
     nyra raison "Les Commandements ne s'appliquent pas ici. Mais les règles qu'on adopte pour la station restent les nôtres. Je voudrais bien qu'on commence par répondre quand quelqu'un demande pourquoi on lui interdit quelque chose."
     julian fatigue "A-t-on vraiment besoin de discuter de nos propres portes au moment où nous allons nous prononcer sur celles des prisons de Nexus ? Je vote pour. Non, ne note pas ça, Tomas. Je voterai pour sur mon pupitre."
@@ -81,6 +87,7 @@ label devoures_j27:
         noam reflexion "Si on veut que quelqu'un se défende, il faudrait déjà qu'il sache de quoi on l'accuse. Ça nous aurait évité des heures le vingt et un."
         nyra raison "Oui. Et ça ne nous dispense pas d'entendre ce qu'il a à dire."
     $ hideGroup()
+    play music audio.music_politics fadein .7 volume .43
     $ vote_phase3_amendment_override = _("Toute personne privée de liberté doit être informée du motif de sa détention et disposer d’un moyen de la contester.")
     $ vote_phase3_time_left = 10
     $ vote_phase3_hover_side = None
@@ -116,6 +123,11 @@ label devoures_j27:
     lysa blase "T'es en avance. Pose ton gobelet ailleurs. Si tu le fais tomber sous la grille, je vais l'entendre rouler pendant deux heures."
     noam reflexion "T'en as un ?"
     lysa blase "J'en ai deux. Je sais même plus lequel est à moi. Tiens, prends celui avec un trait."
+    lysa fatigue "Tu sais ce qui m'énerve ? Si la livraison arrive vraiment, tout le monde va dire que c'était pas la peine de s'en faire autant."
+    noam fatigue "Toi, tu vas dire quoi ?"
+    lysa blase "Rien, j'aurai la bouche pleine. Deux minutes, après je réponds."
+    "Elle parle assez bas pour que je sois le seul à l'entendre. C'est la première fois depuis des jours que quelqu'un me parle de demain autrement qu'en me demandant de tenir jusqu'à demain."
+    play sound "audio/sfx_paper.mp3" volume .17
     "Je lui montre mon mot. Elle le lit, tourne la tête vers l'autre bout du couloir, puis me le rend."
     lysa blase "C'est Elen. Elle en a fait plus d'un. Elle a dû conclure qu'on se parlait mieux par écrit."
     noam reflexion "Y a de quoi lui répondre ?"

@@ -8,24 +8,54 @@ label devoures_j21:
     $ cafeteria_food_level = "empty"
     scene bg_sas at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "fatigue"), ("nyra", "raison"), ("ryn", "inquiet"), ("mara", "neutre"), ("tomas", "fatigue"), ("elen", "neutre")], instant=True)
-    "J'arrive avec l'alarme encore allumée dans ma poche. Elen a apporté de quoi écrire sur les caisses. Nyra est déjà de l'autre côté de la pièce et le chariot n'est pas là."
-    elen neutre "Il y a un endroit où ils mettent ce qui doit rester froid ? La dernière fois je suis venue après tout le monde, je sais pas comment ça arrive."
-    nyra raison "Ici. C'est ici qu'il devrait y avoir quelque chose. Noam, viens. Lis-moi ce que tu vois, je retourne toujours à la mauvaise ligne."
-    "Je vois d'abord l'heure, puis un petit trait entre le 2 et le 0 sur l'écran qui ne s'actualise pas correctement. Je me penche."
-    noam reflexion "Ravitaillement prévu, jour vingt et un. Révision du créneau validée au jour dix-huit. {k}Réception confirmée, jour vingt, vingt-deux heures quatorze{/k}."
-    elen inquiet "Vingt, c'était pas aujourd'hui. Attends, dis-moi quel jour on est, parce que j'ai pas changé le papier sur ma porte."
-    mara raison "On est bien le vingt et un. Montre la ligne à Elen, Nyra. Bouge un peu, qu'elle puisse la lire."
+    play sound "audio/sfx_beep.mp3" volume .24
+    "Mon alarme sonne dans ma poche. En la coupant, je rate la marche et j'attrape le bras de Mara. Elle me rattrape, sans rien dire."
+    "Elen a apporté son feutre pour écrire sur les caisses. Elle tend la main derrière Nyra vers l'endroit où on laisse d'habitude le chariot, puis elle la remet dans sa poche."
+    elen neutre "Les trucs froids, faut les attendre près de la porte ou ils sont avec le reste ? La dernière fois vous aviez déjà tout descendu quand je suis arrivée."
+    nyra raison "Tout passe ici. Attendez avant de remonter, je vérifie le créneau."
+    "Sur le terminal, la ligne en haut indique bien le jour vingt et un. En dessous il y en a une autre, plus petite, avec une flèche vers le bas."
+    play devoures_ambience "audio/sfx_clim.mp3" loop volume .10 fadein .5
+    call screen devoures_delivery_terminal
+    play sound "audio/sfx_beep.mp3" volume .14
+    if _return == "calendar":
+        "La ligne du vingt et un se grise. Une correction validée au jour dix-huit la renvoie à la veille. Je remonte, pour voir si c'est bien le même lot. Même numéro."
+        noam reflexion "Ils ont changé le créneau. C'était hier soir, Nyra. Il y a même l'heure."
+    else:
+        "J'ouvre les réceptions, persuadé de trouver un zéro. Le dernier lot s'affiche. En revenant sur le calendrier je vois que la modification avait été enregistrée le dix-huit."
+        noam inquiet "Le dernier lot... il est là. Pas dans la liste des choses qui doivent venir. Dans les réceptions."
+    $ close_up("noam", z=1.64)
+    "Je relis l'heure, sans la dire. Je la relis encore. Il fait froid, là où j'ai appuyé mon doigt."
+    noam reflexion "{k}Réception confirmée, jour vingt, vingt-deux heures quatorze.{/k}"
+    "J’ai entendu un bruit hier soir. Je ne sais même pas à quelle heure. Je ne saurais pas dire si ça venait du sas."
+    elen inquiet "Vingt, c'était pas aujourd'hui. Attends, dis-moi quel jour on est. J'ai pas changé le papier sur ma porte."
+    mara raison "On est bien le vingt et un. Bouge un peu, laisse-la lire."
     call reactions([("elen", "inquiet"), ("ryn", "colere"), ("tomas", "inquiet")]) from _call_devoures21_react_log
     "Elen tient son feutre par la pointe. Elle ne s'en rend compte qu'après avoir posé le doigt contre l'écran. Il reste une marque noire."
     tomas raison "Réception confirmée par qui ? Est-ce qu'il y a un nom, en descendant ? Une initiale, même celle de la personne chargée de l'amener jusqu'à nous."
     nyra raison "Il n'y a pas de champ pour ça. L'heure, le numéro du lot, et zéro colis en attente. Je vais demander le détail. Je peux pas te donner un nom que je ne vois pas."
     ryn colere "Le frigo. Noam, sors la clé. On sait jamais, un de nous a peut-être enfin fait quelque chose d'utile sans venir le raconter à tout le monde."
     $ hideGroup()
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_locked at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "inquiet"), ("nyra", "raison"), ("ryn", "colere"), ("mara", "inquiet"), ("tomas", "fatigue"), ("elen", "fatigue")], instant=True)
     "Le cadenas est intact. Je prends la clé du passant de mon pantalon ; Ryn me la tire des doigts par réflexe mais la lâche avant même de la tenir."
     ryn inquiet "Vas-y. C'est toi qui l'as fermée."
-    "J'ouvre. Des étagères vides, pas même une goutte sur la grille. Mara regarde derrière la porte comme si j'avais ouvert du mauvais côté."
+    play sound "audio/sfx_metal_clank.mp3" volume .29
+    "Le cadenas cogne contre le bac quand je le sors de la poignée. La clé me reste enfoncée dans la paume."
+    $ wide_shot(t=.12)
+    play sound "audio/sfx_metal_open.mp3" volume .33
+    $ hideGroup()
+    $ unlock_gallery_image("bg_cg078")
+    scene bg_cg078 at adaptive_fullscreen, kd_cg_frame(.50,.45,1.0,1.045,2.4)
+    pause .65
+    "La lumière s'allume avec un temps de retard. Je vois d'abord l'ombre de la grille, puis le fond du frigo. Les étagères sont vides."
+    pause .65
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
+    $ showGroup([("noam", "inquiet"), ("nyra", "raison"), ("ryn", "fatigue"), ("mara", "inquiet"), ("tomas", "fatigue"), ("elen", "fatigue")], instant=True)
+    "Elen lève le feutre jusqu'à la deuxième étagère. Elle ne trouve rien à toucher. Mara retient la porte, même après avoir vu le fond."
+    mara inquiet "Y a vraiment personne qui l'a ouvert avant nous ?"
+    noam inquiet "J'avais la clé."
+    ryn fatigue "Je sais. Laisse ouvert, Noam. Laisse-moi encore regarder."
+    stop devoures_ambience fadeout .4
     stop music fadeout .4
     play sound sfx_announce
     show screen kami_broadcast_ui
@@ -40,7 +70,7 @@ label devoures_j21:
     $ bc_hide()
     kami "Je ne procéderai pas à un second envoi. Je vous recommande de déterminer où se trouve le premier."
     hide screen kami_broadcast_ui
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     play music audio.music_suspicion fadein 1.0 volume .42 if_changed
     $ showGroup([("noam", "inquiet"), ("nyra", "raison"), ("ryn", "colere"), ("mara", "inquiet"), ("tomas", "fatigue"), ("elen", "fatigue")], instant=True)
     tomas fatigue "Au vingt-huit. Non, attendez. Il faut qu'on lui redemande quand elle a compris qu'on parlait pas que du frigo."
@@ -61,7 +91,14 @@ label devoures_j21_search:
     if len(devoures_j21_visited) == 4:
         jump devoures_j21_report
 
-    "On retourne devant les chambres qui restent. Nyra coche les portes visitées au fur et à mesure ; elle me laisse décider par où on reprend."
+    if not devoures_j21_visited:
+        "Nyra me tend le stylet. Sur la liste, la case pour chaque porte est trop petite pour écrire autre chose qu'une croix. Elle n'a pas prévu d'endroit pour les refus."
+    elif len(devoures_j21_visited) == 1:
+        "J'ai envie de noter que la première piste n'a rien donné, mais quelqu'un a déjà traversé le couloir pour demander ce qu'on a trouvé."
+    elif len(devoures_j21_visited) == 2:
+        "Je m'arrête devant deux portes sans regarder le nom. Il y a bien des gens de l'autre côté. Je les entends se pousser pour qu'on n'ait pas à frapper."
+    else:
+        "Il ne reste qu'un groupe sur la liste. En bas de l'écran l'heure a changé. Je pensais qu'il était encore tôt."
     menu:
         "Voir Elias et Kael." if "atelier" not in devoures_j21_visited:
             call devoures_j21_elias from _call_devoures21_elias
@@ -82,7 +119,14 @@ label devoures_j21_search:
 label devoures_j21_elias:
     $ showGroup([("noam", "inquiet"), ("nyra", "raison"), ("elias", "fatigue"), ("kael", "neutre")], instant=True)
     elias fatigue "Je pose ça ici. Mes affaires sont à moitié démontées parce que je tourne en rond et que j'ai besoin d'occuper mes doigts. Tu peux te mettre sur le seuil si tu veux, mais rentre pas pied nu."
-    "Il repousse un étui de lunettes et tire une vieille boîte de derrière ses affaires. Dès qu'il la pose, ça sent le café. Je pense à lui demander de me laisser la boîte avant même d'avoir regardé dedans."
+    menu:
+        "Regarder la pile de pièces.":
+            "De près, les deux gros morceaux qui dépassent sont juste les coques d'un même appareil. Elias les écarte pour me faire de la place et je vois un étui en dessous."
+            elias fatigue "Ne prends pas le petit ressort, c'est pas que j'en ai besoin, c'est que j'ai mis la matinée à le remettre dans le bon sens."
+        "Demander à Elias d'ouvrir l'étui lui-même.":
+            "Elias regarde l'étui, puis moi. Il pose ce qu'il tenait et nettoie ses doigts sur son pantalon avant d'y toucher."
+            elias fatigue "Je vais le faire. Il ouvre plus du côté où il y a le logo."
+    "Elias repousse l'étui et tire une vieille boîte de derrière ses affaires. Dès qu'il la pose, ça sent le café. J'ai envie de lui demander de me laisser la boîte avant même de savoir ce qu'il y a dedans."
     elias inquiet "C'est mon café. Y a que des grains et un peu de moulu dans le fond. Je l'avais mis de côté pour qu'il reste un truc qu'on n'ait pas passé toute la journée à diviser en douze. Je sais, c'est stupide, vu comme ça."
     nyra raison "Pourquoi tu l'as laissé dans un étui sans étiquette ?"
     elias fatigue "Parce que quand j'avais une vraie boîte à café tout le monde m'en demandait tout le temps. J'aurais aussi pu leur dire non. Je sais. J'ai posé la boîte ici, tu peux la prendre si c'est le but."
@@ -101,7 +145,13 @@ label devoures_j21_elias:
 label devoures_j21_elen:
     $ showGroup([("noam", "inquiet"), ("nyra", "raison"), ("elen", "fatigue"), ("mara", "inquiet"), ("sael", "neutre")], instant=True)
     elen fatigue "Vous pouvez attendre une seconde avant de rentrer ? Je vais enlever mon pull du sol. Il est propre. Enfin, propre de ce matin. Je pensais pas que quelqu'un viendrait voir ma chambre pour de vrai."
-    "Elle monte sur la pointe des pieds et décroche un torchon de la patère. Trois croûtes sèches tombent dans sa main. Elle avait fait un nœud et elles étaient coincées dedans."
+    menu:
+        "Attendre qu'Elen range ses affaires.":
+            "Mara se retourne. Je regarde le seuil avec elle jusqu'à ce qu'Elen nous dise de revenir. Son pull est sur le lit, plié juste en deux."
+        "Lui demander ce qu'il y a dans le torchon noué.":
+            "Elen garde son pull serré devant elle. Elle suit ma main jusqu'à la patère. Je baisse le doigt ; il était trop près de son visage."
+    "Elle se met sur la pointe des pieds pour décrocher le torchon. Trois croûtes sèches tombent dans sa main quand elle défait le nœud."
+    $ close_up("elen", z=1.62)
     elen inquiet "Il restait le bord du pain de la dernière fois. Le quatorze. J'en avais pris pour en mettre dans les œufs et les œufs sont jamais venus. Je voulais pas les remettre avec le pain frais, après ça colle, ou ça sèche partout. Je sais pas pourquoi j'ai dit ça."
     mara raison "T'as pas besoin de me montrer comment on garde du pain. Fais-m'en voir un bout, j'aimerais juste savoir si c'est mangeable."
     "Elen lui donne les trois. Mara en croque un et s'arrête pour boire. Elle en tend un à Sael, puis remet le dernier dans la main d'Elen."
@@ -148,7 +198,7 @@ label devoures_j21_iris:
     # Durée estimée : 1 minute.
 
 label devoures_j21_report:
-    scene bg_cafeteria at adaptive_fullscreen with dissolve
+    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     $ showGroup([("noam", "inquiet"), ("nyra", "raison"), ("ryn", "colere"), ("mara", "inquiet"), ("tomas", "fatigue"), ("elias", "fatigue"), ("elen", "fatigue"), ("sael", "raison"), ("kael", "neutre"), ("lysa", "inquiet"), ("julian", "fatigue")], instant=True)
     nyra raison "On a fait les douze. Aucun carton, aucun lot. Du café chez Elias, trois bouts d'un pain qui date du quatorze chez Elen. Je veux que tout le monde sache exactement ce qu'on a vu. Pas une version plus intéressante demain."
     ryn colere "On est vraiment sûrs de la date, pour le pain ? Je veux dire, à part qu'Elen nous l'a dit. J'aurais dû vous suivre jusque dans sa chambre."
@@ -163,8 +213,8 @@ label devoures_j21_report:
     $ hideGroup()
 
     $ current_period = "Nuit"
+    stop music fadeout .55
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    stop music fadeout 1.0
     $ showGroup([("noam", "inquiet"), ("lysa", "inquiet"), ("iris", "fatigue")], instant=True)
     "Iris a les yeux ouverts. Quand je lui parle, elle met longtemps à tourner la tête. Lysa rapproche sa chaise et va chercher Nyra pour qu'elle demande encore de l'aide."
     $ showGroup([("noam", "inquiet", .7), ("iris", "fatigue", .32)], instant=True)
