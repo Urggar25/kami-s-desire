@@ -33,9 +33,11 @@ init -1 python:
 
     KDTS_DIR = "images/trial/"
     KDTS_SPRITE_BASE = 0.60          # zoom intégré aux images "<perso> <expr>"
-    KDTS_BG_ZOOM = 1.75 * 1.0        # décor 1536x1024 -> 2688x1792
+    KDTS_BG_ZOOM = 1.46              # marge de panoramique, sans surzoom
     KDTS_BG_Y = -30
-    KDTS_BG_PAN = 220                # amplitude du panoramique entre sièges
+    KDTS_BG_PAN = 110                # déplacement modéré entre sièges
+    KDTS_DIALOGUE_HEIGHT = 280
+    KDTS_ART_VERSION = 2
     KDTS_DEFAULT_FACE = (512, 150)
 
     # Anneau du Conclave : ordre fixe des sièges (géométrie stable même si
@@ -50,13 +52,13 @@ init -1 python:
     # Cadrages : (échelle source, x du visage, y du haut du crâne,
     #             y du pupitre, échelle du pupitre, voisins, décalage y décor)
     KDTS_FRAMES = {
-        "medium":   (1.00,  960,  95, 610, 1.00, "both",  0),
-        "medium_l": (1.00,  740,  95, 610, 1.00, "right", 0),
-        "medium_r": (1.00, 1180,  95, 610, 1.00, "left",  0),
-        "close":    (1.34,  960, -10, 770, 1.25, None,    0),
-        "low":      (1.10,  960, 135, 560, 1.18, None,  140),
-        "dutch":    (1.08,  930,  70, 640, 1.10, "both",  0),
-        "impact":   (1.42,  960, -30, 800, 1.30, None,    0),
+        "medium":   (.88,  960,  100, 565, 1.00, "both", 0),
+        "medium_l": (.88,  680,  100, 565, 1.00, "right", 0),
+        "medium_r": (.88, 1240,  100, 565, 1.00, "left",  0),
+        "close":    (1.10, 960,   70, 680, 1.18, None,    0),
+        "low":      (.98,  960,  115, 575, 1.08, None,   45),
+        "dutch":    (.98,  960,   95, 610, 1.08, "both", 0),
+        "impact":   (1.18, 960,   55, 705, 1.24, None,    0),
     }
 
     # Exposé pour l'auteur : plans forçables par trial_shot().
@@ -106,16 +108,22 @@ init -1 python:
         img = ImageReference("%s %s" % (tag, expr))
         if dim:
             return Transform(img, zoom=s / KDTS_SPRITE_BASE,
-                             matrixcolor=TintMatrix("#b3a6dc") * BrightnessMatrix(dim) * SaturationMatrix(sat))
+                             matrixcolor=BrightnessMatrix(dim) * SaturationMatrix(sat))
         return Transform(img, zoom=s / KDTS_SPRITE_BASE)
 
+    def _kdts_ring():
+        # Douze sièges permanents. Anya ne crée un siège supplémentaire que
+        # dans les chronologies où elle participe réellement à la séance.
+        present = _kdts_present()
+        extra = tuple(sorted(getattr(store, "kd_trial_extra_seats", [])))
+        return KDTS_RING[:12] + (("anya",) if "anya" in present else ()) + extra
+
     def _kdts_ring_index(tag):
-        if tag in KDTS_RING:
-            return KDTS_RING.index(tag)
-        return len(KDTS_RING) + sorted(store.kd_trial_extra_seats).index(tag) if tag in store.kd_trial_extra_seats else 0
+        ring = _kdts_ring()
+        return ring.index(tag) if tag in ring else 0
 
     def _kdts_ring_size():
-        return len(KDTS_RING) + len(store.kd_trial_extra_seats)
+        return len(_kdts_ring())
 
     def _kdts_view(tag):
         """Vue du décor derrière un siège : (index 1..3, panoramique px)."""
@@ -126,8 +134,8 @@ init -1 python:
         return view + 1, int((0.5 - sub) * 2 * KDTS_BG_PAN)
 
     def _kdts_orbit_dir(prev, tag):
-        if prev is None or prev == tag or prev not in KDTS_RING + tuple(store.kd_trial_extra_seats):
-            return 1 if renpy.random.random() < 0.5 else -1
+        if prev is None or prev == tag or prev not in _kdts_ring() or tag not in _kdts_ring():
+            return 1
         n = _kdts_ring_size()
         delta = (_kdts_ring_index(tag) - _kdts_ring_index(prev)) % n
         return 1 if delta <= n // 2 else -1
@@ -140,24 +148,24 @@ init -1 python:
         found.add("noam")
         return found
 
-    def _kdts_neighbors(tag):
-        """Voisins présents les plus proches sur l'anneau (≤ 2 sièges)."""
-        if tag not in KDTS_RING:
+    def _kdts_adjacent(tag):
+        ring = _kdts_ring()
+        if tag not in ring:
             return None, None
+        i = ring.index(tag)
+        return ring[(i - 1) % len(ring)], ring[(i + 1) % len(ring)]
+
+    def _kdts_neighbors(tag):
+        # Un siège vide reste vide : ne pas rapprocher fictivement les voisins.
         present = _kdts_present()
-        n = len(KDTS_RING)
-        i = KDTS_RING.index(tag)
-        left = right = None
-        for k in (1, 2):
-            c = KDTS_RING[(i - k) % n]
-            if left is None and c in present and c != tag and _kdts_has_sprite(c):
-                left = c
-            c = KDTS_RING[(i + k) % n]
-            if right is None and c in present and c != tag and _kdts_has_sprite(c):
-                right = c
-        if left == right:
-            right = None
-        return left, right
+        return tuple(a if a in present and _kdts_has_sprite(a) else None for a in _kdts_adjacent(tag))
+
+    def _kdts_gap(prev, tag):
+        ring = _kdts_ring()
+        if prev not in ring or tag not in ring:
+            return len(ring)
+        delta = abs(ring.index(prev) - ring.index(tag))
+        return min(delta, len(ring) - delta)
 
     def kd_trial_conclave_visible():
         if renpy.get_screen("kami_broadcast_ui") or renpy.get_screen("kd_news_broadcast"):
@@ -189,14 +197,14 @@ init -1 python:
                 xo = _kdts_math.sin(st * 97.0) * amp * k
                 yo = _kdts_math.sin(st * 131.0) * amp * 0.65 * k
             if kind == "impact":
-                z += 0.10 * k * k
+                z += 0.055 * k * k
             elif kind == "punch":
-                z += 0.07 * k * k
+                z += 0.035 * k * k
         z += 2.0 * max(abs(xo) / config.screen_width, abs(yo) / config.screen_height)
         if roll:
             trans.rotate = roll
             trans.rotate_pad = False
-            z *= 1.13
+            z *= 1.08
         else:
             trans.rotate = None
         trans.xoffset = int(xo)
@@ -220,55 +228,49 @@ init -1 python:
                 renpy.hide(n, layer="kdtrial")
 
     def _kdts_motion(whip, d, skip, axis="x"):
-        """Paramètres d'entrée d'un plan : (t, facteur d'offset, flou initial)."""
-        if skip:
+        # 0 = coupe stable, 1 = mouvement de voisinage, 2 = impact rare.
+        if skip or not whip:
             return 0.0, 0.0, 0.0
-        if whip:
-            return 0.34, float(d), 1.0
-        return 0.16, 0.0, 0.0
+        if whip == 2:
+            return .24, .65 * d, .35
+        return .18, .32 * d, 0.0
+
+    def _kdts_bg_path(view):
+        # Sources originales, sans étalonnage violet cuit ni flou permanent.
+        path = "images/background/scene/conclave%d.png" % view
+        return path if renpy.loadable(path) else KDTS_DIR + "bg_conclave%d.png" % view
 
     def _kdts_bg(view, pan, whip, d, skip, zoom=KDTS_BG_ZOOM, y=KDTS_BG_Y, drift=10.0, vertical=False):
-        path = KDTS_DIR + "bg_conclave%d.png" % view
-        child = Transform(path, zoom=zoom) if renpy.loadable(path) else Transform("bg_conclave", zoom=zoom * 0.8)
+        child = Transform(_kdts_bg_path(view), zoom=zoom,
+                          matrixcolor=BrightnessMatrix(-.12) * SaturationMatrix(.90))
         t, k, b = _kdts_motion(whip, d, skip)
-        xo0 = 0 if vertical else int(170 * k)
-        yo0 = int(220 * abs(k)) if vertical else 0
-        _kdts_show("kdt_bg", child, [kdt_cam(960 + pan, 540 + y, 0.5, 0.5, 1.0,
-                   xo0, yo0, 1.0 + 0.08 * abs(k), 22.0 * b, 0.0, t,
-                   int(-d * 26), 0, 0.022, drift)], 0)
+        _kdts_show("kdt_bg", child, [kdt_cam(960 + pan, 540 + y, .5, .5, 1.0,
+                   0 if vertical else int(90*k), int(100*abs(k)) if vertical else 0,
+                   1.0, 6.0*b, 0.0, t)], 0)
 
     def _kdts_bands(d, whip, skip, y_center=420):
-        t, k, b = _kdts_motion(whip, d, skip)
-        r = renpy.random
-        # Trois tuiles : la fenêtre de 5070 px reste couverte pendant tout le défilement.
-        tile = Fixed(Image(KDTS_DIR + "type_band.png"),
-                     Transform(KDTS_DIR + "type_band.png", xpos=2535),
-                     Transform(KDTS_DIR + "type_band.png", xpos=5070),
-                     xysize=(5070, 220))
-        specs = ((y_center - 150 + r.randint(-40, 40), r.uniform(-10, -5), 0.85, 1),
-                 (y_center + 140 + r.randint(-40, 40), r.uniform(3, 8), 0.45, -1))
-        for i, (y, ang, al, direction) in enumerate(specs):
-            band = Transform(At(tile, kdt_scroll(2535, 30.0 + 6 * i, direction * (1 if d >= 0 else -1))),
-                             rotate=ang, alpha=al)
-            _kdts_show("kdt_band%d" % i, band,
-                       [kdt_cam(960, y, 0.5, 0.5, 1.0, int(520 * k), 0, 1.0, 10.0 * b, 0.0, t,
-                                int(-d * 40), 0, 0.0, 10.0)], 2 + i)
+        # Compatibilité avec les anciens appels/sauvegardes. Aucun texte mobile.
+        _kdts_hide("kdt_band0", "kdt_band1")
 
-    def _kdts_podium(x, y, scale, whip, d, skip, vertical=False):
-        t, k, b = _kdts_motion(whip, d, skip)
-        _kdts_show("kdt_podium", Image(KDTS_DIR + "podium.png"),
-                   [kdt_cam(x, y, 0.5, 0.0, scale,
-                            0 if vertical else int(1100 * k), int(260 * abs(k)) if vertical else 0,
-                            1.0, 14.0 * b, 0.0, t, int(-d * 40), 0, 0.0, 10.0)], 20)
+    def kd_trial_terminal(active=False, scale=1.0):
+        """Mobilier commun au plateau et à la réfutation ; surface, façade et écran."""
+        asset = KDTS_DIR + ("terminal_active.svg" if active else "terminal.svg")
+        return Transform(asset, zoom=scale)
 
-    def _kdts_actor(name, tag, expr, s, fx, top, z, whip, d, skip, dim=0.0, blur=0.0, push=0.028, par=620, dz=None):
+    def _kdts_podium(x, y, scale, whip, d, skip, vertical=False, name="kdt_podium", active=True, z=20):
+        t, k, b = _kdts_motion(whip, d, skip)
+        _kdts_show(name, kd_trial_terminal(active, scale),
+                   [kdt_cam(int(x), int(y), .5, 0.0, 1.0,
+                            0 if vertical else int(220*k), int(120*abs(k)) if vertical else 0,
+                            1.0, 4.0*b, 0.0, t)], z)
+
+    def _kdts_actor(name, tag, expr, s, fx, top, z, whip, d, skip, dim=0.0, blur=0.0, push=0.0, par=180, dz=None):
         cx, ctop = _kdts_face(tag)
-        child = _kdts_sprite(tag, expr, s, dim=dim, sat=0.75 if dim else 1.0)
+        child = _kdts_sprite(tag, expr, s, dim=dim, sat=.96 if dim else 1.0)
         t, k, b = _kdts_motion(whip, d, skip)
-        _kdts_show(name, child,
-                   [kdt_cam(int(fx), int(top), int(cx * s), int(ctop * s), 1.0,
-                            int(par * k), 0, 1.0 + (0.0 if whip else -0.025), 12.0 * b, blur, t,
-                            int(-d * 18), 0, push if dz is None else dz, 9.0)], z)
+        _kdts_show(name, child, [kdt_cam(int(fx), int(top), int(cx*s), int(ctop*s), 1.0,
+                    int(min(par, 180)*k), 0, 1.0, 5.0*b, blur, t,
+                    0, 0, 0.0, 9.0)], z)
 
     def _kdts_chroma(tag, expr, s, fx, top):
         cx, ctop = _kdts_face(tag)
@@ -278,35 +280,10 @@ init -1 python:
             _kdts_show(name, ghost, [kdt_cam(int(fx), int(top), int(cx * s), int(ctop * s), 1.0),
                                      kdt_ghost(dx)], 9)
 
-    def _kdts_card(tag, expr, kami=False):
-        color = kd_char_color(tag)
-        inner = [Image(KDTS_DIR + "card_base.png")]
-        if kami:
-            pose = KAMI_DIFFUSION_DIR + kami_diffusion_normalize(store.kd_trial_kami_expr) + ".png"
-            if not renpy.loadable(pose):
-                pose = KAMI_DIFFUSION_DIR + "professeur.png"
-            if renpy.loadable(pose):
-                inner.append(Transform(pose, zoom=0.62, xpos=210 - int(780 * 0.62), ypos=150 - int(330 * 0.62)))
-        elif _kdts_has_sprite(tag, expr):
-            cx, ctop = _kdts_face(tag)
-            fs = 1.05
-            inner.append(Transform(ImageReference("%s %s" % (tag, expr)), zoom=fs / KDTS_SPRITE_BASE,
-                                   xpos=230 - int(cx * fs), ypos=62 - int(ctop * fs)))
-        inner.append(Image(KDTS_DIR + "card_shade.png"))
-        face = AlphaMask(Fixed(*inner, xysize=(420, 620)), Image(KDTS_DIR + "card_mask.png"))
-        frame = Transform(KDTS_DIR + "card_frame.png", matrixcolor=TintMatrix(color), xpos=-40, ypos=-40)
-        name = kd_display_name(tag) or ""
-        name = name.replace("{", "{{")
-        if name and name[0].isalpha():
-            label = "{size=+56}{color=%s}%s{/color}{/size}%s" % (color, name[0].upper(), name[1:].upper())
-        else:
-            label = name.upper()
-        text = Text(label, font="fonts/Rajdhani-SemiBold.ttf", size=60, color="#ffffff", kerning=3,
-                    outlines=[(3, "#05030a", 0, 0)], xpos=52, ypos=455, substitute=False)
-        return Fixed(face, frame, text, xysize=(420, 620))
-
     def _kdts_show_card(tag, expr, kami=False, skip=False):
-        _kdts_show("kdt_card", _kdts_card(tag, expr, kami), [kdt_card_in(0.0 if skip else 0.24)], 50)
+        # L'identification du locuteur appartient exclusivement au screen say.
+        # Aucun portrait géant sur le calque caméra (compatibilité anciennes saves).
+        _kdts_hide("kdt_card")
         store.kd_trial_card_tag = tag
 
     def _kdts_hide_card():
@@ -314,101 +291,126 @@ init -1 python:
         store.kd_trial_card_tag = None
 
     def _kdts_overlays(skip):
-        """Éléments permanents : halos, vignette, cadre néon, emblème."""
-        _kdts_show("kdt_leaks", Transform(KDTS_DIR + "light_leaks.png", blend="add", alpha=0.85), [], 1)
-        _kdts_show("kdt_vignette", Image(KDTS_DIR + "vignette.png"), [], 30)
-        _kdts_show("kdt_frame_a", Image(KDTS_DIR + "frame_a.png"), [kdt_frame_breathe(0.0)], 31)
-        _kdts_show("kdt_frame_b", Image(KDTS_DIR + "frame_b.png"), [kdt_frame_breathe(3.2)], 32)
-        emblem = Fixed(Transform(KDTS_DIR + "emblem.png", zoom=0.42),
-                       Text(_("SÉANCE DU CONCLAVE"), font="fonts/Rajdhani-SemiBold.ttf", size=30,
-                            color=KD_CHARACTER_COLORS.get("kami", "#ff2e8a"), kerning=4,
-                            outlines=[(2, "#05030a", 0, 0)], xpos=132, ypos=26),
-                       xysize=(620, 90))
-        _kdts_show("kdt_emblem", emblem, [kdt_emblem_in], 51)
+        # Le décor et les visages portent la scène, sans cadres néon ni grille.
+        _kdts_hide("kdt_leaks", "kdt_vignette", "kdt_frame_a", "kdt_frame_b",
+                   "kdt_emblem", "kdt_band0", "kdt_band1", "kdt_card")
 
     def _kdts_clear_actors():
         _kdts_hide("kdt_actor", "kdt_nb_l", "kdt_nb_r", "kdt_trio_l", "kdt_trio_r",
-                   "kdt_chroma_r", "kdt_chroma_c", "kdt_kami", "kdt_kami_glow", "kdt_scan", "kdt_burst")
+                   "kdt_chroma_r", "kdt_chroma_c", "kdt_kami", "kdt_kami_glow",
+                   "kdt_monitor_frame", "kdt_scan", "kdt_burst", "kdt_flash", "kdt_whip",
+                   "kdt_podium", "kdt_podium_l", "kdt_podium_r")
+        for i in range(32):
+            _kdts_hide("kdt_room_actor%d" % i, "kdt_room_desk%d" % i, "kdt_room_id%d" % i)
 
     def _kdts_whip_fx(d, vertical=False):
         if vertical:
-            _kdts_show("kdt_whip", Transform(KDTS_DIR + "whip.png", rotate=90, alpha=0.9), [kdt_whip_v(d)], 40)
+            _kdts_show("kdt_whip", Transform(KDTS_DIR + "whip.png", rotate=90, alpha=.28), [kdt_whip_v(d)], 40)
         else:
-            _kdts_show("kdt_whip", Image(KDTS_DIR + "whip.png"), [kdt_whip(d)], 40)
+            _kdts_show("kdt_whip", Transform(KDTS_DIR + "whip.png", alpha=.28), [kdt_whip(d)], 40)
 
     # ---------------------------------------------------------- plans
     def _kdts_shot_actor(tag, expr, kind, whip, d, skip, fx_profile):
         s, fx, top, py, ps, nb, bgy = KDTS_FRAMES[kind]
-        jitter = 0 if kind in ("medium_l", "medium_r", "impact") else renpy.random.randint(-45, 45)
-        fx += jitter
         view, pan = _kdts_view(tag)
         _kdts_clear_actors()
         _kdts_bg(view, pan, whip, d, skip, y=KDTS_BG_Y + bgy)
-        _kdts_bands(d, whip, skip, y_center=380 if kind != "low" else 330)
         if nb:
             left, right = _kdts_neighbors(tag)
-            if left and nb in ("both", "left"):
-                lx = 210 if nb == "left" else -70
-                _kdts_actor("kdt_nb_l", left, _kdts_expr_soft(left), 1.12, lx, 45, 5, whip, d, skip,
-                            dim=-0.42, blur=4.0, push=0.012, par=900)
-            if right and nb in ("both", "right"):
-                rx = 1710 if nb == "right" else 1990
-                _kdts_actor("kdt_nb_r", right, _kdts_expr_soft(right), 1.12, rx, 45, 6, whip, d, skip,
-                            dim=-0.42, blur=4.0, push=0.012, par=900)
-        push = {"close": 0.05, "low": 0.035, "impact": 0.02}.get(kind, 0.028)
-        _kdts_actor("kdt_actor", tag, expr, s, fx, top, 10, whip, d, skip, push=push)
-        _kdts_podium(fx + 40, py, ps, whip, d, skip)
+            if nb in ("both", "left"):
+                lx = fx - 640
+                if left:
+                    _kdts_actor("kdt_nb_l", left, _kdts_expr_soft(left), .77, lx, 145, 5, whip, d, skip, dim=-.12)
+                _kdts_podium(lx, 575, .86, whip, d, skip, name="kdt_podium_l", active=False, z=7)
+            if nb in ("both", "right"):
+                rx = fx + 640
+                if right:
+                    _kdts_actor("kdt_nb_r", right, _kdts_expr_soft(right), .77, rx, 145, 6, whip, d, skip, dim=-.12)
+                _kdts_podium(rx, 575, .86, whip, d, skip, name="kdt_podium_r", active=False, z=7)
+        _kdts_actor("kdt_actor", tag, expr, s, fx, top, 10, whip, d, skip)
+        _kdts_podium(fx, py, ps, whip, d, skip)
         if kind == "impact" and not skip:
-            _kdts_show("kdt_burst", Image(KDTS_DIR + "burst.png"), [kdt_burst], 8)
+            _kdts_show("kdt_burst", Transform(KDTS_DIR + "burst.png", alpha=.28), [kdt_burst], 8)
             _kdts_chroma(tag, expr, s, fx, top)
-            _kdts_show("kdt_flash", Solid("#ffffff"), [kd_flash_once], 60)
+            # Un flash bref, moins violent et réservé à la rupture.
+            _kdts_show("kdt_flash", Solid("#ffffff"), [kdt_impact_flash], 60)
 
     def _kdts_shot_trio(tag, expr, whip, d, skip):
         left, right = _kdts_neighbors(tag)
-        if not left and not right:
-            return _kdts_shot_actor(tag, expr, "medium", whip, d, skip, None)
         view, pan = _kdts_view(tag)
         _kdts_clear_actors()
-        _kdts_bg(view, pan, whip, d, skip, zoom=KDTS_BG_ZOOM * 0.92)
-        _kdts_bands(d, whip, skip, y_center=420)
+        _kdts_bg(view, pan, whip, d, skip)
         if left:
-            _kdts_actor("kdt_trio_l", left, _kdts_expr_soft(left), 0.70, 480, 240, 6, whip, d, skip,
-                        dim=-0.22, push=0.015, par=700)
+            _kdts_actor("kdt_trio_l", left, _kdts_expr_soft(left), .64, 340, 175, 6, whip, d, skip, dim=-.10)
         if right:
-            _kdts_actor("kdt_trio_r", right, _kdts_expr_soft(right), 0.70, 1440, 240, 7, whip, d, skip,
-                        dim=-0.22, push=0.015, par=700)
-        _kdts_actor("kdt_actor", tag, expr, 0.76, 960, 215, 10, whip, d, skip, push=0.018)
-        _kdts_podium(960, 650, 0.95, whip, d, skip)
+            _kdts_actor("kdt_trio_r", right, _kdts_expr_soft(right), .64, 1580, 175, 6, whip, d, skip, dim=-.10)
+        _kdts_podium(340, 550, .72, whip, d, skip, name="kdt_podium_l", active=False, z=8)
+        _kdts_podium(1580, 550, .72, whip, d, skip, name="kdt_podium_r", active=False, z=8)
+        _kdts_actor("kdt_actor", tag, expr, .75, 960, 145, 10, whip, d, skip)
+        _kdts_podium(960, 560, .86, whip, d, skip)
+
+    def _kdts_room_layout():
+        # Vue de situation 2.5D : deux arcs projetés de l'anneau, dans
+        # l'ordre horaire. Les sièges vides ne sont pas redistribués.
+        ring = _kdts_ring()
+        half = (len(ring) + 1) // 2
+        for i, tag in enumerate(ring):
+            near = i >= half
+            count = len(ring) - half if near else half
+            j = len(ring) - 1 - i if near else i
+            u = (j + .5) / float(max(1, count))
+            x = int(80 + 1760*u)
+            bow = int(42 * (1.0 - (2*u-1.0)**2))
+            top = 365 + bow if near else 135 - bow
+            yield i, tag, x, top, (.34 if near else .30), (635 + bow if near else 355 - bow), (.35 if near else .32), (20 if near else 0)
 
     def _kdts_shot_room(whip, d, skip, drift=14.0):
         _kdts_clear_actors()
-        _kdts_hide("kdt_podium", "kdt_band0", "kdt_band1")
-        view = 2
-        t, k, b = _kdts_motion(whip, d, skip)
-        child = Transform(KDTS_DIR + "bg_conclave%d.png" % view, zoom=1.32)
-        _kdts_show("kdt_bg", child, [kdt_cam(960, 540, 0.5, 0.5, 1.0, int(170 * k), 0, 1.06, 16.0 * b, 0.0,
-                                             t, int(-d * 160), 0, 0.03, drift)], 0)
+        _kdts_bg(2, 0, False, d, True, zoom=1.28, y=0)
+        present = _kdts_present()
+        for i, tag, x, top, scale, desk_y, desk_scale, depth in _kdts_room_layout():
+            occupied = tag in present and _kdts_has_sprite(tag)
+            if occupied:
+                _kdts_actor("kdt_room_actor%d" % i, tag, _kdts_expr_soft(tag), scale,
+                            x, top, 4+depth, False, d, True)
+            _kdts_podium(x, desk_y, desk_scale, False, d, True,
+                         name="kdt_room_desk%d" % i, active=False, z=8+depth)
+            label = (kd_display_name(tag) or "").upper() if occupied else "—"
+            _kdts_show("kdt_room_id%d" % i,
+                       Text(("%02d  ·  " % (i+1)) + label, font="fonts/Rajdhani-SemiBold.ttf",
+                            size=23, color="#c9e4ed" if occupied else "#71838d", substitute=False),
+                       [kdt_cam(x, desk_y+int(145*desk_scale), .5, 0.0, 1.0)], 9+depth)
         _kdts_hide_card()
 
     def _kdts_shot_monitor(whip, d, skip):
         _kdts_clear_actors()
-        _kdts_hide("kdt_podium", "kdt_band0", "kdt_band1")
         expr = kami_diffusion_normalize(store.kd_trial_kami_expr)
-        zb = 1500.0 / KDTS_MONITOR_WIDTH
+        zb = 1.54
         mx, my = KDTS_MONITOR_CENTER
-        t, k, b = _kdts_motion(whip, d, skip)
-        vk = abs(k)
-        bg = Transform(KDTS_DIR + "bg_conclave2.png", zoom=zb)
-        _kdts_show("kdt_bg", bg, [kdt_cam(960, 455, int(mx * zb), int(my * zb), 1.0,
-                                          0, int(320 * vk), 1.0 + 0.06 * vk, 18.0 * b, 0.0, t, 0, 0, 0.03, 10.0)], 0)
-        screen_img = ImageReference("bg_diffusion_" + expr)
-        _kdts_show("kdt_kami_glow", Transform(screen_img, zoom=0.80, blur=28, alpha=0.55, blend="add"),
-                   [kdt_cam(960, 455, 0.5, 0.5, 1.04, 0, int(320 * vk), 1.10, 0.0, 0.0, t, 0, 0, 0.03, 10.0)], 4)
-        _kdts_show("kdt_kami", Transform(screen_img, zoom=0.80),
-                   [kdt_cam(960, 455, 0.5, 0.5, 1.0, 0, int(320 * vk), 1.06, 10.0 * b, 0.0, t, 0, 0, 0.03, 10.0)], 10)
-        _kdts_show("kdt_scan", Transform(KDTS_DIR + "scanlines.png", zoom=0.80, alpha=0.5),
-                   [kdt_cam(960, 455, 0.5, 0.5, 1.0, 0, int(320 * vk), 1.06, 0.0, 0.0, t, 0, 0, 0.03, 10.0)], 11)
+        bg = Transform(_kdts_bg_path(2), zoom=zb,
+                       matrixcolor=BrightnessMatrix(-.18) * SaturationMatrix(.82))
+        _kdts_show("kdt_bg", bg, [kdt_cam(960, 423, int(mx*zb), int(my*zb), 1.0)], 0)
+        # L'écran et sa bordure partagent exactement le même centre.
+        _kdts_show("kdt_monitor_frame", Image(KDTS_DIR + "monitor_frame.svg"),
+                   [kdt_cam(960, 423, .5, .5, 1.0)], 4)
+        screen_img = Transform(ImageReference("bg_diffusion_" + expr), xysize=(1200,675),
+                               matrixcolor=SaturationMatrix(.72) * BrightnessMatrix(-.06))
+        _kdts_show("kdt_kami", screen_img, [kdt_cam(960, 423, .5, .5, 1.0)], 10)
+        _kdts_show("kdt_scan", Transform(KDTS_DIR + "scanlines.png", xysize=(1200,675), alpha=.15),
+                   [kdt_cam(960, 423, .5, .5, 1.0)], 11)
         _kdts_show_card("kami", None, kami=True, skip=skip)
+
+    def kd_trial_refutation_scene(tag, expr):
+        """Composition du même plateau pour la réfutation, sans modifier la caméra narrative."""
+        view, pan = _kdts_view(tag)
+        bg = Transform(_kdts_bg_path(view), zoom=KDTS_BG_ZOOM,
+                       matrixcolor=BrightnessMatrix(-.20)*SaturationMatrix(.85),
+                       xalign=.5, yalign=.5, xoffset=pan)
+        cx, top = _kdts_face(tag)
+        s = .80
+        actor = Transform(_kdts_sprite(tag, expr, s), xpos=1480-int(cx*s), ypos=250-int(top*s))
+        desk = Transform(kd_trial_terminal(True, .91), xpos=1480-int(900*.91/2), ypos=695)
+        return Fixed(bg, actor, desk, xysize=(1920,1080))
 
     def _kdts_expr_soft(tag):
         """Expression d'écoute d'un voisin (on ne fige pas un cri sur un figurant)."""
@@ -422,7 +424,6 @@ init -1 python:
         forced = store.kd_trial_next_shot
         if forced:
             kind, target = forced
-            # Un plan réservé à un personnage attend sa prochaine réplique.
             if target in (None, tag):
                 store.kd_trial_next_shot = None
                 return kind
@@ -431,39 +432,21 @@ init -1 python:
         except Exception:
             profile = "none"
         raw = what or ""
-        if "{shout}" in raw or profile == "exclaim_strong":
-            return "impact"
         last = store.kd_trial_last_shot
-        r = renpy.random.random()
-        if profile == "exclaim_medium":
-            return "close" if last != "close" else "low"
-        if profile == "question_strong" and last != "dutch":
-            return "dutch"
-        if profile == "suspense" and not changed and last != "close":
+        line = getattr(store, "kd_trial_line_count", 0)
+        last_impact = getattr(store, "kd_trial_last_impact", -100)
+        if ("{shout}" in raw or profile == "exclaim_strong") and line-last_impact >= 8:
+            return "impact"
+        if not changed and last in KDTS_FRAMES and last != "impact":
+            # Une seconde phrase ne justifie pas un changement d'axe.
+            return last
+        if profile == "exclaim_medium" and last != "close":
             return "close"
-        if not changed:
-            # Même locuteur : on coupe sur un autre cadrage, jamais deux fois le même.
-            options = {"medium": ("close", "medium_l", "medium_r"),
-                       "medium_l": ("close", "medium_r"), "medium_r": ("close", "medium_l"),
-                       "close": ("medium", "low", "trio"), "low": ("close", "medium"),
-                       "dutch": ("close", "medium"), "trio": ("close", "medium"),
-                       "impact": ("medium", "low")}.get(last, ("medium", "close"))
-            return renpy.random.choice(options)
-        if r < 0.40:
-            kind = "medium"
-        elif r < 0.60:
-            kind = renpy.random.choice(("medium_l", "medium_r"))
-        elif r < 0.74:
-            kind = "trio"
-        elif r < 0.86:
-            kind = "low"
-        elif r < 0.93:
-            kind = "close"
-        else:
-            kind = "dutch"
-        if kind == last:
-            kind = "medium" if last != "medium" else "medium_l"
-        return kind
+        if profile == "question_strong" and changed:
+            return "medium"
+        # Les plans inclinés, contre-plongées et trios sont réservés aux
+        # intentions écrites, et non à un tirage aléatoire.
+        return "medium"
 
     # ---------------------------------------------------------- moteur
     def kd_trial_on_line(tag, what=""):
@@ -473,63 +456,70 @@ init -1 python:
         if getattr(store, "current_day", None) != getattr(store, "kd_trial_day", None):
             trial_end()
             return False
-        if not _kdts_enabled() or not kd_trial_conclave_visible():
+        if not kd_trial_live():
             return False
         skip = _kdts_skip()
+        migrated = getattr(store, "kd_trial_art_version", 0) != KDTS_ART_VERSION
+        if migrated:
+            _kdts_overlays(skip)
+            _kdts_clear_actors()
+            store.kd_trial_art_version = KDTS_ART_VERSION
+            store.kd_trial_last_tag = None
+            store.kd_trial_last_shot = None
+            store.kd_trial_render_key = None
         if tag == "__NARRATOR__":
+            if migrated:
+                _kdts_shot_room(False, 1, True)
+                _kdts_set_layer()
             return True
+        store.kd_trial_line_count = getattr(store, "kd_trial_line_count", 0) + 1
         prev = store.kd_trial_last_tag
         changed = prev != tag
-        d = _kdts_orbit_dir(prev, tag)
-        whip = changed and prev is not None and not skip
         if tag != "kami" and tag not in KDTS_RING and _kdts_has_sprite(tag) and tag not in store.kd_trial_extra_seats:
             store.kd_trial_extra_seats = list(store.kd_trial_extra_seats) + [tag]
-        try:
-            profile = dialogue_effect_profile(what)
-        except Exception:
-            profile = "none"
+        d = _kdts_orbit_dir(prev, tag)
+        kind = "monitor" if tag == "kami" else "room" if not _kdts_has_sprite(tag) else _kdts_pick(tag, what, changed)
+        if kind not in KDTS_SHOTS or (kind == "monitor" and tag != "kami"):
+            kind = "medium"
+        expr = store.kd_trial_kami_expr if tag == "kami" else _kdts_expr(tag) if _kdts_has_sprite(tag) else None
+        key = (tag, kind, expr)
+        pending = store.kd_trial_pending_punch
+        # Même axe, même expression : ne pas recréer les transforms à chaque clic.
+        if key == getattr(store, "kd_trial_render_key", None) and not pending and kind != "impact":
+            store.kd_trial_card_tag = tag
+            return True
+        whip = 0
+        if changed and prev and not skip:
+            if kind == "impact":
+                whip = 2
+            elif _kdts_gap(prev, tag) == 1:
+                whip = 1
+        store.kd_trial_roll = 0.0 if skip or tag == "kami" else (-3.0*d if kind == "dutch" else store.kd_trial_user_roll)
         if tag == "kami":
-            kind = "monitor"
-            store.kd_trial_roll = 0.0
             _kdts_shot_monitor(whip, d, skip)
-            if whip:
-                _kdts_whip_fx(d, vertical=True)
-        elif not _kdts_has_sprite(tag):
-            kind = "room"
-            store.kd_trial_roll = 0.0
-            _kdts_shot_room(whip, d, skip)
+        elif kind == "room":
+            _kdts_shot_room(False, d, skip)
         else:
             if tag not in store.kd_trial_seen:
                 store.kd_trial_seen = list(store.kd_trial_seen) + [tag]
-            expr = _kdts_expr(tag)
-            kind = _kdts_pick(tag, what, changed)
-            if kind not in KDTS_SHOTS:
-                kind = "medium"
-            if kind == "monitor":
-                kind = "medium"
-            store.kd_trial_roll = (renpy.random.choice((-6.0, 5.5)) if kind == "dutch" else store.kd_trial_user_roll)
             if kind == "trio":
                 _kdts_shot_trio(tag, expr, whip, d, skip)
-            elif kind == "room":
-                _kdts_shot_room(whip, d, skip)
             else:
-                _kdts_shot_actor(tag, expr, kind, whip, d, skip, profile)
-            if kind != "room" and (changed or store.kd_trial_card_tag != tag or kind == "impact"):
-                _kdts_show_card(tag, expr, skip=skip)
-            if whip:
+                _kdts_shot_actor(tag, expr, kind, whip, d, skip, None)
+            _kdts_show_card(tag, expr, skip=skip)
+            if whip == 2:
                 _kdts_whip_fx(d)
-        # Secousse / coup de zoom du calque.
         if kind == "impact":
-            _kdts_set_layer("impact", 18.0, 0.42)
-        elif profile == "exclaim_medium":
-            _kdts_set_layer("shake", 8.0, 0.26)
-        elif store.kd_trial_pending_punch:
-            _kdts_set_layer("punch", 0.0, 0.22)
+            store.kd_trial_last_impact = store.kd_trial_line_count
+            _kdts_set_layer("impact", 9.0, .30)
+        elif pending:
+            _kdts_set_layer("punch", 0.0, .22)
         else:
             _kdts_set_layer()
         store.kd_trial_pending_punch = False
         store.kd_trial_last_tag = tag
         store.kd_trial_last_shot = kind
+        store.kd_trial_render_key = key
         return True
 
     # ---------------------------------------------------------- API publique
@@ -538,6 +528,10 @@ init -1 python:
         if not _kdts_enabled():
             return
         store.kd_trial_active = True
+        store.kd_trial_art_version = KDTS_ART_VERSION
+        store.kd_trial_render_key = None
+        store.kd_trial_line_count = 0
+        store.kd_trial_last_impact = -100
         store.kd_trial_day = getattr(store, "current_day", None)
         store.kd_trial_cast = list(dict.fromkeys(cast)) if cast else []
         store.kd_trial_exprs = dict(expressions or {})
@@ -564,6 +558,7 @@ init -1 python:
         if not getattr(store, "kd_trial_active", False):
             return
         store.kd_trial_active = False
+        store.kd_trial_render_key = None
         store.kd_trial_next_shot = None
         store.kd_trial_card_tag = None
         store.kd_trial_pending_punch = False
@@ -600,9 +595,10 @@ init -1 python:
         skip = _kdts_skip()
         prev = store.kd_trial_last_tag
         d = _kdts_orbit_dir(prev, tag) if tag else 1
-        whip = bool(tag and prev and prev != tag and not skip)
+        whip = 1 if tag and prev and prev != tag and not skip and _kdts_gap(prev, tag) == 1 else 0
         store.kd_trial_next_shot = None
-        store.kd_trial_roll = -5.0 if kind == "dutch" else 0.0
+        store.kd_trial_render_key = None
+        store.kd_trial_roll = -3.0 if kind == "dutch" and not skip else 0.0
         if kind == "room":
             _kdts_shot_room(False, d, skip, drift=12.0)
         elif kind == "monitor":
@@ -617,10 +613,10 @@ init -1 python:
             else:
                 _kdts_shot_actor(tag, expr, kind, whip, d, skip, None)
         _kdts_hide_card()
-        if whip:
+        if kind == "impact" and not skip:
             _kdts_whip_fx(d, vertical=(kind == "monitor"))
         if kind == "impact":
-            _kdts_set_layer("impact", 18.0, .42)
+            _kdts_set_layer("impact", 9.0, .30)
         else:
             _kdts_set_layer()
         store.kd_trial_last_tag = tag
@@ -654,6 +650,10 @@ init -1 python:
 
 default persistent.kd_trial_stage = True
 default kd_trial_active = False
+default kd_trial_art_version = 0
+default kd_trial_render_key = None
+default kd_trial_line_count = 0
+default kd_trial_last_impact = -100
 default kd_trial_day = None
 default kd_trial_cast = []
 default kd_trial_seen = []
@@ -727,10 +727,14 @@ transform kdt_burst:
         pause 0.45
         linear 0.5 alpha 0.35
 
+transform kdt_impact_flash:
+    alpha .20
+    linear .16 alpha 0.0
+
 transform kdt_ghost(dx=20):
-    alpha 0.55
+    alpha 0.22
     xoffset dx
-    easeout 0.32 xoffset 0 alpha 0.0
+    easeout 0.20 xoffset 0 alpha 0.0
 
 transform kdt_card_in(t=0.24):
     xpos 46
@@ -762,28 +766,29 @@ transform kdt_frame_breathe(delay=0.0):
 # Boîte de dialogue du procès (utilisée par screen say)
 # ------------------------------------------------------------
 style kd_trial_window is default:
-    xfill True
+    xalign .5
     yalign 1.0
-    ysize 330
-    background Image("images/trial/say_band.png", xalign=0.5, yalign=1.0)
+    xysize (1920, 280)
+    padding (0, 0)
+    background Solid("#081523")
 
 style kd_trial_what is default:
     font gui.text_font
-    size 39
-    color "#ffffff"
-    outlines [(2, "#05030a", 0, 0)]
-    xpos 190
-    ypos 148
-    xsize 1480
-    line_spacing 8
+    size 38
+    color "#edf4fa"
+    outlines [(1, "#07101b", 0, 0)]
+    xpos 240
+    ypos 74
+    xsize 1560
+    line_spacing 5
 
 style kd_trial_who is default:
     font "fonts/Rajdhani-SemiBold.ttf"
     size 34
-    color "#5cd3ff"
-    kerning 3
-    xpos 190
-    ypos 96
+    color "#8fd3ff"
+    kerning 2
+    xpos 240
+    ypos 24
 
 
 # ------------------------------------------------------------
