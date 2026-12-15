@@ -55,7 +55,7 @@ init -1 python:
         return max(0, min(3, int(getattr(store, "kd_trial_tension", 0))))
 
     def _kdts_art():
-        return KDTS_ART_PROFILES[getattr(store, "kd_trial_art_level", 0)]
+        return KDTS_ART_PROFILES.get(getattr(store, "kd_trial_art_level", 0), KDTS_ART_PROFILES[0])
 
     def _kdts_grade(color):
         # Désaturer avant de recolorer : multiplier le PNG rose par du
@@ -359,7 +359,7 @@ init -1 python:
 
     def _kdts_card(tag, expr, kami=False):
         color = kd_char_color(tag)
-        inner = [Image(KDTS_DIR + "card_base.png")]
+        inner = [Transform(KDTS_DIR + "card_base.png", matrixcolor=TintMatrix("#a9d8ff"))]
         if kami:
             pose = KAMI_DIFFUSION_DIR + kami_diffusion_normalize(store.kd_trial_kami_expr) + ".png"
             if not renpy.loadable(pose):
@@ -371,7 +371,7 @@ init -1 python:
             fs = 1.05
             inner.append(Transform(ImageReference("%s %s" % (tag, expr)), zoom=fs / KDTS_SPRITE_BASE,
                                    xpos=230 - int(cx * fs), ypos=62 - int(ctop * fs)))
-        inner.append(Image(KDTS_DIR + "card_shade.png"))
+        inner.append(Transform(KDTS_DIR + "card_shade.png", matrixcolor=TintMatrix("#b2dcff")))
         face = AlphaMask(Fixed(*inner, xysize=(420, 620)), Image(KDTS_DIR + "card_mask.png"))
         frame = Transform(KDTS_DIR + "card_frame.png", matrixcolor=TintMatrix(color), xpos=-40, ypos=-40)
         name = kd_display_name(tag) or ""
@@ -401,7 +401,7 @@ init -1 python:
     def _kdts_overlays(skip, previous=None):
         """Même habillage, variation de la lumière plutôt que suppression."""
         art = _kdts_art()
-        old = KDTS_ART_PROFILES[previous] if previous is not None else art
+        old = KDTS_ART_PROFILES.get(previous, art)
         duration = 0.0 if skip or previous is None else .30
         halo = At(Transform(KDTS_DIR + "light_leaks.png", blend="add"),
                   kdt_art_fade(old[1], art[1], old[4], art[4], duration))
@@ -445,9 +445,9 @@ init -1 python:
 
     def _kdts_whip_fx(d, vertical=False):
         if vertical:
-            _kdts_show("kdt_whip", Transform(KDTS_DIR + "whip.png", rotate=90, alpha=0.9), [kdt_whip_v(d, _kdts_art()[5])], 40)
+            _kdts_show("kdt_whip", Transform(KDTS_DIR + "whip.png", rotate=90, alpha=.9, matrixcolor=_kdts_grade(_kdts_art()[0])), [kdt_whip_v(d, _kdts_art()[5])], 40)
         else:
-            _kdts_show("kdt_whip", Image(KDTS_DIR + "whip.png"), [kdt_whip(d, _kdts_art()[5])], 40)
+            _kdts_show("kdt_whip", Transform(KDTS_DIR + "whip.png", matrixcolor=_kdts_grade(_kdts_art()[0])), [kdt_whip(d, _kdts_art()[5])], 40)
 
     # ---------------------------------------------------------- plans
     def _kdts_shot_actor(tag, expr, kind, whip, d, skip, fx_profile):
