@@ -139,7 +139,7 @@ init python:
         conclave_layout = layout == "conclave" and len(members) == 11
         if conclave_layout:
             # Première rangée de six, seconde rangée de cinq + siège vide côté droit.
-            safe_positions = (.04,.12,.23,.31,.42,.50,.61,.69,.80,.88,.96)
+            safe_positions = (-.10,-.01,.10,.23,.32,.50,.67,.77,.90,1.00,1.10)
         normalized = [(m[0],m[1] if len(m)>1 else "neutre",safe_positions[i]) for i,m in enumerate(members)]
         # Un nouveau groupe doit entrer dans un plan large, et non dans le
         # gros plan hérité d\'un seul personnage.
@@ -189,8 +189,9 @@ init python:
                 # Sprites coupés aux cuisses : leur bord inférieur ne doit
                 # JAMAIS remonter dans le cadre. Décaler le premier rang vers
                 # le bas avec un ancrage bas fixe, au lieu de suspendre l'arrière.
-                scale = .98 if rear else 1.02
-                member_y = 1.04 if rear else 1.24
+                # Plan d'ensemble asymétrique : espace central et hauteurs variées.
+                scale = (.89,1.02,.87,1.03,.90,1.04,.91,1.02,.90,.99,.87)[idx]
+                member_y = (1.20,1.00,1.16,1.01,1.19,1.00,1.17,1.02,1.20,1.00,1.16)[idx]
                 depth = 0 if rear else 20
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=member_y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2, group_conclave=conclave_layout)
