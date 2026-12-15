@@ -43,7 +43,7 @@ label devoures_j16:
     scene bg_devoures_stockage at adaptive_fullscreen with dissolve
     play devoures_ambience "audio/sfx_clim.mp3" loop volume .10 fadein .5
     $ showGroup([("nyra", "raison", .27), ("noam", "fatigue", .69)], instant=True)
-    "Je reconnais les bouteilles de produit ménager, les boîtes de pièces et le bac des étiquettes. Il y a de grands espaces vides à la place des colis alimentaires."
+    "Les étagères où j'avais vu les caisses avant-hier sont presque vides."
     nyra raison "Tiens-moi ça dans l'autre sens. Les étiquettes vers moi."
     noam surpris "Bonjour à toi aussi. Tu t'es levée à quelle heure ?"
     nyra neutre "Il y a pas longtemps. J'ai commencé hier soir."
@@ -63,7 +63,7 @@ label devoures_j16:
     nyra raison "Sépare-les. Si t'en vois un qui fuit, pose-le à part. Je ne veux pas compter un truc que personne pourra manger."
     noam reflexion "Ils sont bons. Petits, mais bons. La caisse que j'ai vue passer avant-hier faisait facilement trois fois cette taille."
     nyra reflexion "Remets les sachets dans le bac. Attends. Laisse-les étalés, je vais prendre une photo."
-    "Elle écarte mon pouce du cadre. On se penche tous les deux sur la photo. C'est plus facile de compter sur l'établi."
+    "Douze. La photo ne laisse aucun doute."
     nyra raison "Il y avait plusieurs caisses comme celle que tu as vue. On les a rangées ici. Goumi ?"
     "La voix de Goumi nous répond depuis le module de stockage."
     goumi vide "Dernière livraison : jour quatorze. Lot réceptionné intégralement. Contenu prévu pour douze représentants jusqu'au prochain ravitaillement."
@@ -83,7 +83,7 @@ label devoures_j16:
     elias raison "Non. Mais je te dis qu'il peut pas. On a rentré un lot, et après on s'en sert. C'est comme à l'atelier. Si tu veux savoir qui a pris des rondelles, tu poses pas la question au carton."
     noam inquiet "Et si la température a monté ? Des gens auraient pu jeter ce qui s'était abîmé sans prévenir."
     elias reflexion "Je peux vérifier. Mais s'il avait fallu jeter tout ça, il y aurait des emballages. Ou au moins quelqu'un qui le saurait. Je regarde quand même, d'accord ?"
-    "Elias se glisse sous la tablette du bas. Les vis roulent un peu sur la tôle à chaque fois qu'il change de position."
+    "Elias continue de vérifier le lecteur."
     nyra raison "Attends. Est-ce qu'on est absolument certains qu'il n'y a pas un deuxième emplacement ? Je ne veux pas annoncer une pénurie et découvrir ensuite que j'ai oublié un placard."
     elias reflexion "J'ai la carte du réseau de stockage. Pas la liste des choses qu'on a déplacées à la main. Si quelqu'un s'est fait une réserve dans un tiroir, mon écran ne va pas se mettre à hurler."
     noam reflexion "On pourrait demander à Goumi de préparer un plat avec ce qui est disponible ailleurs."
@@ -91,7 +91,7 @@ label devoures_j16:
     noam agace "D'accord, je t'ai pas demandé de relire la fiche. Dans les cuisines, il reste quoi ?"
     goumi vide "Ustensiles, produits de nettoyage et matériel de cuisson."
     elias neutre "Merci Goumi. On va se faire une fricassée de fourchettes."
-    nyra agace "Elias."
+    nyra raison "Elias."
     elias raison "Non mais je suis sérieux. Les ustensiles, c'est pas inventorié comme les caisses. Si on avait mis des trucs dans un placard de cuisine, ça expliquerait pourquoi il ne les voit pas."
     noam reflexion "Elen nous le dirait. Elle connaît mieux les placards que sa propre chambre."
     nyra raison "Je l'ai déjà interrogée. Je lui ai même demandé de vérifier les emballages vides. Elle n'a rien trouvé."
@@ -106,7 +106,7 @@ label devoures_j16:
     noam sourire "Une boîte pleine ?"
     nyra neutre "On ne sait toujours pas. L'homme est parti avant que je puisse lui demander."
     elias sourire "Je l'aime bien, lui."
-    nyra agace "Je m'en doutais."
+    nyra raison "Je m'en doutais."
     noam reflexion "Attends, t'as vraiment gardé la fiche ?"
     nyra raison "Non. Je ne collectionne pas les erreurs des gens."
     elias neutre "Moi si. J'en ai une au-dessus de mon établi, c'est ma première tentative de faire un plan à l'échelle. J'ai dessiné une porte qui faisait trois millimètres."
@@ -151,7 +151,7 @@ label devoures_j16:
     noam raison "Cinq jours. La date n'a pas changé. On a confirmé qu'il manque des quantités, pas trouvé pourquoi. Si quelqu'un sait où on range autre chose, c'est le moment."
     elen reflexion "Il y avait des épices sous le comptoir. Ça compte pas, je sais. Mais j'ai cherché de mon côté et c'est tout ce que j'ai trouvé avec les tasses."
     sael neutre "Garde-les. Si on a de la nourriture mercredi, ça nous évitera de la manger nature."
-    "Elen compte les sachets en les faisant glisser sur le bord du comptoir. Elle compte le dernier deux fois. Quand elle s'en aperçoit, elle reprend depuis le début."
+    "Elen commence à répartir les sachets."
     "Sael relève la tête. Elen a laissé un sachet sans nom devant elle, alors elle le pousse vers Ryn."
     ryn agace "Je l'ai pas réclamé, celui-là."
     elen surpris "Non, je sais. C'est pour que tu voies où je mets ton nom."
@@ -192,6 +192,7 @@ label devoures_j16:
     julian determine "Je suis capable de tenir beaucoup plus longtemps que cette machine."
     lysa blase "Elle est branchée au secteur."
     noam sourire "Et elle n'a pas besoin de manger."
+    $ wide_shot(t=.14)
     julian agace "Je vous déteste tous."
     mara neutre "Viens t'asseoir, abruti."
     kael reflexion "Plus sérieusement, vous avez vérifié s'il y avait des réserves dans la navette ?"
@@ -264,10 +265,11 @@ label devoures_j16:
     noam neutre "J'ai passé deux ans à changer de rideaux."
     iris sourire "Putain, Noam."
     "Elle se met à rire. Cette fois, le rire se transforme en grimace."
-    noam inquiet "On peut demander un rendez-vous à l'infirmerie, quand même."
+    $ close_up("noam")
+    noam inquiet "On peut demander une assistance à l'infirmerie, quand même."
     iris fatigue "Je vais voir si ça passe. Si demain c'est pareil, je demanderai. Et maintenant, tu me laisses rentrer avant que je doive écouter ton histoire de tringle ?"
     noam inquiet "Je t'accompagne ?"
-    iris neutre "Tu peux. Mais je vais marcher lentement, alors ne me fais pas la conversation pour remplir le trajet."
+    iris neutre "Non, ça ira. Je vais marcher lentement. Ne m'attends pas dans le couloir."
     noam neutre "Promis."
     "Elle rit, puis met une main sur son ventre. Le rire s'arrête vite. Elle ne s'en va pas tout de suite. On reste assis sans ouvrir le fichier."
     $ hideGroup()
@@ -275,4 +277,4 @@ label devoures_j16:
     "Après son départ, je rouvre le tiroir pour en sortir mes affaires. Je n'ai plus envie de savoir qui a laissé le sac. J'ai envie de savoir combien de temps je peux le garder."
     call devoures_day_end(16) from _call_devoures_day_end_j16
     jump devoures_j17
-    # Durée : vérifier le temps de lecture réel sur chaque parcours.
+    # Durée minimale des répliques communes : 7m15 (2,5 s/réplique).
