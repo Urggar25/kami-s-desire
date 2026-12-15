@@ -1648,8 +1648,12 @@ label _3_DEBAT1_PHASE3:
     tomas inquiet "E-Et le salaire... Il tombe quand ? Si quelqu'un commence demain, il mange demain aussi ?"
     nyra raison "Tomas, garde cette question. Kami, donne-nous une date pour les premiers contrats et dis-nous qui organise les livraisons. On ne peut pas décider sans ça."
     $ kd_direct.end()
-    show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Contrats disponibles dès l'entrée en vigueur ! Pour l'approvisionnement, vous découvrirez les joies de l'organisation humaine. Après tout, vous vouliez reprendre les choses en main !"
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
