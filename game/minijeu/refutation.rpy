@@ -573,17 +573,17 @@ screen refutation_screen(refutation_id):
         for index, entry in enumerate(data["statements"]):
             if rf.line == index and rf.intro <= 0:
                 if rf.enemy_counter_active() and data.get("enemy_speaker"):
-                    add Transform(character_image(data["enemy_speaker"], data.get("enemy_expression", "colere")), zoom=1.5) at rf_speaker_in:
-                        xpos 1060
-                        ypos -10
+                    add Transform(character_image(data["enemy_speaker"], data.get("enemy_expression", "colere")), zoom=(1.25 if refutation_id == "j15_archive_privacy" else 1.5)) at rf_speaker_in:
+                        xpos (1160 if refutation_id == "j15_archive_privacy" else 1060)
+                        ypos (270 if refutation_id == "j15_archive_privacy" else -10)
                 elif entry[0] == "kami":
                     add Transform(("bg_diffusion_" + entry[1]) if renpy.has_image("bg_diffusion_" + entry[1]) else "bg_diffusion_professeur", zoom=0.55) at rf_speaker_in:
                         xpos 1050
                         ypos 110
                 else:
-                    add Transform(character_image(entry[0], entry[1]), zoom=1.5) at rf_speaker_in:
-                        xpos 1060
-                        ypos -10
+                    add Transform(character_image(entry[0], entry[1]), zoom=(1.25 if refutation_id == "j15_archive_privacy" else 1.5)) at rf_speaker_in:
+                        xpos (1160 if refutation_id == "j15_archive_privacy" else 1060)
+                        ypos (270 if refutation_id == "j15_archive_privacy" else -10)
 
         # --- Bandeau supérieur : locuteur et chrono.
         frame:
@@ -744,7 +744,7 @@ screen refutation_screen(refutation_id):
                         yalign 0.5
                     text kd_tr(fragment[1]):
                         font "fonts/Rajdhani-SemiBold.ttf"
-                        size 28
+                        size (24 if refutation_id == "j15_archive_privacy" else 28)
                         color ("#73808c" if not available else ("#ffffff" if chosen else "#b9c9d6"))
                         yalign 0.5
                     if not available:
@@ -755,11 +755,11 @@ screen refutation_screen(refutation_id):
 
         text (_("CLIQUE SUR LES PENSÉES PARASITES AVANT QU'ELLES DISPARAISSENT") if data.get("parasite_thoughts") else _("Q / E OU MOLETTE : FRAGMENT  •  ROUGE : RÉFUTER  •  BLEU : CONFIRMER") if data.get("confirmations") else _("MOLETTE OU Q / E : CHANGER DE FRAGMENT     •     CLIC SUR UNE FAILLE : INJECTER")):
             font "fonts/Rajdhani-SemiBold.ttf"
-            size 22
-            color "#8fb4c8"
+            size 24
+            color "#b9d1df"
             kerning 1
-            xpos 640
-            ypos 1036
+            xalign .5
+            ypos 1030
 
         # --- Tir : faisceau, impact, verdict.
         if rf.shot is not None:

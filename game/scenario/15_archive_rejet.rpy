@@ -8,24 +8,25 @@ default j15_vote_shared_provisions = False
 default j15_vote_completed = False
 
 init python:
+    def j15_archive_cast():
+        return [("mara","neutre"), ("elias","neutre"), ("elen","neutre"), ("tomas","reflexion"), ("iris","neutre"), ("julian","neutre"), ("noam","neutre"), ("ryn","neutre"), ("sael","calme"), ("lysa","blase"), ("nyra","raison")]
+
     refutation_register(
         "j15_archive_privacy", title=_("ARCHIVE — LE PRIX DE LA TRANSPARENCE"), bg="bg_conclave",
         statements=[
             ("julian", "sourire", _("Nous pourrions enfin vérifier [[les décisions de Kami]] !")),
             ("tomas", "raison", _("Nous aurions accès aux [[rapports dont nous ne connaissons aujourd'hui que le résumé]].")),
             ("ryn", "agace", _("Si on avait pu lire [[le dossier personnel de Noam]] hier, on aurait peut-être compris ce qui lui arrivait.")),
-            ("iris", "raison", _("Elen n'a même pas envie de nous dire ce qu'elle a demandé à Goumi.")),
             ("julian", "determine", _("Kami possède déjà ces données. [[Ses sanctions restent les mêmes]].")),
             ("julian", "determine", _("[[Personne n'obtiendra de nouveau moyen de pression sur les autres]].")),
-            ("nyra", "raison", _("Le texte concerne toutes les informations détenues par ARCHIVE.")),
         ],
         fragments=[
             ("p5_transparence", _("Transparence publique")),
-            ("p5_donnees_privees", _("Toutes les informations — données privées")),
+            ("p5_donnees_privees", _("Données privées : accès intégral")),
             ("p5_validation", _("Commandement V")),
             ("p5_index_complet", _("Synchronisation des index")),
         ],
-        solution={(5, 0): "p5_donnees_privees"},
+        solution={(4, 0): "p5_donnees_privees"},
         miss={
             "default": _("Il faut montrer ce que les citoyens pourraient apprendre les uns sur les autres, pas seulement sur Kami."),
         },
@@ -64,10 +65,12 @@ label j15_vote_archive_begin:
         ("kael", "Si j'y arrive. Je te promets rien."),
         ("noam", "Merci."),
     ]) from _call_j15_archive_message
-    "Je garde ma tablette en main un moment. Kael ne m'en veut pas ouvertement, mais j'aurais pu le prévenir plus tôt."
+    "Je commence à écrire un autre message, mais je l'efface. Il m'a répondu. Je n'ai plus vraiment d'excuse pour lui faire perdre du temps."
+    pause .4
     $ showGroup([("iris", "neutre", .33), ("noam", "fatigue", .71)], instant=True)
-    iris "Tu viens ?"
-    noam "Ouais. Je sais même pas encore pour quoi je vais voter."
+    iris inquiet "Tu viens ? Je peux t'attendre encore un peu, hein."
+    noam hesitation "Non. Si je retourne le voir maintenant, on n'arrivera jamais à l'heure."
+    noam neutre "Ouais. Je sais même pas encore pour quoi je vais voter."
     iris raison "C'est pas grave. Moi non plus, j'ai pas envie de décider avant d'avoir entendu tout le monde."
     "Elle attend que je range ma tablette avant de repartir."
     $ hideGroup()
@@ -76,14 +79,18 @@ label j15_vote_archive_begin:
     call PLAY_DOOR_OPEN(renpy.displayable("bg_conclave")) from _call_j15_archive_conclave_door
     $ scripted_room_current = "conclave"
     scene bg_conclave at adaptive_fullscreen
+    play music audio.music_politics fadein 1.0 fadeout .6
     call trial_intro(subtitle=_("JOUR [current_day]")) from _call_j15_archive_trial_intro
     $ release_cam(t=0.0)
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
     with dissolve
-    play music audio.music_politics fadein 1.0 fadeout .6
     $ kd_direct.begin("debate", auto=True)
     $ kd_direct.shot("wide", hold=0)
-    "Onze représentants. Je reconnais la place de Kael avant même de reconnaître les visages."
+    "Je regarde les terminaux avant de rejoindre les autres. Celui de Kael est encore éteint."
+    pause .55
+    "Onze. Il ne viendra pas."
+    $ kd_direct.shot("wide", hold=2)
+    $ kd_direct.react("julian", "emphasis")
     julian sourire "Messieurs, mesdames ! Si nous parvenons à ouvrir ARCHIVE aujourd'hui, je vous offre à tous une lecture publique de mon dossier."
     lysa blase "Non merci."
     julian surpris "Je n'ai même pas précisé le contenu !"
@@ -118,13 +125,15 @@ label j15_vote_archive_begin:
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Bonjour à mes onze représentants présents ! Le douzième a apparemment trouvé une occupation plus intéressante."
-    kami "Cinquième scrutin. Rendre consultables par tous les citoyens toutes les informations détenues par ARCHIVE."
+    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami "Cinquième scrutin. Rendre consultables par tous les citoyens {k}toutes les informations{/k} détenues par ARCHIVE."
     kami "Le Commandement V impose actuellement la validation d'ARCHIVE pour toute information diffusée. Vous connaissez le règlement : au moins un suffrage favorable et aucun suffrage défavorable."
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Vous pouvez commencer. Ne vous pressez pas trop, j'adore quand vous vous disputez pour des choses dont vous ne connaissez pas encore le contenu."
     hide screen kami_broadcast_ui
     $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
     with dissolve
     $ kd_direct.begin("debate", auto=True)
     $ kd_direct.shot("wide", hold=0)
@@ -137,13 +146,21 @@ label j15_vote_archive_begin:
     mara agace "Oh, non. Ne recommencez pas."
     sael colere "Laisse-moi au moins terminer avant de décider que tu n'es pas d'accord !"
     ryn colere "Mais je suis d'accord ! Je veux les rapports aussi !"
-    julian sourire "Splendide ! Nous venons d'assister à une dispute entre deux personnes qui souhaitent la même chose. Il s'agit, mes amis, d'un progrès historique."
+    julian joie "Attendez, attendez ! J'aimerais qu'on note la date. Ryn et Sael sont d'accord."
+    sael fatigue "Ne fais pas de ça un événement."
+    ryn fatigue "On peut revenir aux familles ?"
     lysa blase "Tu vas pouvoir le mettre sur ton CV."
     tomas raison "J'ai demandé un rapport sur la distribution à Harmonie avant de venir ici. On m'a donné trois paragraphes. Il y avait une référence à un tableau que j'avais justement demandé à consulter."
     elias reflexion "T'as essayé de chercher le numéro du tableau plutôt que celui du rapport ?"
     tomas surpris "Non. Pourquoi ?"
+    $ kd_direct.shot("two", ("tomas", "elias"), hold=2)
     elias raison "Parce que je peux retrouver un plan de montage de la même façon dans les fiches de maintenance. Quand le document entier est inaccessible, parfois la pièce jointe a sa propre référence."
-    tomas reflexion "Tu me montreras après ?"
+    tomas reflexion "Tu me montreras après ? Attends, je crois que je l'ai encore..."
+    show screen j15_archive_document("rapport")
+    "Il fait défiler le rapport avant d'agrandir une ligne. Le lien vers le tableau reste inaccessible."
+    pause .45
+    hide screen j15_archive_document
+    elias raison "C'est ça, le numéro en bas. Note-le quelque part. Mais bon, rien ne dit que tu pourras l'ouvrir."
     julian agace "Vous êtes merveilleux. À peine a-t-on envisagé de libérer l'information que vous essayez déjà de trouver comment contourner sa rétention."
     elen inquiet "Moi, je voudrais retrouver une dame que j'ai vue dans un reportage sur les campements. Elle avait un petit garçon qui portait une veste beaucoup trop grande. J'ai cherché dans les rapports, j'ai trouvé plein de chiffres, mais je sais même pas si elle est arrivée quelque part."
     ryn fatigue "Tu pourras pas la retrouver avec juste ça."
@@ -153,14 +170,19 @@ label j15_vote_archive_begin:
     iris raison "Je veux dire, par toi ou par n'importe qui d'autre. Tu ne sais pas de quoi elle essaie de s'éloigner."
     elen inquiet "Je voulais juste savoir si elle allait bien."
     iris neutre "Je sais. C'est pas contre toi."
-    julian determine "C'est précisément le genre de démarche que nous pourrions rendre possible. Nous avons tous des questions auxquelles nous sommes incapables de répondre."
+    julian determine "Et on pourra enfin vérifier ce qu'on nous a raconté. Elen, tu te souviens du nom de la chaîne, au moins ?"
+    elen reflexion "Non... Attends, pourquoi ?"
+    nyra raison "Julian. Laisse-la chercher plus tard."
     nyra raison "Je vais te poser une question, Julian. Est-ce que tu as lu la formulation jusqu'au dernier mot ?"
     julian reflexion "Je n'en ai pas trouvé de particulièrement mystérieux."
     nyra raison "Alors lis-la."
+    show screen j15_archive_document("texte")
     julian agace "« Rendre consultables par tous les citoyens toutes les informations détenues par ARCHIVE. » Voilà. J'espère que l'interprétation était suffisamment captivante."
+    hide screen j15_archive_document
     lysa reflexion "Toutes."
     tomas raison "Oui. C'est ce qui est écrit."
     mara raison "Quoi, toutes ? Même ce qu'ils gardent sur nous ?"
+    call reactions([("elen","surpris"),("tomas","inquiet"),("iris","reflexion")]) from _call_j15_archive_scope_reactions
     nyra raison "Le texte ne distingue rien. Les décisions administratives, les données individuelles, les rapports qui ne sont pas diffusés."
     elen inquiet "Et ce qu'on a demandé à Goumi ?"
     elias reflexion "Je ne sais pas si Goumi transmet ses conversations à ARCHIVE."
@@ -205,16 +227,19 @@ label j15_vote_archive_begin:
     ryn colere "Parce que je peux enfin expliquer pourquoi j'aurais préféré avoir des informations plutôt que de me prendre un coup !"
     call reactions([("iris","colere"),("noam","inquiet"),("sael","inquiet")]) from _call_j15_archive_personal_reactions
     $ kd_direct.shot("medium", "julian", hold=0)
-    julian determine "Voilà une application concrète de ce texte ! Ce que Ryn décrit est justement la possibilité de partir de faits, et non de soupçons."
+    julian determine "Vous voyez ? Hier encore on a passé des heures à essayer de comprendre. Si on avait eu accès à quelque chose de concret..."
     noam colere "Non, attends."
     julian agace "Je termine ! Kami possédait déjà ces informations hier, Noam. Ses sanctions ne changent pas. Personne n'obtiendra de nouveau moyen de pression sur les autres."
     pause .35
     $ kd_direct.shot("close", "noam", hold=0)
     think "Il vient de dire que rien ne changeait entre nous. Pourtant, Ryn nous explique précisément ce qu'il aurait fait avec une information qu'il ne pouvait pas obtenir."
+    call reactions([("ryn","raison"),("noam","colere"),("julian","determine")]) from _call_j15_archive_objection_looks
     think "Il faut que je l'arrête. Maintenant."
+    stop music fadeout .25
     $ kd_direct.end(restore=False)
     $ release_cam(t=0.0)
     $ hideGroup()
+    # Durée estimée : 4 à 5 minutes (hors pauses joueur).
     jump j15_vote_archive_refutation
 
 
@@ -228,7 +253,7 @@ label j15_vote_archive_refutation:
         $ kd_polish_reset()
         $ release_cam(t=0.0)
         scene bg_conclave at adaptive_fullscreen
-        $ showGroup([("noam", "reflexion", .30), ("nyra", "raison", .70)], instant=True)
+        $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
         nyra raison "Noam. Ne confonds pas le droit de consulter les décisions de Kami avec l'accès au dossier de ton voisin. C'est cette distinction qu'il faut établir."
         $ hideGroup()
         menu:
@@ -236,6 +261,8 @@ label j15_vote_archive_refutation:
                 jump j15_vote_archive_refutation
             "Répondre sans chronomètre":
                 jump j15_vote_archive_accessible
+            "Laisser les autres intervenir":
+                jump j15_vote_archive_response
     jump j15_vote_archive_response
 
 label j15_vote_archive_accessible:
@@ -255,19 +282,29 @@ label j15_vote_archive_response:
     $ kd_polish_reset()
     $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
     with dissolve
     $ kd_direct.begin("confrontation", auto=True)
     $ kd_direct.shot("close", "noam", hold=0)
-    call play_noam_interupt from _call_j15_archive_noam_objection
+    if j15_vote_refuted:
+        call play_noam_interupt from _call_j15_archive_noam_objection
+    else:
+        $ kd_direct.shot("medium", "iris", hold=1)
+        iris raison "Attends, Julian. Si Ryn a accès au dossier de Noam et qu'il décide de s'en servir contre lui, c'est bien un moyen de pression de plus. Tu viens d'entendre ce qu'il nous a dit."
+        noam hesitation "C'est ce que j'essayais de dire."
     $ kd_music_cue(kd_ost("music_politics", "music_politics"), fadein=.35, fadeout=.4)
     $ kd_direct.shot("close", "noam", hold=0)
-    noam determine "Attends, Julian ! Tu viens de dire que personne n'obtiendra de nouveau moyen de pression. Mais Ryn vient de dire ce qu'il aurait fait de mon dossier s'il avait pu le lire !"
+    if j15_vote_refuted:
+        noam determine "Attends, Julian ! Tu viens de dire que personne n'obtiendra de nouveau moyen de pression. Mais Ryn vient de dire ce qu'il aurait fait de mon dossier s'il avait pu le lire !"
+        $ award_stat_xp("logique", 1)
     julian reflexion "Il aurait peut-être compris ce qui t'arrivait."
     noam colere "Il y avait pas besoin de mon dossier pour comprendre que j'avais envie qu'il me lâche !"
-    ryn colere "Oh, ça va. Je t'ai dit que je voulais savoir ce que t'avais !"
+    $ kd_direct.shot("two", ("noam", "ryn"), hold=3)
+    ryn agace "J'ai cru qu'il t'était arrivé quelque chose, Noam. Quand tu refuses de nous répondre et que t'essaies de partir, qu'est-ce que tu veux que je pense ?"
+    noam colere "Que j'ai envie que tu me laisses tranquille. T'as besoin de mon dossier pour comprendre ça ?"
     noam colere "Et si t'avais trouvé un truc qui te paraissait suspect, t'aurais fait quoi ? Tu m'aurais laissé sortir ?"
-    ryn agace "Ça dépend !"
+    ryn hesitation "Bah... ça dépend de ce que je trouve !"
+    stop music fadeout .25
     pause .3
     call cutin("noam", _("ÇA DÉPEND ?"), expr="colere") from _call_j15_archive_noam_cutin
     $ kd_direct.shot("close", "noam", hold=0)
@@ -282,14 +319,18 @@ label j15_vote_archive_response:
     call reactions([("elen","inquiet"),("elias","surpris"),("tomas","inquiet")]) from _call_j15_archive_breakdown
     $ kd_direct.shot("wide", hold=0)
     "Pendant quelques secondes, plus personne ne s'écoute. Elias essaie de dire quelque chose ; Julian parle par-dessus lui. Ryn et Mara s'engueulent sur ce que je viens de dire."
+    $ kd_direct.shot("wide", hold=2)
     nyra colere "ASSEZ !"
+    $ kd_direct.shot("medium", "nyra", hold=2)
     pause .45
     nyra raison "Ryn. Ce que tu aurais fait hier, tu ne le sais pas. Noam n'a pas à te montrer son dossier. Ce n'est pas négociable ici."
     ryn agace "J'ai compris."
     noam colere "Non, t'as pas compris !"
     iris raison "Noam. Laisse. Il a entendu."
     lysa raison "Et Julian, t'as toujours pas répondu à sa question."
-    julian agace "Très bien ! Je retire l'affirmation. Certaines personnes pourront effectivement obtenir des informations qu'elles n'avaient pas. J'admets que ça change quelque chose. Mais en quoi est-ce suffisant pour renoncer à tous les autres renseignements ?"
+    $ kd_music_cue(kd_ost("music_politics", "music_politics"), fadein=1.0, fadeout=.4)
+    julian fatigue "D'accord. J'ai dit une connerie. Noam, je retire ce que j'ai dit sur ton dossier."
+    julian determine "Mais les autres rapports ? J'y ai pensé bien avant de venir ici. On n'aura peut-être jamais une autre occasion de les obtenir."
     noam fatigue "J'en sais rien. C'est pas moi qui ai écrit ce texte."
     julian determine "Alors réponds à ceci. Si une famille a besoin d'un document pour prouver qu'un de ses membres a été injustement éliminé, tu voudrais le lui refuser parce que Ryn s'est mal comporté hier ?"
     noam colere "Mais non, putain !"
@@ -310,35 +351,43 @@ label j15_vote_archive_response:
     tomas raison "Elle peut au moins nous dire s'il y a une exception pour les dossiers individuels."
     nyra raison "D'accord. Je lui transmets la question."
     julian fatigue "Très bien. Mais s'il vous plaît, une réponse. Pas un nouveau discours sur la définition de l'information."
+    $ kd_direct.shot("medium", "iris", hold=2)
+    iris raison "Kami, est-ce que les informations personnelles sur les enfants et leurs familles seraient consultables par n'importe qui ? Même sans leur accord ?"
     $ kd_direct.end(restore=False)
     $ release_cam(t=0.0)
     $ hideGroup()
     play sound sfx_announce
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    $ bc_show("iris", "raison")
-    iris raison "Kami, est-ce que les informations personnelles sur les enfants et leurs familles seraient consultables par n'importe qui ? Même si les gens concernés ne donnent pas leur accord ?"
-    $ bc_hide()
     kami "L'amendement ne contient aucune exception pour les informations médicales ou celles des mineurs détenues par ARCHIVE."
-    $ bc_show("iris", "inquiet")
-    iris inquiet "Alors... est-ce qu'on peut ajouter une exception ? On ouvre les rapports sur tes décisions, mais pas les données personnelles. Ça nous éviterait de nous disputer sur un truc que personne ici ne veut."
-    $ bc_hide()
-    kami "Non. Vous ne pouvez pas réécrire aujourd'hui les propositions déposées le premier jour."
-    $ bc_show("iris", "agace")
-    iris agace "Même pas retirer une partie ? On est onze ici, on pourrait se mettre d'accord."
-    $ bc_hide()
-    kami "Vous votez sur le texte qui a été tiré au sort. Je vous rappelle que ce n'est pas moi qui l'ai rédigé."
-    $ bc_show("iris", "colere")
-    iris colere "Oui, bon, on a compris."
-    $ bc_hide()
+    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami "Vous aviez pourtant toute la journée pour choisir vos mots. Je vous laisse admirer le résultat."
     hide screen kami_broadcast_ui
-    $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
-    with dissolve
+    $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
     $ kd_direct.begin("debate", auto=True)
-    $ kd_direct.shot("wide", hold=0)
-    pause .45
+    call reactions([("iris","inquiet"),("elen","triste"),("julian","inquiet")]) from _call_j15_archive_privacy_reactions
+    iris inquiet "Alors on change le texte. On ouvre les rapports sur tes décisions, pas les dossiers des gens."
+    nyra raison "Je vérifie."
+    show screen j15_archive_document("verrou")
+    pause .65
+    hide screen j15_archive_document
+    nyra fatigue "Non. La formulation est verrouillée depuis le premier jour."
+    iris colere "Même pas retirer une partie ? On est onze ici, on pourrait se mettre d'accord."
+    $ kd_direct.end(restore=False)
+    $ release_cam(t=0.0)
+    $ hideGroup()
+    show screen kami_broadcast_ui
+    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami "Vous votez sur le texte tiré au sort. Vous ne pouvez pas réécrire aujourd'hui les propositions déposées le premier jour."
+    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami "Quelle chance que je ne sois pas responsable de sa rédaction !"
+    hide screen kami_broadcast_ui
+    scene bg_conclave at adaptive_fullscreen
+    $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
+    $ kd_direct.begin("debate", auto=True)
+    $ kd_direct.shot("wide", hold=3)
+    pause .55
     iris colere "C'est complètement con."
     elen surpris "Iris..."
     iris agace "Non, mais on pourrait tous être d'accord ! Il suffirait de changer trois mots ! On est onze à en parler, ça fait quoi si on les change ?"
@@ -348,7 +397,8 @@ label j15_vote_archive_response:
     mara raison "Bon. Et toi, t'es prêt à ce qu'on lise les dossiers des gamins ?"
     julian agace "Non ! Et j'aimerais que tu arrêtes de me poser la question comme si j'allais personnellement les distribuer dans la rue."
     mara raison "Mais tu vas voter pour."
-    julian determine "Oui. Je suis prêt à accepter ce risque parce que je ne veux pas que les personnes qui détiennent les informations soient aussi les seules à décider si nous avons le droit de savoir ce qu'elles ont fait."
+    $ kd_direct.shot("close", "julian", hold=1)
+    julian fatigue "Oui. Ça ne me plaît pas, Mara. Mais si quelqu'un me donne une autre façon d'obtenir le rapport de la personne qui a disparu, je prends. Je veux pas sortir d'ici avec les mêmes trois lignes qu'avant."
     sael reflexion "Il est possible que ce soit la seule chance que nous ayons d'obtenir certains rapports."
     ryn raison "Et les gens dont vous parlez auront peut-être aussi accès à des choses qui peuvent les aider."
     iris fatigue "Peut-être."
@@ -388,6 +438,7 @@ label j15_vote_archive_response:
     $ kd_direct.end(restore=False)
     $ release_cam(t=0.0)
     $ hideGroup()
+    # Durée estimée : 4 à 5 minutes (hors interactions).
     jump j15_vote_archive_ballot
 
 
@@ -395,13 +446,13 @@ label j15_vote_archive_ballot:
     $ kd_polish_reset()
     $ release_cam(t=0.0)
     $ vote_phase3_amendment_override = DOSSIER_PROPOSITIONS["p5_vote_archive"]["formulation"]
-    $ vote_phase3_time_left = 10
+    $ vote_phase3_time_left = 20
     $ vote_phase3_hover_side = None
     $ vote_phase3_player_choice = None
     $ renpy.block_rollback()
     stop music fadeout .6
     scene black with dissolve
-    $ _j15_ballot = renpy.call_screen("vote_screen")
+    $ _j15_ballot = renpy.call_screen("vote_screen", duration=20, archive_vote=True)
     $ j15_vote_choice = _j15_ballot if _j15_ballot in ("pour", "contre", "abstention") else "abstention"
     # 9 autres présents pour ; Iris contre suite à la réfutation ; Kael absent.
     # Les noms ne sont jamais associés aux bulletins affichés.
@@ -414,6 +465,7 @@ label j15_vote_archive_ballot:
     $ vote_phase3_current_vote = None
     $ vote_phase3_tally_index = 0
     $ vote_phase3_tally_done = False
+    $ j3_vote_first_against_hold = False
     $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=.6)
     $ renpy.call_screen("vote_phase3_tally_screen")
     $ j15_archives_open = False
@@ -426,14 +478,24 @@ label j15_vote_archive_ballot:
     show screen kami_broadcast_ui
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Et voilà ! Au moins un vote défavorable. L'amendement est rejeté. Les droits d'accès à ARCHIVE demeurent inchangés."
-    kami "Merci pour votre participation. Vous pouvez disposer."
+    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami "Vous pouvez avoir presque tout le monde de votre côté et rentrer les mains vides. Merci pour votre participation."
+    kami "Vous pouvez disposer."
     hide screen kami_broadcast_ui
     $ release_cam(t=0.0)
     scene bg_conclave at adaptive_fullscreen
-    $ showGroup([("mara", "neutre"), ("elias", "fatigue"), ("elen", "neutre"), ("tomas", "reflexion"), ("iris", "neutre"), ("julian", "sourire"), ("noam", "fatigue"), ("ryn", "agace"), ("sael", "neutre"), ("lysa", "blase"), ("nyra", "raison")], instant=True)
+    $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
     with dissolve
     $ kd_direct.begin("debate", auto=True)
-    julian agace "On y était presque. Je sais même pas quand on aura une autre occasion pareille."
+    $ kd_direct.shot("wide", hold=2)
+    pause .75
+    if j15_vote_choice == "contre":
+        think "J'ai appuyé contre. Je savais que ça pouvait arriver. Je ne m'attendais pas à avoir autant de mal à regarder Julian."
+    elif j15_vote_choice == "pour":
+        think "Mon bulletin n'a rien changé. Je regarde le terminal éteint et j'essaie de ne pas revenir sur ce que j'ai choisi."
+    else:
+        think "Je n'ai pas bloqué le texte. Pourtant je n'arrive pas à me sentir extérieur à ce résultat."
+    julian decu "On y était presque. Je sais même pas quand on aura une autre occasion pareille."
     ryn colere "Bon, qui a voté contre ? On a passé une heure à discuter, j'aimerais au moins savoir qui nous a bloqués."
     nyra raison "Non. Les bulletins sont secrets. Si quelqu'un veut expliquer son vote, il le fera de lui-même. Je ne veux pas d'interrogatoire."
     tomas fatigue "On peut être déçus sans recommencer ce qui s'est passé après le dernier scrutin. Rentrez, on en reparlera quand on sera moins énervés."
@@ -450,7 +512,13 @@ label j15_vote_archive_ballot:
     noam colere "Mais tu veux vraiment recommencer ?!"
     iris colere "Ryn. Laisse-le."
     pause .4
-    "Ryn sort sans nous répondre. Julian reste devant son terminal éteint."
+    $ kd_direct.leave("ryn", fast=True)
+    "Ryn sort sans nous répondre. Les autres commencent à ranger leurs affaires."
+    $ kd_direct.end(restore=False)
+    $ showGroup([("julian","decu", .52)], instant=True)
+    $ release_cam(t=0.0)
+    pause .65
+    "Julian reste devant son terminal éteint. Il ne bouge même pas lorsque je passe à côté de lui."
     $ kd_direct.end(restore=False)
     $ release_cam(t=0.0)
     $ hideGroup()
@@ -462,13 +530,15 @@ label j15_vote_archive_ballot:
     "Iris me rejoint dans le couloir."
     $ showGroup([("iris", "fatigue", .30), ("noam", "reflexion", .70)], instant=True)
     iris fatigue "Noam. T'as un moment ce soir ? J'aimerais qu'on parle, mais pas ici."
-    noam "Ouais. Dans ma chambre ?"
+    noam neutre "Ouais. Dans ma chambre ?"
     iris neutre "D'accord. Je vais d'abord passer dans ma chambre. Je te rejoins tout à l'heure."
     $ hideGroup()
     $ kd_polish_reset()
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_j15_archive_room_door
     scene bg_chambre at adaptive_fullscreen with fade
-    "Je rentre me reposer. J'ai encore des arguments qui tournent dans ma tête, mais pour une fois je n'ai pas perdu une partie de mon après-midi."
+    "Je pose la tablette sur le bureau. J'ouvre la conversation de Kael, puis je la referme avant d'avoir écrit quoi que ce soit."
+    "Je n'ai pas faim. Je m'allonge tout habillé, avec encore la voix de Ryn dans la tête."
+    # Durée estimée : 1 à 2 minutes, dépouillement compris.
     jump j15_vote_archive_evening
 
 label j15_vote_archive_evening:
@@ -478,12 +548,15 @@ label j15_vote_archive_evening:
     scene bg_chambre at adaptive_fullscreen with fade
     play music audio.music_friendship_02 fadein 1.5 fadeout .6
     "Quelqu'un frappe à la porte. Je reconnais Iris avant même d'avoir fini de l'ouvrir."
-    $ showGroup([("iris", "fatigue", .30), ("noam", "neutre", .70)], instant=True)
+    $ showGroup([("iris", "fatigue", .36), ("noam", "neutre", .64)], instant=True)
+    $ kd_direct.begin("casual", auto=False)
+    $ kd_direct.shot("wide", hold=0)
     iris fatigue "Je peux entrer ? J'ai pas envie que Ryn me tombe dessus."
-    noam "Bien sûr. Assieds-toi."
-    "Elle regarde le cache devant la caméra."
-    iris "Ça enregistre encore le son, hein ?"
-    noam "Ouais. Si tu veux, on parle doucement."
+    noam neutre "Bien sûr. Assieds-toi."
+    "Elle s'installe sur le bord du lit. Avant de parler, elle lève les yeux vers le cache devant la caméra."
+    $ kd_direct.shot("two", ("iris", "noam"), hold=3)
+    iris neutre "Ça enregistre encore le son, hein ?"
+    noam neutre "Ouais. Si tu veux, on parle doucement."
     iris fatigue "Tant pis. C'est moi qui ai voté contre."
     if j15_vote_choice == "contre":
         noam surpris "Toi aussi ?"
@@ -497,45 +570,59 @@ label j15_vote_archive_evening:
         "La rassurer.":
             noam raison "Tu les as pas condamnées à ne jamais savoir. Tu as refusé un texte qui mélangeait deux problèmes. C'est pas la même chose."
             iris fatigue "J'aimerais bien réussir à me le dire sans me sentir comme une merde."
+            noam neutre "Tu peux pas refaire le vote toute seule dans ta tête, Iris. On était onze."
+            iris hesitation "Ouais. Je sais. Merci."
         "Lui dire que le rejet a aussi un prix.":
             noam fatigue "Je comprends ton vote. Mais je pense aussi aux gens de Limen. On peut pas faire comme si le résultat n'avait aucune conséquence."
             iris raison "Je sais. C'est précisément pour ça que je voulais t'en parler."
+            iris fatigue "J'avais même commencé un message pour demander un rapport. J'ai tout effacé. Je me sens pas mieux pour autant."
+            noam neutre "Tu as le droit de regretter une conséquence sans regretter ton choix."
         "Partager ses doutes.":
             noam fatigue "J'arrive pas à décider lequel des deux me paraît le pire. Tout savoir ou rester comme ça."
             iris neutre "Ouais. Au moins, on est deux."
+            noam fatigue "J'aurais préféré qu'on vote sur deux textes. Là, j'arrive même pas à expliquer mon propre choix sans me contredire."
+            iris sourire "Tu veux qu'on rédige le prochain ensemble ? Avec un dictionnaire et un marteau pour ceux qui veulent rajouter un mot."
     "Elle se frotte les yeux puis regarde les provisions sur mon bureau."
     iris surpris "Eh ben. T'as dévalisé la cafétéria ?"
-    noam "Non, quelqu'un a laissé ça devant ma porte ce matin. Je sais même pas qui."
+    noam neutre "Non, quelqu'un a laissé ça devant ma porte ce matin. Je sais même pas qui."
     iris reflexion "Un sac entier ?"
-    noam "Ouais. Avec un mot pour me dire de rester tranquille."
+    noam neutre "Ouais. Avec un mot pour me dire de rester tranquille."
     iris fatigue "Au moins quelqu'un a eu une façon moins débile de s'inquiéter pour toi."
     menu:
         "Partager les provisions avec Iris.":
             $ j15_vote_shared_provisions = True
             "Je prends deux paquets et lui en tends un."
-            noam "Tiens. On peut manger ici si t'as pas envie de retourner là-bas."
-            iris "T'es sûr ?"
-            noam "Il y en a encore. Prends."
-            "Elle finit par accepter. On ouvre les paquets et mange en parlant de tout sauf du vote."
+            noam neutre "Tiens. On peut manger ici si t'as pas envie de retourner là-bas."
+            iris neutre "T'es sûr ?"
+            noam neutre "Il y en a encore. Prends."
+            "Elle finit par accepter. Elle retourne son paquet et commence à lire les ingrédients à voix haute."
+            iris reflexion "Attends, tu comprends ce que c'est, ça ?"
+            noam sourire "Pas la moindre idée. Mais ça se mange."
+            iris sourire "Quelle confiance. On dirait Elen."
+            "On finit chacun notre paquet."
         "Garder les provisions pour plus tard.":
             "Je referme le sac. J'ai encore ce drôle de sentiment de ne pas savoir d'où vient tout ça."
-            noam "Je vais garder le reste pour demain. Désolé."
+            noam neutre "Je vais garder le reste pour demain. Désolé."
             iris neutre "Pas de souci. Je passerai prendre quelque chose en repartant."
     iris reflexion "Au fait, regarde. J’avais commencé à préparer un exercice pour les enfants avant de venir ici. Un petit débat. Si je leur propose d’ouvrir toutes les archives, tu crois qu’ils vont trouver le même problème que nous ?"
     noam neutre "Si tu leur dis qu’ils pourront lire les secrets de leurs copains, je pense qu’ils vont voter pour avant que tu termines ta phrase."
     iris sourire "C’est bien pour ça que je veux leur faire défendre l’autre avis après. Ils sont très forts pour se donner raison. Beaucoup moins pour essayer de comprendre celui qu’ils viennent d’engueuler."
     noam sourire "Tu veux venir leur donner des cours au Conclave ?"
     iris sourire "Non merci. J’ai déjà assez de boulot avec les vrais enfants."
-    "Elle me montre quelques exemples sur sa tablette. On se dispute gentiment sur celui qui serait le plus drôle à proposer."
+    "Elle me montre quelques exemples sur sa tablette."
+    iris sourire "Regarde celui-là. Les enfants doivent défendre une idée pendant cinq minutes, puis l'inverse."
+    noam taquin "Fais-les commencer avec un sujet facile. Genre, qui doit débarrasser la table."
+    iris rire "Tu serais surpris. J'ai déjà essayé avec les places près de la fenêtre. J'ai cru qu'on allait finir par devoir organiser des élections."
     iris fatigue "Tu sais ce qui me manque le plus ? Pouvoir rentrer chez moi sans avoir quelqu'un qui me demande ce que je compte faire le lendemain."
-    noam "Moi, c'est Juliette qui me manque. Elle me demanderait la même chose, mais au moins ça me ferait plaisir."
+    noam neutre "Moi, c'est Juliette qui me manque. Elle me demanderait la même chose, mais au moins ça me ferait plaisir."
     iris sourire "Tu vas avoir trente jours de retard dans ses histoires. Prépare-toi."
-    noam sourire "Elle a déjà prévu de me raconter chaque journée, j'en suis sûr."
+    noam sourire "À mon avis, elle a déjà prévu de me raconter chaque journée."
     "Je ris. Ça me fait bizarre de pouvoir finir une conversation sans avoir besoin de me défendre."
     iris neutre "Merci d'être venu au vote, au fait. Même si c'est pas la journée qu'on aurait voulue."
-    noam "Merci d'être venue me voir."
+    noam neutre "Merci d'être venue me voir."
     "Elle se lève et remet sa veste en place."
-    iris "Allez. Dors un peu. On se voit demain."
+    iris neutre "Allez. Dors un peu. On se voit demain."
+    $ kd_direct.end(restore=False)
     $ hideGroup()
     "Je referme la porte derrière elle et m'assieds sur mon lit. J'ai à peine commencé à retirer mes chaussures que ma tablette vibre."
     call messenger_play("nyra", "nyra", [
@@ -553,8 +640,9 @@ label j15_vote_archive_evening:
     "Je repose ma tablette. Nyra avait déjà fait garder une portion pour moi hier. Je suppose qu'elle veut simplement s'assurer qu'on en a assez pour les prochains jours."
     stop music fadeout 2.0
     $ current_period = "Nuit"
-    "Le sac est toujours sur mon bureau. Je le replie du mieux que je peux avant d'éteindre la lumière."
-    "Demain, j'essaierai de savoir qui me l'a laissé."
+    "Le sac est toujours sur mon bureau. Je récupère le mot, le glisse dessous et replie le sac."
+    pause .55
+    "J'éteins la lumière."
 
 
     scene black with dissolve
@@ -566,6 +654,7 @@ label j15_vote_archive_evening:
     $ devoures_choice = "refuser"
     $ devoures_policy = "collectif"
     call end_day("16", sleeping=True) from _call_end_day_devoures_j15
+    # Durée estimée : 2 à 3 minutes, selon choix de dialogue.
     jump devoures_j16
 
 screen j15_archive_end_preview():
@@ -583,3 +672,25 @@ screen j15_archive_end_preview():
             text _("JOUR 15 — TERMINÉ") size 42 color "#91DDF3" xalign .5
             text _("Cette chronologie se poursuit désormais à partir du jour 16. Rechargez votre sauvegarde avant la fin de la journée pour continuer.") size 27 color "#E1EDF5" xmaximum 900
             textbutton _("RETOURNER AU MENU PRINCIPAL") style "kd_evolution_button" xalign .5 action MainMenu(confirm=False)
+
+# Insert documentaire : aucune donnée nouvelle, uniquement ce que le débat établit.
+screen j15_archive_document(kind):
+    zorder 80
+    frame:
+        xalign .5
+        ypos 110
+        xsize 1180
+        padding (42, 30)
+        background Solid("#081523F7")
+        vbox:
+            spacing 20
+            if kind == "rapport":
+                text _("ARCHIVE / RAPPORT DE DISTRIBUTION") size 30 color "#84D8FA"
+                text _("Rapport : district Harmonie") size 25 color "#E7EEF4"
+                text _("Annexe — tableau de répartition") size 33 color "#E7EEF4"
+                text _("ANNEXE — ACCÈS REFUSÉ") size 27 color "#FF8D94"
+            else:
+                text _("ARCHIVE / AMENDEMENT") size 30 color "#84D8FA"
+                text _("Rendre consultables par tous les citoyens {color=#84D8FA}toutes les informations{/color} détenues par ARCHIVE.") size 36 text_align .5 xalign .5
+                if kind == "verrou":
+                    text _("DÉPÔT CLÔTURÉ — MODIFICATION INDISPONIBLE") size 27 color "#FF8D94"

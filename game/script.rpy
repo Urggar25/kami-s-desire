@@ -333,11 +333,11 @@ transform char_restore:
     yoffset 0
     ease 0.12 matrixcolor TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0)
 
-transform char_dim(a=0.35, scale=1.0):
+transform char_dim(a=0.35, scale=1.0, gentle=False):
     alpha 1.0
     zoom scale
     yoffset 0
-    ease 0.14 matrixcolor TintMatrix("#8d97b8") * BrightnessMatrix(-0.80 * a) * SaturationMatrix(0.55)
+    ease 0.14 matrixcolor (TintMatrix("#ced8e8") * BrightnessMatrix(-0.12) * SaturationMatrix(0.80) if gentle else TintMatrix("#8d97b8") * BrightnessMatrix(-0.80 * a) * SaturationMatrix(0.55))
 
 # Nouveau locuteur : retour en pleine lumière + petit sursaut vertical.
 transform char_restore_scaled(scale=1.0):
@@ -534,7 +534,7 @@ init python:
         z = base_z
         scale = st.get("group_scale",1.0)
         if mode == "dim":
-            at_list.append(char_dim(0.35, scale))
+            at_list.append(char_dim(0.35, scale, st.get("group_conclave", False)))
         elif mode == "focus":
             at_list.append(char_focus(scale))
             z = 500

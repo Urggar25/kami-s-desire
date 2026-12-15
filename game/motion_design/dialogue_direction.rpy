@@ -181,7 +181,7 @@ transform kd_direct_pose(x, y, scale=1.0, facing=1, dim=0.0, dx=0, dy=0, t=.22, 
     zoom scale
     xzoom facing
     alpha 1.0
-    matrixcolor (TintMatrix("#8d97b8") * BrightnessMatrix(dim) * SaturationMatrix(0.55) if dim < 0 else TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0))
+    matrixcolor (TintMatrix("#ced8e8") * BrightnessMatrix(dim) * SaturationMatrix(0.80) if -0.20 < dim < 0 else TintMatrix("#8d97b8") * BrightnessMatrix(dim) * SaturationMatrix(0.55) if dim < 0 else TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0))
     xoffset 0
     yoffset (10 if active else 0)
     easeout t xoffset dx yoffset dy
@@ -194,7 +194,7 @@ transform kd_direct_move(x0, x, y, scale=1.0, facing=1, t=.35, dim=0.0):
     zoom scale
     xzoom facing
     alpha 1.0
-    matrixcolor (TintMatrix("#8d97b8") * BrightnessMatrix(dim) * SaturationMatrix(0.55) if dim < 0 else TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0))
+    matrixcolor (TintMatrix("#ced8e8") * BrightnessMatrix(dim) * SaturationMatrix(0.80) if -0.20 < dim < 0 else TintMatrix("#8d97b8") * BrightnessMatrix(dim) * SaturationMatrix(0.55) if dim < 0 else TintMatrix("#ffffff") * BrightnessMatrix(0.0) * SaturationMatrix(1.0))
     ease t xalign x
 
 transform kd_direct_arrive(x, y, scale=1.0, facing=1, dx=90, t=.3):
@@ -252,8 +252,8 @@ init python:
         speaker = store.kd_direction_speaker
         active = speaker == tag
         if dim is None:
-            dim = -0.28 if speaker is not None and not active else 0.0
-        if active and len(kd_direct_visible()) < 4:
+            dim = (-0.12 if st.get("group_conclave") else -0.28) if speaker is not None and not active else 0.0
+        if active and len(kd_direct_visible()) < 4 and store.kd_direction_profile != "casual":
             scale = max(scale, .98)
         # Match historical speaker contrast and foreground ordering.
         # Keep the authored composition and camera untouched.
@@ -383,6 +383,10 @@ init python:
                 else:
                     z = min(z, 1.67)
                 x,y = kd_direct_center_for(mid,z),(.34 if kind in ("close","reaction","isolate") else .40)
+                if targets and all(store.char_state[a].get("group_conclave") for a in targets):
+                    rows = [store.char_state[a].get("y", 1.0) for a in targets]
+                    # Recentrer la hauteur sur la rangée effectivement filmée.
+                    y = .20 if max(rows) < .5 else (.46 if min(rows) > .5 else .34)
             kd_direct_cam_apply(x,y,z,t,"easeout" if kind=="reaction" else "ease")
             store.kd_direction_plan,store.kd_direction_targets = kind,targets
             store.kd_direction_age = 0
@@ -521,6 +525,13 @@ init python:
                 return True
             # Focus is independent of camera holds, locks and cut cadence.
             if store.kd_direction_speaker != tag:
+                previous_speaker = store.kd_direction_speaker
+                if previous_speaker in visible and store.char_state[previous_speaker].get("group_conclave"):
+                    old = store.char_state[previous_speaker]
+                    if kd_direct_expression(previous_speaker) in ("colere", "colere_noire", "colere2", "rire", "rire_profond", "joie"):
+                        # Revenir à une expression d'écoute plutôt que figer le cri.
+                        old["expr"] = "neutre"
+                        renpy.show(previous_speaker + " neutre", tag=previous_speaker, layer="master")
                 store.kd_direction_speaker = tag
                 kd_direct_refresh_focus()
             store.kd_direction_age += 1
@@ -556,6 +567,14 @@ init python:
             # Never let a dense cast remain a static wall of sprites.
             if len(visible)>=6:
                 if previous != tag:
+                    if store.char_state[tag].get("group_conclave"):
+                        if previous in visible and abs(cinema_actor_center(previous)-cinema_actor_center(tag)) < .24 and age >= 2:
+                            self.shot("two", (previous, tag), hold=1)
+                        elif age >= 3 and len(recent) >= 3:
+                            self.shot("wide", hold=1)
+                        else:
+                            self.shot("medium", tag, hold=0)
+                        return True
                     kind = "field" if plan in ("reverse","wide","retreat") else "reverse"
                     if age>=3 and len(recent)>=3 and plan not in ("wide","retreat"):
                         kind = "medium"
