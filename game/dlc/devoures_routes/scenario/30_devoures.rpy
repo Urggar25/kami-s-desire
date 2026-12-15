@@ -14,9 +14,10 @@ label devoures_j30:
         "Je mets la main dans ma poche sans réfléchir. Elle est vide. J'espère que Nyra ne gardera pas la clé une fois qu'on aura fermé le dernier stock."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
     play music audio.music_politics fadein .7 volume .43
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_j30_intro
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_devoures_j30_intro
+    $ trial_session_group([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
     mara fatigue "Tu crois qu'on va nous laisser manger dans la navette ?"
     kael neutre "Si tu prends ton paquet, oui."
     mara raison "Je pensais à un vrai repas. Je sais même plus ce qu'ils servaient en venant."
@@ -103,7 +104,8 @@ label devoures_j30:
     kami "Vous pouvez voter."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
+    $ trial_session_group([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
     if devoures_policy == "collectif":
         sael raison "Noam, je veux te demander un truc avant que tu votes. Tu t'es engagé à ce que personne ne perde son repas à cause d'une faute. Je voudrais qu'on se rappelle de ça après."
         noam raison "On s'en rappellera."
@@ -128,6 +130,7 @@ label devoures_j30:
     $ vote_phase3_hover_side = None
     $ vote_phase3_player_choice = None
     $ renpy.block_rollback()
+    $ trial_end()
     $ devoures_final_ballot = renpy.call_screen("vote_screen")
     $ devoures_final_ballot = devoures_final_ballot if devoures_final_ballot in ("pour", "contre", "abstention") else "abstention"
     if devoures_final_ballot == "pour":
@@ -156,8 +159,9 @@ label devoures_j30:
     kami "La navette pour la Terre part à dix heures. Merci de libérer la salle et de vérifier vos effets personnels."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
     stop music fadeout 1.0
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
+    $ trial_session_group([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
     if devoures_final_ballot == "contre":
         ryn colere "On n'a pas réussi. Même ça, on n'a pas réussi."
         mara fatigue "Ryn, on ne sait pas pourquoi."
@@ -187,6 +191,7 @@ label devoures_j30:
     noam triste "Iris."
     "Sa place est vide. Il n'y aura pas de douzième bulletin."
     nyra fatigue "On y va."
+    $ trial_end()
     $ hideGroup()
     "Je prends ma tablette. La discussion avec Iris du quinze est encore dans mes messages. Je retrouve Elen dans le couloir."
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
