@@ -94,7 +94,7 @@ init python:
         if st.get("group_conclave"):
             if mode == "focus":
                 x,y,scale,opacity = kd_conclave_frame_pose(tag, (tag,), "medium")
-                renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=[kd_conclave_group_pose(x,y,scale,0),kd_character_motion(name)], zorder=z)
+                renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=[kd_conclave_group_pose(x,y,scale,.025,True),kd_character_motion(name)], zorder=st.get("zorder",z))
             return
         base = [Position(xalign=x, ypos=y, yanchor=min(1.0, y))]
         if mode == "focus":
@@ -194,8 +194,9 @@ transform kd_direct_pose(x, y, scale=1.0, facing=1, dim=0.0, dx=0, dy=0, t=.22, 
     easeout t xoffset dx yoffset dy
     ease t xoffset 0 yoffset 0
 
-# Composition permanente du débat : lumière seule, aucune disparition.
-transform kd_conclave_group_pose(x, y, scale=1.0, dim=0.0):
+# Composition permanente : contraste et léger accent vertical, sans
+# téléportation, changement de profondeur ou disparition.
+transform kd_conclave_group_pose(x, y, scale=1.0, dim=0.0, active=False):
     subpixel True
     xalign x
     ypos y
@@ -204,8 +205,8 @@ transform kd_conclave_group_pose(x, y, scale=1.0, dim=0.0):
     xzoom 1.0
     alpha 1.0
     xoffset 0
-    yoffset 0
-    matrixcolor BrightnessMatrix(dim) * SaturationMatrix(1.0 if dim == 0.0 else .90)
+    yoffset (-5 if active else 0)
+    matrixcolor BrightnessMatrix(dim) * SaturationMatrix(1.0 if dim >= 0.0 else .96)
 
 transform kd_direct_move(x0, x, y, scale=1.0, facing=1, t=.35, dim=0.0):
     subpixel True
@@ -267,6 +268,20 @@ init python:
         st = kd_conclave_restore_geometry(tag)
         return st.get("x", .5), st.get("y", 1.0), st.get("group_scale", 1.0), 1.0
 
+    def kd_conclave_camera_pose(tag=None, tight=False):
+        if tag not in store.char_state or not store.char_state[tag].get("group_conclave"):
+            return .5, .5, 1.0
+        st = kd_conclave_restore_geometry(tag)
+        ratio = (1024.0 * .60 * st.get("group_scale", 1.0)) / config.screen_width
+        center = st.get("x", .5) * (1.0-ratio) + ratio/2.0
+        # The outermost faces stay within the frame. Never center-crop a row.
+        return .5 + (center-.5)*.8, .45, (1.045 if tight else 1.025)
+
+    def kd_conclave_camera(tag=None, tight=False, duration=.24):
+        pose = kd_conclave_camera_pose(tag, tight)
+        if any(abs(a-b) > .0001 for a,b in zip(cam_current("master"), pose)):
+            kd_direct_cam_apply(*pose, duration=duration)
+
     def kd_direct_refresh_focus():
         for actor in kd_direct_visible():
             kd_direct_draw(actor)
@@ -286,9 +301,9 @@ init python:
         if st.get("group_conclave"):
             x, y, scale, opacity = kd_conclave_frame_pose(tag, store.kd_direction_targets, store.kd_direction_plan)
             # Contraste discret, sans désaturer fortement les autres.
-            dim = -.11 if speaker and not active else 0.0
+            dim = -.16 if speaker and not active else (.025 if active else 0.0)
             skip = renpy.is_skipping() or not persistent.kd_dialogue_direction
-            tr = [kd_conclave_group_pose(x,y,scale,dim)]
+            tr = [kd_conclave_group_pose(x,y,scale,dim,active)]
             if reaction and not skip:
                 tr.append(kd_character_motion(reaction))
             renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=tr, zorder=st.get("zorder",0))
@@ -398,12 +413,12 @@ init python:
                 kind = "wide"
             renpy.hide_screen("kd_direction_split")
             if visible and all(store.char_state[a].get("group_conclave") for a in visible):
-                # Ne jamais recadrer jusqu'à exclure les autres représentants.
-                # Les appels de plans existants restent des marqueurs de rythme.
+                # Micro-travelling collectif : les onze restent dans le cadre.
                 store.kd_direction_plan, store.kd_direction_targets = kind, targets
                 store.kd_direction_age = 0
                 store.kd_direction_hold = max(0, int(hold))
-                kd_direct_cam_apply(.5,.5,1.0,0)
+                subject = targets[0] if len(targets) == 1 and kind not in ("wide","retreat","detail","subjective") else None
+                kd_conclave_camera(subject, kind in ("close","reaction","isolate"), t)
                 kd_direct_refresh_focus()
                 return
             if kind == "split" and len(targets)>=2:
@@ -573,6 +588,7 @@ init python:
                 if store.kd_direction_speaker is not None and any(store.char_state[a].get("group_conclave") for a in visible):
                     store.kd_direction_speaker = None
                     kd_direct_refresh_focus()
+                    kd_conclave_camera()
                 return True
             if tag not in visible:
                 if store.kd_direction_speaker is not None:
@@ -596,14 +612,15 @@ init python:
             hist = (store.kd_direction_history+(tag,))[-6:]
             store.kd_direction_history = hist
             if store.char_state[tag].get("group_conclave"):
-                # Aucune coupe automatique ni zoom sur un sous-groupe.
-                # Sur une ancienne sauvegarde, rétablir les onze sprites.
-                # Sinon, ne redessiner que le locuteur si son expression change.
+                # L'accent suit le locuteur sans isoler le reste du groupe.
                 if previous_speaker == tag:
-                    if any(store.char_state[a].get("conclave_seat_version") != 2 for a in visible):
+                    if any(store.char_state[a].get("conclave_seat_version") != KD_CONCLAVE_SEAT_VERSION for a in visible):
                         kd_direct_refresh_focus()
                     elif kd_direct_expression(tag) != store.char_state[tag].get("expr"):
                         kd_direct_draw(tag)
+                else:
+                    tight = tag in store.kd_direction_targets and store.kd_direction_plan in ("close","reaction","isolate")
+                    kd_conclave_camera(tag, tight)
                 if store.kd_direction_hold:
                     store.kd_direction_hold -= 1
                 return True
