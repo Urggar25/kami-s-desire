@@ -148,8 +148,8 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 |---|---|---|---|
 | Cut-in d'accusation | Bande diagonale à la couleur du personnage, gros plan du visage avec l'expression courante, nom et réplique optionnelle en très gros, flash et impact sonore (≈1 s). | `game/kd_staging.rpy` | `call cutin("mara", _("C'EST FAUX !"))` |
 | Panneaux de réactions | Affiche 2 à 4 visages en panneaux inclinés pour montrer des réactions simultanées à une révélation. | `game/kd_staging.rpy` | `call reactions([("elen", "peur"), ("ryn", "colere"), ("tomas", "peur")])` |
-| Ouverture de séance du Conclave | Carton signature de 2,5 s (bandes défilantes du casting, titre claqué, sous-titre) à jouer au début de chaque débat/vote. | `game/kd_staging.rpy` | `call trial_intro(subtitle=_("JOUR [current_day]"))` |
-| Gros plan | Coupe sèche sur le visage d'un personnage, les autres assombris ; relâché automatiquement quand un autre personnage parle. | `game/kd_staging.rpy` | `$ close_up("noam")` |
+| Ouverture de séance du Conclave | Carton signature de 2,5 s (bandes défilantes du casting, titre claqué, sous-titre) à jouer au début de chaque débat/vote ; active le plateau de débat (`stage=False` pour l'éviter). | `game/kd_staging.rpy` | `call trial_intro(subtitle=_("JOUR [current_day]"))` |
+| Gros plan | Coupe sèche sur le visage d'un personnage, les autres assombris ; relâché automatiquement quand un autre personnage parle. Sur le plateau de débat : plan `close` à la prochaine réplique du personnage. | `game/kd_staging.rpy` | `$ close_up("noam")` |
 | Relâcher la caméra | Rend la main à l'autofocus après un plan manuel. | `game/kd_staging.rpy` | `$ release_cam()` |
 | Plan d'ensemble | Revient immédiatement au plan large, tous les personnages en pleine lumière. | `game/kd_staging.rpy` | `$ wide_shot()` |
 | Coup de zoom | Petit zoom brusque sur le plan courant pour ponctuer une réplique. | `game/kd_staging.rpy` | `$ punch_in(0.16)` |
@@ -161,6 +161,23 @@ Grammaire à utiliser en priorité pour rendre une scène dynamique. Règles d'u
 | Personnages inactifs assombris | Les personnages qui ne parlent pas sont assombris et désaturés (jamais transparents) ; le locuteur fait un petit sursaut à sa première réplique. | `game/script.rpy` | `$ restyle_char("lysa", "dim")` |
 | Caméra libre à la souris | Option des préférences (désactivée par défaut) qui laisse le joueur explorer le plan avec la souris. | `game/script.rpy`, `game/screens.rpy` | `$ persistent.cinema_mouse_follow = True` |
 | Alias d'expressions | Expressions utilisées par les scénarios sans calque dédié, redirigées vers l'expression la plus proche. | `game/visuals/images.rpy` | `julian vide "..."` |
+
+### Plateau de débat du Conclave (`kd_trial_stage`)
+
+Activé automatiquement par `call trial_intro(...)` tant que `bg_conclave` est affiché ; suspendu pendant les diffusions de Kami, CG et autres décors ; arrêté par `trial_end()`, au changement de jour ou à l'entrée dans un label `temps_libre*`. Remplace le mur de sprites par une salle circulaire filmée réplique par réplique (calque `kdtrial` entre `master` et l'interface). Option : `persistent.kd_trial_stage` (désactiver = mise en scène classique).
+
+| Nom | Description en une ligne | Fichier source | Exemple d'appel en une ligne |
+|---|---|---|---|
+| Ouvrir le plateau | Active le plateau, plan d'ensemble d'ouverture, cadre néon et emblème ; `cast` limite les voisins visibles (sinon : locuteurs déjà entendus + groupe affiché + Noam). | `game/motion_design/kd_trial_stage.rpy` | `$ trial_begin(cast=["noam", "lysa", "mara", "ryn"])` |
+| Fermer le plateau | Vide le calque `kdtrial` et rend la main à l'autofocus classique. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_end()` |
+| Caméra orbitale automatique | Chaque locuteur a un siège sur l'anneau ; un changement de locuteur fait pivoter la caméra dans le sens le plus court (whip pan, traînées, flou de vitesse, parallaxe décor/typo/perso/pupitre), puis travelling lent pendant la réplique. | `game/motion_design/kd_trial_stage.rpy` | `ryn colere "Tu mens."` |
+| Forcer un plan | Impose le plan de la prochaine réplique (de `tag` si précisé) : `medium`, `medium_l`, `medium_r`, `close`, `low`, `dutch`, `impact`, `trio`, `room`. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_shot("low", "kael")` |
+| Impact de cri | Gros plan, burst radial, aberration chromatique, flash, secousse et carte rejouée ; automatique sur `{shout}` et les répliques criées. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_impact("mara")` |
+| Kami sur l'écran géant | Les répliques de Kami pendant le débat basculent sur l'écran du Conclave (tilt vertical, halo, scanlines, bouche animée) avec la pose choisie. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_kami("colere")` |
+| Carte du locuteur | Carte inclinée à gauche (visage, initiale géante à la couleur signature, nom) qui glisse à chaque changement de locuteur. | `game/motion_design/kd_trial_stage.rpy` | `$ trial_shot("medium", "iris")` |
+| Bande de dialogue du procès | Variante du `screen say` pendant le débat : bande sombre à liseré magenta, nom masqué quand la carte l'affiche. | `game/screens.rpy`, `game/motion_design/kd_trial_stage.rpy` | `$ kd_trial_say_active()` |
+| Banc d'essai du plateau | Passe en revue tous les plans (console développeur). | `game/motion_design/kd_trial_stage.rpy` | `jump kd_trial_demo` |
+| Assets du plateau | Décors étalonnés/floutés, cadre néon, typographie, pupitre, carte, traînées, burst ; régénérables par script (cairocffi, opencv, numpy, pillow). | `game/images/trial/`, `tools/gen_trial_assets.py` | `python tools/gen_trial_assets.py game/images/trial game/fonts/Rajdhani-SemiBold.ttf game/images/background/scene` |
 
 ## Mécaniques sonores
 

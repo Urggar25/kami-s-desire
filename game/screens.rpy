@@ -89,30 +89,41 @@ screen say(who, what):
         Function(codex_discover_from_text, what),
     ]
 
-    window:
-        id "window"
-        add Solid("#5cd3ff33", xsize=1920, ysize=2) xpos 0 ypos 0
-        add Solid("#ffffff18", xsize=420, ysize=1) xpos 260 ypos 28
-        add Solid("#5cd3ff55", xsize=4, ysize=120) xpos 194 ypos 80
+    if kd_trial_say_active():
+        # Débat du Conclave : bande de dialogue du plateau (kd_trial_stage).
+        window:
+            id "window"
+            style "kd_trial_window"
+            $ kd_trial_card_name = kd_display_name(kd_trial_card_tag) if kd_trial_card_tag else None
+            if who is not None and str(who) != str(kd_trial_card_name):
+                text (who.upper() if isinstance(who, str) else who) id "who" style "kd_trial_who"
+            text what id "what" style "kd_trial_what"
+            add "gui/textbox_arrow.png" xpos 1760 ypos 250 at textbox_arrow_blink
+    else:
+        window:
+            id "window"
+            add Solid("#5cd3ff33", xsize=1920, ysize=2) xpos 0 ypos 0
+            add Solid("#ffffff18", xsize=420, ysize=1) xpos 260 ypos 28
+            add Solid("#5cd3ff55", xsize=4, ysize=120) xpos 194 ypos 80
 
-        if who is not None:
-            # Couleur signature du personnage qui parle (nom + liseré).
-            $ kd_who_color = kd_name_color(who)
-            window:
-                id "namebox"
-                style "namebox"
+            if who is not None:
+                # Couleur signature du personnage qui parle (nom + liseré).
+                $ kd_who_color = kd_name_color(who)
+                window:
+                    id "namebox"
+                    style "namebox"
+                    if kd_who_color:
+                        text (who.upper() if isinstance(who, str) else who) id "who" color kd_who_color
+                    else:
+                        text (who.upper() if isinstance(who, str) else who) id "who"
                 if kd_who_color:
-                    text (who.upper() if isinstance(who, str) else who) id "who" color kd_who_color
-                else:
-                    text (who.upper() if isinstance(who, str) else who) id "who"
-            if kd_who_color:
-                add Solid(kd_who_color) xpos (gui.name_xpos + 60) ypos (gui.name_ypos + gui.namebox_height - 14) xsize (gui.namebox_width - 120) ysize 4
+                    add Solid(kd_who_color) xpos (gui.name_xpos + 60) ypos (gui.name_ypos + gui.namebox_height - 14) xsize (gui.namebox_width - 120) ysize 4
 
-        text what id "what"
-        add "gui/textbox_arrow.png" xpos 1760 yalign 0.9 at textbox_arrow_blink
+            text what id "what"
+            add "gui/textbox_arrow.png" xpos 1760 yalign 0.9 at textbox_arrow_blink
 
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+        if not renpy.variant("small"):
+            add SideImage() xalign 0.0 yalign 1.0
 
 
 init python:

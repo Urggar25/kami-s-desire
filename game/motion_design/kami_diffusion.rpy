@@ -195,6 +195,11 @@ init -3 python:
             dialogue = kwargs.get("what", "")
             start_character_dialogue("kami", dialogue)
             play_dialogue_doublage("kami", dialogue)
+            # Pendant un débat, Kami apparaît sur l'écran géant du Conclave.
+            if getattr(store, "kd_trial_active", False) and kd_trial_on_line("kami", dialogue):
+                store.kami_diffusion_mouth_started = time.time()
+                kami_diffusion_on_dialogue(dialogue)
+                return
             # Kami n'est jamais une cible d'autofocus, même quand une
             # scène utilise un autre décor que bg_diffusion.
             cinema_lock_static_background()

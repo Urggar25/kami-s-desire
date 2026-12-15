@@ -186,6 +186,11 @@ init python:
         """
         if tag is None:
             tag = (store._focus_last_params or {}).get("tag")
+        if kd_trial_live():
+            # Plateau de débat : gros plan sur la prochaine réplique de `tag`.
+            if tag:
+                trial_shot("close", tag)
+            return
         if not tag or not renpy.showing(tag, layer="master"):
             return
         if z is None:
@@ -198,6 +203,8 @@ init python:
 
     def release_cam(t=None):
         """Rend la main à l'autofocus après un plan manuel."""
+        if store.kd_trial_active:
+            store.kd_trial_next_shot = None
         store._cinema_manual_override = False
         store._kd_closeup_tag = None
         store._focus_last_params = dict(tag="__REGROUP__")
@@ -205,21 +212,37 @@ init python:
 
     def wide_shot(t=0.0):
         """Plan d'ensemble immédiat (tous les personnages en pleine lumière)."""
+        if kd_trial_live():
+            trial_shot("trio")
+            return
         store._cinema_manual_override = False
         store._kd_closeup_tag = None
         cinematic_reset(t=t)
 
     def punch_in(amount=0.16, t=0.07):
         """Coup de zoom bref sur le plan courant, pour ponctuer une réplique."""
+        if kd_trial_live():
+            _kdts_set_layer("punch", 0.0, 0.22)
+            return
         x, y, z = cam_current("master")
         cam_apply(x, y, z + amount, t)
 
     def dutch(angle=-6.0, t=0.18):
         """Plan incliné (malaise, folie, manipulation) jusqu'au prochain recadrage."""
+        if kd_trial_live():
+            # Sur le plateau, l'inclinaison tient jusqu'à dutch_off().
+            store.kd_trial_user_roll = store.kd_trial_roll = float(angle)
+            _kdts_set_layer()
+            return
         for ly in ("bgcam", "master"):
             renpy.show_layer_at([_dialogue_camera_base(ly), kd_dutch_tilt(angle, t)], layer=ly)
 
     def dutch_off():
+        if store.kd_trial_active:
+            store.kd_trial_user_roll = store.kd_trial_roll = 0.0
+            if kd_trial_live():
+                _kdts_set_layer()
+                return
         cam_restore_current(t=0.0)
 
 
@@ -455,7 +478,10 @@ screen kd_trial_intro(title, subtitle=""):
 
 
 # Usage : call trial_intro(_("SÉANCE DU CONCLAVE"), _("Vote : abolition des rations"))
-label trial_intro(title=None, subtitle=""):
+# Active aussi le plateau de débat (kd_trial_stage) ; stage=False pour l'éviter.
+label trial_intro(title=None, subtitle="", stage=True):
+    if stage:
+        $ trial_begin()
     if renpy.is_skipping():
         return
     $ _kd_title = title or _("SÉANCE DU CONCLAVE")

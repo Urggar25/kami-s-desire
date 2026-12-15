@@ -35,6 +35,7 @@ Référence : grammaire « procès » inspirée de Danganronpa / The Hundred Lin
   4. `$ punch_in()` ou `$ dutch()` pour une ponctuation ponctuelle.
 - **Dosage** : pas plus d'un cut-in toutes les ~30 répliques dans une même scène, jamais deux d'affilée ; jamais de cut-in pendant une diffusion de Kami (`bg_diffusion_*`) ni sur un CG.
 - **Ouverture de séance** : chaque nouveau débat ou vote au Conclave commence par `call trial_intro(subtitle=_("JOUR [current_day]")) from _call_...` placé juste après le `scene bg_conclave` et la musique.
+- **Plateau de débat** (`game/motion_design/kd_trial_stage.rpy`) : `trial_intro` l'active ; il filme seul chaque réplique (caméra orbitale, plans variés, cris). Ne pas empiler de `kd_direct.shot` pour cadrer un débat : utiliser au besoin `$ trial_shot("close", "tag")`, `$ trial_impact("tag")`, `$ trial_kami("pose")`, puis `$ trial_end()` en quittant le Conclave. Toute nouvelle tête doit avoir un siège dans `KDTS_RING`.
 - **Ponctuation automatique** : seuls `?!`, `!!`, `!!!` et les répliques criées en majuscules déclenchent secousse et son. Ne pas multiplier les `!` pour forcer un effet : utiliser `{shout}...{/shout}` ou un cut-in.
 - **Texte** : mettre en valeur les indices, preuves et termes décisifs avec `{k}...{/k}` (sans en abuser : 1 à 2 par réplique maximum).
 - **Nouveaux personnages** : ajouter leur couleur dans `KD_CHARACTER_COLORS` et leur cadrage de visage dans `KD_FACE_BOX` (`game/kd_staging.rpy`).

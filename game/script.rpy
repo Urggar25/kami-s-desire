@@ -746,6 +746,10 @@ init python:
             start_character_dialogue(tag, dialogue_text)
             play_dialogue_doublage(doublage_tag or tag, dialogue_text)
 
+            # Plateau de débat (kd_trial_stage) : prioritaire sur le directeur.
+            if getattr(store, "kd_trial_active", False) and kd_trial_on_line(tag, dialogue_text):
+                return
+
             # The director only owns staging; voice and lip sync above are unchanged.
             if getattr(store, "kd_direction_active", False) and kd_direct.on_line(tag):
                 return
