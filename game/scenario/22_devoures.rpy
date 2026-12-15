@@ -12,6 +12,22 @@ label devoures_j22:
     "Je la retrouve sous le bureau. Le sac des provisions y est encore. Vide, évidemment. J'ai gardé le sac."
     think "Je devrais le jeter."
     "Je le remets sur le bureau. De l'autre côté de la cloison, quelqu'un ouvre un robinet, le coupe, puis le rouvre. Je descends le couloir avec ma chaussure mal lacée."
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ showGroup([("noam","fatigue",.32),("lysa","inquiet",.68)], instant=True)
+    lysa inquiet "Enfin. Sael et Nyra l'ont emmenée à l'infirmerie. Je t'ai envoyé un message."
+    noam surpris "Quand ? Je viens de me réveiller. Je pensais que..."
+    lysa raison "Elle arrivait plus à se mettre debout. Sael m'a demandé de venir chercher des affaires."
+    noam inquiet "Quoi comme affaires ?"
+    lysa fatigue "Sa tablette. Un pull. Elle a dit qu'elle avait froid."
+    noam inquiet "Je vais la voir."
+    lysa raison "Attends. Est-ce que t'as un chargeur qui marche ? Le sien est dans sa chambre, j'ai pas réussi à le retrouver."
+    noam reflexion "Prends le mien. Je l'ai laissé sur mon bureau."
+    lysa fatigue "D'accord. Tu lui dis que je reviens. J'ai pas pu lui parler avant qu'elle parte."
+    noam inquiet "Elle t'a parlé, cette nuit ?"
+    lysa fatigue "Un peu. Elle m'a demandé si j'avais trouvé le mot. Tu te rends compte ? J'étais complètement paniquée et elle me parlait de cette foutue grille."
+    noam triste "Ouais."
+    lysa inquiet "Va la voir. Je vous rejoins après."
+    $ hideGroup()
     call devoures_j22_iris from _call_devoures_j22_iris
     call devoures_j22_attente from _call_devoures_j22_attente
     jump devoures_j22_repas
@@ -36,6 +52,25 @@ label devoures_j22_iris:
     iris faible "Si quelqu'un te demande, je voulais pas qu'on fouille mes notes. Même après hier. Il y a le programme pour les enfants dessus et des trucs que j'ai écrits juste pour me souvenir, et si Tomas commence à mettre des noms de dossiers qui veulent dire quelque chose, je retrouverai plus rien."
     noam triste "Je peux lui dire de ne pas y toucher. Ça, je peux faire."
     iris fatigue "Non, parce qu'il dira oui et après il fera une copie. Je le connais. Il croit vraiment que faire une copie, ça compte pas."
+    noam neutre "Tomas a encore renommé un de ses dossiers. Il l'a appelé « définitif corrigé »."
+    iris faible "Je te crois pas."
+    noam fatigue "Je te jure. Lysa me l'a montré."
+    iris faible "Elle va lui faire une connerie avec sa tablette un jour."
+    noam neutre "Je pense qu'elle attend qu'il en ait vingt."
+    iris faible "Tu lui diras que je parie sur vingt-trois."
+    "Je m'apprête à sortir ma tablette pour le lui écrire."
+    iris fatigue "Non. Fais-le après. Je voudrais que tu restes un peu sans lire tes messages."
+    noam triste "D'accord."
+    iris faible "T'es pas obligé de me regarder non plus."
+    noam fatigue "Putain, tu veux que je fasse quoi ?"
+    iris fatigue "Rien."
+    "Je me mets à rire, sans savoir pourquoi. Iris sourit à peine."
+    noam triste "J'aimerais que tu sois de meilleure humeur quand on reviendra sur Terre. J'ai l'impression que je t'ai connue principalement en train de m'engueuler."
+    iris faible "Tu pourras venir m'emmerder après. Je te trouverai du travail."
+    noam neutre "Avec tes gamins ?"
+    iris faible "Oui. Tu feras le débat sur les rideaux."
+    noam sourire "Je vais perdre."
+    iris faible "Ah, ça, oui."
     if j15_vote_shared_provisions:
         iris fatigue "Le paquet que tu m'as donné l'autre soir, j'ai essayé de le finir doucement en rentrant. Je te le dis parce que j'avais fait semblant de pas avoir faim. J'avais faim."
         noam faible "J'étais content que tu sois venue. Je te l'ai pas dit comme ça sur le coup."
@@ -49,6 +84,12 @@ label devoures_j22_iris:
     pause 0.75
     "Sa main est toujours au bord du matelas. J'attends qu'elle la ramène sous la couverture."
     noam inquiet "Iris ?"
+    pause .55
+    noam inquiet "Iris, attends. Je te parle."
+    noam panique "Iris !"
+    $ punch_in()
+    "Je me lève. Sael et Nyra sont déjà en train de revenir."
+    noam panique "SAEL ! NYRA !"
     "Le verre est encore dans ma main quand Sael revient avec Nyra. Je voudrais leur dire qu'Iris m'a demandé d'attendre, qu'il faut juste lui laisser un peu de temps. Sael regarde le lit et me prend le verre."
     $ showGroup([("sael", "peur", .14), ("iris", "faible", .37), ("noam", "panique", .61), ("nyra", "inquiet", .84)], instant=True)
     nyra determine "Noam. Laisse-nous de la place, tout de suite."
@@ -63,7 +104,42 @@ label devoures_j22_iris:
     noam inquiet "Est-ce qu'elle m'a entendu, quand je lui ai demandé de me répondre ?"
     "Sael se frotte les doigts. Elle regarde le lit avant de répondre."
     sael triste "Je sais pas. Tu peux rester, même si tu ne lui parles pas."
-    "Je reste debout à côté du tabouret. Quelqu'un a ramené les deux pieds d'Iris sous la couverture."
+    noam panique "Non, attends. Elle m'a répondu y a quelques minutes. Je lui ai parlé et elle m'a répondu. Vous avez demandé à quelqu'un ?"
+    sael triste "Nyra a relancé toutes les demandes. Noam..."
+    noam colere "Je te demande pas si elle a écrit un message ! Est-ce que quelqu'un est venu ?"
+    sael triste "Non."
+    pause .8
+    noam desespoir "Putain."
+    "Je ne sais pas quoi faire de mes bras. Je m'approche, puis je recule."
+    noam inquiet "Est-ce que Lysa le sait ?"
+    sael triste "Je l'ai pas encore vue."
+    noam triste "Elle est partie chercher son chargeur."
+    sael fatigue "Je vais lui parler."
+    noam triste "Non. Laisse-moi. Je lui avais dit que je lui donnerais le mien. Je dois retourner dans ma chambre."
+    sael inquiet "Tu peux attendre un peu, si tu veux."
+    noam desespoir "Je veux pas attendre."
+    $ hideGroup()
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    $ showGroup([("noam","triste",.32),("lysa","neutre",.68)], instant=True)
+    lysa neutre "J'ai retrouvé le sien. Il était dans la poche de son sac. J'ai même trouvé deux..."
+    "Elle s'interrompt."
+    lysa inquiet "Noam ?"
+    noam triste "Elle est morte."
+    pause .8
+    $ close_up("lysa")
+    lysa choc "Quoi ?"
+    noam triste "Elle est morte, Lysa."
+    lysa colere "Mais non ! J'étais là ce matin !"
+    noam desespoir "Je sais !"
+    lysa inquiet "...T'es sûr ?"
+    "Je hoche la tête."
+    lysa fatigue "Je vais la voir."
+    noam inquiet "Je viens avec toi."
+    lysa colere "Non ! Laisse-moi y aller toute seule."
+    $ hideGroup()
+    scene bg_chambre at adaptive_fullscreen with dissolve
+    "Je rentre. Mon chargeur est toujours sur le bureau. Je ne touche à rien."
+    "Je suis incapable de retourner auprès du lit."
     $ hideGroup()
     return
     # Durée : environ 3m00.
@@ -83,6 +159,23 @@ label devoures_j22_attente:
     mara triste "Moi j'étais pas au courant quand tu m'as dit de t'apporter une couverture. J'aurais aimé que tu me préviennes avant d'ouvrir la porte."
     "Nyra tire son verre vers elle. Elle s'apprête à répondre. Puis elle acquiesce, une seule fois."
     nyra fatigue "Oui. Pardon. J'aurais dû."
+    elen inquiet "Vous avez prévenu Goumi ? Pour le... pour que personne prépare quelque chose à son nom ?"
+    mara triste "Il prépare plus rien depuis des jours."
+    elen fatigue "Oui. J'avais oublié."
+    noam triste "On peut encore lui envoyer un message ?"
+    nyra fatigue "À Goumi ?"
+    noam desespoir "Non. À Kami. Je veux qu'elle sache exactement ce qui s'est passé."
+    mara colere "Elle le sait."
+    noam colere "Je veux qu'elle le dise !"
+    sael inquiet "Noam, elle ne va pas nous répondre comme tu le voudrais."
+    noam colere "Mais putain, Sael, j'en ai rien à foutre de ce que je voudrais ! Elle est morte ici ! On l'a prévenue tous les jours !"
+    nyra raison "Je transmettrai le décès. Je demanderai une assistance pour le retour du corps et une information aux proches. Je n'ai pas de garantie qu'on obtienne une réponse aujourd'hui."
+    mara colere "Et après ? On reçoit encore un numéro de dossier ?"
+    nyra colere "Je ne sais pas, Mara !"
+    pause .45
+    elen triste "Elle avait demandé une clémentine. Vous voulez que j'enlève son carton ?"
+    noam triste "Laisse-le."
+    elen fatigue "D'accord. Je vais la voir, alors."
     "Elen a laissé son verre plein. Elle fait le tour de la table pour le rapprocher de Sael, comme si elle allait servir quelqu'un d'autre à sa place. Puis elle sort."
     $ showGroup([("mara", "triste", .16), ("noam", "triste", .39), ("sael", "triste", .63), ("nyra", "fatigue", .84)], instant=True)
     noam triste "Est-ce qu'elle avait froid ? Cette nuit. Je me souviens plus si on lui a laissé la deuxième couverture quand j'ai ramené la mienne."
@@ -107,7 +200,44 @@ label devoures_j22_attente:
     elias fatigue "Je peux m'asseoir de l'autre côté, si tu veux. Je sais pas pourquoi j'ai tiré cette chaise. Elle s'asseyait jamais là, en plus."
     sael triste "Laisse-la où elle est."
     "Il s'assoit où il était. Mara attend qu'il ait fini de boire avant de reprendre son propre verre."
-    "Bien après, quand on commence à se relayer pour aller chercher les autres, Elen n'est plus à l'infirmerie. Sael pense qu'elle est rentrée dans sa chambre. Mara pense le contraire parce qu'elle vient d'y passer."
+    "Julian entre à son tour avec Tomas. Il parle avant même d'arriver à la table."
+    $ showGroup([("mara","triste"),("noam","triste"),("sael","triste"),("nyra","fatigue"),("elias","inquiet"),("julian","fatigue"),("tomas","fatigue")], instant=True)
+    julian fatigue "Je voudrais qu'on écrive quelque chose. Pour Iris. Je n'ai pas l'intention de faire un discours, rassurez-vous. Je pensais seulement que..."
+    mara agace "Pas maintenant."
+    julian inquiet "Je n'ai pas encore terminé."
+    mara colere "J'ai dit pas maintenant !"
+    tomas raison "Il veut qu'on garde une trace. On pourra décider plus tard de ce qu'on en fait."
+    noam triste "Écris déjà qu'on a demandé de l'aide. Les jours. Les réponses qu'on a reçues."
+    elias fatigue "Tu veux mes messages avec Nyra ?"
+    nyra raison "Oui. Ne les efface pas."
+    julian agace "Mais je ne parlais pas des demandes ! Il s'agissait d'elle ! Est-ce que quelqu'un ici se rappelle ce qu'elle aimait faire avant que nous passions nos journées à parler de nourriture ?"
+    sael triste "Julian..."
+    julian fatigue "Je voudrais qu'on ne soit pas obligés de chercher dans un registre pour se souvenir d'elle."
+    tomas fatigue "D'accord. On fera les deux."
+    noam triste "Elle voulait faire des débats avec des enfants."
+    elias fatigue "Ah oui. Elle m'avait demandé si je pouvais réparer un truc pour ça. Un vieux support, je crois. J'ai oublié de lui dire que je l'avais fait."
+    mara triste "Merde."
+    elias fatigue "Il est encore chez moi."
+    "Il se lève et s'éloigne sans ajouter un mot."
+    $ showGroup([("mara","triste"),("noam","triste"),("sael","triste"),("nyra","fatigue"),("julian","fatigue"),("tomas","fatigue")], instant=True)
+    julian fatigue "Très bien. On ne fera rien aujourd'hui. Je garde mes notes."
+    mara fatigue "Je veux bien les lire plus tard."
+    julian neutre "D'accord."
+    tomas reflexion "Il faudra aussi expliquer ce qu'on fait de sa place au prochain vote."
+    mara colere "Tomas !"
+    tomas inquiet "Je sais ! Je pensais à ça depuis ce matin, je voulais juste..."
+    noam colere "On n'a pas encore passé une journée sans elle et tu veux savoir où on met sa chaise !"
+    tomas fatigue "D'accord. Je vais m'en aller."
+    "Il sort. Julian le suit sans nous regarder."
+    $ showGroup([("mara","triste"),("noam","triste"),("sael","triste"),("nyra","fatigue")], instant=True)
+    sael fatigue "Je vais vérifier si Elen est encore à l'infirmerie."
+    nyra raison "Je viens avec toi."
+    mara triste "J'ai besoin de dormir. Vous m'écrivez si vous avez besoin de moi."
+    $ hideGroup()
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    "Plus tard, je retrouve Sael et Mara devant l'infirmerie."
+    $ showGroup([("noam","fatigue"),("sael","fatigue"),("mara","inquiet")], instant=True)
+    "Elen n’est plus à l’infirmerie. Sael pense qu’elle est rentrée dans sa chambre. Mara vient d’y passer et ne l’a pas trouvée."
     noam fatigue "Laissez, je vais refaire le tour. Je supporte plus d'être assis là de toute façon."
     stop music fadeout 1.0
     return
@@ -131,6 +261,19 @@ label devoures_j22_repas:
     noam surpris "Tu l'as trouvée où, la nourriture ? Nyra a réussi à faire ouvrir le sas ?"
     elen fatigue "Non. Il y a rien au sas. Je suis passée devant, il y a toujours l'écran avec l'heure et ils ont même pas changé ce qu'il dit. T'as laissé ta clé sur la table tout à l'heure, je l'ai mise derrière ton verre."
     "Je touche ma poche. La clé est là. Je l'avais reprise sans y penser. Je ne demande pas à Elen pourquoi elle l'a regardée."
+    noam inquiet "Attends. Tu veux dire que personne nous a dit qu'il y avait à manger ?"
+    elen fatigue "Non. J'ai préparé ça toute seule."
+    noam surpris "Mais avec quoi ? Elen, je suis passé chez toi hier. Il restait trois morceaux de pain."
+    elen triste "Je sais. J'ai pas oublié."
+    noam inquiet "Est-ce que t'as trouvé quelque chose en retournant au stockage ?"
+    elen fatigue "Non."
+    noam inquiet "Alors dis-moi ! Ça fait six jours qu'on cherche, tu vas pas me laisser deviner."
+    elen triste "Je voulais que tu t'assoies d'abord."
+    noam colere "Pourquoi ?"
+    elen fatigue "Parce que je pensais que j'arriverais à te le dire."
+    pause .5
+    noam inquiet "T'as prévenu Sael ?"
+    elen vide "Non."
     noam inquiet "Alors c'est quoi ? Il te restait du pain, après ce que vous avez partagé hier ?"
     elen vide "Non. Il me restait rien après ça. J'ai mis deux bols parce que je savais pas si tu voudrais venir."
     "Elle tire encore la chaise. Je ne m'assieds pas. J'entends sa cuillère taper contre le bord quand elle essaie de la poser sans faire de bruit."
@@ -160,6 +303,30 @@ label devoures_j22_repas:
     "Elle retire la chaise qu'elle m'avait avancée. Elle me regarde enfin. Elle n'essaie plus de me faire asseoir."
     elen triste "Quand j'ai vu Sael rentrer les pieds d'Iris sous la couverture, tout à l'heure, j'ai failli lui dire qu'elle avait plus froid. J'ai rien dit parce que je voulais pas qu'elle pleure. J'arrive même pas à te dire ça sans essayer de trouver quelque chose d'utile à faire après."
     noam desespoir "Tu peux pas me demander de te dire quoi faire maintenant, Elen. Je ne sais même pas pourquoi je suis encore dans cette pièce."
+    noam colere "Tu l'as vue ce matin. Tu savais que je venais de la voir mourir !"
+    elen triste "Oui."
+    noam desespoir "On a parlé d'elle ! On était tous ensemble, tu te rappelles ? Tu m'as demandé ce que tu devais faire de son carton !"
+    elen triste "Je me rappelle."
+    noam colere "Alors pourquoi tu me demandes de manger ?"
+    elen vide "Parce que tu as faim."
+    pause 1.0
+    $ close_up("noam")
+    noam panique "Putain..."
+    "Je me détourne. Je ne supporte plus l'odeur."
+    $ release_cam(t=.16)
+    elen triste "Je voulais que tu saches avant de faire quoi que ce soit. Tu peux partir. Je vais pas te retenir."
+    noam desespoir "Mais tu comprends ce que tu viens de me dire ? C'est Iris, Elen. Pas quelqu'un que t'as jamais rencontré."
+    elen triste "Je sais qui c'est."
+    noam colere "Arrête de me répondre comme ça !"
+    elen colere "JE SAIS QUI C'EST !"
+    pause .7
+    "Je sursaute. Elle n'essaie plus de me regarder."
+    elen triste "Je sais. Je sais très bien."
+    noam triste "Qu'est-ce qu'on va dire aux autres ?"
+    elen vide "J'ai pas réfléchi jusque-là."
+    noam desespoir "Merde."
+    elen triste "Je suis désolée."
+    "Je regarde la sortie. Puis le bol. Je ne sais pas pourquoi j'y reviens."
     "Il y a un verre propre, une cuillère et un bol devant la place qu'elle avait choisie pour moi."
     $ roadmap_set_current("devoures_choice_j22")
     $ kd_ending_checkpoint("devoures_j22")
