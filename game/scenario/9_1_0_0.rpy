@@ -411,6 +411,7 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_9_1_0_0_3
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ trial_session_resume(KDTS_RING[:12])
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_trial_intro_j9_alternate
     play music audio.music_politics fadein 1.5 fadeout 0.7 volume 1.0 if_changed
 
     "Lorsque nous nous retrouvons dans la salle du Conclave quelques heures plus tard, l'ambiance n'a presque rien à voir avec celle des votes précédents."
