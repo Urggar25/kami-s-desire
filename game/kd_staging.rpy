@@ -203,7 +203,7 @@ init python:
 
     def release_cam(t=None):
         """Rend la main à l'autofocus après un plan manuel."""
-        if store.kd_trial_active:
+        if getattr(store, "kd_trial_active", False):
             store.kd_trial_next_shot = None
         store._cinema_manual_override = False
         store._kd_closeup_tag = None
@@ -238,7 +238,7 @@ init python:
             renpy.show_layer_at([_dialogue_camera_base(ly), kd_dutch_tilt(angle, t)], layer=ly)
 
     def dutch_off():
-        if store.kd_trial_active:
+        if getattr(store, "kd_trial_active", False):
             store.kd_trial_user_roll = store.kd_trial_roll = 0.0
             if kd_trial_live():
                 _kdts_set_layer()
