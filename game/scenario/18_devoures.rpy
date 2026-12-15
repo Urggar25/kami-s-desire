@@ -10,6 +10,28 @@ label devoures_j18:
     scene bg_devoures_cafeteria_locked at adaptive_fullscreen with dissolve
     play music audio.music_daily_02 fadein 1.0 if_changed
     $ showGroup([("julian", "reflexion", .14), ("elen", "neutre", .31), ("mara", "neutre", .47), ("nyra", "raison", .63), ("noam", "fatigue", .81)], instant=True)
+    julian determine "Mes chers amis, j'ai enfin trouvé le problème."
+    mara neutre "On a faim ?"
+    julian agace "Le problème dont personne ne parle. Nous ne savons pas nous plaindre."
+    noam reflexion "T'as raté la matinée d'hier ?"
+    julian determine "Nous râlons. Ce n'est pas la même chose. Il nous faut une déclaration, un message fort, quelque chose qui..."
+    elen reflexion "On avait une banderole à la salle de repos, je crois. Avec les règles du baby-foot."
+    mara sourire "Ah oui. « Ne pas faire tourner les barres. » Tu vas faire peur à Kami, avec ça."
+    julian agace "Puis-je terminer une phrase ?"
+    nyra raison "Tu peux. Elle dure depuis que je suis arrivée."
+    julian determine "J'aimerais lui rappeler qu'elle nous doit des comptes. Tous ensemble. Si vous êtes capables de rire pendant que je parle, vous êtes capables de hocher la tête quand je vous le demande."
+    noam neutre "Je refuse de répéter ton spectacle."
+    elen inquiet "Mais il faut qu'on dise un truc chacun ou qu'on reste derrière toi ?"
+    julian reflexion "Je parle, vous restez là. Si l'envie vous prend d'intervenir, vous le faites à la fin."
+    mara agace "Donc tu veux quatre figurants."
+    julian agace "Mara, je ne t'ai jamais demandé d'être particulièrement convaincante dans ce rôle."
+    mara colere "Tu veux que je te montre comment je peux être convaincante ?"
+    nyra raison "Personne n'a besoin de toi pour se plaindre, Julian. Fais-le si tu veux. Ne transforme pas ça en représentation obligatoire."
+    noam reflexion "Tu vas lui parler depuis ici ?"
+    julian neutre "Oui. J'ai repéré la caméra."
+    elen neutre "J'avais pensé lui montrer la cafetière vide, moi. Mais je sais pas si elle la voit."
+    mara raison "Si elle nous surveille et qu'elle a pas remarqué qu'on mangeait plus, je vois pas ce que tu vas lui apprendre."
+    julian fatigue "Je sais. C'est pour ça que ça m'énerve."
     "Julian tire une chaise au milieu du passage, l'examine, puis la repousse sans s'asseoir. Elen a le bout du pied exactement là où il veut remettre le dernier pied de la chaise."
     elen surpris "Aïe. Enfin, tu m'as pas touchée, mais je croyais."
     julian sourire "Pardonne-moi. C'est pour une prise de parole. Je ne vais pas te demander de changer de place, juste de ne pas faire grincer la chaise pendant trente secondes."
@@ -19,7 +41,7 @@ label devoures_j18:
     julian agace "Je lui ai envoyé la demande hier. J'ai reçu une confirmation de réception. Ça fait moins mal de parler à l'endroit où elle me regarde que d'attendre devant le mot 'reçu'."
     nyra raison "Si tu donnes un chiffre, tu dis lequel. Douze petites portions le seize pour douze personnes. Zéro en stock le dix-sept. Tu ne dis pas que personne n'a rien mangé depuis le quatorze."
     julian reflexion "Vingt fois que tu me corrigeras sur ça si je le dis. Très bien. Je ne le dirai pas."
-    "Il essaye de déplacer la chaise une dernière fois, se rend compte qu'il l'a déjà mise contre la table, et laisse sa main sur le dossier."
+    "Julian s'adresse enfin à la caméra."
     elen inquiet "Tu veux qu'on reste là tous les quatre ? Tu voulais que ça se voie qu'il y avait du monde."
     julian reflexion "Restez là si vous voulez entendre. Je ne vais pas vous demander de regarder la caméra."
     noam reflexion "Si elle répond pas, tu fais quoi ?"
@@ -53,12 +75,71 @@ label devoures_j18:
     lysa blase "À condition qu'elle ait écouté Julian. Il est à la place qu'on lui a montrée, comme nous. Ça l'empêchera pas de prendre son bulletin s'il change d'avis."
     julian fatigue "J'ai entendu mon nom. Je ne change pas d'avis. J'étais venu vérifier qu'il y avait bien un vote, et pas encore une réunion décalée sans que personne soit prévenu."
     sael raison "Ça tombe bien. Moi aussi."
+    kael reflexion "Attendez. On a vraiment décidé d'annuler le vote ? J'ai entendu parler d'un boycott, j'ai pas entendu qu'on avait décidé à ma place."
+    ryn agace "Tu veux voter ? Va voter."
+    kael raison "Arrête de me parler comme si j'étais en train de choisir son camp. Je te demande ce qu'on fait."
+    mara raison "On ne lui donne pas les bulletins qu'elle attend. C'est tout."
+    tomas raison "Et si le texte d'aujourd'hui avait une importance pour les gens sur Terre ?"
+    ryn colere "Ah, voilà. On y est."
+    sael raison "Non, attends. Je veux entendre la réponse, moi aussi. On s'est engagés à représenter des gens qui n'ont rien demandé."
+    call cutin("ryn") from _call_devoures18_ryn_boycott
+    ryn colere "Les gens que je représente, ils savent très bien ce que ça fait de rester sans bouffe. Tu crois qu'ils me diraient de rester assis et de voter pendant que cette connasse nous regarde crever ?"
+    tomas raison "Je crois qu'ils aimeraient savoir de quoi il est question avant qu'on prenne une décision."
+    ryn agace "Demande-leur, alors !"
+    "Ryn indique la caméra."
+    julian determine "À moins que notre distinguée hôtesse ne nous accorde soudain la possibilité de les appeler, l'expérience risque d'être difficile."
+    call reactions([("sael","inquiet"),("tomas","reflexion"),("kael","neutre")]) from _call_devoures18_boycott_reactions
+    nyra raison "On n'a jamais exigé que chacun vote dans le même sens. On ne va pas commencer aujourd'hui."
+    mara agace "Nyra, on a passé la matinée à se mettre d'accord."
+    nyra raison "Tu as passé la matinée à m'expliquer ce que tu comptais faire. Tu m'as pas demandé ce que j'en pensais."
+    mara colere "Bah dis-le !"
+    nyra raison "Je n'ai pas l'intention de voter. Mais j'ai encore moins envie de devoir surveiller les mains de mes voisins."
+    lysa blase "Surtout celle de Julian. Il va la lever toutes les trente secondes."
+    julian agace "J'ai parfaitement entendu, merci."
+    elias fatigue "C'est quoi, au juste, la différence entre le boycott et une abstention ? Sur l'écran."
+    tomas reflexion "L'abstention est un choix de vote. Si tu ne touches pas au terminal, tu ne participes pas au scrutin."
+    elias raison "Donc on fait pas rien. On choisit de pas faire le truc qui dit qu'on fait rien."
+    lysa blase "C'est beau, Elias."
+    elias agace "J'essayais de comprendre, moi."
+    elen inquiet "Et Iris, elle peut voter depuis sa chambre ?"
+    nyra raison "Non. Elle n'est pas en état de venir."
+    elen inquiet "Oui, mais si elle voulait voter ? On pourrait lui demander."
+    noam inquiet "On lui fout la paix. Elle a déjà passé la matinée à essayer de dormir."
+    sael raison "On peut lui envoyer le résultat. Ce sera suffisant."
+    kael reflexion "Moi, je suis prêt à pas voter. Mais si quelqu'un change d'avis, je veux pas qu'il rentre dans sa chambre avec Ryn derrière."
+    ryn colere "Pourquoi tu parles de moi ?"
+    kael raison "Parce que tu viens de passer trois minutes à gueuler sur Tomas."
+    ryn agace "Je gueule pas sur Tomas. Je gueule sur..."
+    mara agace "Si. Tu gueules sur Tomas."
+    tomas fatigue "Je suis là, vous savez."
+    $ wide_shot(t=.14)
+    julian determine "Il est temps de faire quelque chose d'inédit dans cette salle : nous taire volontairement."
+    lysa blase "Toi, le premier ?"
+    julian agace "J'ai encore quelques mots à dire."
+    noam agace "Évidemment."
+    julian neutre "J'ai dit quelques mots. Ce que nous allons faire n'est pas une grève des applaudissements, c'est le refus d'une prestation que nous sommes censés fournir à Kami. Elle veut notre participation, elle ne l'aura pas."
+    sael reflexion "Et si elle s'en fout ?"
+    julian reflexion "Alors..."
+    mara raison "Alors on fait quoi ?"
+    julian fatigue "Je ne sais pas. On lui aura au moins fait perdre une séance."
+    noam reflexion "C'est une séance tous les trois jours. Je pense qu'elle peut se permettre d'en perdre une."
+    ryn colere "T'as mieux, toi ? Je t'écoute."
+    noam raison "Non. Je veux juste pas qu'on sorte d'ici en disant qu'on a gagné un truc."
+    "Ryn détourne la tête sans répondre."
+    tomas raison "Bon. Ce que je ferai de mon terminal ne regarde que moi. Et je ne vais pas vous demander ce que vous avez fait du vôtre."
+    sael raison "D'accord."
+    elias neutre "Il est quelle heure ?"
+    lysa blase "Ça fait dix minutes que Julian nous dit qu'il a quelques mots à dire."
+    julian agace "Un jour, je finirai une phrase sans que vous me coupiez."
     stop music fadeout .3
     play sound "audio/sfx_beep.mp3"
     $ hideGroup()
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins."
+    kami "Oh ? Vous avez l'air particulièrement studieux aujourd'hui. Vous avez préparé une surprise ?"
+    kami "Eh bien, ne me la gâchez pas. Je meurs d'impatience."
+    pause .35
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
@@ -76,12 +157,43 @@ label devoures_j18:
     $ hideGroup()
     show screen kami_broadcast_ui
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami "Ah, c'est donc ça ! Vous avez organisé quelque chose. C'est formidable, j'aurais aimé que vos débats soient toujours aussi courts."
     kami "Le scrutin est clos. Aucun suffrage exprimé. L'amendement n'est donc pas adopté."
+    kami "Si vous comptiez obtenir un changement du programme en ne votant pas, je suis ravie de vous apprendre que le programme n'a pas changé."
+    kami "Vous pouvez reprendre vos occupations. À dans trois jours, mes représentants !"
+    pause .45
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "fatigue"), ("nyra", "raison"), ("mara", "neutre"), ("tomas", "reflexion"), ("sael", "neutre"), ("ryn", "agace"), ("elen", "inquiet"), ("lysa", "blase"), ("elias", "fatigue"), ("kael", "neutre"), ("noam", "fatigue")], instant=True)
     stop music fadeout 1.0
-    "On attend la suite. Elen se lève et appuie sur la tablette de la chaise vide pour l'éteindre."
+    ryn colere "Quoi ?! C'est tout ?"
+    julian agace "Kami ! Je n'ai pas fini !"
+    "Il se lève et s'adresse à l'écran éteint."
+    julian colere "Nous n'allons pas nous contenter de..."
+    mara colere "Elle est partie, Julian !"
+    julian colere "J'ai remarqué, merci !"
+    elias fatigue "On avait pas dit qu'on se lèverait tous en même temps ?"
+    lysa blase "J'ai raté le signal. On avait un signal ?"
+    $ punch_in()
+    noam colere "On avait rien. On a attendu, comme des cons."
+    sael raison "Noam..."
+    noam colere "Non, mais tu l'as entendue ? Elle a bien compris ce qu'on voulait. Elle a très bien compris."
+    tomas fatigue "Elle a pas même parlé du texte. Elle pourrait au moins nous dire ce que notre décision implique."
+    ryn colere "Toi, c'est toujours le texte ! On est en train de lui demander à manger !"
+    call cutin("tomas") from _call_devoures18_tomas_rupture
+    tomas agace "Oui ! Et j'étais assis à côté de toi pendant qu'on le faisait ! Putain, Ryn, j'ai pas voté !"
+    "Un silence."
+    ryn agace "...Bah tant mieux."
+    tomas fatigue "Laisse tomber."
+    $ close_up("julian")
+    julian fatigue "J'avais sincèrement pensé qu'elle nous répondrait. Qu'elle serait un peu contrariée, au moins."
+    $ release_cam(t=.16)
+    mara agace "T'es pas le seul. Viens, on sort."
+    nyra raison "Je reste. Je vais refaire une demande d'approvisionnement."
+    kael fatigue "Tu veux que je t'aide ?"
+    nyra raison "Non. Je veux être seule."
+    "Kael n'insiste pas."
+    "Elen se lève et appuie sur la tablette de la chaise vide pour l'éteindre."
     elen fatigue "C'est allumé depuis qu'on est arrivés. Elle va retrouver ça sans batterie. Je lui ramène en passant ?"
     nyra raison "Non, c'est le terminal de la salle. Tu peux prendre de ses nouvelles si tu veux. Laisse ça ici."
     $ hideGroup()
@@ -97,9 +209,36 @@ label devoures_j18:
     iris agace "J'ai arrêté sur le moment. J'ai toujours la bouteille. Regarde, je l'ai même remplie. Ce serait vraiment bien si tu me laissais faire deux trucs, boire et m'endormir, sans me demander entre les deux si j'en suis capable."
     $ close_up("iris", t=.15)
     iris reflexion "T'as vraiment entendu le ventilateur, dans la salle ? J'avais jamais remarqué qu'il s'entendait pendant un vote."
-    "Elle tourne sa tablette vers moi. Elen lui a envoyé un message : « Il s’est rien passé. On est restés assis comme des cons et on entendait le ventilateur. »"
+    "Elen lui a envoyé un message : « Il s’est rien passé. On est restés assis comme des cons et on entendait le ventilateur. »"
     iris sourire "C'est mieux que « une minute de silence a été observée ». Elle devrait écrire tous les comptes rendus."
     $ release_cam(t=.15)
+    iris fatigue "Tu sais, la dernière fois qu'un gamin a fait la grève du silence devant moi, il a fini par demander la permission d'aller aux toilettes. Il l'a demandée par écrit. C'était très solennel."
+    noam sourire "Et tu l'as laissé sortir ?"
+    iris agace "Évidemment ! Qu'est-ce que tu crois ?"
+    noam fatigue "J'aurais bien aimé qu'on ait affaire à toi à la place de Kami."
+    iris neutre "Je vous aurais tous renvoyés dans vos chambres au bout de dix minutes."
+    noam sourire "Tu me l'aurais dit comment ?"
+    iris raison "« Noam, si tu continues à tourner la tête pour voir ce que fait Kael, je te change de place. »"
+    noam surpris "Tu sais qu'on était pas assis à côté ?"
+    iris sourire "T'as quand même regardé, j'imagine."
+    noam neutre "Ouais."
+    iris fatigue "Je suis un peu dégoûtée de l'avoir raté. Je me serais pas amusée, hein, mais j'aurais voulu être là."
+    noam inquiet "T'as rien raté. On a regardé une caméra et elle s'est foutue de nous."
+    iris raison "C'est pas toi qui décides ce que j'aurais trouvé intéressant."
+    noam fatigue "D'accord. Désolé."
+    iris agace "Tu peux arrêter de me parler comme si j'étais en verre ? Tu me racontes les trucs, tu me laisses m'énerver, et tout va bien."
+    noam neutre "Très bien. Tomas a engueulé Ryn."
+    iris surpris "Quoi ? Vraiment ?"
+    noam sourire "Je te jure. T'aurais dû voir la tête de Ryn."
+    iris sourire "Ah, merde ! C'est ça que je voulais entendre."
+    "Elle porte la main à son ventre. Je m'interromps."
+    noam inquiet "Ça t'arrive même sans boire ?"
+    iris fatigue "Oui. Mais ça va par moments. J'ai demandé une assistance sur le terminal de l'infirmerie, j'ai eu une réponse automatique."
+    noam inquiet "Quoi comme réponse ?"
+    iris agace "Que ma demande avait été enregistrée. Je commence à avoir très envie de savoir où elle les range, toutes ces demandes."
+    noam colere "Je vais lui écrire aussi."
+    iris fatigue "Fais-le. Mais pas dans ma chambre, j'ai envie de dormir après."
+    noam neutre "D'accord."
     menu:
         "Laisser un paquet à Iris, sans lui demander de le manger.":
             $ devoures_provisions -= 1
@@ -120,4 +259,4 @@ label devoures_j18:
     "Je touche le cadenas avec l'index. Il tape doucement contre la porte. Je lâche et j'écoute avant de repartir."
     call devoures_day_end(18) from _call_devoures_day_end_j18
     jump devoures_j19
-    # Durée estimée : 6 à 8 minutes.
+    # Durée minimale des répliques communes : environ 6m50 (2,5 s/réplique).
