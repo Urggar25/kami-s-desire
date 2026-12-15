@@ -1025,7 +1025,12 @@ label _24_0_1_1_0_0_CONCLAVE:
 
 
 label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
-    $ trial_session_resume(KDTS_RING[:12])
+    if not kd_trial_conclave_visible():
+        scene bg_conclave at adaptive_fullscreen
+        $ trial_session_resume(KDTS_RING[:12])
+        $ trial_session_group([(tag, "neutre") for tag in KDTS_RING[:12]], instant=True)
+    else:
+        $ trial_session_resume(KDTS_RING[:12])
     julian sourire "Pour une fois, on peut être tous d'accord en moins de cinq minutes ?"
     elen joie "Oui !"
     ryn neutre "Pareil."
@@ -1230,9 +1235,10 @@ label _24_0_1_1_0_0_RESULTAT:
     stop music fadeout 0.8
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music kd_ost("music_hope", "music_friendship_01") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "joie", -0.11),
         ("mara", "sourire", 0.01),
         ("noam", "sourire", 0.13),
@@ -1273,6 +1279,7 @@ label _24_0_1_1_0_0_RESULTAT:
 
     $ hideGroup()
     $ unlock_gallery_image("bg_cg062")
+    $ trial_end()
     scene bg_cg062 at adaptive_fullscreen with dissolve
 
     "Elle m'attrape dans ses bras malgré ma tentative de reculer."
@@ -1364,8 +1371,9 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_sadness fadein 0.8 fadeout 0.6 volume 1.0 if_changed
-    $ showGroup([("tomas", "fatigue", 0.15), ("julian", "colere", 0.36), ("elen", "inquiet", 0.57), ("noam", "inquiet", 0.79)])
+    $ trial_session_group([("tomas", "fatigue", 0.15), ("julian", "colere", 0.36), ("elen", "inquiet", 0.57), ("noam", "inquiet", 0.79)])
     elen inquiet "Non... C'est pas possible."
     julian colere "T'as vraiment fait ça."
     tomas fatigue "Ouais."
@@ -1386,6 +1394,7 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
     julian agace "On aurait dû reparler de tout ça avant qu'il vote."
     "Personne ne trouve quoi répondre."
     $ hideGroup()
+    $ trial_end()
     jump _24_0_1_1_0_0_SOIR_REJET
 
 # Durée : environ 2m00.
