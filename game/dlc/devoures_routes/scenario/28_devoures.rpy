@@ -80,7 +80,8 @@ label devoures_j28:
     nyra raison "Oui. Personne ne nous demande de fermer."
     noam fatigue "On y va doucement."
     nyra raison "Trente-trois portions scellées dans les quatre premières. Trois services de onze. Les deux autres caisses restent scellées jusqu'au prochain inventaire, je ne peux pas vous dire combien il y en a dedans."
-    tomas inquiet "Quand on ouvre, mangez doucement. J'ai avalé deux bouchées de pain avant-hier et j'ai passé le reste de la soirée à serrer les dents. Gardez une partie de votre portion si ça ne passe pas."
+    tomas inquiet "Quand on ouvre, faites attention. On est tous épuisés, et je ne sais pas comment on va supporter le premier repas. On peut redemander une assistance, même si..."
+    nyra raison "Je vais le faire. On en a encore besoin."
     elias ecoute "Garde ton doigt dessus. Là, sur les trente-trois. J'ai peur de recommencer à compter juste parce qu'il y a rien qui m'empêche de le faire."
     tomas inquiet "Je le garde. Tu veux lire à côté ou tu préfères regarder autre chose ?"
     elias fatigue "Regarde ailleurs, toi, deux secondes. On verra si ça se remet à bouger quand on a le dos tourné."
@@ -130,6 +131,7 @@ label devoures_j28:
     elif devoures_policy == "autorite":
         noam raison "Ryn, tu recules. Julian, fais passer les autres par la gauche. Elias reste avec les caisses."
         ryn colere "Tu vas me faire reculer ? Moi ?"
+        call cutin("noam") from _call_devoures28_noam_order
         noam colere "OUI ! Tout le monde attend. Si tu fais comme si les règles ne te concernaient pas, on recommence exactement ce qu'on a fait le vingt et un."
         pause .45
         julian determine "Vous avez entendu. On ne passe pas devant la caisse sans y être invité."
@@ -211,7 +213,7 @@ label devoures_j28:
         noam fatigue "J'ai envie de manger. J'ai vraiment envie."
         lysa fatigue "Je sais. Tu n'as pas à nous prouver que tu peux le faire."
     elif devoures_choice == "proteger":
-        elen triste "Si tu m'avais dit de partir hier soir, tu crois que..."
+        elen triste "Si tu m'avais dit de partir le vingt-deux, tu crois que..."
         noam culpabilite "Je sais pas. Mais aujourd'hui, tu décides où tu manges. Je vais pas décider encore à ta place."
         elen fatigue "D'accord."
         sael raison "On peut en rester là pour aujourd'hui."
@@ -235,8 +237,8 @@ label devoures_j28:
     "Mara tire le coussin qui lui écrase le coude."
     mara fatigue "Merde. On devait faire la partie dont tu parlais avant le vote des archives."
     kael surpris "La partie de quoi ?"
-    mara raison "Le truc où tu m'as dit que je savais pas jouer parce que j'avais mis le pied sur le bouton."
-    kael reflexion "Ah. Le jeu de course. C'était pas ton pied le problème."
+    mara raison "Le jeu où tu m'as fait chercher le bouton du klaxon pendant trois jours."
+    kael reflexion "Ah. Le jeu de course. Je t'avais dit qu'on ferait la revanche."
     mara sourire "T'es gonflé. Tu m'as fait recommencer trois fois."
     "Il rit en se redressant. Il s'arrête pour reprendre son souffle. Je lui tends mon verre et il boit avant de me regarder."
     kael fatigue "Bon. On va régler ça demain, alors. Là, j'arrive même pas à relever les jambes."
@@ -278,7 +280,7 @@ label devoures_j28:
     "Il me reste la moitié de ma portion. Je la garde pour plus tard, pas pour l'échanger, pas parce que quelqu'un doit m'en faire la remarque. Au bout de quelques bouchées j'ai dû m'allonger. Mon ventre se serre encore quand je pense à l'autre moitié."
     scene bg_observation at adaptive_fullscreen with dissolve
     $ showGroup([("noam","fatigue",.32),("nyra","fatigue",.68)], instant=True)
-    nyra fatigue "On a reçu cinquante-cinq portions au total, si les deux caisses restantes correspondent au bordereau. Demain on les compte. On devrait pouvoir tenir jusqu'au départ."
+    nyra fatigue "Trente-trois portions confirmées. Deux caisses encore scellées. Demain on les compte. On devrait pouvoir tenir jusqu'au départ."
     noam fatigue "Et le vingt et un ?"
     nyra raison "Je vais demander à Elias de reprendre le journal. Pas pour accuser quelqu'un. Je veux qu'on puisse expliquer pourquoi on ne sait toujours rien."
     noam reflexion "Tu crois qu'on trouvera quelque chose ?"
