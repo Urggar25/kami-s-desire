@@ -41,7 +41,7 @@ label devoures_j21:
     elen inquiet "Vingt, c'était pas aujourd'hui. Attends, dis-moi quel jour on est. J'ai pas changé le papier sur ma porte."
     mara raison "On est bien le vingt et un. Bouge un peu, laisse-la lire."
     call reactions([("elen", "inquiet"), ("ryn", "colere"), ("tomas", "inquiet")]) from _call_devoures21_react_log
-    "Elen tient son feutre par la pointe. Elle ne s'en rend compte qu'après avoir posé le doigt contre l'écran. Il reste une marque noire."
+    "Elen fixe l'écran."
     tomas raison "Réception confirmée par qui ? Est-ce qu'il y a un nom, en descendant ? Une initiale, même celle de la personne chargée de l'amener jusqu'à nous."
     nyra raison "Il n'y a pas de champ pour ça. L'heure, le numéro du lot, et zéro colis en attente. Je vais demander le détail. Je peux pas te donner un nom que je ne vois pas."
     ryn inquiet "Hier soir ? Mais on était tous debout à cette heure-là !"
@@ -138,7 +138,7 @@ label devoures_j21:
     nyra raison "Je vais demander à chacun d'ouvrir sa chambre. On ne retourne ni les matelas ni les tiroirs de quelqu'un hors de sa présence. On cherche des colis, tout ce qui en reste, et on note ce qu'on trouve. Quelqu'un veut contester, il le fait maintenant."
     noam raison "Ça va durer des heures. Et chez Iris, je veux pas que vous en profitiez pour monter à six. Je l'ai vue hier, elle ne devrait même pas avoir à se lever pour ouvrir."
     nyra raison "Alors je vais chez elle avec toi. Les autres, attendez qu'on revienne. Si vous croisez quelqu'un, prévenez-le de ce qu'on cherche. Ne lui dites pas que vous savez déjà qu'il a quelque chose à cacher."
-    "Ryn se met à parler à Mara au lieu de répondre. À côté du frigo il y a le carton d'Elen avec une fraise dessinée dessus. Le feutre a traversé."
+    "À côté du frigo, le carton d'Elen avec la fraise dessinée dessus est toujours là."
     ryn colere "Et celui qui refuse d'ouvrir sa porte ?"
     nyra raison "Il refuse. Tu ne défonces aucune porte."
     ryn colere "Alors il suffit de dire non pour garder toutes les caisses ?"
@@ -210,7 +210,7 @@ label devoures_j21_elias:
             elias fatigue "Propose-le-moi quand on aura de quoi manger. Là, j'arrive même pas à te dire oui sans avoir mal au ventre."
     kael raison "Venez voir chez moi. Vous pouvez aussi regarder sous le bureau ; évitez d'appuyer sur ma tablette. Et toi, Elias, ferme la boîte. Tu crois m'aider en me laissant sentir ça ?"
     "On voit ses affaires depuis le seuil. Aucun colis. Il a dormi avec sa chaise contre la porte et doit la pousser du pied pour qu'on puisse voir le dessous du lit."
-    kael agace "Ça vous suffit ? Je peux vous montrer mes affaires dans le sac aussi, mais je vous préviens, j'ai des sous-vêtements qui traînent."
+    kael colere "Ça vous suffit ? Je peux vous montrer mes affaires dans le sac aussi, mais je vous préviens, j'ai des sous-vêtements qui traînent."
     noam fatigue "On cherche des cartons, pas tes sous-vêtements."
     elias fatigue "C'est incroyable. Il y a quatre jours, tu venais me demander si j'avais réparé une manette. Aujourd'hui tu veux savoir ce que j'ai sous mon lit."
     nyra raison "Tu peux me dire non. Je ne veux pas mettre le café dans le registre comme si c'était la livraison."
@@ -308,7 +308,7 @@ label devoures_j21_iris:
     iris fatigue "Oui. Je suis pas sourde. Je sais que je dois te laisser rentrer sans te lever, t'as pas besoin de le dire à chaque fois."
     nyra inquiet "Reste au lit. On vérifiait les chambres et on est venus prendre de tes nouvelles. Je peux regarder le coin du bureau d'ici. Je ne touche à rien."
     iris fatigue "Le papier sous le verre, c'est pour Elen. Si elle demande ce que je veux, c'est écrit. Je crois. J'ai mis du temps à tenir le stylo."
-    "Je ne lui dis pas ce qu'il y a dans le sas. Elle voit que je ne le dis pas."
+    "J'hésite. Elle attend que je lui réponde."
     noam inquiet "Iris... La livraison est indiquée comme reçue hier soir. On n'a retrouvé aucune caisse."
     iris fatigue "Ah."
     nyra raison "Je vais refaire une demande d'assistance. On ne va pas attendre le vingt-huit pour te faire aider."
@@ -319,7 +319,6 @@ label devoures_j21_iris:
     iris fatigue "Et Noam ? La clémentine, tu peux la laisser à Elen. Je veux plus la voir dessinée."
     noam inquiet "Je lui dirai."
     iris fatigue "Merci."
-    iris fatigue "Ah. D'accord."
     $ hideGroup()
     return
     # Durée estimée : 1 minute.
