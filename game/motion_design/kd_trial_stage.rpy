@@ -715,6 +715,52 @@ init -1 python:
             _kdts_shot_room(False, 1, skip, drift=16.0)
         _kdts_set_layer()
 
+    def trial_session_resume(cast=None):
+        """Entrée/reprise explicite d'une séance, y compris depuis la roadmap.
+        Ne change pas le décor, les choix, ni le résultat d'un minijeu."""
+        if not _kdts_enabled():
+            return
+        same_day = getattr(store, "kd_trial_day", None) == getattr(store, "current_day", None)
+        previous = dict(getattr(store, "kd_trial_exprs", {}) or {}) if same_day else {}
+        members = list(cast) if cast is not None else (list(getattr(store, "kd_trial_cast", []) or []) if same_day else [])
+        if getattr(store, "kd_trial_active", False) and same_day:
+            if cast is not None:
+                store.kd_trial_cast = members
+            return
+        trial_begin(cast=members, establish=False, expressions={tag: expr for tag, expr in previous.items() if not members or tag in members})
+
+    def trial_session_group(members, *args, **kwargs):
+        """Conserve la mise en scène historique comme secours, synchronise
+        les expressions sans confondre un sous-plan avec le casting réel."""
+        showGroup(members, *args, **kwargs)
+        if not kd_trial_live():
+            return
+        for member in members:
+            tag, expr = member[:2]
+            if _kdts_has_sprite(tag, expr) and renpy.has_image("%s %s" % (tag, expr)):
+                store.kd_trial_exprs[tag] = expr
+
+    def trial_session_shot(kind, tags=None, *args, **kwargs):
+        """Adapte les indications de caméra anciennes au plateau actif."""
+        if not kd_trial_live():
+            return kd_direct.shot(kind, tags, *args, **kwargs) if tags is not None else kd_direct.shot(kind, *args, **kwargs)
+        tag = tags if isinstance(tags, str) else None
+        # Un plan large ancien est un rappel du contexte, pas une salle vide.
+        if kind in ("wide", "retreat"):
+            trial_shot("trio")
+        elif tag and kind in ("close", "reaction", "isolate"):
+            trial_shot("close", tag)
+        elif tag and kind in ("medium", "field", "reverse"):
+            trial_shot("medium", tag)
+        elif kind in KDTS_SHOTS and kind not in ("room", "monitor"):
+            trial_shot(kind, tag)
+
+    def trial_session_two_shot(first, second, *args, **kwargs):
+        if not kd_trial_live():
+            return kd_direct.two_shot(first, second, *args, **kwargs)
+        # Le moteur choisit les voisins d'après les véritables sièges.
+        trial_shot("medium")
+
     def trial_end():
         """Désactive le plateau et rend la main à la mise en scène classique."""
         if not getattr(store, "kd_trial_active", False):
