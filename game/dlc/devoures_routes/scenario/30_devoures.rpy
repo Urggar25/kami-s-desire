@@ -14,6 +14,9 @@ label devoures_j30:
         "Je mets la main dans ma poche sans réfléchir. Elle est vide. J'espère que Nyra ne gardera pas la clé une fois qu'on aura fermé le dernier stock."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    play music audio.music_politics fadein .7 volume .43
+    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_j30_intro
+    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
     mara fatigue "Tu crois qu'on va nous laisser manger dans la navette ?"
     kael neutre "Si tu prends ton paquet, oui."
     mara raison "Je pensais à un vrai repas. Je sais même plus ce qu'ils servaient en venant."
@@ -36,9 +39,6 @@ label devoures_j30:
     sael raison "Il faut que tout le monde entende le dernier texte. Même ceux qui ont déjà fait leurs affaires."
     ryn agace "Je suis là. Je vais l'entendre."
     elen fatigue "Moi aussi."
-    play music audio.music_politics fadein .7 volume .43
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_j30_intro
-    $ showGroup([("noam","fatigue"),("nyra","raison"),("julian","agace"),("tomas","raison"),("kael","neutre"),("sael","neutre"),("elias","fatigue"),("mara","neutre"),("ryn","agace"),("lysa","blase"),("elen","neutre")], instant=True)
     "Les sacs sont prêts. Onze représentants assistent au dernier scrutin."
     julian reflexion "On sait si les chaussures sont comprises dans ce qu'on oublie, ou si on peut encore reconnaître les nôtres après ?"
     lysa blase "Ne leur pose pas la question. Ils vont te demander de les laisser ici pour aller plus vite."
@@ -247,9 +247,9 @@ label devoures_final_collectif:
     mara raison "Je sais pas. Je peux pas te dire que je te crois juste parce que la navette est là. Mais je vais pas brûler ta page non plus."
     $ close_up("elen")
     "Elen hoche la tête et écrit debout. Elle gomme trois fois le même mot. Nyra lui pousse le registre un peu plus près. Mon nom est déjà en bas, à côté de la correction sur l'heure."
-    julian fatigue "Excusez-moi. Est-ce que j'ai le droit d'ajouter quelque chose avant que vous fermiez ce dossier ?"
     "Julian rejoint le groupe, suivi de Sael."
     $ showGroup([("noam","fatigue"),("nyra","raison"),("tomas","raison"),("elen","neutre"),("mara","neutre"),("julian","fatigue"),("sael","raison")], instant=True)
+    julian fatigue "Excusez-moi. Est-ce que j'ai le droit d'ajouter quelque chose avant que vous fermiez ce dossier ?"
     nyra raison "Oui. Quoi ?"
     julian reflexion "Je voudrais qu'on mette la preuve du changement de calendrier avec la première page. Pas uniquement dans le dossier d'Elias."
     tomas raison "Elle y est. La modification et l'absence de notification visible."
@@ -266,14 +266,15 @@ label devoures_final_collectif:
     sael raison "On peut leur dire ce qu'on a connu d'elle. Ils n'ont pas à nous répondre."
     tomas raison "Je vais laisser ma version à côté de la tienne. Je ne vais pas les fusionner."
     noam fatigue "Merci."
-    julian reflexion "On va vraiment repartir avec quatre versions ?"
-    mara raison "Au moins quatre."
+    julian reflexion "Donc quatre copies du dossier, avec les désaccords dans chacune ?"
+    mara raison "Voilà. Tu pourras pas dire que t'avais pas ma version."
     julian fatigue "Très bien. Je vais essayer de ne pas être vexé que la mienne ne soit pas la seule."
     elen triste "Je veux aussi garder la mienne."
     nyra raison "Tu la gardes."
     "Je dépose la clé du frigo avec le dernier relevé. Je n'ai plus à l'emporter."
     play sound "audio/sfx_door.mp3" volume .24
-    "Quand la porte s'ouvre, personne ne prend le registre. Il faut que je demande qui l'emporte. Cette fois, quatre personnes me répondent. Quatre copies. La mienne va à Juliette d'abord. Je ne sais pas comment je vais m'y prendre pour lui en parler."
+    "Quand la porte s'ouvre, nous emportons quatre copies identiques du dossier, désaccords compris. La mienne va à Juliette d'abord. Je ne sais pas comment je vais m'y prendre pour lui en parler."
+    $ hideGroup()
     scene bg_navette at adaptive_fullscreen with dissolve
     play music audio.music_grief_02 fadein 1.5 volume .50
     "Sur la rangée devant moi, Elen a laissé une place vide. Mara s'assied à l'autre bout. La place reste libre jusqu'au départ."
@@ -287,9 +288,11 @@ label devoures_final_collectif:
     else:
         "J'ai écrit exactement ce que j'avais entendu dans la cafétéria. Pas que j'avais empêché ce qui s'était passé. Je ne l'avais pas empêché."
     "Une personne de la famille d'Iris demande qu'on lui remette les copies avant publication. Elle ne veut voir ni Elen ni moi. Nous acceptons."
-    "Quand je lui remets le dossier, il reste encore des sections où nos versions ne coïncident pas. Notamment le vingt et un. Personne n'a pu expliquer où était passée la livraison."
+    "Quand je lui remets le dossier, il reste des sections où nos versions ne coïncident pas. Notamment le vingt et un. La trace du changement de créneau est là. Elle me demande où étaient les caisses. Je dois lui dire que je ne sais pas."
     "On la laisse se faire son avis. Je ne sais pas si j'aurai un jour le courage de revenir lui dire bonjour."
     "Je rentre auprès de Juliette. Elle avait mis une assiette pour moi. Je lui demande si je peux m'asseoir à côté d'elle."
+    "Elle me demande si je veux manger maintenant. Je lui réponds que non."
+    "Elle laisse l'assiette sur la table et vient s'asseoir près de moi."
     stop music fadeout 1.0
     call devoures_finish("devoures_collectif") from _call_finish_devoures_collectif
     return
@@ -334,6 +337,7 @@ label devoures_final_autorite:
     noam raison "Et je suis responsable de la restitution des affaires et de l'embarquement. J'aimerais qu'on le fasse correctement."
     sael raison "Qui t'a donné ce droit ?"
     pause .6
+    call cutin("noam") from _call_devoures30_noam_autorite
     noam determine "On a décidé que je serais chargé de l'organisation. Si tu veux contester, tu le feras une fois qu'on sera rentrés."
     sael colere "Alors tu décides aussi quand j'ai le droit de contester ?"
     noam raison "Sael. On part."
