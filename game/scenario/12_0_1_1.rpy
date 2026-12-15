@@ -561,14 +561,24 @@ label _12_0_1_1_ATTENTE_VOTE:
     $ kd_direct.end()
     play sound sfx_announce
     $ hideGroup()
-    show screen kami_broadcast_ui
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("amour")
+    else:
+        scene bg_diffusion_amour at adaptive_fullscreen with dissolve
     stop music fadeout 0.25
     kami "Bonjour, mes petits représentants ! Je vois que vous êtes tous là. Même Elias, qui a encore du café sur le menton."
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
     kami "Aujourd'hui, vous vous prononcerez sur la libre possession, fabrication et utilisation des dispositifs de brouillage, dans les limites des autres Commandements."
     kami "Comme d'habitude, il suffit d'un vote contre pour que le texte soit rejeté. Les abstentions ne bloquent pas son adoption et vos bulletins restent secrets."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
     kami "Je vous laisse en discuter. Essayez de ne pas me rappeler toutes les deux minutes, je suis occupée."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
