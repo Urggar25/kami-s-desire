@@ -155,8 +155,8 @@ label devoures_j24:
     $ renpy.call_screen("vote_phase3_tally_screen")
     $ vote_phase3_amendment_override = None
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Vous avez beaucoup parlé de nourriture, aujourd'hui. Je suis ravie de constater que ce sujet vous intéresse toujours autant."
     show screen kami_broadcast_ui
+    kami "Vous avez beaucoup parlé de nourriture, aujourd'hui. Je suis ravie de constater que ce sujet vous intéresse toujours autant."
     kami "La proposition n'est pas adoptée. Ce résultat ne modifie pas le calendrier de livraison qui vous a été communiqué."
     kami "Je vous rappelle que le Conclave possède un régime d'exception. Vos belles dispositions universelles ne changent rien à ce régime. Vous le saviez, n'est-ce pas ?"
     pause .45
@@ -167,13 +167,13 @@ label devoures_j24:
     $ showGroup([("mara","fatigue"),("elias","fatigue"),("elen","triste"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
     call reactions([("ryn","colere"),("tomas","fatigue"),("elen","triste")]) from _call_devoures_24_reactions
     ryn colere "Putain. J'ai même pas envie de demander."
-    "Ryn est debout. Il ne part pas. Le bord du pupitre lui laisse une marque rouge sur la paume et il desserre les doigts un par un."
+    "Ryn se lève brusquement."
     $ close_up("tomas")
     pause 0.55
     tomas fatigue "Je vais pas t'attendre dans le couloir pour te dire que c'était moi. C'était moi. Je suis d'accord avec la moitié de ce que vous avez dit, et je vais encore y penser en me couchant. Je voulais que vous l'appreniez de moi si vous deviez l'apprendre."
     ryn colere "C'est TOI ?!"
     tomas fatigue "Oui."
-    ryn colere "Tu nous as entendus parler pendant une heure et t'as voté contre ?"
+    ryn colere "Tu nous as entendus parler de tout ça et t'as voté contre ?"
     tomas raison "Je vous ai entendus. Je ne suis pas convaincu que ce texte soit applicable comme vous le pensez."
     mara colere "Mais on ne te demande pas d'être convaincu par Kami ! On te demande d'être convaincu qu'un être humain doit pouvoir manger !"
     tomas colere "Et je le suis !"
@@ -197,10 +197,10 @@ label devoures_j24:
     else:
         noam hesitation "Je voulais entendre autre chose de Kami aussi. On lui pose une question sur les gens, elle nous répond sur l'heure à laquelle on va recevoir des cartons."
         tomas fatigue "Ouais. On n'a pas tous voté pareil et elle a réussi à ne répondre à aucun de nous."
-    ryn fatigue "J'allais passer te voir après le vote. T'avais laissé ton chargeur au repos."
-    tomas inquiet "Tu veux que je te laisse tranquille ?"
-    ryn agace "Je veux pas que tu changes d'avis maintenant que ça sert plus à rien. Le chargeur est à gauche du baby-foot."
-    "Tomas regarde sa tablette. Elle est à plat. Il appuie quand même sur le bouton."
+    ryn fatigue "Ton chargeur est à gauche du baby-foot. Je comptais te le ramener, mais tu iras le chercher tout seul."
+    tomas inquiet "Ryn..."
+    ryn agace "Non. J'ai plus envie de te parler."
+    "Tomas ne répond pas."
     "Elen reste le temps de remettre sa chaise en place. Elle regarde celle d'Iris, puis ressort sans rien toucher."
     $ hideGroup()
     $ current_period = "Soir"
