@@ -300,7 +300,7 @@ init -1 python:
             return 0.0, 0.0, 0.0
         if whip:
             art = _kdts_art()
-            return .34, float(d) * art[8], art[9]
+            return .34, float(d) * art[7], art[8]
         return .16, 0.0, 0.0
 
     def _kdts_bg(view, pan, whip, d, skip, zoom=KDTS_BG_ZOOM, y=KDTS_BG_Y, drift=10.0, vertical=False):
@@ -464,11 +464,11 @@ init -1 python:
             if left and nb in ("both", "left"):
                 lx = 210 if nb == "left" else -70
                 _kdts_actor("kdt_nb_l", left, _kdts_expr_soft(left), 1.12, lx, 45, 5, whip, d, skip,
-                            dim=_kdts_art()[11], blur=1.5, push=0.012, par=900)
+                            dim=_kdts_art()[10], blur=1.5, push=0.012, par=900)
             if right and nb in ("both", "right"):
                 rx = 1710 if nb == "right" else 1990
                 _kdts_actor("kdt_nb_r", right, _kdts_expr_soft(right), 1.12, rx, 45, 6, whip, d, skip,
-                            dim=_kdts_art()[11], blur=1.5, push=0.012, par=900)
+                            dim=_kdts_art()[10], blur=1.5, push=0.012, par=900)
         push = {"close": 0.05, "low": 0.035, "impact": 0.02}.get(kind, 0.028)
         _kdts_actor("kdt_actor", tag, expr, s, fx, top, 10, whip, d, skip, push=push)
         _kdts_podium(fx + 40, py, ps, whip, d, skip)
@@ -487,10 +487,10 @@ init -1 python:
         _kdts_bands(d, whip, skip, y_center=420)
         if left:
             _kdts_actor("kdt_trio_l", left, _kdts_expr_soft(left), 0.70, 480, 240, 6, whip, d, skip,
-                        dim=_kdts_art()[11], push=0.015, par=700)
+                        dim=_kdts_art()[10], push=0.015, par=700)
         if right:
             _kdts_actor("kdt_trio_r", right, _kdts_expr_soft(right), 0.70, 1440, 240, 7, whip, d, skip,
-                        dim=_kdts_art()[11], push=0.015, par=700)
+                        dim=_kdts_art()[10], push=0.015, par=700)
         _kdts_actor("kdt_actor", tag, expr, 0.76, 960, 215, 10, whip, d, skip, push=0.018)
         _kdts_podium(960, 650, 0.95, whip, d, skip)
 
@@ -633,7 +633,7 @@ init -1 python:
                 kind = "medium"
             if kind == "monitor":
                 kind = "medium"
-            store.kd_trial_roll = ((-_kdts_art()[10] if d < 0 else _kdts_art()[10]) if kind == "dutch" else store.kd_trial_user_roll)
+            store.kd_trial_roll = 0.0 if skip else (d*_kdts_art()[9] if kind == "dutch" else store.kd_trial_user_roll)
             if kind == "trio":
                 _kdts_shot_trio(tag, expr, whip, d, skip)
             elif kind == "room":
@@ -748,7 +748,7 @@ init -1 python:
         d = _kdts_orbit_dir(prev, tag) if tag else 1
         whip = bool(tag and prev and prev != tag and not skip)
         store.kd_trial_next_shot = None
-        store.kd_trial_roll = -_kdts_art()[10] if kind == "dutch" else 0.0
+        store.kd_trial_roll = -_kdts_art()[9] if kind == "dutch" and not skip else 0.0
         if kind == "room":
             _kdts_shot_room(False, d, skip, drift=12.0)
         elif kind == "monitor":
@@ -955,8 +955,10 @@ label kd_trial_demo:
     scene bg_conclave at adaptive_fullscreen
     call trial_intro(subtitle="DEMO") from _call_kd_trial_demo_intro
     "Plan d'ensemble d'ouverture."
+    $ trial_tension(0)
     $ trial_shot("medium")
     lysa "Plan medium."
+    $ trial_tension(1)
     $ trial_shot("medium_l")
     mara "Plan décalé avec voisin."
     $ trial_shot("close")
@@ -965,11 +967,14 @@ label kd_trial_demo:
     kael "Contre-plongée."
     $ trial_shot("trio")
     iris "Trio avec les voisins."
+    $ trial_tension(2)
     $ trial_shot("dutch")
     ryn "Plan incliné ?"
+    $ trial_tension(3)
     ryn colere "{shout}IMPACT !{/shout}"
     $ trial_kami("taquin")
     kami "Écran géant."
+    $ trial_tension(0)
     noam "Retour sur l'anneau : la caméra tourne dans le sens le plus court."
     julian "Coupe automatique."
     nyra "Coupe automatique."
