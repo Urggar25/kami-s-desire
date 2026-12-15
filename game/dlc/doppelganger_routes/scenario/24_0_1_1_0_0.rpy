@@ -647,6 +647,7 @@ label _24_0_1_1_0_0_CONCLAVE:
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_j24_door_4
     scene bg_conclave at adaptive_fullscreen with fade
     $ trial_session_resume(KDTS_RING[:12])
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_trial_intro_j24_origine
     play music audio.music_politics fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     "Lorsque nous arrivons dans la Salle du Conclave, Tomas est déjà installé et relit encore la proposition sur sa tablette. Tout le monde prend progressivement sa place, dans une ambiance presque détendue par rapport aux derniers votes."
