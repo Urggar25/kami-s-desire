@@ -429,7 +429,25 @@ init -1 python:
             store.kd_trial_art_level = target
             _kdts_overlays(_kdts_skip(), previous=previous)
 
+    def _kdts_clear_legacy_mobilier():
+        # Les sauvegardes et Shift+R peuvent conserver les displayables
+        # de la refonte annulée, même après suppression de leurs assets.
+        # Ne toucher ni au pupitre courbe actuel, ni aux personnages.
+        for tag in tuple(renpy.get_showing_tags(layer="kdtrial")):
+            if tag in ("kdt_podium_l", "kdt_podium_r", "kdt_monitor_frame") or tag.startswith(("kdt_room_actor", "kdt_room_desk", "kdt_room_id")):
+                renpy.hide(tag, layer="kdtrial")
+
+    def _kdts_after_load():
+        if getattr(store, "kd_trial_active", False):
+            _kdts_clear_legacy_mobilier()
+
+    if hasattr(config, "after_load_callbacks"):
+        config.after_load_callbacks.append(_kdts_after_load)
+
     def _kdts_migrate_art():
+        # Nettoyer aussi les parties déjà marquées comme migrées : les
+        # anciens pupitres latéraux peuvent survivre à plusieurs répliques.
+        _kdts_clear_legacy_mobilier()
         if getattr(store, "kd_trial_art_revision", 0) == KDTS_ART_REVISION:
             return
         store.kd_trial_art_revision = KDTS_ART_REVISION
