@@ -33,7 +33,7 @@ label devoures_j17:
     mara agace "Je vais te bloquer sur ma tablette."
     nyra raison "Ne passez pas la journée à regarder des gens manger. Vous allez vous rendre malades."
     noam reflexion "T'as regardé combien de vidéos de cafés, toi ?"
-    nyra agace "Pardon ?"
+    nyra raison "Pardon ?"
     mara sourire "Ah, ah ! Elle a rien dit."
     nyra raison "J'ai regardé une vidéo. Elle portait sur une machine."
     noam sourire "Une machine à café."
@@ -57,6 +57,7 @@ label devoures_j17:
     ryn agace "Et arrêtez de me dire que c'est normal. J'ai pas choisi de faire une semaine de jeûne avec des types qui me demandent si j'ai bien dormi."
     mara colere "On n'a pas choisi non plus de se faire insulter au réveil."
     ryn colere "Si t'as pas envie de m'écouter, tu sors."
+    call cutin("mara") from _call_devoures17_mara_sortie
     mara colere "Essaie de me faire sortir."
     elen inquiet "Attendez... c'est pas la peine de..."
     nyra colere "Ryn. Mara. Ça suffit."
@@ -67,6 +68,7 @@ label devoures_j17:
     mara raison "Voilà. Il y a douze suspects, dont deux qui aimeraient bien qu'on commence par les onze autres."
     ryn colere "Toi, par exemple."
     mara colere "Putain, mais t'es con !"
+    call reactions([("elen","inquiet"),("noam","surpris"),("nyra","colere")]) from _call_devoures17_mara_depart
     "Elle part vers la sortie. Elen lui demande où elle va ; Mara ne lui répond pas."
     $ showGroup([("ryn","agace",.15),("elen","inquiet",.38),("nyra","raison",.63),("noam","fatigue",.83)], instant=True)
     elen inquiet "Vous allez lui parler après ?"
@@ -92,11 +94,11 @@ label devoures_j17:
     scene bg_maintenance at adaptive_fullscreen with dissolve
     play music audio.music_comedy_02 fadein .8 if_changed
     $ showGroup([("elias", "reflexion", .27), ("noam", "neutre", .69)], instant=True)
-    "Elias a étalé des morceaux de fer sur une serviette de bain. Il a essuyé le coin de l'établi tellement souvent qu'il s'est fabriqué un carré propre au milieu de la poussière."
+    "Elias a installé le verrou sur son établi."
     elias reflexion "J'ai un vieux verrou, là. J'ai testé le cylindre. Le truc qui m'embête, c'est de le faire tenir sur la poignée. Alors je lui fais un corps qui va autour, comme ça je perce rien."
     noam surpris "Tu veux fermer le frigo ou l'attacher au mur ?"
     elias surpris "Les deux plaques sont empruntées, je te les ai pas mises ensemble encore. C'est... Oui, ça va être gros. Si tu veux faire plus élégant, j'ai une boîte de trombones."
-    "Je m'accoude à l'établi. Elias bouge un bout de fer. Je déplace mon coude pour l'aider et dérange exactement celui qu'il vient de remettre."
+    "Je m'accoude à l'établi et déplace une pièce qu'Elias venait d'aligner."
     elias agace "Ton bras. Euh, je veux dire... tu peux le mettre où tu veux sauf ici. J'ai marqué l'endroit au feutre mais ça s'enlève avec le coude, apparemment."
     "Il me tend deux pièces et retient la petite du bout de l'index quand je m'apprête à toutes les prendre."
     elias raison "Celle-là on la laisse. Elle fait le bruit qu'il faut, mais elle rentre pas complètement. J'ai failli la prendre moi-même au début."
@@ -118,6 +120,7 @@ label devoures_j17:
     elias neutre "J'ai attendu qu'elle sorte."
     noam agace "T'es pas croyable."
     elias sourire "Tu me demandes mes erreurs et après tu m'engueules quand je te les raconte."
+    "Kael entre dans l'atelier."
     $ showGroup([("elias","reflexion",.18),("noam","neutre",.47),("kael","neutre",.8)], instant=True)
     kael neutre "Vous avez bientôt fini ?"
     elias agace "Si tu viens me demander de te réparer encore un truc, je te le fais payer en nature."
@@ -159,7 +162,7 @@ label devoures_j17:
             noam raison "Finis de l'ajuster. Je vais mettre les noms au propre avant que quelqu'un nous ramène un classeur."
             "J'écris douze noms. Le mien est en premier parce que je l'ai tapé sans réfléchir. Je le redescends entre Nyra et Ryn. L'ordre n'a pas d'importance, sauf que quelqu'un va lui en donner."
             elias sourire "Relève la tête une seconde. Ça tient. Et j'avais raison : le gros a meilleur style. Regarde-le de loin, là."
-    "Une fois fermé, le cadenas me prend presque toute la main. Elias reçoit un peu de poussière sur la joue en le soulevant et essaie de l'essuyer avec la manche qui en est pleine."
+    "Le cadenas est énorme. Elias a de la poussière sur la joue."
     noam sourire "Attends, bouge pas. Non, l'autre côté. Laisse tomber. On va dire que ça fait atelier."
     elias fatigue "Merci, hein. J'avais presque oublié qu'on avait un miroir en haut."
     "Il me fait signe d'arrêter de bouger la serviette. Il fait jouer la clé et se tait d'un coup, comme s'il avait entendu une chose qu'il attendait depuis une heure."
@@ -192,7 +195,7 @@ label devoures_j17:
     mara neutre "Qui ferme à clé ?"
     noam fatigue "Oui, bon. D'accord."
     elias sourire "J'en fabrique un deuxième ?"
-    nyra agace "Non. Je vous en prie, non."
+    nyra raison "Non. Je vous en prie, non."
     nyra raison "Alors Noam la prend. Il fera les ouvertures avec un témoin. Si on doit changer de personne, ça se décide devant tout le monde."
     call reactions([("noam", "surpris"), ("mara", "reflexion"), ("elias", "inquiet")]) from _call_devoures_j17_key_handoff
     noam surpris "Pourquoi moi ?"
@@ -214,9 +217,7 @@ label devoures_j17:
     mara neutre "Tu peux refuser, tu sais."
     noam reflexion "Ouais, je sais. Mais si c'est pas moi, ça sera qui ?"
     "J'accepte. Elias la pose sur le bord du comptoir au lieu de me la mettre dans la main. Elle glisse et j'ai juste le temps de l'arrêter du bout du pouce."
-    "Je veux remettre la chaise qu'on a déplacée pour dégager la porte."
-    mara neutre "Laisse. On aura besoin de la place quand on ouvrira."
-    "Elle pose sa tasse devant la chaise vide. C'est la même qu'elle avait reposée ce matin. Elle a tourné le bord abîmé vers le mur."
+    mara neutre "Bon. Je vais prévenir les autres. Ne perds pas cette saloperie."
     $ hideGroup()
     $ current_period = "Soir"
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -254,4 +255,4 @@ label devoures_j17:
     "J'entends encore des pas avant de m'endormir. Cette fois, quand ils s'arrêtent, je mets la main sur ma poche."
     call devoures_day_end(17) from _call_devoures_day_end_j17
     jump devoures_j18
-    # Durée estimée : 6 à 8 minutes.
+    # Durée minimale des répliques communes : environ 6m50 (2,5 s/réplique).
