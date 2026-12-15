@@ -1175,7 +1175,7 @@ label _3_TRANSITION_CONCLAVE:
 # ============================================================================
 
 label _3_DEBAT1_PHASE1:
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_3
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_kd_trial_intro_3
 
     pause 0.4
 
@@ -1209,8 +1209,9 @@ label _3_DEBAT1_PHASE1:
     hide screen kami_broadcast_ui
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
 
-    $ showGroup([
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1226,13 +1227,13 @@ label _3_DEBAT1_PHASE1:
 
     $ kd_queue_character_motion("ryn", "anger")
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "ryn", duration=.25, hold=1)
+    $ trial_session_shot("medium", "ryn", duration=.25, hold=1)
     ryn colere "C'EST QUOI CE PAVÉ ?! On a demandé le commerce, pas un concours de lecture !"
 
-    $ kd_direct.shot("medium", "tomas", duration=.4, hold=2)
+    $ trial_session_shot("medium", "tomas", duration=.4, hold=2)
     tomas inquiet "Attendez ! Si elle a ajouté une condition à la fin, on pourrait tout approuver sans s'en rendre compte. Il faut vérifier chaque phrase."
 
-    $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
+    $ trial_session_shot("medium", "nyra", duration=.4, hold=2)
     nyra raison "Tomas, vérifie les renvois. Si quelqu'un voit une condition qui n'était pas dans le texte d'hier, qu'il nous la lise. On va reprendre dans l'ordre."
 
     noam "Bon. Mettons les morceaux dans l'ordre. Je refuse de voter sur un texte qu'on ne comprend pas."
@@ -1241,6 +1242,7 @@ label _3_DEBAT1_PHASE1:
     $ kd_direct.end()
     $ hideGroup()
     hide screen kami_broadcast_ui
+    $ trial_end()
     call debat_phase1_run(mg_id="fatal_assembly", title="FATAL ASSEMBLY", target=("Allow the transport, sale, and exchange of goods. The current system for the distribution of food is abolished." .split() if preferences.language == "english" else None)) from _call_debat_phase1_run
 
     $ phase1_ok = debat_phase1_last_result.get("success", False)
@@ -1252,8 +1254,9 @@ label _3_DEBAT1_PHASE1:
         call screen noam_consent_screen
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
 
-    $ showGroup([
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1268,11 +1271,11 @@ label _3_DEBAT1_PHASE1:
     ])
 
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "lysa", duration=.5, hold=2)
+    $ trial_session_shot("medium", "lysa", duration=.5, hold=2)
     lysa reflexion "Attendez... « Autoriser le transport, la vente et l'échange de marchandises. » Très bien. Mais la suite..."
     $ kd_queue_character_motion("lysa", "emphasis")
     stop music fadeout .2
-    $ kd_direct.shot("close", "lysa", duration=.4, hold=2)
+    $ trial_session_shot("close", "lysa", duration=.4, hold=2)
     lysa colere "« En conséquence, le système de distribution de denrées est aboli. » Vous avez bien LU ce passage ?!"
     pause .55
     $ kd_direct.end()
@@ -1285,11 +1288,11 @@ label _3_DEBAT1_PHASE1:
     tomas peur "Non... hier, il n'y avait pas ça. Je l'aurais remarqué ! J'ai relu la phrase au moins dix fois !"
     $ kd_direct.end()
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.shot("medium", "iris", duration=.3, hold=1)
+    $ trial_session_shot("medium", "iris", duration=.3, hold=1)
     iris colere "KAMI ! Tu t'es bien gardée de nous prévenir de cette petite conséquence, hein ?!"
-    $ kd_direct.shot("medium", "mara", duration=.3, hold=1)
+    $ trial_session_shot("medium", "mara", duration=.3, hold=1)
     mara colere "Et voilà ! On m'a traitée de rabat-joie parce que je voulais LIRE ! C'était vraiment trop demander ?!"
-    $ kd_direct.shot("medium", "nyra", duration=.35, hold=2)
+    $ trial_session_shot("medium", "nyra", duration=.35, hold=2)
     nyra stress "Mara, attends ! Kami, cette disposition est définitive ? Réponds à ça avant qu'on continue."
 
 
@@ -1303,9 +1306,10 @@ label _3_DEBAT1_PHASE1:
 label _3_DEBAT1_PHASE2:
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
-    $ showGroup([
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1320,26 +1324,26 @@ label _3_DEBAT1_PHASE2:
     ])
 
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
+    $ trial_session_shot("medium", "mara", duration=.4, hold=2)
     mara surpris "Ah, super. On demande le commerce et elle nous vire les rations. C'est quoi le rapport, Kami ?"
 
     $ kd_queue_character_motion("noam", "shock")
     noam surpris "Tomas, compare avec le texte que tu as noté hier. Elle a ajouté ça, non ?"
     tomas inquiet "NON ! J'ai tout relu ! Il n'y avait pas ça !"
-    $ kd_direct.two_shot("nyra", "ryn", duration=.40)
+    $ trial_session_two_shot("nyra", "ryn", duration=.40)
     nyra reflechit "Regardez les districts concernés. Rien n'est prévu pour ceux qui n'ont pas de commerces capables de remplacer les rations."
     ryn colere "Donc à Limen, demain, tu retires les bons et tu dis aux gens de se débrouiller ?!"
-    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
+    $ trial_session_shot("medium", "kael", duration=.4, hold=2)
     kael inquiet "Demain ? Mais les cargaisons sont déjà programmées ! On peut pas changer toute la chaîne en une nuit !"
-    $ kd_direct.shot("medium", "lysa", duration=.4, hold=2)
+    $ trial_session_shot("medium", "lysa", duration=.4, hold=2)
     lysa reflechit "Attendez... Je crois que je vois ce qu'elle essaie de faire."
     noam surpris "Quoi ?!"
     lysa blase "Tu veux vendre ? Alors il faut acheter. Pour acheter, il faut des revenus. Elle nous force à entrer dans son nouveau système."
-    $ kd_direct.two_shot("ryn", "lysa", duration=.40)
+    $ trial_session_two_shot("ryn", "lysa", duration=.40)
     ryn colere "Et ceux qui n'ont rien, ils font quoi en attendant ?!"
     lysa colere "Justement, Ryn ! C'est ça le problème !"
     nyra reflechit "Kael a raison. Il faudrait des mois pour organiser les livraisons et la distribution. Même en s'y mettant aujourd'hui, on ne sera pas prêts demain."
-    $ kd_direct.shot("medium", "sael", duration=.5, hold=2)
+    $ trial_session_shot("medium", "sael", duration=.5, hold=2)
     sael triste "Des mois qu'on n'a pas. Et les gens, eux, devront manger dès demain."
     sael reflechit "Kami ! Qui a demandé la fin des rations ? Donne-nous un nom !"
     $ kd_direct.end()
@@ -1369,9 +1373,11 @@ label _3_DEBAT1_PHASE2:
 
 label day3_before_objection_protocol_minigame:
     hide screen kami_broadcast_ui
+    $ trial_end()
     call refutation_run("j3_assemblee")
     scene bg_conclave at adaptive_fullscreen with Dissolve(.2)
-    $ showGroup([
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1397,9 +1403,10 @@ label day3_before_objection_protocol_minigame:
     # ── CLIFFHANGER 1 : Kami rend la conséquence humaine, en direct ──
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
 
-    $ showGroup([
+    $ trial_session_group([
         ("noam", "neutre", 0.30),
         ("ryn", "colere", 0.62),
     ])
@@ -1447,8 +1454,9 @@ label day3_before_objection_protocol_minigame:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
 
-    $ showGroup([
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1463,19 +1471,19 @@ label day3_before_objection_protocol_minigame:
     ])
 
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("medium", "ryn", duration=.55, hold=2)
+    $ trial_session_shot("medium", "ryn", duration=.55, hold=2)
     ryn triste "Elle nous met le couteau sous la gorge avec des vrais visages."
     pause .5
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
 
-    $ kd_direct.two_shot("elen", "ryn", duration=.40)
+    $ trial_session_two_shot("elen", "ryn", duration=.40)
     elen inquiet "Mais… du coup, c'est pire de ne rien faire, non ? Ils souffrent déjà."
 
     $ kd_queue_character_motion("mara", "emphasis")
-    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
+    $ trial_session_shot("medium", "mara", duration=.4, hold=2)
     mara colere "Ou alors c'est exactement ce qu'elle veut qu'on pense. Paniquer, voter vite, se planter."
 
-    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
+    $ trial_session_shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "Je sais qu’ils ont faim, mais si on supprime les bons maintenant, ils risquent d’avoir encore moins à manger. On peut pas décider juste parce qu’elle nous fait peur."
 
     $ kd_direct.end()
@@ -1489,11 +1497,12 @@ label _3_DEBAT1_PHASE3:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
 
     pause 0.6
 
-    $ showGroup([
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1508,7 +1517,7 @@ label _3_DEBAT1_PHASE3:
     ])
 
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("wide", duration=.4, hold=0)
+    $ trial_session_shot("wide", duration=.4, hold=0)
     noam inquiet "On peut se calmer deux secondes ? Je n'arrive même plus à entendre ce qu'on dit !"
 
     $ kd_queue_character_motion("julian", "anger")
@@ -1517,18 +1526,18 @@ label _3_DEBAT1_PHASE3:
     $ kd_queue_character_motion("ryn", "anger")
     $ kd_direct.end()
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.shot("field", "ryn", duration=.20, hold=0)
+    $ trial_session_shot("field", "ryn", duration=.20, hold=0)
     ryn colere "Et ton grand projet, c'est quoi ?! On sacrifie Limen pour que Nexus se paie des nouveaux jouets ?!"
 
-    $ kd_direct.shot("reverse", "julian", duration=.20, hold=0)
+    $ trial_session_shot("reverse", "julian", duration=.20, hold=0)
     julian surpris "Tu crois que tous ceux de Nexus roulent sur l'or ?! J'en viens, figure-toi !"
 
-    $ kd_direct.shot("field", "ryn", duration=.18, hold=0)
+    $ trial_session_shot("field", "ryn", duration=.18, hold=0)
     ryn "...C'est pas ce que j'ai dit ! Enfin, si, mais c'est pas le problème !"
 
     $ kd_direct.end()
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "mara", duration=.4, hold=2)
+    $ trial_session_shot("medium", "mara", duration=.4, hold=2)
     mara taquin "Économise ta salive, Ryn. On n'a même pas encore le droit de cocher une case."
 
     elen inquiet "Je veux pouvoir acheter ce dont j'ai besoin. Mais si on supprime les bons, il faut au moins que tout le monde puisse payer de quoi manger."
@@ -1536,7 +1545,7 @@ label _3_DEBAT1_PHASE3:
     # (combinaison « lysa raison » ajoutée dans images.rpy)
     lysa raison "Alors il faut une garantie sur les revenus dès le premier jour. Pas une promesse pour dans trois mois."
     elen surpris "Oui ! C'est ça qu'il faut lui demander !"
-    $ kd_direct.shot("medium", "tomas", duration=.4, hold=2)
+    $ trial_session_shot("medium", "tomas", duration=.4, hold=2)
     tomas hesitation "Lysa a pas complètement tort... Mais hier, j'ai regardé les chiffres à la Forge. On produit parfois quatre fois moins qu'avant."
     ryn colere "Tu veux dire que les gens travaillent quatre fois moins ?!"
     tomas inquiet "Non ! Enfin... pas exactement ! On manque de pièces, de commandes, de tout !"
@@ -1553,7 +1562,8 @@ label _3_DEBAT1_PHASE3:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1568,16 +1578,16 @@ label _3_DEBAT1_PHASE3:
     ])
 
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "elias", duration=.4, hold=2)
+    $ trial_session_shot("medium", "elias", duration=.4, hold=2)
     elias colere "Hier, Ryn m'a parlé de ses pompes. Si le texte passe, je veux savoir si je pourrai lui envoyer des pièces directement."
     iris reflechit "Et si ton atelier doit les payer avant d'avoir reçu quoi que ce soit ?"
     elias inquiet "Bah... justement. Il faut qu'on sache comment ça va marcher."
-    $ kd_direct.shot("medium", "sael", duration=.4, hold=2)
+    $ trial_session_shot("medium", "sael", duration=.4, hold=2)
     sael reflechit "Et chez moi, tout le monde n'aura pas un contrat de travail dès demain. Que deviennent ceux qui ne peuvent pas travailler ?"
-    $ kd_direct.two_shot("lysa", "elias", duration=.40)
+    $ trial_session_two_shot("lysa", "elias", duration=.40)
     lysa raison "Il faut qu'on sache qui paie, quand, et comment on mange en attendant."
     elias inquiet "Oui. Ça, je peux pas vous répondre."
-    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
+    $ trial_session_shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "Kami ! Tu comptes les payer quand, les gens ? Parce que s'ils doivent attendre leur premier salaire pour manger..."
     $ kd_direct.end()
 
@@ -1601,8 +1611,9 @@ label _3_DEBAT1_PHASE3:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
 
-    $ showGroup([
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1617,32 +1628,37 @@ label _3_DEBAT1_PHASE3:
     ])
 
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "elen", duration=.4, hold=2)
+    $ trial_session_shot("medium", "elen", duration=.4, hold=2)
     elen inquiet "Mais... ceux qui peuvent pas travailler ? Ils mangent quoi ?"
     julian reflexion "On ne peut pas rester avec les bons pour toujours ! Au moins, les gens pourront gagner leur vie !"
-    $ kd_direct.two_shot("ryn", "julian", duration=.40)
+    $ trial_session_two_shot("ryn", "julian", duration=.40)
     ryn colere "Ah ouais ? Et les vieux, ils vont faire quoi ?! Tu les envoies travailler ?!"
     julian colere "Mais j'ai JAMAIS dit ça !"
     ryn colere "Alors réponds !"
     elias reflechit "Il y aura peut-être des petits travaux... enfin, si on peut encore travailler..."
     mara taquin "Merci, Elias. Tu viens d'inventer le travail pour ceux qui ne peuvent pas travailler."
     elias colere "Je cherche une solution, moi !"
-    $ kd_direct.shot("medium", "sael", duration=.4, hold=2)
+    $ trial_session_shot("medium", "sael", duration=.4, hold=2)
     sael determine "Chez nous, quand quelqu'un n'a plus la force, on l'aide. On va pas le laisser crever au bord du champ !"
     lysa blase "Et si Kami met tous ses contrats à Nexus, vous faites quoi ? Vous payez le trajet avec des cailloux ?"
     julian colere "Vous pouvez me laisser finir au lieu de me faire dire n'importe quoi ?!"
-    $ kd_direct.shot("medium", "mara", duration=.3, hold=2)
+    $ trial_session_shot("medium", "mara", duration=.3, hold=2)
     mara colere "JULIAN ! C'est Kami qui choisit les contrats ! Tu le comprends ? Elle enlève les rations et elle décide qui aura un salaire !"
-    $ kd_direct.shot("medium", "tomas", duration=.45, hold=2)
+    $ trial_session_shot("medium", "tomas", duration=.45, hold=2)
     tomas inquiet "E-Et le salaire... Il tombe quand ? Si quelqu'un commence demain, il mange demain aussi ?"
     nyra raison "Tomas, garde cette question. Kami, donne-nous une date pour les premiers contrats et dis-nous qui organise les livraisons. On ne peut pas décider sans ça."
     $ kd_direct.end()
-    show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Contrats disponibles dès l'entrée en vigueur ! Pour l'approvisionnement, vous découvrirez les joies de l'organisation humaine. Après tout, vous vouliez reprendre les choses en main !"
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1656,9 +1672,9 @@ label _3_DEBAT1_PHASE3:
         ("elias", "reflechit", 1.19),
     ])
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("medium", "iris", duration=.4, hold=2)
+    $ trial_session_shot("medium", "iris", duration=.4, hold=2)
     iris colere "Ah bah voilà ! Elle choisit qui travaille et nous laisse nous débrouiller avec le reste !"
-    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
+    $ trial_session_shot("medium", "kael", duration=.4, hold=2)
     kael inquiet "Sur Orbite, on peut pas se permettre de rater une livraison. Pas une seule."
     noam inquiet "Mais on voulait autoriser les échanges ! Quand est-ce qu'on a demandé de retirer la nourriture aux gens ?!"
     sael neutre "Nous devrons choisir quand même. Mais personne ne devra prétendre qu'il n'avait pas compris les risques."
@@ -1680,6 +1696,7 @@ label _3_DEBAT1_PHASE3:
     hide screen kami_broadcast_ui
     play sound "audio/trailer/trl_impact_deep.wav"
     stop music fadeout .45
+    $ trial_end()
     call j3_persuasion_run from _call_j3_persuasion_run
     $ kd_music_cue(kd_ost("music_refutation", "music_politics"), fadein=1.0, fadeout=0.6)
 
@@ -1693,7 +1710,8 @@ label _3_DEBAT1_PHASE3:
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([
         ("kael", "calme", -0.11),
         ("iris", "fatigue", 0.02),
         ("sael", "determine", 0.15),
@@ -1709,7 +1727,7 @@ label _3_DEBAT1_PHASE3:
     pause 0.3
 
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("medium", "noam", duration=.4, hold=2)
+    $ trial_session_shot("medium", "noam", duration=.4, hold=2)
     noam inquiet "On peut discuter encore des heures. On saura pas tout. Il va quand même falloir voter."
     nyra neutre "On a assez parlé pour savoir où chacun se situe. Relisez le texte si vous en avez besoin, mais je ne veux plus entendre quelqu'un réclamer une promesse de vote."
 
@@ -1718,7 +1736,8 @@ label _3_DEBAT1_PHASE3:
     think "Je cherche Kael du regard. Chaque mot du débat semble l'avoir un peu plus éloigné d'une réponse."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([
+    $ trial_session_resume(KDTS_RING[:12])
+    $ trial_session_group([
         ("ryn", "reflechit", 0.32),
         ("kael", "inquiet", 0.68),
     ])
@@ -1763,6 +1782,7 @@ label _3_DEBAT1_PHASE3:
     $ day3_force_rejection_temporary = True
     hide screen kami_broadcast_ui
     $ hideGroup()
+    $ trial_end()
     jump vote_phase3_final
 
 # ============================================================================
@@ -1774,6 +1794,7 @@ label _3_VOTE_POUR:
     $ current_period = "Soir"
     
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     stop music fadeout 1.0
     $ kd_music_cue(kd_ost("music_hope", "music_friendship_01"), fadein=1.0, fadeout=0.6)
 
@@ -1783,6 +1804,7 @@ label _3_VOTE_POUR:
     $ interject("ADOPTÉ", color="#5DFF9A")
 
     show screen kami_broadcast_ui
+    $ trial_end()
     scene bg_diffusion_taquin at adaptive_fullscreen with vpunch
     kami "VEEEEERT !"
     kami "ADOPTÉ ! Aucun vote contre ! Vous avez réussi à vous mettre d'accord ! Je... je crois que je vais pleurer. Enfin, si j'avais des glandes lacrymales."
@@ -1795,13 +1817,14 @@ label _3_VOTE_POUR:
     kami "Désormais, vous marcherez sans filet. Oh, comme j'ai hâte de voir qui saura tenir debout !"
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     hide screen kami_broadcast_ui
 
     think "Vert."
     think "Elen pousse un cri. Julian bondit de son siège. Pendant une seconde, j'ai presque envie de les rejoindre."
     think "Puis je remarque que Kael n'a pas bougé."
 
-    $ showGroup([
+    $ trial_session_group([
         ("julian", "sourire", 0.15),
         ("ryn", "jaloux", 0.38),
         ("elen", "joie", 0.61),
@@ -1809,12 +1832,12 @@ label _3_VOTE_POUR:
     ])
 
     $ kd_direct.begin("comedy", auto=False)
-    $ kd_direct.two_shot("julian", "elen", duration=.40)
+    $ trial_session_two_shot("julian", "elen", duration=.40)
     julian joie "ON A RÉUSSI ! VOUS VOUS RENDEZ COMPTE ?! C'est notre premier amendement !"
     elen joie "OUAAAAAIS ! Personne a dit non ! C'est pareil que tout le monde oui, hein ?"
     $ kd_queue_character_motion("julian", "laugh")
     julian rire "Elen, viens là ! Ryn ! Vous avez vu ? On a réussi !"
-    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
+    $ trial_session_shot("medium", "ryn", duration=.4, hold=2)
     ryn jaloux "Me touche pas."
     julian surpris "Oh, allez ! Même toi, tu peux être content cinq minutes !"
     ryn inquiet "Content ? Chez moi, y en a qui vont se retrouver sans rien à bouffer demain."
@@ -1823,19 +1846,19 @@ label _3_VOTE_POUR:
     mara rire_profond "Je me moque pas ! Je demande si on a encore des bons pour les petits fours."
     elen inquiet "Hé... Ryn ? Tu crois vraiment que ça va être aussi dur ?"
     ryn inquiet "J'en sais rien. C'est ça le pire."
-    $ kd_direct.shot("wide", duration=.45, hold=0)
+    $ trial_session_shot("wide", duration=.45, hold=0)
     noam inquiet "Julian... laisse-le. On pourra fêter ça quand on saura ce qui se passe dehors."
     julian hesitation "Vous êtes incroyables. On a gagné, et j'ai l'impression d'être le seul à avoir le droit d'être heureux."
     mara taquin "T'as le droit d'être content. Arrête juste d'aller le faire chier avec ça."
     $ kd_direct.end()
 
-    $ showGroup([
+    $ trial_session_group([
         ("elen", "joie", 0.30),
         ("kael", "mefiant", 0.70),
     ])
 
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("medium", "kael", duration=.55, hold=3)
+    $ trial_session_shot("medium", "kael", duration=.55, hold=3)
     stop music fadeout .8
     kael mefiant "Il faut que les livraisons continuent. Même une seule cargaison perdue..."
     kael triste "Non. Ça va aller. Il le faut."
@@ -1852,6 +1875,7 @@ label _3_VOTE_POUR:
     think "Derrière moi, Julian essaie encore de faire trinquer quelqu'un. Je n'entends personne accepter."
 
     $ kd_music_cue(audio.music_sadness, fadein=1.0, fadeout=0.6)
+    $ trial_end()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_184
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Dans le couloir, les voix de la fête se perdent derrière moi. Je n'arrive pas à décider si je devrais être fier ou inquiet."
@@ -1895,6 +1919,7 @@ label _3_VOTE_CONTRE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_MAYBE_PLAY_SCRIPTED_DOOR_187
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     stop music fadeout 1.0
     pause .65
 
@@ -1902,6 +1927,7 @@ label _3_VOTE_CONTRE:
     $ interject("REJETÉ", color="#FF4D6D")
 
     show screen kami_broadcast_ui
+    $ trial_end()
     scene bg_diffusion_colere at adaptive_fullscreen with dissolve
     kami "ROOOOOUGE !"
     kami "REJETÉ ! Un seul vote contre ! Une toute petite voix a suffi pour anéantir votre belle unanimité."
@@ -1916,6 +1942,7 @@ label _3_VOTE_CONTRE:
     kami "C'est beaucoup moins amusant pour moi, évidemment. Mais rassurez-vous : nous avons encore de nombreux votes pour nous détester."
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     hide screen kami_broadcast_ui
 
     think "Rouge."
@@ -1925,7 +1952,7 @@ label _3_VOTE_CONTRE:
     with hpunch
     think "Puis Julian repousse sa chaise si violemment que tout le monde sursaute."
 
-    $ showGroup([
+    $ trial_session_group([
         ("julian", "colere", 0.02),
         ("ryn", "fatigue", 0.26),
         ("mara", "colere", 0.50),
@@ -1935,50 +1962,50 @@ label _3_VOTE_CONTRE:
     ])
 
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.shot("medium", "julian", duration=.22, hold=1)
+    $ trial_session_shot("medium", "julian", duration=.22, hold=1)
     $ kd_music_cue(kd_ost("music_anger", "music_suspicion"), fadein=1.0, fadeout=0.6)
     $ kd_queue_character_motion("julian", "shock")
     julian colere "NON ! On avait une chance ! Une vraie chance de changer quelque chose !"
 
     $ kd_queue_character_motion("ryn", "exhausted")
-    $ kd_direct.shot("medium", "ryn", duration=.4, hold=2)
+    $ trial_session_shot("medium", "ryn", duration=.4, hold=2)
     ryn fatigue "On pouvait aussi condamner des gens à crever sans rations. C'est pas si simple."
 
     mara colere "Fantastique. On garde les pénuries, les formulaires et les files d'attente. On a sauvé notre petite routine !"
 
-    $ kd_direct.shot("close", "elen", duration=.55, hold=3)
+    $ trial_session_shot("close", "elen", duration=.55, hold=3)
     elen triste "Je... j'étais sûre qu'on y arriverait. Même juste pour une fois."
     elen triste "Je l'avais presque promis aux gens qui nous regardent..."
 
-    $ kd_direct.shot("medium", "kael", duration=.4, hold=2)
+    $ trial_session_shot("medium", "kael", duration=.4, hold=2)
     kael doute "Je suis soulagé pour les livraisons. Enfin... non, pas vraiment. Les pénuries sont toujours là."
 
-    $ kd_direct.shot("medium", "nyra", duration=.4, hold=2)
+    $ trial_session_shot("medium", "nyra", duration=.4, hold=2)
     nyra raison "Julian, arrête. Tu n'as aucune idée de qui a voté non. Si tu veux qu'on puisse encore discuter demain, laisse les autres tranquilles."
 
     play sound "audio/sfx_metal_clank.mp3" volume .55
     with vpunch
     think "Julian frappe brusquement la table. Elen sursaute et Tomas lui demande de se calmer, mais il ne l’écoute pas."
 
-    $ kd_direct.shot("field", "julian", duration=.20, hold=0)
+    $ trial_session_shot("field", "julian", duration=.20, hold=0)
     julian colere "Et ça, c'est censé être une décision responsable ?! On n'a même pas essayé !"
     julian colere "On va continuer à rationner des miettes pendant que les gens manquent de tout ! On avait une ouverture, et quelqu'un l'a refermée !"
 
-    $ kd_direct.shot("reverse", "ryn", duration=.20, hold=0)
+    $ trial_session_shot("reverse", "ryn", duration=.20, hold=0)
     ryn colere "C'est la règle ! Tu voulais convaincre tout le monde. Tu n'as pas réussi !"
     ryn colere "Et celui qui a dit non avait peut-être des raisons ! Tu sais ce que Limen risquait de perdre ?!"
 
-    $ kd_direct.shot("field", "julian", duration=.18, hold=0)
+    $ trial_session_shot("field", "julian", duration=.18, hold=0)
     julian colere "ET TU SAIS CE QU'ON RISQUE EN CONTINUANT COMME AVANT ?!"
 
-    $ kd_direct.shot("reverse", "ryn", duration=.18, hold=0)
+    $ trial_session_shot("reverse", "ryn", duration=.18, hold=0)
     ryn colere "BAISSE D'UN TON, OU JE VAIS TE FAIRE ASSEOIR !"
     mara colere "Pendant ce temps, ceux qui ont les moyens de contourner les règles continueront à se débrouiller. Quelle surprise."
     noam colere "Julian, arrête ! On ne peut pas refaire le scrutin en hurlant plus fort que les autres !"
-    $ kd_direct.shot("medium", "nyra", duration=.5, hold=3)
+    $ trial_session_shot("medium", "nyra", duration=.5, hold=3)
     nyra neutre "La séance est terminée. Je vous propose qu'on rentre chacun de notre côté. Si vous avez encore quelque chose à régler, faites-le quand vous serez calmés."
 
-    $ kd_direct.shot("wide", duration=.5, hold=0)
+    $ trial_session_shot("wide", duration=.5, hold=0)
     $ kd_direct.end()
     think "Julian examine les visages un à un. Personne ne soutient son regard longtemps."
 
@@ -1987,6 +2014,7 @@ label _3_VOTE_CONTRE:
     $ hideGroup()
 
     stop music fadeout 1.2
+    $ trial_end()
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir_dortoir", "couloir_dortoir") from _call_MAYBE_PLAY_SCRIPTED_DOOR_189
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     think "Le couloir est vide. J'entends encore Julian crier derrière la porte."

@@ -646,11 +646,13 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     call MAYBE_PLAY_SCRIPTED_DOOR("conclave", "bg_conclave") from _call_j24_door_4
     scene bg_conclave at adaptive_fullscreen with fade
+    $ trial_session_resume(KDTS_RING[:12])
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_trial_intro_j24_origine
     play music audio.music_politics fadein 1.2 fadeout 0.6 volume 1.0 if_changed
 
     "Lorsque nous arrivons dans la Salle du Conclave, Tomas est déjà installé et relit encore la proposition sur sa tablette. Tout le monde prend progressivement sa place, dans une ambiance presque détendue par rapport aux derniers votes."
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "neutre", -0.11),
         ("mara", "neutre", 0.01),
         ("noam", "neutre", 0.13),
@@ -670,35 +672,57 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
     play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
 
     kami "Mes chers représentants, nous voici déjà au vingt-quatrième jour."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("champagne")
+    else:
+        scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
 
     kami "Et j'ai le plaisir de constater que vous êtes tous encore là."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
 
     kami "Enfin... On se comprend !"
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("einstein")
+    else:
+        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
 
     kami "La proposition soumise aujourd'hui est très simple."
 
     kami "Ajouter un nouveau Commandement garantissant à toute personne un toit où dormir, de l'eau potable et une alimentation suffisante."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("amour")
+    else:
+        scene bg_diffusion_amour at adaptive_fullscreen with dissolve
 
     kami "C'est mignon, non ?"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
 
     kami "Après tout ce que vous avez déjà réussi à compliquer depuis votre arrivée, je suis véritablement curieuse de voir ce que vous allez faire de celui-ci."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("fier")
+    else:
+        scene bg_diffusion_fier at adaptive_fullscreen with dissolve
 
     kami "Le débat est ouvert."
 
@@ -706,9 +730,10 @@ label _24_0_1_1_0_0_CONCLAVE:
     stop music fadeout 0.6
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music kd_ost("music_anger", "music_suspicion") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "neutre", -0.11),
         ("mara", "neutre", 0.01),
         ("noam", "neutre", 0.13),
@@ -811,7 +836,9 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     ryn desaccord "Ça fait depuis ce matin que tu cherches une raison de pas voter pour."
     noam determine "Ryn, tu lui fais dire ce qu'il n'a pas dit. On va clarifier ça."
+    $ trial_end()
     call refutation_run("j24_tomas")
+    $ trial_session_resume(KDTS_RING[:12])
     if _return[0] == "success":
         $ unlock_succes("succes052")
         call play_noam_interupt
@@ -1016,10 +1043,17 @@ label _24_0_1_1_0_0_CONCLAVE:
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
 
+    $ trial_end()
     jump _24_0_1_1_0_0_VOTE
 
 
 label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
+    if not kd_trial_conclave_visible():
+        scene bg_conclave at adaptive_fullscreen
+        $ trial_session_resume(KDTS_RING[:12])
+        $ trial_session_group([(tag, "neutre") for tag in KDTS_RING[:12]], instant=True)
+    else:
+        $ trial_session_resume(KDTS_RING[:12])
     julian sourire "Pour une fois, on peut être tous d'accord en moins de cinq minutes ?"
     elen joie "Oui !"
     ryn neutre "Pareil."
@@ -1078,14 +1112,22 @@ label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
     "Tomas fixe sa tablette. Il ne regarde plus personne, même quand Elen essaie de lui parler."
     play sound sfx_announce
     stop music fadeout 0.5
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
     stop music fadeout 0.15
     kami "Ah ! Voilà qui est nettement plus amusant."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("professeur")
+    else:
+        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     kami "Vous avez suffisamment parlé. Place au vote."
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
+    $ trial_end()
     jump _24_0_1_1_0_0_VOTE
 
 # Durée : environ 3m30.
@@ -1116,6 +1158,7 @@ label _24_0_1_1_0_0_VOTE:
     stop music fadeout 0.8
 
     $ kd_ending_checkpoint("j24_vote")
+    $ trial_end()
     $ _j24_vote_ui_result = renpy.call_screen("vote_screen", allowed_choices=("pour", "abstention"))
 
     if vote_phase3_player_choice == "pour":
@@ -1222,9 +1265,10 @@ label _24_0_1_1_0_0_RESULTAT:
     stop music fadeout 0.8
 
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music kd_ost("music_hope", "music_friendship_01") fadein 1.0 fadeout 0.6 volume 1.0 if_changed
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "joie", -0.11),
         ("mara", "sourire", 0.01),
         ("noam", "sourire", 0.13),
@@ -1265,6 +1309,7 @@ label _24_0_1_1_0_0_RESULTAT:
 
     $ hideGroup()
     $ unlock_gallery_image("bg_cg062")
+    $ trial_end()
     scene bg_cg062 at adaptive_fullscreen with dissolve
 
     "Elle m'attrape dans ses bras malgré ma tentative de reculer."
@@ -1356,8 +1401,9 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_sadness fadein 0.8 fadeout 0.6 volume 1.0 if_changed
-    $ showGroup([("tomas", "fatigue", 0.15), ("julian", "colere", 0.36), ("elen", "inquiet", 0.57), ("noam", "inquiet", 0.79)])
+    $ trial_session_group([("tomas", "fatigue", 0.15), ("julian", "colere", 0.36), ("elen", "inquiet", 0.57), ("noam", "inquiet", 0.79)])
     elen inquiet "Non... C'est pas possible."
     julian colere "T'as vraiment fait ça."
     tomas fatigue "Ouais."
@@ -1378,6 +1424,7 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
     julian agace "On aurait dû reparler de tout ça avant qu'il vote."
     "Personne ne trouve quoi répondre."
     $ hideGroup()
+    $ trial_end()
     jump _24_0_1_1_0_0_SOIR_REJET
 
 # Durée : environ 2m00.

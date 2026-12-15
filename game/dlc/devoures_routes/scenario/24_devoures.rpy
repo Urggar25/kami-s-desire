@@ -55,10 +55,11 @@ label devoures_j24:
     $ hideGroup()
     $ current_period = "Après-midi"
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a not in ("iris", "elen")])
     play music audio.music_politics fadein 0.9 volume 0.65
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_devoures_24_intro
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_devoures_24_intro
     "J'essaie de me rappeler la dernière fois où on est entrés ici sans se demander qui allait s'asseoir à côté de qui."
-    $ showGroup([("mara","fatigue"),("elias","fatigue"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
+    $ trial_session_group([("mara","fatigue"),("elias","fatigue"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
     "Devant la place d'Iris, quelqu'un a repoussé le siège sous la table. Celui d'Elen est sorti. Je suis presque sûr qu'il l'était déjà quand on est arrivés."
     nyra raison "Je lis la proposition. « Toute personne doit pouvoir disposer d'un toit où dormir, d'eau potable et d'une alimentation suffisante. » Laissez-moi finir avant de me demander ce que signifie « suffisante ». Je n'ai pas la définition."
     julian determine "Permets-moi de relever que, dehors, des gens poursuivent leur journée en pensant encore que nous sommes douze à devoir parler en leur nom. Nous ne leur devons pas de leur raconter ce qui se passe ici à la première occasion. Nous leur devons en revanche de voter sur ce texte comme s'ils étaient à cette table."
@@ -113,7 +114,8 @@ label devoures_j24:
     julian blase "Non. J'ai laissé un blanc."
     elias fatigue "Sous « président », avec un trait ?"
     "Ça rit à côté de moi. Pas fort. Le rire s'arrête parce que personne n'a entendu la porte et que maintenant Elen est debout derrière sa chaise."
-    $ showGroup([("mara","fatigue"),("elias","fatigue"),("elen","triste"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
+    $ trial_session_group([("mara","fatigue"),("elias","fatigue"),("elen","triste"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
     elen triste "J'ai entendu le début dans le couloir. Je voulais pas que tu répètes, Nyra. Je vais rester pour voter. Après je rentre."
     "Elle n'avance pas sa chaise avant que Sael en repousse le pied avec le sien. Le bruit est plus fort que nos voix."
     elen triste "Est-ce que ça compte si quelqu'un ne veut plus manger avec les autres ?"
@@ -140,6 +142,7 @@ label devoures_j24:
     $ vote_phase3_player_choice = None
     $ vote_phase3_amendment_override = _("Toute personne doit pouvoir disposer d'un toit où dormir, d'eau potable et d'une alimentation suffisante.")
     $ renpy.block_rollback()
+    $ trial_end()
     $ renpy.call_screen("vote_screen", allowed_choices=("pour", "abstention", "contre"))
     $ devoures_j24_vote_for = (vote_phase3_player_choice == "pour")
     $ vote_phase3_counts = {"pour": 0, "abstention": 0, "contre": 0}
@@ -164,7 +167,8 @@ label devoures_j24:
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("mara","fatigue"),("elias","fatigue"),("elen","triste"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "iris"])
+    $ trial_session_group([("mara","fatigue"),("elias","fatigue"),("elen","triste"),("tomas","raison"),("julian","neutre"),("nyra","raison"),("ryn","agace"),("sael","neutre"),("lysa","neutre"),("kael","fatigue"),("noam","fatigue")], instant=True)
     call reactions([("ryn","colere"),("tomas","fatigue"),("elen","triste")]) from _call_devoures_24_reactions
     ryn colere "Putain. J'ai même pas envie de demander."
     "Ryn se lève brusquement."
@@ -202,6 +206,7 @@ label devoures_j24:
     ryn agace "Non. J'ai plus envie de te parler."
     "Tomas ne répond pas."
     "Elen reste le temps de remettre sa chaise en place. Elle regarde celle d'Iris, puis ressort sans rien toucher."
+    $ trial_end()
     $ hideGroup()
     $ current_period = "Soir"
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve

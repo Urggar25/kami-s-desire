@@ -603,10 +603,11 @@ label _6_1_0_DEBAT:
     $ current_period = "Soir"
 
     scene bg_conclave at adaptive_fullscreen, j610_vote_breathe with fade
+    $ trial_session_resume(KDTS_RING[:12])
     play music audio.music_politics fadein 1.0 fadeout 0.7 volume 1.0 if_changed
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kd_trial_intro_6_1_0
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_kd_trial_intro_6_1_0
 
-    $ showGroup([
+    $ trial_session_group([
         ("elias", "colere"),
         ("mara", "colere"),
         ("lysa", "inquiet"),
@@ -621,7 +622,7 @@ label _6_1_0_DEBAT:
         ("sael", "determine"),
     ])
     $ kd_direct.begin("confrontation", auto=False)
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
 
     think "À peine entrés, tous les regards se posent sur ma lèvre fendue et sur la marque qui commence à apparaître sur ma joue."
 
@@ -636,14 +637,14 @@ label _6_1_0_DEBAT:
 
     nyra degout "Une bagarre ? Attends. Qui d'autre a frappé ? Parce que pour l'instant, je n'en vois qu'un."
 
-    $ kd_direct.shot("reaction", "ryn", hold=0)
+    $ trial_session_shot("reaction", "ryn", hold=0)
     ryn triste "J'ai déconné."
 
     $ kd_direct.end()
     call cutin("mara", expr="colere_noire") from _call_kd_cutin_6_mara
     mara colere_noire "Tu as frappé Noam avant un vote décisif et ton résumé, c'est que tu as déconné ?"
     $ kd_direct.begin("debate", auto=False)
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
 
     $ kd_queue_character_motion("elias", "emphasis")
     elias colere "Il a menacé Sael aussi."
@@ -674,7 +675,7 @@ label _6_1_0_DEBAT:
     pause 0.5
 
     $ kd_direct.unlock()
-    $ kd_direct.shot("reaction", "sael", hold=0)
+    $ trial_session_shot("reaction", "sael", hold=0)
     think "Ryn garde les yeux baissés. Sael regarde la salle, puis le siège vide devant elle."
 
     sael determine "Je vote contre. J'assume mes choix."
@@ -684,7 +685,7 @@ label _6_1_0_DEBAT:
     $ kd_direct.end()
     call j601_sael_vote_animation from _call_j601_sael_vote_animation2
     $ kd_direct.begin("intimate", auto=False)
-    $ kd_direct.shot("wide", hold=0)
+    $ trial_session_shot("wide", hold=0)
 
     pause 0.6
 
@@ -694,7 +695,7 @@ label _6_1_0_DEBAT:
 
     sael neutre "Le débat est terminé. Une voix contre suffit. Il n'y a plus rien à obtenir ici."
 
-    $ kd_direct.two_shot("ryn", "sael", duration=.35)
+    $ trial_session_two_shot("ryn", "sael", duration=.35)
     ryn inquiet "Tu fais ça à cause de moi ?"
 
     sael triste "Ma décision était prise avant aujourd'hui."
@@ -720,22 +721,35 @@ label _6_1_0_DEBAT:
     play sound sfx_announce
     stop music fadeout 1.0
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("colere")
+    else:
+        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
     play music audio.music_kami fadein 1.0 fadeout 0.7 volume 1.0 if_changed
 
     kami "Quoi ?! C'est tout ?!"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
 
     kami "Une menace, un coup au visage, une salle entière prête à s'étriper... et vous interrompez déjà le débat ?"
     kami "J'avais préparé plusieurs angles de caméra. J'espérais des arguments, des larmes, peut-être même une seconde droite !"
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("colere")
+    else:
+        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
 
     kami "Vous pourriez faire un effort ! La démocratie mérite de meilleurs débats que cette catastrophe expédiée en quelques minutes."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    if kd_trial_live():
+        $ trial_kami("fier")
+    else:
+        scene bg_diffusion_fier at adaptive_fullscreen with dissolve
 
     kami "Mais soit. Une représentante s'est exprimée. La démocratie a parlé !"
     kami "Son vote contre condamne déjà la proposition, mais les autres représentants doivent encore enregistrer leur choix."
@@ -756,6 +770,7 @@ label _6_1_0_DEBAT:
     $ vote_phase3_amendment_override = "Autoriser les habitants à traverser les frontières entre les districts."
 
     stop music fadeout 0.8
+    $ trial_end()
     $ _j610_vote_result = renpy.call_screen("vote_screen")
     $ j6_noam_vote = {"pour": "for", "contre": "against", "abstention": "abstain"}.get(vote_phase3_player_choice, "abstain")
 
@@ -823,6 +838,7 @@ label _6_1_0_DEBAT:
     hide screen kami_broadcast_ui
     stop music fadeout 1.0
 
+    $ trial_end()
     jump _6_1_0_FIN
 
 

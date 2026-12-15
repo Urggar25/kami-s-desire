@@ -406,9 +406,10 @@ label _26_0_1_1_0_1_TRIAL_NEW:
     $ hideGroup()
     $ current_period = "Soir"
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "tomas"])
     play music kd_ost("music_refutation", "music_politics") fadein 0.7 fadeout 0.7 volume 1.0 if_changed
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_3
-    $ showGroup([("julian", "fatigue", 0.07), ("elen", "triste", 0.155), ("iris", "fatigue", 0.24), ("noam", "inquiet", 0.325), ("ryn", "agace", 0.41), ("sael", "neutre", 0.495), ("nyra", "neutre", 0.58), ("kael", "calme", 0.665), ("lysa", "neutre", 0.75), ("elias", "fatigue", 0.835), ("mara", "fatigue", 0.92)])
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_kdtomas_3
+    $ trial_session_group([("julian", "fatigue", 0.07), ("elen", "triste", 0.155), ("iris", "fatigue", 0.24), ("noam", "inquiet", 0.325), ("ryn", "agace", 0.41), ("sael", "neutre", 0.495), ("nyra", "neutre", 0.58), ("kael", "calme", 0.665), ("lysa", "neutre", 0.75), ("elias", "fatigue", 0.835), ("mara", "fatigue", 0.92)])
     julian determine "On va rester ici jusqu'à ce qu'on ait pris une décision. Je veux pas qu'on retrouve quelqu'un d'autre demain matin."
     ryn colere "Et qui t'a nommé chef, toi ?"
     mara agace "Ryn, on peut commencer sans se foutre sur la gueule ?"
@@ -922,7 +923,9 @@ label _26_0_1_1_0_1_VERDICT_SAEL:
 # Une erreur de gameplay n'annule pas une information déjà établie.
 # Les aides des autres représentants modulent la responsabilité de Noam.
 label kd_tomas_round(refutation_id):
+    $ trial_end()
     call refutation_run(refutation_id) from _call_kdtomas_v2_24
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "tomas"])
     $ _kd_tomas_result = _return
     if _kd_tomas_result[0] == "success":
         $ kd_tomas_trial_successes += 1
@@ -930,7 +933,9 @@ label kd_tomas_round(refutation_id):
     return _kd_tomas_result
 
 label kd_tomas_secret_round(refutation_id):
+    $ trial_end()
     call refutation_run(refutation_id) from _call_kdtomas_v2_26
+    $ trial_session_resume([a for a in KDTS_RING[:12] if a != "tomas"])
     $ _kd_tomas_result = _return
     if _kd_tomas_result[0] == "success":
         $ kd_tomas_hidden_successes += 1
@@ -955,15 +960,18 @@ label _26_0_1_1_0_1_TRIAL_CLOSE:
     elias fatigue "Tu pouvais me demander avant."
     iris raison "Je vérifierai la personne détenue demain. Pas de visite sans que quelqu'un soit devant la porte."
     # Le verdict est une décision de sûreté du groupe, pas une exécution de Kami.
+    $ trial_end()
     $ hideGroup()
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     show screen kami_broadcast_ui
     kami "Oh ! Vous organisez des procès maintenant ? Amusant. Et votre vote de demain ?"
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
-    $ showGroup([("julian", "fatigue", 0.25), ("elen", "triste", 0.50), ("noam", "fatigue", 0.76)])
+    $ trial_session_resume(["julian", "elen", "noam"])
+    $ trial_session_group([("julian", "fatigue", 0.25), ("elen", "triste", 0.50), ("noam", "fatigue", 0.76)])
     julian fatigue "On ne votera pas. Pas après ça."
     elen triste "Je veux aller dormir."
+    $ trial_end()
     $ hideGroup()
     scene bg_chambre at adaptive_fullscreen with dissolve
     $ current_period = "Nuit"
@@ -1264,9 +1272,10 @@ label _28_0_1_1_0_1_TOMAS_NEW:
         $ hideGroup()
         $ current_period = "Soir"
         scene bg_conclave at adaptive_fullscreen with dissolve
+        $ trial_session_resume(["julian", "kael", "mara", "lysa", "noam"])
         play music audio.music_politics fadein 0.6 fadeout 0.7 volume 1.0 if_changed
-        call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_endpolish_1
-        $ showGroup([("julian", "agace", 0.12), ("kael", "inquiet", 0.31), ("mara", "neutre", 0.50), ("lysa", "inquiet", 0.69), ("noam", "neutre", 0.88)])
+        call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_kdtomas_endpolish_1
+        $ trial_session_group([("julian", "agace", 0.12), ("kael", "inquiet", 0.31), ("mara", "neutre", 0.50), ("lysa", "inquiet", 0.69), ("noam", "neutre", 0.88)])
         julian determine "On nous a interdit d'entrer dans l'observation. Kael, tu peux nous expliquer ce que t'as vu ?"
         kael reflexion "Je peux t'expliquer que j'ai pas les données complètes. Je vais pas inventer une réponse."
         mara agace "Elle se fout de nous. On est censés partir après-demain et elle nous dit même pas si la navette fonctionne."
@@ -1281,6 +1290,7 @@ label _28_0_1_1_0_1_TOMAS_NEW:
         "Julian le retient par le bras."
         julian inquiet "T'as promis qu'on n'irait pas dans les secteurs fermés. Fais pas le malin."
         kael fatigue "J'ai compris."
+        $ trial_end()
         $ hideGroup()
     else:
         $ showGroup([("lysa", "neutre", 0.25), ("elen", "fatigue", 0.50), ("noam", "neutre", 0.76)])
@@ -1491,9 +1501,10 @@ label _29_0_1_1_0_1_TOMAS_NEW:
     "J'ai dormi par périodes de quelques minutes. Je n'arrête pas de revoir la salle d'observation et la chambre de Nyra. Les deux souvenirs sont très nets."
     "Iris m'a demandé de venir au Conclave dès que je serai prêt. Je m'habille sans prendre de petit-déjeuner."
     scene bg_conclave at adaptive_fullscreen with dissolve
+    $ trial_session_resume(["julian", "ryn", "elen", "iris", "noam", "kael", "lysa", "elias", "mara"])
     play music kd_ost("music_refutation", "music_politics") fadein 0.7 fadeout 0.7 volume 1.0 if_changed
-    call trial_intro(subtitle=_("JOUR [current_day]")) from _call_kdtomas_endpolish_8
-    $ showGroup([("julian", "fatigue", 0.08), ("ryn", "agace", 0.19), ("elen", "triste", 0.30), ("iris", "inquiet", 0.41), ("noam", "fatigue", 0.52), ("kael", "reflexion", 0.63), ("lysa", "inquiet", 0.74), ("elias", "fatigue", 0.85), ("mara", "fatigue", 0.94)])
+    call trial_intro(subtitle=_("JOUR [current_day]"), stage=False) from _call_kdtomas_endpolish_8
+    $ trial_session_group([("julian", "fatigue", 0.08), ("ryn", "agace", 0.19), ("elen", "triste", 0.30), ("iris", "inquiet", 0.41), ("noam", "fatigue", 0.52), ("kael", "reflexion", 0.63), ("lysa", "inquiet", 0.74), ("elias", "fatigue", 0.85), ("mara", "fatigue", 0.94)])
     iris raison "J'ai revérifié ce matin. Je ne peux pas vous donner une heure exacte. Mais d'après l'état du corps, Nyra était déjà morte avant notre réunion du jour vingt-six."
     julian surpris "Non, attends. Avant la réunion ?"
     elen peur "Elle était à côté de moi. Elle m'a parlé quand on a découvert Tomas."
@@ -1538,6 +1549,7 @@ label _29_0_1_1_0_1_TOMAS_NEW:
     ryn colere "Vous avez entendu ? Maintenant, vous ouvrez cette putain de porte."
     julian fatigue "Oui. On va l'ouvrir."
     "Il se lève. Ryn ne lui laisse pas le temps de finir de ranger sa tablette."
+    $ trial_end()
     $ hideGroup()
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     $ showGroup([("ryn", "agace", 0.12), ("kael", "fatigue", 0.31), ("sael", "fatigue", 0.51), ("julian", "inquiet", 0.70), ("noam", "inquiet", 0.88)])
