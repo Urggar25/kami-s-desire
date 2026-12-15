@@ -5,8 +5,8 @@ label devoures_j26:
     $ cafeteria_food_level = "empty"
     $ current_period = "Matin"
     scene bg_chambre at adaptive_fullscreen with dissolve
-    "Je retrouve un petit morceau de papier coincé dans la doublure du sac. C'est une partie de l'emballage avec le mot « salé » écrit dessus. Je le retourne pour vérifier si c'est tout ce qu'il dit. C'est tout. J'avais gardé le sac sur le bureau parce que je pensais trouver une raison à sa présence."
-    "Je voudrais le jeter. Je le replie et je le range avec mes affaires. Je sais que je vais le ressortir pour vérifier un détail qui a rien à voir."
+    "Dans la doublure du sac, je retrouve un fragment d'emballage. Le mot « salé », rien de plus. Toujours aucun indice sur la personne qui l'a déposé dans ma chambre."
+    "Je le garde avec mes affaires. Elias pourra peut-être en tirer quelque chose."
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
     play music audio.music_suspicion fadein 0.8 volume 0.58
     $ showGroup([("ryn","inquiet"),("elias","fatigue"),("lysa","blase"),("noam","fatigue"),("tomas","raison")], instant=True)
@@ -57,6 +57,7 @@ label devoures_j26:
     ryn agace "T'as toujours une solution qui nécessite que tout le monde soit d'accord."
     tomas colere "Non ! J'ai une solution qui nécessite que tu ne décides pas tout seul !"
     $ close_up("ryn")
+    call cutin("ryn") from _call_devoures26_ryn_tomas
     ryn colere "Je décide quoi, Tomas ? Que je vais boire un verre ? Que j'ai envie de dormir ? Donne-moi un exemple."
     $ release_cam(t=.16)
     noam raison "Arrête. On va pas refaire le vote du vingt-quatre."
@@ -88,7 +89,7 @@ label devoures_j26:
     scene bg_repos at adaptive_fullscreen with dissolve
     play music audio.music_anxiety fadein 0.7 volume 0.56
     $ showGroup([("mara","agace"),("nyra","raison"),("julian","determine"),("sael","fatigue"),("kael","raison"),("noam","reflexion"),("elen","triste")], instant=True)
-    "Elen a apporté elle-même un verre. Avant de s'asseoir elle demande s'il doit rester à une place précise. Mara lui répond que non. Elle commence à enlever le sien de la table, se rend compte de ce qu'elle vient de faire et le repose."
+    "Elen est venue avec Sael. Je m'attendais à ce qu'elle reste au dortoir."
     kael fatigue "Avant qu'on commence, j'aimerais savoir si c'est une réunion ou si on va m'annoncer un règlement qu'on a déjà écrit."
     nyra raison "Une réunion. J'ai demandé aux gens qui m'ont parlé de venir ici."
     mara raison "Et moi je suis venue parce que Julian m'a dit que si je venais pas, je pourrais pas me plaindre après."
@@ -120,6 +121,7 @@ label devoures_j26:
     kael raison "T'as quelqu'un en tête, pour faire ça ? Toi, peut-être ?"
     julian fatigue "Pas moi. J'ai essayé. Hier j'ai demandé à un type épuisé de se justifier devant moi et je m'en suis rendu compte deux heures après. Ne me faites pas répéter ça encore une fois."
     noam inquiet "Alors qui ?"
+    call cutin("julian") from _call_devoures26_julian_nomination
     julian neutre "Toi. Vous avez donné la clé à Noam. Tout le monde s'en souvient, même ceux qui ont oublié à qui ils ont demandé de surveiller la porte."
     "Je n'ai jamais aimé les objets lourds dans mes poches. Je vérifie la clé sans la sortir, juste en appuyant dessus du bout du doigt."
     sael inquiet "Non, attendez. Noam n'a jamais demandé à être responsable de tout ça."
@@ -155,7 +157,7 @@ label devoures_j26:
         noam hesitation "J'ai parlé d'Elen devant tout le monde parce que je pensais que quelqu'un devait le dire. J'avais pas pensé à ce que vous alliez lui demander après."
         elen triste "Moi non plus. Enfin, moi, je réfléchissais surtout à comment rentrer dans ma chambre sans que tout le monde me voie."
     call reactions([("nyra","inquiet"),("mara","mefiant"),("kael","fatigue")]) from _call_devoures_26_reactions
-    "Sael pose les mains sur ses genoux pour se lever. Elle reste finalement assise."
+    pause .4
     mara raison "Et le jour où on te demandera qui a le droit de manger, Noam, tu répondras quoi ?"
     noam inquiet "Tout le monde."
     julian reflexion "Tout le monde, oui. Mais il y a une différence entre ce droit et l'accès immédiat à la réserve."
@@ -231,6 +233,7 @@ label devoures_j26_policy:
         nyra raison "Je vérifierai les quantités. Pas les sanctions."
         noam raison "D'accord. Je m'en charge."
         "Kael quitte la salle sans me répondre."
+        $ showGroup([("mara","agace"),("nyra","raison"),("julian","determine"),("sael","fatigue"),("noam","reflexion"),("elen","triste")], instant=True)
     else:
         mara raison "Et moi, si je veux rester avec Nyra pour compter les caisses ?"
         noam raison "Tu restes. Je te demande pas de choisir un camp."
@@ -245,7 +248,7 @@ label devoures_j26_policy:
     $ current_period = "Soir"
     scene bg_chambre at adaptive_fullscreen with dissolve
     stop music fadeout 0.7
-    "Je recommence à écrire la date sur le bout de papier, mais l'encre prend mal sur l'emballage. J'appuie, la pointe perce, et je passe de l'autre côté avec le stylo. Il reste un jour entier avant qu'on puisse aller au sas."
+    "Je range le fragment d'emballage dans une enveloppe. Il reste une journée avant le prochain ravitaillement."
     think "Je compte plus le 28. Je compte le 27."
     call devoures_day_end(26) from _call_devoures_end_26
     jump devoures_j27
