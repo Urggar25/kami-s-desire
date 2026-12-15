@@ -39,7 +39,7 @@ label devoures_j22_iris:
     $ showGroup([("sael", "fatigue", .16), ("iris", "faible", .46), ("noam", "inquiet", .78)], instant=True)
     sael fatigue "Elle ne garde même plus l'eau. J'ai mis le verre là pour qu'elle n'ait pas à me demander, mais j'ai l'impression qu'elle se force juste parce que je la regarde."
     iris faible "Je suis juste là, Sael. Enfin, normalement. Si t'as un doute, vérifie le nom sur la porte."
-    "Sael prend le verre, puis le repose exactement là où il était. Iris lève la main vers elle et abandonne en route."
+    "Iris tente de lever la main. Elle abandonne."
     noam inquiet "Je peux rester un peu ?"
     iris faible "Assieds-toi si tu veux. Pas sur le tabouret, il penche. J'ai passé la moitié de la nuit à essayer de comprendre si c'était lui ou moi. C'est lui."
     sael inquiet "Nyra est au sas. Elle cherche à joindre quelqu'un en dehors du circuit de ravitaillement. Je vais voir si elle a eu une réponse."
@@ -78,7 +78,7 @@ label devoures_j22_iris:
     else:
         iris fatigue "L'autre soir, j'étais tellement contente de parler d'autre chose avec toi que je suis passée à la cafétéria à moitié dans mes pensées. J'y ai repensé hier. Pas à la cafétéria. À la discussion."
         noam faible "Moi aussi. J'ai encore envie de te raconter comment Juliette fait quand elle pense que je l'écoute pas. Tu me dirais si je fais pareil."
-    "Elle essaie de répondre et ferme la bouche. J'approche le verre sans savoir si je l'aide ou si je recommence à l'embêter."
+    "Elle essaie de répondre, puis renonce."
     iris faible "Attends. Me fais pas parler une minute."
     "Je regarde le niveau dans le verre. Je l'ai rempli jusqu'au trait qu'elle m'avait montré hier, quand elle arrivait encore à me dire combien elle voulait."
     pause 0.75
@@ -90,7 +90,7 @@ label devoures_j22_iris:
     $ punch_in()
     "Je me lève. Sael et Nyra sont déjà en train de revenir."
     noam panique "SAEL ! NYRA !"
-    "Le verre est encore dans ma main quand Sael revient avec Nyra. Je voudrais leur dire qu'Iris m'a demandé d'attendre, qu'il faut juste lui laisser un peu de temps. Sael regarde le lit et me prend le verre."
+    "Sael me prend le verre. Je voudrais lui expliquer qu'Iris m'a demandé d'attendre, qu'il faut juste lui laisser un peu de temps."
     $ showGroup([("sael", "peur", .14), ("iris", "faible", .37), ("noam", "panique", .61), ("nyra", "inquiet", .84)], instant=True)
     nyra determine "Noam. Laisse-nous de la place, tout de suite."
     "Je recule et je cogne le tabouret. Je n'arrive pas à le remettre droit."
@@ -239,9 +239,10 @@ label devoures_j22_attente:
     $ showGroup([("noam","fatigue"),("sael","fatigue"),("mara","inquiet")], instant=True)
     "Elen n’est plus à l’infirmerie. Sael pense qu’elle est rentrée dans sa chambre. Mara vient d’y passer et ne l’a pas trouvée."
     noam fatigue "Laissez, je vais refaire le tour. Je supporte plus d'être assis là de toute façon."
+    $ hideGroup()
     stop music fadeout 1.0
     return
-    # Durée : environ 2m00.
+    # Durée estimée à vérifier en jeu.
 
 label devoures_j22_repas:
     $ current_period = "Soir"
