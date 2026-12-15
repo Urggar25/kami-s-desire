@@ -82,8 +82,7 @@ screen say(who, what):
     # Hors diffusion, conserver la priorité historique du say screen.
     zorder (20 if renpy.get_screen("kd_news_broadcast") is not None else 0)
 
-    if not kd_trial_say_active():
-        use dialogue_punctuation_overlay(what)
+    use dialogue_punctuation_overlay(what)
 
     on "show" action [
         Function(start_dialogue_animation, what, who),
@@ -91,32 +90,15 @@ screen say(who, what):
     ]
 
     if kd_trial_say_active():
-        # HUD fixe, indépendant du roulis et des secousses du plateau.
-        $ kd_talker = getattr(store, "kd_trial_card_tag", None)
-        $ kd_has_portrait = who is not None and kd_talker not in (None, "kami") and kd_talker in KD_FACE_BOX
-        $ kd_talker_color = kd_char_color(kd_talker) if who is not None else "#6595ac"
-        $ kd_text_x = 240 if kd_has_portrait else 84
+        # Débat du Conclave : bande de dialogue du plateau (kd_trial_stage).
         window:
             id "window"
             style "kd_trial_window"
-            background Solid("#081523")
-            xalign .5
-            yalign 1.0
-            xysize (1920, KDTS_DIALOGUE_HEIGHT)
-            padding (0, 0)
-            add Solid("#314b60", xysize=(1920, 2)) xpos 0 ypos 0
-            add Solid(kd_talker_color, xysize=(120, 3)) xpos kd_text_x ypos 0
-            if kd_has_portrait:
-                add Solid("#243b4d", xysize=(144, 144)) xpos 48 ypos 34
-                add kd_face(kd_talker, getattr(store, "kd_trial_exprs", {}).get(kd_talker, "neutre"), 132) xpos 54 ypos 40
-                add Solid(kd_talker_color, xysize=(144, 3)) xpos 48 ypos 178
-            if who is not None:
-                text (who.upper() if isinstance(who, str) else who) id "who" style "kd_trial_who" xpos kd_text_x color kd_talker_color
-            text what id "what" style "kd_trial_what":
-                xpos kd_text_x
-                ypos (74 if who is not None else 42)
-                xsize (1800 - kd_text_x)
-            add "gui/textbox_arrow.png" xpos 1800 ypos 230 at textbox_arrow_blink
+            $ kd_trial_card_name = kd_display_name(kd_trial_card_tag) if kd_trial_card_tag else None
+            if who is not None and str(who) != str(kd_trial_card_name):
+                text (who.upper() if isinstance(who, str) else who) id "who" style "kd_trial_who"
+            text what id "what" style "kd_trial_what"
+            add "gui/textbox_arrow.png" xpos 1760 ypos 250 at textbox_arrow_blink
     else:
         window:
             id "window"
