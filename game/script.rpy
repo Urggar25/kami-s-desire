@@ -518,7 +518,7 @@ init python:
             return
 
         st = store.char_state[tag]
-        if st.get("mode") == mode:
+        if st.get("mode") == mode and not st.get("group_conclave"):
             return
 
         st["mode"] = mode
@@ -534,11 +534,9 @@ init python:
         z = base_z
         scale = st.get("group_scale",1.0)
         if st.get("group_conclave"):
-            if mode == "focus":
-                x,y,scale,opacity = kd_conclave_frame_pose(tag, (tag,), "medium")
-            else:
-                opacity = 0.0 if mode == "dim" else 1.0
-            renpy.show(img, tag=tag, layer=layer, at_list=[kd_direct_pose(x,y,scale,1,0,0,0,0,False,opacity)], zorder=base_z)
+            x,y,scale,_ = kd_conclave_frame_pose(tag)
+            dim = -.07 if mode == "dim" else 0.0
+            renpy.show(img, tag=tag, layer=layer, at_list=[kd_conclave_group_pose(x,y,scale,dim)], zorder=base_z)
             return
         if mode == "dim":
             at_list.append(char_dim(0.35, scale, st.get("group_conclave", False)))

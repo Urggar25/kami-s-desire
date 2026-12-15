@@ -94,7 +94,7 @@ init python:
         if st.get("group_conclave"):
             if mode == "focus":
                 x,y,scale,opacity = kd_conclave_frame_pose(tag, (tag,), "medium")
-                renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=[kd_direct_pose(x,y,scale,1,0,0,0,0,False,opacity),kd_character_motion(name)], zorder=z)
+                renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=[kd_conclave_group_pose(x,y,scale,0),kd_character_motion(name)], zorder=z)
             return
         base = [Position(xalign=x, ypos=y, yanchor=min(1.0, y))]
         if mode == "focus":
@@ -194,6 +194,19 @@ transform kd_direct_pose(x, y, scale=1.0, facing=1, dim=0.0, dx=0, dy=0, t=.22, 
     easeout t xoffset dx yoffset dy
     ease t xoffset 0 yoffset 0
 
+# Composition permanente du débat : lumière seule, aucune disparition.
+transform kd_conclave_group_pose(x, y, scale=1.0, dim=0.0):
+    subpixel True
+    xalign x
+    ypos y
+    yanchor 1.0
+    zoom scale
+    xzoom 1.0
+    alpha 1.0
+    xoffset 0
+    yoffset 0
+    matrixcolor BrightnessMatrix(dim) * SaturationMatrix(1.0 if dim == 0.0 else .90)
+
 transform kd_direct_move(x0, x, y, scale=1.0, facing=1, t=.35, dim=0.0):
     subpixel True
     xalign x0
@@ -247,21 +260,12 @@ init python:
             return attrs[0]
         return store.char_state.get(tag, {}).get("expr","neutre")
 
-    def kd_conclave_frame_pose(tag, targets, kind):
-        # Blocking and framing are independent. Off-camera actors keep their
-        # image tags, expressions and original seats for future wide shots.
-        st = store.char_state[tag]
-        if kind in ("wide", "retreat", "detail", "subjective", "split") or not targets:
-            return st.get("x", .5), st.get("y", 1.0), st.get("group_scale", 1.0), 1.0
-        targets = tuple(sorted(targets, key=lambda a: store.char_state.get(a, {}).get("x", .5)))
-        if tag not in targets:
-            return st.get("x", .5), st.get("y", 1.0), st.get("group_scale", 1.0), 0.0
-        if len(targets) == 1:
-            tight = kind in ("close", "reaction", "isolate")
-            return (.43 if st.get("x", .5) < .5 else .57), (1.24 if tight else 1.13), (1.40 if tight else 1.18), 1.0
-        if len(targets) == 2:
-            return (.08, .92)[targets.index(tag)], 1.12, 1.13, 1.0
-        return (.03, .50, .97)[targets.index(tag)], 1.08, .98, 1.0
+    def kd_conclave_frame_pose(tag, targets=(), kind="wide"):
+        # Invariant : aucun plan de parole ne peut masquer ou déplacer un
+        # représentant. Les cibles sont des indications de mise en scène,
+        # et non une liste des sprites autorisés à l'écran.
+        st = kd_conclave_restore_geometry(tag)
+        return st.get("x", .5), st.get("y", 1.0), st.get("group_scale", 1.0), 1.0
 
     def kd_direct_refresh_focus():
         for actor in kd_direct_visible():
@@ -281,12 +285,13 @@ init python:
             dim = (-0.12 if st.get("group_conclave") else -0.28) if speaker is not None and not active else 0.0
         if st.get("group_conclave"):
             x, y, scale, opacity = kd_conclave_frame_pose(tag, store.kd_direction_targets, store.kd_direction_plan)
-            dim = -.045 if speaker and not active and opacity else 0.0
+            # Contraste discret, sans désaturer fortement les autres.
+            dim = -.11 if speaker and not active else 0.0
             skip = renpy.is_skipping() or not persistent.kd_dialogue_direction
-            tr = [kd_direct_pose(x,y,scale,facing,dim,0,0,0,False,opacity)]
-            if reaction and opacity and not skip:
+            tr = [kd_conclave_group_pose(x,y,scale,dim)]
+            if reaction and not skip:
                 tr.append(kd_character_motion(reaction))
-            renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=tr, zorder=st.get("zorder",0)+depth)
+            renpy.show(tag+" "+expr, tag=tag, layer="master", at_list=tr, zorder=st.get("zorder",0))
             return
         if active and not st.get("group_conclave") and len(kd_direct_visible()) < 4 and store.kd_direction_profile != "casual":
             scale = max(scale, .98)
@@ -393,11 +398,8 @@ init python:
                 kind = "wide"
             renpy.hide_screen("kd_direction_split")
             if visible and all(store.char_state[a].get("group_conclave") for a in visible):
-                # Dedicated camera coverage, not a crop of the crowded wide.
-                # Cut on a new composition: no visible teleport/travel of seats.
-                if kind == "split":
-                    kind = "two"
-                targets = targets[:3]
+                # Ne jamais recadrer jusqu'à exclure les autres représentants.
+                # Les appels de plans existants restent des marqueurs de rythme.
                 store.kd_direction_plan, store.kd_direction_targets = kind, targets
                 store.kd_direction_age = 0
                 store.kd_direction_hold = max(0, int(hold))
@@ -594,18 +596,16 @@ init python:
             hist = (store.kd_direction_history+(tag,))[-6:]
             store.kd_direction_history = hist
             if store.char_state[tag].get("group_conclave"):
-                # Visibility takes priority over an automatic wide-shot hold.
-                plan = store.kd_direction_plan
-                targets = store.kd_direction_targets
-                if plan in ("wide","retreat","detail","subjective") or tag not in targets:
-                    if previous_speaker in visible and previous_speaker != tag and len(visible) > 1:
-                        self.shot("two", (previous_speaker, tag), hold=0)
-                    else:
-                        self.shot("medium", tag, hold=0)
-                elif store.kd_direction_hold:
+                # Aucune coupe automatique ni zoom sur un sous-groupe.
+                # Sur une ancienne sauvegarde, rétablir les onze sprites.
+                # Sinon, ne redessiner que le locuteur si son expression change.
+                if previous_speaker == tag:
+                    if any(store.char_state[a].get("conclave_seat_version") != 2 for a in visible):
+                        kd_direct_refresh_focus()
+                    elif kd_direct_expression(tag) != store.char_state[tag].get("expr"):
+                        kd_direct_draw(tag)
+                if store.kd_direction_hold:
                     store.kd_direction_hold -= 1
-                elif previous_speaker == tag and store.kd_direction_age >= 4 and plan == "medium":
-                    self.shot("close", tag, hold=0)
                 return True
             if store.kd_direction_hold:
                 store.kd_direction_hold -= 1

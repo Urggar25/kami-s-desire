@@ -182,7 +182,6 @@ label j15_vote_archive_begin:
     lysa reflexion "Toutes."
     tomas raison "Oui. C'est ce qui est écrit."
     mara raison "Quoi, toutes ? Même ce qu'ils gardent sur nous ?"
-    $ kd_direct.shot("two", ("elen", "tomas", "iris"), hold=0)
     call reactions([("elen","surpris"),("tomas","inquiet"),("iris","reflexion")]) from _call_j15_archive_scope_reactions
     nyra raison "Le texte ne distingue rien. Les décisions administratives, les données individuelles, les rapports qui ne sont pas diffusés."
     elen inquiet "Et ce qu'on a demandé à Goumi ?"
@@ -226,7 +225,6 @@ label j15_vote_archive_begin:
     sael inquiet "J'ai dit « peut-être ». Je ne sais pas ce qu'il y aurait eu à vérifier."
     mara agace "Mais pourquoi vous reparlez encore du sel ?!"
     ryn colere "Parce que je peux enfin expliquer pourquoi j'aurais préféré avoir des informations plutôt que de me prendre un coup !"
-    $ kd_direct.shot("two", ("iris", "noam", "sael"), hold=0)
     call reactions([("iris","colere"),("noam","inquiet"),("sael","inquiet")]) from _call_j15_archive_personal_reactions
     $ kd_direct.shot("medium", "julian", hold=0)
     julian determine "Vous voyez ? Hier encore on a passé des heures à essayer de comprendre. Si on avait eu accès à quelque chose de concret..."
@@ -235,7 +233,6 @@ label j15_vote_archive_begin:
     pause .35
     $ kd_direct.shot("close", "noam", hold=0)
     think "Il vient de dire que rien ne changeait entre nous. Pourtant, Ryn nous explique précisément ce qu'il aurait fait avec une information qu'il ne pouvait pas obtenir."
-    $ kd_direct.shot("two", ("ryn", "noam", "julian"), hold=0)
     call reactions([("ryn","raison"),("noam","colere"),("julian","determine")]) from _call_j15_archive_objection_looks
     think "Il faut que je l'arrête. Maintenant."
     stop music fadeout .25
@@ -319,7 +316,6 @@ label j15_vote_archive_response:
     mara colere "Noam, arrête de gueuler ! Je t'entends depuis tout à l'heure !"
     noam agace "Bah écoute ce que je dis, alors !"
     mara colere "JE T'ÉCOUTE !"
-    $ kd_direct.shot("two", ("elen", "elias", "tomas"), hold=0)
     call reactions([("elen","inquiet"),("elias","surpris"),("tomas","inquiet")]) from _call_j15_archive_breakdown
     $ kd_direct.shot("wide", hold=0)
     "Pendant quelques secondes, plus personne ne s'écoute. Elias essaie de dire quelque chose ; Julian parle par-dessus lui. Ryn et Mara s'engueulent sur ce que je viens de dire."
@@ -370,7 +366,6 @@ label j15_vote_archive_response:
     scene bg_conclave at adaptive_fullscreen
     $ showGroup(j15_archive_cast(), instant=True, layout="conclave")
     $ kd_direct.begin("debate", auto=True)
-    $ kd_direct.shot("two", ("iris", "elen", "julian"), hold=0)
     call reactions([("iris","inquiet"),("elen","triste"),("julian","inquiet")]) from _call_j15_archive_privacy_reactions
     iris inquiet "Alors on change le texte. On ouvre les rapports sur tes décisions, pas les dossiers des gens."
     nyra raison "Je vérifie."

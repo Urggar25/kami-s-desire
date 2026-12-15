@@ -119,6 +119,41 @@ init python:
         x = member[2] if len(member) > 2 else _group_auto_x(count, index)
         return tag, expr, x
 
+    # Centres visés à l'écran, échelle et ancrage bas. Les sprites ont un
+    # canevas 1024x1536 déjà réduit à 60 %. Les têtes du rang arrière sont
+    # placées au-dessus du rang avant, jamais derrière ses visages.
+    KD_CONCLAVE_SEATS = (
+        (.075,.96,1.22), (.160,1.15,1.02),
+        (.235,.94,1.22), (.325,1.16,1.02),
+        (.400,.96,1.23), (.500,1.16,1.02),
+        (.600,.97,1.23), (.675,1.18,1.02),
+        (.765,.95,1.22), (.840,1.12,1.07),
+        (.925,.94,1.24),
+    )
+
+    def kd_conclave_seat(index):
+        center, scale, bottom = KD_CONCLAVE_SEATS[index]
+        width_ratio = (1024.0 * .60 * scale) / config.screen_width
+        # xalign n'est pas le centre du sprite : il dépend de sa largeur.
+        x = (center - width_ratio / 2.0) / max(.01, 1.0 - width_ratio)
+        return x, bottom, scale, (0 if index % 2 else 20)
+
+    def kd_conclave_restore_geometry(tag):
+        # Reprise d'une sauvegarde créée avant le changement de composition.
+        st = store.char_state[tag]
+        if st.get("group_conclave") and st.get("conclave_seat_version") != 2:
+            members = list(store.group_members)
+            if len(members) == 11 and tag in members:
+                index = members.index(tag)
+                x, y, scale, _ = kd_conclave_seat(index)
+                st.update(x=x, y=y, group_scale=scale, conclave_seat_version=2)
+                store.char_pos[tag] = x
+                # Le directeur ne doit pas restaurer l'ancien placement à sa sortie.
+                original = getattr(store, "kd_direction_original", {}).get(tag)
+                if original is not None:
+                    original.update(x=x, y=y, group_scale=scale, conclave_seat_version=2)
+        return st
+
     def showGroup(members, y=1.0, layer="master", zorder=0, instant=False, layout=None):
         """
         members : liste de tuples (tag, expr) ou (tag, expr, x)
@@ -134,12 +169,10 @@ init python:
         # Grands groupes : étendre les centres jusqu’aux bords sans réduire les sprites.
         if len(members) >= 8:
             safe_positions = tuple(max(0.0, min(1.0, 0.5 + (x - 0.5) * 1.12)) for x in safe_positions)
-        # Séance : deux rangées décalées, laissant respirer les visages.
-        # Un emplacement arrière reste volontairement vide (Kael).
+        # Séance : les onze représentants restent à leurs places.
         conclave_layout = layout == "conclave" and len(members) == 11
         if conclave_layout:
-            # Première rangée de six, seconde rangée de cinq + siège vide côté droit.
-            safe_positions = (-.10,-.01,.10,.23,.32,.50,.67,.77,.90,1.00,1.10)
+            safe_positions = tuple(kd_conclave_seat(i)[0] for i in range(len(members)))
         normalized = [(m[0],m[1] if len(m)>1 else "neutre",safe_positions[i]) for i,m in enumerate(members)]
         # Un nouveau groupe doit entrer dans un plan large, et non dans le
         # gros plan hérité d\'un seul personnage.
@@ -185,16 +218,11 @@ init python:
             scale = kd_group_scale_cap(len(members))
             member_y = y
             if conclave_layout:
-                rear = idx % 2 == 1
-                # Sprites coupés aux cuisses : leur bord inférieur ne doit
-                # JAMAIS remonter dans le cadre. Décaler le premier rang vers
-                # le bas avec un ancrage bas fixe, au lieu de suspendre l'arrière.
-                # Plan d'ensemble asymétrique : espace central et hauteurs variées.
-                scale = (.89,1.02,.87,1.03,.90,1.04,.91,1.02,.90,.99,.87)[idx]
-                member_y = (1.20,1.00,1.16,1.01,1.19,1.00,1.17,1.02,1.20,1.00,1.16)[idx]
-                depth = 0 if rear else 20
+                _, member_y, scale, depth = kd_conclave_seat(idx)
             old_scale = store.char_state.get(tag, {}).get("group_scale", 1.0)
             store.char_state[tag] = dict(expr=expr, x=x, y=member_y, layer=layer, zorder=zorder + depth, group_scale=scale, group_manual=len(members[idx])>2, group_conclave=conclave_layout)
+            if conclave_layout:
+                store.char_state[tag]["conclave_seat_version"] = 2
             if instant:
                 at = char_group_place(x, member_y, scale)
             elif already:
