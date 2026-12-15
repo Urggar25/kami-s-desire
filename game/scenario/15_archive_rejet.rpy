@@ -449,6 +449,7 @@ label j15_vote_archive_ballot:
     $ vote_phase3_time_left = 20
     $ vote_phase3_hover_side = None
     $ vote_phase3_player_choice = None
+    $ kd_ending_checkpoint("j15_archive_ballot")
     $ renpy.block_rollback()
     stop music fadeout .6
     scene black with dissolve
