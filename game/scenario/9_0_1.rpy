@@ -574,8 +574,12 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     play sound sfx_beep
     $ kd_direct.end()
     $ hideGroup()
-    show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    if not kd_trial_live():
+        show screen kami_broadcast_ui
+    if kd_trial_live():
+        $ trial_kami("taquin")
+    else:
+        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     kami "Pensez à vos électeurs ! Enfin, ceux qui auront encore la possibilité de vous remercier."
     hide screen kami_broadcast_ui
     $ trial_end()
