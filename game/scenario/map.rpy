@@ -140,7 +140,7 @@ init python:
 
     DEV16_ROUTE_DESTINATIONS = {
         "_DEV16_STOCKAGE": ("stockage", _("Rejoindre Nyra au stockage"), "bg_devoures_stockage"),
-        "_DEV16_CAFETERIA": ("cafeteria", _("Apporter les portions à la cafétéria"), "bg_devoures_cafeteria_table"),
+        "_DEV16_CONCLAVE": ("conclave", _("Rejoindre la réunion de crise au Conclave"), "bg_conclave"),
         "_DEV16_CHAMBRE": ("dortoir", _("Retourner dans sa chambre"), "bg_dortoir"),
     }
 
