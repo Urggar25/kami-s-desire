@@ -9,8 +9,8 @@ La branche commence au J15 après le choix de participer au vote plutôt que rej
 | Jour | Réserves / fait observable |
 |---|---|
 | J15 | Sac de six petits paquets (pas six repas) : quatre restants si partagé avec Iris, six si conservés. |
-| J16 | 12 portions publiques : une par représentant, dernier service. Goumi et Elias confirment l'écart inexpliqué entre réception et retraits. Maux de ventre d'Iris déjà perceptibles. |
-| J17–18 | Stock public vide. Cadenas posé sur le réfrigérateur ; unique clé confiée à Noam. Chaque petit paquet éventuellement consommé/donné est décrémenté. Julian s'adresse à la caméra ; scrutin J18 sans suffrage. |
+| J16 | Aucune portion publique au stockage. Nyra interroge Noam et convoque les douze représentants au Conclave. Débat improvisé, hypothèses multiples, accusation d’Elen réfutable grâce aux portions adaptées par Kami, et réquisition des réserves privées. Noam remet zéro, un ou tous ses petits paquets ; Iris n’est que discrètement fatiguée. Le frigo est fermé provisoirement. |
+| J17–18 | Elias remplace la fermeture provisoire du frigo par un cadenas à clé unique, confiée à Noam. Les quelques paquets éventuellement réquisitionnés au J16 sont partagés le J17 et le frigo redevient vide. Seuls les paquets privés non remis restent disponibles pour le J17–19. Julian s’adresse à la caméra ; scrutin J18 sans suffrage. |
 | J19 | Les provisions privées de Noam sont épuisées par consommation ou partage. Les derniers petits paquets ne constituent pas une nouvelle livraison. Iris présente une aggravation fébrile et ne garde plus correctement les liquides. |
 | J20 | Aucun représentant ne voit arriver le lot prévu initialement J21. La révision J18 le fait livrer à 22:14, information consultable au terminal seulement. Il est récupéré par les Éidons. |
 | J21 | Cadenas intact, sas vide, réception enregistrée. Fouille : café chez Elias, trois croûtes chez Elen, pas de caisse. Ces restes individuels ne remplacent pas des repas. Iris est prise en charge par les autres et déplacée à l'infirmerie. |
@@ -39,7 +39,7 @@ Les fins ne révèlent pas les Éidons ni ne résolvent le mystère à leur plac
 
 ### Passe de réalisation
 
-- Deux décors exclusifs à la pénurie (stockage et cafétéria verrouillée), trois illustrations non graphiques (frigo, repas, lit vide) et déblocage de galerie au moment de la découverte.
+- Deux décors exclusifs à la pénurie (stockage et cafétéria verrouillée), trois illustrations non graphiques (frigo, repas, lit vide) et déblocage de galerie au moment de la découverte. J16 : débat collectif des douze représentants au Conclave, réquisition volontaire sous pression sociale et réfutation sur les portions adaptées à chaque personne.
 - J21 : terminal local interactif, deux registres à consulter ; la première piste détermine la réaction de Noam sans modifier les faits.
 - Réemploi des ambiances de ventilation et de métal, avec canal dédié et arrêt à la fin de chaque journée et de chaque fin. Le bruit nocturne du J20 ne montre ni livraison ni responsable.
 - Les plans de groupe restent instantanés ; la mise en scène utilise les mouvements de caméra existants. Les décors de L'Origine ne sont pas modifiés.
