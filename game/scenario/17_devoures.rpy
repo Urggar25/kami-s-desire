@@ -43,11 +43,14 @@ label devoures_j17:
     mara agace "Même la vidéo se fout de notre gueule."
     ryn colere "Le stockage est vide. J'ai vérifié les deux bacs au fond cette fois. Par contre quelqu'un a laissé un emballage dans la salle d'eau. On va continuer combien de temps à faire comme si les autres avaient rien planqué ?"
     call cutin("mara") from _call_devoures_j17_mara
-    mara colere "Attends, Ryn. C'était le mien. J'ai mangé le sachet que Nyra m'a donné devant toi et j'ai jeté l'emballage en allant me laver. Tu veux aussi l'heure ?"
+    mara colere "Attends, Ryn. C'était le mien. Un emballage d'avant-hier. Je l'ai retrouvé dans ma poche et jeté en allant me laver. Tu veux aussi le nom de la poubelle ?"
     ryn agace "Je savais pas que c'était le tien."
     mara raison "Non, tu savais rien, tellement peu que t'as rameuté tout le monde pour le dire. Vas-y, fouille la poubelle. Tu trouveras peut-être mon dentifrice aussi."
     elen reflexion "Y a des gens qui commencent déjà à regarder qui prend un verre. J'ai vu Julian poser le sien quand Sael est entrée. Il pensait qu'on allait lui demander ce qu'il buvait."
-    nyra raison "Il n'y a pas de nourriture publique à prendre ce matin, ni une seule portion. Je viens du stockage. Ce que vous avez laissé dans vos chambres, je ne peux pas le compter à votre place."
+    if devoures_public_stock > 0:
+        nyra raison "Il y a [devoures_public_stock] petits paquets remis volontairement hier. Ce ne sont pas des repas pour douze personnes. Je veux qu'on les partage devant témoins, pas qu'on improvise un service. Ce que vous gardez dans vos chambres, je ne peux pas le compter à votre place."
+    else:
+        nyra raison "Il n'y a pas de nourriture publique à prendre ce matin, pas même un petit paquet. Je viens du stockage. Ce que vous gardez dans vos chambres, je ne peux pas le compter à votre place."
     ryn colere "Ça t'intéresse pas d'essayer ?"
     nyra raison "M'intéresser et ouvrir les portes, c'est deux choses différentes. On peut en parler, mais personne ne commence à passer de chambre en chambre."
     "Ryn ouvre la bouche. Il attend que Nyra le regarde de nouveau."
@@ -87,7 +90,7 @@ label devoures_j17:
     nyra raison "On prendra du papier. Garde tes cartes."
     ryn raison "Et qui empêche quelqu'un d'ouvrir le frigo entre deux services ?"
     "C'est la première fois depuis que je suis entré qu'il pose une question sans élever la voix. Elen ne range plus les tasses."
-    nyra raison "Elias regarde si on peut mettre un cadenas sans abîmer la porte. On ne décide rien pour les chambres. Pour le frigo, on met quelqu'un devant à l'ouverture, et la part de tout le monde reste la même."
+    nyra raison "Le verrou électronique mis hier est provisoire. Elias regarde si on peut ajouter un vrai cadenas sans abîmer la porte. On ne décide rien pour les chambres. Pour le frigo, on met quelqu'un devant à l'ouverture, et on note ce qui sort."
     mara reflexion "On verra surtout qui tiendra le papier quand tu seras pas là."
     $ hideGroup()
     $ current_period = "Après-midi"
@@ -181,7 +184,10 @@ label devoures_j17:
     $ hideGroup()
     scene bg_devoures_cafeteria_locked at adaptive_fullscreen
     $ showGroup([("nyra", "raison", .16), ("elias", "fatigue", .38), ("mara", "neutre", .57), ("noam", "reflexion", .79)], instant=True)
-    "Le cadenas produit un bruit sourd quand Elias l'accroche au frigo. Tout le monde s'arrête pour l'écouter, alors que le frigo est vide."
+    if devoures_public_stock > 0:
+        "Le cadenas produit un bruit sourd quand Elias l'accroche au frigo. Tout le monde s'arrête pour l'écouter. Il y a quelques paquets à l'intérieur, pas de quoi improviser un repas."
+    else:
+        "Le cadenas produit un bruit sourd quand Elias l'accroche au frigo. Tout le monde s'arrête pour l'écouter, alors que le frigo est vide."
     nyra raison "Elias, combien de clés ?"
     elias raison "Une. J'ai récupéré le cylindre avec celle-là. Y a pas de double dans la boîte. S'il faut y toucher de nouveau, il faut que je le démonte."
     nyra raison "Il nous faudra une personne pour la conserver. Je ne veux pas d'une clé qui circule de poche en poche."
@@ -217,6 +223,9 @@ label devoures_j17:
     mara neutre "Tu peux refuser, tu sais."
     noam reflexion "Ouais, je sais. Mais si c'est pas moi, ça sera qui ?"
     "J'accepte. Elias la pose sur le bord du comptoir au lieu de me la mettre dans la main. Elle glisse et j'ai juste le temps de l'arrêter du bout du pouce."
+    if devoures_public_stock > 0:
+        "Elen apporte le carnet de la veille. Sael et elle partagent les petits paquets réquisitionnés avec ceux qui en ont besoin, devant Nyra et moi. Chacun en reçoit une bouchée ou deux, parfois rien de plus. Le frigo se retrouve vide."
+        $ devoures_public_stock = 0
     mara neutre "Bon. Je vais prévenir les autres. Ne perds pas cette saloperie."
     $ hideGroup()
     $ current_period = "Soir"
@@ -244,13 +253,16 @@ label devoures_j17:
     "Il me laisse enfin fermer."
     $ hideGroup()
     "Dans ma chambre, j'essaie la clé dans la poche de ma veste. Puis dans la petite poche de mon pantalon. Chaque fois que je m'assieds, je la sens quelque part."
-    "J'ouvre le tiroir. Je peux manger un des paquets sans que personne le sache. Hier encore, j'aurais pas pensé à cette partie-là de la phrase."
-    menu:
-        "Manger un des petits paquets.":
-            $ devoures_provisions -= 1
-            "Je mange assis au bord du lit. Au début je prends mon temps. Les deux dernières bouchées, je les avale d'un coup, et je regrette de ne pas les avoir gardées."
-        "Ranger le sac pour demain.":
-            "Je repousse le sac au fond du tiroir. Un des sachets se coince. Je ferme quand même, puis je reviens pour le dégager sans le déchirer."
+    if devoures_provisions > 0:
+        "J'ouvre le tiroir. Je peux manger un des paquets sans que personne le sache. Hier encore, j'aurais pas pensé à cette partie-là de la phrase."
+        menu:
+            "Manger un des petits paquets.":
+                $ devoures_provisions -= 1
+                "Je mange assis au bord du lit. Au début je prends mon temps. Les deux dernières bouchées, je les avale d'un coup, et je regrette de ne pas les avoir gardées."
+            "Ranger le sac pour demain.":
+                "Je repousse le sac au fond du tiroir. Un des sachets se coince. Je ferme quand même, puis je reviens pour le dégager sans le déchirer."
+    else:
+        "Mon tiroir est vide. J'ai remis tous les petits paquets hier. Ça ne les a pas transformés en repas, mais au moins je n'ai plus à surveiller le sac."
     $ current_period = "Nuit"
     "J'entends encore des pas avant de m'endormir. Cette fois, quand ils s'arrêtent, je mets la main sur ma poche."
     call devoures_day_end(17) from _call_devoures_day_end_j17

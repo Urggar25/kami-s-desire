@@ -26,4 +26,24 @@ for f in files:
     for line in f.read_text().splitlines():
         if "$ showGroup(" in line:
             assert "instant=True" in line, (f, line)
+
+
+# Cohérence du nouveau J16 : crise collective, route manuelle et inventaires.
+j16 = (game / "scenario/16_devoures.rpy").read_text()
+j17 = (game / "scenario/17_devoures.rpy").read_text()
+j18 = (game / "scenario/18_devoures.rpy").read_text()
+route_map = (game / "scenario/map.rpy").read_text()
+refutations = (game / "minijeu/devoures_refutations.rpy").read_text()
+assert "_DEV16_CONCLAVE" in j16 and "_DEV16_CONCLAVE" in route_map
+assert "CORRIDOR_NAVIGATION(\"sas\")" in j16
+assert "trial_session_resume(KDTS_RING[:12])" in j16
+assert 'devoures_j16_refute("elen")' in j16 and 'devoures_j16_refute("vol")' in j16
+assert "portions adaptées" in refutations and "Kami calculait les portions" in j16
+assert "Tu as de la nourriture cachée" in j16 and "Moi, je lui fais confiance" in j16
+assert "devoures_public_stock = devoures_provisions" in j16
+assert "if devoures_public_stock > 0:" in j17 and "devoures_public_stock = 0" in j17
+assert "if devoures_provisions > 0:" in j17 and "if devoures_provisions > 0:" in j18
+assert "douze petites portions" not in j18.lower()
+print("J16 Les Dévorés : continuité structurelle OK")
+
 print("Direction Les Dévorés : contrôles OK")
