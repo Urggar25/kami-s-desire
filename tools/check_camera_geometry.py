@@ -112,19 +112,58 @@ class CameraGeometryTests(unittest.TestCase):
                      CINEMA_SPEAKER_ZOOM_MIN=1.08, cam_current=current,
                      Transform=lambda **kwargs: kwargs)
         exec(code, scope)
-        for speaker, x in [("nyra", .27), ("noam", .69), ("nyra", .27), ("noam", .69)]:
-            actor = center(x, 1., 1920)
-            zoom = 1.5
-            target = max(0., min(1., .5+(actor-.5)*zoom/(zoom-1.)))
-            scope["cam_apply"](target, .38, zoom, t=0.)
-            for layer in ("bgcam", "master"):
-                with self.subTest(speaker=speaker, layer=layer):
-                    actual = calls[layer][0]
-                    self.assertAlmostEqual(actual["zoom"], zoom)
-                    self.assertAlmostEqual(actual["xoffset"], (0.5-target)*1920*(zoom-1.))
-                    self.assertAlmostEqual(.5+(actor-.5)*zoom+actual["xoffset"]/1920, .5)
+        # Mouse-follow also starts with the target pose installed, before
+        # its callback runs. Simulate both normal and skip-mode advances.
+        scope["_cinema_runtime_function"] = lambda *args: args
+        for mouse_follow in (False, True):
+            scope["persistent"].cinema_mouse_follow = mouse_follow
+            for skipping in (False, True):
+                fake_renpy.is_skipping = lambda: skipping
+                for speaker, x in [("nyra", .27), ("noam", .69), ("nyra", .27), ("noam", .69)]:
+                    actor = center(x, 1., 1920)
+                    zoom = 1.5
+                    target = max(0., min(1., .5+(actor-.5)*zoom/(zoom-1.)))
+                    scope["cam_apply"](target, .38, zoom, t=.24 if skipping else 0.)
+                    for layer in ("bgcam", "master"):
+                        with self.subTest(speaker=speaker, layer=layer, mouse=mouse_follow, skip=skipping):
+                            actual = calls[layer][0]
+                            self.assertAlmostEqual(actual["zoom"], zoom)
+                            self.assertAlmostEqual(actual["xoffset"], (0.5-target)*1920*(zoom-1.))
+                            self.assertAlmostEqual(.5+(actor-.5)*zoom+actual["xoffset"]/1920, .5)
+                            if mouse_follow:
+                                dx0,dy0,z0,dx1,dy1,z1,t,speaker_mode = actual["function"]
+                                self.assertEqual((dx0,dy0,z0), (dx1,dy1,z1))
+                                self.assertEqual(t, 0.)
+                                self.assertTrue(speaker_mode)
+                            else:
+                                self.assertIsNone(actual["function"])
         scope["cam_apply"](.5, .5, 1., t=0.)
         self.assertEqual(calls, {"bgcam": [], "master": []})
+
+    def test_speaker_callback_repairs_stale_same_speaker_and_preserves_manual(self):
+        import types
+        script = (ROOT / "game" / "script.rpy").read_text(encoding="utf-8-sig")
+        body = script.split("    def make_autofocus_cb(",1)[1].split("\n# ------------------------------------------------------------",1)[0]
+        code = textwrap.dedent("    def make_autofocus_cb(" + body)
+        calls = []
+        store = types.SimpleNamespace(_cinema_manual_override=False, _cinema_manual_speaker_focus=False,
+                                      _cinema_last_scene_signature=("storage",), _focus_last_params={"tag":"nyra"},
+                                      char_state={"noam":{"expr":"neutre"}})
+        noop = lambda *args,**kwargs: None
+        scope = dict(store=store, renpy=types.SimpleNamespace(get_attributes=lambda *a,**k: ("neutre",)),
+                     NOAM_EXPRESSIONS=("neutre",), start_character_dialogue=noop, play_dialogue_doublage=noop,
+                     scene_has_no_character_sprites=lambda: False, cinema_scene_signature=lambda: ("storage",),
+                     cinematic_focus=lambda tag,t: calls.append((tag,t)), cinematic_speaker_lighting=noop,
+                     kd_auto_broadcast_begin=noop, kd_play_queued_character_motion=noop, kd_listener_on_line=noop)
+        exec(code, scope)
+        for tag in ("nyra","noam","noam","nyra"):
+            # Same tag after rollback or repositioning must recalculate too.
+            store._focus_last_params={"tag":tag}
+            scope["make_autofocus_cb"](tag)("begin", interact=True, what="test")
+        self.assertEqual(calls, [("nyra",0.),("noam",0.),("noam",0.),("nyra",0.)])
+        store._cinema_manual_override=True
+        scope["make_autofocus_cb"]("nyra")("begin", interact=True, what="test")
+        self.assertEqual(len(calls), 4)
 
 
 if __name__ == "__main__":

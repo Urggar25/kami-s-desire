@@ -291,12 +291,16 @@ init python:
                 # Un plan fixe ne doit pas laisser un transform de couche
                 # même neutre, ni une ancienne secousse ou inclinaison.
                 renpy.show_layer_at([], layer=ly)
-            elif t == 0.0 and not persistent.cinema_mouse_follow:
-                # Une coupe ne doit jamais recréer un ATL qui démarre sur
-                # la position du locuteur précédent. Installer le plan final
-                # directement, sans horloge ni fonction de travelling.
+            elif t == 0.0:
+                # Toute coupe commence sur le plan final, y compris si le
+                # suivi souris est activé. Pas d'ATL hérité du locuteur précédent.
+                follow = None
+                if persistent.cinema_mouse_follow:
+                    follow = _cinema_runtime_function(dx1, dy1, z1, dx1, dy1, z1,
+                                                       0.0, z1 >= CINEMA_SPEAKER_ZOOM_MIN)
                 tr = Transform(xalign=0.5, yalign=0.5, zoom=z1,
-                               xoffset=dx1, yoffset=dy1, subpixel=True)
+                               xoffset=dx1, yoffset=dy1, subpixel=True,
+                               function=follow)
                 renpy.show_layer_at([tr], layer=ly, reset=True)
             else:
                 tr = cam_runtime(dx0=dx0, dy0=dy0, z0=z0, dx1=dx1, dy1=dy1, z1=z1,
@@ -804,19 +808,11 @@ init python:
                     cinematic_reset(t=CINEMA_FOCUS_TIME)
                 return
 
-            last_tag = store._focus_last_params.get("tag") if store._focus_last_params else None
-            if last_tag == tag and not scene_changed:
-                # Même locuteur : ne pas recréer le transform, car cela
-                # relancerait le travelling et réinitialiserait le curseur.
-                # Ses animations de bouche et son audio ont déjà été lancés.
-                cinematic_speaker_lighting(tag)
-                return
-
-            # Le nom, l’éclairage et le cadrage changent dans la même
-            # interaction. Un travelling partant de l’ancien plan peut
-            # laisser l’autre personnage centré pendant le texte (clics
-            # rapides, restauration ou renouvellement d’ATL de couche).
-            # Les plans manuels et le plateau gardent leurs propres mouvements.
+            # Recalculer le plan même si le nom du locuteur est identique.
+            # Une sauvegarde ancienne, un déplacement de sprite ou une scène
+            # reconstruite peuvent conserver le tag sans conserver le bon plan.
+            # En coupe sèche, il n'y a pas de travelling à relancer ; seuls les
+            # plans explicitement manuels et le plateau de débat sont exemptés.
             cinematic_focus(tag, t=0.0)
 
         def _cb(event, interact=True, **kwargs):
