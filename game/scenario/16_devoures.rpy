@@ -193,6 +193,22 @@ label devoures_j16:
     julian surpris "Je te demande pourquoi, pas de lire l'étiquette !"
     kael raison "Attends. Elle dit ce que le système voit. Pas ce qu'il s'est passé."
     ryn colere "Alors quelqu'un a pris les caisses. C'est quand même pas compliqué !"
+    menu:
+        "RÉFUTATION — Contester la conclusion de Ryn.":
+            call devoures_j16_refute("vol") from _call_devoures16_refutation_vol
+            if _return:
+                $ devoures_j16_refutations += 1
+                call cutin("noam") from _call_devoures16_cutin_vol
+                noam raison "Non, on ne sait pas ça. Le lecteur confirme les arrivées, mais on n'a pas le détail de chaque retrait. Un journal de réception, ça ne prouve pas qu'une caisse a été volée."
+                ryn agace "Donc les caisses ont disparu toutes seules ?"
+                noam raison "J'ai pas dit ça. J'ai dit qu'on n'a pas encore les moyens de reconstituer ce qui est arrivé entre les deux."
+                nyra raison "Exactement. C'est pour ça que je veux entendre les témoignages avant qu'on désigne un coupable."
+            else:
+                noam hesitation "On ne sait même pas combien de retraits ont été faits depuis le quatorze..."
+                nyra raison "Et tant qu'on ne le sait pas, on ne peut pas appeler ça un vol établi."
+        "Laisser Elias répondre à Ryn.":
+            noam neutre "Attends, laisse Elias finir."
+            nyra raison "Oui. On n'a pas encore vérifié ce qui est parti entre la réception et aujourd'hui."
     elias agace "Tu sais pas si c'est des caisses. T'as une idée de ce qu'on recevait ?"
     ryn colere "De quoi manger, Elias. C'est un concept assez simple."
     nyra raison "Ryn, je vais te demander une chose. Tu as vu quelqu'un transporter une caisse ?"
@@ -230,16 +246,22 @@ label devoures_j16:
     "Elen baisse les yeux. Nyra laisse le silence s'installer assez longtemps pour que Ryn perde son élan."
     nyra raison "Noam. Tu as quelque chose à ajouter ?"
     menu:
-        "RÉFUTATION — Les portions sont adaptées à chaque représentant.":
-            $ devoures_j16_refutations += 1
-            call cutin("noam") from _call_devoures16_elen_refute
-            noam determine "Attends. Ce n'est pas Elen qui décidait combien chacun devait manger. Kami calculait les portions pour les besoins de chaque représentant."
-            noam raison "Les quantités prévues tenaient déjà compte de nos appétits. Qu'Elen mange davantage que moi n'explique pas pourquoi toutes les réserves ont disparu."
-            elen surpris "Oui ! C'est ce que je voulais dire. Enfin... je savais pas comment le dire."
-            ryn reflexion "D'accord. Mais il pouvait y avoir des gens qui reprenaient du rab."
-            noam raison "Peut-être. C'est une autre question. Tu peux pas lui mettre tout ça sur le dos."
-            sael raison "Voilà. Et on a tous déjà pris quelque chose en dehors des repas."
-        "Accuser la cuisine sans preuve.":
+        "RÉFUTATION — Défendre Elen à partir des faits.":
+            call devoures_j16_refute("elen") from _call_devoures16_refutation_elen
+            if _return:
+                $ devoures_j16_refutations += 1
+                call cutin("noam") from _call_devoures16_elen_refute
+                noam determine "Attends. Ce n'est pas Elen qui décidait combien chacun devait manger. Kami calculait les portions pour les besoins de chaque représentant."
+                noam raison "Les quantités prévues tenaient déjà compte de nos appétits. Qu'Elen mange davantage que moi n'explique pas pourquoi toutes les réserves ont disparu."
+                elen surpris "Oui ! C'est ce que je voulais dire. Enfin... je savais pas comment le dire."
+                ryn reflexion "D'accord. Mais il pouvait y avoir des gens qui reprenaient du rab."
+                noam raison "Peut-être. C'est une autre question. Tu peux pas lui mettre tout ça sur le dos."
+                sael raison "Voilà. Et on a tous déjà pris quelque chose en dehors des repas."
+            else:
+                noam hesitation "Ce qu'Elen mange ne suffit pas à expliquer tout ce qui manque. Enfin... je peux pas le prouver avec ce qu'on sait."
+                elen inquiet "Merci d'essayer, mais j'ai pas envie que vous vous engueuliez encore pour moi."
+                nyra raison "Nous vérifierons les quantités. Pour l'instant, personne n'a démontré qu'Elen avait fait disparaître des caisses."
+        "Demander un relevé de cuisine plutôt que l'accuser.":
             noam hesitation "On pourrait vérifier ce qui est passé par la cuisine, quand même."
             elen inquiet "Je peux te montrer mes menus. Mais il faut pas me regarder comme si je savais où sont les caisses."
             nyra raison "Nous vérifierons les menus. Ça n'autorise personne à désigner Elen comme responsable."
