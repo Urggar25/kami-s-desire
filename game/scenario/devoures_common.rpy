@@ -2,6 +2,9 @@
 # Variables propres à la route, sans impact sur L'Origine.
 default devoures_provisions = 0
 default devoures_reported_provisions = False
+default devoures_requisition_choice = "cacher"
+default devoures_public_stock = 0
+default devoures_j16_refutations = 0
 default devoures_choice = "refuser"
 default devoures_policy = "collectif"
 
