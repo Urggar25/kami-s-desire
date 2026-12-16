@@ -5,8 +5,12 @@ label devoures_j18:
     $ cafeteria_food_level = "empty"
     $ current_period = "Matin"
     scene bg_chambre at adaptive_fullscreen with fade
-    "Je tourne le paquet que j'avais prévu pour ce matin encore fermé. Dans cette lumière, je vois très bien ce qu'il y a à travers le plastique. Ça ne change d'un côté à l'autre que parce que j'ai écrasé un coin."
-    "Je le remets dans le tiroir. Je me lave les dents avant de partir, par habitude. J'ai l'impression que le dentifrice a le goût le plus fort de tout ce que j'ai mangé depuis le dernier vrai repas."
+    if devoures_provisions > 0:
+        "Je tourne le paquet que j'avais prévu pour ce matin encore fermé. Dans cette lumière, je vois très bien ce qu'il y a à travers le plastique. Ça ne change d'un côté à l'autre que parce que j'ai écrasé un coin."
+        "Je le remets dans le tiroir."
+    else:
+        "J'ouvre le tiroir sans réfléchir. Je le referme aussitôt : il n'y a plus de paquet depuis que je les ai remis pour le partage."
+    "Je me lave les dents avant de partir, par habitude. J'ai l'impression que le dentifrice a le goût le plus fort de tout ce que j'ai mangé depuis le dernier vrai repas."
     scene bg_devoures_cafeteria_locked at adaptive_fullscreen with dissolve
     play music audio.music_daily_02 fadein 1.0 if_changed
     $ showGroup([("julian", "reflexion", .14), ("elen", "neutre", .31), ("mara", "neutre", .47), ("nyra", "raison", .63), ("noam", "fatigue", .81)], instant=True)
@@ -39,7 +43,7 @@ label devoures_j18:
     julian reflexion "Pas pour vous. Pour la caméra. Celle-là, au-dessus du frigo. Elle voit la porte et elle doit voir le cadenas."
     noam reflexion "Tu lui as demandé de répondre, à Kami ? Tu peux lui envoyer le relevé plutôt que parler au plafond."
     julian agace "Je lui ai envoyé la demande hier. J'ai reçu une confirmation de réception. Ça fait moins mal de parler à l'endroit où elle me regarde que d'attendre devant le mot 'reçu'."
-    nyra raison "Si tu donnes un chiffre, tu dis lequel. Douze petites portions le seize pour douze personnes. Zéro en stock le dix-sept. Tu ne dis pas que personne n'a rien mangé depuis le quatorze."
+    nyra raison "Si tu donnes un chiffre, tu dis lequel. Plus aucune portion au stockage le seize. Quelques petits paquets privés remis pour le partage, éventuellement, mais pas de quoi faire douze repas. Et depuis hier, plus rien dans le frigo. Ne dis pas que personne n'a rien mangé depuis le quatorze."
     julian reflexion "Vingt fois que tu me corrigeras sur ça si je le dis. Très bien. Je ne le dirai pas."
     "Julian s'adresse enfin à la caméra."
     elen inquiet "Tu veux qu'on reste là tous les quatre ? Tu voulais que ça se voie qu'il y avait du monde."
@@ -49,7 +53,7 @@ label devoures_j18:
     stop music fadeout 1.5
     $ close_up("julian")
     julian neutre "Kami. C'est moi, Julian. Je m'adresse à toi comme à la responsable du Conclave, pas comme à la voix qui nous demande de faire taire nos tablettes quand elle a quelque chose à annoncer. Tu nous as fait venir ici. Il n'y a pas de magasin, pas de voisin, et je serais enchanté que tu me contredises, mais je ne vois aucun moyen de sortir nous approvisionner."
-    julian colere "Le quatorze, tes systèmes ont déclaré la livraison conforme. Deux jours plus tard, il restait douze petites portions. Douze. Depuis hier, il ne reste rien. Notre prochaine livraison est prévue le vingt-et-un. Tu as fait des prévisions, je suppose. Alors montre-les-nous. Ou dis-nous où, dans ces prévisions, on était censés aller manger lorsque les étagères seraient vides."
+    julian colere "Le quatorze, tes systèmes ont déclaré la livraison conforme. Deux jours plus tard, le stockage était entièrement vide. Nous avons dû réquisitionner les quelques paquets gardés dans les chambres pour partager des miettes. Depuis hier, il ne reste rien. Notre prochaine livraison est prévue le vingt-et-un. Tu as fait des prévisions, je suppose. Alors montre-les-nous. Ou dis-nous où, dans ces prévisions, on était censés aller manger lorsque les étagères seraient vides."
     $ release_cam(t=.16)
     "Julian regarde le voyant. Je regarde le même, du coup. Il est fixe. Je me demande si ça change quand la caméra enregistre ou si on a tous pris l'habitude de fixer la mauvaise chose."
     pause .65
@@ -251,19 +255,27 @@ label devoures_j18:
     noam colere "Je vais lui écrire aussi."
     iris fatigue "Fais-le. Mais pas dans ma chambre, j'ai envie de dormir après."
     noam neutre "D'accord."
-    menu:
-        "Laisser un paquet à Iris, sans lui demander de le manger.":
-            $ devoures_provisions -= 1
-            "Je pose le sachet près de sa bouteille, sans le déplier. Elle regarde d'abord mon poignet, comme si elle s'attendait à voir que je me suis fait mal."
-            iris inquiet "T'en as gardé pour toi ?"
-            "Je hoche la tête. Je suis déjà en train de reculer pour lui laisser fermer la porte."
-            noam raison "C'est pas un ordre. Décide plus tard. Tu peux même me le rendre."
-            iris fatigue "Je sais. Attends. Laisse-le là, c'est bon."
-        "Rester un moment avec elle sans parler de nourriture.":
-            "Je lui demande seulement si je peux m'asseoir. Elle me montre le coin de la chambre le plus loin de son lit, puis me fait signe de venir un peu plus près."
-            iris fatigue "Si je m'endors, tu prends pas ça comme une invitation à remettre ma chambre en ordre. La pile à droite, elle est comme ça pour une raison."
-            noam neutre "C'est quoi, la raison ?"
-            iris fatigue "Je veux pas la ranger."
+    if devoures_provisions > 0:
+        menu:
+            "Laisser un paquet à Iris, sans lui demander de le manger.":
+                $ devoures_provisions -= 1
+                "Je pose le sachet près de sa bouteille, sans le déplier. Elle regarde d'abord mon poignet, comme si elle s'attendait à voir que je me suis fait mal."
+                iris inquiet "T'en as gardé pour toi ?"
+                if devoures_provisions > 0:
+                    "Je hoche la tête. Je suis déjà en train de reculer pour lui laisser fermer la porte."
+                else:
+                    noam neutre "Non, c'était le dernier."
+                noam raison "C'est pas un ordre. Décide plus tard. Tu peux même me le rendre."
+                iris fatigue "Je sais. Attends. Laisse-le là, c'est bon."
+            "Rester un moment avec elle sans parler de nourriture.":
+                "Je lui demande seulement si je peux m'asseoir. Elle me montre le coin de la chambre le plus loin de son lit, puis me fait signe de venir un peu plus près."
+                iris fatigue "Si je m'endors, tu prends pas ça comme une invitation à remettre ma chambre en ordre. La pile à droite, elle est comme ça pour une raison."
+                noam neutre "C'est quoi, la raison ?"
+                iris fatigue "Je veux pas la ranger."
+    else:
+        "Je ne peux pas lui laisser de paquet : j'ai remis les miens pour la réquisition. Je lui demande simplement si je peux rester un moment."
+        iris fatigue "Si je m'endors, tu touches pas à mes affaires. La pile à droite, je la veux comme ça."
+        noam neutre "D'accord, je ne touche à rien."
     $ hideGroup()
     $ current_period = "Nuit"
     scene bg_devoures_cafeteria_locked at adaptive_fullscreen with dissolve
