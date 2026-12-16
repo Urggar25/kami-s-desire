@@ -181,7 +181,7 @@ label devoures_j16:
     nyra neutre "Le stockage est vide."
     pause .45
     elen surpris "Vide de quoi ?"
-    nyra raison "De nourriture. J'ai vérifié avec Elen, puis seule, puis avec Noam ce matin."
+    nyra raison "De nourriture. Elen a fouillé la cuisine, j'ai vidé les caisses cette nuit, et j'ai montré le stockage à Noam ce matin."
     ryn colere "Comment ça, vide ? On nous a livré pour tenir jusqu'au vingt-et-un !"
     elen inquiet "Mais j'ai préparé des menus pour demain. J'avais même prévu..."
     mara agace "Bon, les menus, Elen, c'est pas vraiment le problème."
@@ -324,9 +324,9 @@ label devoures_j16:
     ryn agace "Dans trois jours ? Tu veux manger le bulletin ?"
     julian colere "Je parle d'une décision entre nous !"
     noam raison "Et le frigo ? Si quelqu'un y met quelque chose, qui empêche le suivant de tout prendre ?"
-    nyra raison "Pour ce soir, Elen et moi restons à la cafétéria. Demain, on cherchera un verrou et une manière de noter les retraits."
+    nyra raison "Pour ce soir, le verrou électronique du frigo empêchera de se servir librement. Elen et moi restons à la cafétéria. Demain, il faudra un vrai cadenas et une manière de noter les retraits."
     elias reflexion "Je peux regarder s'il reste de quoi fabriquer un cadenas à l'atelier. Mais pas avant demain."
-    nyra raison "Ça me va. Je ne veux pas confier l'unique clé à la première personne qui se présente."
+    nyra raison "Ça me va. Le verrou électronique ne suffit pas : je ne veux pas qu'un simple code donne accès aux réserves. Et je ne confierai pas une clé à la première personne qui passe."
     tomas raison "Donc on dépose les éventuelles réserves, on les compte et on ne distribue rien avant d'avoir établi les quantités ?"
     nyra raison "Sauf besoin immédiat. Et on le notera."
     mara agace "Je veux qu'on puisse contester les chiffres. Pas découvrir après coup ce que t'as décidé."
@@ -342,8 +342,8 @@ label devoures_j16:
     $ hideGroup()
     $ current_period = "Soir"
     $ current_scene_active = "_DEV16_CHAMBRE"
-    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_conclave") from _call_devoures16_exit_conclave
-    call CORRIDOR_NAVIGATION("conclave") from _call_devoures16_return_chambre
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_sas") from _call_devoures16_exit_conclave
+    call CORRIDOR_NAVIGATION("sas") from _call_devoures16_return_chambre
     $ current_scene_active = None
     call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_devoures16_enter_room
 
@@ -436,7 +436,7 @@ label devoures_j16:
             "Je remonte à la cafétéria. Elen est assise devant un carnet ; Nyra vérifie les placards. Elles me regardent déposer le sac sur le comptoir."
             $ showGroup([("nyra","raison",.25),("elen","neutre",.52),("noam","fatigue",.80)], instant=True)
             elen sourire "Oh ! T'en as trouvé ! Je vais les compter."
-            nyra raison "On les met au froid. Elen, note la quantité et le nom de Noam. Rien ne sera distribué sans qu'on sache ce qui est entré."
+            nyra raison "On les met dans le frigo verrouillé. Elen, note la quantité et le nom de Noam. Rien ne sera distribué sans qu'on sache ce qui est entré."
             noam raison "Je veux pouvoir vérifier la liste demain."
             nyra neutre "Tu pourras."
             $ hideGroup()
