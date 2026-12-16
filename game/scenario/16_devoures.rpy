@@ -2,279 +2,268 @@ label devoures_j16:
     $ current_day = 16
     $ day_id = 16
     $ roadmap_set_current("day_devoures_16")
-    $ cafeteria_food_level = "low"
+    $ cafeteria_food_level = "empty"
     $ current_period = "Matin"
     $ devoures_provisions = 4 if j15_vote_shared_provisions else 6
     $ devoures_reported_provisions = False
+    $ scripted_room_current = "chambre"
     scene bg_chambre at adaptive_fullscreen with fade
     play music audio.music_daily_01 fadein 1.0 if_changed
+    play sound "audio/sfx_knock.mp3"
+    "Je viens tout juste d'éteindre mon réveil quand quelqu'un frappe. La deuxième série de coups est nettement plus insistante."
+    noam fatigue "Deux secondes ! J'arrive."
+    "Je me lève pour déverrouiller la porte."
+    call PLAY_DOOR_OPEN(renpy.displayable("bg_chambre")) from _call_devoures_j16_lysa_door
+    scene bg_chambre at adaptive_fullscreen
     $ showGroup([("noam","fatigue",.32),("lysa","neutre",.68)], instant=True)
-    "Quelqu'un frappe à ma porte. Deux fois, puis une troisième beaucoup plus fort."
-    noam agace "C'est ouvert."
-    lysa blase "Non. C'est pour ça que je frappe."
-    "Je déverrouille."
-    lysa neutre "T'as pris ma tablette hier ?"
-    noam surpris "Bonjour, Lysa. J'ai très bien dormi, merci. Et toi ?"
-    lysa blase "J'ai dormi en travers du lit. J'ai une marque de fermeture éclair sur la joue. Voilà, t'es à jour."
-    noam reflexion "Pourquoi j'aurais pris ta tablette ?"
-    lysa raison "Parce que je l'ai laissée à côté de la tienne quand tu discutais avec Iris. Et que j'ai la tienne."
-    noam surpris "Ah merde."
-    lysa blase "En fait non, c'est celle de Tomas. Y a un dossier avec dix-sept versions d'un texte qui s'appelle « définitif ». Je me suis dit que c'était pas toi."
-    noam neutre "Fais voir. Ah oui, le dix-septième a une faute dans le titre."
-    lysa blase "Ne lui dis surtout pas. Je veux savoir combien il en fera avant de s'en apercevoir."
-    noam reflexion "T'as essayé de l'appeler ?"
-    lysa raison "Avec quoi, Noam ?"
-    noam surpris "Ah."
-    lysa neutre "Bon, je vais chez lui. Si jamais tu trouves la mienne, ne touche pas à mes notes."
-    noam sourire "T'as des trucs compromettants ?"
-    lysa blase "Une liste de trucs que je regrette d'avoir emmenés. Ton nom n'y est pas encore."
-    noam neutre "C'est rassurant."
-    lysa neutre "T'as un côté pratique. Tu me prêtes un stylo quand je te le demande, même si tu sais que je le rends jamais."
-    noam agace "C'était toi !"
-    lysa blase "Je t'en prie, fais une liste. Tomas pourra te conseiller."
+    lysa blase "T'aurais pas récupéré ma tablette hier, quand t'étais avec Iris ?"
+    noam reflexion "Non... enfin, attends. Celle-là, c'est bien la mienne."
+    lysa raison "Merde. J'ai celle de Tomas depuis hier soir. Je voulais la lui rendre, mais il ouvre pas."
+    noam surpris "Tu l'as fouillée ?"
+    lysa blase "J'ai ouvert l'écran d'accueil. Il a appelé un fichier « définitif 17 ». J'ai failli lui corriger une faute dans le titre."
+    noam sourire "Fais pas ça, il saura plus lequel est le bon."
+    lysa neutre "Tu comptes aller manger ? Je vais faire un tour en attendant qu'il se réveille."
+    noam neutre "Nyra voulait que je passe au stockage. Je sais pas à quelle heure, par contre... Ah, regarde, elle vient justement de m'écrire."
+    lysa raison "Dis-lui de me prévenir si elle croise Tomas. Je vais finir par laisser sa tablette devant sa porte, tant pis."
+    "Lysa repart avec la tablette sous le bras."
     $ hideGroup()
-    "Nyra m'a envoyé l'heure de l'inventaire pendant que je dormais. J'ai neuf minutes. J'en passe deux à essayer de retrouver la chaussette que j'ai jetée au pied du lit."
-    "Elle n'est pas là. J'en prends une autre, puis j'ouvre le sac sur le bureau."
+    call messenger_play("nyra", "nyra", [
+        ("nyra", _("Viens directement au stockage quand tu es prêt. Je t'attends ici.")),
+        ("nyra", _("Inutile d'aller prendre ton petit-déjeuner, il n'y a plus rien à la cafétéria.")),
+        ("noam", _("Plus rien du tout ?")),
+        ("nyra", _("Rien à servir. Je compte ce qu'il reste ici. On en parlera quand tu seras là.")),
+        ("noam", _("Je me prépare et j'arrive.")),
+    ], objective_text=_("Lire les messages de Nyra")) from _call_devoures_j16_nyra_message
+    "Je regarde le sac que j'ai laissé sur mon bureau. J'avais prévu de le garder pour les soirs où le repas ne me plairait pas."
     if j15_vote_shared_provisions:
-        "Il reste quatre petits paquets. Iris et moi en avons ouvert un chacun hier soir. Elle avait lu la liste d'ingrédients à voix haute jusqu'à ce que j'arrête de lui parler du vote."
+        "Il reste quatre petits paquets. Iris et moi en avons ouvert un chacun hier soir."
     else:
-        "Il y en a six. Hier, j'ai dit à Iris que je voulais les garder pour plus tard. J'avais faim quand elle est partie et j'ai quand même laissé le sac fermé."
-    "À l'intérieur de chaque paquet, il y a de quoi grignoter. Pas de quoi faire un repas. Je les range dans le tiroir, sans le fermer à clé."
+        "Il y en a six. Hier, j'ai dit à Iris que je voulais les garder pour plus tard ; je n'y ai pas touché."
+    "J'en prends un, par réflexe, puis le remets avec les autres. Si Nyra m'attend pour faire l'inventaire, autant savoir ce qu'il reste avant de décider quoi en faire."
+    $ current_scene_active = "_DEV16_STOCKAGE"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_devoures_j16_exit_room
+    call CORRIDOR_NAVIGATION("dortoir") from _call_devoures_j16_nav_stockage
+    $ current_scene_active = None
+    # Durée estimée : environ 1 minute, hors trajet et messagerie.
+
     scene bg_devoures_stockage at adaptive_fullscreen with dissolve
     play devoures_ambience "audio/sfx_clim.mp3" loop volume .10 fadein .5
     $ showGroup([("nyra", "raison", .27), ("noam", "fatigue", .69)], instant=True)
-    "Les étagères où j'avais vu les caisses avant-hier sont presque vides."
-    nyra raison "Tiens-moi ça dans l'autre sens. Les étiquettes vers moi."
-    noam surpris "Bonjour à toi aussi. Tu t'es levée à quelle heure ?"
-    nyra neutre "Il y a pas longtemps. J'ai commencé hier soir."
-    "Elle me donne la tablette. À côté du nombre de cartons, elle a dessiné trois petites cases avec son doigt. Deux sont déjà barrées."
-    nyra raison "J'ai retourné les deux premières étagères. Je voudrais que tu regardes la troisième sans lire ce que j'ai marqué. Si je me suis trompée, ça m'arrange."
-    noam reflexion "Et là, je compte quoi ? Les paquets fermés ou les bacs ? Parce que le bac tout en haut a encore du poids."
-    nyra raison "Ouvre-le. J'ai laissé les bacs vides en place pour pas perdre les références."
-    "Je tire le bac vers moi. Il résiste. Je le soulève carrément et le poids me rassure : c'est lourd pour du carton vide."
+    "Nyra a sorti plusieurs bacs des étagères. Elle est en train de déplacer le dernier quand j'arrive."
+    nyra raison "Ah, parfait. Pose-le à terre, celui-là. Je n'arrive pas à voir l'étiquette."
+    noam surpris "Salut... t'as commencé à quelle heure ?"
+    nyra fatigue "Hier soir. Je suis revenue ce matin parce que les chiffres ne collaient déjà pas. Et j'aimerais que tu comptes sans regarder mon relevé."
+    noam reflexion "Tout ce qui reste dans les bacs ? Même ceux qui sont ouverts ?"
+    nyra raison "Oui. S'il reste quelque chose dans un emballage, montre-le-moi. Ne te fie pas à leur poids, il y a du matériel au fond de certains."
+    "Je tire un bac vers moi. Il résiste. Je le soulève et quelque chose glisse contre la paroi."
     play sound "audio/sfx_metal_clank.mp3" volume .24
-    "Quelque chose glisse au fond et tape contre la paroi. Une grille. Elle est presque aussi lourde que le bac."
+    "Une grille de métal. Elle recouvre le fond vide."
+    noam inquiet "Ah, merde. J'ai cru qu'il y avait encore des trucs dedans."
+    nyra raison "Il y en a un autre juste en dessous."
+    "Je l'ouvre. Des sachets individuels, enfin. Je les sors par poignées pour les aligner au sol."
+    noam reflexion "Six, sept... Attends, je recompte."
+    noam inquiet "Douze."
     stop music fadeout .35
-    $ wide_shot(t=.12)
-    nyra inquiet "Noam ?"
-    "Je retourne le bac juste assez pour qu'elle puisse voir dedans. Elle baisse sa tablette."
-    pause .5
-    noam fatigue "Rien. Attends. Laisse-moi finir avant d'écrire. Sur le bas, un bac ouvert, et douze sachets."
-    nyra raison "Sépare-les. Si t'en vois un qui fuit, pose-le à part. Je ne veux pas compter un truc que personne pourra manger."
-    noam reflexion "Ils sont bons. Petits, mais bons. La caisse que j'ai vue passer avant-hier faisait facilement trois fois cette taille."
-    nyra reflexion "Remets les sachets dans le bac. Attends. Laisse-les étalés, je vais prendre une photo."
-    "Douze. La photo ne laisse aucun doute."
-    nyra raison "Il y avait plusieurs caisses comme celle que tu as vue. On les a rangées ici. Goumi ?"
+    $ close_up("nyra", t=.10)
+    pause .50
+    nyra inquiet "C'est ce que j'avais."
+    noam raison "Non, attends, la caisse à droite ? Celle qui était sur la palette ?"
+    nyra raison "Vide. J'ai regardé trois fois."
+    $ release_cam(t=.0)
+    noam inquiet "Mais on a reçu de quoi tenir jusqu'au vingt-et-un. On n'est que le seize !"
+    nyra raison "Je sais. Goumi, répète-moi les quantités de la dernière livraison, s'il te plaît."
     "La voix de Goumi nous répond depuis le module de stockage."
     goumi vide "Dernière livraison : jour quatorze. Lot réceptionné intégralement. Contenu prévu pour douze représentants jusqu'au prochain ravitaillement."
-    noam surpris "Tu peux me dire combien il restait hier matin ? Pas combien il devait rester. Le dernier nombre que t'as vu."
-    goumi vide "Je peux confirmer les quantités d'entrée. Les retraits individuels n'ont pas fait l'objet d'un pointage complet. Le relevé actuel est très inférieur à la quantité attendue."
-    nyra raison "Donc complet à l'arrivée, et douze portions maintenant. Très bien. Je voulais surtout un deuxième décompte."
-    noam inquiet "Ça nous mène à ce soir si on ne les mange pas à midi. Le prochain, c'est bien le vingt-et-un ?"
-    nyra raison "C'est la date publiée. J'aimerais entendre Elias avant de raconter le reste aux autres. S'il y a eu un transfert, il verra peut-être où."
-    "Elias arrive avec un rouleau de ruban, un tournevis et une tasse. Il nous voit regarder la tasse."
-    $ showGroup([("nyra", "raison", .2), ("elias", "surpris", .5), ("noam", "neutre", .8)], instant=True)
-    elias surpris "C'est de l'eau. J'ai pas trouvé de verre."
-    noam neutre "On n'a rien dit."
-    elias reflexion "Vous avez fait la même tête tous les deux. Bon, montre-moi le lot. S'il y a une erreur de numéro, c'est le même identifiant sur l'étiquette et dans le journal. Faut pas chercher par le nom du produit."
-    "Il s'accroupit près du lecteur. Après deux essais, il le dévisse pour pouvoir lire le numéro qui est écrit dessous."
-    elias reflexion "OK, celui-là fonctionne. Si je prends un sachet, ça détecte pas que je l'ai pris. Ça a jamais été fait pour ça. Tu peux être passé dix fois devant sans que ça note rien, tant que t'ouvres pas une caisse scellée."
-    nyra raison "Le journal dit que des caisses ont quitté le stockage ?"
-    elias raison "Non. Mais je te dis qu'il peut pas. On a rentré un lot, et après on s'en sert. C'est comme à l'atelier. Si tu veux savoir qui a pris des rondelles, tu poses pas la question au carton."
-    noam inquiet "Et si la température a monté ? Des gens auraient pu jeter ce qui s'était abîmé sans prévenir."
-    elias reflexion "Je peux vérifier. Mais s'il avait fallu jeter tout ça, il y aurait des emballages. Ou au moins quelqu'un qui le saurait. Je regarde quand même, d'accord ?"
-    "Elias continue de vérifier le lecteur."
-    nyra raison "Attends. Est-ce qu'on est absolument certains qu'il n'y a pas un deuxième emplacement ? Je ne veux pas annoncer une pénurie et découvrir ensuite que j'ai oublié un placard."
-    elias reflexion "J'ai la carte du réseau de stockage. Pas la liste des choses qu'on a déplacées à la main. Si quelqu'un s'est fait une réserve dans un tiroir, mon écran ne va pas se mettre à hurler."
-    noam reflexion "On pourrait demander à Goumi de préparer un plat avec ce qui est disponible ailleurs."
-    goumi vide "Aucun ingrédient alimentaire supplémentaire n'est référencé."
-    noam agace "D'accord, je t'ai pas demandé de relire la fiche. Dans les cuisines, il reste quoi ?"
-    goumi vide "Ustensiles, produits de nettoyage et matériel de cuisson."
-    elias neutre "Merci Goumi. On va se faire une fricassée de fourchettes."
-    nyra raison "Elias."
-    elias raison "Non mais je suis sérieux. Les ustensiles, c'est pas inventorié comme les caisses. Si on avait mis des trucs dans un placard de cuisine, ça expliquerait pourquoi il ne les voit pas."
-    noam reflexion "Elen nous le dirait. Elle connaît mieux les placards que sa propre chambre."
-    nyra raison "Je l'ai déjà interrogée. Je lui ai même demandé de vérifier les emballages vides. Elle n'a rien trouvé."
-    elias reflexion "Il y a un truc qui me chiffonne. Si le lot était incomplet, le lecteur aurait signalé une anomalie. Si tout a disparu après, on ne peut pas savoir si c'est arrivé en une fois ou petit à petit."
-    noam inquiet "Mais il aurait fallu que quelqu'un mange pour douze pendant deux jours."
-    elias agace "Ou que les douze aient mangé un peu plus que prévu. Ou que deux aient déplacé des caisses. J'en sais rien, moi. Arrête de faire cette tête quand je donne une possibilité."
-    nyra raison "On ne va pas écrire une théorie dans le relevé. On écrit ce qu'on a."
-    noam raison "T'as déjà fait ce genre d'inventaire ?"
-    nyra neutre "Oui. Et j'avais des collègues qui avaient une manière extrêmement personnelle de compter les pièces. Un jour j'ai reçu une fiche avec marqué « une boîte »."
-    elias surpris "De quoi ?"
-    nyra raison "Voilà."
-    noam sourire "Une boîte pleine ?"
-    nyra neutre "On ne sait toujours pas. L'homme est parti avant que je puisse lui demander."
-    elias sourire "Je l'aime bien, lui."
-    nyra raison "Je m'en doutais."
-    noam reflexion "Attends, t'as vraiment gardé la fiche ?"
-    nyra raison "Non. Je ne collectionne pas les erreurs des gens."
-    elias neutre "Moi si. J'en ai une au-dessus de mon établi, c'est ma première tentative de faire un plan à l'échelle. J'ai dessiné une porte qui faisait trois millimètres."
-    noam sourire "Tu voulais faire rentrer qui ?"
-    elias sourire "À l'époque, moi. J'étais pas spécialement plus petit."
-    nyra raison "Bon. Vous pouvez me raconter la suite après avoir terminé ?"
+    noam reflexion "Et hier matin, avant le petit-déjeuner, il en restait combien ? Tu peux retrouver ça ?"
+    goumi vide "Les retraits individuels n'ont pas fait l'objet d'un pointage complet. Le relevé actuel est très inférieur à la quantité attendue."
+    nyra raison "Oui, ça je l'ai entendu hier. C'est pour ça que j'ai demandé à Elias de venir vérifier le lecteur. Je veux savoir si le relevé d'entrée est fiable."
+    noam inquiet "Tu crois qu'on nous a livré moins que ce qui était marqué sur les caisses ?"
+    nyra neutre "J'aimerais bien. Ce serait plus simple que de devoir retrouver tout ce qui a disparu depuis."
+    noam reflexion "Elen a regardé dans la cuisine ? Il y avait des placards pleins, il y a deux jours."
+    nyra raison "Elle y est retournée ce matin. Elle a même sorti les casseroles pour regarder derrière. Elle m'a envoyé des photos de placards vides."
+    "Elias arrive avec un tournevis et une tasse. Il s'arrête pour en boire une gorgée."
+    $ showGroup([("nyra", "raison", .20), ("elias", "surpris", .50), ("noam", "neutre", .80)], instant=True)
+    elias surpris "Quoi ? C'est de l'eau. J'en avais pas assez pour faire un café."
+    noam neutre "On t'a rien demandé."
+    elias agace "Bah arrêtez de regarder ma tasse, alors. Il est où, le truc qui déconne ?"
+    nyra raison "Le lecteur. Vérifie le lot du quatorze avant de le démonter, j'ai besoin de savoir si on a bien tout reçu."
+    elias reflexion "File-moi la tablette. Non, pas cet écran-là, je veux le numéro sur la caisse. Noam, tu peux la tenir ?"
+    "Il s'accroupit près du lecteur et me fait tourner l'étiquette dans tous les sens pour la mettre à la lumière."
+    elias raison "C'est bien ça. Et y a pas de caisse manquante sur le journal. Regarde, un identifiant par caisse, elles sont toutes passées devant le lecteur."
+    noam inquiet "Et si quelqu'un en avait emporté une après ?"
+    elias reflexion "Il le sait pas. Ça bippe quand le lot arrive, pas quand vous vous servez. On aurait dû noter ce qu'on prenait chaque jour, mais enfin... On va pas revenir en arrière."
+    nyra raison "Donc impossible de savoir quand ça a disparu. Est-ce qu'on peut au moins vérifier si une panne du froid aurait obligé quelqu'un à jeter de la nourriture ?"
+    elias raison "Je peux regarder. Mais si t'as jeté trois caisses de bouffe, tu le dis aux autres, non ? Y aurait bien quelqu'un qui aurait vu passer les sacs."
+    noam inquiet "Ça fait quand même énormément de nourriture... On aurait remarqué si tous les autres mangeaient deux fois plus que nous."
+    elias agace "Bah j'en sais rien, Noam. On a peut-être déplacé des caisses, y a peut-être un truc qu'on n'a pas vu. Ça me fait pas plaisir non plus, hein."
+    nyra raison "On va arrêter de faire des suppositions. Elias, montre-lui ton écran, il pourra noter ce que tu viens de nous expliquer."
     menu:
-        "Lui demander ce que le journal permet d'écarter.":
-            noam reflexion "Si je te donne la tablette, tu peux me montrer ce que ça donne quand il manque une caisse à l'arrivée ? On est sûrs qu'il sait ce qui est arrivé et pas juste ce qu'on a signé ?"
-            elias raison "Ça, oui. Les caisses avaient toutes un identifiant. Regarde : je masque la troisième ici... tu vois la ligne orange ? Avec une de moins, ça se voit direct. Maintenant je la remets, sinon Nyra va me tuer."
-            nyra neutre "Je te tuerai si tu perds une des vis."
-        "L'aider à remettre le lecteur en place.":
-            "Je tends la tablette à Nyra et ramasse les deux vis. Elias garde le coude en l'air, le câble coincé entre deux doigts."
-            elias raison "La courte. Non, attends, elles sont pareilles quand tu les mets dans ce sens. Celle qui a la marque sur la tête, tiens."
-            "Il finit par choisir l'autre et je lui passe quand même celle qu'il tient déjà. Ni lui ni moi ne trouvons quoi dire après ça."
-    "Je reprends la tablette pour lui montrer le numéro du dernier relevé. Il me demande de la monter. Je la monte du mauvais côté et cogne son coude."
-    elias agace "Aïe. C'est bon, j'ai vu. Toujours le même numéro. J'aimerais bien te dire qu'on a juste lu le mauvais écran, mais là je vois pas."
-    nyra raison "On garde les douze. Je veux une distribution, pas une table en libre-service. Personne n'a pris de faute pour l'instant, on ne sait rien."
+        "Demander à Elias de montrer le contrôle du lot.":
+            noam reflexion "Attends, si une seule caisse avait manqué à l'arrivée, tu l'aurais vu comment ?"
+            elias raison "Tiens, regarde. Cette ligne-là aurait été orange au lieu de grise. Et ça, c'est une caisse réceptionnée. Je peux te le montrer dix fois, ça donnera pareil."
+            noam neutre "D'accord. Je prends une photo du relevé."
+        "Aider Elias à remettre le lecteur en place.":
+            "Je tends la tablette à Nyra et ramasse les deux vis qu'Elias a posées par terre."
+            elias raison "La courte. Non, l'autre. Attends, je les ai mélangées moi-même..."
+            noam sourire "Je te les laisse toutes les deux, va."
+    "Elias referme le lecteur, puis le teste avec une des étiquettes. Le bip retentit normalement."
+    nyra raison "Très bien. On conserve les douze sachets et on donne un à chacun. Pas de service en libre accès."
+    elias inquiet "Et demain ?"
+    nyra raison "Demain, je ne sais pas. On a encore toute la journée pour demander aux autres s'ils savent quelque chose."
+    noam reflexion "Si on leur dit qu'il n'y a que douze portions, ils vont tous arriver ici en même temps."
+    nyra raison "Alors on les appelle à la cafétéria. Je vais demander à Elen de préparer la table. Aide-moi à prendre ce bac."
     menu:
-        "Dire à Nyra qu'il reste des provisions dans ta chambre.":
+        "Parler à Nyra du sac dans ta chambre.":
             $ devoures_reported_provisions = True
-            noam inquiet "Il y a aussi un sac dans mon tiroir. Quelqu'un l'a posé devant ma porte hier. C'est des petits paquets. Je ne sais pas qui l'a laissé."
-            nyra reflexion "Tu m'en parles parce que tu penses que ça vient d'ici ?"
-            noam raison "Parce que je ne veux pas qu'on me demande demain pourquoi j'ai pas dit qu'il y avait autre chose."
-            nyra raison "Je note que tu me l'as dit. Je ne vais pas l'écrire au tableau tant qu'on n'a pas identifié le sac. Sinon, cet après-midi, quelqu'un va débarquer dans ta chambre pour compter tes affaires."
+            noam inquiet "Attends... J'ai un sac dans ma chambre. Quelqu'un l'a posé devant ma porte hier, avec des petits paquets dedans. J'en ai gardé pour plus tard."
+            nyra reflexion "Tu sais d'où ils viennent ?"
+            noam raison "Non. Mais je préfère te le dire maintenant."
+            nyra raison "D'accord. Je ne vais pas faire circuler ton nom avec le relevé. On ne sait même pas si ça vient de ces caisses. Si tu trouves le nom de la personne, préviens-moi."
+            elias neutre "C'est pas des caisses entières, ton truc ?"
+            noam inquiet "Non, c'est un petit sac. Ça tiendrait dans ma poche."
         "Attendre de savoir d'où vient le sac.":
-            "J'ouvre la bouche et je la referme. Je ne sais même pas si les paquets viennent de ce stock. Je voudrais vérifier avant de donner un nom de plus aux autres."
-            noam raison "D'accord. On annonce les quantités publiques, pas de suppositions."
+            "Je pense au sac dans ma chambre. Si je leur en parle maintenant, j'ai peur qu'ils me demandent de l'ouvrir devant tout le monde."
+            noam raison "D'accord. On apporte les sachets."
+    elias reflexion "Je vais regarder les températures avant de vous rejoindre. Gardez-moi le mien, s'il vous plaît."
+    nyra raison "Évidemment. Et préviens-moi si tu vois quelque chose, même si tu trouves ça con."
+    "Nyra envoie le message au groupe. Je prends le bac ; il est si léger que je n'ai même pas besoin de le tenir à deux mains."
     $ hideGroup()
     $ current_period = "Après-midi"
     stop devoures_ambience fadeout .4
+    $ current_scene_active = "_DEV16_CAFETERIA"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_sas") from _call_devoures_j16_exit_stockage
+    call CORRIDOR_NAVIGATION("sas") from _call_devoures_j16_nav_cafeteria
+    $ current_scene_active = None
+    # Durée estimée : environ 2m30, hors trajet.
+
     scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
-    $ showGroup([("nyra", "raison", .13), ("ryn", "agace", .31), ("elen", "inquiet", .48), ("sael", "neutre", .65), ("noam", "neutre", .83)], instant=True)
-    nyra raison "J'ai douze sachets. Ceux qui ne sont pas là en auront un à leur nom. Si vous voulez manger tout de suite, mangez. Si vous attendez ce soir, gardez-le avec vous. Il n'y aura pas de deuxième service."
-    ryn agace "Pourquoi tu l'annonces comme si t'avais décidé de changer l'horaire ? Y en a combien pour demain ?"
-    nyra raison "Aucun dans le stock que nous venons de vérifier."
-    $ wide_shot(t=.12)
-    pause .65
-    elen inquiet "Euh, si on les ouvre tous... On peut faire des parts différentes ? Ma portion, j'en ai pas besoin d'autant. Je peux la couper."
-    sael raison "Tu prends ta portion. Si tu veux en passer à quelqu'un, tu lui en parles après. Ne commence pas à expliquer devant tout le monde que toi, tu as moins faim."
-    ryn agace "Chez nous ça se fait. On met une ration au milieu, trois personnes tapent dedans. Sauf que la ration d'après, on sait pas si elle sera là. C'est ça que je veux entendre, moi. On attend six jours avec quoi ?"
-    noam raison "Cinq jours. La date n'a pas changé. On a confirmé qu'il manque des quantités, pas trouvé pourquoi. Si quelqu'un sait où on range autre chose, c'est le moment."
-    elen reflexion "Il y avait des épices sous le comptoir. Ça compte pas, je sais. Mais j'ai cherché de mon côté et c'est tout ce que j'ai trouvé avec les tasses."
-    sael neutre "Garde-les. Si on a de la nourriture mercredi, ça nous évitera de la manger nature."
-    "Elen commence à répartir les sachets."
-    "Sael relève la tête. Elen a laissé un sachet sans nom devant elle, alors elle le pousse vers Ryn."
-    ryn agace "Je l'ai pas réclamé, celui-là."
-    elen surpris "Non, je sais. C'est pour que tu voies où je mets ton nom."
-    "Il retire sa main. Son sachet est revenu à l'endroit exact où il était. Rien n'a changé, mais Elen le regarde pour savoir si elle a le droit de continuer à écrire."
-    call cutin("ryn") from _call_devoures_j16_ryn_distribution
-    ryn colere "Mets-le, ton nom. Le mien, pardon. Sur celui-là. Si demain il en manque un, je veux pas que vous disiez que c'était moi juste parce que j'ai ouvert ma gueule."
-    call reactions([("nyra", "inquiet"), ("sael", "reflexion"), ("elen", "inquiet")]) from _call_devoures_j16_reactions
-    nyra raison "Personne n'a dit ton nom. Je mets le nom de tout le monde, et tu as raison de demander ce qu'on fait d'ici là. Je n'ai pas la réponse."
-    "Je prends ma portion. Un peu plus loin, Sael cherche comment ouvrir la sienne sans la déchirer. Elle tire par les coins et m'aperçoit avec les dents sur mon paquet."
-    sael neutre "Attends, t'as trouvé l'encoche ?"
-    noam neutre "Non, j'ai trouvé mes dents."
-    "Elle me tend le sien. Quand je le lui rends, je m'aperçois que j'ai ouvert les deux, que j'ai déjà mangé le mien et que je n'ai toujours pas tiré ma chaise."
-    $ hideGroup()
-    $ showGroup([("mara","agace"),("julian","neutre"),("tomas","reflexion"),("kael","neutre"),("noam","neutre"),("lysa","blase")], instant=True)
-    julian neutre "Je refuse de qualifier ce sachet de déjeuner. Je propose qu'on lui donne un nom en rapport avec sa taille réelle."
-    mara agace "Un sachet."
-    julian reflexion "C'est peu évocateur. J'avais envisagé une dégustation de déjeuner."
-    lysa blase "Une bande-annonce de déjeuner."
-    kael sourire "Avec le déjeuner complet disponible à la prochaine édition."
-    tomas raison "Vous pouvez arrêter ? Il y a encore des gens qui n'ont pas pris le leur."
-    julian agace "Je ne le leur ai pas pris, Tomas. Je critique la prestation."
-    mara raison "Va voir Goumi et demande un formulaire de satisfaction."
-    julian sourire "Mais quelle excellente idée !"
-    noam surpris "Non, attends..."
-    julian neutre "Goumi, je souhaite formuler une réclamation à propos du service de restauration."
+    $ showGroup([("nyra","raison",.04),("ryn","agace",.15),("elen","inquiet",.27),("sael","neutre",.40),("tomas","reflexion",.52),("noam","neutre",.64),("mara","agace",.76),("julian","neutre",.88),("kael","neutre",.98)], instant=True)
+    "Plusieurs représentants ont déjà rejoint Elen. Tomas a amené une pile de feuilles et Julian s'est installé au milieu de la table, là où l'on pose d'habitude le plat principal."
+    elen joie "Vous en avez trouvé ! Je commençais à me demander si vous alliez revenir..."
+    nyra raison "C'est tout, Elen. Douze sachets. Il n'y aura pas de deuxième service."
+    elen inquiet "Ah... Attends, je croyais que c'était juste ce qu'on allait manger à midi."
+    ryn colere "Comment ça, tout ?!"
+    nyra raison "Le reste du stockage est vide. Noam et moi avons compté séparément, et Elias a vérifié la réception. Le prochain ravitaillement est toujours prévu le vingt-et-un."
+    call reactions([("elen", "inquiet"), ("ryn", "colere"), ("tomas", "peur")]) from _call_devoures_j16_reactions
+    ryn colere "Mais c'est pas possible, putain ! On mange quoi demain ?"
+    tomas reflexion "E-est-ce que vous avez vérifié s'il y avait une réserve pour les urgences ? Pas les caisses, je veux dire, un autre endroit..."
+    noam raison "On a regardé au stockage et Elen a fouillé la cuisine. Si quelqu'un sait où il pourrait en rester, on veut bien savoir."
+    julian agace "Et Kami ? Depuis quand est-ce qu'elle considère qu'il est facultatif de nourrir ses invités ?"
+    mara agace "Depuis qu'on a accepté de monter dans sa putain de station, peut-être. Tu veux lui demander poliment ?"
+    julian determine "Oui, figure-toi ! Goumi, je souhaite déposer une réclamation concernant la restauration."
     goumi vide "Précisez le motif de la réclamation."
-    julian determine "Absence de restauration."
-    goumi vide "Aucun repas n'est actuellement programmé."
-    lysa blase "Il est fort."
-    julian agace "Je n'ai pas demandé l'heure du prochain repas. J'ai demandé à me plaindre de son absence !"
-    goumi vide "Motif enregistré : absence de repas."
-    julian sourire "Ah ! Et maintenant ?"
-    goumi vide "Aucun repas n'est actuellement programmé."
-    "Mara éclate de rire. Julian nous regarde, profondément vexé."
-    kael sourire "Tu t'es fait battre par un formulaire."
-    julian agace "Je ne considère pas l'échange comme terminé."
-    tomas raison "Tu vas passer l'après-midi dessus ?"
-    julian determine "Je suis capable de tenir beaucoup plus longtemps que cette machine."
-    lysa blase "Elle est branchée au secteur."
-    noam sourire "Et elle n'a pas besoin de manger."
-    $ wide_shot(t=.14)
-    julian agace "Je vous déteste tous."
-    mara neutre "Viens t'asseoir, abruti."
-    kael reflexion "Plus sérieusement, vous avez vérifié s'il y avait des réserves dans la navette ?"
-    tomas raison "Elle n'est pas accessible. Et puis on ne peut pas présumer qu'il y a à manger dedans."
-    mara raison "On pourrait demander à Kami."
-    julian agace "J'ai envoyé une réclamation. Laissez-moi au moins attendre de savoir si elle arrive quelque part."
-    lysa raison "J'aimerais bien savoir ce qu'elle fait quand on lui envoie un truc. Si elle ouvre nos messages ou si elle attend juste que ça l'amuse."
-    noam reflexion "Hier, elle avait pas l'air très occupée."
-    kael neutre "Hier, elle regardait onze personnes s'engueuler. C'est peut-être son travail préféré."
-    tomas reflexion "Si le système sait qu'on a reçu de quoi tenir sept jours, il va peut-être considérer qu'on n'a pas de problème."
-    mara agace "Alors il est grand temps qu'on lui explique qu'on en a un."
-    julian reflexion "Très bien. Quelqu'un de vous veut se joindre à ma réclamation ?"
-    lysa blase "Oui, mais seulement si tu la signes « la bande-annonce de déjeuner »."
-    julian agace "Vous ne méritez pas mon dévouement."
+    julian agace "Il n'y a plus rien à manger avant cinq jours."
+    goumi vide "Aucun repas supplémentaire n'est actuellement programmé."
+    julian surpris "Ce n'était pas une question."
+    mara sourire "Elle est magnifique, ta grève de la faim administrative."
+    elen inquiet "Julian, laisse, s'il te plaît. Je vais écrire les noms sur les paquets. Nyra, j'en fais un par personne ? Même si les autres viennent pas tout de suite ?"
+    nyra raison "Oui. Il y en a aussi pour Iris, Lysa et Elias. Pose-les sur le côté, qu'on ne les ouvre pas par erreur."
+    "Ryn prend un sachet, en regarde le dos et le remet dans le bac."
+    ryn agace "Tu vas me dire que c'est avec ça que je dois tenir cinq jours ?"
+    sael raison "Elle te dit qu'il y en a un pour toi aujourd'hui. Personne n'a dit que c'était suffisant."
+    ryn colere "Non, mais on va pas rester les bras croisés à attendre que les caisses repopent ! On devrait commencer par demander à tout le monde ce qu'ils ont pris depuis hier."
+    kael raison "Et si quelqu'un se rappelle pas exactement de ce qu'il a mangé, tu vas faire quoi ?"
+    ryn agace "Bah je vais lui demander, Kael, je vais pas le pendre !"
+    tomas hesitation "Il manque des informations. On peut... on peut peut-être juste faire la liste des repas préparés, sans demander aux gens combien de portions ils ont prises..."
+    ryn colere "On en a rien à foutre de ta liste !"
+    call cutin("sael") from _call_devoures_j16_ryn_distribution
+    sael colere "ARRÊTE ! Il essaie de t'aider. Tu crois être le seul à avoir déjà manqué de nourriture ?"
+    pause .4
+    ryn agace "J'ai pas dit ça."
+    nyra raison "Ryn, on ne va pas fouiller les chambres sur un soupçon. Par contre, si quelqu'un a des provisions ou a déplacé des cartons, qu'il vienne m'en parler. Je préfère qu'on puisse régler ça sans public."
+    mara raison "Et si personne vient ?"
+    nyra fatigue "Alors on cherchera autrement. Je ne vais pas inventer une réponse pour te rassurer."
+    "Elen se penche au-dessus de la table avec son feutre. Elle pousse un sachet vers Ryn."
+    elen inquiet "Je mets ton nom ici, d'accord ?"
+    ryn agace "Ouais... Non, attends. Mets-le bien. J'ai pas envie que demain quelqu'un dise que j'en ai pris deux."
+    "Elle écrit son prénom. Sael lui tend le suivant pour l'aider."
+    noam reflexion "On a au moins de l'eau et les équipements fonctionnent. On pourrait vérifier les équipements aussi, ce soir, histoire de savoir sur quoi on peut compter."
+    kael raison "Je demanderai à Elias. Il voulait que je le laisse tranquille aujourd'hui, mais je pense qu'il fera une exception."
+    julian reflexion "On ne va quand même pas simplement accepter le silence de Kami. Je vais lui écrire, cette fois avec nos noms."
+    mara agace "Pas le mien. Si tu veux faire une déclaration, fais-la en ton nom."
+    julian surpris "Mais je viens de demander l'avis de la salle !"
+    mara raison "Et je viens de te le donner."
+    "Je prends mon sachet. Je ne comprends pas ce que contient le petit dessin imprimé sur l'emballage, mais je l'ouvre avant même de m'asseoir."
+    sael neutre "Attends, il y a une encoche ? J'arrive pas à ouvrir le mien."
+    noam neutre "Passe-le-moi."
+    "Je lui ouvre le paquet et le lui rends. Quand je regarde le mien, je me rends compte que je l'ai déjà terminé."
+    $ wide_shot(t=.0)
+    "Tomas tente de noter les témoignages pendant que Nyra lui répète que les quantités ne sont pas contestées. Julian a fini par s'éloigner pour rédiger son message. Personne ne lui demande de le lire à voix haute."
+    "Mara, Kael, Ryn et Sael quittent peu à peu la table. Nyra repart vérifier les placards avec Tomas et Julian."
+    $ showGroup([("elen","inquiet",.30),("noam","neutre",.70)], instant=True)
+    elen inquiet "Noam... t'as vu Iris aujourd'hui ? Son paquet est toujours là. Elle a dit qu'elle passerait tout à l'heure, mais ça fait un moment."
+    noam reflexion "Non, je l'ai pas vue depuis hier. Je peux lui envoyer un message."
+    elen neutre "Si elle le prend pas, je vais lui apporter. Je voudrais pas que quelqu'un se serve en pensant que c'est celui de personne."
+    noam neutre "Il y a son nom dessus, mais ouais, garde-le avec toi. Dis-lui de passer me voir si elle a besoin d'un coup de main."
+    elen inquiet "J'espère qu'on a vraiment juste oublié un endroit. J'avais fait des menus pour les prochains jours, tu sais... Pff, laisse tomber."
+    noam reflexion "On va continuer à chercher. Je te dirai si je trouve quelque chose."
+    "Elen récupère le paquet d'Iris et l'emporte avec elle."
     $ hideGroup()
-    $ showGroup([("elen","inquiet",.3),("noam","neutre",.7)], instant=True)
-    elen inquiet "Noam, t'as vu Iris aujourd'hui ? Son paquet est toujours là."
-    noam reflexion "Non, elle devait venir le chercher, non ?"
-    elen neutre "Je lui ai envoyé un message. Elle a dit qu'elle passerait. Je vais le lui garder, mais j'ai peur que quelqu'un croit que je l'ai mis de côté pour moi."
-    noam raison "Mets-le dans une enveloppe avec son nom."
-    elen reflexion "J'ai déjà écrit son nom sur le paquet."
-    noam neutre "Alors laisse-le comme ça. Tu vas pas écrire son nom sur le sol autour."
-    elen sourire "Ça se verrait, au moins."
-    noam sourire "Non. Je refuse de participer à ça."
-    elen neutre "D'accord. Je lui apporte moi-même si elle ne vient pas."
-    noam raison "Merci, Elen."
-    $ hideGroup()
+    "Je reste un moment avec ma tablette, à revoir la photo du lot. Les chiffres ne changent évidemment pas. Je me décide à rentrer quand Julian annonce qu'il a envoyé sa réclamation."
     $ current_period = "Soir"
+    $ current_scene_active = "_DEV16_CHAMBRE"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_cafeteria") from _call_devoures_j16_exit_cafe
+    call CORRIDOR_NAVIGATION("cafeteria") from _call_devoures_j16_nav_chambre
+    $ current_scene_active = None
+    call MAYBE_PLAY_SCRIPTED_DOOR("chambre", "bg_chambre") from _call_devoures_j16_enter_chambre
+    # Durée estimée : environ 3 minutes, hors trajet.
+
     scene bg_chambre at adaptive_fullscreen with dissolve
-    stop music fadeout 1.5
-    "Je retrouve Iris sur le pas de ma porte, avec une bouteille d'eau et sa tablette sous le bras. Elle a sa portion avec elle, pliée en deux mais encore fermée."
+    stop music fadeout 1.0
+    play sound "audio/sfx_knock.mp3"
+    "J'ai à peine posé ma tablette qu'on frappe à la porte. Je vais l'ouvrir."
+    call PLAY_DOOR_OPEN(renpy.displayable("bg_chambre")) from _call_devoures_j16_iris_door
+    scene bg_chambre at adaptive_fullscreen
+    "C'est Iris. Elle a une bouteille d'eau et sa portion encore fermée."
     $ showGroup([("iris", "fatigue", .32), ("noam", "neutre", .69)], instant=True)
-    iris fatigue "T'as une chaise ? Une qui ne penche pas, si possible. La mienne vient de me faire perdre vingt minutes parce que je croyais que c'était le sol."
-    noam surpris "T'as marché jusque-là pour me dire ça ? Assieds-toi sur le lit."
-    iris agace "Pour ça et pour te demander ce que Goumi avait exactement comme chiffres. Je voudrais savoir si on a au moins les données d'entrée du système. Nyra m'a répondu 'demain' et m'a envoyé un tableau vide."
-    noam reflexion "Entrées confirmées, retraits pas comptés. Elias dit qu'on aurait dû les noter nous-mêmes. Attends, t'as pas mangé ?"
-    iris fatigue "J'allais le faire. Ton obsession pour ce que j'ai dans la main, c'est nouveau ?"
-    "Elle boit. Au bout d'une gorgée, ses doigts lâchent le bouchon. Il roule quelque part sous mon bureau."
+    iris fatigue "T'es encore sur les chiffres de Nyra ? Elle m'a envoyé un tableau vide. J'ai cru que mon fichier s'était mal téléchargé."
+    noam reflexion "Le relevé des caisses est bon. On a surtout aucun moyen de savoir ce qui est parti depuis. Elias a regardé avec nous."
+    iris agace "Mouais. Et la réclamation de Julian, elle a donné quoi ? Il nous l'a envoyée en PDF, le con."
+    noam sourire "Il a même mis un en-tête."
+    iris sourire "Il lui manque juste le tampon. Bon, je peux m'asseoir deux minutes ?"
+    noam surpris "Bien sûr. Attends, t'as toujours pas mangé ? Elen s'inquiétait pour toi."
+    iris fatigue "J'allais manger. J'ai pas trop faim, là."
+    "Elle boit. Le bouchon lui échappe et roule sous le bureau ; elle ne se penche pas pour le ramasser."
     $ close_up("iris", t=.10)
-    pause .55
-    "Elle ne tourne pas la tête. Je retiens la bouteille juste avant qu'elle glisse de sa main."
-    $ release_cam(t=.16)
-    noam inquiet "Iris ?"
-    iris agace "J'ai mal au ventre, c'est tout. Depuis ce matin. Donne-moi une seconde et arrête de me regarder comme ça."
+    pause .5
+    noam inquiet "Hé, ça va ?"
+    iris agace "J'ai mal au ventre, c'est tout. Depuis ce matin. Arrête de me fixer, ça va pas m'aider."
+    $ release_cam(t=.0)
     if j15_vote_shared_provisions:
-        noam inquiet "Tu crois que c'est ce qu'on a mangé hier ?"
-        iris reflexion "Toi, t'as mal ? Non ? Alors ne décide pas que c'est ça parce que c'est la première chose à laquelle tu penses."
+        noam inquiet "Tu penses que c'est les paquets qu'on a mangés hier ?"
+        iris reflexion "Toi, t'as mal ? Non ? Alors peut-être, mais j'en sais rien. C'est pas forcément ça."
     else:
-        noam inquiet "T'as pu prendre quelque chose après être partie hier ?"
-        iris fatigue "Oui. Je suis passée à la cafétéria. J'ai oublié de regarder l'heure, je saurais pas te dire qui était là."
-    "Je lui donne un verre propre. Elle n'en veut pas d'abord. Quand je le pose sur la table sans insister, elle le rapproche d'elle."
-    iris fatigue "Le tableau de Nyra, là. Regarde le nom du fichier. Elle m'a envoyé un modèle qu'elle utilise pour les relevés de matériel. Il y a une colonne 'moteurs'."
-    noam sourire "On pourrait en manger un, pour voir. Je suis pas sûr qu'Elias nous laisse faire."
-    iris sourire "Tu prends le premier. De préférence celui de la chaise."
-    iris neutre "Au fait, tu te rappelles du texte que je t'ai montré hier sur ma tablette ?"
-    noam reflexion "Celui que tu m'as fait défiler à l'envers pendant cinq minutes ?"
-    iris agace "J'avais pas vu que t'avais le verrouillage de rotation. Bref, c'est pour les enfants. J'essaie de leur faire faire des petits débats, sauf qu'ils ont découvert que ça les amusait plus de défendre un truc faux."
-    noam sourire "Ah, ils ont compris le principe du Conclave."
-    iris sourire "Le dernier débat portait sur la disparition de la lune. Un gamin m'a dit qu'il fallait la cacher parce qu'elle empêchait les gens de dormir."
-    noam neutre "Il a des arguments."
-    iris agace "Ne commence pas. Il a fait applaudir la moitié de la classe. L'autre moitié voulait vendre la lune. J'avais prévu une activité de vingt minutes, j'ai dû les arrêter au bout d'une heure."
-    noam sourire "Et toi, tu l'aurais gardée ?"
-    iris neutre "J'aurais bien aimé qu'ils se taisent cinq minutes pour pouvoir la regarder."
-    noam reflexion "Juliette aurait voté pour la cacher. Elle déteste quand la lumière passe entre les rideaux."
-    iris sourire "Tu fermes mal les rideaux, c'est ça ?"
-    noam agace "Mais non ! Il y a toujours un espace, même quand je les ferme."
-    iris neutre "Tu mets une pince."
-    noam surpris "Une pince ?"
-    iris sourire "Oui. Une pince à linge. Qu'est-ce que tu veux que je te dise ?"
-    noam neutre "J'ai passé deux ans à changer de rideaux."
-    iris sourire "Putain, Noam."
-    "Elle se met à rire. Cette fois, le rire se transforme en grimace."
-    $ close_up("noam")
-    noam inquiet "On peut demander une assistance à l'infirmerie, quand même."
-    iris fatigue "Je vais voir si ça passe. Si demain c'est pareil, je demanderai. Et maintenant, tu me laisses rentrer avant que je doive écouter ton histoire de tringle ?"
-    noam inquiet "Je t'accompagne ?"
-    iris neutre "Non, ça ira. Je vais marcher lentement. Ne m'attends pas dans le couloir."
-    noam neutre "Promis."
-    "Elle rit, puis met une main sur son ventre. Le rire s'arrête vite. Elle ne s'en va pas tout de suite. On reste assis sans ouvrir le fichier."
+        noam inquiet "T'as mangé quoi après être partie hier ?"
+        iris fatigue "Je suis passée à la cafétéria. Je saurais même plus te dire ce que j'ai pris."
+    noam raison "Tu veux que je te laisse un verre ?"
+    iris fatigue "Oui. Merci."
+    "Je lui apporte de l'eau, puis récupère le bouchon sous le bureau. En me relevant, je vois qu'elle a ouvert le fichier de Nyra."
+    iris neutre "Regarde la colonne là, « moteurs ». Elle a dû reprendre un formulaire de stock de matériel."
+    noam sourire "Elle a peut-être prévu qu'on en mange un."
+    iris sourire "Vas-y. Tu me diras si ça fait moins mal au ventre que le reste."
+    "Je m'assieds à côté d'elle. Sur sa tablette, derrière le relevé, je reconnais le document qu'elle m'avait montré hier."
+    noam reflexion "C'était pour tes enfants, ça ? Les sujets de débat ?"
+    iris neutre "Ouais. La dernière fois, ils devaient défendre une idée puis son contraire. J'en ai un qui a soutenu qu'il fallait cacher la lune pour qu'il puisse dormir. Il avait un dessin et tout."
+    noam sourire "Juliette aurait été complètement de son côté."
+    iris sourire "Tu lui fermes mal les rideaux ?"
+    noam agace "Mais non. Il y a toujours un espace entre les deux, j'ai changé les rideaux deux fois."
+    iris rire "Une pince, Noam. Tu mets une pince à linge dessus."
+    noam surpris "Ah... Bah oui, en fait."
+    "Elle rit, puis s'interrompt brusquement. Elle repose le verre, les deux mains autour de son ventre."
+    $ close_up("noam", t=.0)
+    noam inquiet "Iris, sérieusement. On peut faire un tour à l'infirmerie, je viens avec toi."
+    iris fatigue "Non, je vais me coucher. Si demain c'est toujours pareil, j'irai demander de l'aide. Là j'ai juste besoin que ça se calme un peu."
+    noam raison "Tu m'écris si ça empire, d'accord ? Même si c'est au milieu de la nuit."
+    iris neutre "Ouais. Et merci pour l'eau."
+    "Elle replie le paquet sans l'ouvrir et le reprend. Je la raccompagne jusqu'à la porte."
     $ hideGroup()
     $ current_period = "Nuit"
-    "Après son départ, je rouvre le tiroir pour en sortir mes affaires. Je n'ai plus envie de savoir qui a laissé le sac. J'ai envie de savoir combien de temps je peux le garder."
+    "J'attends d'entendre sa porte se refermer avant d'éteindre. En rangeant ma tablette, j'aperçois le sac dans le tiroir."
+    "Je le pousse un peu plus loin, derrière mes affaires. Demain, la cafétéria sera toujours vide."
     call devoures_day_end(16) from _call_devoures_day_end_j16
     jump devoures_j17
-    # Durée minimale des répliques communes : 7m15 (2,5 s/réplique).
+    # Durée estimée : environ 2 minutes. Total estimé : 7 à 9 minutes, selon lecture, choix et déplacements.

@@ -75,7 +75,7 @@ Dernier audit complet : **30 septembre 2026** — refonte de la mise en scène (
 | Affichage individuel de personnage | Affiche, remplace ou repositionne un sprite en mémorisant expression et position. | `game/script.rpy` | `$ showP("lysa", "blase", 0.72)` |
 | Affichage de groupe | Place les personnages avec entrées/sorties animées ; les positions hors écran des compositions historiques sont remappées sans changer leur ordre, et les sprites gardent leur échelle nominale même dans les grands groupes. | `game/transform.rpy` | `$ showGroup([("noam", "neutre", 0.25), ("lysa", "blase", 0.75)])` |
 | Caméra cinématique | Déplace et zoome les couches décor/personnages avec trajectoires indépendantes et bornées. Un reset immédiat retire les transforms de couche. Le zoom automatique est limité à 1,67, y compris dans les grands groupes ; les gros plans explicites restent disponibles. | `game/script.rpy` | `$ cam_move(fx=0.68, fy=0.45, z=1.25, t=0.4)` |
-| Autofocus du locuteur | Cadre le centre estimé du sprite qui parle, atténue les autres sans transparence, privilégie le locuteur même si ses voisins sortent du cadre et revient au plan fixe sans personnage. | `game/script.rpy` | `lysa blase "On n'a pas le temps."` |
+| Autofocus du locuteur | Cadre directement le centre estimé du sprite qui parle dès le changement de locuteur, sans réutiliser le travelling précédent ; atténue les autres sans transparence et revient au plan fixe sans personnage. | `game/script.rpy` | `lysa blase "On n'a pas le temps."` |
 | Noms inconnus puis révélés | Affiche un alias tant qu'un nom n'est pas connu et persiste son déblocage. | `game/script.rpy` | `$ unlock_character_name("anya")` |
 | Expressions et tenues composées | Génère les sprites animés depuis corps, tenue, bras, bouche, yeux et accessoires équipés. | `game/visuals/images.rpy` | `$ showP("noam", "reflexion", 0.50)` |
 | Tenue pompom girl d'Iris | Ajoute une tenue de cheerleader complète avec cinq poses de bras détourées sur les textures historiques d'Iris. | `game/images/character/iris/tenue3.png`, `game/images/character/iris/bras_long_corps_tenue3.png`, `game/visuals/images.rpy` | `$ unlock_profile_skin("iris", "tenue3")` |
@@ -564,3 +564,13 @@ Les API `adaptive_fullscreen` et `cover_screen` utilisent de nouveau les transfo
 | Insert documentaire ARCHIVE | Affiche le rapport inaccessible, le texte du scrutin ou le verrouillage de la rédaction au-dessus de la scène, sans modifier le dossier. | `game/scenario/15_archive_rejet.rpy` | `show screen j15_archive_document("rapport")` puis `hide screen j15_archive_document` |
 | Vote ARCHIVE | Délai de 20 secondes, option locale sans chronomètre, premier veto dramatisé ; bulletins secrets. | `game/vote_phase3_final.rpy` | `$ renpy.call_screen("vote_screen", duration=20, archive_vote=True)` |
 | Réfutation ARCHIVE | Cinq affirmations, fragment d'accès aux données privées, interface adaptée et alternative narrative après échec. | `game/scenario/15_archive_rejet.rpy`, `game/minijeu/refutation.rpy` | `call refutation_run("j15_archive_privacy")` |
+
+
+### J16 — Les Dévorés (mise à jour du 16 décembre 2026)
+
+| Nom | Description en une ligne | Fichier source | Exemple d'appel |
+|---|---|---|---|
+| Autofocus classique en coupe synchrone | À chaque nouveau locuteur, installe directement le cadrage cible sur les deux couches, en même temps que l'éclairage ; les plans manuels, les effets de caméra et le plateau de débat conservent leurs mouvements. | `game/script.rpy` | `nyra raison "Je t'attends."` |
+| Trajets scénarisés du J16 | Réutilise les couloirs natifs avec destination et objectif explicites (stockage, cafétéria, dortoir) ; la porte affiche le décor de la chronologie active. | `game/scenario/map.rpy`, `game/scenario/16_devoures.rpy` | `$ current_scene_active = "_DEV16_STOCKAGE"` suivi de `call CORRIDOR_NAVIGATION("dortoir")` |
+
+Le message de Nyra poursuit le fil ouvert au J15. Le J16 conserve les douze portions publiques, les provisions privées (4 ou 6), le choix de signalement et les premiers symptômes d'Iris. Aucun nouvel écran ni asset. Tester notamment l'alternance Nyra/Noam au stockage, les clics rapides, les groupes et les trois destinations après un rechargement du début de journée. Les sauvegardes prises à l'intérieur d'anciens dialogues modifiés peuvent nécessiter une reprise au début de la journée.

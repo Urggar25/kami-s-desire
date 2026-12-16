@@ -291,6 +291,13 @@ init python:
                 # Un plan fixe ne doit pas laisser un transform de couche
                 # même neutre, ni une ancienne secousse ou inclinaison.
                 renpy.show_layer_at([], layer=ly)
+            elif t == 0.0 and not persistent.cinema_mouse_follow:
+                # Une coupe ne doit jamais recréer un ATL qui démarre sur
+                # la position du locuteur précédent. Installer le plan final
+                # directement, sans horloge ni fonction de travelling.
+                tr = Transform(xalign=0.5, yalign=0.5, zoom=z1,
+                               xoffset=dx1, yoffset=dy1, subpixel=True)
+                renpy.show_layer_at([tr], layer=ly, reset=True)
             else:
                 tr = cam_runtime(dx0=dx0, dy0=dy0, z0=z0, dx1=dx1, dy1=dy1, z1=z1,
                                  t=t, speaker_mode=(z1 >= CINEMA_SPEAKER_ZOOM_MIN))
@@ -805,8 +812,12 @@ init python:
                 cinematic_speaker_lighting(tag)
                 return
 
-            # Coupe sèche à l'arrivée dans un lieu, recadrage nerveux sinon.
-            cinematic_focus(tag, t=0.0 if scene_changed else CINEMA_FOCUS_TIME)
+            # Le nom, l’éclairage et le cadrage changent dans la même
+            # interaction. Un travelling partant de l’ancien plan peut
+            # laisser l’autre personnage centré pendant le texte (clics
+            # rapides, restauration ou renouvellement d’ATL de couche).
+            # Les plans manuels et le plateau gardent leurs propres mouvements.
+            cinematic_focus(tag, t=0.0)
 
         def _cb(event, interact=True, **kwargs):
             _stage_cb(event, interact=interact, **kwargs)

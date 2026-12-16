@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "game" / "visuals" / "camera_geometry.rpy"
 raw = SOURCE.read_text(encoding="utf-8-sig")
-block = textwrap.dedent(raw.split("init -3 python:\n", 1)[1])
+block = textwrap.dedent(raw.split("init -3 python:\n", 1)[1].split("\n# Retour aux transforms", 1)[0])
 tree = ast.parse(block)
 # Charger les fonctions pures originales, sans importer Ren'Py.
 helpers = [node for node in tree.body if isinstance(node, ast.FunctionDef)
@@ -86,6 +86,45 @@ class CameraGeometryTests(unittest.TestCase):
             z = 1.67
             target = max(0.0, min(1.0, .5 + (actor-.5)*z/(z-1)))
             self.assertTrue(.25 <= project(actor, target, z) <= .75)
+
+
+    def test_j16_nyra_noam_alternate_immediate_cut(self):
+        # Exécuter le vrai cam_apply (sans moteur graphique) et vérifier
+        # les transformations installées, pas seulement la cible mémorisée.
+        import types
+        script = (ROOT / "game" / "script.rpy").read_text(encoding="utf-8-sig")
+        body = script.split("    def cam_apply(", 1)[1].split("\n    def cam_current(", 1)[0]
+        code = textwrap.dedent("    def cam_apply(" + body)
+        calls = {}
+        def show_layer_at(items, layer, reset=True):
+            calls[layer] = items
+        fake_renpy = types.SimpleNamespace(is_skipping=lambda: False, show_layer_at=show_layer_at)
+        fake_store = types.SimpleNamespace(cam_x_cur=.5, cam_y_cur=.5, cam_z_cur=1.,
+                                          bg_cam_x_cur=.5, bg_cam_y_cur=.5, bg_cam_z_cur=1.)
+        def current(layer):
+            if layer == "bgcam":
+                return fake_store.bg_cam_x_cur, fake_store.bg_cam_y_cur, fake_store.bg_cam_z_cur
+            return fake_store.cam_x_cur, fake_store.cam_y_cur, fake_store.cam_z_cur
+        scope = dict(config=types.SimpleNamespace(screen_width=1920, screen_height=1080),
+                     store=fake_store, renpy=fake_renpy,
+                     persistent=types.SimpleNamespace(cinema_mouse_follow=False),
+                     kd_camera_pose=pose, kd_camera_offsets=offsets,
+                     CINEMA_SPEAKER_ZOOM_MIN=1.08, cam_current=current,
+                     Transform=lambda **kwargs: kwargs)
+        exec(code, scope)
+        for speaker, x in [("nyra", .27), ("noam", .69), ("nyra", .27), ("noam", .69)]:
+            actor = center(x, 1., 1920)
+            zoom = 1.5
+            target = max(0., min(1., .5+(actor-.5)*zoom/(zoom-1.)))
+            scope["cam_apply"](target, .38, zoom, t=0.)
+            for layer in ("bgcam", "master"):
+                with self.subTest(speaker=speaker, layer=layer):
+                    actual = calls[layer][0]
+                    self.assertAlmostEqual(actual["zoom"], zoom)
+                    self.assertAlmostEqual(actual["xoffset"], (0.5-target)*1920*(zoom-1.))
+                    self.assertAlmostEqual(.5+(actor-.5)*zoom+actual["xoffset"]/1920, .5)
+        scope["cam_apply"](.5, .5, 1., t=0.)
+        self.assertEqual(calls, {"bgcam": [], "master": []})
 
 
 if __name__ == "__main__":

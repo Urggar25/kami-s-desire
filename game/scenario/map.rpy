@@ -138,8 +138,16 @@ init python:
             return exploration_libre_room_allowed(room_key)
         return True
 
+    DEV16_ROUTE_DESTINATIONS = {
+        "_DEV16_STOCKAGE": ("stockage", _("Rejoindre Nyra au stockage"), "bg_devoures_stockage"),
+        "_DEV16_CAFETERIA": ("cafeteria", _("Apporter les portions à la cafétéria"), "bg_devoures_cafeteria_table"),
+        "_DEV16_CHAMBRE": ("dortoir", _("Retourner dans sa chambre"), "bg_dortoir"),
+    }
+
     def corridor_target_enabled(corridor_key, target_type, target_key):
         stage = getattr(store, "current_scene_active", None)
+        if stage in DEV16_ROUTE_DESTINATIONS:
+            return target_type == "corridor" or (target_type == "room" and target_key == DEV16_ROUTE_DESTINATIONS[stage][0])
         if stage == "_19_ROUTE_CHAMBRE":
             return target_type == "corridor" or (target_type == "room" and target_key in ("repos", "dortoir"))
         if stage in ("_18_ROUTE_MAINTENANCE", "_18_ROUTE_OBSERVATION"):
@@ -218,7 +226,8 @@ init python:
         return CORRIDOR_ROOM_LABELS.get(room_key)
 
     def door_room_background(room_key):
-        image_name = DOOR_ROOM_BACKGROUNDS.get(room_key)
+        stage = DEV16_ROUTE_DESTINATIONS.get(getattr(store, "current_scene_active", None))
+        image_name = stage[2] if stage and room_key == stage[0] else DOOR_ROOM_BACKGROUNDS.get(room_key)
         if image_name:
             return renpy.displayable(image_name)
         return Solid("#000")
@@ -607,6 +616,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
                     text "Zones visitées : [len(exploration_libre_seen_rooms)]/[exploration_libre_required_visits]":
                         size 20
                         color "#DCE8F7"
+
+    elif current_scene_active in DEV16_ROUTE_DESTINATIONS:
+        frame:
+            xalign 0.03
+            yalign 0.97
+            background Solid("#0b1118d0")
+            padding (16, 12)
+            vbox:
+                spacing 5
+                text _("OBJECTIF") size 18 color "#6FA6C6"
+                text kd_tr(DEV16_ROUTE_DESTINATIONS[current_scene_active][1]) size 26 color "#A6D8FF"
 
     elif current_scene_active == "_19_ROUTE_CHAMBRE":
         frame:
