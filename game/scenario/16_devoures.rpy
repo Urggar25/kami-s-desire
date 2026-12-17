@@ -164,6 +164,7 @@ label devoures_j16:
     noam agace "Je te demandais pas de compter, Nyra. J'essaie de comprendre ce qu'on va faire."
     nyra fatigue "Pardon. J'ai quasi pas dormi. J'ai passé toute la nuit à fouiller ici à la recherche de quoi que ce soit."
     nyra colere "Le problème c'est qu'il n'y a pas le moindre gramme de truc comestible ici."
+    $ kd_music_cue(audio.music_mystery_01, fadein=1.6)
     "Elle me donne sa tablette. Juste au-dessus de la prochaine livraison, il y a celle du quatorze. La réception est cochée."
     nyra raison "On a bien réceptionné la dernière commande. Il y avait tout."
     nyra reflexion "Je ne comprends pas comment il peut déjà nous manquer de la nourriture, ça ne date que de deux jours !"
@@ -192,6 +193,7 @@ label devoures_j16:
     nyra fatigue "Moi aussi. C'est pour ça que je suis encore là alors qu'Elen m'a dit de rentrer me coucher."
     nyra raison "T'inquiète, je préfère continuer à fouiller toute seule. On va devoir discuter sérieusement cet après-midi."
     $ hideGroup()
+    stop music fadeout .6
     stop devoures_ambience fadeout .4
     $ current_period = "Après-midi"
     $ current_scene_active = "_DEV16_CONCLAVE"
@@ -251,7 +253,9 @@ label devoures_j16:
     
     noam determine "Attends, Ryn. T'as vu des caisses. Ça veut pas dire que t'as vu ce qu'il y avait dedans."
     ryn colere "Ah ouais ? Vas-y, explique-moi alors. Je t'écoute."
+    $ kd_music_cue(audio.music_refutation, fadein=.18, fadeout=.25)
     call versus_run("devoures_j16_ryn") from _call_devoures16_versus_ryn
+    stop music fadeout .45
     $ devoures_j16_versus = _return[0] == "success"
     if devoures_j16_versus:
         ryn agace "... Ok. Mais elle est passée où, alors, la bouffe ? Elle s'est pas évaporée."
@@ -299,79 +303,70 @@ label devoures_j16:
 
     play sound sfx_announce
     pause 1.0
-    kami taquin "Il semblerait que vous ne puissiez plus vous passer de moi. Qu'y-a-t-il Julian ?" id devoures_j16_f71124b3 (diffusion="moniteur")
+    $ kd_music_cue(audio.music_kami, fadein=.55, fadeout=.35)
+    kami taquin "Il semblerait que vous ne puissiez plus vous passer de moi. Qu'y-a-t-il Julian ?"
 
-    
+    julian reflechit "Nous aimerions comprendre ce qu'il se passe ici. Les denrées se font rares, n'est-il pas possible d'avancer la prochaine livraison ?"
+    ryn colere "Tu crois vraiment qu'elle fera quoi que ce soit pour nous aider ?!"
 
-    julian determine "Je peux lui demander une livraison ce soir. Ou demain matin, si elle me dit que ce soir c'est trop tard. Ça vous va ?"
-    nyra raison "Demande ce soir. On verra ce qu'elle répond."
-    noam surpris "Tu t'es déjà dit qu'elle pourrait juste... nous laisser comme ça ?"
-    "Personne ne me répond tout de suite. Julian avait recommencé à taper. Je ne l'entends plus."
-    noam inquiet "Sérieusement. Vous pensez qu'elle va bouger la date juste parce qu'on lui écrit ? Moi, j'arrive même pas à imaginer qu'on passe la journée de demain comme ça."
-    elen inquiet "Ben demain, on peut au moins manger ce que... Ah."
-    "Elle se rassoit. Le carnet reste ouvert sur le menu de demain."
-    lysa blase "J'ai pas envie de lui écrire que j'ai faim. Ça me fout la honte de lui demander ça."
-    julian fatigue "Je le ferai en mon nom, si tu préfères."
-    nyra raison "Moi non plus, je sais pas si elle va répondre. Je veux qu'on sache quoi faire si elle répond pas. Julian, envoie ton message quand t'es prêt."
-    "Sael se penche pour attraper la tablette de Nyra. Iris rattrape son verre juste avant que son coude le touche."
-    iris neutre "Attends, mon verre."
-    sael neutre "Pardon. Tu veux que je te le remplisse ?"
-    iris neutre "Non, ça va. Garde le tien."
-    mara raison "Vous me dites un truc, là. Au stockage, n'importe qui pouvait se servir ? Y avait pas une liste ou un truc que j'ai raté ?"
-    nyra raison "Non, on pouvait tous y aller."
-    mara agace "Alors pourquoi c'est Elen qui doit se souvenir de toutes ses assiettes ? Demande-lui à lui aussi. Demande-moi."
-    nyra raison "C'est ce que j'essaie de faire depuis qu'on est assis."
-    mara surpris "C'est pour ça que tu nous as fait venir ? Je croyais que t'allais juste nous dire ce qui manquait."
-    noam agace "Moi aussi ce matin, je croyais que je venais l'aider à compter. Et quand tu m'as demandé ce que j'avais mangé, j'ai cru que c'était moi, le problème."
-    "Nyra se tourne vers moi. Je me rends compte que je tiens encore mon verre alors que j'ai pas bu."
-    nyra fatigue "J'aurais pu te dire d'abord que c'était vide. Mais si je commence ici en disant « qui a volé la bouffe ? », tout le monde va dire « pas moi ». Je sais pas quoi faire avec ça."
-    ryn agace "Ben moi j'en sais rien non plus. Mais je veux pas me pointer ici demain en sachant qu'il y en a qui ont mangé dans leur chambre ce soir."
-    tomas reflexion "Si quelqu'un garde un peu de nourriture, on peut lui demander ce qu'il reste avant de décider que c'est lui qui a tout pris."
-    ryn raison "Et il va me le dire gentiment, peut-être."
-    "Ryn recommence à tapoter sur la table. Mara pose la main à plat juste à côté de ses doigts."
-    ryn raison "Bon. On regarde dans les chambres."
-    mara colere "Essaie d'ouvrir la mienne."
+    kami professeur "Je crois que vous le savez déjà mais le protocole de livraison du conclave est absolument PAR-FAIT."
+    kami professeur "Il s'est construit sur vos habitudes alimentaires et sur la quantité de nourriture que vous mangez habituellement."
+
+    nyra reflexion "Donc tu peux nous garantir que tout ce qui a été commandé a été livré ?!"
+
+    kami taquin "En effet, il ne manquait absolument rien à la dernière livraison."
+    kami taquin "La baisse drastique de nourriture provient d'une quantité anormale de nourriture demandée à Goumi."
+
+    noam colere "On peut savoir de qui proviennent ces commandes trop chargées ?!"
+
+    kami gene "Je suis désolée Noam, mais je ne peux pas me méler des affaires internes du Conclave."
+    kami amour "Je vous laisse découvrir lequel d'entre-vous vous ment !"
+
+    stop music fadeout .35
+    "La diffusion se coupe et un silence règne dans la pièce..."
+    iris triste "..."
+    noam triste "..."
+
+    $ kd_music_cue(audio.music_suspicion, fadein=1.25)
+    ryn raison "Bon. On va devoir regarder dans toutes les chambres."
+    mara colere "Essaie d'ouvrir la mienne pour voir."
     ryn colere "Pourquoi ? T'as peur que je trouve quoi ?"
-    sael desaccord "Tu peux avoir envie qu'on foute la paix à tes affaires sans avoir rien pris."
+    sael desaccord "Tu peux avoir envie qu'on foute la paix à tes affaires sans cacher de la nourriture."
     elias raison "Si tu viens chez moi, tu vas trouver des emballages de la semaine dernière. Ça te dira quoi ? Que j'ai mangé la semaine dernière ?"
     lysa neutre "Et nous on sera tous là à te regarder compter ses poubelles."
+    elen triste "On ne pourrait pas se faire confiance un peu ? On peut surmonter ça, non ?"
+    mara taquin "Je ne suis même pas sûre que tu survivras à cinq jours sans nourriture, Elen."
+    elen peur "Cinq jours ? Tout ça ?!"
     tomas reflexion "Je peux te dire ce qui est à moi. Ça veut pas dire que je vais te laisser entrer pour vérifier."
-    mara raison "Voilà. Et moi je t'ai même pas dit oui pour ça."
+    mara raison "Désolée, mais j'ai mes standings ! Je choisis qui entre dans ma chambre ou pas."
     nyra raison "Personne n'a dit à Ryn qu'il pouvait entrer chez vous."
-    noam reflexion "Et si quelqu'un veut bien descendre avec quelque chose ? Il faut le dire devant tout le monde ou on peut juste le poser quelque part ?"
-    nyra determine "Ce soir, s'il vous reste à manger, vous le descendez à la cafétéria. Elen, tu peux rester avec moi pour compter ?"
-    mara colere "Attends, qui t'a dit que tu pouvais décider ça ? Si j'ai un paquet dans ma chambre, il reste dans ma chambre."
-    nyra raison "T'as un paquet dans ta chambre ?"
+    nyra determine "On va faire autrement, s'il vous reste des choses à manger dans vos chambres, vous le descendez à la cafétéria. Elen, tu peux rester avec moi pour compter ?"
+    mara colere "Attends, qui t'a dit que tu pouvais décider ça ? Si j'ai un peu de nourriture dans ma chambre, pourquoi je ne pourrais pas la garder ?"
+    nyra raison "Tu en as ?"
     mara colere "J'ai dit {i}si{/i}. Putain, Ryn, pourquoi tu me regardes ?"
     "Ryn ne répond pas."
     mara agace "J'ai rien, d'accord ?"
-    elen neutre "Moi je peux rester. J'ai encore les feuilles pour les menus, on peut écrire au dos."
+    elen neutre "Moi je peux rester. J'ai toujours des feuilles sur moi, je peux écrire ce qu'on a trouvé."
     sael raison "Elen, on n'a pas dit qu'on était d'accord."
     elen surpris "Ah bon ? Mais Nyra, c'est bien pour que tout le monde puisse manger ?"
     nyra raison "Oui."
-    elen sourire "Bah moi je suis d’accord. Je vais chercher mes feuilles ?"
-    kael reflexion "Attends, Elen. Quand elle dit « vous le descendez », t'as compris que c'était décidé ou qu'elle te demandait ? Parce que j'ai pas entendu la même chose que toi."
-    nyra raison "Je vous demande de descendre ce que vous avez ce soir. Je ferai pas le tour de vos chambres."
-    julian determine "Si c'est le mot « demander » qui pose problème, on peut en faire une proposition. Il nous reste un scrutin dans trois jours, je peux..."
-    ryn agace "Et d'ici trois jours je mange quoi ?"
-    julian colere "Je parle d'un vote entre nous ! On peut lever la main maintenant si c'est le délai qui te gêne."
+    elen sourire "Bah moi je suis d’accord. Je vais chercher mes feuilles !"
+    kael reflexion "Donc il faut qu'on cherche tout ce qu'on a qui pourrait se manger, c'est ça ?"
+    nyra raison "Je vous demande de descendre ce que vous avez ce soir. Je ne ferai pas le tour de vos chambres."
+    nyra triste "Je veux vous faire confiance. Libre à vous de trahir cette confiance ou pas."
+    julian determine "Soit, l'idée est intéressante mais nous ne sommes pas Kami. Je propose de régler cela par un vote à la majorité."
+    julian sourire "Evidemment, je voterai pour la réquisition de la nourriture. Nous ne sommes pas des sauvages."
     "Elen a déjà une main levée. Elle la baisse quand elle voit que Julian regarde encore Ryn."
-    elen inquiet "Je voulais juste savoir si je devais noter les noms. Si quelqu'un passe avant ce soir parce qu'il a faim, je lui dis quoi ?"
-    nyra raison "S'il y a à manger, tu lui donnes. Tu l'écris avec le reste. Pour ce soir on met les paquets au frigo, je le ferme avec le code."
-    mara agace "Le papier, tu le ranges où ? J'ai envie de pouvoir regarder ce que vous avez mis sans devoir te courir après."
-    elen neutre "Je peux le laisser près des menus si tu veux."
-    nyra raison "Oui, fais ça. Et demain il faudra un cadenas. J'ai pas envie qu'un code qui traîne suffise pour ouvrir le frigo."
-    elias reflexion "Je regarderai à l'atelier. Demain, hein. Cet après-midi je suis déjà sur le lecteur."
-    sael raison "Et les chambres, on est d'accord ? Personne y va ?"
-    ryn agace "Pas ce soir."
-    nyra colere "Pas sans qu'on vous dise oui. Ce soir ou demain, c'est pareil."
-    "Une chaise recule. Elen a ses deux mains sur la table et regarde les verres comme si elle venait de se rappeler qu'ils étaient à elle."
-    elen neutre "Je vous laisse vos verres ou je les emporte ?"
-    mara fatigue "Laisse. J'ai pas fini le mien."
-    elen surpris "Tu veux que je te remette de l'eau, Mara ?"
-    mara agace "Non. Enfin... merci."
+    elen inquiet "Ouiii, je vote pour aussi !"
+    "Rapidement, de nombreuses mains se lèvent pour indiquer leur consentement."
+    nyra sourire "La démocratie a parlé. D'ici ce soir, amenez tout ce que vous trouvez de comestible à Elen ou moi."
+    nyra reflechit "Kael et Elias, vous pouvez vous occuper de fabriquer un gros cadenas et une clé pour verrouiller le stockage ?"
+    kael reflechit "Il faut qu'on trouve les matériaux nécessaires mais c'est pas impossible."
+    elias sourire "Okey cheffe, on s'en charge."
+    think "Depuis quand ils sont si proches ces deux-là ?"
     "Les chaises raclent. Mara reprend son verre et attend que Nyra soit occupée avec Elias pour se lever. Je recule pour la laisser passer ; elle passe sans me regarder."
     $ hideGroup()
+    stop music fadeout .85
     $ current_period = "Soir"
     $ current_scene_active = "_DEV16_CHAMBRE"
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_sas") from _call_devoures16_exit_conclave
@@ -381,51 +376,52 @@ label devoures_j16:
 
     scene bg_chambre at adaptive_fullscreen with dissolve
     stop music fadeout 1.0
-    "Je pose ma tablette sur le bureau. Quelqu'un a répondu « reçu » au message de Nyra. En dessous ils sont déjà en train de discuter de qui a le droit d'écrire sur le relevé."
     play sound "audio/sfx_knock.mp3"
-    "On frappe. Je reconnais la voix d'Iris avant même de déverrouiller."
+    "On frappe à la porte. Je reconnais la voix d'Iris avant même de déverrouiller."
     iris neutre "Noam ? C'est moi. Je peux te parler deux minutes ?"
     call PLAY_DOOR_OPEN(renpy.displayable("bg_chambre")) from _call_devoures16_iris_open
     scene bg_chambre at adaptive_fullscreen
     $ showGroup([("iris","neutre",.32),("noam","neutre",.69)], instant=True)
-    iris neutre "T'as encore le sac dans ta chambre ?"
-    noam surpris "Ah. Oui. Tu veux que je le sorte ?"
-    iris agace "Non, attends. Je viens de voir Ryn encore en train de parler des chambres sur la messagerie. Je voulais pas te demander pour le sac là-dessus."
+    iris neutre "T'as encore de la nourriture dans ta chambre ?"
+    noam surpris "Ah euh oui. Il en reste un peu... Pourquoi ?"
+    iris agace "Ryn a quand même l'air motivé à fouiller les chambres... Je voulais te prévenir."
     noam neutre "Il en parle encore ? Nyra lui a dit non devant tout le monde."
-    iris sourire "Julian a demandé si Goumi devait déclarer ce qu'elle gardait chez elle. J'ai fermé. Je sais même pas s'il répondait à Ryn ou s'il attend vraiment une réponse."
-    noam reflexion "T'allais dire un truc, à la fin ? Je t'ai vue te pencher au moment où Ryn reparlait des chambres."
-    iris raison "Sael allait me foutre de l'eau dessus avec son coude. C'était ça, le truc."
-    noam raison "Ah. J'ai cru que tu voulais... Non, laisse."
-    iris neutre "J'y ai pensé. Mais je vais pas me lever au milieu de douze personnes pour dire que je t'ai vu avec un sac. Nyra est au courant ou pas ?"
+    noam reflexion "T'as pas été très bavarde d'ailleurs pendant la discussion."
+    iris raison "Tout le monde était persuadé d'avoir raison..."
+    iris triste "Et puis je ne voulais pas dire à tout le monde que tu avais un peu de nourriture dans ta chambre."
+    noam reflexion "Nyra est au courant de toute façon, je lui en ai parlé ce matin."
+
     if devoures_reported_provisions:
-        noam neutre "Ouais. Je lui ai dit qu'il était dans mon tiroir. Elle m'a demandé combien il en restait, j'avais pas envie de lui mentir."
-        iris surpris "Ah bon ? Tu comptais me le dire quand ?"
-        noam raison "Je savais pas si t'aurais préféré que je lui dise rien. Je t'ai vue à côté de moi au Conclave et j'ai pas osé t'en parler."
-        iris neutre "J'ai pas dit que t'aurais dû mentir. J'aurais juste aimé l'apprendre par toi un peu plus tôt."
+        noam neutre "Elle m'a demandé combien il en restait, j'avais pas envie de lui mentir alors je lui ai dis."
     else:
-        noam hesitation "Elle sait qu'il existe. Je lui ai pas dit où je le gardais ni combien il en restait."
-        iris reflexion "Donc si tu vas lui en donner un, elle va te demander combien t'en as gardé."
-        noam agace "Je sais. Et j'arrive même pas à décider quoi faire avec un sac que quelqu'un a posé par terre et que j'ai ramassé comme un con. J'aimerais bien savoir qui c'était, déjà."
-        iris raison "Ah ben ça, moi non plus je l'ai pas oublié. Ça m'a pas empêchée de regarder ton tiroir en entrant."
+        noam hesitation "Elle sait que j'en avais. Mais je ne lui ai pas dis s'il en restait."
+        iris reflexion "Qu'est-ce que tu vas faire du coup ? Le ramener en bas."
+        noam agace "Je devrais, non ? Je n'ai pas vraiment l'impression d'avoir le choix."
+
+    iris surpris "O-Ouais, je vois... Tu as peut-être eu raison..."
     noam reflexion "Tu veux qu'on lui donne ?"
-    iris neutre "J'ai pas envie de mentir à Ryn pour garder [devoures_provisions] paquets. Mais c'est sûr que si tu l'ouvres là, tout de suite, je vais regarder dedans."
-    noam agace "Je t'ai pas demandé de mentir."
-    iris neutre "Non. Et j'aimerais bien qu'on en reste là, justement."
+    iris neutre "Je ne me vois pas mentir aux autres pour pouvoir manger un peu plus."
+    "Au même moment son estomac gargouille de plus en plus fort."
+    iris sourire "Même si j'avoue que ce n'est pas la faim qui manque..."
+    $ kd_music_cue(audio.music_friendship_02, fadein=2.0)
     "Elle s'assoit sur le lit sans quitter le tiroir des yeux. Je me pousse pour lui faire de la place et je cogne la chaise."
     iris sourire "Assieds-toi, Noam. Tu me donnes mal aux jambes à tourner comme ça."
     noam sourire "Je tourne pas. Je me suis cogné, c'est pas pareil."
     iris agace "T'es encore debout."
-    noam neutre "Ah. Oui."
+    noam neutre "Ah. Oui. Tu as raison."
     "Je m'assois. Iris écarte ma tablette du bord du lit ; l'écran se rallume sur le relevé du vote."
-    iris reflexion "Tu sais, l'exercice que je t'ai montré hier ? Je vais enlever celui sur les places près de la fenêtre. La dernière fois, à la fin ils voulaient tous s'asseoir au même endroit, même ceux qui s'en foutaient en arrivant."
-    noam raison "T'as trouvé quoi à la place ?"
-    iris neutre "Je sais pas encore. J'en avais un qui disait qu'il arrivait pas à dormir à cause de la lune. Il avait dessiné un rideau devant, avec la ficelle qui descendait jusque dans sa chambre. Il m'a demandé si ça tiendrait."
-    noam sourire "Juliette aurait voulu tirer sur la ficelle."
-    iris reflexion "Ta sœur dort pas non plus quand y a de la lumière ?"
+    iris neutre "Ce n'est pas la première fois qu'on est confronté à un manque de nourriture."
+    iris triste "Enfin... Je veux dire, sur Terre, il y a aussi beaucoup de pénuries."
+    iris triste "Les bons de rationnement ne font pas tout et j'ai déjà du partager de nombreuses fois des rations en plusieurs parts avec les enfants de l'orphelinat."
+    noam sourire "Tu en parles rarement. De ton passé, je veux dire."
+    iris sourire "Il n'y a pas grand chose d'intéressant à dire. J'imagine qu'on a tous connu ces galères là."
+    iris taquin "Il faut juste s'occuper de ces petits monstres et faire en sorte qu'ils survivent au mieux."
+    noam taquin "Y compris quand ils nous réveillent de beau matin à cause de la lumière..."
+    iris joie "Ta sœur ne dort pas non plus quand y a de la lumière ?"
     noam neutre "Elle dit qu'elle dort. Après elle vient me réveiller pour me montrer le trait de lumière sur son mur."
     noam surpris "J'ai changé ses rideaux. Ça a rien fait. Je les ai changés deux fois, en plus !"
-    iris neutre "Attends, t'as acheté les mêmes la deuxième fois ?"
-    noam agace "Non, justement ! Je lui ai demandé ce qu'il fallait changer et elle m'a dit qu'ils étaient trop courts. J'ai emmené l'ancien bout de tissu avec moi pour qu'on me vende pile la bonne taille."
+    iris neutre "Attends, t'as demandé les mêmes la deuxième fois ?"
+    noam agace "Non, justement ! Je lui ai demandé ce qu'il fallait changer et elle m'a dit qu'ils étaient trop courts. J'ai emmené l'ancien bout de tissu avec moi pour qu'on l'échange avec un qui a pile la bonne taille."
     "Iris me regarde. Elle n'a rien dit que je me sens déjà obligé de continuer."
     noam neutre "Oui, je sais. La lumière passait entre les deux. Elle avait raison, ils étaient trop courts aussi, mais elle s'en foutait. Je lui ai encore demandé d'où ça venait la nuit d'après."
     iris reflexion "T'avais pas une pince à linge ?"
@@ -435,65 +431,21 @@ label devoures_j16:
     noam sourire "Ça va lui plaire. Elle va pouvoir l'enlever toute seule et venir me dire que ça marche pas."
     noam raison "Je vais lui en prendre deux, tiens. Elle planquera la première."
     iris neutre "Ou tu lui demandes de la mettre elle-même. Je dis ça comme ça."
-    noam surpris "Ah. Ouais."
+    iris sourire "Si ça se trouve elle est en train de nous écouter en ce moment et elle essaye peut-être de le refaire toute seule."
     "Iris sourit. Elle lâche la couverture et bâille dans sa manche."
-    noam reflexion "T'as dormi, hier ?"
+    noam reflexion "T'as bien dormi, hier ?"
     iris fatigue "Pas beaucoup. Et j'ai passé la moitié de la réunion à me demander si je pouvais bâiller sans ouvrir la bouche."
-    noam neutre "Tu veux un verre d'eau avant de rentrer ?"
-    iris neutre "J'en ai chez moi. Ne te relève pas, je vais déjà trouver le courage de me lever moi."
-    noam reflexion "Pour les paquets, je te dis ce que j'ai fait demain ?"
-    iris raison "Ouais. Pas ce soir. J'ai presque réussi à oublier qu'il était là, ton sac."
-    "Elle remet sa veste. Je recule avec la chaise pour lui dégager le passage."
-    iris neutre "Et si tu gardes le sac, dis-le-moi aussi. Je veux pas le découvrir devant les autres."
-    noam raison "Promis."
-    iris sourire "Bonne nuit, Noam."
-    noam sourire "Bonne nuit, Iris."
+    iris triste "Je vais me coucher. Bonne nuit, Noam."
+    stop music fadeout 1.1
     "Elle s'éloigne sans se retourner. Cette fois je pense à pousser la porte jusqu'au clic."
     # Durée estimée du soir : 2 à 3 minutes, avec les variantes sur le sac.
     $ hideGroup()
     $ current_period = "Nuit"
     "Je relis le message de Nyra : « Si vous avez encore à manger, descendez-le à la cafétéria ce soir. Elen note les quantités. Vous pourrez voir la liste demain. »"
-    "Je sors le sac. Tous les paquets tiennent dans ma main. Ils font un bruit pas possible quand je serre. Je les repose."
-    menu:
-        "Déposer tous les paquets pour le partage collectif.":
-            $ devoures_requisition_choice = "total"
-            $ devoures_public_stock = devoures_provisions
-            $ devoures_provisions = 0
-            $ devoures_reported_provisions = True
-            scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
-            "Elen a retourné une feuille de menus et tracé une colonne au stylo. Elle regarde le sac avant de regarder qui le pose."
-            $ showGroup([("nyra","raison",.25),("elen","neutre",.52),("noam","fatigue",.80)], instant=True)
-            elen sourire "Oh. C'est pour la liste ? Attends, je prends le bon côté de la feuille."
-            nyra raison "Oui. Tu peux noter « Noam » ? Après on compte ensemble et je les mets au frigo."
-            "Elen commence à écrire. Je tiens encore l'anse du sac."
-            noam raison "Elle reste ici, la liste ? J'aimerais la voir demain."
-            nyra neutre "Oui. Je la laisse à Elen."
-            elen neutre "Tu veux qu'on en garde un pour toi si quelqu'un vient avant demain ?"
-            noam fatigue "Non, laisse. Note juste que j'ai tout apporté, s'il te plaît."
-            "Je lâche l'anse. Elen garde sa main sur le sac le temps que je retire la mienne."
-            $ hideGroup()
-        "Déposer un paquet, en garder le reste.":
-            $ devoures_requisition_choice = "partiel"
-            $ devoures_public_stock = 1
-            $ devoures_provisions -= 1
-            $ devoures_reported_provisions = True
-            "Je prends celui du dessus. J'en attrape un deuxième et je le repose avant même de savoir pourquoi."
-            scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
-            "Elen prend le paquet à la cafétéria. Nyra regarde la feuille, puis le sac que je tiens toujours."
-            $ showGroup([("nyra","raison",.25),("elen","neutre",.52),("noam","inquiet",.80)], instant=True)
-            nyra raison "Je note un seul ?"
-            noam hesitation "Ouais. Pour ce soir."
-            nyra fatigue "D'accord. Un sur la feuille. Le sac repart avec toi, je le note aussi."
-            $ hideGroup()
-        "Conserver le sac sans rien déclarer de plus.":
-            $ devoures_requisition_choice = "cacher"
-            "Je remets le sac au fond du tiroir. Je le recouvre avec le premier vêtement qui me tombe sous la main."
+    "Je sors le sac et regarde à l'intérieur. Raah, je déciderai quoi faire de tout ça demain."
+    think "Quelle galère !"
+
     scene bg_chambre at adaptive_fullscreen with dissolve
-    "Deux personnes parlent dans le couloir. J'entends « demain », puis la porte d'à côté."
-    if devoures_requisition_choice == "total":
-        "Je me lève pour voir qui c'est. Je vais pousser le tiroir du genou et je me rappelle que le sac est en bas. Je laisse la porte fermée."
-    else:
-        "Je me lève pour voir qui c'est. En passant devant le tiroir, je le pousse du genou. Il était déjà fermé."
     call devoures_day_end(16) from _call_devoures_day_end_j16
     # Durée estimée : environ 10 à 11 minutes de dialogue à 2,5 s par réplique ; déplacements et réfutations en plus.
     jump devoures_j17

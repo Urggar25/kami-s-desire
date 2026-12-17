@@ -1,7 +1,8 @@
 # Kami’s Desires : guide de style évolutif
 
-**Version 0.3 · 16 décembre 2026**  
-**Périmètre :** dialogues, pensées de Noam, narration et messages du jeu. Ce fichier consigne le goût de l’auteur au fil de ses retours. Il ne remplace ni le canon ni les consignes Ren’Py.
+**Version 0.5 · 17 décembre 2026**
+
+**Périmètre :** dialogues, pensées de Noam, narration, messages du jeu et transitions entre les scènes. Ce fichier consigne le goût de l’auteur au fil de ses retours. Il ne remplace ni le canon ni les consignes Ren’Py.
 
 ## À ouvrir avant d’écrire
 
@@ -23,7 +24,7 @@ Lire les principes de réécriture et les repères de voix avant le journal. Le 
 
 ## Principes de réécriture tirés des scènes de l’auteur
 
-Les deux scènes du J16 donnent des repères actifs pour une première passe. Ils complètent les règles établies ; ce ne sont ni des recettes à appliquer à toutes les scènes ni une approbation mot à mot des deux textes.
+Les scènes du réveil et du stockage au J16 donnent des repères actifs pour une première passe. Ils complètent les règles établies ; ce ne sont ni des recettes à appliquer à toutes les scènes ni une approbation mot à mot de ces textes.
 
 1. **Donner une raison personnelle de parler.** Lysa ne vient plus demander un résultat qu’elle pourrait recevoir par message ; elle vient dire à Noam que le mettre de côté était débile. Avant d’écrire, nommer ce que chacun vient chercher auprès de cette personne, en plus de l’information nécessaire au joueur. Une parole directe peut être plus intime qu’un sous-entendu.
 2. **Faire entendre la réaction au moment où elle arrive.** Dans le stockage, « Tu me pistes ? » fait immédiatement entendre ce que Noam croit comprendre. Éviter de garder sa réaction pour une longue explication plus tard. Une pensée brève comme « C’est quoi ce foutoir encore… » peut donner son mouvement intérieur ; ne pas lui faire commenter ensuite ce que la réplique a déjà montré.
@@ -33,9 +34,24 @@ Les deux scènes du J16 donnent des repères actifs pour une première passe. Il
 
 **Relire à voix haute :** est-ce que ces deux personnes se parleraient ainsi sans le joueur ? Où quelqu’un dévie-t-il, se trahit-il ou change-t-il d’avis ? Un « euh », une faute ou deux points d’exclamation de plus ne rendent pas cette réaction plus vraie. Préserver le contraste entre la parole, la pensée et les SMS plutôt que tout écrire dans le même registre.
 
+### Quand plusieurs personnes doivent décider ensemble
+
+*Repères tirés du débat du Conclave réécrit par l’auteur (J16, Les Dévorés). À réutiliser dans des scènes collectives comparables, pas comme un déroulé obligatoire.*
+
+1. **Une réponse peut changer le problème au lieu de le résoudre.** Kami confirme que la livraison était complète, refuse de donner les noms et conclut : « Je vous laisse découvrir lequel d'entre-vous vous ment ! » Elle laisse planer un soupçon, pas une preuve de l’identité d’un voleur. Ryn propose pourtant de fouiller les chambres. Pour une révélation de groupe, chercher ce qu’un personnage se sent désormais autorisé à faire, au lieu de lui faire résumer la révélation.
+2. **Un même « oui » peut vouloir dire plusieurs choses.** Sael rappelle que le groupe n’a pas donné son accord. Elen veut savoir si tout le monde pourra manger et propose aussitôt ses feuilles. Julian tient à faire voter le groupe. Avant d’écrire un accord, distinguer ce que chacun croit accepter : une aide immédiate, une règle commune, ou la façon dont on va décider.
+3. **Ne pas souligner une contradiction que les mots font déjà entendre.** Julian dit « nous ne sommes pas Kami », puis annonce qu’il votera « pour la réquisition de la nourriture ». Il peut croire sincèrement que la procédure fait la différence. Laisser le joueur rapprocher les deux répliques ; ne pas faire commenter d’office leur ironie à un autre personnage.
+4. **Montrer le geste qui compte, puis s’arrêter quand la décision est prise.** Elen lève puis baisse la main en voyant que Julian regarde encore Ryn : ce geste montre davantage qu’un résumé du consentement du groupe. Une fois la collecte décidée, Nyra demande à Kael et Elias de fabriquer le cadenas, puis la scène se termine. Réserver les détails de registre, d’accès ou d’horaires au moment où ils changent une décision ou créent un autre conflit ; les garder tout de suite s’ils sont eux-mêmes en débat.
+
+## Transitions et déplacements jouables
+
+- **Quand Noam n’est pas pressé, laisser le joueur rejoindre la pièce.** Donner une destination et une raison d’y aller dans la scène de départ, puis passer par la navigation existante au lieu de téléporter Noam. Quand l’urgence justifie une coupe directe, rendre le lien entre le départ et l’arrivée lisible.
+- **Faire le raccord sans faire un résumé.** À l’arrivée, un geste ou une première réplique doit suffire pour comprendre où on est, qui est déjà là et ce qu’on vient faire. Si l’échange devient difficile à suivre, vérifier les changements de sujet et les références implicites avant de lisser l’oralité.
+- **Une rencontre en chemin peut prolonger ce qui se passe au Conclave.** Si un personnage a une raison de retenir Noam, une courte discussion facultative peut montrer comment il vit les événements. Elle doit pouvoir être ignorée sans perdre une information indispensable ni bloquer la scène suivante. Ne pas ajouter de détour ou de quota de rencontres pour rallonger le trajet.
+
 ## Voix : repères à vérifier dans les fiches
 
-- **Noam** réagit à ce qui le touche avant de tout expliquer. Il peut admettre qu’il a dérapé, repartir sur le sel, ou croire à tort qu’on le surveille. Lui laisser une part d’impatience, de mauvaise foi ou de franchise ; il n’a pas à reformuler calmement ce qu’il ressent. En narration, partir de ce qu’il voit, fait ou pense là, pas du sens que la scène aura après coup.
+- **Noam** réagit à ce qui le touche avant de tout expliquer. Il peut admettre qu’il a dérapé, repartir sur le sel, ou croire à tort qu’on le surveille. Lui laisser une part d’impatience, de mauvaise foi ou de franchise ; il n’a pas à reformuler calmement ce qu’il ressent. En narration, partir de ce qu’il voit, fait ou pense là, pas du sens que la scène aura après coup. Une pensée peut relever un détail sans en faire un fait : après « Okey cheffe, on s'en charge. », Noam pense « Depuis quand ils sont si proches ces deux-là ? » C’est sa lecture de l’échange, pas une preuve de leur complicité.
 - **Lysa** est souvent mordante, mais elle peut venir d’elle-même dire qu’elle a mal agi. La gêne peut lui faire garder la parole, reprendre sa phrase ou revenir à une pique ; la pique ne doit pas annuler le geste sincère. Ne pas lui donner un bon mot à chaque prise de parole ni la faire parler proprement au nom du groupe.
 - **Nyra** tranche par une question, une demande ou une décision précise. Elle peut provoquer avant de redevenir sérieuse, s’emporter si la réponse n’arrive pas et s’excuser quand sa fatigue déborde. Autoritaire ne veut pas dire froide ni infaillible. « Il y a un voleur parmi nous ! » peut être sa conviction sans que le jeu la présente comme une preuve.
 - **Mara** attaque ou provoque avant de donner une explication propre. Sa fierté peut la faire parler plus fort puis la faire reculer d’un coup si elle voit comment les autres l’écoutent.
@@ -93,5 +109,9 @@ Julian veut parler de commerce. Elen veut savoir si elle pourra acheter des frai
 | 2026-12-16 | Exemple auteur | J16, réveil Lysa / Noam et SMS | Excuses directes, ancienne histoire du sel et SMS « Ok tkt. » : privilégier les relations vécues, les changements de ton et la différence entre parler et écrire. |
 | 2026-12-16 | Exemple auteur | J16, stockage Noam / Nyra | La pique « Tu me pistes ? » et la question sur les sandwichs font monter la dispute avant l’annonce du stock vide. Faire surgir la réaction dans l’échange au lieu d’en donner l’explication après coup ; garder les faits distincts des certitudes de Nyra. |
 | 2026-12-16 | Règle explicite | Usage du guide | S’appuyer sur les réécritures de l’auteur pour adapter le guide. Leurs leçons servent à la prochaine passe ; leurs formulations et leurs choix de mise en scène ne deviennent pas tous des règles. |
+| 2026-12-17 | Exemple auteur | J16, débat du Conclave | Kami confirme la livraison sans nommer les responsables ; Ryn propose de fouiller les chambres, puis le groupe vote sur la collecte. Nouveaux repères de scène collective : conséquences d’une réponse incomplète, accords motivés différemment, contradiction laissée au joueur et sortie sur une décision concrète. |
+
+| 2026-12-17 | Règle explicite | Déplacements non urgents ; retour J17 | « quand le personnage n'est pas pressé, il faut lui faire aller manuellement dans les pièces en question ». Au J17, chambre → cafétéria → maintenance : annoncer le but du trajet sans couper directement à l’arrivée. Une ou deux discussions facultatives liées au Conclave étaient souhaitées pour le premier trajet, pas à chaque déplacement. |
+| 2026-12-17 | Observation | Lisibilité des échanges ; retour J17 | « Le style est globalement pas mal même si parfois on a un peu du mal à suivre ». Revoir en priorité les raccords et les changements de sujet, sans réécrire par défaut les répliques déjà naturelles ni supposer que toutes les difficultés viennent des transitions. |
 
 **Nouvelle entrée :** date · statut · portée · retour exact ou court exemple avant/après · principe à appliquer · entrée remplacée, le cas échéant.

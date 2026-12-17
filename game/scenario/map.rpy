@@ -141,6 +141,8 @@ init python:
     DEV16_ROUTE_DESTINATIONS = {
         "_DEV16_STOCKAGE": ("stockage", _("Rejoindre Nyra au stockage"), "bg_devoures_stockage"),
         "_DEV16_CONCLAVE": ("conclave", _("Rejoindre la réunion de crise au Conclave"), "bg_conclave"),
+        "_DEV17_CAFE": ("cafeteria", _("Rejoindre la cafétéria"), "bg_devoures_cafeteria_table"),
+        "_DEV17_ATELIER": ("maintenance", _("Rejoindre Elias à la maintenance"), "bg_maintenance"),
         "_DEV16_CHAMBRE": ("dortoir", _("Retourner dans sa chambre"), "bg_dortoir"),
     }
 
@@ -316,6 +318,17 @@ screen conclave_corridor(corridor_key=None, ambient_encounter=None):
             hovered SetVariable("corridor_ui_target", "Parler à Lysa")
             unhovered SetVariable("corridor_ui_target", None)
             action Return("KD_ROUTE_J10_LYSA")
+
+    if shown_corridor == "dortoir" and current_scene_active == "_DEV17_CAFE" and not devoures_j17_lysa_seen:
+        imagebutton:
+            idle Transform(character_image("lysa", "blase"), zoom=1.0)
+            hover Transform(character_image("lysa", "neutre"), zoom=1.0)
+            focus_mask True
+            xalign 0.52
+            yalign 1.0
+            hovered SetVariable("corridor_ui_target", _("Parler à Lysa"))
+            unhovered SetVariable("corridor_ui_target", None)
+            action Return("_devoures_j17_lysa_couloir")
 
     if shown_corridor == "cafeteria" and current_scene_active == "_10_0_1_1_ROUTE_MAINTENANCE" and not j10011_julian_route_seen:
         imagebutton:
