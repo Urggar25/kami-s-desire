@@ -142,6 +142,7 @@ init python:
         "_DEV16_STOCKAGE": ("stockage", _("Rejoindre Nyra au stockage"), "bg_devoures_stockage"),
         "_DEV16_CONCLAVE": ("conclave", _("Rejoindre la réunion de crise au Conclave"), "bg_conclave"),
         "_DEV17_CAFE": ("cafeteria", _("Rejoindre la cafétéria"), "bg_devoures_cafeteria_table"),
+        "_DEV17_RETURN_CAFE": ("cafeteria", _("Revenir à la cafétéria avec Elias"), "bg_devoures_cafeteria_table"),
         "_DEV17_ATELIER": ("maintenance", _("Rejoindre Elias à la maintenance"), "bg_maintenance"),
         "_DEV16_CHAMBRE": ("dortoir", _("Retourner dans sa chambre"), "bg_dortoir"),
     }

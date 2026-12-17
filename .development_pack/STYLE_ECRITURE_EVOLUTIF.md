@@ -1,6 +1,6 @@
 # Kami’s Desires : guide de style évolutif
 
-**Version 0.5 · 17 décembre 2026**
+**Version 0.8 · 17 décembre 2026**
 
 **Périmètre :** dialogues, pensées de Noam, narration, messages du jeu et transitions entre les scènes. Ce fichier consigne le goût de l’auteur au fil de ses retours. Il ne remplace ni le canon ni les consignes Ren’Py.
 
@@ -45,9 +45,24 @@ Les scènes du réveil et du stockage au J16 donnent des repères actifs pour un
 
 ## Transitions et déplacements jouables
 
+**Priorité d’écriture : les transitions naturelles sont primordiales, entre les scènes comme à l’intérieur d’une conversation.** Le joueur doit pouvoir comprendre ce qui pousse Noam à aller ailleurs ou ce qui fait bifurquer l’échange : quelqu’un réagit, fait un geste, pose une question ou poursuit déjà autre chose. Ne pas couper juste parce que le prochain point du scénario doit arriver. Une digression peut rester ouverte : elle n’a pas à servir l’intrigue, mais il faut entendre pourquoi ce personnage l’amène à cet instant.
+
+**Test de relecture :** lire les deux dernières répliques avant le raccord et les deux premières après, puis demander « Pourquoi maintenant ? » et « Qui a lancé ce mouvement ? ». Faire le test aussi en sautant les rencontres facultatives et sur chaque variante : la réplique suivante doit rester vraie avec ce que le joueur a réellement vu ou fait. Si le lien manque, essayer d’abord un geste, un silence ou une réaction plutôt qu’un résumé.
+
 - **Quand Noam n’est pas pressé, laisser le joueur rejoindre la pièce.** Donner une destination et une raison d’y aller dans la scène de départ, puis passer par la navigation existante au lieu de téléporter Noam. Quand l’urgence justifie une coupe directe, rendre le lien entre le départ et l’arrivée lisible.
 - **Faire le raccord sans faire un résumé.** À l’arrivée, un geste ou une première réplique doit suffire pour comprendre où on est, qui est déjà là et ce qu’on vient faire. Si l’échange devient difficile à suivre, vérifier les changements de sujet et les références implicites avant de lisser l’oralité.
 - **Une rencontre en chemin peut prolonger ce qui se passe au Conclave.** Si un personnage a une raison de retenir Noam, une courte discussion facultative peut montrer comment il vit les événements. Elle doit pouvoir être ignorée sans perdre une information indispensable ni bloquer la scène suivante. Ne pas ajouter de détour ou de quota de rencontres pour rallonger le trajet.
+
+## Inspection des éléments de décor
+
+- **Privilégier les pensées de Noam quand le joueur clique sur un élément de décor.** Écrire la plupart de ces réactions avec `think`, à la première personne. Partir de ce qui attire son attention ou de ce que l’objet lui fait penser, plutôt que de le décrire de l’extérieur. Une action visible ou une vraie réplique peut prendre le relais quand la scène s’y prête.
+- **Idéalement, zoomer franchement sur l’objet cliqué.** Recentrer l’image sur la zone et cadrer assez près pour que le joueur voie précisément ce qu’il inspecte. Garder un cadrage lisible : le détail important ne doit pas sortir du champ.
+
+## Mise en scène des CG
+
+- **Ne pas hésiter à mettre la caméra en mouvement sur une `bg_cg`.** Un mouvement unique peut accompagner une découverte ou attirer l’œil : zoom lent sur quelques secondes, balayage horizontal, ou léger recadrage vers le détail qui compte.
+- **Une boucle est possible si le plan reste affiché.** Choisir un mouvement discret, avec un retour sans à-coup, qui ne détourne pas l’attention du texte ni du sujet. Régler la durée et l’amplitude selon le rythme de la scène, et garder le point d’intérêt lisible du début à la fin.
+- **Garder un plan fixe quand il a plus de force.** Le mouvement est un outil de mise en scène, pas un effet à appliquer à chaque CG.
 
 ## Voix : repères à vérifier dans les fiches
 
@@ -113,5 +128,11 @@ Julian veut parler de commerce. Elen veut savoir si elle pourra acheter des frai
 
 | 2026-12-17 | Règle explicite | Déplacements non urgents ; retour J17 | « quand le personnage n'est pas pressé, il faut lui faire aller manuellement dans les pièces en question ». Au J17, chambre → cafétéria → maintenance : annoncer le but du trajet sans couper directement à l’arrivée. Une ou deux discussions facultatives liées au Conclave étaient souhaitées pour le premier trajet, pas à chaque déplacement. |
 | 2026-12-17 | Observation | Lisibilité des échanges ; retour J17 | « Le style est globalement pas mal même si parfois on a un peu du mal à suivre ». Revoir en priorité les raccords et les changements de sujet, sans réécrire par défaut les répliques déjà naturelles ni supposer que toutes les difficultés viennent des transitions. |
+
+| 2026-12-17 | Règle explicite | Toutes les journées : scènes et sujets | Les transitions naturelles sont « absolument primordial[es] ». Vérifier pourquoi le changement arrive à cet instant, y compris dans les variantes, sans supprimer les digressions qui naissent d’un personnage. |
+
+| 2026-12-17 | Règle explicite | Inspection du décor | Privilégier les réactions en `think` à la première personne ; idéalement, zoomer franchement sur la zone et l’objet cliqués. |
+
+| 2026-12-17 | Règle explicite | Mise en scène des CG | Sur une `bg_cg`, penser au zoom ou au mouvement de caméra, en mouvement unique ou en boucle, quand cela sert la scène. |
 
 **Nouvelle entrée :** date · statut · portée · retour exact ou court exemple avant/après · principe à appliquer · entrée remplacée, le cas échéant.

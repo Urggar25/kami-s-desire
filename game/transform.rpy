@@ -251,6 +251,77 @@ init python:
         # Force l'autofocus à recadrer au prochain locuteur / à la prochaine narration.
         store._focus_last_params = dict(tag="__REGROUP__")
 
+    def _group_single_allowed():
+        # Ces entrées/sorties n'ont pas la main sur les plateaux spéciaux.
+        return not (getattr(store, "kd_trial_active", False)
+                    or getattr(store, "kd_direction_active", False))
+
+    def group_enter(tag, expr="neutre", x=None, y=None, zorder=0, layer="master", animated=False):
+        """Ajoute un seul acteur sans redisposer ni refilmer le groupe."""
+        if not _group_single_allowed():
+            return False
+        members = list(store.group_members)
+        if tag in members or renpy.showing(tag, layer=layer):
+            return False
+        if len(members) >= GROUP_MAX_MEMBERS:
+            raise ValueError("group_enter accepte un maximum de 12 personnages.")
+        if x is None:
+            raise ValueError("group_enter attend un placement x explicite.")
+        peers = [store.char_state[m] for m in members
+                 if m in store.char_state and store.char_state[m].get("layer", "master") == layer
+                 and renpy.showing(m, layer=layer)]
+        if any(st.get("group_conclave") for st in peers):
+            return False
+        peer = min(peers, key=lambda st: abs(st.get("x", .5) - x)) if peers else {}
+        y = peer.get("y", 1.0) if y is None else y
+        scale = peer.get("group_scale", 1.0)
+        at = char_group_enter(x, y, scale) if animated else char_group_place(x, y, scale)
+        renpy.show("{} {}".format(tag, expr), tag=tag, at_list=[at], layer=layer, zorder=zorder)
+        state = dict(store.char_state)
+        state[tag] = dict(expr=expr, x=x, y=y, layer=layer, zorder=zorder,
+                          group_scale=scale, group_manual=True, group_conclave=False)
+        store.char_state = state
+        store.char_pos = dict(store.char_pos, **{tag: x})
+        store.group_members = members + [tag]
+        # Ne pas changer le plan ni le locuteur actuel : le prochain say
+        # utilisera naturellement la nouvelle liste de sprites visibles.
+        if animated:
+            renpy.pause(GROUP_ENTER_TIME)
+        return True
+
+    def group_exit(tag, animated=False):
+        """Retire un seul acteur et libère son plan s'il le tenait."""
+        if not _group_single_allowed() or tag not in store.group_members:
+            return False
+        state = store.char_state.get(tag, {})
+        if state.get("group_conclave"):
+            return False
+        layer = state.get("layer", "master")
+        if renpy.showing(tag, layer=layer):
+            if animated:
+                x = state.get("x", store.char_pos.get(tag, .5))
+                y = state.get("y", 1.0)
+                scale = state.get("group_scale", 1.0)
+                attrs = renpy.get_attributes(tag, layer=layer) or ()
+                image_name = " ".join((tag,) + tuple(attrs)) if attrs else "{} {}".format(tag, state.get("expr", "neutre"))
+                renpy.show(image_name, tag=tag, at_list=[char_group_exit(x, y, scale)],
+                           layer=layer, zorder=state.get("zorder", 0))
+                renpy.pause(GROUP_EXIT_TIME)
+            renpy.hide(tag, layer=layer)
+        states = dict(store.char_state)
+        positions = dict(store.char_pos)
+        states.pop(tag, None)
+        positions.pop(tag, None)
+        store.char_state = states
+        store.char_pos = positions
+        store.group_members = [member for member in store.group_members if member != tag]
+        if getattr(store, "_kd_closeup_tag", None) == tag:
+            release_cam(t=0.0)
+        elif (not getattr(store, "_cinema_manual_override", False)
+              and (getattr(store, "_focus_last_params", None) or {}).get("tag") == tag):
+            cinematic_reset(t=0.0)
+        return True
+
     def hideGroup():
         """Cache tous les personnages du groupe actuel avec fade out"""
         if getattr(store, "kd_direction_active", False):
