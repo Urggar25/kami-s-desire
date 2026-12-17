@@ -478,8 +478,7 @@ label _5_0_REVEIL_CHAMBRE:
     elen "C'EST PAS DE LA MARCHANDISE !"
     $ bc_hide()
     kami "Oh, je sais. Tu as demandé à quatre personnes et menacé un grille-pain. C'est une quête spirituelle."
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Demain, nouveau scrutin. Vous avez encore toute une journée pour changer d'avis. Ou pour vous persuader que vous aviez raison depuis le début."
+    kami zen "Demain, nouveau scrutin. Vous avez encore toute une journée pour changer d'avis. Ou pour vous persuader que vous aviez raison depuis le début." id _kd_kami_id_63536847 (diffusion="plein_ecran")
     kami "Personnellement, j'apprécie les deux spectacles."
     call KAMI_BROADCAST_CLOSE from _call_kami_broadcast_close_j50
     scene bg_chambre at adaptive_fullscreen with dissolve

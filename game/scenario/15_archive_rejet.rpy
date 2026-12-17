@@ -166,19 +166,10 @@ label j15_vote_archive_begin:
     if not kd_trial_live():
         $ j15_trial_close()
         show screen kami_broadcast_ui
-    if not kd_trial_live():
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    $ trial_kami("professeur")
-    kami "Bonjour à mes onze représentants présents ! Le douzième a apparemment trouvé une occupation plus intéressante."
-    if not kd_trial_live():
-        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    $ trial_kami("einstein")
-    kami "Cinquième scrutin. Rendre consultables par tous les citoyens {k}toutes les informations{/k} détenues par ARCHIVE."
+    kami professeur "Bonjour à mes onze représentants présents ! Le douzième a apparemment trouvé une occupation plus intéressante." id j15_vote_archive_begin_fd403330 (diffusion="conclave_memoire")
+    kami einstein "Cinquième scrutin. Rendre consultables par tous les citoyens {k}toutes les informations{/k} détenues par ARCHIVE." id j15_vote_archive_begin_29283658 (diffusion="conclave_memoire")
     kami "Le Commandement V impose actuellement la validation d'ARCHIVE pour toute information diffusée. Vous connaissez le règlement : au moins un suffrage favorable et aucun suffrage défavorable."
-    if not kd_trial_live():
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    $ trial_kami("taquin")
-    kami "Vous pouvez commencer. Ne vous pressez pas trop, j'adore quand vous vous disputez pour des choses dont vous ne connaissez pas encore le contenu."
+    kami taquin "Vous pouvez commencer. Ne vous pressez pas trop, j'adore quand vous vous disputez pour des choses dont vous ne connaissez pas encore le contenu." id j15_vote_archive_begin_233c4de6 (diffusion="conclave_memoire")
     if not kd_trial_live():
         hide screen kami_broadcast_ui
         scene bg_conclave at adaptive_fullscreen
@@ -423,14 +414,8 @@ label j15_vote_archive_response:
     if not kd_trial_live():
         $ j15_trial_close()
         show screen kami_broadcast_ui
-    if not kd_trial_live():
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    $ trial_kami("professeur")
-    kami "L'amendement ne contient aucune exception pour les informations médicales ou celles des mineurs détenues par ARCHIVE."
-    if not kd_trial_live():
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    $ trial_kami("taquin")
-    kami "Vous aviez pourtant toute la journée pour choisir vos mots. Je vous laisse admirer le résultat."
+    kami professeur "L'amendement ne contient aucune exception pour les informations médicales ou celles des mineurs détenues par ARCHIVE." id j15_vote_archive_response_44c5ff2d (diffusion="conclave_memoire")
+    kami taquin "Vous aviez pourtant toute la journée pour choisir vos mots. Je vous laisse admirer le résultat." id j15_vote_archive_response_bac2f3f3 (diffusion="conclave_memoire")
     if not kd_trial_live():
         hide screen kami_broadcast_ui
         scene bg_conclave at adaptive_fullscreen
@@ -449,14 +434,8 @@ label j15_vote_archive_response:
     if not kd_trial_live():
         $ j15_trial_close()
         show screen kami_broadcast_ui
-    if not kd_trial_live():
-        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    $ trial_kami("einstein")
-    kami "Vous votez sur le texte tiré au sort. Vous ne pouvez pas réécrire aujourd'hui les propositions déposées le premier jour."
-    if not kd_trial_live():
-        scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    $ trial_kami("zen")
-    kami "Quelle chance que je ne sois pas responsable de sa rédaction !"
+    kami einstein "Vous votez sur le texte tiré au sort. Vous ne pouvez pas réécrire aujourd'hui les propositions déposées le premier jour." id j15_vote_archive_response_7fd8f733 (diffusion="conclave_memoire")
+    kami zen "Quelle chance que je ne sois pas responsable de sa rédaction !" id j15_vote_archive_response_39133dac (diffusion="conclave_memoire")
     if not kd_trial_live():
         hide screen kami_broadcast_ui
         scene bg_conclave at adaptive_fullscreen
@@ -560,14 +539,8 @@ label j15_vote_archive_ballot:
     if not kd_trial_live():
         $ j15_trial_close()
         show screen kami_broadcast_ui
-    if not kd_trial_live():
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    $ trial_kami("taquin")
-    kami "Et voilà ! Au moins un vote défavorable. L'amendement est rejeté. Les droits d'accès à ARCHIVE demeurent inchangés."
-    if not kd_trial_live():
-        scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    $ trial_kami("zen")
-    kami "Vous pouvez avoir presque tout le monde de votre côté et rentrer les mains vides. Merci pour votre participation."
+    kami taquin "Et voilà ! Au moins un vote défavorable. L'amendement est rejeté. Les droits d'accès à ARCHIVE demeurent inchangés." id j15_vote_archive_ballot_6bb757a3 (diffusion="conclave_memoire")
+    kami zen "Vous pouvez avoir presque tout le monde de votre côté et rentrer les mains vides. Merci pour votre participation." id j15_vote_archive_ballot_ee1cafc4 (diffusion="conclave_memoire")
     kami "Vous pouvez disposer."
     if not kd_trial_live():
         hide screen kami_broadcast_ui

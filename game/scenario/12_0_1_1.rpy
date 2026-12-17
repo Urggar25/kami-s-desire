@@ -421,22 +421,15 @@ label _12_0_1_1_CAFETERIA_ARRIVEE:
     stop music fadeout 0.7
     play sound sfx_announce
     stop music fadeout 0.25
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "BONJOUR, mes petits représentants ! Debout, debout. Nous avons une liberté individuelle à disséquer."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "J'espère que vous avez bien dormi ! Depuis que vous utilisez vos brouilleurs, je ne peux même plus vous souhaiter bonne nuit individuellement. Quelle ingratitude."
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Le vote sur les brouilleurs aura lieu aujourd'hui à QUATORZE HEURES précises."
+    kami amour "BONJOUR, mes petits représentants ! Debout, debout. Nous avons une liberté individuelle à disséquer." id _kd_kami_id_5b3e974d (diffusion="plein_ecran_hud")
+    kami taquin "J'espère que vous avez bien dormi ! Depuis que vous utilisez vos brouilleurs, je ne peux même plus vous souhaiter bonne nuit individuellement. Quelle ingratitude." id dc2fd5b1 (diffusion="fondu_10")
+    kami professeur "Le vote sur les brouilleurs aura lieu aujourd'hui à QUATORZE HEURES précises." id b9ef99b0 (diffusion="fondu_10")
     $ unlock_dossier_chapter(4)
     $ unlock_dossier_prop("p4_vote_brouilleurs")
     kami "Ne me forcez pas à venir vous chercher. J'ai douze adultes à surveiller et, bizarrement, aucun ne se comporte comme tel."
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Vous pouvez débattre. Vous pouvez même m'expliquer pourquoi ne pas être observé serait un besoin essentiel. J'adore quand vous rebaptisez vos privilèges."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Si le texte est rejeté, les zones qui utilisent encore ces appareils seront sanctionnées. Pas les appareils. Les zones. Je préfère éviter les malentendus après coup."
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "Quatorze heures. Soyez à l'heure, soyez beaux et essayez de ne pas vous détester avant le scrutin. Gardez-en un peu pour après."
+    kami zen "Vous pouvez débattre. Vous pouvez même m'expliquer pourquoi ne pas être observé serait un besoin essentiel. J'adore quand vous rebaptisez vos privilèges." id _kd_kami_id_1f66ff5a (diffusion="fondu_10")
+    kami taquin "Si le texte est rejeté, les zones qui utilisent encore ces appareils seront sanctionnées. Pas les appareils. Les zones. Je préfère éviter les malentendus après coup." id _kd_kami_id_9c8f2f4f (diffusion="fondu_10")
+    kami amour "Quatorze heures. Soyez à l'heure, soyez beaux et essayez de ne pas vous détester avant le scrutin. Gardez-en un peu pour après." id _kd_kami_id_0442112b (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     scene couloir_cafeteria at adaptive_fullscreen with dissolve
     play music audio.music_sadness fadein 2.0 fadeout 0.6 volume 1.0 if_changed
@@ -689,19 +682,14 @@ label _12_0_1_1_DEBAT_VOTE:
     show screen kami_broadcast_ui
     play music audio.music_kami fadein 0.8 fadeout 0.6 volume 1.0 if_changed
     kami "Toc toc ! J'ai fini ce que j'avais à faire. Et vous, toujours pas ?"
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Je vous ai préparé un petit exercice. Trois manches, toutes en rapport avec votre vote. Il n'y a aucun risque pour vos personnes, même si vous perdez."
-    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.10)
-    kami "Voici {k}PARADOX{/k}. Je lui ai donné les arguments que vous utilisez pour défendre votre intimité et ceux que vous utilisez pour justifier la surveillance."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Noam, à toi de jouer !"
+    kami professeur "Je vous ai préparé un petit exercice. Trois manches, toutes en rapport avec votre vote. Il n'y a aucun risque pour vos personnes, même si vous perdez." id _kd_kami_id_2cadc88c (diffusion="fondu_10")
+    kami fier "Voici {k}PARADOX{/k}. Je lui ai donné les arguments que vous utilisez pour défendre votre intimité et ceux que vous utilisez pour justifier la surveillance." id ab4fb3a8 (diffusion="fondu_10")
+    kami taquin "Noam, à toi de jouer !" id ff694fb5 (diffusion="fondu_10")
     $ bc_show("noam", "surpris")
     noam surpris "Hein ? Pourquoi moi ? On était en train de discuter."
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Tu as l'air d'avoir beaucoup de mal à choisir. Et tu interromps régulièrement tes camarades pour ne rien leur dire. Alors je vais t'aider."
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "Les autres pourront regarder. Ne vous inquiétez pas, votre vote se fera toujours après, comme prévu."
+    kami zen "Tu as l'air d'avoir beaucoup de mal à choisir. Et tu interromps régulièrement tes camarades pour ne rien leur dire. Alors je vais t'aider." id f598a6db (diffusion="fondu_10")
+    kami amour "Les autres pourront regarder. Ne vous inquiétez pas, votre vote se fera toujours après, comme prévu." id _kd_kami_id_6325e4aa (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -945,14 +933,11 @@ label _12_0_1_1_DEBAT_VOTE:
     stop music fadeout 0.25
     if j12011_wire_result == "security":
         kami "D'après PARADOX, tu privilégies la sécurité, Noam. Je te montrerai le détail si tu veux vérifier."
-        scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-        kami "Oh, Ryn ! Tu fais une de ces têtes. Ce n'est pas encore un bulletin, tu sais."
+        kami taquin "Oh, Ryn ! Tu fais une de ces têtes. Ce n'est pas encore un bulletin, tu sais." id _kd_kami_id_49c891f0 (diffusion="fondu_10")
     else:
         kami "D'après PARADOX, tu privilégies la liberté, Noam. Vous avez vu ? Je sais aussi accepter les mauvaises nouvelles."
-        scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.10)
-        kami "Je pensais pourtant avoir été très gentille avec toi."
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "Vous avez encore quelques minutes avant l'ouverture du vote. Profitez-en."
+        kami triste "Je pensais pourtant avoir été très gentille avec toi." id _kd_kami_id_41aaf855 (diffusion="fondu_10")
+    kami amour "Vous avez encore quelques minutes avant l'ouverture du vote. Profitez-en." id a1408465 (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve

@@ -496,30 +496,23 @@ label _10_0_1_1_2_ANNONCE_KAMI:
     scene bg_diffusion_zen at adaptive_fullscreen, j10_heat with dissolve
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     kami "Alors, vous supportez bien la chaleur ?"
-    scene bg_diffusion_meteo at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Le Canon est très sollicité depuis hier. Son refroidissement mobilise une partie des ressources de la station. Vous allez donc avoir un peu chaud."
+    kami meteo "Le Canon est très sollicité depuis hier. Son refroidissement mobilise une partie des ressources de la station. Vous allez donc avoir un peu chaud." id _kd_kami_id_05141abe (diffusion="chaleur_fondu_10")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam inquiet "Les relais indiquent pourtant un débit normal. Pourquoi ?"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Noam, il est déjà bien avancé dans l'après-midi et tu voudrais que je te fasse un cours de maintenance ? Non."
-    scene bg_diffusion_colere at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Évitez simplement la salle du Canon. J'ai encore du travail à faire."
-    scene bg_diffusion_taquin at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Alors oui, certains ont cru que les Commandements pouvaient être bafoués. Quelle idée de dire publiquement qu'ils ne s'appliquaient plus..."
+    kami zen "Noam, il est déjà bien avancé dans l'après-midi et tu voudrais que je te fasse un cours de maintenance ? Non." id d2d28945 (diffusion="chaleur_fondu_10")
+    kami colere "Évitez simplement la salle du Canon. J'ai encore du travail à faire." id _kd_kami_id_386a454f (diffusion="chaleur_fondu_10")
+    kami taquin "Alors oui, certains ont cru que les Commandements pouvaient être bafoués. Quelle idée de dire publiquement qu'ils ne s'appliquaient plus..." id _kd_kami_id_2c685541 (diffusion="chaleur_fondu_10")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam inquiet "Mais ils ne savaient pas que tu allais revenir !"
     $ bc_hide()
     kami "Et qui leur a donné cette idée, Noam ? Vous avez pu sauver des gens, mais tout ça, c'est aussi de votre faute, vous savez !"
-    scene bg_diffusion_amour at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Vous devriez être contents. Il y en a qui ont réussi à rentrer chez eux avant que je les sanctionne."
+    kami amour "Vous devriez être contents. Il y en a qui ont réussi à rentrer chez eux avant que je les sanctionne." id db091257 (diffusion="chaleur_fondu_10")
     $ bc_show("noam", "colere", px=-70, py=-50, pz=0.85)
     noam colere "Combien de personnes sont mortes ?"
     $ bc_hide()
-    scene bg_diffusion_champagne at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Dix jours aujourd'hui ! Déjà un tiers de votre séjour. Venez au Conclave, je vais vous présenter le prochain vote."
-    scene bg_diffusion_taquin at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Tout le monde. Et ne traînez pas."
+    kami champagne "Dix jours aujourd'hui ! Déjà un tiers de votre séjour. Venez au Conclave, je vais vous présenter le prochain vote." id _kd_kami_id_9e9b22a9 (diffusion="chaleur_fondu_10")
+    kami taquin "Tout le monde. Et ne traînez pas." id _kd_kami_id_6f0fd4e3 (diffusion="chaleur_fondu_10")
     hide screen kami_broadcast_ui
     scene couloir_infirmerie at adaptive_fullscreen, j10_heat with dissolve
     $ showGroup([("noam", "reflexion"), ("sael", "mefiant")])
@@ -613,72 +606,57 @@ label _10_0_1_1_2_ANNONCE_KAMI:
     play sound sfx_announce
     $ hideGroup()
     show screen kami_broadcast_ui
-    scene bg_diffusion_zen at adaptive_fullscreen, j10_heat with dissolve
-    kami "Bien ! Vous êtes tous là, on commence. Noam, tu discuteras avec Elias plus tard."
+    kami zen "Bien ! Vous êtes tous là, on commence. Noam, tu discuteras avec Elias plus tard." id f583597a (diffusion="chaleur")
     "Un frisson me traverse, malgré la chaleur."
-    scene bg_diffusion_taquin at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Et ne faites pas ces têtes ! J'ai choisi un sujet plein de promesses. D'intimité. De liberté. Et de délicieux petits secrets !"
-    scene bg_diffusion_professeur at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Au douzième jour, vous voterez sur l'autorisation des dispositifs de brouillage."
+    kami taquin "Et ne faites pas ces têtes ! J'ai choisi un sujet plein de promesses. D'intimité. De liberté. Et de délicieux petits secrets !" id e5785320 (diffusion="chaleur_fondu_10")
+    kami professeur "Au douzième jour, vous voterez sur l'autorisation des dispositifs de brouillage." id e2bf9e0c (diffusion="chaleur_fondu_10")
     $ unlock_dossier_chapter(4)
     $ unlock_dossier_prop("p4_vote_brouilleurs")
     $ dossier_current_chapter = 4
     kami "En cas d'adoption unanime, leur possession, leur fabrication et leur utilisation seront autorisées, dans les limites prévues par les autres Commandements."
     call screen vote_dossier(standalone=True)
-    scene bg_diffusion_amour at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Vous voyez ? Je sais être une patronne formidable !"
+    kami amour "Vous voyez ? Je sais être une patronne formidable !" id _kd_kami_id_6c8ebfd9 (diffusion="chaleur_fondu_10")
     $ bc_show("ryn", "colere", px=-70, py=-50, pz=0.85)
     ryn "Et si on refuse ?"
     $ bc_hide()
-    scene bg_diffusion_colere at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Alors les zones qui utiliseront encore des brouilleurs seront DÉTRUITES par le Canon !"
+    kami colere "Alors les zones qui utiliseront encore des brouilleurs seront DÉTRUITES par le Canon !" id _kd_kami_id_162cb619 (diffusion="chaleur_fondu_10")
     "Personne ne réagit tout de suite."
-    scene bg_diffusion_taquin at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Quoi ? Je suis censée vous expliquer qu'une interdiction ne sert à rien si elle n'est pas sanctionnée ?"
+    kami taquin "Quoi ? Je suis censée vous expliquer qu'une interdiction ne sert à rien si elle n'est pas sanctionnée ?" id _kd_kami_id_0f3fe408 (diffusion="chaleur_fondu_10")
     $ bc_show("nyra", "raison", px=-70, py=-50, pz=0.85)
     nyra "Attends, Kami. Ça concerne aussi les installations qui ont déjà un brouilleur ?"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Évidemment. Vous n'allez tout de même pas faire deux poids, deux mesures."
+    kami professeur "Évidemment. Vous n'allez tout de même pas faire deux poids, deux mesures." id f83027d8 (diffusion="chaleur_fondu_10")
     $ bc_show("elen", "inquiet", px=-70, py=-50, pz=0.85)
     elen "Mais il y a des brouilleurs dans nos chambres !"
     $ bc_hide()
-    scene bg_diffusion_amour at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Très bien observé, Elen ! Je les retirerai, bien sûr. Je refuse de favoriser mes petits chéris."
+    kami amour "Très bien observé, Elen ! Je les retirerai, bien sûr. Je refuse de favoriser mes petits chéris." id _kd_kami_id_5adcdd6c (diffusion="chaleur_fondu_10")
     $ bc_show("mara", "stress", px=-70, py=-50, pz=0.85)
     mara "Tu parles d'intimité après avoir expliqué que tu veux détruire ceux qui la protègent."
     $ bc_hide()
     $ unlock_dossier_arg("p4_intimite")
-    scene bg_diffusion_taquin at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Mara, tu as une manière extraordinairement vulgaire de résumer les choses."
+    kami taquin "Mara, tu as une manière extraordinairement vulgaire de résumer les choses." id _kd_kami_id_9e70651f (diffusion="chaleur_fondu_10")
     $ bc_show("julian", "inquiet", px=-70, py=-50, pz=0.85)
     julian "Tu ne peux pas décider de retirer notre vie privée sur un coup de tête !"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Vos caméras et vos microphones enregistrent toujours. Les brouilleurs empêchent la transmission en direct depuis les zones qu'ils couvrent : je ne peux ni vous entendre ni vous observer sur le moment."
+    kami zen "Vos caméras et vos microphones enregistrent toujours. Les brouilleurs empêchent la transmission en direct depuis les zones qu'ils couvrent : je ne peux ni vous entendre ni vous observer sur le moment." id afefebba (diffusion="chaleur_fondu_10")
     $ bc_show("iris", "reflechit", px=-70, py=-50, pz=0.85)
     iris "Et les enregistrements ? Tu peux les récupérer ?"
     $ bc_hide()
-    scene bg_diffusion_amour at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Pas avant sept jours, Iris. Les enregistrements protégés restent inaccessibles jusque-là."
+    kami amour "Pas avant sept jours, Iris. Les enregistrements protégés restent inaccessibles jusque-là." id _kd_kami_id_13780ca2 (diffusion="chaleur_fondu_10")
     $ bc_show("elias", "reflechit", px=-70, py=-50, pz=0.85)
     elias "Donc si quelqu'un entre dans une chambre, tu ne le vois pas non plus ?"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Exactement. Même si vous retirez le brouilleur entre-temps, je ne pourrai pas consulter ces enregistrements avant la fin des sept jours."
+    kami professeur "Exactement. Même si vous retirez le brouilleur entre-temps, je ne pourrai pas consulter ces enregistrements avant la fin des sept jours." id a7a2e1bb (diffusion="chaleur_fondu_10")
     $ unlock_dossier_arg("p4_preuves")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam inquiet "Donc si quelqu'un entre dans une chambre..."
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Eh bien, il faut espérer que son occupant n'ait pas oublié de fermer la porte !"
+    kami taquin "Eh bien, il faut espérer que son occupant n'ait pas oublié de fermer la porte !" id _kd_kami_id_7e935c62 (diffusion="chaleur_fondu_10")
     "Je regarde Kael. Il ne détourne pas les yeux de l'écran."
     if investigation_has("photo_lea_disparue"):
         $ unlock_dossier_arg("p4_voleur")
-    scene bg_diffusion_colere at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Le vote aura lieu au jour douze. Vous avez le temps de discuter, de vous disputer et de me décevoir !"
-    scene bg_diffusion_amour at adaptive_fullscreen, j10_heat with Dissolve(.10)
-    kami "Profitez-en. Le temps passe si vite quand on s'amuse !"
+    kami colere "Le vote aura lieu au jour douze. Vous avez le temps de discuter, de vous disputer et de me décevoir !" id a0fd6977 (diffusion="chaleur_fondu_10")
+    kami amour "Profitez-en. Le temps passe si vite quand on s'amuse !" id _kd_kami_id_1ca073e0 (diffusion="chaleur_fondu_10")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen, j10_heat with dissolve
     $ showGroup([

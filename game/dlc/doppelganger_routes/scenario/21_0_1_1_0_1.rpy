@@ -68,15 +68,11 @@ label _21_0_1_1_0_1_REVEIL:
     kami "Ooooh... Regardez-moi ces petites têtes."
     kami "Vous avez presque l'air heureux ce matin."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Je me demande bien pourquoi."
+    kami taquin "Je me demande bien pourquoi." id _kd_kami_id_0559843e (diffusion="fondu_12")
     kami "Ah oui ! C'est vrai."
     kami "Aujourd'hui, vous rentrez chez vous."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Votre merveilleux taxi spatial s'amarrera au Conclave à quatorze heures."
+    kami champagne "Votre merveilleux taxi spatial s'amarrera au Conclave à quatorze heures." id d2a2a1b9 (diffusion="fondu_12")
     kami "Et à seize heures..."
 
     pause 0.4
@@ -84,24 +80,16 @@ label _21_0_1_1_0_1_REVEIL:
     kami "Pouf."
     kami "Plus de Conclave. Plus de votes. Plus de moi."
 
-    scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Enfin... pour vous."
+    kami triste "Enfin... pour vous." id _kd_kami_id_184d8ba6 (diffusion="fondu_12")
     kami "Je vais essayer de survivre à cette séparation."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Alors profitez bien de vos dernières heures ensemble."
+    kami taquin "Alors profitez bien de vos dernières heures ensemble." id _kd_kami_id_3bbf54f9 (diffusion="fondu_12")
     kami "Rangez vos petites affaires. Faites vos adieux aux murs. Vérifiez deux fois vos badges si ça peut vous rassurer."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Et surtout, ne perdez rien."
+    kami colere "Et surtout, ne perdez rien." id _kd_kami_id_4402cd70 (diffusion="fondu_12")
     kami "Je ne ferai PAS demi-tour parce que l'un de vous a oublié une chaussette sous son lit."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Seize heures. Soyez prêts."
+    kami fier "Seize heures. Soyez prêts." id _kd_kami_id_24e27798 (diffusion="fondu_12")
     kami "Ce serait vraiment dommage de rater votre propre départ."
 
     hide screen kami_broadcast_ui
@@ -374,18 +362,12 @@ label _21_0_1_1_0_1_MILIEU_JOURNEE:
     kami "Bonne nouvelle, mes petits voyageurs."
     kami "Votre navette est bien arrivée."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
+    kami taquin "Vous pouvez arrêter de regarder les plafonds en vous demandant si je vais changer d'avis à la dernière seconde." id eb9453b0 (diffusion="fondu_12")
 
-    kami "Vous pouvez arrêter de regarder les plafonds en vous demandant si je vais changer d'avis à la dernière seconde."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Départ dans deux heures."
+    kami professeur "Départ dans deux heures." id _kd_kami_id_12d62f3d (diffusion="fondu_12")
     kami "Deux. Heures."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Ça devrait être largement suffisant pour douze adultes responsables."
+    kami zen "Ça devrait être largement suffisant pour douze adultes responsables." id _kd_kami_id_943d3ab9 (diffusion="fondu_12")
     kami "Donc, naturellement, je m'attends à une catastrophe."
 
     hide screen kami_broadcast_ui
@@ -1118,8 +1100,7 @@ label _21_0_1_1_0_1_FIN_A_MA_PLACE:
     kami "Dix minutes avant fermeture du sas."
     kami "Dix petites minutes. Je sais, le temps passe vite quand on s'amuse."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.12)
-    kami "Alors bougez-vous."
+    kami colere "Alors bougez-vous." id _kd_kami_id_8f724f07 (diffusion="fondu_12")
 
     hide screen kami_broadcast_ui
 
@@ -1333,8 +1314,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     kami "Petit rappel pédagogique."
     kami "Il vous reste trente minutes avant fermeture du sas."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "Trente minutes, c'est très long."
+    kami taquin "Trente minutes, c'est très long." id _kd_kami_id_61647c2a (diffusion="fondu_12")
     kami "Sauf quand on a quelque chose d'important à régler, évidemment."
 
     hide screen kami_broadcast_ui
@@ -1416,8 +1396,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     kami "Vingt minutes."
     kami "Vous voyez ? Même sans vote, je peux encore vous offrir un joli compte à rebours."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "Profitez-en. C'est probablement le dernier."
+    kami taquin "Profitez-en. C'est probablement le dernier." id _kd_kami_id_3c1ebf96 (diffusion="fondu_12")
 
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with signal_stutter
@@ -1529,8 +1508,7 @@ label _21_0_1_1_0_1_QTE_REUSSITE:
     kami "Quinze minutes !"
     kami "Je commence à reconnaître ce délicieux parfum de panique de dernière minute."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
-    kami "Allez. Un dernier effort."
+    kami fier "Allez. Un dernier effort." id _kd_kami_id_3326f452 (diffusion="fondu_12")
     kami "Je serais presque triste d'en perdre un maintenant."
 
     hide screen kami_broadcast_ui
@@ -1644,18 +1622,13 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
 
     $ cam_reset(t=0.0)
     play sound sfx_announce
-    scene bg_diffusion_champagne at adaptive_fullscreen with fade
-    show screen kami_broadcast_ui
-
-    kami "Eh bien... voilà."
+    kami champagne "Eh bien... voilà." id _kd_kami_id_76abbb9c (diffusion="noir_hud")
     kami "Vous y êtes."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
-    kami "Bon retour sur Terre, mes chers représentants."
+    kami amour "Bon retour sur Terre, mes chers représentants." id a0fe54e4 (diffusion="fondu_12")
     kami "Essayez de ne pas tout casser trop vite."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "J'aimerais pouvoir prétendre que vous allez me manquer."
+    kami taquin "J'aimerais pouvoir prétendre que vous allez me manquer." id _kd_kami_id_78861c38 (diffusion="fondu_12")
 
     pause 0.4
 
@@ -1690,11 +1663,9 @@ label _21_0_1_1_0_1_FIN_LAISSE_DERRIERE:
     kami "Et voilà."
     kami "Vaisseau désarrimé."
 
-    scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.12)
-    kami "Ils sont partis."
+    kami triste "Ils sont partis." id _kd_kami_id_678ece2d (diffusion="fondu_12")
 
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.12)
-    kami "Enfin... presque tous."
+    kami zen "Enfin... presque tous." id _kd_kami_id_36a5a68a (diffusion="fondu_12")
 
     hide screen kami_broadcast_ui
     $ cam_reset(t=0.0)

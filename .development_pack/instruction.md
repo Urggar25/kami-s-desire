@@ -300,23 +300,24 @@ Ces règles sont obligatoires pour éviter les scènes qui paraissent fabriquée
 
 ## 4. Diffusions de Kami (`kami_broadcast_ui`)
 
-Chaque apparition de Kami suit ce protocole :
+### Syntaxe directe, hors procès et en procès
 
 ```renpy
-show screen kami_broadcast_ui
-scene bg_diffusion_EXPRESSION at adaptive_fullscreen with dissolve
-kami "Texte."
-...
-hide screen kami_broadcast_ui
-scene bg_LIEU at adaptive_fullscreen with dissolve
+kami professeur "Le vote est dans dix minutes."
+kami taquin "Vous allez réussir à ne pas vous disputer jusque-là ?"
 ```
 
-Les expressions disponibles (à alterner selon l'humeur du moment) : `amour`, `taquin`, `professeur`, `fier`, `colere`, `champagne`, `gene`, `triste`, `desespoir`, `zen`, `einstein`.
-Les expressions doivent parfois s'enchainer, Kami change très souvent d'expression et de registre.
+Le décor `bg_diffusion_*`, la bouche animée et les effets de ponctuation sont utilisés automatiquement. Changer d’expression produit un fondu court ; les répliques successives avec la même expression ne rejouent pas l’ouverture. Une réplique `kami "..."` conserve la dernière pose tant que la diffusion abrégée est affichée.
 
-`bg_diffusion_neutre` est interdit dans les scénarios : il s'agit du plateau vide, sans Kami. Toujours choisir une expression visible de Kami.
+Hors procès, la diffusion abrégée masque le lieu sans effacer ses personnages. Les pensées et la narration gardent l'écran. Le lieu réapparaît à la prochaine réplique d'un représentant ou au changement de scène. Pour revenir au lieu avant une pause, appeler `$ kami_diffusion_end()`. Le son d’annonce, la musique et `show screen kami_broadcast_ui` restent facultatifs et se placent dans le scénario quand ils font partie de la mise en scène.
 
-Si un autre personnage parle pendant qu'un décor `bg_diffusion_*` est actif, afficher son portrait avec `$ bc_show("nom", "expression")` juste avant son bloc de répliques, puis appeler `$ bc_hide()` juste après. Pour un échange prolongé entre représentants, interrompre la diffusion, revenir au décor du lieu et utiliser le trio dynamique ; la diffusion ne reprend que lorsque Kami reparle.
+Pendant un procès actif, garder `bg_conclave` et écrire les mêmes répliques `kami professeur`, `kami taquin`, etc. La pose change sur l’écran géant. Ne pas ouvrir le HUD de diffusion plein écran ni changer le décor du Conclave pour ce cas.
+
+Pour imposer un vrai changement de décor plein écran qui reste pendant les réactions et les pauses, ajouter `(diffusion="plein_ecran")` à l'ouverture. Les poses suivantes peuvent rester simples. `conclave` conserve un ancien repli plein écran si le plateau est désactivé ; `moniteur` ne l'ajoute pas. Les autres variantes (fondu court, ouverture HUD, souvenir, chaleur) reprennent des mises en scène déjà écrites et ne sont pas nécessaires pour une nouvelle annonce ordinaire.
+
+Ne pas retirer les clauses `id ...` ajoutées aux répliques migrées : elles gardent les traductions existantes liées aux mêmes phrases. Aucun changement de pose n'est à reporter dans les fichiers de langue.
+
+Les anciennes scènes `scene bg_diffusion_...` puis `kami "..."` restent compatibles. Pour une diffusion manuelle qui reste affichée pendant la réponse d’un représentant, utiliser `bc_show` / `bc_hide` comme avant.
 
 Règle d'or : **Kami ne fait jamais une seule chose**. Elle informe ET provoque, elle félicite ET menace, elle joue ET calcule. Chaque diffusion doit contenir au moins une ambivalence.
 
@@ -327,25 +328,9 @@ Ces règles sont **obligatoires** et doivent être vérifiées avant toute nouve
 
 1. **Avant d'écrire une seule réplique de Kami, relire au minimum deux diffusions existantes dans les scénarios déjà écrits**, de préférence une ancienne (J1/J2) et une récente. Ne jamais écrire sa voix de mémoire uniquement.
 2. **Kami ne doit jamais être réduite à une IA fonctionnelle qui donne une information brute.** Une annonce pratique ("la navette arrive", "il reste deux heures", "le vote commence") doit presque toujours être accompagnée d'une provocation, d'une plaisanterie, d'une fausse sollicitude, d'une humiliation légère, d'une menace souriante ou d'une remarque sur les représentants.
-3. **Toute diffusion visuelle de Kami doit utiliser le protocole complet du jeu :**
-   ```renpy
-   play sound sfx_announce
-   stop music fadeout 0.5
-   scene bg_diffusion_EXPRESSION at adaptive_fullscreen with fade
-   show screen kami_broadcast_ui
-   play music "music/bgm_system_override.mp3" fadein 0.8
+3. **Donner une pose à une nouvelle diffusion.** Utiliser `kami professeur "..."`, puis `kami taquin "..."`, etc. Réserver les commandes de décor et le protocole manuel aux séquences qui ont besoin d'une ouverture, d'une fermeture ou de portraits personnalisés. En procès, l'écran géant choisit la pose depuis la réplique sans quitter le Conclave.
+4. **Varier les poses au cours d'une même intervention.** Une diffusion de plusieurs répliques avec une seule expression est considérée comme incomplète, sauf effet volontaire. Les anciennes diffusions peuvent continuer d'alterner les `bg_diffusion_*`.
 
-   kami "..."
-
-   scene bg_diffusion_AUTRE_EXPRESSION at adaptive_fullscreen with dissolve
-   kami "..."
-
-   hide screen kami_broadcast_ui
-   stop music fadeout 0.8
-   scene bg_LIEU at adaptive_fullscreen with dissolve
-   ```
-   L'ordre exact peut varier selon la scène, mais **on ne laisse pas Kami parler sur un décor ordinaire comme une simple voix système** si la scène est une diffusion.
-4. **Alterner les `bg_diffusion_*` au cours d'une même intervention.** Une diffusion de plusieurs répliques avec une seule expression est considérée comme incomplète, sauf micro-intervention volontaire d'une seule phrase.
 5. **L'expression doit commenter le ton de la réplique.** Exemples usuels :
    - `taquin` : moquerie, provocation, fausse proximité ;
    - `professeur` / `einstein` : explication volontairement pédagogique ou condescendante ;
@@ -357,14 +342,14 @@ Ces règles sont **obligatoires** et doivent être vérifiées avant toute nouve
 7. **Kami tutoie, infantilise et personnalise.** Elle aime "mes petits représentants", les questions rhétoriques, les surnoms ou les observations sur leur comportement. Elle réagit à ce qu'ils viennent de faire au lieu de réciter un communiqué.
 8. **Une diffusion correcte doit contenir au moins une ligne qui ne serait pas nécessaire à la transmission de l'information.** Cette ligne existe uniquement parce que Kami aime commenter, jouer avec eux ou les provoquer.
 9. **Ne pas utiliser `bg_diffusion_neutre` dans un scénario.** Il représente le plateau vide.
-10. **Si un représentant parle pendant la diffusion**, utiliser `$ bc_show(...)` / `$ bc_hide()`, ou revenir temporairement au décor réel si l'échange devient long.
+10. **Si un représentant répond**, laisser la syntaxe directe revenir au décor du lieu. Pour conserver une diffusion manuelle pendant sa réponse, utiliser `$ bc_show(...)` puis `$ bc_hide()`.
 11. **Avant validation d'une scène de Kami, faire ce contrôle :**
-    - UI de diffusion présente ?
+    - Pose visible dans la diffusion ou sur l’écran du Conclave ?
     - au moins deux expressions si l'intervention dépasse quelques lignes ?
     - information + provocation ?
     - voix taquine/personnelle identifiable ?
     - réaction au contexte immédiat ?
-    - retour propre au décor après `hide screen kami_broadcast_ui` ?
+    - retour propre au décor après la diffusion, automatique ou avec `hide screen kami_broadcast_ui` ?
     Si une réponse est "non", la scène doit être corrigée avant commit.
 
 **Anti-exemple interdit :**
@@ -377,17 +362,10 @@ Même si l'information est correcte, cette version ne ressemble pas à Kami.
 
 **Exemple de logique correcte :**
 ```renpy
-scene bg_diffusion_taquin at adaptive_fullscreen with fade
-show screen kami_broadcast_ui
-kami "Bonne nouvelle, mes chers représentants : votre taxi arrive à quatorze heures."
-
-scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-kami "Et puisque je sais à quel point vous mourez d'envie de me quitter, le départ est fixé à seize heures."
-
-scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-kami "Essayez simplement de ne perdre ni votre badge, ni votre dignité d'ici là."
+kami taquin "Bonne nouvelle, mes chers représentants : votre taxi arrive à quatorze heures."
+kami fier "Et puisque je sais à quel point vous mourez d'envie de me quitter, le départ est fixé à seize heures."
+kami colere "Essayez simplement de ne perdre ni votre badge, ni votre dignité d'ici là."
 ```
-
 
 ---
 

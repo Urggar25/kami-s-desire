@@ -731,27 +731,12 @@ label _6_1_0_DEBAT:
 
     kami "Quoi ?! C'est tout ?!"
 
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Une menace, un coup au visage, une salle entière prête à s'étriper... et vous interrompez déjà le débat ?"
+    kami taquin "Une menace, un coup au visage, une salle entière prête à s'étriper... et vous interrompez déjà le débat ?" id dd916e5c (diffusion="conclave")
     kami "J'avais préparé plusieurs angles de caméra. J'espérais des arguments, des larmes, peut-être même une seconde droite !"
 
-    if kd_trial_live():
-        $ trial_kami("colere")
-    else:
-        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Vous pourriez faire un effort ! La démocratie mérite de meilleurs débats que cette catastrophe expédiée en quelques minutes." id bc5d4658 (diffusion="conclave")
 
-    kami "Vous pourriez faire un effort ! La démocratie mérite de meilleurs débats que cette catastrophe expédiée en quelques minutes."
-
-    if kd_trial_live():
-        $ trial_kami("fier")
-    else:
-        scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Mais soit. Une représentante s'est exprimée. La démocratie a parlé !"
+    kami fier "Mais soit. Une représentante s'est exprimée. La démocratie a parlé !" id _kd_kami_id_96055b9a (diffusion="conclave")
     kami "Son vote contre condamne déjà la proposition, mais les autres représentants doivent encore enregistrer leur choix."
     kami "Allez. Faites au moins semblant de prendre cette partie au sérieux."
 
@@ -815,25 +800,18 @@ label _6_1_0_DEBAT:
 
     if j6_noam_vote == "against":
         kami "Résultat définitif : huit voix pour, deux abstentions et deux voix contre."
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-        kami "Deux refus ! Sael n'était donc pas la seule à vouloir refermer la porte. Comme c'est intéressant."
+        kami taquin "Deux refus ! Sael n'était donc pas la seule à vouloir refermer la porte. Comme c'est intéressant." id e2078cc8 (diffusion="plein_ecran")
     elif j6_noam_vote == "abstain":
         kami "Résultat définitif : huit voix pour, trois abstentions et une voix contre."
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-        kami "Une seule voix contre. Une toute petite voix, et pourtant des frontières bien solides."
+        kami taquin "Une seule voix contre. Une toute petite voix, et pourtant des frontières bien solides." id _kd_kami_id_457df45d (diffusion="plein_ecran")
     else:
         kami "Résultat définitif : neuf voix pour, deux abstentions et une voix contre."
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-        kami "Neuf voix favorables contre une seule opposition. Presque une victoire... ce qui signifie exactement un échec."
+        kami taquin "Neuf voix favorables contre une seule opposition. Presque une victoire... ce qui signifie exactement un échec." id _kd_kami_id_86c24db1 (diffusion="plein_ecran")
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "La proposition est rejetée. Les déplacements entre les districts restent soumis à une autorisation stricte."
+    kami fier "La proposition est rejetée. Les déplacements entre les districts restent soumis à une autorisation stricte." id _kd_kami_id_09505d2a (diffusion="plein_ecran")
     kami "Les marchandises continueront de circuler. Les habitants, eux, resteront gentiment à leur place."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-
-    kami "Félicitations pour cette magnifique démonstration démocratique ! Essayez seulement de ne pas vous frapper avant le prochain vote."
+    kami champagne "Félicitations pour cette magnifique démonstration démocratique ! Essayez seulement de ne pas vous frapper avant le prochain vote." id _kd_kami_id_9fe790c7
 
     hide screen kami_broadcast_ui
     stop music fadeout 1.0

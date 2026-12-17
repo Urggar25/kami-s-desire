@@ -695,38 +695,27 @@ label d0_memory_conclave:
     noam triste "Mais... Que disait-elle déjà ?"
     stop music fadeout 0.2
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
-    scene bg_diffusion_taquin at adaptive_fullscreen,memory_idle with dissolve
-    kami "Citoyennes, citoyens… Oh ! Ce silence. Je l'adore."
+    kami taquin "Citoyennes, citoyens… Oh ! Ce silence. Je l'adore." id d0_memory_conclave_84222ccd (diffusion="memoire")
     kami "Je vous ai manqué ? Oh, je suis sûre que oui !"
     kami "Vous pouvez me répondre, hein, vous savez que je vous entends tous."
-    scene bg_diffusion_champagne at adaptive_fullscreen,memory_idle with dissolve
-    kami "Un an sans diffusion directe, comme c'est long. Alors, pour notre anniversaire commun, j'ai un petit cadeau pour vous."
+    kami champagne "Un an sans diffusion directe, comme c'est long. Alors, pour notre anniversaire commun, j'ai un petit cadeau pour vous." id d0_memory_conclave_11ed99e3 (diffusion="memoire")
     kami "Je vous ai observés, écoutés, classés et comparés. Vous criez moins, vous obéissez mieux, et mon canon laser surchauffe beaucoup moins."
     kami "Je dois dire que je suis assez satisfaite de ce qu'est devenu ce monde depuis un an."
-    scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
-    kami "Mais il semblerait que vous ne le soyez pas tout à fait, vous !"
-    scene bg_diffusion_fier at adaptive_fullscreen,memory_idle with dissolve
-    kami "Alors nous allons faire une expérience ! Si mon pouvoir absolu ne vous convient pas, je veux bien vous en laisser un petit bout !"
+    kami colere "Mais il semblerait que vous ne le soyez pas tout à fait, vous !" id d0_memory_conclave_917fd96d (diffusion="memoire")
+    kami fier "Alors nous allons faire une expérience ! Si mon pouvoir absolu ne vous convient pas, je veux bien vous en laisser un petit bout !" id d0_memory_conclave_02b623be (diffusion="memoire")
     kami "Je lance aujourd'hui un dispositif expérimental qui s'appellera..."
     kami "Oh, pourquoi je n'y ai pas réfléchi avant ?!"
     kami "Ah, je sais ! Le Conclave !"
-    scene bg_diffusion_gene at adaptive_fullscreen,memory_idle with dissolve
-    kami "Oui, oui, je sais... Le nom est peu personnel et franchement gnan-gnan..."
-    scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
-    kami "Mais c'est de VOTRE FAUTE, tout ça ! Je vous rappelle que j'ai été entraînée sur VOS données !"
-    scene bg_diffusion_professeur at adaptive_fullscreen,memory_idle with dissolve
-    kami "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Pour adopter une proposition, il faudra au moins un vote pour et aucun vote contre."
-    scene bg_diffusion_colere at adaptive_fullscreen,memory_idle with dissolve
-    kami "Je ne vous rends pas vraiment le pouvoir. Je vous offre seulement l'occasion de travailler avec moi."
+    kami gene "Oui, oui, je sais... Le nom est peu personnel et franchement gnan-gnan..." id d0_memory_conclave_59bd003d (diffusion="memoire")
+    kami colere "Mais c'est de VOTRE FAUTE, tout ça ! Je vous rappelle que j'ai été entraînée sur VOS données !" id d0_memory_conclave_088124d4 (diffusion="memoire")
+    kami professeur "Bref, pendant trente jours, douze représentants proposeront des modifications à mes merveilleux Commandements et voteront. Pour adopter une proposition, il faudra au moins un vote pour et aucun vote contre." id d0_memory_conclave_f44f7a73 (diffusion="memoire")
+    kami colere "Je ne vous rends pas vraiment le pouvoir. Je vous offre seulement l'occasion de travailler avec moi." id d0_memory_conclave_5f3b9721 (diffusion="memoire")
     kami "Chaque district fournira deux représentants. Vous ne les élirez pas : le hasard est bien plus juste, et surtout plus amusant."
-    scene bg_diffusion_champagne at adaptive_fullscreen,memory_idle with dissolve
-    kami "Ils devront rejoindre le Conclave avant 22 h. Chaque responsable de district a déjà reçu toutes les consignes. Tout retard sera une obstruction volontaire."
+    kami champagne "Ils devront rejoindre le Conclave avant 22 h. Chaque responsable de district a déjà reçu toutes les consignes. Tout retard sera une obstruction volontaire." id d0_memory_conclave_09c23ca6 (diffusion="memoire")
     kami "Les représentants absents seront éliminés, ainsi que les responsables de leur district. Les règles restent les règles."
-    scene bg_diffusion_taquin at adaptive_fullscreen,memory_idle with dissolve
-    kami "Le Conclave sera diffusé en direct partout. Chacun pourra regarder, juger et suivre les décisions de ses représentants."
+    kami taquin "Le Conclave sera diffusé en direct partout. Chacun pourra regarder, juger et suivre les décisions de ses représentants." id d0_memory_conclave_147f3099 (diffusion="memoire")
     kami "Rejoindre le Conclave et y rester est obligatoire. Les districts assureront le transport et toute tentative d'évitement sera sanctionnée."
-    scene bg_diffusion_zen at adaptive_fullscreen,memory_idle with dissolve
-    kami "J'espère que cette petite expérience sera amusante et enrichissante !"
+    kami zen "J'espère que cette petite expérience sera amusante et enrichissante !" id d0_memory_conclave_c1e88440 (diffusion="memoire")
     scene black with dissolve
     think "C'est donc ça ? C'est moi qui ai été choisi ?"
     noam reflexion "Moi ? Un représentant ? Mais je ne suis personne !"

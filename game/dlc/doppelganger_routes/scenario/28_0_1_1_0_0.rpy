@@ -192,8 +192,7 @@ label _28_0_1_1_0_0_ANNONCE:
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
     $ hideGroup()
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Mes très chers représentants ! J'espère que vous profitez pleinement de votre avant-dernier jour complet dans le Conclave !"
+    kami champagne "Mes très chers représentants ! J'espère que vous profitez pleinement de votre avant-dernier jour complet dans le Conclave !" id bff2fbeb (diffusion="plein_ecran")
 
     "Julian regarde la porte par laquelle Elen vient de sortir. Je distingue ses doigts se refermer lentement sur le bord de la table."
     kami "Dans deux jours, il sera temps de conclure cette merveilleuse expérience. Notre dernier et ultime vote aura lieu au jour trente, à huit heures précises."
@@ -205,8 +204,7 @@ label _28_0_1_1_0_0_ANNONCE:
     $ bc_show("julian", "colere")
     julian colere "Tu peux pas être sérieuse ! Nyra est morte et tu viens nous annoncer un nouveau vote comme si on allait tous tranquillement rentrer chez nous ?!"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Julian, je suis ravie de voir que tu conserves ton enthousiasme pour la vie démocratique ! Je précise toutefois que le texte ne sera soumis au vote que dans deux jours."
+    kami taquin "Julian, je suis ravie de voir que tu conserves ton enthousiasme pour la vie démocratique ! Je précise toutefois que le texte ne sera soumis au vote que dans deux jours." id f5e7e54a
     $ bc_show("noam", "colere")
     noam colere "Kami, on a retrouvé deux corps dans cette station ! Tu m'as entendu hier, je t'ai montré la photographie. Tu comptes vraiment continuer sans rien nous expliquer ?"
 
@@ -216,8 +214,7 @@ label _28_0_1_1_0_0_ANNONCE:
     $ bc_show("iris", "colere")
     iris colere "C'est ça ton idée ? On tue quelqu'un, puis on efface la mémoire du responsable et tout le monde fait comme si rien ne s'était passé ?!"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Oh, Iris ! Quelle façon déprimante de présenter une mesure aussi généreuse. Je vous laisse méditer. À très vite !"
+    kami taquin "Oh, Iris ! Quelle façon déprimante de présenter une mesure aussi généreuse. Je vous laisse méditer. À très vite !" id _kd_kami_id_6104ab87
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("julian", "colere", 0.3), ("iris", "colere", 0.6), ("noam", "inquiet", 0.8)])

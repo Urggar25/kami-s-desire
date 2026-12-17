@@ -84,47 +84,32 @@ label _5_1_REVEIL_CHAMBRE:
     kami "Rassurez-vous, c'est parfaitement normal ! Entre la fatigue, l'alcool, les tensions politiques et ce merveilleux jeu de la bouteille..."
     kami "Franchement, je m'étonnais presque que vous n'ayez pas craqué plus tôt !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Mais assez parlé de vos performances d'hier soir. Il est temps de passer à quelque chose de plus sérieux."
+    kami professeur "Mais assez parlé de vos performances d'hier soir. Il est temps de passer à quelque chose de plus sérieux." id _kd_kami_id_087616ab
     kami "Oui, je sais, moi aussi ça me déçoit. Mais il faut bien travailler un peu !"
 
     kami "Cette nuit, une alerte de sécurité a été déclenchée à Orbite. Quelqu'un n'a pas respecté les règles."
     kami "Le complexe C-3 a donc reçu un tout petit rappel au laser !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Peut-être même que c'est à cause de vous !"
+    kami taquin "Peut-être même que c'est à cause de vous !" id f8e260fb
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Heureusement, aucun autre mort à déclarer. Seulement quelques personnes dans le coma qui n'ont pas réussi à enfiler leur scaphandre à temps."
+    kami professeur "Heureusement, aucun autre mort à déclarer. Seulement quelques personnes dans le coma qui n'ont pas réussi à enfiler leur scaphandre à temps." id _kd_kami_id_06ab8da2
     kami "Deux heures d'une ambiance absolument délicieuse !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami taquin "Le complexe est déjà en cours de réparation. Rien d'irréversible, tout est revenu à la normale." id fa27c0a2
 
-    kami "Le complexe est déjà en cours de réparation. Rien d'irréversible, tout est revenu à la normale."
+    kami einstein "Enfin... À la normale pour eux." id _kd_kami_id_3c2ccc54
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami colere "Pendant que vous êtes bien en sécurité ici, d'autres continuent de risquer leur vie." id e4c56b24
 
-    kami "Enfin... À la normale pour eux."
-
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Pendant que vous êtes bien en sécurité ici, d'autres continuent de risquer leur vie."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Oh, et j'ai repéré une petite poussière morale au milieu de tout ça. Un rien, ou presque."
+    kami taquin "Oh, et j'ai repéré une petite poussière morale au milieu de tout ça. Un rien, ou presque." id acc85f3f
     kami "Figurez-vous que l'un des représentants d'Orbite n'était même pas au courant de l'alerte !"
     kami "Il dormait tranquillement pendant que son district retenait son souffle."
 
     kami "C'est drôle, non ? Représenter des gens sans même savoir quand ils manquent presque d'air."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami einstein "Comme quoi... Certaines informations circulent mieux quand on reste sobre." id e308b310
 
-    kami "Comme quoi... Certaines informations circulent mieux quand on reste sobre."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "La cafétéria est ouverte."
+    kami taquin "La cafétéria est ouverte." id _kd_kami_id_2c74d29c
     kami "Continuez à m'amuser ! C'est peut-être la seule chose dans laquelle vous excellez !"
 
     scene bg_chambre at adaptive_fullscreen with dissolve

@@ -417,32 +417,20 @@ label _22_0_1_1_0_0_ANNONCE_VOTE:
 
     kami "Bon ! Puisque vous avez gagné quelques jours supplémentaires avec moi..."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    kami champagne "Autant les rentabiliser." id _kd_kami_id_526a48bb (diffusion="plein_ecran")
 
-    kami "Autant les rentabiliser."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Le prochain amendement vient d'être tiré au sort."
+    kami professeur "Le prochain amendement vient d'être tiré au sort." id e4c5d34a
 
     $ j22_vote_announced = True
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami amour "Et j'avoue être presque déçue." id _kd_kami_id_76f95b29 (diffusion="plein_ecran")
 
-    kami "Et j'avoue être presque déçue."
+    kami einstein "Il propose d'ajouter un nouveau Commandement : toute personne doit pouvoir disposer d'un toit où dormir, d'eau potable et d'une alimentation suffisante." id cff4dc18
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "Il propose d'ajouter un nouveau Commandement : toute personne doit pouvoir disposer d'un toit où dormir, d'eau potable et d'une alimentation suffisante."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Oui. Un toit. De l'eau. À manger."
+    kami taquin "Oui. Un toit. De l'eau. À manger." id bb6bf75b
     kami "Je vous laisse deux jours pour trouver le moyen de vous disputer là-dessus. Je crois en vous."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Vote au jour vingt-quatre."
+    kami fier "Vote au jour vingt-quatre." id _kd_kami_id_44e545ab
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8

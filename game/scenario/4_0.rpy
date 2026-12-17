@@ -110,8 +110,7 @@ label _4_0_REVEIL_CHAMBRE:
     # Pas de relance musicale : continuité ou silence.
     kami "Bonjour, mes petits perdants ! Félicitations : vous avez tous survécu à votre premier exercice de démocratie."
     kami "Le monde, lui, est resté exactement comme hier. Ce qui est une manière très économique de faire de la politique, il faut le reconnaître."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Puisque la distribution gratuite est maintenue, j'ai envoyé quelques provisions supplémentaires sur Terre. Vous allez adorer la démonstration."
+    kami professeur "Puisque la distribution gratuite est maintenue, j'ai envoyé quelques provisions supplémentaires sur Terre. Vous allez adorer la démonstration." id _kd_kami_id_876b6615 (diffusion="plein_ecran")
     kami "Elen, mon trésor, un conseil : prends ton petit-déjeuner avant de découvrir les nouveautés. C'est pour ton bien."
     call KAMI_BROADCAST_CLOSE from _call_kami_close_j4_1
     scene bg_chambre at adaptive_fullscreen with dissolve
@@ -277,10 +276,8 @@ label _4_0_CAFETERIA_ECRANS:
     # Pas de relance musicale : continuité ou silence.
     kami "Ooooh, Elen ! Tu as réussi à organiser un sommet international sur une épice. Je suis émue."
     kami "Les sacs sont déjà partis vers la Terre. Vous avez conservé les distributions gratuites ; j'ai décidé de les approvisionner davantage. C'est beau, la cohérence."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Pas d'inquiétude. Vous mangerez tous à votre faim jusqu'au ravitaillement du jour 7. Simplement, vous aurez moins d'occasions de faire les difficiles."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Et comme je sais à quel point vous adorez discuter de mes décisions, j'ai laissé les images de la distribution sur votre télévision. De rien !"
+    kami professeur "Pas d'inquiétude. Vous mangerez tous à votre faim jusqu'au ravitaillement du jour 7. Simplement, vous aurez moins d'occasions de faire les difficiles." id _kd_kami_id_047c47c5 (diffusion="plein_ecran")
+    kami taquin "Et comme je sais à quel point vous adorez discuter de mes décisions, j'ai laissé les images de la distribution sur votre télévision. De rien !" id _kd_kami_id_7665c8cd
     call KAMI_BROADCAST_CLOSE from _call_kami_close_j4_2
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     $ kd_music_cue(audio.music_comedy_02, fadein=1.0, fadeout=0.6)
@@ -789,8 +786,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_open_j4_3
     # Pas de relance musicale : continuité ou silence.
     kami "Mes petits représentants ! Rendez-vous au Conclave. Votre deuxième proposition vous attend."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Je sais, je sais, vous avez mieux à faire. Personnellement, je trouve votre emploi du temps admirablement vide."
+    kami taquin "Je sais, je sais, vous avez mieux à faire. Personnellement, je trouve votre emploi du temps admirablement vide." id day4_optional_news_54fad56a (diffusion="plein_ecran")
     call KAMI_BROADCAST_CLOSE from _call_kami_close_j4_3
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Ryn passe près de moi en maugréant qu'il n'a même pas pu terminer sa sieste."
@@ -841,16 +837,12 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     call KAMI_BROADCAST_WAIT_OPEN from _call_kami_open_j4_4
     # Pas de relance musicale : continuité ou silence.
     kami "Oh ! Un siège vide ! Julian, mon chéri, tu boudes ? Pourtant, j'avais réservé ton meilleur angle de caméra."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Nous pouvons commencer sans notre vedette. Je lui enverrai une invitation pour le vote. Peut-être avec des fleurs."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Voici votre deuxième proposition..."
+    kami taquin "Nous pouvons commencer sans notre vedette. Je lui enverrai une invitation pour le vote. Peut-être avec des fleurs." id day4_optional_news_8cad5141 (diffusion="plein_ecran")
+    kami professeur "Voici votre deuxième proposition..." id day4_optional_news_d94f0d6d
     play sound sfx_tambour
     pause 2.2
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "« Autoriser les déplacements de personnes entre les districts. »"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Pas de réécriture, pas de clause cachée dans une petite ligne. Cette fois, je vous laisse les mots tels quels."
+    kami einstein "« Autoriser les déplacements de personnes entre les districts. »" id day4_optional_news_63441ee4
+    kami taquin "Pas de réécriture, pas de clause cachée dans une petite ligne. Cette fois, je vous laisse les mots tels quels." id day4_optional_news_963b675c
     kami "Un vote favorable : les personnes pourront circuler entre les districts."
     kami "Un vote défavorable : les frontières restent fermées, avec les sanctions actuelles. Vous connaissez la chanson."
     $ unlock_codex_page("frontieres_interdistricts", with_notification=False)
@@ -860,8 +852,7 @@ label _4_0_RETOUR_CONCLAVE_ANALYSE:
     $ unlock_dossier_chapter(2)
     $ renpy.notify("Tablette mise à jour — Chapitre 2 débloqué")
     show screen tablet_home
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Alors ? Deux possibilités seulement. Ne dites pas que je ne vous facilite jamais les choses."
+    kami zen "Alors ? Deux possibilités seulement. Ne dites pas que je ne vous facilite jamais les choses." id day4_optional_news_9814ad5e (diffusion="plein_ecran")
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     "Ryn se redresse. Sael, au contraire, reste immobile. Elle a serré ses mains sur ses genoux."

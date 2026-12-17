@@ -833,12 +833,14 @@ init python:
 define narrator = Character(
     None,
     what_prefix="", what_suffix="",
+    cb_kd_kami_keep=True,
     callback=make_autofocus_cb("__NARRATOR__")
 )
 
 define n = Character(
     None,
     what_prefix="“", what_suffix="”",
+    cb_kd_kami_keep=True,
     callback=make_autofocus_cb("__NARRATOR__")
 )
 
@@ -846,6 +848,7 @@ define think = Character(
     None,
     what_color="#4AA3FF",
     italic=True,
+    cb_kd_kami_keep=True,
     callback=make_autofocus_cb("__NARRATOR__")
 )
 
@@ -885,8 +888,11 @@ define tuto = Character("", what_prefix="(", what_suffix=")", what_color="#00800
 define goumi = DynamicCharacter("character_display_name('goumi')", what_prefix="“", what_suffix="”", callback=make_autofocus_cb("goumi"), image="goumi")
 define robot = Character("Robot", what_prefix="“", what_suffix="”", callback=make_autofocus_cb("robot"))
 
-define kami = DynamicCharacter(
+define kami = KDKamiCharacter(
     "character_display_name('kami')",
+    dynamic=True,
+    image="kami",
+    cb_kd_kami_speaker=True,
     what_prefix="« ", what_suffix=" »",
     who_color="#AFCBFF",
     callback=kami_diffusion_speaker_callback

@@ -218,13 +218,11 @@ label _11_0_1_1_APRES_REVEIL:
     $ bc_show("kael", "colere", reaction="anger")
     kael colere "Mais j'ai besoin de celles de ma chambre ! De la nuit où ma photo a disparu. Ça devrait prendre deux minutes de les chercher !"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Les enregistrements audio et vidéo des zones protégées par vos brouilleurs ne sont pas accessibles avant sept jours."
+    kami zen "Les enregistrements audio et vidéo des zones protégées par vos brouilleurs ne sont pas accessibles avant sept jours." id noam_garde_secret_97eed20e (diffusion="fondu_10")
     $ bc_show("kael", "doute", reaction="hesitate")
     kael doute "Et si demain on vote contre les brouilleurs, ça change quelque chose ?"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Non. Les enregistrements déjà protégés le resteront pendant ces sept jours. Je ne peux pas accélérer le délai."
+    kami professeur "Non. Les enregistrements déjà protégés le resteront pendant ces sept jours. Je ne peux pas accélérer le délai." id noam_garde_secret_242f62ea (diffusion="fondu_10")
     $ bc_hide()
     hide screen kami_broadcast_ui
 
@@ -249,14 +247,11 @@ label _11_0_1_1_APRES_REVEIL:
     $ kd_direct.end()
     $ hideGroup()
     play sound sfx_announce
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Oh, une question technique. Tu veux le manuel d'utilisation aussi ?"
+    kami taquin "Oh, une question technique. Tu veux le manuel d'utilisation aussi ?" id noam_garde_secret_7c35763e (diffusion="plein_ecran_hud")
     $ bc_show("nyra", "raison", reaction="interest")
     nyra raison "Non. Je veux savoir si les sept jours sont imposés par le brouilleur ou par toi. Réponds à la question."
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Par le brouilleur. Satisfaite ?"
+    kami professeur "Par le brouilleur. Satisfaite ?" id noam_garde_secret_f2558437 (diffusion="fondu_10")
     $ bc_show("nyra", "raison")
     nyra raison "Très bien. Kael, on va déjà regarder ce qu'on peut obtenir en dehors de sa zone."
     $ bc_hide()
@@ -374,19 +369,15 @@ label _11_0_1_3_SALLE_COMMUNICATION:
     pause 0.6
 
     play sound sfx_announce
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Noam ! Tu te sens mieux ? J'avais cru comprendre que tu étais censé rester au lit."
+    kami zen "Noam ! Tu te sens mieux ? J'avais cru comprendre que tu étais censé rester au lit." id noam_garde_secret_9d494d02 (diffusion="plein_ecran_hud")
     $ bc_show("noam", "fatigue")
     noam fatigue "Ça va mieux. Je viens juste chercher un enregistrement."
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Ah, la désobéissance civile ! Onze jours dans l'espace et la révolution commence par un malade qui refuse de faire la sieste."
+    kami taquin "Ah, la désobéissance civile ! Onze jours dans l'espace et la révolution commence par un malade qui refuse de faire la sieste." id noam_garde_secret_edc1cf2f (diffusion="fondu_10")
     $ bc_show("noam", "reflexion")
     noam reflexion "Hier, dans le couloir de l'infirmerie, juste avant ton annonce. J'aimerais regarder les images."
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Les caméras des couloirs ne sont pas protégées par vos brouilleurs. Tu peux consulter les enregistrements disponibles."
+    kami professeur "Les caméras des couloirs ne sont pas protégées par vos brouilleurs. Tu peux consulter les enregistrements disponibles." id noam_garde_secret_095a9cd0 (diffusion="fondu_10")
     $ bc_show("noam", "neutre")
     noam neutre "D'accord. Tu peux m'ouvrir le catalogue ?"
     $ bc_hide()
@@ -418,14 +409,11 @@ label _11_0_1_1_CONFRONTATION_KAMI:
 
     play music audio.music_suspicion fadein 1.2 fadeout 0.6 volume 1.0 if_changed
     play sound sfx_announce
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Déjà ? Tu as trouvé ce que tu cherchais ?"
+    kami taquin "Déjà ? Tu as trouvé ce que tu cherchais ?" id noam_garde_secret_db41f4e4 (diffusion="plein_ecran_hud")
     $ bc_show("noam", "colere", reaction="anger")
     noam colere "Non, les images ont été supprimées. Regarde, c'est le seul créneau qui ne s'ouvre pas. C'est toi qui les as effacées ?"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Non. La demande de suppression a été faite depuis un accès autorisé à bord du Conclave."
+    kami professeur "Non. La demande de suppression a été faite depuis un accès autorisé à bord du Conclave." id noam_garde_secret_83eba2f3 (diffusion="fondu_10")
     $ bc_show("noam", "inquiet", reaction="shock")
     noam inquiet "Qui a demandé de les effacer ?"
     $ bc_hide()
@@ -433,13 +421,11 @@ label _11_0_1_1_CONFRONTATION_KAMI:
     $ bc_show("noam", "desaccord")
     noam desaccord "Pourquoi ? Tu peux au moins me dire à quelle heure la demande a été faite, non ?"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Non, Noam."
+    kami zen "Non, Noam." id noam_garde_secret_809818a6 (diffusion="fondu_10")
     $ bc_show("noam", "colere", reaction="anger")
     noam colere "Attends, tu m'as laissé chercher pendant tout ce temps alors que tu savais que les images avaient disparu ?"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Tu voulais consulter le catalogue. Je t'ai ouvert le catalogue."
+    kami taquin "Tu voulais consulter le catalogue. Je t'ai ouvert le catalogue." id noam_garde_secret_ee73a5a1 (diffusion="fondu_10")
     $ bc_show("noam", "colere", reaction="anger")
     noam colere "C'est pas ce que je te demande !"
     $ bc_hide()
@@ -455,14 +441,11 @@ label _11_0_1_1_CONFRONTATION_KAMI:
         $ unlock_succes("succes027")
     $ hideGroup()
     $ cam_reset(t=0.0)
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Le règlement du Conclave m'interdit de dévoiler les manigances qui ont lieu à bord ou d'y prendre part. Même si je connais la réponse, je ne peux pas te la donner."
+    kami professeur "Le règlement du Conclave m'interdit de dévoiler les manigances qui ont lieu à bord ou d'y prendre part. Même si je connais la réponse, je ne peux pas te la donner." id noam_garde_secret_314bbf40 (diffusion="plein_ecran_hud")
     $ bc_show("noam", "inquiet")
     noam inquiet "Donc quelqu'un peut effacer une vidéo et tu ne peux rien faire ?"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Tu peux enquêter, poser des questions, chercher qui avait accès à ce secteur. Mais je ne le ferai pas à ta place."
+    kami zen "Tu peux enquêter, poser des questions, chercher qui avait accès à ce secteur. Mais je ne le ferai pas à ta place." id noam_garde_secret_5b7567a3 (diffusion="fondu_10")
     $ bc_show("noam", "desaccord")
     noam desaccord "Et si cette personne recommence ?"
     $ bc_hide()

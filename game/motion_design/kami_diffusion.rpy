@@ -6,6 +6,7 @@
 default kami_diffusion_effect_kind = None
 default kami_diffusion_effect_started = 0.0
 default kami_diffusion_mouth_started = 0.0
+default kd_kami_dialogue_pose = None
 
 init -3 python:
     import time
@@ -41,12 +42,18 @@ init -3 python:
                 return path
         return None
 
-    def kami_diffusion_current_expression():
+    def _kami_diffusion_manual_tag():
         for layer in ("master", "bgcam"):
             for tag in renpy.get_showing_tags(layer=layer):
-                if tag.startswith("bg_diffusion_"):
-                    return kami_diffusion_normalize(tag[len("bg_diffusion_"):])
-        return "neutre"
+                if tag.startswith("bg_diffusion_") and tag != KAMI_DIALOGUE_TAG:
+                    return tag
+        return None
+
+    def kami_diffusion_current_expression():
+        if _kami_dialogue_visible() and store.kd_kami_dialogue_pose is not None:
+            return store.kd_kami_dialogue_pose
+        tag = _kami_diffusion_manual_tag()
+        return kami_diffusion_normalize(tag[len("bg_diffusion_"):]) if tag else "neutre"
 
     def kami_diffusion_on_dialogue(text):
         # Nettoyer les balises Ren'Py, afin de ne pas déclencher sur un attribut.
@@ -190,21 +197,152 @@ init -3 python:
     def kami_diffusion_display(expression):
         return DynamicDisplayable(kami_diffusion_frame, expression)
 
+    # Pendant une réplique abrégée, on masque la salle sans effacer ses
+    # sprites. L'alias reste un bg_diffusion pour les détecteurs existants.
+    KAMI_DIALOGUE_TAG = "bg_diffusion_dialogue"
+    KAMI_DIALOGUE_POSES = tuple(p for p in KAMI_DIFFUSION_EXPRESSIONS if p != "neutre") + ("desespoir",)
+
+    # Les anciens textes traduits restent tels quels. Ren'Py exécute leur
+    # propre statement say ; reprendre les indications de plateau de la
+    # réplique source, pas le texte source ni un tableau indexé par les phrases.
+    def _kami_source_direction(identifier):
+        if not identifier:
+            return None, None
+        info = renpy.get_translation_info(identifier, language=None)
+        if not info or len(info.source) != 1:
+            return None, None
+        code = info.source[0]
+        pose = _kami_markup_re.match(r'^kami ([a-z_]+) ["\']', code)
+        mode = _kami_markup_re.search(r'\(diffusion=["\']([a-z0-9_]+)["\']\)$', code)
+        return (pose.group(1) if pose and pose.group(1) in KAMI_DIALOGUE_POSES else None,
+                mode.group(1) if mode else None)
+
+    def _kami_legacy_scene(pose, mode="plein_ecran", hud=False):
+        # Dans les anciennes scènes plein écran, la diffusion appartient au
+        # montage : elle remplace le décor et reste sur les réactions/pauses
+        # jusqu'au prochain scene. Ne pas l'assimiler à l'overlay temporaire.
+        transforms = [adaptive_fullscreen]
+        for prefix, effect in (("memoire", memory_idle), ("chaleur", j10_heat)):
+            if mode == prefix or mode.startswith(prefix + "_"):
+                transforms.append(effect)
+                mode = mode[len(prefix):].lstrip("_") or "plein_ecran"
+                break
+        if mode == "fondu_10":
+            transition = Dissolve(.10)
+        elif mode == "fondu_12":
+            transition = Dissolve(.12)
+        else:
+            transition = {"plein_ecran": dissolve, "noir": fade, "secousse": vpunch,
+                          "coupe": None, "sans": None}[mode]
+
+        if mode != "sans":
+            renpy.with_statement(None, paired=transition)
+        kami_diffusion_end()
+        renpy.scene(layer="master")
+        renpy.show("bg_diffusion_" + pose, at_list=transforms, layer="master")
+        if mode != "sans":
+            renpy.with_statement(transition)
+        if hud:
+            renpy.show_screen("kami_broadcast_ui")
+
+    class KDKamiCharacter(renpy.character.ADVCharacter):
+        def __call__(self, what, *args, **kwargs):
+            # Character.handle_say_attributes consomme les attributs avant
+            # le callback "begin". Capturer ce qui est écrit sur CETTE ligne.
+            attrs = renpy.get_say_attributes() or ()
+            pose = next((a for a in reversed(attrs) if a in KAMI_DIALOGUE_POSES), None)
+            mode = kwargs.pop("diffusion", None)
+            if _preferences.language is not None and (pose is None or mode is None):
+                source_pose, source_mode = _kami_source_direction(renpy.get_translation_identifier())
+                pose, mode = pose or source_pose, mode or source_mode
+
+            if pose is not None:
+                if mode == "moniteur":
+                    # Réglage seul : dans ces anciennes scènes, pas de
+                    # diffusion ajoutée si la mise en scène procès est coupée.
+                    trial_kami(pose)
+                    pose = None
+                elif mode in ("conclave", "conclave_memoire"):
+                    if mode == "conclave_memoire":
+                        trial_kami(pose)
+                    if not kd_trial_live():
+                        _kami_legacy_scene(pose)
+                        pose = None
+                elif mode is not None:
+                    hud = mode.endswith("_hud")
+                    _kami_legacy_scene(pose, mode[:-4] if hud else mode, hud=hud)
+                    pose = None
+                elif _kami_diffusion_manual_tag() is not None:
+                    # Une nouvelle expression peut continuer un écran
+                    # installé explicitement sans montrer le lieu au milieu.
+                    _kami_legacy_scene(pose)
+                    pose = None
+
+            context = renpy.game.context()
+            previous = getattr(context, "_kd_kami_say_pose", None)
+            context._kd_kami_say_pose = kami_diffusion_normalize(pose) if pose is not None else None
+            try:
+                return super(KDKamiCharacter, self).__call__(what, *args, **kwargs)
+            finally:
+                context._kd_kami_say_pose = previous
+
+    def _kami_dialogue_visible():
+        return renpy.showing(KAMI_DIALOGUE_TAG, layer="master")
+
+    def kami_diffusion_end(transition=False):
+        """Retire seulement le fond automatique, pas une diffusion mise en scène à la main."""
+        if _kami_dialogue_visible():
+            renpy.hide(KAMI_DIALOGUE_TAG, layer="master")
+            if transition and not renpy.is_skipping():
+                renpy.transition(dissolve, layer="master")
+        if store.kd_kami_dialogue_pose is not None:
+            store.kd_kami_dialogue_pose = None
+
+    def _kami_dialogue_show(pose):
+        if _kami_dialogue_visible() and store.kd_kami_dialogue_pose == pose:
+            return
+        renpy.show("bg_diffusion_" + pose, tag=KAMI_DIALOGUE_TAG, layer="master",
+                   at_list=[adaptive_fullscreen], zorder=200)
+        store.kd_kami_dialogue_pose = pose
+        if not renpy.is_skipping():
+            renpy.transition(dissolve, layer="master")
+
+    def _kami_dialogue_statement(name):
+        # scene (avec ou sans with) reste prioritaire sur une pose de réplique.
+        if name == "scene" and (getattr(store, "kd_kami_dialogue_pose", None) or _kami_dialogue_visible()):
+            kami_diffusion_end()
+
+    def _kami_dialogue_other_speaker(event, interact=True, kd_kami_speaker=False, kd_kami_keep=False, **kwargs):
+        if event != "begin" or kd_kami_speaker or kd_kami_keep or not _kami_dialogue_visible():
+            return
+        # Un montage avec un ancien fond ou un portrait bc_show explicite
+        # peut garder la diffusion pendant la réponse d'un représentant.
+        if _kami_diffusion_manual_tag() is not None or (
+                renpy.get_screen("kami_broadcast_ui") and store.broadcast_char is not None):
+            return
+        kami_diffusion_end(transition=True)
+
     def kami_diffusion_speaker_callback(event, interact=True, **kwargs):
         if event == "begin":
             dialogue = kwargs.get("what", "")
+            pose = getattr(renpy.game.context(), "_kd_kami_say_pose", None)
             start_character_dialogue("kami", dialogue)
             play_dialogue_doublage("kami", dialogue)
-            # Pendant un débat, Kami apparaît sur l'écran géant du Conclave.
-            if getattr(store, "kd_trial_active", False) and kd_trial_on_line("kami", dialogue):
-                store.kami_diffusion_mouth_started = time.time()
-                kami_diffusion_on_dialogue(dialogue)
-                return
-            # Kami n'est jamais une cible d'autofocus, même quand une
-            # scène utilise un autre décor que bg_diffusion.
-            cinema_lock_static_background()
             store.kami_diffusion_mouth_started = time.time()
             kami_diffusion_on_dialogue(dialogue)
+            # En procès, ne pas couvrir le plateau : le même rendu est
+            # utilisé dans l'écran géant, avec la pose choisie avant le plan.
+            if kd_trial_live():
+                if _kami_dialogue_visible():
+                    kami_diffusion_end()
+                if pose is not None:
+                    trial_kami(pose)
+            if getattr(store, "kd_trial_active", False) and kd_trial_on_line("kami", dialogue):
+                return
+            if pose is not None:
+                _kami_dialogue_show(pose)
+            # Même règle qu'avant pour les anciennes diffusions manuelles.
+            cinema_lock_static_background()
         elif event == "end":
             # Au clic, arrêter le mouvement de bouche immédiatement.
             store.character_speaking_until.pop("kami", None)
@@ -214,3 +352,45 @@ init -1 python:
         renpy.image("bg_diffusion_" + _kami_expression,
                     kami_diffusion_display(_kami_expression))
     renpy.image("bg_diffusion_desespoir", kami_diffusion_display("gene"))
+    # Ces images transparentes donnent une grammaire à "kami pose"; seul
+    # bg_diffusion (plein écran ou dans le procès) dessine effectivement Kami.
+    for _kami_dialogue_pose in KAMI_DIALOGUE_POSES:
+        renpy.image("kami " + _kami_dialogue_pose, Null())
+    config.statement_callbacks.append(_kami_dialogue_statement)
+    config.all_character_callbacks.append(_kami_dialogue_other_speaker)
+
+    # Ren'Py 8.3.x sait charger un ancien id de traduction commençant par
+    # un chiffre, mais sa grammaire l'interdit après « say … id ». Le
+    # préfixe source est un simple échappement : restituer les clés natives
+    # avant le jeu et rebrancher les anciennes traductions sans toucher tl/.
+    def _kami_restore_numeric_ids():
+        from copy import copy
+        tr = renpy.game.script.translator
+        prefix = "_kd_kami_id_"
+        for legal, node in tuple(tr.default_translates.items()):
+            if not legal.startswith(prefix):
+                continue
+            legacy = legal[len(prefix):]
+            if not _kami_markup_re.fullmatch(r'[0-9][0-9a-f]{7}(?:_\d+)?', legacy):
+                continue
+            if legacy not in tr.default_translates:
+                node.identifier = legacy
+                del tr.default_translates[legal]
+                tr.default_translates[legacy] = node
+                continue
+            # Si une future réplique identique réutilise automatiquement
+            # cette clé, ne pas la déloger. La copie de la traduction est
+            # reliée à la réplique explicite indépendamment de la première.
+            for lang in tr.languages:
+                localized = tr.language_translates.get((legacy, lang))
+                if isinstance(localized, renpy.ast.TranslateSay):
+                    alias = copy(localized)
+                    alias.identifier = legal
+                    alias.chain(node.after)
+                    tr.language_translates[legal, lang] = alias
+            if legacy in renpy.game.persistent._seen_translates:
+                renpy.game.persistent._seen_translates.add(legal)
+        tr.chain_translates()
+
+init 50 python:
+    _kami_restore_numeric_ids()

@@ -425,8 +425,7 @@ label _29_0_1_1_0_0_ANNONCE:
 
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Mes chers représentants ! J'espère que vous avez passé une excellente journée."
+    kami champagne "Mes chers représentants ! J'espère que vous avez passé une excellente journée." id _kd_kami_id_19cfdc28 (diffusion="plein_ecran")
 
     "Iris se redresse immédiatement. Je fixe le petit haut-parleur près de la porte."
 
@@ -439,8 +438,7 @@ label _29_0_1_1_0_0_ANNONCE:
     "Le haut-parleur reste silencieux pendant quelques secondes. J'attends presque une réponse, malgré tout ce qui s'est passé ces derniers jours."
 
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Sur ce, bonne nuit à tous ! Reposez-vous bien. Vous en aurez besoin pour demain !"
+    kami taquin "Sur ce, bonne nuit à tous ! Reposez-vous bien. Vous en aurez besoin pour demain !" id _kd_kami_id_8a16646c
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
     "Le haut-parleur s'éteint."

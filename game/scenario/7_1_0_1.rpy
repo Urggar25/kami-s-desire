@@ -83,13 +83,9 @@ label _7_1_0_1_KAMI_SAS:
 
     kami "Bonjour, Noam. Moi aussi, je suis ravie de te voir."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami taquin "Je comptais justement vous féliciter pour votre remarquable découverte. Une chaussure humaine au milieu des conserves, ça réveille mieux qu'un café." id _kd_kami_id_45d7e21d (diffusion="plein_ecran")
 
-    kami "Je comptais justement vous féliciter pour votre remarquable découverte. Une chaussure humaine au milieu des conserves, ça réveille mieux qu'un café."
-
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Écartez-vous de l'intruse."
+    kami colere "Écartez-vous de l'intruse." id a554f7bc
 
     scene sas1 at adaptive_fullscreen with dissolve
 
@@ -113,13 +109,9 @@ label _7_1_0_1_KAMI_SAS:
 
     $ hideGroup()
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Elle a franchi une frontière clandestinement, s'est introduite dans mon Conclave et s'est dissimulée dans ma livraison." id _kd_kami_id_4f9c7686 (diffusion="plein_ecran")
 
-    kami "Elle a franchi une frontière clandestinement, s'est introduite dans mon Conclave et s'est dissimulée dans ma livraison."
-
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Je vais simplement corriger cette petite erreur logistique."
+    kami fier "Je vais simplement corriger cette petite erreur logistique." id f002f64c
 
     scene sas1 at adaptive_fullscreen with dissolve
 
@@ -156,13 +148,9 @@ label _7_1_0_1_KAMI_SAS:
 
     $ hideGroup()
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami einstein "Elle n'est pas entrée. Elle a été importée. Sans déclaration, sans autorisation et sans la moindre étiquette." id _kd_kami_id_92eb39ad (diffusion="plein_ecran")
 
-    kami "Elle n'est pas entrée. Elle a été importée. Sans déclaration, sans autorisation et sans la moindre étiquette."
-
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Vous ne transformerez pas une intrusion en vide juridique simplement parce que j'ai oublié d'écrire : ne voyagez pas avec les pommes de terre !"
+    kami colere "Vous ne transformerez pas une intrusion en vide juridique simplement parce que j'ai oublié d'écrire : ne voyagez pas avec les pommes de terre !" id _kd_kami_id_926a35a2
 
     scene sas1 at adaptive_fullscreen with dissolve
 
@@ -181,9 +169,7 @@ label _7_1_0_1_KAMI_SAS:
 
     $ hideGroup()
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Je ne peux pas ?"
+    kami taquin "Je ne peux pas ?" id e49c3bc7 (diffusion="plein_ecran")
 
     scene sas1 at adaptive_fullscreen with dissolve
 
@@ -214,25 +200,15 @@ label _7_1_0_1_KAMI_SAS:
 
     $ hideGroup()
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Je vous déteste quand vous devenez raisonnables en groupe." id _kd_kami_id_09438f2b (diffusion="plein_ecran")
 
-    kami "Je vous déteste quand vous devenez raisonnables en groupe."
+    kami professeur "Très bien. Puisque cette personne n'a techniquement enfreint aucune règle applicable à l'intérieur du Conclave, elle ne sera pas exécutée." id _kd_kami_id_545cf8f8
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami zen "Mais elle ne fait pas partie des douze représentants. Elle ne participera à aucun débat officiel, ne proposera aucun texte et ne prendra part à aucun vote." id d0683873
 
-    kami "Très bien. Puisque cette personne n'a techniquement enfreint aucune règle applicable à l'intérieur du Conclave, elle ne sera pas exécutée."
+    kami colere "Et je refuse catégoriquement qu'elle s'installe ici. Elle repartira au jour quatorze, lors de la prochaine livraison." id _kd_kami_id_4e7d71a2
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-
-    kami "Mais elle ne fait pas partie des douze représentants. Elle ne participera à aucun débat officiel, ne proposera aucun texte et ne prendra part à aucun vote."
-
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Et je refuse catégoriquement qu'elle s'installe ici. Elle repartira au jour quatorze, lors de la prochaine livraison."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Si elle tient absolument à voyager dans une caisse, je suis certaine que le trajet retour lui plaira."
+    kami taquin "Si elle tient absolument à voyager dans une caisse, je suis certaine que le trajet retour lui plaira." id f09ee674
 
     scene sas1 at adaptive_fullscreen with dissolve
 
@@ -247,13 +223,9 @@ label _7_1_0_1_KAMI_SAS:
 
     $ hideGroup()
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Quelle délicatesse dans la formulation." id _kd_kami_id_545d44af (diffusion="plein_ecran")
 
-    kami "Quelle délicatesse dans la formulation."
-
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-
-    kami "L'accès est autorisé. Sael et Elias ont été prévenus. Transportez-la sans la faire tomber, ce serait une conclusion terriblement médiocre."
+    kami zen "L'accès est autorisé. Sael et Elias ont été prévenus. Transportez-la sans la faire tomber, ce serait une conclusion terriblement médiocre." id d938b8d7
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
@@ -477,29 +449,17 @@ label _7_1_0_1_ANNONCE_INVITEE:
 
     kami "Maintenant que tout le monde connaît la nouvelle, permettez-moi de vous présenter officiellement votre invitée indésirable !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami professeur "Une jeune femme sans badge, sans invitation et, pour l'instant, sans la courtoisie élémentaire de nous donner son nom." id _kd_kami_id_72808963 (diffusion="plein_ecran")
 
-    kami "Une jeune femme sans badge, sans invitation et, pour l'instant, sans la courtoisie élémentaire de nous donner son nom."
+    kami zen "Elle restera à l'infirmerie jusqu'à ce que son état permette de la déplacer. Elle quittera ensuite le Conclave lors de la livraison du jour quatorze." id _kd_kami_id_0477b24e
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami colere "Je vous rappelle qu'elle n'est pas une représentante. Elle n'a aucune voix, aucun siège et aucun droit d'interrompre vos débats avec ses opinions de passagère clandestine." id _kd_kami_id_0d08181d
 
-    kami "Elle restera à l'infirmerie jusqu'à ce que son état permette de la déplacer. Elle quittera ensuite le Conclave lors de la livraison du jour quatorze."
+    kami taquin "En revanche, elle possède une bouche. Une bouche supplémentaire, précisément." id af48f6bc
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami champagne "Les portions du Conclave ont été calculées pour douze personnes. Vous êtes désormais treize à consommer l'air, l'eau et surtout la nourriture que j'avais si généreusement prévue." id _kd_kami_id_5ec18cdd
 
-    kami "Je vous rappelle qu'elle n'est pas une représentante. Elle n'a aucune voix, aucun siège et aucun droit d'interrompre vos débats avec ses opinions de passagère clandestine."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "En revanche, elle possède une bouche. Une bouche supplémentaire, précisément."
-
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-
-    kami "Les portions du Conclave ont été calculées pour douze personnes. Vous êtes désormais treize à consommer l'air, l'eau et surtout la nourriture que j'avais si généreusement prévue."
-
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Je vous laisse donc décider qui mangera un peu moins. Voilà une charmante occasion de transformer votre compassion en quantité mesurable !"
+    kami fier "Je vous laisse donc décider qui mangera un peu moins. Voilà une charmante occasion de transformer votre compassion en quantité mesurable !" id e505f46e
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
 
@@ -522,9 +482,7 @@ label _7_1_0_1_ANNONCE_INVITEE:
 
     $ hideGroup()
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Quelle excellente suggestion ! Elle arrivera avec la prochaine livraison. Celle qui la ramènera."
+    kami taquin "Quelle excellente suggestion ! Elle arrivera avec la prochaine livraison. Celle qui la ramènera." id c15128cd (diffusion="plein_ecran")
 
     scene bg_cafeteria at adaptive_fullscreen with dissolve
 
@@ -549,13 +507,9 @@ label _7_1_0_1_ANNONCE_INVITEE:
 
     $ hideGroup()
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Oui, Nyra. J'avais compris la conséquence de ma propre décision. Merci." id _kd_kami_id_617470d0 (diffusion="plein_ecran")
 
-    kami "Oui, Nyra. J'avais compris la conséquence de ma propre décision. Merci."
-
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-
-    kami "Occupez-vous d'elle. J'aimerais au moins savoir qui a eu l'audace de s'expédier jusqu'ici avant de la renvoyer."
+    kami zen "Occupez-vous d'elle. J'aimerais au moins savoir qui a eu l'audace de s'expédier jusqu'ici avant de la renvoyer." id _kd_kami_id_4a623556
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
@@ -765,42 +719,25 @@ label _7_1_0_1_ANNONCE_VOTE:
 
     $ hideGroup()
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
+    kami zen "Mes chers représentants, les distractions de ce matin ont légèrement perturbé notre programme." id f9e49fd0 (diffusion="plein_ecran_hud")
 
-    kami "Mes chers représentants, les distractions de ce matin ont légèrement perturbé notre programme."
+    kami taquin "Entre la passagère congelée, les menaces de perforation de coque et votre soudaine passion pour les subtilités juridiques, je n'ai même pas pu annoncer votre prochain vote." id bd61b3fd
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Entre la passagère congelée, les menaces de perforation de coque et votre soudaine passion pour les subtilités juridiques, je n'ai même pas pu annoncer votre prochain vote."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Nous allons donc parler du Commandement IV, celui qui interdit les rassemblements et les organisations non autorisées."
+    kami professeur "Nous allons donc parler du Commandement IV, celui qui interdit les rassemblements et les organisations non autorisées." id _kd_kami_id_47f7336d
 
     pause 0.4
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "La proposition soumise au vote sera la suivante : autoriser les regroupements de plus de vingt personnes, sous réserve d'une demande d'autorisation préalable."
+    kami fier "La proposition soumise au vote sera la suivante : autoriser les regroupements de plus de vingt personnes, sous réserve d'une demande d'autorisation préalable." id _kd_kami_id_4e4b2594
     $ unlock_dossier_chapter(3)
     $ unlock_dossier_arg("p3_declaration")
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami einstein "Le lieu, la date, l'objet du rassemblement et l'identité des organisateurs devront être communiqués à Archive avant toute réunion." id eac2c6bd (diffusion="plein_ecran")
 
-    kami "Le lieu, la date, l'objet du rassemblement et l'identité des organisateurs devront être communiqués à Archive avant toute réunion."
+    kami taquin "Une liberté sous formulaire. C'est presque poétique." id c42b3ea5
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami zen "Le vote aura lieu à la fin du jour neuf. Vous disposez donc de deux jours pour déterminer si vingt et une personnes constituent une communauté ou déjà une menace." id _kd_kami_id_65176637
 
-    kami "Une liberté sous formulaire. C'est presque poétique."
-
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-
-    kami "Le vote aura lieu à la fin du jour neuf. Vous disposez donc de deux jours pour déterminer si vingt et une personnes constituent une communauté ou déjà une menace."
-
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Et puisque vous avez réclamé l'application exacte des règles ce matin, j'attends de vous une rigueur exemplaire. Aucun argument improvisé, aucune interruption et, idéalement, aucun coup au visage."
+    kami colere "Et puisque vous avez réclamé l'application exacte des règles ce matin, j'attends de vous une rigueur exemplaire. Aucun argument improvisé, aucune interruption et, idéalement, aucun coup au visage." id _kd_kami_id_05a3e288
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8

@@ -160,8 +160,7 @@ label bonus_succes069:
     scene black with dissolve
     centered "{size=38}BONUS — LES AUTRES VIES{/size}"
     $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Quatorze fins. Tu as vraiment pris le temps de retourner voir ce qui se passait lorsque tu changeais une décision."
+    kami taquin "Quatorze fins. Tu as vraiment pris le temps de retourner voir ce qui se passait lorsque tu changeais une décision." id bonus_succes069_a0e6dbbe (diffusion="plein_ecran")
     kami "J'imagine que tu as une version de cette histoire que tu préfères. Peut-être celle où tu as obtenu ce que tu voulais, peut-être celle qui t'a donné le plus de mal."
     kami "Ce qui m'amuse, c'est que tu as probablement commencé certaines parties en sachant très bien ce que tu allais provoquer. Tu voulais voir jusqu'où les conséquences iraient."
     kami "Et parfois, tu as dû te rendre compte que tu avais mal compris la question."

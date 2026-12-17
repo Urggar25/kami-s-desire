@@ -58,13 +58,11 @@ label _16_0_1_1_0_REVEIL_CHAMBRE:
     stop sound fadeout .15
     play sound "audio/sfx_announce.mp3"
     show screen kami_broadcast_ui
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Bonjour, mes chers représentants ! Bienvenue dans votre seizième journée au Conclave !"
+    kami zen "Bonjour, mes chers représentants ! Bienvenue dans votre seizième journée au Conclave !" id _kd_kami_id_8b866984 (diffusion="plein_ecran")
     $ bc_show("noam", "peur", reaction="shock")
     noam peur "Seizième ?!"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "Pas de vote aujourd'hui ! Vous avez donc tout le loisir de profiter des merveilleux équipements mis à votre disposition."
+    kami taquin "Pas de vote aujourd'hui ! Vous avez donc tout le loisir de profiter des merveilleux équipements mis à votre disposition." id _kd_kami_id_1dd5796c (diffusion="fondu_12")
     kami "Et, si possible, de faire un peu moins de bruit dans les couloirs qu'hier. Bonne journée !"
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with dissolve

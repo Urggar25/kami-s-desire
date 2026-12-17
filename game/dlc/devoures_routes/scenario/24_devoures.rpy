@@ -157,9 +157,7 @@ label devoures_j24:
     $ vote_phase3_tally_done = False
     $ renpy.call_screen("vote_phase3_tally_screen")
     $ vote_phase3_amendment_override = None
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Vous avez beaucoup parlé de nourriture, aujourd'hui. Je suis ravie de constater que ce sujet vous intéresse toujours autant."
+    kami taquin "Vous avez beaucoup parlé de nourriture, aujourd'hui. Je suis ravie de constater que ce sujet vous intéresse toujours autant." id devoures_j24_a5e237f2 (diffusion="plein_ecran_hud")
     kami "La proposition n'est pas adoptée. Ce résultat ne modifie pas le calendrier de livraison qui vous a été communiqué."
     kami "Je vous rappelle que le Conclave possède un régime d'exception. Vos belles dispositions universelles ne changent rien à ce régime. Vous le saviez, n'est-ce pas ?"
     pause .45

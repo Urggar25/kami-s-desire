@@ -51,3 +51,4 @@ Référence : grammaire « procès » inspirée de Danganronpa / The Hundred Lin
 - Les affirmations sont marquées `_()` et leurs failles entourées de `[[ ]]` (à conserver telles quelles dans les traductions). Prévoir 4 à 6 affirmations, une faille par affirmation, une seule paire faille/fragment gagnante (ou plusieurs si le scénario les gère), et 4 à 6 fragments.
 - L'habillage reste celui de Kami's Desires (HUD cyan, failles ambre, Kami magenta) : ne pas reprendre d'éléments graphiques propres à Danganronpa (barillet, balles, palette rose/orange).
 - Le cut-in de victoire (`play_noam_interupt` ou `cutin`) est joué par le label appelant, après `refutation_run`.
+- Les confrontations enchaînées en face-à-face (répliques successives, réponses chronométrées) passent par le mini-jeu **VERSUS** (`game/minijeu/versus.rpy`) : `versus_register(...)` puis `call versus_run("id") from _call_...`. Le projectile reste un éclat néon cyan/magenta, pas une balle.

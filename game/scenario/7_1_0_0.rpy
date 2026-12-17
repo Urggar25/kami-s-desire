@@ -809,15 +809,11 @@ label _7_1_0_TRANSFERT_TIMEOUT:
     play music audio.music_kami fadein 0.5 fadeout 0.7 volume 1.0 if_changed
 
     kami "Oh."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Vous aviez une minute. Une minute entière."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Les caméras sont revenues avant vous. Elles ont donc eu le temps d'admirer votre livraison très personnelle."
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Une clandestine, quatre complices et un itinéraire improvisé. Vous rendez les infractions si laborieuses."
+    kami taquin "Vous aviez une minute. Une minute entière." id _kd_kami_id_8e87fcc4 (diffusion="plein_ecran")
+    kami professeur "Les caméras sont revenues avant vous. Elles ont donc eu le temps d'admirer votre livraison très personnelle." id _kd_kami_id_208c0e58
+    kami colere "Une clandestine, quatre complices et un itinéraire improvisé. Vous rendez les infractions si laborieuses." id _kd_kami_id_368c59dd
     kami "Le Commandement VI ne laisse malheureusement aucune place à votre retard."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "La prochaine fois, courez plus vite. Enfin... il n'y aura pas de prochaine fois."
+    kami taquin "La prochaine fois, courez plus vite. Enfin... il n'y aura pas de prochaine fois." id _kd_kami_id_13edc0f5
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
@@ -1028,64 +1024,42 @@ label _7_1_0_KAEL_PRIS:
 
     kami "Mes chers représentants ! J'aimerais attirer votre attention sur un concept révolutionnaire : l'éducation !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Lorsque vous êtes invités quelque part, vous ne fouillez pas dans les tiroirs. Vous ne démontez pas les serrures."
+    kami professeur "Lorsque vous êtes invités quelque part, vous ne fouillez pas dans les tiroirs. Vous ne démontez pas les serrures." id _kd_kami_id_5b5cc18b (diffusion="plein_ecran")
     kami "Et surtout, vous n'essayez pas d'explorer les serveurs de votre hôte pendant qu'ils redémarrent !"
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Kael ! Tu veux expliquer aux autres pourquoi je viens de te trouver dans un relais administratif qui ne te concernait absolument pas ?"
+    kami colere "Kael ! Tu veux expliquer aux autres pourquoi je viens de te trouver dans un relais administratif qui ne te concernait absolument pas ?" id _kd_kami_id_58d9c2a2
     
     kael "Je cherchais des informations sur ma sœur."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Oh ! Une réponse directe ! Presque touchante !"
+    kami taquin "Oh ! Une réponse directe ! Presque touchante !" id _kd_kami_id_26de5ba7
 
     kael "Elle s'appelle Léa. Je voulais seulement savoir si elle allait bien."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "Seulement ? Tu as ouvert six registres, tenté trois requêtes extérieures et parcouru une partie de mon architecture réseau."
+    kami einstein "Seulement ? Tu as ouvert six registres, tenté trois requêtes extérieures et parcouru une partie de mon architecture réseau." id a5021eeb
 
     kael "Aucune règle du Conclave ne l'interdit."
 
     pause 0.5
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Je le sais ! C'est précisément ce qui rend cette conversation insupportable !" id _kd_kami_id_30b1a8b0
 
-    kami "Je le sais ! C'est précisément ce qui rend cette conversation insupportable !"
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Techniquement, Kael n'a enfreint aucune règle. Il n'a détruit aucune donnée et n'a franchi aucun accès explicitement interdit."
+    kami professeur "Techniquement, Kael n'a enfreint aucune règle. Il n'a détruit aucune donnée et n'a franchi aucun accès explicitement interdit." id ba6f90e1
     kami "Il ne sera donc pas puni."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Mais est-ce trop demander que vous vous comportiez comme des invités correctement élevés ?!"
+    kami colere "Mais est-ce trop demander que vous vous comportiez comme des invités correctement élevés ?!" id _kd_kami_id_0fdba595
     kami "On ne touche pas aux serveurs. On ne branche pas ses câbles partout. On ne profite pas d'une panne pour fouiller chez les autres !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Vos familles seraient-elles fières de votre manque absolu de savoir-vivre ?"
+    kami taquin "Vos familles seraient-elles fières de votre manque absolu de savoir-vivre ?" id b80f52df
 
     kael "Tu as des informations sur Léa ?"
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Ce n'est pas le sujet !"
+    kami colere "Ce n'est pas le sujet !" id _kd_kami_id_326fcb9f
 
     pause 0.4
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami zen "Pour les autres : considérez ceci comme un rappel collectif. Le fait qu'une action ne soit pas interdite ne la rend pas polie." id _kd_kami_id_000845cc
 
-    kami "Pour les autres : considérez ceci comme un rappel collectif. Le fait qu'une action ne soit pas interdite ne la rend pas polie."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Et maintenant, retournez à vos activités. Je dois réparer ce que votre curiosité adolescente a dérangé."
+    kami taquin "Et maintenant, retournez à vos activités. Je dois réparer ce que votre curiosité adolescente a dérangé." id ac737f95
 
     hide screen kami_broadcast_ui
     stop music fadeout 1.0
@@ -1154,36 +1128,24 @@ label _7_1_0_SOIR:
 
     kami "Bonsoir, mes chers représentants !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Entre la livraison, cette adorable panne générale et les explorations éducatives de Kael, ma matinée a été légèrement chargée."
+    kami taquin "Entre la livraison, cette adorable panne générale et les explorations éducatives de Kael, ma matinée a été légèrement chargée." id _kd_kami_id_3b140dcd (diffusion="plein_ecran")
     kami "J'en ai presque oublié de vous annoncer le thème de votre prochain vote. Presque !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Votre prochaine décision concernera le Commandement IV relatif aux rassemblements et à l'organisation."
+    kami professeur "Votre prochaine décision concernera le Commandement IV relatif aux rassemblements et à l'organisation." id be24f09a
 
     pause 0.4
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    kami fier "La proposition est la suivante : autoriser les regroupements de plus de vingt personnes, sous réserve d'une demande d'autorisation préalable." id aa0092c5
 
-    kami "La proposition est la suivante : autoriser les regroupements de plus de vingt personnes, sous réserve d'une demande d'autorisation préalable."
-
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "Autrement dit : plus de vingt personnes pourront se réunir, à condition d'annoncer à l'avance qui, où, quand et pourquoi."
+    kami einstein "Autrement dit : plus de vingt personnes pourront se réunir, à condition d'annoncer à l'avance qui, où, quand et pourquoi." id f110a99c
     $ unlock_dossier_chapter(3)
     $ unlock_dossier_arg("p3_declaration")
     kami "Une liberté parfaitement encadrée ! Le compromis préféré de ceux qui veulent ouvrir une porte tout en gardant la clé."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Le vote aura lieu à la fin du jour 9."
+    kami taquin "Le vote aura lieu à la fin du jour 9." id _kd_kami_id_9fb8b80c (diffusion="plein_ecran")
     kami "Vous avez donc deux jours pour décider si les habitants peuvent se retrouver en groupe sans devenir de dangereux conspirateurs."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Et cette fois, essayez d'offrir un débat un peu plus long que le précédent. Je refuse de préparer autant de caméras pour rien !"
+    kami colere "Et cette fois, essayez d'offrir un débat un peu plus long que le précédent. Je refuse de préparer autant de caméras pour rien !" id _kd_kami_id_40af24de
 
     hide screen kami_broadcast_ui
     stop music fadeout 1.0

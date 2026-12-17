@@ -44,29 +44,19 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
     play sound "audio/sfx_announce.mp3"
     show screen kami_broadcast_ui
     pause .4
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami zen "Bonjour, mes chers représentants ! J’espère que vous avez tous passé une nuit suffisamment reposante pour prendre une décision capable de bouleverser quelques millions de vies." id d336d39d (diffusion="plein_ecran")
 
-    kami "Bonjour, mes chers représentants ! J’espère que vous avez tous passé une nuit suffisamment reposante pour prendre une décision capable de bouleverser quelques millions de vies."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Le vote du jour aura lieu à 14h précises et concernera l’ouverture totale des archives d’[codex_dialogue_link('archive', 'ARCHIVE')] aux citoyens des districts."
+    kami taquin "Le vote du jour aura lieu à 14h précises et concernera l’ouverture totale des archives d’[codex_dialogue_link('archive', 'ARCHIVE')] aux citoyens des districts." id _kd_kami_id_207fac34 (diffusion="fondu_12")
     kami "Oui, oui, je sais ce que vous pensez : enfin un peu de transparence dans ce monde merveilleux !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Petit rappel pour ceux qui auraient miraculeusement oublié le Commandement V : toute information diffusée doit actuellement être validée par [codex_dialogue_link('archive', 'ARCHIVE')]."
+    kami professeur "Petit rappel pour ceux qui auraient miraculeusement oublié le Commandement V : toute information diffusée doit actuellement être validée par [codex_dialogue_link('archive', 'ARCHIVE')]." id _kd_kami_id_25e88940 (diffusion="fondu_12")
     $ unlock_dossier_arg("p5_validation")
     kami "Si l’amendement passe, une immense partie des archives historiques, judiciaires et administratives deviendra accessible au public. Si vous échouez, le verrouillage actuel restera en place."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Évidemment, certaines personnes découvriront peut-être des choses qu’elles auraient préféré ne jamais savoir. Des mensonges, des décisions honteuses, quelques petits secrets de famille..."
+    kami taquin "Évidemment, certaines personnes découvriront peut-être des choses qu’elles auraient préféré ne jamais savoir. Des mensonges, des décisions honteuses, quelques petits secrets de famille..." id _kd_kami_id_5f37c369 (diffusion="fondu_12")
     kami "Mais après tout, vous vouliez donner davantage de liberté aux gens, non ? Ce serait dommage de commencer à avoir peur de la vérité maintenant."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Au fait, certains de nos représentants ont décidé de redécorer mes caméras. Noam ? Tu m'entends ?"
+    kami amour "Au fait, certains de nos représentants ont décidé de redécorer mes caméras. Noam ? Tu m'entends ?" id _kd_kami_id_8956d142 (diffusion="fondu_12")
     $ bc_show("noam", "agace")
     noam agace "Malheureusement."
     $ bc_hide()
@@ -79,8 +69,7 @@ label _15_0_1_1_0_REVEIL_CHAMBRE:
     $ bc_show("noam", "agace")
     noam agace "On verra."
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "Je prends ça pour un peut-être ! Bonne matinée à tous les autres, aussi."
+    kami taquin "Je prends ça pour un peut-être ! Bonne matinée à tous les autres, aussi." id _kd_kami_id_836e3424 (diffusion="fondu_12")
 
     hide screen kami_broadcast_ui
     $ release_cam(t=0.0)

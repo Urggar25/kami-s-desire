@@ -103,8 +103,7 @@ label devoures_j21:
     stop music fadeout .4
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Bonjour ! J'ai reçu votre demande. Le lot vous a été livré à vingt-deux heures quatorze, hier soir."
+    kami taquin "Bonjour ! J'ai reçu votre demande. Le lot vous a été livré à vingt-deux heures quatorze, hier soir." id devoures_j21_416cde4a (diffusion="plein_ecran")
     $ bc_show("nyra", "raison")
     nyra raison "Il a été livré au sas. Ça ne veut pas dire qu'on l'a reçu. Je suis devant le frigo, il n'y a rien dedans. Si tu as laissé un colis ailleurs, c'est le moment de me le dire."
     $ bc_hide()

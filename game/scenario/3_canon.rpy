@@ -367,22 +367,17 @@ label _3_CANON:
 
     # ── Diffusion du matin : Kami joueuse mais tranchante ──
     stop music fadeout 1.0
-    scene bg_diffusion_taquin at adaptive_fullscreen with fade
-    show screen kami_broadcast_ui
     # Pas de relance musicale : continuité ou silence.
 
-    kami "Booooonjour, mes douze petites consciences ! Vous avez une mine à faire pâlir mes caméras."
+    kami taquin "Booooonjour, mes douze petites consciences ! Vous avez une mine à faire pâlir mes caméras." id day3_collect_vote_argument_76a80428 (diffusion="noir_hud")
     kami "Pas dormi ? Tant mieux ! Une décision historique mérite quelques cernes. C'est plus photogénique."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "AUJOURD'HUI... C'EST LE JOUR DU VOOOOOTE ! Oui ! Le premier ! J'ai préparé des effets sonores et tout !"
+    kami professeur "AUJOURD'HUI... C'EST LE JOUR DU VOOOOOTE ! Oui ! Le premier ! J'ai préparé des effets sonores et tout !" id day3_collect_vote_argument_49b120a9
     kami "L'un de vous a griffonné une idée sur une feuille. Dans quelques heures, on saura si elle mérite de devenir une règle... ou du papier recyclé."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Un seul « non » et pouf ! Plus d'amendement. Je sais, je me répète. Mais c'est tellement délicieux que je ne m'en lasse pas."
+    kami zen "Un seul « non » et pouf ! Plus d'amendement. Je sais, je me répète. Mais c'est tellement délicieux que je ne m'en lasse pas." id day3_collect_vote_argument_4af958fe
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Soyez gentils les uns avec les autres, surtout ! De petits sourires, des encouragements, aucune menace... ou presque."
+    kami amour "Soyez gentils les uns avec les autres, surtout ! De petits sourires, des encouragements, aucune menace... ou presque." id day3_collect_vote_argument_f4c677b9
     kami "Conclave, quatorze heures. Douze sièges, douze têtes. J'aimerais beaucoup qu'il y ait autant de têtes en repartant."
 
     pause 0.3
@@ -1149,12 +1144,10 @@ label _3_TRANSITION_CONCLAVE:
     kami "Douze représentants ! Douze sièges ! Pas un seul absent ! Vous voyez que vous êtes capables de vous entendre sur quelque chose : être à l'heure !"
     kami "J'aurais été tellement triste de devoir montrer une chaise vide au public. Quelle catastrophe pour la réalisation !"
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Ooooh ! Je vois que certains ont eu droit à un câlin avant de venir ! Ça me donne presque envie d'avoir des bras."
+    kami amour "Ooooh ! Je vois que certains ont eu droit à un câlin avant de venir ! Ça me donne presque envie d'avoir des bras." id day3_collect_vote_argument_0430e47a (diffusion="plein_ecran")
     kami "Cadreur imaginaire, gros plan sur ces petites âmes fragiles ! Oui, je fais aussi la réalisation. Je suis polyvalente."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Installez-vous. Dans quelques instants, vous allez découvrir combien vous tenez vraiment les uns aux autres."
+    kami zen "Installez-vous. Dans quelques instants, vous allez découvrir combien vous tenez vraiment les uns aux autres." id day3_collect_vote_argument_fd49c172
 
     hide screen kami_broadcast_ui
 
@@ -1186,24 +1179,20 @@ label _3_DEBAT1_PHASE1:
 
     show screen kami_broadcast_ui
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Avant de vous chamailler, une formalité : peut-être faudrait-il savoir ce que vous allez voter."
+    kami professeur "Avant de vous chamailler, une formalité : peut-être faudrait-il savoir ce que vous allez voter." id day3_collect_vote_argument_d1ace8eb (diffusion="plein_ecran")
     kami "Soyons rigoureux ! Voici le texte officiel. Le vrai, le beau, celui qui aura des conséquences."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Enfin, « officiel »... [codex_dialogue_link('archive', 'ARCHIVE')] l'a harmonisé avec les Commandements. Vous connaissez le principe : on prend votre idée et on lui met une cravate."
+    kami taquin "Enfin, « officiel »... [codex_dialogue_link('archive', 'ARCHIVE')] l'a harmonisé avec les Commandements. Vous connaissez le principe : on prend votre idée et on lui met une cravate." id day3_collect_vote_argument_1b10113e
     kami "Votre petite phrase tenait sur un coin de nappe. La loi, elle, doit tenir debout devant le monde entier. Ça demande quelques mots de plus."
 
     $ bc_show("nyra", "stress", px=-70, py=-50, pz=0.85)
     nyra "Attends, Kami. Tu as seulement corrigé la rédaction ou tu as ajouté des dispositions ?"
     $ bc_hide()
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Oh, j'ai rendu votre idée applicable. C'est une toute petite différence. Enfin... tout dépend de ce que vous appelez petit."
+    kami colere "Oh, j'ai rendu votre idée applicable. C'est une toute petite différence. Enfin... tout dépend de ce que vous appelez petit." id day3_collect_vote_argument_fb6fc039
     kami "Tout est là ! Des articles, des conséquences, de merveilleux petits mots dont vous découvrirez l'importance quand ce sera trop tard."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "À vous de reconstituer le texte ! Oui, vous allez devoir LIRE. Je sais, quelle cruauté."
+    kami zen "À vous de reconstituer le texte ! Oui, vous allez devoir LIRE. Je sais, quelle cruauté." id day3_collect_vote_argument_a7a9c7e5
     kami "Et regardez bien les fins de phrase. Les catastrophes se cachent souvent dans un « en conséquence »."
 
     hide screen kami_broadcast_ui
@@ -1360,16 +1349,13 @@ label _3_DEBAT1_PHASE2:
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     show screen kami_broadcast_ui
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Oh là là ! Mon audimat s'endort ! Vous avez réussi à transformer une crise mondiale en réunion de copropriété !"
+    kami colere "Oh là là ! Mon audimat s'endort ! Vous avez réussi à transformer une crise mondiale en réunion de copropriété !" id day3_collect_vote_argument_6333c4bf (diffusion="plein_ecran")
     kami "Bon, on va faire autrement. Vous allez vous écouter deux minutes, même si ça vous fait mal."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Noam ! Quand quelqu'un dit une bêtise, retrouve ce qui cloche et oppose-lui le bon argument. Et pas juste parce que sa tête ne te revient pas !"
+    kami professeur "Noam ! Quand quelqu'un dit une bêtise, retrouve ce qui cloche et oppose-lui le bon argument. Et pas juste parce que sa tête ne te revient pas !" id day3_collect_vote_argument_07a2016e
     kami "Vous appelez ça la délibération. Moi, j'appelle ça une excellente émission."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "À vos arguments ! Et essayez de ne pas vous tuer avant le vote, ça compliquerait le dépouillement."
+    kami taquin "À vos arguments ! Et essayez de ne pas vous tuer avant le vote, ça compliquerait le dépouillement." id day3_collect_vote_argument_ad7a46f9
 
 label day3_before_objection_protocol_minigame:
     hide screen kami_broadcast_ui
@@ -1417,8 +1403,7 @@ label day3_before_objection_protocol_minigame:
 
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with vpunch
-    kami "« Ils attendent. » Oh, Ryn. Quelle jolie transition."
+    kami taquin "« Ils attendent. » Oh, Ryn. Quelle jolie transition." id day3_before_objection_protocol_minigame_5101debe (diffusion="secousse")
     kami "Justement. J'ai pensé que vous débattiez un peu trop dans le vide."
     kami "Alors regardez. En direct. Ce n'est pas une rediffusion."
 
@@ -1432,8 +1417,7 @@ label day3_before_objection_protocol_minigame:
     hide screen kd_j3_limen_feed
 
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Vos districts vous écoutent depuis ce matin. Ils savent qu'aujourd'hui, vous touchez aux rations."
+    kami professeur "Vos districts vous écoutent depuis ce matin. Ils savent qu'aujourd'hui, vous touchez aux rations." id day3_before_objection_protocol_minigame_e804d823 (diffusion="plein_ecran")
     kami "Alors certains ont commencé à faire des réserves. À se battre pour un carton. Par anticipation."
 
     $ bc_show("ryn", "inquiet", px=-70, py=-50, pz=0.85)
@@ -1448,8 +1432,7 @@ label day3_before_objection_protocol_minigame:
     hide screen kd_j3_limen_feed
 
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Alors dépêchez-vous de décider. Ils comptent sur vous."
+    kami taquin "Alors dépêchez-vous de décider. Ils comptent sur vous." id day3_before_objection_protocol_minigame_dcf7dd29 (diffusion="plein_ecran")
     kami "Enfin… sur l'un de vous. Il en suffit d'un pour tout faire capoter, souvenez-vous."
 
     hide screen kami_broadcast_ui
@@ -1555,8 +1538,7 @@ label _3_DEBAT1_PHASE3:
     $ kd_direct.end()
     # Cadrage de Kami : moins clownesque, plus prédatrice.
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with vpunch
-    kami "ENFIN ! Vous avez commencé à vous battre avec des arguments plutôt qu'avec des meubles. Je suis fière de vous !"
+    kami taquin "ENFIN ! Vous avez commencé à vous battre avec des arguments plutôt qu'avec des meubles. Je suis fière de vous !" id day3_before_objection_protocol_minigame_f8d30839 (diffusion="secousse")
     kami "Je vous rappelle que ce petit monstre est né de VOTRE imagination. Moi, je n'ai fait que lui donner des dents."
     kami "Continuez ! La peur vous rend tellement éloquents. Et puis je trouve que la rougeur vous va très bien."
 
@@ -1592,8 +1574,7 @@ label _3_DEBAT1_PHASE3:
     $ kd_direct.end()
 
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Oh ! Une question pratique ! Mes petits représentants découvrent l'économie ! Je suis si émue."
+    kami taquin "Oh ! Une question pratique ! Mes petits représentants découvrent l'économie ! Je suis si émue." id day3_before_objection_protocol_minigame_65859d79 (diffusion="plein_ecran")
 
     scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
     show screen kd_j3_contracts(1)
@@ -1601,8 +1582,7 @@ label _3_DEBAT1_PHASE3:
     show screen kd_j3_contracts(2)
     kami "Vous produisez, récoltez, transportez, réparez. Je vous paie. Vous achetez. Facile, non ?"
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Vous serez libres de travailler. Ou de ne pas travailler. Attention : la liberté de ne rien gagner est incluse dans l'offre."
+    kami zen "Vous serez libres de travailler. Ou de ne pas travailler. Attention : la liberté de ne rien gagner est incluse dans l'offre." id day3_before_objection_protocol_minigame_d23a8ad8 (diffusion="plein_ecran")
     stop music fadeout .3
     play sound "audio/sfx_audio_drop.wav" volume .22
     show screen kd_j3_contracts(3)
@@ -1650,11 +1630,7 @@ label _3_DEBAT1_PHASE3:
     $ kd_direct.end()
     if not kd_trial_live():
         show screen kami_broadcast_ui
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Contrats disponibles dès l'entrée en vigueur ! Pour l'approvisionnement, vous découvrirez les joies de l'organisation humaine. Après tout, vous vouliez reprendre les choses en main !"
+    kami taquin "Contrats disponibles dès l'entrée en vigueur ! Pour l'approvisionnement, vous découvrirez les joies de l'organisation humaine. Après tout, vous vouliez reprendre les choses en main !" id day3_before_objection_protocol_minigame_f1dca3da (diffusion="conclave")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ trial_session_resume(KDTS_RING[:12])
@@ -1683,15 +1659,12 @@ label _3_DEBAT1_PHASE3:
     # ── Mini-jeu « Entretiens individuels » : un représentant à la fois ──
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_colere at adaptive_fullscreen with vpunch
-    kami "Pause ! Pause, pause, PAUSE ! Vous parlez tous en même temps. Mes micros saturent, et mes spectateurs aussi."
+    kami colere "Pause ! Pause, pause, PAUSE ! Vous parlez tous en même temps. Mes micros saturent, et mes spectateurs aussi." id day3_before_objection_protocol_minigame_0da7c35b (diffusion="secousse")
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Je vous accorde une suspension de séance. Allez chuchoter, supplier, marchander. Un pupitre à la fois."
+    kami professeur "Je vous accorde une suspension de séance. Allez chuchoter, supplier, marchander. Un pupitre à la fois." id day3_before_objection_protocol_minigame_89739d67
     kami "Petite règle, parce que j'adore les règles : une seule conversation par personne. On ne harcèle pas les indécis. Enfin... pas deux fois."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Noam, mon chéri, toi qui adores parler aux gens... C'est ton moment. Ne me déçois pas."
+    kami amour "Noam, mon chéri, toi qui adores parler aux gens... C'est ton moment. Ne me déçois pas." id day3_before_objection_protocol_minigame_5e25e1ca
 
     hide screen kami_broadcast_ui
     play sound "audio/trailer/trl_impact_deep.wav"
@@ -1702,11 +1675,9 @@ label _3_DEBAT1_PHASE3:
 
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_colere at adaptive_fullscreen with vpunch
-    kami "FIN DE LA RÉCRÉ ! Tout le monde à son pupitre !"
+    kami colere "FIN DE LA RÉCRÉ ! Tout le monde à son pupitre !" id day3_before_objection_protocol_minigame_69e9a848 (diffusion="secousse")
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Ceux qui ont changé d'avis, gardez-le pour vous. Ceux qui n'ont pas bougé... gardez-le aussi. J'adore les surprises."
+    kami taquin "Ceux qui ont changé d'avis, gardez-le pour vous. Ceux qui n'ont pas bougé... gardez-le aussi. J'adore les surprises." id day3_before_objection_protocol_minigame_6829afa2
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -1765,17 +1736,14 @@ label _3_DEBAT1_PHASE3:
 
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_colere at adaptive_fullscreen with vpunch
-    kami "STOOOOOP !"
+    kami colere "STOOOOOP !" id day3_before_objection_protocol_minigame_671e186f (diffusion="secousse")
     kami "Non, non, NON ! Ne gâchez pas le suspense en lui faisant prononcer son choix avant le bulletin !"
     kami "Une main qui tremble au moment de voter... c'est de l'or pour l'audience ! Ne me privez pas de ça."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Gardez votre courage, vos regrets et vos petites lâchetés pour le secret de l'urne. C'est beaucoup plus élégant."
+    kami taquin "Gardez votre courage, vos regrets et vos petites lâchetés pour le secret de l'urne. C'est beaucoup plus élégant." id day3_before_objection_protocol_minigame_5c7b6703
     kami "Une seule voix contre, et tout tombe. Je vous le répète une dernière fois, parce que je vous aime."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Alors... PLACE AU VOTE ! Pour, contre, abstention : il est temps de voir ce que vous valez quand plus personne ne vous entend."
+    kami amour "Alors... PLACE AU VOTE ! Pour, contre, abstention : il est temps de voir ce que vous valez quand plus personne ne vous entend." id day3_before_objection_protocol_minigame_bb8acdc9
     kami "J'ai tellement hâte de compter. Et ne vous inquiétez pas : je sais compter jusqu'à douze."
 
     # TEMPORAIRE : la route adoptée n'est pas encore complètement jouable.
@@ -1805,14 +1773,12 @@ label _3_VOTE_POUR:
 
     show screen kami_broadcast_ui
     $ trial_end()
-    scene bg_diffusion_taquin at adaptive_fullscreen with vpunch
-    kami "VEEEEERT !"
+    kami taquin "VEEEEERT !" id day3_before_objection_protocol_minigame_1c9e088d (diffusion="secousse")
     kami "ADOPTÉ ! Aucun vote contre ! Vous avez réussi à vous mettre d'accord ! Je... je crois que je vais pleurer. Enfin, si j'avais des glandes lacrymales."
     kami "Dès l'application du texte : adieu les bons de rationnement, adieu la distribution gratuite. Vous avez coupé un lien qui vous attachait depuis longtemps."
     kami "Le transport, le stockage, la vente et l'échange de marchandises sont autorisés. Félicitations, vous venez de rendre au monde une chose qu'il avait oubliée."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Bravo, mes petits révolutionnaires ! Vous avez demandé la liberté. Et moi, je vous l'offre."
+    kami amour "Bravo, mes petits révolutionnaires ! Vous avez demandé la liberté. Et moi, je vous l'offre." id day3_before_objection_protocol_minigame_478508b5
     kami "En revanche... vous êtes-vous demandé pourquoi certains avaient peur de lâcher la laisse ?"
     kami "Désormais, vous marcherez sans filet. Oh, comme j'ai hâte de voir qui saura tenir debout !"
 
@@ -1928,17 +1894,14 @@ label _3_VOTE_CONTRE:
 
     show screen kami_broadcast_ui
     $ trial_end()
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "ROOOOOUGE !"
+    kami colere "ROOOOOUGE !" id day3_before_objection_protocol_minigame_d3cc8a03 (diffusion="plein_ecran")
     kami "REJETÉ ! Un seul vote contre ! Une toute petite voix a suffi pour anéantir votre belle unanimité."
     kami "Les bons restent en place. La distribution gratuite continue. Le commerce reste interdit. Rien ne change... pour le moment."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Alors, la prochaine fois que vous vous plaindrez d'un bon de rationnement, pensez à ce joli instant."
+    kami taquin "Alors, la prochaine fois que vous vous plaindrez d'un bon de rationnement, pensez à ce joli instant." id day3_before_objection_protocol_minigame_bc007ea9
     kami "Vous aviez la possibilité de tout bouleverser. Quelqu'un ici a dit non. Qui ? Mais voyons... le secret du vote, c'est sacré !"
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Félicitations, mes petites souris prudentes ! Vous avez préféré garder vos habitudes. Je suis presque attendrie."
+    kami zen "Félicitations, mes petites souris prudentes ! Vous avez préféré garder vos habitudes. Je suis presque attendrie." id day3_before_objection_protocol_minigame_49fc6c4c
     kami "C'est beaucoup moins amusant pour moi, évidemment. Mais rassurez-vous : nous avons encore de nombreux votes pour nous détester."
 
     scene bg_conclave at adaptive_fullscreen with dissolve

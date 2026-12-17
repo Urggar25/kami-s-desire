@@ -259,13 +259,9 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     play sound "audio/sfx_announce.mp3"
     pause .45
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami professeur "Je suis toujours touchée quand vous m'appelez tous avec autant d'enthousiasme." id _kd_kami_id_257890bc (diffusion="plein_ecran")
 
-    kami "Je suis toujours touchée quand vous m'appelez tous avec autant d'enthousiasme."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Même si, techniquement, un simple 's'il te plaît' aurait suffi."
+    kami taquin "Même si, techniquement, un simple 's'il te plaît' aurait suffi." id d4153b88 (diffusion="fondu_12")
 
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
 
@@ -304,9 +300,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     elias colere "Putain mais tu peux répondre à quoi, exactement ?"
     $ bc_hide()
 
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
-
-    kami "À énormément de choses ! Essayez de me demander la température de la salle, par exemple."
+    kami amour "À énormément de choses ! Essayez de me demander la température de la salle, par exemple." id _kd_kami_id_89d26692 (diffusion="fondu_12")
 
     $ bc_show("ryn", "colere", reaction="anger")
     ryn colere "Arrête tes conneries !"
@@ -537,9 +531,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     play sound "audio/sfx_announce.mp3"
     show screen kami_broadcast_ui
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "C'est votre droit."
+    kami taquin "C'est votre droit." id _kd_kami_id_6c001be7 (diffusion="plein_ecran")
 
     "La réponse déstabilise tout le monde."
 
@@ -547,9 +539,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     nyra surpris "Tu nous laisses vraiment arrêter les votes comme ça ?"
     $ bc_hide()
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Votre participation au Conclave et le dépôt initial des amendements étaient obligatoires. En revanche, aucun règlement ne vous oblige à assister aux scrutins, à débattre ou à émettre un suffrage. Un bulletin absent compte comme une abstention."
+    kami professeur "Votre participation au Conclave et le dépôt initial des amendements étaient obligatoires. En revanche, aucun règlement ne vous oblige à assister aux scrutins, à débattre ou à émettre un suffrage. Un bulletin absent compte comme une abstention." id _kd_kami_id_5657edbc (diffusion="fondu_12")
     $ bc_show("tomas", "inquiet")
     tomas "Mais au sixième jour, tu nous avais dit que le vote était obligatoire."
     $ bc_hide()
@@ -615,8 +605,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     $ kd_direct.end()
     $ hideGroup()
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
-    kami "Il devait pouvoir durer un mois. Nuance."
+    kami professeur "Il devait pouvoir durer un mois. Nuance." id _kd_kami_id_4a183dfe (diffusion="fondu_12")
 
     $ bc_show("tomas", "colere", reaction="anger")
     tomas colere "Mais c'était écrit nulle part dans les règles que tu nous as données !"
@@ -636,9 +625,7 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
 
     pause 0.5
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Nous pourrons examiner cette possibilité au jour vingt-et-un."
+    kami taquin "Nous pourrons examiner cette possibilité au jour vingt-et-un." id cdaf8548 (diffusion="fondu_12")
 
     "Ryn serre les poings. Personne ne relève la menace, si c'en est une."
 
@@ -652,12 +639,10 @@ label _17_0_1_1_CAFETERIA_M16_ARRIVEE:
     kami "Vous avez formulé une position. Je vous ai indiqué ses conséquences."
     kami "Enfin, les conséquences... Elles seront plutôt à assumer face aux gens que vous allez retrouver."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "Vous croyez vraiment que cette excuse marchera pour justifier votre inaction ?"
+    kami taquin "Vous croyez vraiment que cette excuse marchera pour justifier votre inaction ?" id _kd_kami_id_1ea223b8 (diffusion="fondu_12")
     kami "Que vous avez préféré abandonner au lieu de changer les règles de ce monde ?"
 
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
-    kami "Quoi qu'il en soit cette question est très intéréssante !"
+    kami amour "Quoi qu'il en soit cette question est très intéréssante !" id e16ac5dc (diffusion="fondu_12")
     kami "Votre mouvement est parfaitement compatible avec les règles du Conclave. Je vous encourage même à le poursuivre aussi longtemps que vous le jugerez nécessaire."
 
     $ bc_show("mara", "colere", reaction="anger")

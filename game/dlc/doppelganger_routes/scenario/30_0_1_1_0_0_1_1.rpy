@@ -16,18 +16,15 @@ label _30_0_1_1_0_0_1_1_REVEIL:
     play music audio.music_sadness fadein 0.6 fadeout 0.7 volume 1.0 if_changed
     "Je regarde l'heure sur ma tablette. 7 h 02. Je suis réveillé depuis un moment, mais j'ai pas réussi à sortir de mon lit."
     "Sur mon bureau, je retrouve le dessin de Juliette. Elle me l'avait donné avant mon départ. Je le garde un instant dans les mains, puis le repose soigneusement."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Bonjour, mes chers passagers ! Aujourd'hui, on rentre à la maison ! Enfin... certains d'entre vous. À 9 h, embarquement, et à 10 h, décollage !"
+    kami champagne "Bonjour, mes chers passagers ! Aujourd'hui, on rentre à la maison ! Enfin... certains d'entre vous. À 9 h, embarquement, et à 10 h, décollage !" id _kd_kami_id_0d073c11 (diffusion="plein_ecran")
     kami "Merci de ne pas oublier vos affaires, vos petits secrets et vos merveilleux souvenirs du Conclave. Les retards ne seront pas acceptés, même avec une très bonne excuse !"
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Je me rallonge quelques instants. Le départ approche, mais je suis tellement crevé que je n'arrive même pas à me décider à bouger."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Avis aux représentants ! Le dernier vote commence dans quelques minutes. Retrouvez-vous en salle du Conclave pour vous prononcer sur le texte suivant : « Quiconque ne respecte pas un Commandement aura désormais la mémoire effacée, plutôt que d'être éliminé. »"
+    kami champagne "Avis aux représentants ! Le dernier vote commence dans quelques minutes. Retrouvez-vous en salle du Conclave pour vous prononcer sur le texte suivant : « Quiconque ne respecte pas un Commandement aura désormais la mémoire effacée, plutôt que d'être éliminé. »" id _kd_kami_id_049bb49b (diffusion="plein_ecran")
     scene bg_chambre at adaptive_fullscreen with dissolve
     think "Merde, le vote... Je peux pas y aller. Si mon double s'y rend aussi, on se retrouvera tous les deux devant les autres."
     "Je reste donc dans ma chambre. Je ferme les yeux un moment, en espérant au moins pouvoir récupérer un peu."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Le scrutin est clos ! Félicitations, chers représentants : l'unanimité a été atteinte. Le dernier amendement est adopté !"
+    kami champagne "Le scrutin est clos ! Félicitations, chers représentants : l'unanimité a été atteinte. Le dernier amendement est adopté !" id _kd_kami_id_861814bd (diffusion="plein_ecran")
     scene bg_chambre at adaptive_fullscreen with dissolve
     think "Le texte est passé... Et cette fois, je n'y étais même pas."
     "On frappe doucement à ma porte. Quand je l'ouvre, c'est mon double qui attend, un sac à la main."

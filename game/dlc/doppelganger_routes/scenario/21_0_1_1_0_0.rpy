@@ -176,18 +176,12 @@ label _21_0_1_1_0_0_SAS:
 
     kami "Oooh... vous êtes tous là."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Les sacs, les mines impatientes, les petits regards vers le sas..."
+    kami taquin "Les sacs, les mines impatientes, les petits regards vers le sas..." id _kd_kami_id_973d91d8 (diffusion="fondu_12")
     kami "Vous étiez vraiment prêts à me quitter."
 
-    scene bg_diffusion_triste at adaptive_fullscreen with Dissolve(.12)
+    kami triste "Je devrais être vexée." id c0731fe2 (diffusion="fondu_12")
 
-    kami "Je devrais être vexée."
-
-    scene bg_diffusion_champagne at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Heureusement, j'ai une excellente nouvelle !"
+    kami champagne "Heureusement, j'ai une excellente nouvelle !" id e04cf226 (diffusion="fondu_12")
     kami "Vous allez finalement pouvoir profiter encore un peu de ma compagnie."
 
     scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.12)
@@ -238,29 +232,18 @@ label _21_0_1_1_0_0_SAS:
     $ kd_direct.end()
     $ hideGroup()
     $ cam_reset(t=0.0)
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-
-    kami "Je sais, je sais."
+    kami professeur "Je sais, je sais." id _kd_kami_id_95aeae65 (diffusion="plein_ecran_hud")
     kami "Mais vous oubliez un petit détail : le Conclave devait initialement durer trente jours."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Le départ du jour vingt-et-un n'était qu'une possibilité."
+    kami einstein "Le départ du jour vingt-et-un n'était qu'une possibilité." id _kd_kami_id_73013910 (diffusion="fondu_12")
     kami "Une petite faveur, en quelque sorte."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
+    kami taquin "Et certains de vos chers collègues m'ont fait savoir qu'ils souhaitaient continuer." id f7237d57 (diffusion="fondu_12")
 
-    kami "Et certains de vos chers collègues m'ont fait savoir qu'ils souhaitaient continuer."
-
-    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Ils veulent continuer les débats, les votes..."
+    kami fier "Ils veulent continuer les débats, les votes..." id f915d70e (diffusion="fondu_12")
     kami "Bref, continuer à améliorer le monde !"
 
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Vous voyez ? Il reste encore de vrais passionnés parmi vous."
+    kami amour "Vous voyez ? Il reste encore de vrais passionnés parmi vous." id abcab470 (diffusion="fondu_12")
 
     hide screen kami_broadcast_ui
     scene sas1 at adaptive_fullscreen with dissolve
@@ -296,25 +279,16 @@ label _21_0_1_1_0_0_SAS:
     $ kd_direct.end()
     $ hideGroup()
     $ cam_reset(t=0.0)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-
-    kami "Oui, Noam."
+    kami taquin "Oui, Noam." id _kd_kami_id_4254da64 (diffusion="plein_ecran_hud")
     kami "Ensemble."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Et regardez comme je respecte parfaitement votre souhait."
+    kami fier "Et regardez comme je respecte parfaitement votre souhait." id _kd_kami_id_9d13efb1 (diffusion="fondu_12")
     kami "Personne ne part seul."
 
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Quant aux noms..."
+    kami zen "Quant aux noms..." id _kd_kami_id_59ec6f01 (diffusion="fondu_12")
     kami "Non."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Vous allez encore passer neuf jours ensemble."
+    kami taquin "Vous allez encore passer neuf jours ensemble." id a4e894ec (diffusion="fondu_12")
     kami "Je ne vais quand même pas vous mâcher tout le travail."
 
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.12)
@@ -322,14 +296,10 @@ label _21_0_1_1_0_0_SAS:
     stop music fadeout .45
     kami "Le Conclave se poursuivra donc jusqu'au jour trente, comme prévu à l'origine."
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Et puisque vous êtes déjà au sas, votre livraison vous attend."
+    kami champagne "Et puisque vous êtes déjà au sas, votre livraison vous attend." id _kd_kami_id_49ce617b (diffusion="fondu_12")
     kami "Je vous laisse ranger tout ça. Ça vous occupera les mains pendant que vous cherchez qui remercier."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-
-    kami "Allez, courage."
+    kami taquin "Allez, courage." id ba20e908 (diffusion="fondu_12")
     kami "Neuf jours, ça passe très vite."
 
     $ cam_reset(t=0.0)

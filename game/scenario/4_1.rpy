@@ -30,15 +30,13 @@ label _4_1_REVEIL_CHAMBRE:
 
     kami "Huit heures pile, mes petits pionniers du chaos ! Debout, la révolution n'attend pas !"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Petit point matinal, puisque vous adorez qu'on vous mette le nez dans les conséquences de vos décisions."
+    kami professeur "Petit point matinal, puisque vous adorez qu'on vous mette le nez dans les conséquences de vos décisions." id ad1a139e
     kami "À Nexus et Orbite, les premiers marchés improvisés sont déjà ouverts. Les objets circulent et de nouvelles monnaies locales apparaissent !"
     kami "Pendant ce temps, à Limen... Disons que les files d'attente sont plus longues que votre liste de regrets."
     kami "Quelques trocs sauvages, quelques bagarres et beaucoup de gens qui découvrent qu'une liberté ne remplit pas automatiquement un estomac."
     kami "Alors, mes champions du changement, toujours aussi fiers d'avoir appuyé sur le gros bouton vert ?"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Mais pourquoi est-ce que je vous raconte tout ? Les écrans de la cafétéria vous montreront les résultats en direct !"
+    kami taquin "Mais pourquoi est-ce que je vous raconte tout ? Les écrans de la cafétéria vous montreront les résultats en direct !" id _kd_kami_id_4c972d53
     kami "Allez donc admirer votre toute première victoire. Vous l'avez bien mérité !"
 
     hide screen kami_broadcast_ui
@@ -177,8 +175,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
 
     kami "Attention, mes petits représentants adorés ! Rassemblement immédiat dans la salle principale."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Il est temps de préparer le prochain vote. Alors dépêchez-vous, nos téléspectateurs ne vont pas attendre la fin de vos siestes digestives !"
+    kami colere "Il est temps de préparer le prochain vote. Alors dépêchez-vous, nos téléspectateurs ne vont pas attendre la fin de vos siestes digestives !" id aa3d9407 (diffusion="plein_ecran")
 
     hide screen kami_broadcast_ui
     scene couloir_dortoir at adaptive_fullscreen with dissolve
@@ -247,8 +244,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     play sound sfx_tambour
     pause 1.5
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "Autoriser les déplacements de personnes entre les districts ?"
+    kami einstein "Autoriser les déplacements de personnes entre les districts ?" id _kd_kami_id_1694fe79 (diffusion="plein_ecran")
     kami "Un vote pour permettra à chacun de franchir librement les frontières. Un vote contre conservera les restrictions actuelles."
     $ unlock_codex_page("frontieres_interdistricts", with_notification=False)
 
@@ -258,8 +254,7 @@ label _4_1_RETOUR_CONCLAVE_ANALYSE:
     $ renpy.notify("Tablette mise à jour — Chapitre 2 débloqué")
     show screen tablet_home
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Et promis, aucune petite réécriture surprise cette fois-ci ! L'énoncé est exactement celui que vous venez de lire."
+    kami zen "Et promis, aucune petite réécriture surprise cette fois-ci ! L'énoncé est exactement celui que vous venez de lire." id bbae6b69 (diffusion="plein_ecran")
 
     scene bg_conclave at adaptive_fullscreen with dissolve
     hide screen kami_broadcast_ui
@@ -657,8 +652,7 @@ label _4_1_FETE_IMPROVISEE:
     play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
 
     kami "Vous n'alliez quand même pas organiser une fête sans m'inviter ? Moi qui fournis l'alcool, la salle et même la surveillance !"
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Trinquons donc à votre courage. Ou à votre inconscience, je n'ai pas encore terminé l'analyse."
+    kami fier "Trinquons donc à votre courage. Ou à votre inconscience, je n'ai pas encore terminé l'analyse." id d6c0b16c (diffusion="plein_ecran")
     kami "Amusez-vous bien, mes petits représentants. Je regarderai tout !"
 
     hide screen kami_broadcast_ui

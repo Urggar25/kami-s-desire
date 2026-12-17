@@ -24,7 +24,7 @@
 
 ## Diffusions de Kami
 
-- Ne jamais utiliser `bg_diffusion_neutre` dans un scénario : cette image est le plateau vide de la diffusion, sans Kami. Choisir obligatoirement un `bg_diffusion_EXPRESSION` où Kami est visible.
+- Utiliser `kami professeur "..."`, `kami taquin "..."`, etc. pour une nouvelle diffusion : la pose est affichée automatiquement, sur l’écran géant si le procès est actif. Les anciennes diffusions avec `scene bg_diffusion_*` restent compatibles. Ne jamais utiliser `bg_diffusion_neutre` dans un scénario.
 - Tant qu'un décor `bg_diffusion_*` est actif, chaque personnage parlant autre que Kami doit être affiché avec `$ bc_show("nom", "expression")` avant son bloc de répliques, puis retiré avec `$ bc_hide()` à la fin de ce bloc. Ne pas superposer `showP` ou `showGroup` à une diffusion.
 - Ne pas laisser un décor `bg_diffusion_*` derrière un échange prolongé entre représentants. Couper la diffusion, restaurer le décor du lieu et remettre les interlocuteurs en scène avec `showGroup`; ne relancer la diffusion que lorsque Kami reprend effectivement la parole.
 

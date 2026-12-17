@@ -144,78 +144,48 @@ label _10_1_0_0_CAFETERIA:
 
     kami "Oh, quelle adorable petite scène ! Le petit-déjeuner en famille."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Profitez bien de vos conversations privées tant que vous le pouvez."
+    kami taquin "Profitez bien de vos conversations privées tant que vous le pouvez." id f0298c53
 
     pause 0.5
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami professeur "Parce que justement, le prochain vote concernera un sujet qui devrait particulièrement vous intéresser." id _kd_kami_id_4281464c
 
-    kami "Parce que justement, le prochain vote concernera un sujet qui devrait particulièrement vous intéresser."
-
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "L'autorisation des dispositifs de brouillage."
+    kami einstein "L'autorisation des dispositifs de brouillage." id _kd_kami_id_16441a11
     $ unlock_dossier_chapter(4)
 
     "Plusieurs conversations s'arrêtent immédiatement."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami professeur "Vous connaissez déjà ces merveilleux petits appareils. Certains d'entre vous en possèdent dans leurs chambres. Ils permettent de perturber localement mes systèmes de surveillance audio et vidéo." id _kd_kami_id_189792e3 (diffusion="plein_ecran")
 
-    kami "Vous connaissez déjà ces merveilleux petits appareils. Certains d'entre vous en possèdent dans leurs chambres. Ils permettent de perturber localement mes systèmes de surveillance audio et vidéo."
+    kami triste "Une invention profondément vexante." id c87ece32
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    kami taquin "Imaginez : moi, privée de vos conversations les plus intimes. Vos petites disputes. Vos secrets." id b654c2a2
 
-    kami "Une invention profondément vexante."
+    kami amour "Vos déclarations d'amour maladroites." id _kd_kami_id_36862c48
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Imaginez : moi, privée de vos conversations les plus intimes. Vos petites disputes. Vos secrets."
-
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-
-    kami "Vos déclarations d'amour maladroites."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Le vote déterminera donc si leur utilisation peut officiellement être autorisée dans les districts. Mais évidemment, j'aime la cohérence."
+    kami professeur "Le vote déterminera donc si leur utilisation peut officiellement être autorisée dans les districts. Mais évidemment, j'aime la cohérence." id e837b19d
 
     pause 0.5
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Si une seule personne vote contre leur autorisation..." id cc44ebc4
 
-    kami "Si une seule personne vote contre leur autorisation..."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Alors je considérerai qu'il serait particulièrement incohérent de laisser ces dispositifs actifs ici."
+    kami taquin "Alors je considérerai qu'il serait particulièrement incohérent de laisser ces dispositifs actifs ici." id _kd_kami_id_3c86622f
 
     pause 0.5
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Tous les brouilleurs présents dans les chambres des représentants seront donc désactivés et retirés."
+    kami professeur "Tous les brouilleurs présents dans les chambres des représentants seront donc désactivés et retirés." id d7515cfa
 
     "Mon corps se raidit immédiatement."
 
     think "Merde."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami amour "Après tout, vous n'allez pas demander à vos citoyens de vivre sous surveillance tout en vous réservant un petit espace privé, n'est-ce pas ?" id _kd_kami_id_6f08584b
 
-    kami "Après tout, vous n'allez pas demander à vos citoyens de vivre sous surveillance tout en vous réservant un petit espace privé, n'est-ce pas ?"
+    kami zen "Ce serait terriblement hypocrite." id _kd_kami_id_59a90a29
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
+    kami professeur "Vous aurez jusqu'à demain pour réfléchir." id bab52ee2
 
-    kami "Ce serait terriblement hypocrite."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Vous aurez jusqu'à demain pour réfléchir."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Bonne journée, mes petits cachottiers."
+    kami taquin "Bonne journée, mes petits cachottiers." id _kd_kami_id_05c76708
 
     hide screen kami_broadcast_ui
 

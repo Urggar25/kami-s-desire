@@ -136,17 +136,11 @@ label _25_0_1_1_0_0_CAFETERIA:
 
     kami "Bonjour, mes chers représentants. Après votre belle unanimité d'hier, voyons si vous pouvez recommencer."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+    kami einstein "La prochaine proposition tirée au sort est la suivante : toute personne privée de liberté doit être informée du motif de sa détention et disposer d'un moyen de la contester." id _kd_kami_id_2915a42c (diffusion="plein_ecran")
 
-    kami "La prochaine proposition tirée au sort est la suivante : toute personne privée de liberté doit être informée du motif de sa détention et disposer d'un moyen de la contester."
+    kami professeur "Le vote aura lieu au jour vingt-sept. Vous trouverez le texte sur vos tablettes." id d57973dc
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Le vote aura lieu au jour vingt-sept. Vous trouverez le texte sur vos tablettes."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "J'ai hâte de découvrir à qui vous comptez vous plaindre."
+    kami taquin "J'ai hâte de découvrir à qui vous comptez vous plaindre." id _kd_kami_id_4d613397
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8

@@ -60,15 +60,11 @@ label _25_0_1_1_0_1_CAFETERIA:
     show screen kami_broadcast_ui
     play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     kami "Bonjour, mes chers représentants ! Bien dormi ?"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Il paraît que certains sur Terre n'ont pas eu cette chance. Mais je suppose que vous savez pourquoi !"
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "Depuis le rejet de votre petite proposition d'hier, des manifestations ont éclaté dans plusieurs districts."
+    kami taquin "Il paraît que certains sur Terre n'ont pas eu cette chance. Mais je suppose que vous savez pourquoi !" id _kd_kami_id_6670e8bb (diffusion="plein_ecran")
+    kami einstein "Depuis le rejet de votre petite proposition d'hier, des manifestations ont éclaté dans plusieurs districts." id _kd_kami_id_746a7cfc
     "L'écran montre une foule immense, des gens devant des barrières de sécurité, des pancartes où il est question d'eau, de nourriture et de logements."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Regardez-moi ça ! Vous avez réussi à mettre beaucoup de monde d'accord. Contre vous, certes, mais quand même."
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Je vous donnerai des nouvelles. Vous avez l'air tellement curieux."
+    kami champagne "Regardez-moi ça ! Vous avez réussi à mettre beaucoup de monde d'accord. Contre vous, certes, mais quand même." id d731fa88
+    kami amour "Je vous donnerai des nouvelles. Vous avez l'air tellement curieux." id fc1b59a7
     hide screen kami_broadcast_ui
     stop music fadeout 0.7
     scene bg_cafeteria at adaptive_fullscreen with dissolve
@@ -311,22 +307,15 @@ label _25_0_1_1_0_1_SOIR:
     show screen kami_broadcast_ui
     play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     kami "Bonsoir, mes petits représentants ! J'ai de nouvelles images pour vous."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Les manifestations ont continué. Certaines ont dégénéré en affrontements avec les forces de sécurité."
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
-    kami "Et il y a eu des morts. Plusieurs, même."
+    kami professeur "Les manifestations ont continué. Certaines ont dégénéré en affrontements avec les forces de sécurité." id bf3cf0b3 (diffusion="plein_ecran")
+    kami triste "Et il y a eu des morts. Plusieurs, même." id fb94b88e
     "L'écran montre des gens qui courent, des blessés évacués et des rues couvertes d'objets abandonnés."
     "Au milieu des pancartes, l'une porte le nom de Tomas. Une autre exige qu'il ne revienne jamais sur Terre."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Oh. Il semblerait que quelqu'un ait retenu ton nom, Tomas."
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "À propos de décisions impopulaires, voici notre sujet du jour 27 !"
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "« Nul ne peut être sanctionné pour avoir exprimé une opinion ou pour son vote au sein d'une assemblée délibérante. »"
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Je suis sûre que vous allez tous adorer ce débat. On se retrouve dans deux jours !"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "D'ici là, essayez de ne pas vous détester trop fort. Ça fait beaucoup de bruit."
+    kami taquin "Oh. Il semblerait que quelqu'un ait retenu ton nom, Tomas." id fdcaf0b6
+    kami einstein "À propos de décisions impopulaires, voici notre sujet du jour 27 !" id d3f1c494
+    kami professeur "« Nul ne peut être sanctionné pour avoir exprimé une opinion ou pour son vote au sein d'une assemblée délibérante. »" id _kd_kami_id_5d8a7785
+    kami amour "Je suis sûre que vous allez tous adorer ce débat. On se retrouve dans deux jours !" id _kd_kami_id_31e4e12e
+    kami taquin "D'ici là, essayez de ne pas vous détester trop fort. Ça fait beaucoup de bruit." id _kd_kami_id_024d72fb
     hide screen kami_broadcast_ui
     stop music fadeout 0.7
     scene bg_cafeteria at adaptive_fullscreen with dissolve

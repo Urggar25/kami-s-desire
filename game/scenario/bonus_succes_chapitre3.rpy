@@ -90,8 +90,7 @@ label bonus_succes019:
     scene black with dissolve
     centered "{size=38}BONUS — UN ARTICLE DE TROP{/size}"
     $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Pour information, je n'ai jamais prétendu que le règlement était parfait. Il est parfaitement utilisable, ce qui est une nuance que mes chers représentants semblent avoir du mal à saisir."
+    kami taquin "Pour information, je n'ai jamais prétendu que le règlement était parfait. Il est parfaitement utilisable, ce qui est une nuance que mes chers représentants semblent avoir du mal à saisir." id bonus_succes019_8ed5ae8d (diffusion="plein_ecran")
     kami "Prenons notre petite invitée, par exemple. On me demande de citer une règle, je cite une règle, et voilà qu'on se met à discuter de la définition des mots."
     kami "J'aurais dû ajouter un paragraphe sur les gens qui font semblant de ne pas comprendre les phrases simples."
     kami "Non, attends. Ce serait un paragraphe sur les gens qui font semblant de ne pas comprendre les paragraphes. On risque d'y passer la journée."

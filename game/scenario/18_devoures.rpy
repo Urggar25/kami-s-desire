@@ -141,11 +141,7 @@ label devoures_j18:
     $ hideGroup()
     if not kd_trial_live():
         show screen kami_broadcast_ui
-    if kd_trial_live():
-        $ trial_kami("professeur")
-    else:
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins."
+    kami professeur "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins." id devoures_j18_59e65d35 (diffusion="conclave")
     kami "Oh ? Vous avez l'air particulièrement studieux aujourd'hui. Vous avez préparé une surprise ?"
     kami "Eh bien, ne me la gâchez pas. Je meurs d'impatience."
     pause .35
@@ -167,11 +163,7 @@ label devoures_j18:
     $ hideGroup()
     if not kd_trial_live():
         show screen kami_broadcast_ui
-    if kd_trial_live():
-        $ trial_kami("professeur")
-    else:
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Ah, c'est donc ça ! Vous avez organisé quelque chose. C'est formidable, j'aurais aimé que vos débats soient toujours aussi courts."
+    kami professeur "Ah, c'est donc ça ! Vous avez organisé quelque chose. C'est formidable, j'aurais aimé que vos débats soient toujours aussi courts." id devoures_j18_e80b2b19 (diffusion="conclave")
     kami "Le scrutin est clos. Aucun suffrage exprimé. L'amendement n'est donc pas adopté."
     kami "Si vous comptiez obtenir un changement du programme en ne votant pas, je suis ravie de vous apprendre que le programme n'a pas changé."
     kami "Vous pouvez reprendre vos occupations. À dans trois jours, mes représentants !"

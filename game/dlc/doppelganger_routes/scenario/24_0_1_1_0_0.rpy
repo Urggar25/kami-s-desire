@@ -682,49 +682,19 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     kami "Mes chers représentants, nous voici déjà au vingt-quatrième jour."
 
-    if kd_trial_live():
-        $ trial_kami("champagne")
-    else:
-        scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    kami champagne "Et j'ai le plaisir de constater que vous êtes tous encore là." id _kd_kami_id_3c8e9b3e (diffusion="conclave")
 
-    kami "Et j'ai le plaisir de constater que vous êtes tous encore là."
+    kami taquin "Enfin... On se comprend !" id _kd_kami_id_92882c1f (diffusion="conclave")
 
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Enfin... On se comprend !"
-
-    if kd_trial_live():
-        $ trial_kami("einstein")
-    else:
-        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "La proposition soumise aujourd'hui est très simple."
+    kami einstein "La proposition soumise aujourd'hui est très simple." id _kd_kami_id_4eea4802 (diffusion="conclave")
 
     kami "Ajouter un nouveau Commandement garantissant à toute personne un toit où dormir, de l'eau potable et une alimentation suffisante."
 
-    if kd_trial_live():
-        $ trial_kami("amour")
-    else:
-        scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami amour "C'est mignon, non ?" id _kd_kami_id_74a1c953 (diffusion="conclave")
 
-    kami "C'est mignon, non ?"
+    kami taquin "Après tout ce que vous avez déjà réussi à compliquer depuis votre arrivée, je suis véritablement curieuse de voir ce que vous allez faire de celui-ci." id f8b1331d (diffusion="conclave")
 
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Après tout ce que vous avez déjà réussi à compliquer depuis votre arrivée, je suis véritablement curieuse de voir ce que vous allez faire de celui-ci."
-
-    if kd_trial_live():
-        $ trial_kami("fier")
-    else:
-        scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Le débat est ouvert."
+    kami fier "Le débat est ouvert." id ac0b414c (diffusion="conclave")
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
@@ -1022,23 +992,15 @@ label _24_0_1_1_0_0_CONCLAVE:
 
     kami "Eh bien."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami amour "Voilà qui était presque constructif." id a190f33a (diffusion="plein_ecran")
 
-    kami "Voilà qui était presque constructif."
+    kami taquin "Je commençais à oublier que vous en étiez capables." id e0cd0be3
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Je commençais à oublier que vous en étiez capables."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Puisque Tomas semble finalement avoir retrouvé ses mots..."
+    kami professeur "Puisque Tomas semble finalement avoir retrouvé ses mots..." id _kd_kami_id_86d30fe9
 
     "Tomas lève les yeux vers l'écran."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Nous pouvons passer au vote."
+    kami fier "Nous pouvons passer au vote." id b935af3d
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
@@ -1120,11 +1082,7 @@ label _24_0_1_1_0_0_CONCLAVE_PRODUCTION_DEBAT:
         show screen kami_broadcast_ui
     stop music fadeout 0.15
     kami "Ah ! Voilà qui est nettement plus amusant."
-    if kd_trial_live():
-        $ trial_kami("professeur")
-    else:
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Vous avez suffisamment parlé. Place au vote."
+    kami professeur "Vous avez suffisamment parlé. Place au vote." id _kd_kami_id_9c15a1d8 (diffusion="conclave")
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
     $ trial_end()
@@ -1217,49 +1175,31 @@ label _24_0_1_1_0_0_RESULTAT:
 
         kami "Douze voix pour."
 
-        scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+        kami amour "Une unanimité parfaite." id _kd_kami_id_324f0a4c (diffusion="plein_ecran")
 
-        kami "Une unanimité parfaite."
-
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-        kami "Je dois reconnaître que vous me surprenez."
+        kami taquin "Je dois reconnaître que vous me surprenez." id bb6349c7
 
     else:
 
         kami "Onze voix pour."
 
-        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
+        kami einstein "Et une abstention." id _kd_kami_id_2d40bcc7 (diffusion="plein_ecran")
 
-        kami "Et une abstention."
-
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-        kami "Noam aime décidément beaucoup laisser une petite marge entre ses convictions et sa signature."
+        kami taquin "Noam aime décidément beaucoup laisser une petite marge entre ses convictions et sa signature." id dce58787
 
         think "Merci pour l'analyse."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Mais aucune voix contre."
+    kami fier "Mais aucune voix contre." id _kd_kami_id_64ff3253 (diffusion="plein_ecran")
 
     kami "Le nouveau Commandement est donc adopté."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami professeur "À compter de maintenant, toute personne doit pouvoir disposer d'un toit où dormir, d'eau potable et d'une alimentation suffisante." id c7ea1a95
 
-    kami "À compter de maintenant, toute personne doit pouvoir disposer d'un toit où dormir, d'eau potable et d'une alimentation suffisante."
+    kami champagne "Félicitations." id _kd_kami_id_39c171c7
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
+    kami amour "Aujourd'hui, vous avez réellement changé quelque chose." id b48431a0
 
-    kami "Félicitations."
-
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-
-    kami "Aujourd'hui, vous avez réellement changé quelque chose."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Essayez de profiter de cette sensation avant votre prochain vote."
+    kami taquin "Essayez de profiter de cette sensation avant votre prochain vote." id _kd_kami_id_24547a2b
 
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
@@ -1392,12 +1332,9 @@ label _24_0_1_1_0_0_RESULTAT_REJET:
         kami "Onze voix pour. Une voix contre."
     else:
         kami "Dix voix pour. Une abstention. Une voix contre."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Un seul vote contre, et c'est terminé. Vous adorez l'unanimité, n'est-ce pas ?"
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Le Commandement est rejeté. Rien ne change."
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "C'est dommage. J'aurais adoré voir ce que vous alliez faire de cette jolie promesse."
+    kami taquin "Un seul vote contre, et c'est terminé. Vous adorez l'unanimité, n'est-ce pas ?" id _kd_kami_id_78475a6d (diffusion="plein_ecran")
+    kami fier "Le Commandement est rejeté. Rien ne change." id _kd_kami_id_85c1238b
+    kami amour "C'est dommage. J'aurais adoré voir ce que vous alliez faire de cette jolie promesse." id _kd_kami_id_0d992908
     hide screen kami_broadcast_ui
     stop music fadeout 0.6
     scene bg_conclave at adaptive_fullscreen with dissolve

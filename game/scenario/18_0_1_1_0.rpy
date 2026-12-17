@@ -1194,8 +1194,7 @@ label _18_0_1_1_OBSERVATION_ARRIVEE:
 
     play sound sfx_beep
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins."
+    kami professeur "Il est quatorze heures. Le scrutin du dix-huitième jour est ouvert. J'attends vos bulletins." id _kd_kami_id_59e65d35 (diffusion="plein_ecran")
     $ bc_show("lysa", "blase")
     lysa "Elle va vraiment continuer comme si de rien n'était ?"
     $ bc_hide()
@@ -1206,10 +1205,8 @@ label _18_0_1_1_OBSERVATION_ARRIVEE:
     "Un peu plus tard, la sonnerie retentit de nouveau."
     $ hideGroup()
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Le scrutin est clos. Aucun suffrage exprimé. L'amendement n'est donc pas adopté."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Puisque vous maintenez votre mouvement de protestation, aucun autre scrutin n'est programmé avant le jour vingt-et-un. Si vous ne reprenez pas vos fonctions d'ici là, la navette viendra vous chercher à la place du ravitaillement."
+    kami professeur "Le scrutin est clos. Aucun suffrage exprimé. L'amendement n'est donc pas adopté." id b7746194 (diffusion="plein_ecran")
+    kami taquin "Puisque vous maintenez votre mouvement de protestation, aucun autre scrutin n'est programmé avant le jour vingt-et-un. Si vous ne reprenez pas vos fonctions d'ici là, la navette viendra vous chercher à la place du ravitaillement." id bcb9b7ee
     $ bc_show("noam", "inquiet")
     noam "Donc... on part vraiment dans trois jours ?"
     $ bc_hide()

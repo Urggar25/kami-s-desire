@@ -2247,31 +2247,22 @@ label KAMI_MESSAGE_APRES_VISITE:
 
     play sound sfx_announce volume 0.85
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Il est bientôt dix-sept heures. Votre visite libre touche à sa fin."
+    kami professeur "Il est bientôt dix-sept heures. Votre visite libre touche à sa fin." id KAMI_MESSAGE_APRES_VISITE_77778cd3 (diffusion="plein_ecran")
 
     kami "J'espère que la visite vous a plu !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "On a mis du cœur à l'ouvrage. VRAIMENT ! Je vous le promets !"
+    kami taquin "On a mis du cœur à l'ouvrage. VRAIMENT ! Je vous le promets !" id KAMI_MESSAGE_APRES_VISITE_c3eda6ea
     kami "Enfin. On a surtout forcé quelques ingénieurs à travailler avec passion."
     kami "Mais vous avez sûrement autre chose à faire que de visiter les installations !"
     pause 0.2
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Je vous attends dans la salle du Conclave."
+    kami professeur "Je vous attends dans la salle du Conclave." id KAMI_MESSAGE_APRES_VISITE_2595f03e
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Hop hop. Je suis déjà installée."
+    kami taquin "Hop hop. Je suis déjà installée." id KAMI_MESSAGE_APRES_VISITE_6a0c9c78
     kami "Popcorn virtuel en main."
     kami "Popcorn sucré évidemment ! Je me respecte."
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-
-    kami "Ne me faites pas perdre mon temps."
+    kami colere "Ne me faites pas perdre mon temps." id KAMI_MESSAGE_APRES_VISITE_5967f67d
     kami "C'est le seul truc que je ne vous pardonnerai pas."
     kami "Aaaaahhh, j'ai trop hâte que ça commence !"
 
@@ -2343,11 +2334,8 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     play sound sfx_announce volume 0.85
 
     $ bc_off()
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Rebonjour, mes petits représentants ! J'espère que vous avez trouvé les toilettes. Elen, je pense surtout à toi !"
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "On a déjà parlé des Commandements ce matin, alors je vous épargne la rediffusion. Il reste trois détails pratiques."
+    kami fier "Rebonjour, mes petits représentants ! J'espère que vous avez trouvé les toilettes. Elen, je pense surtout à toi !" id FIRST_CONCLAVE_ELEN_INTERACT_7bc7108e (diffusion="plein_ecran")
+    kami professeur "On a déjà parlé des Commandements ce matin, alors je vous épargne la rediffusion. Il reste trois détails pratiques." id FIRST_CONCLAVE_ELEN_INTERACT_24e796c9
     kami "Vous ne quitterez pas la station avant le trentième jour et vous ne pouvez pas appeler l'extérieur. Si quelqu'un vous appelle, vous pouvez répondre."
     $ bc_show("elen", "inquiet", px=-80, py=-45, pz=0.85)
     elen inquiet "Mais... si quelqu'un nous appelle, comment il sait qu'on est là ?"
@@ -2374,10 +2362,8 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     mara taquin "On peut essayer la version silence ?"
     $ bc_hide()
     kami "Refusé."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Les détails administratifs sont sur vos tablettes. Ne comptez pas sur moi pour faire aussi le secrétariat."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Maintenant, vos amendements. Un texte par personne, dans l'urne, avant dix-huit heures. Ce dépôt est obligatoire. Pour les scrutins suivants, en revanche, vous pouvez vous abstenir !"
+    kami taquin "Les détails administratifs sont sur vos tablettes. Ne comptez pas sur moi pour faire aussi le secrétariat." id FIRST_CONCLAVE_ELEN_INTERACT_7e86cf00 (diffusion="plein_ecran")
+    kami professeur "Maintenant, vos amendements. Un texte par personne, dans l'urne, avant dix-huit heures. Ce dépôt est obligatoire. Pour les scrutins suivants, en revanche, vous pouvez vous abstenir !" id FIRST_CONCLAVE_ELEN_INTERACT_5d57b970
     kami "Demain, à neuf heures, je tirerai un texte au sort. Les modalités de vote sont dans votre règlement."
     $ bc_show("ryn", "reflechit", px=-80, py=-45, pz=0.85)
     ryn reflechit "Et si le texte tiré est complètement débile, on peut le réécrire ?"
@@ -2396,8 +2382,7 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     $ bc_hide()
     think "S'abstenir... Ça peut aussi vouloir dire qu'on veut pas se mouiller."
     kami "Et même un amendement refusé peut avoir des conséquences. Moi, je l'appliquerai à la lettre."
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Il vous reste trente-et-une minutes. Au travail !"
+    kami colere "Il vous reste trente-et-une minutes. Au travail !" id FIRST_CONCLAVE_ELEN_INTERACT_3ab07aec
     $ bc_show("elias", "surpris", px=-80, py=-45, pz=0.85)
     elias surpris "Trente-et-une ?! Pourquoi pas trente ?"
     $ bc_hide()
@@ -2420,16 +2405,11 @@ label _1_KAMI_CONVOCATION_CONCLAVE:
     pause 2.0
     hide screen day1_codex_unlock_panel
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
+    kami fier "Sur ce. Écrivez. Réfléchissez. Épatez-moi." id FIRST_CONCLAVE_ELEN_INTERACT_1b3818b9 (diffusion="plein_ecran")
 
-    kami "Sur ce. Écrivez. Réfléchissez. Épatez-moi."
+    kami taquin "Et surtout, essayez d'avoir l'air responsables. Rien que pour la photo." id FIRST_CONCLAVE_ELEN_INTERACT_9313b52d
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Et surtout, essayez d'avoir l'air responsables. Rien que pour la photo."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "L'urne ferme dans trente-et-une minutes."
+    kami professeur "L'urne ferme dans trente-et-une minutes." id FIRST_CONCLAVE_ELEN_INTERACT_424db027
     kami "Ne déposez pas vos propositions en retard."
     jump _1_CONCLAVE_DEBAT_DEPOT
 
@@ -2605,21 +2585,15 @@ label _1_AMENDEMENT_DEPOSE:
 
     play sound sfx_announce
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "Les douze participations ont bien été enregistrées."
+    kami fier "Les douze participations ont bien été enregistrées." id FIRST_CONCLAVE_ELEN_INTERACT_8ca33f92 (diffusion="plein_ecran")
     kami "Il est dix-huit heures précises. Le temps imparti pour le dépôt des amendements est désormais écoulé."
 
     pause 0.2
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Oh ! Douze copies, aucune en retard ! Je suis émue. Quelqu'un a prévu une remise de diplômes ?"
+    kami taquin "Oh ! Douze copies, aucune en retard ! Je suis émue. Quelqu'un a prévu une remise de diplômes ?" id FIRST_CONCLAVE_ELEN_INTERACT_816ea8a4
     kami "C'est presque impressionnant. Vous feriez de très bons élèves !"
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-
-    kami "Grâce à vous, je n'aurai pas besoin d'éliminer qui que ce soit aujourd'hui."
+    kami champagne "Grâce à vous, je n'aurai pas besoin d'éliminer qui que ce soit aujourd'hui." id FIRST_CONCLAVE_ELEN_INTERACT_68a41a32
     $ bc_show("elen", "peur")
     $ kd_queue_character_motion("elen", "shock")
     elen peur "É-Éliminer ?! C'était prévu, ça ?"
@@ -2631,22 +2605,16 @@ label _1_AMENDEMENT_DEPOSE:
     kami "Vous avez tous rendu votre copie. Ne gâchons pas cette merveilleuse réussite collective."
     think "Elle vient de prononcer le mot réussite comme une menace."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-
-    kami "le premier amendement soumis au vote sera tiré au sort demain matin, à neuf heures."
+    kami fier "le premier amendement soumis au vote sera tiré au sort demain matin, à neuf heures." id FIRST_CONCLAVE_ELEN_INTERACT_065f8edc (diffusion="plein_ecran")
 
     pause 0.2
 
     kami "J'ai hâte de voir lequel de vos petits textes va sortir."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "En attendant. L'accès aux chambres est désormais ouvert."
+    kami professeur "En attendant. L'accès aux chambres est désormais ouvert." id FIRST_CONCLAVE_ELEN_INTERACT_d7ffe1ba
     kami "Vous pouvez aller manger, vous reposer... Oui, Elen, tu peux enfin retourner à la cafétéria !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Dormez bien ! Demain, on remet ça !"
+    kami taquin "Dormez bien ! Demain, on remet ça !" id FIRST_CONCLAVE_ELEN_INTERACT_fd6adba5
 
     scene bg_conclave at adaptive_fullscreen with dissolve
 

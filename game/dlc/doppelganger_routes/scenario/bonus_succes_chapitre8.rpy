@@ -59,8 +59,7 @@ label bonus_succes056:
     scene black with dissolve
     centered "{size=38}BONUS — UNE DONNÉE ABSENTE{/size}"
     $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Voyons. Le rapport contient une photographie, une localisation et une série de témoignages. Jusque-là, tout va bien."
+    kami taquin "Voyons. Le rapport contient une photographie, une localisation et une série de témoignages. Jusque-là, tout va bien." id bonus_succes056_bbd1f030 (diffusion="plein_ecran")
     kami "La date est cohérente. L'identification déclarée par les représentants est cohérente avec l'image qu'ils ont fournie. En revanche, la conclusion ne correspond pas à certaines données disponibles."
     "Le document reste affiché quelques instants."
     kami "Il serait donc tentant de demander davantage d'informations."

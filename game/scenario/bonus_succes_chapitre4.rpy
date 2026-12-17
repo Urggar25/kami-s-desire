@@ -121,8 +121,7 @@ label bonus_succes026:
     scene black with dissolve
     centered "{size=38}BONUS — UNE ACTIVITÉ PALPITANTE{/size}"
     $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Ah ! La cafétéria, quinze heures. Notre cher Tomas vient de s'asseoir avec sa tablette."
+    kami taquin "Ah ! La cafétéria, quinze heures. Notre cher Tomas vient de s'asseoir avec sa tablette." id bonus_succes026_59407800 (diffusion="plein_ecran")
     kami "Il a ouvert un document. Il tourne une page. Il tourne une deuxième page."
     kami "Une troisième."
     kami "Quel suspense."
@@ -143,8 +142,7 @@ label bonus_succes027:
     scene black with dissolve
     centered "{size=38}BONUS — SERVICE DES RÉCLAMATIONS{/size}"
     $ kd_music_cue(audio.music_kami, fadein=1.2, fadeout=0.6)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Bienvenue au service des réclamations du Conclave. Que puis-je faire pour vous aujourd'hui ?"
+    kami taquin "Bienvenue au service des réclamations du Conclave. Que puis-je faire pour vous aujourd'hui ?" id bonus_succes027_f6ecbe14 (diffusion="plein_ecran")
     noam "C'est nouveau, ça ?"
     kami "Tout à fait. Nous avons reçu plusieurs commentaires sur la qualité de notre accueil."
     noam "Et vous avez décidé de les prendre en compte ?"

@@ -20,13 +20,11 @@ label _30_0_1_1_0_0_1_0_REVEIL:
     "Je suis réveillé depuis un moment, et la seule chose à laquelle j'arrive à penser, c'est la main de Julian qui bougeait encore."
     "J'ai remplacé le produit. Je l'ai fait. Mais personne ne m'a dit ce qu'il était devenu après qu'on l'a ramené au laboratoire."
     "Sur le bureau, le dessin de Juliette est posé à côté de ma tablette. Je le prends, puis je le glisse dans ma poche."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Bonjour, mes petits passagers ! Dernier réveil au Conclave ! L'embarquement approche, alors tâchez de ne pas rater votre merveilleux retour sur Terre !"
+    kami champagne "Bonjour, mes petits passagers ! Dernier réveil au Conclave ! L'embarquement approche, alors tâchez de ne pas rater votre merveilleux retour sur Terre !" id _kd_kami_id_9d0085a0 (diffusion="plein_ecran")
     kami "Je vous conseille de régler vos différends avant de monter. Une dispute familiale à bord, c'est terrible pour l'ambiance."
     scene bg_chambre at adaptive_fullscreen with dissolve
     "J'entends quelques frottements étouffés derrière la grille d'aération. Je me redresse, mais le bruit s'arrête et je finis par me rallonger."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Mes chers représentants, rassemblement en salle du Conclave ! Le dernier vote commence dans quelques minutes : « Quiconque ne respecte pas un Commandement aura désormais la mémoire effacée, plutôt que d'être éliminé. »"
+    kami champagne "Mes chers représentants, rassemblement en salle du Conclave ! Le dernier vote commence dans quelques minutes : « Quiconque ne respecte pas un Commandement aura désormais la mémoire effacée, plutôt que d'être éliminé. »" id _kd_kami_id_4931c967 (diffusion="plein_ecran")
     scene bg_chambre at adaptive_fullscreen with dissolve
     think "Le vote... Je peux pas y aller. Si ma copie s'y présente aussi, tout le monde verra qu'on est deux. Ça ferait tout exploser."
     "Je reste dans ma chambre et j'essaie de me reposer un peu, même si les bruits reprennent derrière la paroi."
@@ -196,8 +194,7 @@ label _30_0_1_1_0_0_1_0_DEUX_NOAM:
     # Durée : 5m30
 
 label _30_0_1_1_0_0_1_0_EXCLUSION:
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Oh ! Je vois que vous avez trouvé une façon particulièrement animée de passer votre dernier matin ! Deux Noam, et pas assez de places pour tout le monde. Quel embarras."
+    kami professeur "Oh ! Je vois que vous avez trouvé une façon particulièrement animée de passer votre dernier matin ! Deux Noam, et pas assez de places pour tout le monde. Quel embarras." id c61f96fe (diffusion="plein_ecran")
     $ bc_show("noam", "colere")
     noam colere "Kami ! Tu sais lequel est le vrai ! Dis-leur !"
     $ bc_hide()
@@ -226,8 +223,7 @@ label _30_0_1_1_0_0_1_0_EXCLUSION:
     "J'essaie encore de défaire mes liens. Rien ne bouge."
     noam colere "HÉ ! Y A QUELQU'UN ?!"
     "Personne ne répond."
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Dernier appel ! Tous les passagers sont priés de rejoindre la navette. Fermeture des portes dans quelques instants !"
+    kami champagne "Dernier appel ! Tous les passagers sont priés de rejoindre la navette. Fermeture des portes dans quelques instants !" id _kd_kami_id_7255c6c4 (diffusion="plein_ecran")
     scene bg_chambre at adaptive_fullscreen with dissolve
     "Un grondement traverse la station. Le sol vibre longuement, puis tout devient silencieux."
     "Ils sont partis."

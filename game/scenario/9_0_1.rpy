@@ -45,12 +45,9 @@ label _9_0_1_REVEIL_CHAMBRE:
     $ blink()
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Bonjour, mes chéris ! Tout le monde au Conclave. Maintenant, s'il vous plaît."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Ne passez pas par la cafétéria. J'ai demandé à Goumi de ne rien servir avant la réunion."
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.10)
-    kami "Je n'ai pas toute la matinée. Dépêchez-vous !"
+    kami professeur "Bonjour, mes chéris ! Tout le monde au Conclave. Maintenant, s'il vous plaît." id _kd_kami_id_3e3a7b68 (diffusion="plein_ecran")
+    kami taquin "Ne passez pas par la cafétéria. J'ai demandé à Goumi de ne rien servir avant la réunion." id _kd_kami_id_4fc73db5 (diffusion="fondu_10")
+    kami colere "Je n'ai pas toute la matinée. Dépêchez-vous !" id c70bfdb9 (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     scene bg_chambre at adaptive_fullscreen with dissolve
     think "Deux jours sans un mot et elle reprend comme si de rien n'était."
@@ -134,32 +131,25 @@ label _9_0_1_CONCLAVE_ANNONCE:
     $ bc_show("iris", "colere", px=-70, py=-50, pz=0.85)
     iris "Deux jours ! Tu nous as laissés deux jours sans la moindre explication ! Qu'est-ce qui s'est passé ?"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Une maintenance, Iris. Je suis de retour, tu peux être contente."
+    kami taquin "Une maintenance, Iris. Je suis de retour, tu peux être contente." id _kd_kami_id_05044962 (diffusion="fondu_10")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam "Et les exécutions ? Le compteur est resté à zéro."
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Je n'ai pas à te fournir le détail de mes opérations internes, Noam. Nous avons un vote à organiser."
+    kami professeur "Je n'ai pas à te fournir le détail de mes opérations internes, Noam. Nous avons un vote à organiser." id _kd_kami_id_9c0eb680 (diffusion="fondu_10")
     $ bc_show("kael", "fatigue", px=-70, py=-50, pz=0.85)
     kael "Est-ce qu'on peut au moins te poser des questions sur ce qui s'est passé ici ?"
     $ bc_hide()
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.10)
-    kami "Pas maintenant. Écoutez-moi !"
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Aujourd'hui, troisième vote. Voici votre amendement."
+    kami colere "Pas maintenant. Écoutez-moi !" id b3ce9684 (diffusion="fondu_10")
+    kami professeur "Aujourd'hui, troisième vote. Voici votre amendement." id _kd_kami_id_42d818cd (diffusion="fondu_10")
     play sound sfx_tambour
     pause 0.5
-    scene bg_diffusion_einstein at adaptive_fullscreen with Dissolve(.10)
-    kami "Autoriser les regroupements de plus de vingt personnes, idéalement avec déclaration préalable."
+    kami einstein "Autoriser les regroupements de plus de vingt personnes, idéalement avec déclaration préalable." id _kd_kami_id_46ade352 (diffusion="fondu_10")
     $ unlock_dossier_chapter(3)
     $ unlock_dossier_prop("p3_vote_regroupements")
     $ unlock_dossier_arg("p3_declaration")
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Je vous rappelle le Commandement IV : les rassemblements non déclarés de plus de vingt individus sont interdits."
+    kami professeur "Je vous rappelle le Commandement IV : les rassemblements non déclarés de plus de vingt individus sont interdits." id af9210a5 (diffusion="fondu_10")
     kami "Si vous adoptez l'amendement à l'unanimité, la nouvelle règle s'appliquera immédiatement. Sinon, rien ne change."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Concerts, réunions de famille, manifestations... Je vous imagine déjà en train de réserver des places pour un festival de mauvaises décisions."
+    kami taquin "Concerts, réunions de famille, manifestations... Je vous imagine déjà en train de réserver des places pour un festival de mauvaises décisions." id b5fc5c92 (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ trial_session_resume(KDTS_RING[:12])
@@ -213,21 +203,16 @@ label _9_0_1_CONCLAVE_ANNONCE:
     scene bg_diffusion_amour at adaptive_fullscreen with dissolve
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "Oh, vous avez trouvé ! Je commençais à croire que vous aviez perdu la capacité de relier deux informations."
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Plusieurs campements limenois dépassent largement le seuil autorisé. Aucun n'a été déclaré."
+    kami professeur "Plusieurs campements limenois dépassent largement le seuil autorisé. Aucun n'a été déclaré." id _kd_kami_id_463ae246 (diffusion="fondu_10")
     kami "J'ai suspendu l'application du Commandement à leur égard jusqu'au résultat du vote. Je voulais vous laisser la possibilité de trancher."
     $ unlock_dossier_arg("p3_suspension")
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "J'aurais pu régler le problème sans vous consulter. Mais ce n'aurait pas été très amusant, vous ne trouvez pas ?"
+    kami taquin "J'aurais pu régler le problème sans vous consulter. Mais ce n'aurait pas été très amusant, vous ne trouvez pas ?" id faa45ffe (diffusion="fondu_10")
     $ bc_show("ryn", "colere", px=-70, py=-50, pz=0.85)
     ryn "Tu te fous de nous ?!"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Oh, Ryn. Du calme. J'ai été d'une patience exemplaire."
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Le vote aura lieu aujourd'hui. Ensuite, le Commandement IV sera appliqué dans sa version alors en vigueur."
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "Vous avez donc toutes les cartes en main. Essayez de ne pas les manger."
+    kami zen "Oh, Ryn. Du calme. J'ai été d'une patience exemplaire." id _kd_kami_id_2624e6cd (diffusion="fondu_10")
+    kami professeur "Le vote aura lieu aujourd'hui. Ensuite, le Commandement IV sera appliqué dans sa version alors en vigueur." id f99b00c7 (diffusion="fondu_10")
+    kami amour "Vous avez donc toutes les cartes en main. Essayez de ne pas les manger." id e281f5fd (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ trial_session_resume(KDTS_RING[:12])
@@ -386,8 +371,7 @@ label _9_0_1_CONCLAVE_DEBAT_PARTIE_2:
     scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "EH BIEN ! Quelle magnifique émission spéciale ! Vous avez presque réussi à me voler mon propre public !"
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "Des ordres criés, des petits humains qui courent, des grands gestes désespérés... Tout ce que j'aime dans une bonne téléréalité."
+    kami amour "Des ordres criés, des petits humains qui courent, des grands gestes désespérés... Tout ce que j'aime dans une bonne téléréalité." id _kd_kami_id_494604b0 (diffusion="fondu_10")
     scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
     if j901_signal_result_tier == "excellent":
         kami "Je dois reconnaître une belle performance : la majorité des campements a reçu votre message. C'est... agaçant."
@@ -400,18 +384,14 @@ label _9_0_1_CONCLAVE_DEBAT_PARTIE_2:
     $ bc_show("ryn", "colere", px=-70, py=-50, pz=0.85)
     ryn "Alors laisse-nous recommencer !"
     $ bc_hide()
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.10)
-    kami "NON."
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Vous avez utilisé ma retransmission officielle pour détourner le débat. C'est une initiative que j'inscris précieusement dans vos dossiers."
+    kami colere "NON." id _kd_kami_id_94eae56c (diffusion="fondu_10")
+    kami professeur "Vous avez utilisé ma retransmission officielle pour détourner le débat. C'est une initiative que j'inscris précieusement dans vos dossiers." id _kd_kami_id_0b4e5893 (diffusion="fondu_10")
     $ bc_show("iris", "colere", px=-70, py=-50, pz=0.85)
     iris "Qu'elle nous colle une punition, alors ! Ça changera de ses sermons !"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Mais je ne vous punirai pas aujourd'hui. Voyez comme je suis patiente."
+    kami zen "Mais je ne vous punirai pas aujourd'hui. Voyez comme je suis patiente." id _kd_kami_id_898c3b9a (diffusion="fondu_10")
     kami "Vous avez voulu prévenir ces campements. Très bien. Maintenant, vous allez choisir ce qu'il adviendra d'eux."
-    scene bg_diffusion_colere at adaptive_fullscreen with vpunch
-    kami "LE DÉBAT EST TERMINÉ."
+    kami colere "LE DÉBAT EST TERMINÉ." id _kd_kami_id_2c883fe1 (diffusion="secousse")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ trial_session_resume(KDTS_RING[:12])
@@ -460,23 +440,19 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     $ bc_show("julian", "sourire", px=-70, py=-50, pz=0.85)
     julian "Kami, avant de procéder au scrutin, je voudrais revenir sur un élément de ta déclaration. Tu as employé le terme de regroupement. Je suppose que tu fais une distinction entre un rassemblement organisé et un rassemblement qui s'est constitué spontanément ?"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Julian, tu connais parfaitement le sujet du vote."
+    kami taquin "Julian, tu connais parfaitement le sujet du vote." id _kd_kami_id_9d0ed3b9 (diffusion="fondu_10")
     $ bc_show("julian", "determine", px=-70, py=-50, pz=0.85)
     julian "Justement. Prenons un exemple. Vingt personnes attendent un véhicule. Une vingt et unième arrive. À quel moment considère-t-on qu'elles forment un groupe ? Doivent-elles toutes se connaître ? Doivent-elles attendre le même véhicule ? Et si l'une d'elles s'en va pendant que deux autres arrivent ?"
     $ bc_hide()
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.10)
-    kami "Ce n'est pas un cours de droit, Julian."
+    kami colere "Ce n'est pas un cours de droit, Julian." id _kd_kami_id_9d0f7f89 (diffusion="fondu_10")
     $ bc_show("julian", "sourire", px=-70, py=-50, pz=0.85)
     julian "Non, bien sûr. Mais nous votons une règle de droit, et je ne voudrais surtout pas que nos concitoyens aient à compter le nombre de personnes devant eux chaque fois qu'ils attendent quelque part. Ce serait tout de même assez difficile pour quelqu'un qui a le malheur d'être vingt et unième sans le savoir."
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Le contexte est pris en compte. Question suivante, si tu en as une de réellement pertinente."
+    kami professeur "Le contexte est pris en compte. Question suivante, si tu en as une de réellement pertinente." id c33f05d8 (diffusion="fondu_10")
     $ bc_show("julian", "sourire", px=-70, py=-50, pz=0.85)
     julian "J'en ai justement plusieurs. Si la déclaration est préalable, à quoi doit-elle être préalable ? À l'arrivée de la première personne, à la constitution du groupe, ou au début de l'activité elle-même ? Parce que dans le premier cas..."
     $ bc_hide()
-    scene bg_diffusion_colere at adaptive_fullscreen with vpunch
-    kami "JULIAN !"
+    kami colere "JULIAN !" id ee3ec7b0 (diffusion="secousse")
     $ bc_show("julian", "neutre", px=-70, py=-50, pz=0.85)
     julian "Je n'avais pas tout à fait terminé."
     $ bc_hide()
@@ -513,28 +489,23 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     $ kd_direct.end()
     $ hideGroup()
     show screen kami_broadcast_ui
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Bon, je vais répondre à cette dernière question. Les campements actuels ont été constitués sous le Commandement en vigueur aujourd'hui. Vous ne votez pas une amnistie pour les infractions antérieures."
+    kami professeur "Bon, je vais répondre à cette dernière question. Les campements actuels ont été constitués sous le Commandement en vigueur aujourd'hui. Vous ne votez pas une amnistie pour les infractions antérieures." id _kd_kami_id_1c7bf5ca (diffusion="plein_ecran")
     $ bc_show("ryn", "colere", px=-70, py=-50, pz=0.85)
     ryn "TU VAS LES TUER MÊME SI ON VOTE POUR ?!"
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Tout dépend de leur situation au moment où je reprendrai les sanctions. Vous leur avez transmis un avertissement, n'est-ce pas ?"
+    kami zen "Tout dépend de leur situation au moment où je reprendrai les sanctions. Vous leur avez transmis un avertissement, n'est-ce pas ?" id _kd_kami_id_0a1de45a (diffusion="fondu_10")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam "Combien de campements sont encore concernés ?"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Tu sais, Noam, il serait beaucoup plus agréable de ne pas devoir répéter les mêmes choses."
+    kami taquin "Tu sais, Noam, il serait beaucoup plus agréable de ne pas devoir répéter les mêmes choses." id _kd_kami_id_3e13d5ed (diffusion="fondu_10")
     $ bc_show("julian", "sourire", px=-70, py=-50, pz=0.85)
     julian "Dans ce cas, permets-moi de reformuler la question de mon collègue afin de..."
     $ bc_hide()
-    scene bg_diffusion_colere at adaptive_fullscreen with vpunch
-    kami "NON ! J'ai compris ce que vous faites !"
+    kami colere "NON ! J'ai compris ce que vous faites !" id e6327a26 (diffusion="secousse")
     $ bc_show("elen", "peur", px=-70, py=-50, pz=0.85)
     elen "Mais laisse-les partir, s'il te plaît ! Ils sont encore en train de bouger !"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Fin des questions. Vote immédiat."
+    kami professeur "Fin des questions. Vote immédiat." id _kd_kami_id_2ba1443b (diffusion="fondu_10")
     stop music fadeout 0.5
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -576,11 +547,7 @@ label _9_0_1_REPRESENTANTS_GAGNENT_DU_TEMPS:
     $ hideGroup()
     if not kd_trial_live():
         show screen kami_broadcast_ui
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Pensez à vos électeurs ! Enfin, ceux qui auront encore la possibilité de vous remercier."
+    kami taquin "Pensez à vos électeurs ! Enfin, ceux qui auront encore la possibilité de vous remercier." id cfef650c (diffusion="conclave")
     hide screen kami_broadcast_ui
     $ trial_end()
     jump _9_0_1_VOTE
@@ -697,10 +664,8 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     $ kd_music_cue(audio.music_politics, fadein=1.0, fadeout=0.6)
     kami "Douze bulletins. Aucun vote défavorable. Unanimité !"
     $ interject("ADOPTÉ", color="#5DFF9A")
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "BRA-VO ! Vous avez enfin réussi à être d'accord sur quelque chose ! Je savais que la peur était un excellent outil pédagogique."
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "Le Commandement IV est modifié. Les regroupements de plus de vingt personnes sont désormais autorisés, idéalement sous déclaration préalable."
+    kami amour "BRA-VO ! Vous avez enfin réussi à être d'accord sur quelque chose ! Je savais que la peur était un excellent outil pédagogique." id j901_canon_volley_d16d2f14 (diffusion="fondu_10")
+    kami professeur "Le Commandement IV est modifié. Les regroupements de plus de vingt personnes sont désormais autorisés, idéalement sous déclaration préalable." id j901_canon_volley_e1a48bca (diffusion="fondu_10")
     scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
     if j901_signal_result_tier == "excellent":
         kami "Votre avertissement a atteint la majorité des campements. Beaucoup ont pu se disperser ou transmettre une déclaration d'urgence. Les pertes prévues ont fortement diminué."
@@ -713,15 +678,12 @@ label _9_0_1_FIN_JOURNEE_VOTE_ADOPTE:
     scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
     stop music fadeout .5
     kami "Je rappelle que vous n'avez pas voté d'amnistie pour les rassemblements constitués avant l'entrée en vigueur du texte."
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Mais ne faites pas cette tête ! Après tout, vous avez gagné votre vote."
+    kami zen "Mais ne faites pas cette tête ! Après tout, vous avez gagné votre vote." id j901_canon_volley_74f22ca1 (diffusion="fondu_10")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam "Combien de personnes ?"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Tu sais, Noam, tu as vraiment le chic pour gâcher les beaux moments."
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.10)
-    kami "Et une dernière chose : je ne disparaîtrai JAMAIS."
+    kami taquin "Tu sais, Noam, tu as vraiment le chic pour gâcher les beaux moments." id j901_canon_volley_9323c57d (diffusion="fondu_10")
+    kami colere "Et une dernière chose : je ne disparaîtrai JAMAIS." id j901_canon_volley_62be510e (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ showGroup([
@@ -810,22 +772,16 @@ label _9_0_1_FIN_JOURNEE_VOTE_REFUSE:
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
     kami "Dépouillement terminé."
     pause 0.6
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Oh..."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.10)
-    kami "Quel dommage. Il semblerait que vous ne soyez pas capables de vous mettre d'accord."
-    scene bg_diffusion_colere at adaptive_fullscreen with Dissolve(.10)
-    kami "L'unanimité n'est PAS atteinte."
+    kami zen "Oh..." id j901_canon_volley_63f16f53 (diffusion="fondu_10")
+    kami taquin "Quel dommage. Il semblerait que vous ne soyez pas capables de vous mettre d'accord." id j901_canon_volley_e84609f6 (diffusion="fondu_10")
+    kami colere "L'unanimité n'est PAS atteinte." id j901_canon_volley_43867235 (diffusion="fondu_10")
     $ interject("REJETÉ", color="#FF4D6D")
-    scene bg_diffusion_professeur at adaptive_fullscreen with Dissolve(.10)
-    kami "L'amendement est rejeté. Le Commandement IV demeure en vigueur, sans modification."
+    kami professeur "L'amendement est rejeté. Le Commandement IV demeure en vigueur, sans modification." id j901_canon_volley_10181c7b (diffusion="fondu_10")
     $ bc_show("noam", "inquiet", px=-70, py=-50, pz=0.85)
     noam "Kami, attends ! Les campements, ils..."
     $ bc_hide()
-    scene bg_diffusion_zen at adaptive_fullscreen with Dissolve(.10)
-    kami "Les campements ? Oui. J'avais promis de reprendre l'application du Commandement après le vote."
-    scene bg_diffusion_amour at adaptive_fullscreen with Dissolve(.10)
-    kami "Je tiens toujours mes promesses, moi."
+    kami zen "Les campements ? Oui. J'avais promis de reprendre l'application du Commandement après le vote." id j901_canon_volley_032d81ae (diffusion="fondu_10")
+    kami amour "Je tiens toujours mes promesses, moi." id j901_canon_volley_2d9e929a (diffusion="fondu_10")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     stop music fadeout .3

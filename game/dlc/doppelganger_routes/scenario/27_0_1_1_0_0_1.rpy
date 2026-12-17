@@ -35,8 +35,7 @@ label _27_0_1_1_0_0_1_REVEIL:
     $ j27_secret_trace_success = False
     $ j27_secret_key_success = False
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Bonjour, chers représentants ! Votre vote est prévu aujourd'hui à quatorze heures. Essayez de ne pas vous faire attendre !"
+    kami professeur "Bonjour, chers représentants ! Votre vote est prévu aujourd'hui à quatorze heures. Essayez de ne pas vous faire attendre !" id _kd_kami_id_0de31fae (diffusion="plein_ecran")
     scene black with dissolve
     play sound "audio/sfx_duct_scrape.wav" volume 0.30
     "Je me redresse d'un coup et cogne ma tête contre une barre métallique."
@@ -212,8 +211,7 @@ label _27_0_1_1_0_0_1_REVEIL:
     tomas raison "Je t'ai laissé une copie sur le petit terminal, si tu veux regarder. Mais touche pas au principal, j'en ai besoin pour la suite."
     noam neutre "D'accord."
     $ hideGroup()
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Chers représentants, il est quatorze heures ! Le vote va commencer. Rejoignez vos places, s'il vous plaît !"
+    kami professeur "Chers représentants, il est quatorze heures ! Le vote va commencer. Rejoignez vos places, s'il vous plaît !" id _kd_kami_id_2d5f01f4 (diffusion="plein_ecran")
     $ j27_secret_vote_done = True
     scene bg_laboratoire at adaptive_fullscreen with dissolve
     play music audio.music_sadness fadein 0.8 fadeout 0.7 volume 1.0 if_changed

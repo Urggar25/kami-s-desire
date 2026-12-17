@@ -67,14 +67,11 @@ label _2_CANON:
 
     # Diffusion de Kami
     stop music fadeout 1.0
-    scene bg_diffusion_taquin at adaptive_fullscreen with fade
-    show screen kami_broadcast_ui
 
     # Pas de relance musicale : continuité ou silence.
 
-    kami "Debout ! À neuf heures, je veux tout le monde à la cafétéria. Vous vous souvenez de votre petite urne ? Eh bien, on va enfin pouvoir s'en servir !"
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Vous pouvez encore espérer que ce soit votre proposition. Ou prier pour que ce ne soit pas la vôtre."
+    kami taquin "Debout ! À neuf heures, je veux tout le monde à la cafétéria. Vous vous souvenez de votre petite urne ? Eh bien, on va enfin pouvoir s'en servir !" id _kd_kami_id_124e0326 (diffusion="noir_hud")
+    kami taquin "Vous pouvez encore espérer que ce soit votre proposition. Ou prier pour que ce ne soit pas la vôtre." id _kd_kami_id_803d2039
     kami "Allez, une heure pour vous préparer. Je n'attendrai personne."
 
     $ blink()
@@ -201,18 +198,14 @@ label _2_CAFETERIA_ANNONCE_KAMI:
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
     kami "Ah, vous êtes là ! J'ai failli attendre. Quoiqu'en vous regardant manger, je me demande si je ne devrais pas revenir dans une heure."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Il est neuf heures ! Onze représentants à l'heure... Nous sommes presque au complet. Presque."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Je pourrais attendre notre retardataire. Après tout, quel beau geste démocratique ! Mais non. Il n'avait qu'à se lever."
+    kami professeur "Il est neuf heures ! Onze représentants à l'heure... Nous sommes presque au complet. Presque." id _kd_kami_id_273eb56d (diffusion="plein_ecran")
+    kami taquin "Je pourrais attendre notre retardataire. Après tout, quel beau geste démocratique ! Mais non. Il n'avait qu'à se lever." id _kd_kami_id_7450af48
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "J'ai tiré au sort votre premier amendement. Je vais vous le lire tel quel. Non, sérieusement, je tiens à ce que vous appréciiez chaque mot."
+    kami fier "J'ai tiré au sort votre premier amendement. Je vais vous le lire tel quel. Non, sérieusement, je tiens à ce que vous appréciiez chaque mot." id _kd_kami_id_080179cf
     $ bc_show("ryn", "surpris", px=-70, py=-50, pz=0.85)
     ryn neutre "T'accouches, oui ?!"
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Oh, pardon ! Monsieur est pressé ? Dans ce cas, je vais prendre tout mon temps."
+    kami taquin "Oh, pardon ! Monsieur est pressé ? Dans ce cas, je vais prendre tout mon temps." id c3dd3a08
     stop music fadeout .45
     play sound sfx_tambour
     pause 0.8
@@ -222,8 +215,7 @@ label _2_CAFETERIA_ANNONCE_KAMI:
     pause .65
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Alors. Je ne vais pas vous demander lequel d'entre vous a écrit ça. L'anonymat, c'est sacré ! Mais je recommande vivement un dictionnaire à l'auteur."
+    kami colere "Alors. Je ne vais pas vous demander lequel d'entre vous a écrit ça. L'anonymat, c'est sacré ! Mais je recommande vivement un dictionnaire à l'auteur." id _kd_kami_id_43e38a2f (diffusion="plein_ecran")
     kami "Réautoriser le commerce, donc. Une phrase minuscule pour une pagaille potentiellement gigantesque !"
 
     pause 0.8
@@ -250,22 +242,17 @@ label _2_CAFETERIA_ANNONCE_KAMI:
     pause 0.4
     $ kd_music_cue(audio.music_kami, fadein=1.0, fadeout=0.6)
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Vote demain, quatorze heures ! Oui, c'est court. Vous avez perdu une journée à vous réveiller et à vous demander où étaient les toilettes."
+    kami professeur "Vote demain, quatorze heures ! Oui, c'est court. Vous avez perdu une journée à vous réveiller et à vous demander où étaient les toilettes." id _kd_kami_id_25c955bb (diffusion="plein_ecran")
     kami "Et n'oubliez pas : un seul vote contre suffit à tout envoyer à la poubelle. Les abstentions, elles, ne bloquent rien."
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Discutez ! Convainquez ! Pleurez ! Faites-vous de nouveaux amis ou perdez les anciens. Je prends tout !"
+    kami taquin "Discutez ! Convainquez ! Pleurez ! Faites-vous de nouveaux amis ou perdez les anciens. Je prends tout !" id fa12f3e5
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "Moi, je vais devoir mettre ça en français correct. Je refuse d'inscrire « ça serait bien » dans mes merveilleux Commandements."
+    kami colere "Moi, je vais devoir mettre ça en français correct. Je refuse d'inscrire « ça serait bien » dans mes merveilleux Commandements." id _kd_kami_id_5da2a5ff
     $ bc_show("nyra", "raison", px=-70, py=-50, pz=0.85)
     nyra raison "Et si votre reformulation change le sens du texte ?"
     $ bc_hide()
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Dans ce cas, ma chère, je vous conseille de bien lire avant de voter."
+    kami professeur "Dans ce cas, ma chère, je vous conseille de bien lire avant de voter." id _kd_kami_id_80acda69
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Bon, je vous laisse vous débrouiller. Et souvenez-vous : il suffit qu'un seul d'entre vous dise non. Ça devrait être amusant à regarder !"
+    kami champagne "Bon, je vous laisse vous débrouiller. Et souvenez-vous : il suffit qu'un seul d'entre vous dise non. Ça devrait être amusant à regarder !" id c1a74eb2
 
     hide screen kami_broadcast_ui
     stop music fadeout 1.0

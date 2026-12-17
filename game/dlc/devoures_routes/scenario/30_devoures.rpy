@@ -100,11 +100,7 @@ label devoures_j30:
     play sound sfx_announce
     if not kd_trial_live():
         show screen kami_broadcast_ui
-    if kd_trial_live():
-        $ trial_kami("professeur")
-    else:
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Dernier scrutin de cette édition. La proposition est la suivante : quiconque transgresse un Commandement verra désormais sa mémoire effacée, plutôt que d'être éliminé."
+    kami professeur "Dernier scrutin de cette édition. La proposition est la suivante : quiconque transgresse un Commandement verra désormais sa mémoire effacée, plutôt que d'être éliminé." id devoures_j30_0f301a41 (diffusion="conclave")
     kami "Vous pouvez voter."
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve

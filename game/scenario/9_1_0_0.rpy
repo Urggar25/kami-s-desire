@@ -19,25 +19,15 @@ label _9_1_0_0_REVEIL:
 
     kami "Booonjour, mes chers représentants ! J'espère que vous avez bien dormi, parce que certains d'entre vous semblent avoir eu une nuit particulièrement... active."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami taquin "Des portes qui s'ouvrent, qui se ferment, des petits déplacements dans les couloirs... Vous savez, à force, je vais finir par croire que vous avez une vie sans moi." id _kd_kami_id_3b2a7ae9
 
-    kami "Des portes qui s'ouvrent, qui se ferment, des petits déplacements dans les couloirs... Vous savez, à force, je vais finir par croire que vous avez une vie sans moi."
+    kami triste "Et ça, ce serait profondément blessant." id _kd_kami_id_3e913be7
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    kami amour "Mais je vous pardonne ! Je suis une déesse généreuse." id _kd_kami_id_92f12e86
 
-    kami "Et ça, ce serait profondément blessant."
+    kami professeur "Profitez bien de votre matinée. Je vous retrouverai cet après-midi pour notre vote sur les regroupements de plus de vingt personnes." id _kd_kami_id_798643ff
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-
-    kami "Mais je vous pardonne ! Je suis une déesse généreuse."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Profitez bien de votre matinée. Je vous retrouverai cet après-midi pour notre vote sur les regroupements de plus de vingt personnes."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "D'ici là, essayez de ne pas créer un incident diplomatique, une tentative de meurtre ou une nouvelle catastrophe sociale. J'aimerais beaucoup avoir quelques heures de tranquillité."
+    kami taquin "D'ici là, essayez de ne pas créer un incident diplomatique, une tentative de meurtre ou une nouvelle catastrophe sociale. J'aimerais beaucoup avoir quelques heures de tranquillité." id _kd_kami_id_4161e8f1
 
     hide screen kami_broadcast_ui
 
@@ -506,35 +496,15 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     kami "Puisque vous avez visiblement commencé le débat sans moi, je vais éviter de vous interrompre trop longtemps."
 
-    if kd_trial_live():
-        $ trial_kami("einstein")
-    else:
-        scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "Le texte soumis aujourd'hui est simple : autoriser les regroupements de plus de vingt personnes, idéalement après déclaration préalable auprès des autorités locales."
+    kami einstein "Le texte soumis aujourd'hui est simple : autoriser les regroupements de plus de vingt personnes, idéalement après déclaration préalable auprès des autorités locales." id _kd_kami_id_1834cf98 (diffusion="conclave")
     $ unlock_dossier_chapter(3)
     $ unlock_dossier_arg("p3_declaration")
 
-    if kd_trial_live():
-        $ trial_kami("professeur")
-    else:
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
+    kami professeur "À l'heure actuelle, le Commandement IV interdit les rassemblements dépassant cette limite lorsqu'ils ne sont pas autorisés." id f8189cf6 (diffusion="conclave")
 
-    kami "À l'heure actuelle, le Commandement IV interdit les rassemblements dépassant cette limite lorsqu'ils ne sont pas autorisés."
+    kami taquin "En d'autres termes, si vous votez pour, vos chers citoyens pourront de nouveau se réunir à vingt-et-un sans risquer de provoquer une crise existentielle de l'administration." id _kd_kami_id_4511bd51 (diffusion="conclave")
 
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "En d'autres termes, si vous votez pour, vos chers citoyens pourront de nouveau se réunir à vingt-et-un sans risquer de provoquer une crise existentielle de l'administration."
-
-    if kd_trial_live():
-        $ trial_kami("amour")
-    else:
-        scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-
-    kami "Quelle avancée historique."
+    kami amour "Quelle avancée historique." id e189f434 (diffusion="conclave")
 
     hide screen kami_broadcast_ui
 
@@ -630,35 +600,15 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     kami "C'est tout ?"
 
-    if kd_trial_live():
-        $ trial_kami("colere")
-    else:
-        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
+    kami colere "Personne ne veut expliquer que les festivals sont une menace contre l'ordre public ? Personne ne souhaite dénoncer le risque de révolte, de débauche ou d'effondrement moral ?" id _kd_kami_id_6ce1b506 (diffusion="conclave")
 
-    kami "Personne ne veut expliquer que les festivals sont une menace contre l'ordre public ? Personne ne souhaite dénoncer le risque de révolte, de débauche ou d'effondrement moral ?"
-
-    if kd_trial_live():
-        $ trial_kami("taquin")
-    else:
-        scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Même pas une petite dispute ?"
+    kami taquin "Même pas une petite dispute ?" id c08ec24b (diffusion="conclave")
 
     pause 0.5
 
-    if kd_trial_live():
-        $ trial_kami("triste")
-    else:
-        scene bg_diffusion_triste at adaptive_fullscreen with dissolve
+    kami triste "Vous me décevez." id _kd_kami_id_664973df (diffusion="conclave")
 
-    kami "Vous me décevez."
-
-    if kd_trial_live():
-        $ trial_kami("professeur")
-    else:
-        scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Très bien. Puisque vous insistez pour vous comporter comme des adultes raisonnables, procédons au vote."
+    kami professeur "Très bien. Puisque vous insistez pour vous comporter comme des adultes raisonnables, procédons au vote." id _kd_kami_id_4517d373 (diffusion="conclave")
 
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
@@ -716,25 +666,17 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     kami "Pas si vite."
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
+    kami taquin "Puisque vous êtes tous réunis et merveilleusement attentifs, j'ai encore une petite annonce à faire." id _kd_kami_id_8aa20aec
 
-    kami "Puisque vous êtes tous réunis et merveilleusement attentifs, j'ai encore une petite annonce à faire."
-
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "Et celle-ci sera également diffusée auprès de l'ensemble des districts."
+    kami professeur "Et celle-ci sera également diffusée auprès de l'ensemble des districts." id bdd61a64
 
     "Le ton de Kami change légèrement. Moins théâtral, plus proche de celui qu'elle utilise lorsqu'elle s'adresse officiellement au reste du monde."
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-
-    kami "Depuis le rétablissement progressif du commerce interdistrict, le volume de marchandises circulant entre les territoires augmente chaque jour."
+    kami einstein "Depuis le rétablissement progressif du commerce interdistrict, le volume de marchandises circulant entre les territoires augmente chaque jour." id _kd_kami_id_0aad62ac
 
     kami "Cette reprise est une excellente nouvelle, mais elle entraîne également une charge de contrôle bien supérieure pour les services actuellement responsables des zones logistiques."
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-
-    kami "De nouvelles missions rémunérées seront donc créées dans chaque district afin d'aider à la vérification des cargaisons."
+    kami professeur "De nouvelles missions rémunérées seront donc créées dans chaque district afin d'aider à la vérification des cargaisons." id b28df041
 
     kami "Les citoyens volontaires pourront participer au contrôle des conteneurs, à l'inspection des scellés, à la surveillance des zones de chargement et au signalement de toute anomalie."
 
@@ -742,13 +684,9 @@ label _9_1_0_0_CONCLAVE_ARRIVEE:
 
     think "La vérification des conteneurs."
 
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
+    kami amour "Vous vouliez davantage d'activité économique ? La voici ! Du travail, des récompenses et une meilleure sécurité commerciale." id _kd_kami_id_45b96bc1
 
-    kami "Vous vouliez davantage d'activité économique ? La voici ! Du travail, des récompenses et une meilleure sécurité commerciale."
-
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-
-    kami "Tout le monde est gagnant. Sauf, évidemment, les personnes qui auraient quelque chose à cacher dans une caisse."
+    kami taquin "Tout le monde est gagnant. Sauf, évidemment, les personnes qui auraient quelque chose à cacher dans une caisse." id _kd_kami_id_2376fd5d
 
     "Un petit rire accompagne sa dernière phrase."
 

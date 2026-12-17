@@ -63,8 +63,7 @@ label _6_0_1_REVEIL_CHAMBRE:
     kami "Debout, bande de pri... pri... privilégiés ! Dans quelques heures, vous déciderez si..."
     play sound "audio/sfx_glitch.mp3"
     kami "Si des millions de personnes ont le droit de rendre visite à leurs voisins !"
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Rendez-vous au Conclave à quatorze heures. Pas une minute en ret... en ret..."
+    kami professeur "Rendez-vous au Conclave à quatorze heures. Pas une minute en ret... en ret..." id _kd_kami_id_6cfc79bc (diffusion="plein_ecran")
     kami "Quatorze heures. Quatorze heures. Quatorze heures."
     $ bc_show("noam", "surpris")
     noam surpris "Kami ?"
@@ -356,8 +355,7 @@ label _6_0_1_TRANSITION_CONCLAVE:
     elen "Et pourquoi ça a changé ?"
     $ bc_hide()
     kami "Parce que j'en ai... j'en ai décidé ainsi, évidemment ! Tu veux aussi un justificatif si... signé ?"
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "Vous êtes attendus au Conclave. Merci. Mer... ci."
+    kami zen "Vous êtes attendus au Conclave. Merci. Mer... ci." id _kd_kami_id_1687aee7 (diffusion="plein_ecran")
     $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui
     $ bc_off()
@@ -495,8 +493,7 @@ label _6_0_1_CONCLAVE_START:
     kami "Non, Julian. Non, Julian."
     play sound "audio/sfx_glitch.mp3"
     "Sa voix se répète avec un décalage. Personne ne rit."
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Le texte soumis au vote porte sur la libre circulation des personnes entre les districts. Les conditions de son adoption restent inchangées : l'unanimité."
+    kami professeur "Le texte soumis au vote porte sur la libre circulation des personnes entre les districts. Les conditions de son adoption restent inchangées : l'unanimité." id _kd_kami_id_91158043 (diffusion="plein_ecran")
     kami "Vous pouvez poursuivre vos échanges. Je... je lancerai le scrutin quand..."
     play sound "audio/sfx_glitch.mp3"
     "L'image se fige, puis disparaît."
@@ -818,8 +815,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     "Elle le dit presque tout bas. Personne ne lui répond tout de suite."
     show screen kami_broadcast_ui
     $ kd_set_kami_glitch(4)
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Quelqu'un d'autre ? Dans MON système ?"
+    kami taquin "Quelqu'un d'autre ? Dans MON système ?" id eea1f064 (diffusion="plein_ecran")
     kami "Elias, mon chou. Tu as encore léché les câbles."
     $ bc_show("elias", "neutre")
     elias "J'ai jamais léché de câble !"
@@ -866,8 +862,7 @@ label _6_0_1_SIGNAL_INSTABLE:
     "Elle hausse les épaules. Je pose ma tablette à plat sur la table."
     show screen kami_broadcast_ui
     $ kd_set_kami_glitch(4)
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Oh ! Noam veut jouer au technicien ? C'est adorable."
+    kami fier "Oh ! Noam veut jouer au technicien ? C'est adorable." id _kd_kami_id_723eacb9 (diffusion="plein_ecran")
     kami "Vas-y. Coupe-moi, pour voir."
     $ kd_set_kami_glitch(0)
     hide screen kami_broadcast_ui

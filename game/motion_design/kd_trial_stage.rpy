@@ -139,12 +139,15 @@ init -1 python:
         except Exception:
             return KDTS_DEFAULT_FACE
 
+    def _kdts_has_expression(tag, expr):
+        # Une correspondance partielle peut désigner une image simple qui
+        # refuse les attributs au rendu (goumi.png ne permet pas « neutre »).
+        return bool(tag and expr and renpy.has_image((tag, expr), exact=True))
+
     def _kdts_has_sprite(tag, expr=None):
         if not tag or tag.startswith("__"):
             return False
-        if expr and renpy.has_image("%s %s" % (tag, expr)):
-            return True
-        return renpy.has_image("%s neutre" % tag)
+        return _kdts_has_expression(tag, expr) or _kdts_has_expression(tag, "neutre")
 
     def _kdts_expr(tag):
         """Expression de la réplique : attributs du say, puis sprite master, puis mémoire."""
@@ -153,16 +156,16 @@ init -1 python:
         except Exception:
             attrs = ()
         for a in attrs:
-            if isinstance(a, str) and not a.startswith("-") and renpy.has_image("%s %s" % (tag, a)):
+            if isinstance(a, str) and not a.startswith("-") and _kdts_has_expression(tag, a):
                 store.kd_trial_exprs[tag] = a
                 return a
         if renpy.showing(tag, layer="master"):
             for a in (renpy.get_attributes(tag, layer="master") or ()):
-                if renpy.has_image("%s %s" % (tag, a)):
+                if _kdts_has_expression(tag, a):
                     store.kd_trial_exprs[tag] = a
                     return a
         a = store.kd_trial_exprs.get(tag)
-        if a and renpy.has_image("%s %s" % (tag, a)):
+        if a and _kdts_has_expression(tag, a):
             return a
         return "neutre"
 
@@ -366,7 +369,7 @@ init -1 python:
                 pose = KAMI_DIFFUSION_DIR + "professeur.png"
             if renpy.loadable(pose):
                 inner.append(Transform(pose, zoom=0.62, xpos=210 - int(780 * 0.62), ypos=150 - int(330 * 0.62)))
-        elif _kdts_has_sprite(tag, expr):
+        elif _kdts_has_expression(tag, expr):
             cx, ctop = _kdts_face(tag)
             fs = 1.05
             inner.append(Transform(ImageReference("%s %s" % (tag, expr)), zoom=fs / KDTS_SPRITE_BASE,
@@ -546,7 +549,7 @@ init -1 python:
     def _kdts_expr_soft(tag):
         """Expression d'écoute d'un voisin (on ne fige pas un cri sur un figurant)."""
         e = store.kd_trial_exprs.get(tag, "neutre")
-        if e in ("colere", "colere_noire", "colere2", "rire", "rire_profond") or not renpy.has_image("%s %s" % (tag, e)):
+        if e in ("colere", "colere_noire", "colere2", "rire", "rire_profond") or not _kdts_has_expression(tag, e):
             e = "neutre"
         return e
 
@@ -740,7 +743,7 @@ init -1 python:
             return
         for member in members:
             tag, expr = member[:2]
-            if _kdts_has_sprite(tag, expr) and renpy.has_image("%s %s" % (tag, expr)):
+            if _kdts_has_expression(tag, expr):
                 store.kd_trial_exprs[tag] = expr
         # Dès la composition initiale, ne pas laisser une salle vide ou
         # l'écran de Kami pendant une narration sur les représentants.
@@ -815,7 +818,7 @@ init -1 python:
             raise ValueError("Plan de procès inconnu : %r" % kind)
         if kind == "monitor":
             tag = "kami"
-        elif kind != "room" and (not tag or not _kdts_has_sprite(tag)):
+        elif kind != "room" and (not tag or not _kdts_has_sprite(tag, expression)):
             return False
         skip = _kdts_skip()
         _kdts_migrate_art()
@@ -832,7 +835,7 @@ init -1 python:
                 trial_kami(expression)
             _kdts_shot_monitor(whip, d, skip)
         else:
-            expr = expression if expression and renpy.has_image("%s %s" % (tag, expression)) else _kdts_expr_soft(tag)
+            expr = expression if _kdts_has_expression(tag, expression) else _kdts_expr_soft(tag)
             store.kd_trial_exprs[tag] = expr
             if kind == "trio":
                 _kdts_shot_trio(tag, expr, whip, d, skip)

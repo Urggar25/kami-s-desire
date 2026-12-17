@@ -116,10 +116,8 @@ label _13_0_1_1_0_OBSERVATION:
 
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Bonjour, mes adorables représentants ! J'espère que vous avez bien profité de votre dernière nuit à l'abri de mes regards."
-    scene bg_diffusion_taquin at adaptive_fullscreen with Dissolve(.12)
-    kami "La récupération des brouilleurs est terminée. Je vous remercie de votre coopération, surtout ceux qui ont essayé de retenir mes robots dans leur chambre."
+    kami amour "Bonjour, mes adorables représentants ! J'espère que vous avez bien profité de votre dernière nuit à l'abri de mes regards." id _kd_kami_id_39c9330c (diffusion="plein_ecran")
+    kami taquin "La récupération des brouilleurs est terminée. Je vous remercie de votre coopération, surtout ceux qui ont essayé de retenir mes robots dans leur chambre." id _kd_kami_id_3e119cc4 (diffusion="fondu_12")
     kami "Et pour les petits estomacs qui réclament déjà leur déjeuner, votre prochaine livraison est toujours prévue pour demain. Passez une excellente journée !"
     hide screen kami_broadcast_ui
     scene bg_observation at adaptive_fullscreen with dissolve
@@ -339,8 +337,7 @@ label _13_0_1_1_CAFETERIA_ARRIVEE:
     $ hideGroup()
     play sound sfx_announce
     show screen kami_broadcast_ui
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Je viens de vérifier l'inventaire pour la quatrième fois, Noam. Il vous reste du café."
+    kami taquin "Je viens de vérifier l'inventaire pour la quatrième fois, Noam. Il vous reste du café." id _kd_kami_id_9e678226 (diffusion="plein_ecran")
     $ bc_show("noam", "surpris", reaction="surprise")
     noam surpris "Et en nourriture ?"
     $ bc_hide()

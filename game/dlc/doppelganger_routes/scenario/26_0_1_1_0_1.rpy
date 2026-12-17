@@ -154,12 +154,9 @@ label _26_0_1_1_0_1_DECOUVERTE:
     "Un carillon retentit dans les haut-parleurs. Sael relève la tête, les doigts encore sur le cou de Tomas."
     play sound sfx_announce
     $ hideGroup()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Ding, dong, ding, dong ! Une annonce exceptionnelle pour tous mes chers représentants !"
+    kami taquin "Ding, dong, ding, dong ! Une annonce exceptionnelle pour tous mes chers représentants !" id _kd_kami_id_3126772e (diffusion="plein_ecran_hud")
     kami "Un corps a été découvert dans la chambre d'Elen ! Oui, un vrai corps !"
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Tous les représentants sont invités à se rendre immédiatement sur les lieux de la découverte !"
+    kami amour "Tous les représentants sont invités à se rendre immédiatement sur les lieux de la découverte !" id f2ad16f3
     kami "Hiiii ! J'ai toujours voulu faire ça !"
     hide screen kami_broadcast_ui
     scene j26_elen_corps at adaptive_fullscreen with dissolve
@@ -976,14 +973,10 @@ label _26_0_1_1_0_1_REUNION:
     show screen kami_broadcast_ui
     play music audio.music_kami fadein 0.8 fadeout 0.7 volume 1.0 if_changed
     kami "Oh ! Un boycott collectif ? Vous êtes adorables !"
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
-    kami "Moi qui avais préparé un beau débat sur le droit d'exprimer son opinion..."
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "Je rappelle tout de même qu'un décès ne suspend pas automatiquement le calendrier du Conclave."
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Mais si vous ne participez pas, aucun nouveau Commandement ne sera adopté demain."
-    scene bg_diffusion_amour at adaptive_fullscreen with dissolve
-    kami "Allez, reposez-vous. Essayez juste de ne pas perdre un autre représentant, d'accord ?"
+    kami triste "Moi qui avais préparé un beau débat sur le droit d'exprimer son opinion..." id aee3799a (diffusion="plein_ecran")
+    kami einstein "Je rappelle tout de même qu'un décès ne suspend pas automatiquement le calendrier du Conclave." id _kd_kami_id_7d4f46d1
+    kami fier "Mais si vous ne participez pas, aucun nouveau Commandement ne sera adopté demain." id _kd_kami_id_8055bdb4
+    kami amour "Allez, reposez-vous. Essayez juste de ne pas perdre un autre représentant, d'accord ?" id d35cdcd3
     hide screen kami_broadcast_ui
     stop music fadeout 0.8
     scene bg_conclave at adaptive_fullscreen with dissolve

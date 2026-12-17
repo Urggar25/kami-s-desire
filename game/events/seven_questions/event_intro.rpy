@@ -9,46 +9,32 @@ label seven_questions_kami_intro:
     voix "Diffusion centrale active."
 
     play music "music/bgm_system_override.mp3" fadein 0.6
-    scene bg_diffusion_taquin at adaptive_fullscreen with fade
-    show screen kami_broadcast_ui
-
-    kami "[sq_intro_line(0)]"
+    kami taquin "[sq_intro_line(0)]" id seven_questions_kami_intro_54437ede (diffusion="noir_hud")
     kami "[sq_intro_line(1)]"
     kami "[sq_intro_line(2)]"
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(3)]"
+    kami professeur "[sq_intro_line(3)]" id seven_questions_kami_intro_f5c23103
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(4)]"
+    kami colere "[sq_intro_line(4)]" id seven_questions_kami_intro_6e37671f
 
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(5)]"
+    kami professeur "[sq_intro_line(5)]" id seven_questions_kami_intro_4e6f3680
 
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(6)]"
+    kami triste "[sq_intro_line(6)]" id seven_questions_kami_intro_a7732f35
 
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(7)]"
+    kami einstein "[sq_intro_line(7)]" id seven_questions_kami_intro_53059453
     kami "[sq_intro_line(8)]"
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(9)]"
+    kami fier "[sq_intro_line(9)]" id seven_questions_kami_intro_f2689c18
 
-    scene bg_diffusion_desespoir at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(10)]"
+    kami desespoir "[sq_intro_line(10)]" id seven_questions_kami_intro_dfdd88ff
 
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(11)]"
+    kami champagne "[sq_intro_line(11)]" id seven_questions_kami_intro_f474ac3a
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(12)]"
+    kami fier "[sq_intro_line(12)]" id seven_questions_kami_intro_89cded21
 
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(13)]"
+    kami colere "[sq_intro_line(13)]" id seven_questions_kami_intro_5a8f01dd
 
-    scene bg_diffusion_zen at adaptive_fullscreen with dissolve
-    kami "[sq_intro_line(14)]"
+    kami zen "[sq_intro_line(14)]" id seven_questions_kami_intro_96234e17
 
     pause 0.4
     hide screen kami_broadcast_ui

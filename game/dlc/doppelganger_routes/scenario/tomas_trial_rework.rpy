@@ -962,9 +962,7 @@ label _26_0_1_1_0_1_TRIAL_CLOSE:
     # Le verdict est une décision de sûreté du groupe, pas une exécution de Kami.
     $ trial_end()
     $ hideGroup()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Oh ! Vous organisez des procès maintenant ? Amusant. Et votre vote de demain ?"
+    kami taquin "Oh ! Vous organisez des procès maintenant ? Amusant. Et votre vote de demain ?" id kd_tomas_secret_round_9c0e7666 (diffusion="plein_ecran_hud")
     hide screen kami_broadcast_ui
     scene bg_conclave at adaptive_fullscreen with dissolve
     $ trial_session_resume(["julian", "elen", "noam"])
@@ -992,9 +990,7 @@ label _27_0_1_1_0_1_TOMAS_NEW:
     $ blink()
     "Je me réveille avant l'annonce. J'ai laissé ma tablette allumée sur le lit et le dossier de Tomas est encore ouvert. Je le ferme, puis je vais me laver."
     "À mon retour, le rappel du vote s'affiche. Je me demande si quelqu'un a vraiment envie de participer aujourd'hui."
-    scene bg_diffusion_triste at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Bonjour à tous ! Le vote devait commencer ce matin. J'ai bien reçu votre petite déclaration de boycott, Julian. Je vous laisse encore changer d'avis."
+    kami triste "Bonjour à tous ! Le vote devait commencer ce matin. J'ai bien reçu votre petite déclaration de boycott, Julian. Je vous laisse encore changer d'avis." id kd_tomas_secret_round_a86dedb1 (diffusion="plein_ecran_hud")
     pause 0.5
     kami "Non ? Eh bien, vote annulé. Ne venez pas vous plaindre des conséquences."
     hide screen kami_broadcast_ui
@@ -1239,9 +1235,7 @@ label _28_0_1_1_0_1_TOMAS_NEW:
         "La console se fige de nouveau. Elias appuie sur la touche une seconde fois."
         elias agace "Oh, mais merde !"
         $ hideGroup()
-        scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-        show screen kami_broadcast_ui
-        kami "Kael, Elias, vous êtes priés de quitter la salle d'observation. Son accès est temporairement suspendu."
+        kami colere "Kael, Elias, vous êtes priés de quitter la salle d'observation. Son accès est temporairement suspendu." id kd_tomas_secret_round_0960aab2 (diffusion="plein_ecran_hud")
         $ bc_show("kael", "mefiant")
         kael raison "Il suffit de nous dire si ça concerne notre sécurité."
         $ bc_hide()
@@ -1584,9 +1578,7 @@ label _29_0_1_1_0_1_TOMAS_NEW:
     noam inquiet "Tu crois qu'elle est encore dehors ?"
     kael inquiet "Noam, j'aimerais avoir une réponse à te donner. Je n'en ai pas."
     $ hideGroup()
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "J'ai reçu votre demande de renseignements. Je ne suis pas en mesure de confirmer les événements dont vous me parlez."
+    kami einstein "J'ai reçu votre demande de renseignements. Je ne suis pas en mesure de confirmer les événements dont vous me parlez." id kd_tomas_search_medical_8304563a (diffusion="plein_ecran_hud")
     $ bc_show("noam", "colere")
     noam colere "On a trouvé son corps ! Tu veux qu'on te l'apporte ?"
     $ bc_hide()
@@ -1652,9 +1644,7 @@ label _29_0_1_1_0_1_TOMAS_ASSAULT:
     pause 0.6
     play sound "audio/sfx_kami_alert.wav"
     $ hideGroup()
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Un incident extérieur est en cours. Les déplacements dans les zones proches des hublots sont provisoirement déconseillés."
+    kami colere "Un incident extérieur est en cours. Les déplacements dans les zones proches des hublots sont provisoirement déconseillés." id kd_tomas_search_medical_b0fd31a0 (diffusion="plein_ecran_hud")
     hide screen kami_broadcast_ui
     scene bg_cafeteria at adaptive_fullscreen with dissolve
     $ showGroup([("kael", "inquiet", 0.22), ("elias", "surpris", 0.49), ("noam", "inquiet", 0.77)])
@@ -1674,9 +1664,7 @@ label _29_0_1_1_0_1_TOMAS_ASSAULT:
     play sound "audio/sfx_laser_canon.mp3"
     with hpunch
     $ hideGroup()
-    scene bg_diffusion_colere at adaptive_fullscreen with dissolve
-    show screen kami_broadcast_ui
-    kami "Intrusion extérieure. Éloignez-vous immédiatement des hublots. Mes installations orbitales prennent en charge l'interception."
+    kami colere "Intrusion extérieure. Éloignez-vous immédiatement des hublots. Mes installations orbitales prennent en charge l'interception." id kd_tomas_search_medical_5ddbb626 (diffusion="plein_ecran_hud")
     $ bc_show("kael", "inquiet")
     kael raison "Kami, il y a des appareils dans notre secteur. Ils essaient de nous joindre ?"
     $ bc_hide()

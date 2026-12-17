@@ -24,8 +24,7 @@ label _30_0_1_1_0_0_REVEIL:
 
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Bonjour, bonjouuur ! Debout, mes chers représentants ! Aujourd'hui est un grand jour !"
+    kami champagne "Bonjour, bonjouuur ! Debout, mes chers représentants ! Aujourd'hui est un grand jour !" id _kd_kami_id_9da0c7fa (diffusion="plein_ecran")
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
 
@@ -42,8 +41,7 @@ label _30_0_1_1_0_0_REVEIL:
     iris inquiet "J'ai regardé toute la nuit. J'ai dû m'endormir une fois, dix minutes, pas plus."
 
     $ hideGroup()
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Dans deux petites minutes, nous procéderons au dernier vote de cette édition du Conclave ! Je vous rappelle la proposition : quiconque transgresse un Commandement verra désormais sa mémoire effacée, plutôt que d'être éliminé."
+    kami professeur "Dans deux petites minutes, nous procéderons au dernier vote de cette édition du Conclave ! Je vous rappelle la proposition : quiconque transgresse un Commandement verra désormais sa mémoire effacée, plutôt que d'être éliminé." id _kd_kami_id_9ed76e83 (diffusion="plein_ecran")
     kami "Je sais, je sais ! C'est émouvant. Presque un mois ensemble, et nous voilà déjà arrivés à notre ultime décision."
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
@@ -68,8 +66,7 @@ label _30_0_1_1_0_0_REVEIL:
 
     noam inquiet "Kami ! Il reste deux minutes ! Il faut que tu nous fasses ouvrir !"
     $ hideGroup()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Je ne peux pas discuter avec tous les représentants individuellement, Noam. Il faut être ponctuel !"
+    kami taquin "Je ne peux pas discuter avec tous les représentants individuellement, Noam. Il faut être ponctuel !" id f6a2aefa (diffusion="plein_ecran")
     $ bc_show("noam", "colere")
     noam colere "On nous a enfermés ! Tu nous entends, oui ou non ?!"
 
@@ -99,8 +96,7 @@ label _30_0_1_1_0_0_VOTE:
     "L'écran reste sur le menu habituel. Le Codex ne propose aucun vote."
 
     $ hideGroup()
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Et... c'est terminé !"
+    kami fier "Et... c'est terminé !" id _kd_kami_id_30963dda (diffusion="plein_ecran")
 
     stop music fadeout 0.15
 
@@ -118,8 +114,7 @@ label _30_0_1_1_0_0_VOTE:
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
     $ hideGroup()
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Une dernière petite annonce avant nos adieux : la navette pour la Terre décollera dans trente minutes exactement. Je vous invite à récupérer vos effets personnels et à vous présenter à l'embarquement sans tarder !"
+    kami champagne "Une dernière petite annonce avant nos adieux : la navette pour la Terre décollera dans trente minutes exactement. Je vous invite à récupérer vos effets personnels et à vous présenter à l'embarquement sans tarder !" id de711772 (diffusion="plein_ecran")
     kami "Les retardataires devront se débrouiller. Vous savez comme les transports peuvent être compliqués à organiser !"
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
@@ -270,8 +265,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
 
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Dernière vérification des systèmes terminée. Merci à tous de vous être présentés à l'heure !"
+    kami professeur "Dernière vérification des systèmes terminée. Merci à tous de vous être présentés à l'heure !" id b502e9da (diffusion="plein_ecran")
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Je débouche devant le sas au moment où un panneau passe du vert au rouge. De l'autre côté de la baie, la navette est encore là."
@@ -280,8 +274,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
     iris peur "ATTENDEZ ! OUVREZ ! ON EST LÀ !"
     noam colere "KAMI ! ARRÊTE LE DÉCOLLAGE !"
 
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Oh ! Voilà les retardataires. Vous auriez dû partir un peu plus tôt, mes petits chéris."
+    kami taquin "Oh ! Voilà les retardataires. Vous auriez dû partir un peu plus tôt, mes petits chéris." id _kd_kami_id_781aeae7 (diffusion="plein_ecran")
 
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Les moteurs montent en puissance. Un hublot de la navette donne sur le couloir d'embarquement, et je distingue plusieurs silhouettes derrière la vitre."
@@ -327,8 +320,7 @@ label _30_0_1_1_0_0_FIN_NAVETTE:
     "Je voudrais lui répondre. Je voudrais trouver n'importe quelle explication, même absurde, mais la seule chose que je parviens à faire est de regarder les onze personnes derrière cette vitre."
     "Il y a onze sièges occupés. Tous les représentants, sauf Iris. Et pourtant je suis ici, à côté d'elle."
 
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Décollage !"
+    kami fier "Décollage !" id a728d4d0 (diffusion="plein_ecran")
 
     scene black with vpunch
     "Le grondement des moteurs couvre nos voix. La navette s'écarte lentement du quai, puis accélère jusqu'à disparaître derrière les panneaux du sas."
@@ -397,8 +389,7 @@ label _30_0_1_1_0_0_FIN_PRODUCTION:
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
     $ hideGroup()
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Embarquement terminé ! Je remercie tous les représentants ayant rejoint la navette."
+    kami champagne "Embarquement terminé ! Je remercie tous les représentants ayant rejoint la navette." id e793833c (diffusion="plein_ecran")
     kami "Décollage dans trois... deux... un !"
 
     scene black with vpunch
@@ -425,13 +416,11 @@ label _30_0_1_1_0_0_FIN_PRODUCTION:
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
     $ hideGroup()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Mais enfin, pourquoi tant d'inquiétude ? Vous n'allez tout de même pas croire que je vais abandonner deux de mes représentants préférés !"
+    kami taquin "Mais enfin, pourquoi tant d'inquiétude ? Vous n'allez tout de même pas croire que je vais abandonner deux de mes représentants préférés !" id bfd68e6e (diffusion="plein_ecran")
     $ bc_show("noam", "inquiet")
     noam inquiet "Tu vas envoyer une autre navette ?"
     $ bc_hide()
-    scene bg_diffusion_champagne at adaptive_fullscreen with dissolve
-    kami "Évidemment ! Une autre rotation est prévue. Vous pourrez embarquer tous les deux."
+    kami champagne "Évidemment ! Une autre rotation est prévue. Vous pourrez embarquer tous les deux." id _kd_kami_id_876ca1cf
 
     scene bg_chambre_iris at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "peur", 0.35), ("noam", "fatigue", 0.65)])
@@ -442,35 +431,30 @@ label _30_0_1_1_0_0_FIN_PRODUCTION:
     noam fatigue "Ouais. Ouais, j'ai cru qu'on allait rester ici..."
 
     $ hideGroup()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Petite précision, toutefois ! La prochaine navette ne dessert pas la Terre."
+    kami taquin "Petite précision, toutefois ! La prochaine navette ne dessert pas la Terre." id _kd_kami_id_352924e0 (diffusion="plein_ecran")
 
     "Iris s'immobilise contre moi."
     $ bc_show("noam", "inquiet")
     noam inquiet "Comment ça ?"
     $ bc_hide()
-    scene bg_diffusion_fier at adaptive_fullscreen with dissolve
-    kami "Elle transporte les robots du Conclave vers une station de production. Vous voyagerez avec eux. C'est très pratique : il reste de la place !"
+    kami fier "Elle transporte les robots du Conclave vers une station de production. Vous voyagerez avec eux. C'est très pratique : il reste de la place !" id f34b5b40
     $ bc_show("iris", "colere")
     iris colere "Non. On veut rentrer sur Terre. C'était le principe depuis le début !"
     noam colere "Tu nous avais promis qu'on repartirait après le dernier vote !"
 
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Et je vous propose de repartir, Noam ! Tu ne vas quand même pas discuter chaque détail de l'itinéraire ?"
+    kami taquin "Et je vous propose de repartir, Noam ! Tu ne vas quand même pas discuter chaque détail de l'itinéraire ?" id _kd_kami_id_2506bff7
     $ bc_show("noam", "colere")
     noam colere "Une station de production, c'est pas la Terre !"
     $ bc_hide()
-    scene bg_diffusion_einstein at adaptive_fullscreen with dissolve
-    kami "Oh, mais tu sais combien ça coûte, d'organiser un tel trajet ? Une navette entière pour deux personnes ?! Un peu de bon sens, voyons !"
+    kami einstein "Oh, mais tu sais combien ça coûte, d'organiser un tel trajet ? Une navette entière pour deux personnes ?! Un peu de bon sens, voyons !" id d3ffbf80
 
     "Je regarde Iris. Ses bras ont glissé le long de son corps. Elle ouvre la bouche, puis la referme, incapable de trouver quelque chose à répondre."
 
     $ bc_show("iris", "desaccord")
     iris desaccord "On n'a rien demandé de tout ça. On veut juste rentrer chez nous."
     $ bc_hide()
-    scene bg_diffusion_taquin at adaptive_fullscreen with dissolve
-    kami "Et moi, je veux éviter le gaspillage. Tu vois ? Nous avons tous nos petites envies !"
+    kami taquin "Et moi, je veux éviter le gaspillage. Tu vois ? Nous avons tous nos petites envies !" id cbf1214a
 
     "Un nouveau silence tombe dans la chambre. Le moteur de la navette pour la Terre n'est déjà plus audible."
     "Je voudrais savoir où se trouve cette station, qui y travaille et pourquoi on y envoie les robots. Je voudrais surtout savoir si nous en reviendrons."
@@ -698,8 +682,7 @@ label _30_0_1_1_0_0_VENTILATION:
     play sound "audio/trailer/trl_alarm_low.wav"
     pause 1.0
     $ hideGroup()
-    scene bg_diffusion_professeur at adaptive_fullscreen with dissolve
-    kami "Attention, chers passagers ! Le départ de la navette est imminent. Veuillez terminer votre embarquement !"
+    kami professeur "Attention, chers passagers ! Le départ de la navette est imminent. Veuillez terminer votre embarquement !" id _kd_kami_id_37429108 (diffusion="plein_ecran")
 
     scene bg_conduit_reseau at adaptive_fullscreen with dissolve
     $ showGroup([("iris", "peur", 0.22), ("noam", "inquiet", 0.78)])
