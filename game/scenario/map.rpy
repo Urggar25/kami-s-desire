@@ -147,9 +147,10 @@ init python:
         "_DEV18_CONCLAVE": ("conclave", _("Rejoindre le scrutin de 14 h au Conclave"), "bg_conclave"),
         "_DEV18_IRIS": ("dortoir", _("Prendre des nouvelles d’Iris dans sa chambre"), "bg_chambre_iris"),
         "_DEV18_PARTAGE": ("cafeteria", _("Rejoindre la cafétéria pour le partage du soir"), "bg_devoures_cafeteria_locked"),
-        "_DEV19_IRIS": ("dortoir", _("Apporter le repas à Iris"), "bg_chambre_iris"),
+        "_DEV19_IRIS": ("dortoir", _("Apporter le repas à Iris"), "bg_dortoir"),
+        "_DEV19_IRIS_SANS_REPAS": ("dortoir", _("Prendre des nouvelles d’Iris"), "bg_dortoir"),
         "_DEV19_MAINTENANCE": ("maintenance", _("Demander conseil à Kael et Elias"), "bg_maintenance"),
-        "_DEV19_DORTOIR": ("dortoir", _("Revenir dans sa chambre"), "bg_dortoir"),
+        "_DEV19_DORTOIR": ("dortoir", _("Revenir dans sa chambre"), "couloir_dortoir"),
         "_DEV17_ATELIER": ("maintenance", _("Rejoindre Elias à la maintenance"), "bg_maintenance"),
         "_DEV16_CHAMBRE": ("dortoir", _("Retourner dans sa chambre"), "bg_dortoir"),
     }
