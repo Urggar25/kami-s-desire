@@ -23,7 +23,7 @@ label devoures_j18:
         "Je tire le tiroir, regarde le fond et le referme. La deuxième fois, ça ne m'étonne même plus qu'il soit vide."
     "Je me lave les dents avant de partir. Le goût du dentifrice me donne l'impression d'avoir mangé quelque chose, ce qui est une raison assez triste de s'attarder au lavabo."
     "Hier soir, Kael est resté assis près de mon bureau après m'avoir annoncé que les vidéos de ma chambre avaient été supprimées."
-    "J'ai encore sa question dans la tête : comment être sûr qu'un souvenir s'est vraiment passé comme on se le rappelle ? Je lui ai demandé ce qu'il voulait dire. Il a regardé mon chargeur, puis il a changé de sujet."
+    "J'ai encore sa question dans la tête : comment être sûr qu'un souvenir s'est vraiment passé comme on se le rappelle ? J'ai attendu qu'il m'en dise plus. On en est restés là, et je n'ai toujours pas compris ce qu'il voulait me demander."
     "J'ouvre la conversation avec lui. J'écris « Et pour hier ? » avant d'effacer. Il faudrait peut-être que je sache moi-même ce que j'attends comme réponse."
     noam fatigue "Bon. J'irai lui parler plus tard."
     "Je bois un verre d'eau. Mon estomac proteste et je laisse le deuxième verre de côté."
