@@ -12,6 +12,7 @@ label devoures_j19:
     $ cafeteria_food_level = "empty"
     $ devoures_j19_yanma_project = False
     $ devoures_j19_ryn_response = "refus"
+    $ scripted_room_current = "chambre"
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(6.0,1.3) with dissolve
     "Je me réveille sur le côté, le bras coincé sous l'oreiller. J'ai passé la nuit à changer de position sans trouver celle qui me ferait oublier mon ventre."
     "Sur le bureau, j'ai posé hier soir deux petites parts dans un sachet propre. J'ai même écrit « Iris » dessus, comme si quelqu'un risquait de les confondre avec un banquet."
@@ -97,7 +98,9 @@ label devoures_j19:
     $ hideGroup()
     stop music fadeout .9
 
-    $ current_period = "Fin de matinée"
+    $ current_period = "Matin"
+    $ scripted_room_current = "chambre"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_devoures19_exit_iris
     scene couloir_dortoir at adaptive_fullscreen with dissolve
     "Dans le couloir, je relis une ancienne demande d'assistance. « Reçue ». « En cours de traitement ». Les mêmes deux phrases sur toutes les lignes."
     "Je pourrais encore aller voir Nyra. Elle me dirait qu'elle relance Kami, et moi je lui demanderais de relancer une fois de plus."
@@ -185,7 +188,7 @@ label devoures_j19:
     call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_maintenance") from _call_devoures19_exit_maintenance
     call CORRIDOR_NAVIGATION("maintenance") from _call_devoures19_walk_dortoir
     $ current_scene_active = None
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    scene bg_dortoir at adaptive_fullscreen with dissolve
     $ kd_music_cue(audio.music_suspicion, fadein=1.2)
     "Ryn attend près de l'entrée du dortoir. Quand je passe, il recule d'un pas pour me laisser circuler, puis il me suit du regard."
     $ showGroup([("ryn","fatigue",.31),("noam","neutre",.7)], instant=True)
@@ -273,10 +276,10 @@ label devoures_j19:
     scene bg_dortoir at adaptive_fullscreen with dissolve
     "Je suis enfin arrivé devant les chambres. J'ai encore chaud au visage. Je voudrais m'asseoir chez moi et ne parler à personne pendant une heure."
     "Une voix arrive du couloir. J'entends le prénom d'Iris et je ralentis sans vraiment y penser."
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    scene bg_dortoir at adaptive_fullscreen with dissolve
     $ showGroup([("sael","fatigue",.33),("lysa","neutre",.7)], instant=True)
     "Sael et Lysa sont à quelques pas, près d'une porte entrouverte. Elles parlent suffisamment bas pour ne pas réveiller quelqu'un ; je reste de l'autre côté du passage."
-    sael fatigue "Je suis passée la voir après le déjeuner. Je lui ai proposé de l'accompagner à l'infirmerie. Encore. Et elle m'a dit qu'elle préférait rester là."
+    sael fatigue "Je suis passée la voir en début d’après-midi. Je lui ai proposé de l'accompagner à l'infirmerie. Encore. Et elle m'a dit qu'elle préférait rester là."
     lysa raison "Elle me l'a dit aussi. Elle est épuisée, Sael. Je pense pas qu'elle fasse ça pour t'embêter."
     sael agace "Je sais bien ! C'est pas ce que je dis. Mais ça fait plusieurs jours qu'elle nous décrit des douleurs et des vertiges. Quand je lui propose qu'on essaie de comprendre, elle refuse."
     lysa neutre "Peut-être qu'elle a peur de ce qu'on pourrait lui trouver. Ou qu'elle a pas envie de passer sa journée sur un lit encore plus froid."
@@ -304,6 +307,7 @@ label devoures_j19:
     $ close_up("sael", z=1.58, t=.17)
     pause .4
     $ release_cam(t=.12)
+    $ hideGroup()
     scene black with Dissolve(.45)
     call devoures_day_end(19) from _call_devoures19_day_end
     jump devoures_j20
