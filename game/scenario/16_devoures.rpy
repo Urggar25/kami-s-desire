@@ -364,6 +364,11 @@ label devoures_j16:
     kael reflechit "Il faut qu'on trouve les matériaux nécessaires mais c'est pas impossible."
     elias sourire "Okey cheffe, on s'en charge."
     think "Depuis quand ils sont si proches ces deux-là ?"
+    "Le terminal de la salle émet un bip au moment où Elen ferme son carnet."
+    elen reflexion "Attendez. Y a un message pour le dix-huit."
+    "Je lis par-dessus son épaule : le scrutin de quatorze heures portera sur la publication des quantités en réserve et du prochain ravitaillement dans chaque district."
+    mara agace "Dans chaque district. Pas ici, bien sûr."
+    nyra raison "Non. Mais si t'attends une livraison chez toi, au moins tu sauras ce qui reste et quand ça repart. On en parlera le dix-huit."
     "Les chaises raclent. Mara reprend son verre et attend que Nyra soit occupée avec Elias pour se lever. Je recule pour la laisser passer ; elle passe sans me regarder."
     $ hideGroup()
     stop music fadeout .85

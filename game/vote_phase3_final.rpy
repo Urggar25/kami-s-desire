@@ -1,4 +1,4 @@
-# Phase 3 — Vote final + dépouillement animé
+# Phase 3 — Vote final (choix) ; dépouillement : systems/votes/vote_tally.rpy
 
 default amendement_passe = False
 default vote_phase3_player_choice = None
@@ -77,8 +77,9 @@ init python:
         random.shuffle(results)
         return results
 
-    def vote_phase3_tally_step():
-        """Dépouille 1 vote aléatoire et le retire de la liste restante."""
+    def vote_phase3_tally_step(play_sound=True):
+        """Dépouille 1 vote aléatoire et le retire de la liste restante.
+        play_sound=False : l'écran de dépouillement joue le son à la révélation."""
         if store.vote_phase3_tally_done:
             return
 
@@ -97,7 +98,9 @@ init python:
         if (getattr(store, "current_day", 0) == 3 or (getattr(store, "current_day", 0) == 15 and getattr(store, "vote_phase3_amendment_override", None))) and rep_vote == "contre" and store.vote_phase3_counts["contre"] == 1:
             store.j3_vote_first_against_hold = True
 
-        if rep_vote == "pour":
+        if not play_sound:
+            pass
+        elif rep_vote == "pour":
             vote_phase3_safe_play("audio/sfx_vote_pour.wav", "audio/sfx_beep.mp3")
         elif rep_vote == "abstention":
             vote_phase3_safe_play("audio/sfx_vote_abstention.wav", "audio/sfx_paper.mp3")
@@ -199,32 +202,12 @@ transform vote_phase3_panel_breathe:
     ease 1.4 alpha 0.86
     repeat
 
-transform vote_phase3_card_reveal:
-    alpha 0.0
-    yoffset 20
-    easeout 0.35 alpha 1.0 yoffset 0
-
-transform vote_phase3_ballot_pop:
-    zoom 0.92
-    alpha 0.0
-    easeout 0.22 zoom 1.08 alpha 1.0
-    easein 0.18 zoom 1.0
-
 
 transform j3_vote_urgent_pulse:
     alpha .035
     ease .32 alpha .12
     ease .32 alpha .035
     repeat
-
-transform j3_vote_verdict_flash:
-    alpha .28
-    easeout .65 alpha 0.0
-
-transform j3_vote_verdict_in:
-    alpha 0.0
-    zoom .97
-    easeout .3 alpha 1.0 zoom 1.0
 
 screen vote_screen(allowed_choices=None, duration=10, archive_vote=False):
     modal True
@@ -381,160 +364,8 @@ screen vote_phase3_choice_card(choice_id, icon, label, subtitle, color, fill):
                 text kd_tr(subtitle) xalign 0.5 text_align 0.5 xmaximum 420 size 27 color "#D7D2C8" font "fonts/Barlow-Light.ttf"
 
 
-screen vote_phase3_tally_screen():
-    modal True
-    zorder 230
-
-    $ total_votes = max(1, len(vote_phase3_results))
-    $ progress_ratio = float(vote_phase3_tally_index) / float(total_votes)
-    $ current_label = kd_tr(vote_phase3_current_vote.upper()) if vote_phase3_current_vote else "..."
-    $ j3_tally = current_day == 3
-    $ dramatic_tally = j3_tally or (current_day == 15 and vote_phase3_amendment_override is not None)
-    $ pour_color = "#5DFF9A" if j3_tally else "#43A8FF"
-    $ contre_color = "#FF4D6D" if j3_tally else "#FF4747"
-    $ current_color = {"pour": pour_color, "abstention": "#F2B63E", "contre": contre_color}.get(vote_phase3_current_vote, "#9BA7B4")
-
-    add "bg_conclave" at adaptive_fullscreen
-    add Solid("#02060DE8")
-    add Solid("#FFFFFF07", xsize=1920, ysize=20) at vote_phase3_scanline
-
-    fixed:
-        xfill True
-        yfill True
-
-        hbox:
-            xpos 58 ypos 34 spacing 14
-            text "//" size 34 color "#AEB8C2" font "fonts/Rajdhani-SemiBold.ttf"
-            vbox:
-                spacing 2
-                text "DÉPOUILLEMENT DES VOTES" size 36 color "#E8EEF4" font "fonts/Rajdhani-SemiBold.ttf"
-                text "Les votes sont secrets - les résultats seuls comptent." size 22 color "#AEB8C2" font "fonts/Barlow-Light.ttf"
-
-        hbox:
-            xpos 1380 ypos 46 spacing 16
-            text "PHASE 3/3" size 22 color "#AEB8C2" font "fonts/Rajdhani-SemiBold.ttf"
-            for pi in range(1, 4):
-                add Solid("#FF3F3F" if pi == 3 else "#69717A", xsize=22, ysize=22)
-
-        frame:
-            xpos 58 ypos 128 xsize 1804 ysize 180
-            background Fixed(
-                Solid("#071018DA"),
-                Solid("#6C7A8655", ysize=1),
-                Solid("#6C7A8655", ysize=1, yalign=1.0),
-                Solid("#4CB7FF66", xsize=3),
-                Solid("#4CB7FF66", xsize=3, xalign=1.0),
-            )
-            padding (36, 24)
-            vbox:
-                xalign 0.5
-                spacing 12
-                text "AMENDEMENT N°1" xalign 0.5 size 25 color "#4CB7FF" font "fonts/Rajdhani-SemiBold.ttf" kerning 4
-                text kd_tr(vote_phase3_amendment_text()) xalign 0.5 text_align 0.5 size 30 color "#F2F5F8" font "fonts/Barlow-Light.ttf" xmaximum 1500 line_spacing 4
-
-        hbox:
-            xpos 0 ypos 348 xsize 1920 spacing 22
-            null width 415
-            add Solid("#FF3F3F88", xsize=8, ysize=8) yalign 0.5
-            add Solid("#6C7A8633", xsize=245, ysize=1) yalign 0.5
-            text "COMPTAGE DES VOTES" size 30 color "#E2E8EF" font "fonts/Rajdhani-SemiBold.ttf" kerning 3
-            add Solid("#6C7A8633", xsize=245, ysize=1) yalign 0.5
-            add Solid("#FF3F3F88", xsize=8, ysize=8) yalign 0.5
-
-        text "Bulletin [vote_phase3_tally_index] / [total_votes]" xalign 0.5 ypos 392 size 22 color "#AEB8C2" font "fonts/Barlow-Light.ttf"
-
-        if vote_phase3_current_vote:
-            frame:
-                xpos 760 ypos 426 xsize 400 ysize 82
-                at vote_phase3_ballot_pop
-                background Fixed(Solid("#08111CE8"), Solid(current_color, xsize=4), Solid(current_color, xsize=4, xalign=1.0))
-                padding (18, 10)
-                vbox:
-                    xalign 0.5 yalign 0.5 spacing 2
-                    text "BULLETIN DÉPOUILLÉ" xalign 0.5 size 16 color "#93A1AE" font "fonts/Rajdhani-SemiBold.ttf" kerning 3
-                    text current_label xalign 0.5 size 34 color current_color font "fonts/Rajdhani-SemiBold.ttf"
-
-        hbox:
-            xpos 162 ypos 530 spacing 40
-            use vote_phase3_count_card("POUR", "pour", pour_color, "+", vote_phase3_counts["pour"], total_votes)
-            use vote_phase3_count_card("ABSTENTION", "abstention", "#F2B63E", "=", vote_phase3_counts["abstention"], total_votes)
-            use vote_phase3_count_card("CONTRE", "contre", contre_color, "-", vote_phase3_counts["contre"], total_votes)
-
-        frame:
-            xpos 162 ypos 842 xsize 1596 ysize 96
-            background Fixed(Solid("#081018DD"), Solid("#FF3F3F66", xsize=4), Solid("#6C7A8644", ysize=1), Solid("#6C7A8644", ysize=1, yalign=1.0))
-            padding (30, 18)
-            hbox:
-                spacing 28
-                text "!" size 44 color "#FF4747" font "fonts/Rajdhani-SemiBold.ttf"
-                vbox:
-                    spacing 4
-                    text "RÈGLE D’UNANIMITÉ" size 24 color "#FF4747" font "fonts/Rajdhani-SemiBold.ttf" kerning 2
-                    text "Si une seule personne vote contre, l’amendement est immédiatement refusé. L’abstention ne bloque pas l’adoption." size 22 color "#D5D9DE" font "fonts/Barlow-Light.ttf"
-
-        frame:
-            xpos 58 ypos 960 xsize 1804 ysize 92
-            background Fixed(Solid("#071018E2"), Solid("#6C7A8644", ysize=1), Solid("#4CB7FF55", xsize=3), Solid("#4CB7FF55", xsize=3, xalign=1.0))
-            padding (32, 12)
-            vbox:
-                xalign 0.5 spacing 4
-                text "STATUT" xalign 0.5 size 20 color "#AEB8C2" font "fonts/Rajdhani-SemiBold.ttf" kerning 3
-                text kd_tr(vote_phase3_status_text()) xalign 0.5 text_align 0.5 size 31 color (contre_color if vote_phase3_counts["contre"] > 0 else pour_color if j3_tally and vote_phase3_tally_done else "#E8EEF4") font "fonts/Barlow-Light.ttf"
-
-        bar:
-            xpos 560 ypos 1060 xsize 800 ysize 8
-            value AnimatedValue(value=progress_ratio, range=1.0, delay=0.35)
-            left_bar Solid("#4CB7FF")
-            right_bar Solid("#1A2339")
-
-    timer 0.9 repeat True action If(
-        vote_phase3_tally_done or (dramatic_tally and j3_vote_first_against_hold),
-        true=NullAction(),
-        false=Function(vote_phase3_tally_step)
-    )
-
-    if dramatic_tally:
-        if j3_vote_first_against_hold:
-            add Solid("#FF4D6D") at j3_vote_verdict_flash
-            if not j3_tally:
-                text _("VETO — AMENDEMENT REJETÉ") xalign .5 ypos 325 size 46 color "#FF8792" outlines [(3, "#02060D", 0, 0)]
-            timer 1.65 action SetVariable("j3_vote_first_against_hold", False)
-        elif vote_phase3_tally_done:
-            add Solid(pour_color if vote_phase3_counts["contre"] == 0 else contre_color) at j3_vote_verdict_flash
-            timer 1.8 action Return(True)
-    else:
-        timer 2.0 repeat True action If(
-            vote_phase3_tally_done,
-            true=Return(True),
-            false=NullAction()
-        )
-
-screen vote_phase3_count_card(title, key, color, icon, count, total_votes):
-    frame:
-        xsize 506 ysize 285
-        at vote_phase3_card_reveal
-        background Fixed(
-            Solid("#070D14DD"),
-            Solid(color + "99", xsize=2),
-            Solid(color + "99", xsize=2, xalign=1.0),
-            Solid(color + "55", ysize=1),
-            Solid(color + "55", ysize=1, yalign=1.0),
-        )
-        padding (24, 26)
-        vbox:
-            xalign 0.5
-            spacing 20
-            text kd_tr(title) xalign 0.5 size 34 color color font "fonts/Rajdhani-SemiBold.ttf" kerning 3
-            text "[count]" xalign 0.5 size 60 color "#E8EEF4" font "fonts/Rajdhani-SemiBold.ttf"
-            text "Voix" xalign 0.5 size 24 color "#AEB8C2" font "fonts/Barlow-Light.ttf"
-            bar:
-                xalign 0.5
-                xsize 330
-                ysize 8
-                value AnimatedValue(value=count, range=total_votes, delay=0.35)
-                left_bar Solid(color)
-                right_bar Solid("#27313A")
-            text icon xalign 0.5 size 30 color color font "fonts/Rajdhani-SemiBold.ttf"
+# Écran de dépouillement : voir systems/votes/vote_tally.rpy
+# (screen vote_phase3_tally_screen, habillage VERSUS).
 
 
 # -----------------------------

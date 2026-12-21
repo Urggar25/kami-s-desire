@@ -852,14 +852,43 @@ init -1 python:
         store.kd_trial_last_shot = kind
         return True
 
-    def trial_leave(tag):
+    def trial_leave(tag, animated=False):
         """Retire un représentant qui quitte réellement son siège."""
         if not getattr(store, "kd_trial_active", False):
             return
+        animated_actor = False
+        if animated and kd_trial_live() and not _kdts_skip() and store.kd_trial_last_tag == tag:
+            kind = store.kd_trial_last_shot
+            at_list = renpy.get_at_list("kdt_actor", layer="kdtrial") or []
+            if (kind in KDTS_FRAMES or kind == "trio") and at_list and renpy.showing("kdt_actor", layer="kdtrial"):
+                expr = _kdts_expr_soft(tag)
+                scale = .76 if kind == "trio" else KDTS_FRAMES[kind][0]
+                actor = _kdts_sprite(tag, expr, scale)
+                _kdts_show("kdt_actor", actor, at_list + [kdt_actor_walk_out], 10)
+                _kdts_hide("kdt_chroma_r", "kdt_chroma_c")
+                renpy.pause(.25)
+                _kdts_hide("kdt_actor")
+                animated_actor = True
+        if animated and tag in store.group_members:
+            # Nettoyer également le sprite de secours sans toucher aux autres.
+            state = store.char_state.get(tag, {})
+            layer = state.get("layer", "master")
+            if renpy.showing(tag, layer=layer):
+                renpy.hide(tag, layer=layer)
+            states, positions = dict(store.char_state), dict(store.char_pos)
+            states.pop(tag, None)
+            positions.pop(tag, None)
+            store.char_state, store.char_pos = states, positions
+            store.group_members = [a for a in store.group_members if a != tag]
         store.kd_trial_cast = [a for a in store.kd_trial_cast if a != tag]
         store.kd_trial_seen = [a for a in store.kd_trial_seen if a != tag]
         if store.kd_trial_last_tag == tag:
-            trial_view("room")
+            if animated_actor:
+                _kdts_hide_card()
+                store.kd_trial_last_tag = None
+                store.kd_trial_last_shot = None
+            else:
+                trial_view("room")
 
     def kd_trial_live():
         return bool(getattr(store, "kd_trial_active", False) and _kdts_enabled() and kd_trial_conclave_visible())
@@ -908,6 +937,12 @@ default kd_trial_kami_expr = "professeur"
 # ------------------------------------------------------------
 
 # Caméra d'un élément : entrée (whip / coupe) puis travelling lent.
+transform kdt_actor_walk_out:
+    subpixel True
+    alpha 1.0
+    xoffset 0
+    easein .25 xoffset 100 alpha 0.0
+
 transform kdt_cam(xp, yp, xa, ya, z, xo0=0, yo0=0, z0=1.0, b0=0.0, b1=0.0, t=0.0, dx=0, dy=0, dz=0.0, drift=10.0):
     subpixel True
     xpos xp
