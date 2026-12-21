@@ -1,268 +1,316 @@
+# Les Dévorés — J19 : la première possibilité de sortir du silence.
+# Quatre temps : Iris, recherche Yanma, fouille exigée, doute sur Iris.
+# La nourriture conservée est celle du partage de J18, pas un stock nouveau.
+default devoures_j19_yanma_project = False
+default devoures_j19_ryn_response = "refus"
+
 label devoures_j19:
     $ current_day = 19
     $ day_id = 19
     $ roadmap_set_current("day_devoures_19")
     $ current_period = "Matin"
     $ cafeteria_food_level = "empty"
+    $ devoures_j19_yanma_project = False
+    $ devoures_j19_ryn_response = "refus"
+    $ scripted_room_current = "chambre"
     scene bg_chambre at adaptive_fullscreen, kd_sensory_focus(6.0,1.3) with dissolve
-
-    "J'ai mal dormi. J'ai soif et mon gobelet est cassé."
-    "J'entends deux personnes rire dans le couloir. J'essaie de reconnaître l'une des voix en reposant le gobelet."
-    play sound "audio/sfx_door.mp3" volume .24
-    "La porte claque avant que j'y arrive."
-    "Je prends le sac du bureau et je vais voir Iris."
-
-    scene bg_chambre_iris at adaptive_fullscreen with dissolve
-    play music audio.music_friendship_02 fadein 1.4 volume .42 if_changed
-    $ showGroup([("iris", "fatigue", .32), ("noam", "inquiet", .68)], instant=True)
-    iris fatigue "T'as une gueule affreuse. J'aurais aimé que ça vienne de l'éclairage, mais t'es encore pire avec la porte ouverte."
-    noam neutre "On peut fermer la porte si ça t'aide à supporter ma gueule."
-    iris fatigue "Non, laisse. Ça fait du bien, un peu d'air. Tu peux mettre la carafe là ? Pas dessous, Noam. Sur la chaise. Si je me penche, j'ai envie de vomir."
-    "Je pose la carafe. Elle n'a même pas défait ses lacets."
-    noam inquiet "Ça t'a réveillée cette nuit ? Le truc au ventre."
-    iris fatigue "Toute la nuit. J'ai réussi à m'endormir quand je me suis dit que j'allais devoir me lever. Ça, mon cerveau sait très bien faire."
-    iris colere "Et non, je veux pas que tu demandes à Elen de venir. Elle était là à six heures avec un bol vide, elle savait plus quoi mettre dedans. Ça lui a fait du mal de me voir et j'ai pas su quoi lui dire."
-    noam inquiet "Je peux lui dire que tu dors."
-    iris fatigue "Tu peux lui dire que je suis de mauvaise humeur. Elle te croira plus facilement."
-    $ close_up("iris", z=1.62)
-    iris fatigue "Tu peux rester encore deux minutes, toi. Seulement si t'as rien à faire. Et arrête de regarder mes mains comme ça, il fait froid."
-    noam inquiet "T'as eu une réponse pour l'infirmerie ?"
-    iris agace "Non. Sael est passée et elle m'a dit qu'elle allait demander de l'aide aussi. J'ai trois personnes qui demandent de l'aide pour moi, apparemment, et j'ai toujours aussi mal."
-    if devoures_j18_iris_help:
-        iris fatigue "Je lui ai parlé du vertige d'hier. Je sais que t'avais proposé de lui en parler, mais elle était déjà là. Ça t'évitera de raconter l'histoire une quatrième fois."
-        noam neutre "Tant mieux. Je voulais surtout qu'elle sache que c'est pas juste un mal de ventre."
-        iris raison "Je lui ai dit exactement ça. Avec des mots un peu plus simples."
-
-    noam raison "J'aimerais que quelqu'un vérifie ce que t'as. Même si ça vient pas de la nourriture."
-    iris fatigue "Moi aussi, Noam. Tu crois que ça m'amuse ?"
-    noam inquiet "Non. Je sais pas quoi faire."
-    iris fatigue "Arrête de me le demander. Ça fait dix fois que je te réponds rien."
-    "Je m'apprête à repartir."
-    iris fatigue "Eh ! Je t'ai pas dit de partir."
-    noam agace "Mais tu viens de..."
-    iris agace "Je t'ai dit d'arrêter de me demander ce que tu pouvais faire. Tu peux être chiant sans me rendre service, c'est dans tes compétences."
-    noam neutre "Très bien. Je vais te parler d'un truc dont t'as absolument rien à foutre."
-    iris fatigue "Vas-y."
-    noam neutre "Lysa a récupéré la tablette de Tomas. J'ai vu combien de fichiers il avait sur le même sujet. Dix-sept."
-    iris reflexion "Seulement ?"
-    noam surpris "Tu fais pareil ?"
-    iris fatigue "Non. Je leur donne des noms différents. J'en ai un qui s'appelle « celui que j'utilise », mais je sais plus lequel c'est."
-    noam sourire "Et t'en as combien ?"
-    iris neutre "J'en sais rien. C'est pour ça que ça m'énerve quand quelqu'un veut ranger mes trucs."
-    noam sourire "Juliette écrit « important » au début des messages. Tout est important. Quand elle m'envoie une liste de courses, elle met un point d'exclamation."
-    iris sourire "T'oublies souvent ses courses ?"
-    noam agace "C'est pas la question."
-    iris fatigue "Ça y ressemble."
-    noam neutre "Une fois. Enfin, plusieurs fois, mais une seule fois j'avais oublié la seule chose pour laquelle elle m'avait envoyé au magasin."
-    iris reflexion "C'était quoi ?"
-    noam fatigue "Je m'en rappelle plus."
-    iris sourire "Ah, elle doit être heureuse avec toi."
-    "Je souris. Elle a fermé les yeux ; j'attends un peu avant de reprendre."
-    noam inquiet "Tu voudrais qu'on lui envoie un message ? À quelqu'un de chez toi, je veux dire."
-    iris fatigue "J'aimerais bien. Mais si Kami accepte de transmettre un message, le premier que je veux envoyer, c'est pas un mot aux gens qui m'attendent. Je veux un appel à quelqu'un qui puisse venir ici."
-    noam raison "Je vais revoir Nyra."
-    iris agace "Et je t'interdis de leur dire que j'ai demandé à faire mes adieux."
-    noam inquiet "Je comptais pas..."
-    iris fatigue "Je sais. Je préfère te prévenir."
-    "Je prends une des deux couvertures pliées au pied du lit. Il n'y a presque plus de place sur la chaise."
-    if devoures_provisions > 0:
-        if devoures_provisions == 1:
-            "Il reste un sachet au fond. Le bruit du plastique suffit pour qu'Iris ouvre les yeux."
-        else:
-            "Je vide les [devoures_provisions] sachets sur le bureau. Un d'eux glisse sous la carafe ; Iris me le montre sans bouger la tête."
-        menu:
-            "Proposer les derniers sachets à Iris et à ceux qui en ont besoin.":
-                noam raison "J'ai gardé ça de l'autre jour. Dis-moi si tu veux en goûter un, n'importe lequel. Le reste, je l'emmène à la cafétéria. J'en peux plus de les compter tous les matins."
-                iris fatigue "Laisse-m'en un fermé. Pas le truc que t'as mis près de la carafe, il est mou. Ça, à gauche. Merci. J'ai dit merci, pas la peine de recommencer à me regarder."
-                $ devoures_provisions -= 1
-                if devoures_provisions > 0:
-                    "Je donne les derniers à Sael en sortant. Elle les ouvre devant Ryn ; ils partagent avec les gens qui attendent près de la cuisine."
-            "Garder les derniers sachets pour moi.":
-                "Je replie les sachets dans le sac. Iris détourne la tête pour essayer de boire, et je pourrais lui en parler à ce moment-là. Je ne le fais pas."
-                "Plus tard, je mange les derniers au cours de la journée, par petits bouts, dans ma chambre. Je garde les emballages sur le bureau jusqu'au soir, sans savoir pourquoi."
-        $ devoures_provisions = 0
+    "Je me réveille sur le côté, le bras coincé sous l'oreiller. J'ai passé la nuit à changer de position sans trouver celle qui me ferait oublier mon ventre."
+    "Sur le bureau, j'ai posé hier soir deux petites parts dans un sachet propre. J'ai même écrit « Iris » dessus, comme si quelqu'un risquait de les confondre avec un banquet."
+    if devoures_j18_iris_portions > 0:
+        "Je vérifie le sachet. Les deux parts sont toujours là, à peine assez pour couvrir le fond."
     else:
-        "Il n'y a que des miettes dans le sac. Je me demande pourquoi je l'ai pris. Iris me voit le poser, mais elle ne demande rien."
-        iris fatigue "On peut se dire qu'on en reparle demain ? J'ai envie de fermer les yeux cinq minutes sans avoir besoin de répondre à quelqu'un."
-    "Je reste le temps qu'elle essaie une gorgée. Elle me fait signe de sortir quand elle voit que je ne sais plus où mettre mes mains."
+        "Le sachet est vide. J'avais cru qu'on aurait de quoi lui garder quelque chose, mais le dernier partage n'a rien laissé."
+    "Je regarde une dernière fois la porte. Hier, Iris m'a demandé de venir avec elle à l'infirmerie si les vertiges continuaient. Je compte bien lui rappeler."
+    $ current_scene_active = "_DEV19_IRIS"
+    $ conclave_lock = False
+    $ dortoir_lock = False
+    $ free_time_active = False
+    $ exploration_libre_active = False
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_devoures19_exit_chambre
+    call CORRIDOR_NAVIGATION("dortoir") from _call_devoures19_walk_iris
+    $ current_scene_active = None
+    scene bg_chambre_iris at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_friendship_02, fadein=1.2)
+    play sound "audio/sfx_knock.mp3" volume .24
+    "Je frappe. Iris répond au bout d'un moment. Elle est toujours au lit, mais elle a changé de position depuis hier ; sa couverture est tassée contre le mur."
+    $ showGroup([("iris","fatigue",.32),("noam","inquiet",.69)], instant=True)
+    iris fatigue "Tu peux entrer. Si c'est pour m'annoncer qu'on a encore décidé de ne pas voter, je te préviens, j'ai déjà donné mon avis."
+    noam neutre "J'ai connu des accueils plus chaleureux. Tu tiens un registre des visites, maintenant ?"
+    iris agace "Je note surtout les gens qui ouvrent la porte pour demander si je respire. Ça ferait un sacré tableau."
+    noam raison "C'est gentil, j'ai pensé à t'apporter à manger plutôt que de te poser la question."
+    iris surpris "À manger ? Attends, vous avez retrouvé quelque chose ?"
+    if devoures_j18_iris_portions > 0:
+        "Je dépose le sachet sur la chaise. Iris se redresse trop vite, s'arrête pour reprendre son souffle, puis le regarde sans le toucher."
+        noam neutre "Deux petites rations du partage d'hier. C'est pas grand-chose, mais elles sont pour toi."
+        iris reflexion "Deux ? T'as fait comment pour en trouver deux alors qu'on était douze autour de la table ?"
+        noam raison "Tomas t'a donné la sienne. Il a insisté. Il pense que tu en as plus besoin que lui pour récupérer."
+        iris agace "Évidemment. Et je suppose qu'il t'a dit qu'il avait des réserves."
+        noam fatigue "Ouais. Il a dit qu'il pouvait attendre."
+        iris fatigue "Ça lui ressemble. Il est capable de dire qu'il a de la réserve même si ses jambes tremblent."
+        noam raison "Tu veux que je lui rapporte ?"
+        iris surpris "Non ! Enfin... je veux dire, attends. Il a pas mangé hier, du coup ?"
+        noam neutre "Il avait sa place, son verre et rien dans l'assiette. Il est resté avec nous. Je lui ai demandé deux fois s'il était sûr."
+        iris fatigue "Je vais lui écrire. Il a une façon de rendre les choses gênantes, ce type. Tu lui demandes rien et voilà qu'il t'offre son repas."
+        noam sourire "Je peux lui transmettre une plainte officielle."
+        iris agace "Commence par le remercier. Après, tu peux lui dire que je le trouve idiot."
+        "Elle défait le papier. Je m'attendais à devoir insister pour qu'elle goûte au premier morceau."
+        "Elle le mange rapidement, puis le second, avec une concentration qui me fait détourner les yeux vers la tablette posée sur son lit."
+        noam neutre "Ça passe ?"
+        iris fatigue "Pour l'instant. Je sais, c'est pas une réponse très scientifique. Mais j'avais faim, Noam. Vraiment faim."
+        noam sourire "Ça me fait plaisir de te voir manger quelque chose."
+        iris agace "Alors regarde-moi finir le papier. C'est passionnant, je t'assure."
+        $ devoures_j18_iris_portions = 0
+    else:
+        "Je lui montre le sachet vide avant qu'elle se fasse une fausse idée."
+        noam fatigue "J'avais espéré pouvoir te mettre deux parts de côté. En fait, il restait rien. Tomas a proposé de renoncer à la sienne, mais le partage était déjà fini."
+        iris fatigue "Bon. Va pas t'inventer des repas pour me faire plaisir. On aura peut-être quelque chose demain."
+        noam inquiet "Le vingt et un, Iris. Pas demain."
+        iris agace "Je sais. J'essaie de compter les nuits, ça va un peu plus vite."
+    "Elle essaie de remettre le sachet plié sur la chaise. Sa main s'arrête à mi-chemin ; elle attend, le poignet posé sur la couverture."
+    noam inquiet "T'as encore eu des vertiges ?"
+    iris fatigue "Un peu en me levant. Et j'ai passé une mauvaise nuit. Si tu veux le détail, je peux te faire un tableau avec les heures."
+    noam raison "Justement, hier tu m'as demandé de venir avec toi à l'infirmerie si ça recommençait."
+    iris fatigue "Oui. Je sais ce que j'ai dit."
+    noam neutre "Alors on y va. Je t'aide à marcher, on regarde ce qu'il y a là-bas et on rentre. C'est pas une expédition."
+    iris agace "Pas ce matin. J'ai réussi à m'installer sans avoir mal partout. J'ai envie de dormir, pas de me faire déplacer dans un autre lit."
+    noam inquiet "Mais on n'en sait rien, de ce que t'as. Ça peut être autre chose que la faim. Même si tu me dis que t'as juste besoin de repos, moi je peux pas le vérifier."
+    iris raison "Et tu comptes vérifier quoi ? Tu sais te servir du matériel de l'infirmerie, maintenant ?"
+    noam fatigue "Non. Mais on peut au moins regarder s'il y a une procédure, un examen automatique, quelque chose."
+    iris agace "J'ai fait une demande. Sael en a fait une. Nyra aussi, à ce qu'elle m'a dit. Si je vais là-bas pour attendre devant le même écran, on aura juste changé de pièce."
+    noam raison "On peut demander à Elias de venir regarder les appareils. Il saura peut-être..."
+    iris colere "Noam. Arrête. C'est mon ventre, pas un problème de câblage. Je veux pas qu'on fasse entrer toute la station dans ma chambre."
+    "J'avale ma réponse. Elle tire un peu sur le drap, suffisamment pour cacher le sachet que je viens d'apporter."
+    iris fatigue "Je sais que tu t'inquiètes. J'ai pas besoin que tu me le répètes toutes les trente secondes. Là, je voudrais juste ne pas avoir à me lever."
+    noam fatigue "D'accord. Je vais pas te forcer."
+    iris neutre "Merci. Tu vois, on progresse."
+    noam inquiet "Tu me promets au moins de m'écrire si ça empire ? Pas seulement si t'as besoin d'une bouteille."
+    iris agace "Si ça empire, je t'écris. Si je m'endors, en revanche, tu me laisses dormir. Ça, c'est la partie compliquée pour toi."
+    noam sourire "Je vais faire de mon mieux. Et je vais remercier Tomas."
+    iris fatigue "Fais-le. Mais pas devant tout le monde. Il va vouloir me rendre la politesse en s'excusant d'avoir eu faim."
+    noam neutre "Je te reconnais bien, là."
+    iris agace "Quelle chance. Moi j'aimerais bien me reconnaître dans autre chose qu'une couverture."
+    "Elle s'allonge et ferme les yeux. Je reste encore assez longtemps pour entendre sa respiration ralentir, puis je récupère mon sac."
+    iris fatigue "Noam ?"
+    noam inquiet "Ouais ?"
+    iris neutre "Merci d'être venu. Même quand je t'engueule."
+    noam sourire "Ça arrive assez souvent pour que j'aie pris l'habitude."
+    iris agace "Sors, maintenant."
+    $ hideGroup()
+    stop music fadeout .9
+
+    $ current_period = "Matin"
+    $ scripted_room_current = "chambre"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_dortoir") from _call_devoures19_exit_iris
+    scene couloir_dortoir at adaptive_fullscreen with dissolve
+    "Dans le couloir, je relis une ancienne demande d'assistance. « Reçue ». « En cours de traitement ». Les mêmes deux phrases sur toutes les lignes."
+    "Je pourrais encore aller voir Nyra. Elle me dirait qu'elle relance Kami, et moi je lui demanderais de relancer une fois de plus."
+    "Il existe forcément un moyen de demander de l'aide sans passer par elle. La radio me vient tout de suite à l'esprit, puis le règlement : prendre contact avec l'extérieur est interdit."
+    "J'efface le message que j'étais en train de rédiger. Elias connaît la station mieux que moi. Et Kael est le genre de type qui démonte un objet juste parce qu'il se demande pourquoi il n'est pas déjà en morceaux."
+    $ current_scene_active = "_DEV19_MAINTENANCE"
+    call CORRIDOR_NAVIGATION("dortoir") from _call_devoures19_walk_maintenance
+    $ current_scene_active = None
+    scene bg_maintenance at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_daily_02, fadein=1.2)
+    $ showGroup([("elias","fatigue",.18),("kael","reflexion",.49),("noam","neutre",.81)], instant=True)
+    "Elias a étalé des boîtiers ouverts sur l'établi. Kael essaie d'en faire tenir deux côte à côte sans laisser les fils se toucher."
+    elias agace "Non, pas là. Je viens de te dire que celui-là fonctionne. Si tu le poses sur l'autre, on va encore passer l'après-midi à chercher pourquoi il s'allume plus."
+    kael neutre "Je les ai pas branchés, Elias."
+    elias fatigue "Je sais. Je préfère avoir raison avant qu'il soit trop tard."
+    noam sourire "Je peux repasser quand vous aurez terminé de vous engueuler ?"
+    kael sourire "Ça dépend. Tu comptes revenir cette semaine ?"
+    elias agace "Entrez, maintenant. J'ai plus assez de salive pour vous faire peur."
+    noam neutre "C'est au sujet d'Iris. Enfin, pas directement. Je voulais vous demander quelque chose."
+    kael inquiet "Ça va toujours pas ?"
+    noam fatigue "Elle dit qu'elle a besoin de repos, elle veut pas aller à l'infirmerie. Je lui ai apporté ses deux parts ce matin et elle a réussi à manger, mais..."
+    elias raison "Deux parts ?"
+    noam raison "Tomas a laissé la sienne hier soir. Je lui ai gardé ce qui était prévu."
+    elias fatigue "Ah. D'accord. Je demanderai à Tomas comment il tient debout. Qu'est-ce qu'on peut faire pour toi ?"
+    noam reflexion "On a des appareils de communication ici. Mais chaque fois qu'on essaie de demander de l'aide, on retombe sur Kami. Est-ce qu'il existe un moyen d'envoyer un message dehors autrement ?"
+    elias reflexion "Tu me poses une question ou tu me demandes d'enfreindre le règlement ? Parce que je voudrais savoir de quoi je suis accusé avant de répondre."
+    noam fatigue "Je te demande ce qui est techniquement possible. Après, on verra."
+    kael neutre "Il parle de la radio, j'imagine."
+    noam raison "Justement, la radio est interdite. Je pensais qu'il devait exister autre chose."
+    elias raison "Le règlement interdit d'initier un contact avec l'extérieur. Ce n'est pas écrit « sauf si vous trouvez un appareil original »."
+    noam agace "Je connais le règlement ! Iris n'arrive plus à se lever et personne nous répond. Je voudrais juste savoir si on a un autre moyen."
+    "Elias repose un tournevis. Ce n'est pas un grand geste, mais je vois qu'il a arrêté de penser à ses boîtiers."
+    elias fatigue "Les communications que je peux tester passent par des relais. Sans accès aux services extérieurs, je peux faire parler deux salles entre elles, pas la Terre avec nous."
+    noam inquiet "Et si on faisait passer un message autrement qu'avec une voix ? Une suite de signes, de chiffres, n'importe quoi. Quelque chose que quelqu'un puisse comprendre."
+    kael reflexion "Attends. Autrement qu'avec une voix..."
+    "Il cherche sa tablette entre les boîtiers, la trouve sous une feuille de plastique et fait défiler une vieille note."
+    kael raison "Ça me rappelle un truc. Les ondes Yanma. J'avais lu un article sur un système qui utilisait des impulsions codées pour transmettre des informations très loin, dans l'espace."
+    noam surpris "Les quoi ?"
+    elias reflexion "Yanma ? J'ai déjà vu le nom. Pas sur nos équipements, sur une référence de maintenance. Mais je me souviens plus de quoi ça parlait."
+    kael neutre "C'est pas une radio pour discuter. Tu n'envoies pas une conversation. Tu envoies un signal, un code, et la personne à l'autre bout doit pouvoir le reconnaître et le décoder."
+    noam raison "Donc on pourrait envoyer « on a besoin d'aide » ?"
+    kael reflexion "En théorie, oui. Mais il faut déjà savoir sous quelle forme l'envoyer. Et il faut quelqu'un pour écouter. C'est pas parce qu'on arrive à produire un signal que la Terre va se précipiter ici."
+    elias raison "Et il te faut un émetteur. Je regarde cet atelier depuis des jours, j'ai pas vu un appareil avec « Yanma » écrit dessus."
+    kael sourire "Tu serais déçu s'il y avait une étiquette aussi pratique."
+    elias agace "Je serais surtout très content de pas devoir démonter tous les tiroirs."
+    noam neutre "T'en as déjà utilisé un, Kael ?"
+    kael fatigue "Non. Jamais. J'ai lu des trucs dessus et je trouvais ça plutôt élégant, sur le papier. Dans la vraie vie, j'imagine qu'on passe surtout beaucoup de temps à régler des choses qui marchent pas."
+    noam reflexion "Et on peut en fabriquer un ? Avec ce qu'il y a ici ?"
+    kael reflexion "J'en sais rien. On pourrait peut-être essayer de reproduire un émetteur très simple, mais je dois retrouver comment ça fonctionne. Là, je te parle de mémoire et ça date."
+    elias raison "Si vous voulez savoir si on a les pièces, il faut d'abord une liste. Je vais pas commencer à arracher des modules d'une console de sécurité parce que Kael se souvient vaguement d'un schéma."
+    kael neutre "J'ai pas dit qu'on allait arracher quoi que ce soit."
+    elias neutre "C'est ce que tu dis toujours au début."
+    "Je regarde leurs deux boîtiers. Ils sont presque identiques. Elias a dessiné un petit trait noir sur celui qui fonctionne."
+    noam inquiet "Si c'était faisable... il faudrait combien de temps ?"
+    kael raison "T'as pas entendu ? J'ai même pas le schéma. Laisse-moi une journée pour comprendre si ça vaut le coup de chercher des pièces."
+    noam fatigue "Une journée, je peux attendre. Enfin, ça dépend pour qui."
+    kael inquiet "Je sais. Pour Iris. Je vais regarder, Noam. Mais je te promets pas un miracle."
+    elias reflexion "Il y a encore un problème. Si on met vraiment en marche ce genre d'appareil, on risque de brouiller quelque chose qu'on ne connaît pas. Les communications de la station, les instruments, j'en sais rien."
+    kael raison "Justement. On ne branche rien avant d'avoir compris la fréquence, ou ce qui en tient lieu. Et on teste sans émettre vers l'extérieur."
+    noam reflexion "Tu sais au moins qui pourrait t'aider à trouver des informations ?"
+    kael neutre "Tomas. Il est beaucoup plus calé que moi sur les systèmes qu'on utilisait dans les anciennes installations orbitales. Et si je me trompe de technologie, il se fera un plaisir de me le dire."
+    elias sourire "Ça, on peut lui faire confiance."
+    noam sourire "J'aurais pas cru être content que Tomas vienne nous expliquer pendant une heure pourquoi on a tort."
+    kael neutre "Lui non plus, je pense."
+    elias reflexion "Avant de lui en parler, mettez-vous d'accord sur ce que vous voulez faire. Un appel de détresse, c'est toujours un contact vers l'extérieur. Si Kami l'apprend, elle pourra vous opposer le règlement."
+    noam raison "On n'a encore rien envoyé. On cherche juste si ça existe. Et si quelqu'un peut intervenir pour Iris, je veux au moins pouvoir envisager de le prévenir."
+    kael fatigue "On peut chercher. Mais je vais pas construire un truc dangereux dans ton dos. D'abord le schéma, ensuite on discute tous les trois."
+    noam neutre "D'accord. Je te laisse travailler."
+    kael raison "Attends, il y a une chose. Si tu vas voir Iris, ne lui dis pas qu'on a trouvé une solution. On a trouvé un nom. C'est tout."
+    noam fatigue "Ouais. Je sais. J'avais presque commencé à y croire."
+    elias neutre "Tu peux y croire un peu, c'est pas interdit. C'est l'étape d'après qui l'est."
+    "Kael recommence à déplacer ses boîtiers. Cette fois, Elias ne lui dit rien jusqu'au moment où il prend le mauvais."
+    elias colere "L'AUTRE, Kael ! J'ai mis une marque dessus !"
+    kael surpris "Ah. J'avais cru que c'était une rayure."
+    noam sourire "Bonne chance pour les ondes."
+    $ devoures_j19_yanma_project = True
+    $ unlock_codex_page("ondes_yanma")
+    $ hideGroup()
+    stop music fadeout .7
+
+    $ current_period = "Après-midi"
+    "Je passe une bonne partie du retour à essayer de retrouver le mot que Kael a employé. Yanma. Je le tape sur ma tablette pour ne pas l'oublier, puis je range l'appareil."
+    "J'ai envie de boire. Je n'ai pas envie de retourner à la cafétéria. Je décide de passer chez moi."
+    $ current_scene_active = "_DEV19_DORTOIR"
+    call MAYBE_PLAY_SCRIPTED_DOOR("couloir", "couloir_maintenance") from _call_devoures19_exit_maintenance
+    call CORRIDOR_NAVIGATION("maintenance") from _call_devoures19_walk_dortoir
+    $ current_scene_active = None
+    scene bg_dortoir at adaptive_fullscreen with dissolve
+    $ kd_music_cue(audio.music_suspicion, fadein=1.2)
+    "Ryn attend près de l'entrée du dortoir. Quand je passe, il recule d'un pas pour me laisser circuler, puis il me suit du regard."
+    $ showGroup([("ryn","fatigue",.31),("noam","neutre",.7)], instant=True)
+    ryn fatigue "Noam. Tu rentres ?"
+    noam neutre "Ouais. Pourquoi ?"
+    ryn reflexion "Je voulais te demander un truc. Pas devant les autres. Enfin, je voudrais éviter qu'on recommence à gueuler pour rien."
+    noam agace "Ça commence pas très bien."
+    ryn raison "Il y a quelques jours, t'avais encore un sac de nourriture. On l'a tous vu, et on sait que t'en as apporté une partie à la cafétéria."
+    noam raison "Je l'ai apporté pour que tout le monde en profite. C'est devenu un problème ?"
+    ryn fatigue "Non. Attends que j'aie fini. Je dis pas que t'as rien donné."
+    noam fatigue "D'accord. Je t'écoute."
+    ryn raison "On a vérifié le stockage. Il reste rien. Les deux derniers morceaux ont été distribués hier. Mais moi, je sais pas ce qu'il y avait exactement dans ton sac avant."
+    if devoures_reported_provisions:
+        noam agace "Nyra a vu le sac. Elen a tout noté. Tu veux que je te fasse signer une copie du carnet ?"
+        ryn fatigue "Elles ont noté ce que t'as apporté. Pas forcément ce qui pouvait rester dans ta chambre."
+    else:
+        noam colere "Tu veux refaire l'interrogatoire de Nyra ? Je lui ai déjà expliqué d'où venait le sac. J'en avais pas des centaines."
+        ryn raison "Je te parle pas de la provenance. Je te parle de ce qu'il pourrait en rester."
+    ryn raison "Si on regardait juste chez toi, cinq minutes, on serait fixés. Tu nous montres le tiroir, on vérifie qu'il est vide et c'est fini."
+    noam surpris "Pardon ?"
+    ryn reflexion "J'ai dit « on ». Toi et moi. J'ai pas envie de venir avec une délégation."
+    noam colere "Mais t'es complètement malade ? Tu veux entrer dans ma chambre et fouiller mes affaires parce que j'ai fait l'erreur de partager ce que j'avais ?"
+    ryn agace "Je te demande la permission ! Justement parce que je veux pas entrer sans toi."
+    noam raison "Et je te réponds non."
+    ryn fatigue "D'accord. Mais tu peux comprendre pourquoi j'insiste. On n'a plus rien et personne ne sait comment on a pu tout manger aussi vite."
+    noam agace "Tu penses vraiment que j'ai un garde-manger derrière mon lit ?"
+    ryn raison "Je sais pas. Tu me demandes ce que je pense et c'est ça le problème : je sais plus quoi penser."
+    "Il parle moins fort que d'habitude. À plusieurs reprises, il regarde la porte derrière moi, comme s'il attendait qu'un autre représentant arrive."
+    ryn fatigue "Si j'avais été le seul à recevoir un sac, tu m'aurais demandé si j'en avais encore ?"
+    noam reflexion "Je t'aurais demandé si t'avais de quoi partager. Pas si je pouvais vérifier tes sous-vêtements."
+    ryn agace "Je veux pas fouiller tes sous-vêtements ! Je veux voir s'il reste de la bouffe."
+    noam raison "Alors pourquoi ça devrait être chez moi ? Pourquoi tu demandes pas à tout le monde ?"
+    ryn fatigue "Parce que toi, on sait que t'en avais. Je vais pas faire comme si j'avais vu quelqu'un d'autre avec un sac."
+    "Je cherche une réponse, et c'est précisément ce qui m'agace. Je suis en train de me justifier d'avoir apporté à manger."
+    menu:
+        "Rappeler à Ryn ce que j'ai déjà partagé.":
+            $ devoures_j19_ryn_response = "partage"
+            noam colere "Je suis venu avec mon propre sac pendant que vous comptiez les miettes du frigo. Si j'avais voulu tout garder, j'aurais pu le faire sans que tu t'en aperçoives. Tu me remercies en me demandant d'ouvrir mes tiroirs ?"
+            ryn fatigue "Je t'ai remercié. Je te l'ai dit ce jour-là. Ça change pas le fait que j'ai faim aujourd'hui."
+            noam agace "Moi aussi, j'ai faim. On est douze dans cette situation."
+        "Lui demander s'il accepterait qu'on fouille chez lui.":
+            $ devoures_j19_ryn_response = "intimite"
+            noam raison "Très bien. On commence par chez toi, alors. Tu me montres tes placards, tes affaires, sous ton matelas. On pourra même regarder tes messages si ça peut nous rassurer."
+            ryn surpris "Mes messages ? Ça n'a rien à voir !"
+            noam agace "Alors où tu décides que ça s'arrête ? Parce que moi, j'ai décidé avant la porte."
+            ryn fatigue "Je te demande juste de montrer le tiroir où tu gardais le sac."
+    ryn raison "Je te force pas. Mais il faut qu'on se mette d'accord sur un moyen de vérifier ce qu'on se raconte."
+    noam colere "Pas en fouillant les chambres. Et certainement pas la mienne."
+    "Une porte s'ouvre plus loin. Mara sort du dortoir avec une bouteille vide, puis s'immobilise en nous voyant plantés devant l'entrée."
+    $ showGroup([("mara","neutre",.17),("ryn","agace",.48),("noam","colere",.8)], instant=True)
+    mara neutre "Ça va ? Vous bloquez la porte depuis combien de temps ? J'ai cru qu'il y avait quelqu'un qui réparait le verrou."
+    ryn raison "Je demande à Noam s'il lui reste des provisions."
+    mara agace "Il reste quelque chose à qui, exactement ?"
+    noam colere "Il veut fouiller ma chambre pour être sûr que j'ai pas caché de nourriture."
+    mara surpris "Tu veux faire quoi ?"
+    ryn fatigue "Vérifier. Avec son accord. Et il m'a dit non."
+    mara raison "Ben voilà. Il t'a dit non. J'aimerais bien traverser avant que vous recommenciez."
+    "Elle essaie de passer entre nous. Ryn se décale, mais continue de parler par-dessus son épaule."
+    ryn agace "On a passé trois jours à nous demander où était passée la nourriture. Maintenant, dès qu'on propose une vérification, c'est une attaque personnelle."
+    mara colere "Tu demandes à quelqu'un d'ouvrir ses placards parce que tu le soupçonnes de mentir. C'est quoi, sinon ?"
+    ryn raison "Et quand quelqu'un sera vraiment en train de mentir, tu veux qu'on fasse quoi ? Qu'on attende qu'il ait fini de manger ?"
+    mara reflexion "T'as pas une preuve. T'as une idée. Et t'as faim. C'est pas la même chose."
+    ryn agace "Tu vas m'expliquer comment j'ai faim, maintenant ?"
+    mara raison "Non, ça, j'ai remarqué. La moitié du Conclave t'entend depuis le début de la semaine."
+    noam fatigue "On vient de rejeter l'ouverture d'ARCHIVE parce qu'on voulait pas exposer les affaires privées de tout le monde. Et là, tu voudrais que j'ouvre ma chambre pour te prouver que j'ai rien ?"
+    ryn reflexion "ARCHIVE, c'était des dossiers sur des millions de gens. Là, on parle de nourriture pour douze personnes qui ont faim. Tu trouves vraiment que c'est pareil ?"
+    mara raison "C'est pas pareil. Mais ça commence toujours avec quelqu'un qui a une bonne raison de vérifier ce que fait son voisin."
+    ryn fatigue "Je sais plus quoi vous dire. Si je me tais, vous dites que je m'en fous. Si j'essaie de comprendre, vous me dites que je suis un malade."
+    noam agace "Personne t'a demandé de te taire. Je te demande de me laisser rentrer."
+    ryn colere "Alors rentre, putain ! J'ai pas la main sur la porte !"
+    $ close_up("noam", t=.14)
+    "Je me retourne vers l'entrée. Le badge reste une seconde contre le lecteur avant de biper. Je dois m'y reprendre à deux fois."
+    mara fatigue "Ryn. Tu peux être inquiet et arrêter de demander aux gens de te montrer leurs tiroirs. Les deux en même temps."
+    ryn fatigue "J'avais compris."
+    mara raison "Non. Sinon tu serais pas encore là."
+    $ release_cam(t=.16)
+    "Ryn passe une main sur son visage. Il ne me suit pas. Je le vois seulement s'éloigner quand Mara se décale pour me laisser entrer."
+    ryn fatigue "Si tu retrouves quelque chose, n'attends pas deux jours pour nous le dire."
+    noam colere "Va boire un verre, Ryn."
+    mara agace "Et toi, arrête. Tu vas pas le convaincre ce soir."
     $ hideGroup()
     stop music fadeout .8
 
-    scene bg_maintenance at adaptive_fullscreen with dissolve
-    $ showGroup([("elias","fatigue",.22),("kael","neutre",.50),("noam","fatigue",.78)], instant=True)
-    "Je suis passé à l'atelier dans l'espoir qu'Elias ait trouvé un moyen de contacter quelqu'un."
-    elias agace "Si tu viens pour la manette, elle est finie. Si tu viens pour autre chose, ça dépend."
-    kael sourire "Il est de très mauvaise humeur parce que je lui ai dit qu'elle était plus moche qu'avant."
-    elias colere "Tu m'as rendu un tas de plastique ! Un tas ! Je suis désolé de ne pas l'avoir emballé avec un ruban !"
-    noam neutre "En fait, je venais pour Iris."
-    kael inquiet "Ça va pas ?"
-    noam fatigue "Non. Je voudrais savoir s'il y a un appareil ici qui permette de parler à quelqu'un en dehors du Conclave, sans passer par la messagerie de Kami."
-    elias reflexion "On peut parler d'une pièce à l'autre avec le réseau local. Pour parler dehors, il faut passer par un relais, et j'ai pas accès au service qui gère ça."
-    kael raison "Même dans la salle d'observation ?"
-    elias raison "On peut recevoir des données. Je peux pas promettre qu'on peut envoyer un message dans l'autre sens. Et si j'avais un appareil qui le faisait, je saurais pas quel interlocuteur est joignable."
-    $ close_up("noam")
-    noam colere "Mais on est dans une station orbitale. Y a forcément des gens censés répondre si elle tombe en panne !"
-    elias agace "Je te dis pas qu'il n'y en a pas. Je te dis que je sais pas les joindre !"
-    "Je me tais. Elias évite mon regard."
-    kael reflexion "On pourrait au moins essayer les fonctions d'urgence."
-    elias raison "J'ai déjà essayé avec Nyra hier. Ça redirige vers le même formulaire."
-    noam fatigue "Elle m'a pas dit ça."
-    elias fatigue "Parce qu'on n'a rien trouvé. Je suppose qu'elle a pas envie de te le répéter trois fois."
-    kael neutre "T'as demandé à Goumi ?"
-    noam agace "Il nous répond qu'il a enregistré la demande."
-    kael fatigue "D'accord."
-    elias raison "Je veux bien regarder encore. J'ai pas dit que j'arrêtais, Noam. Mais faut pas venir me chercher toutes les vingt minutes. J'ai besoin de savoir ce que j'ai déjà essayé."
-    noam fatigue "Ouais. Pardon."
-    elias agace "Et maintenant, tu peux me dire pourquoi t'as posé ta main exactement à l'endroit où il y a un truc qui vient de chauffer ?"
-    noam surpris "Putain !"
-    $ punch_in()
-    play sound "audio/sfx_metal_clank.mp3" volume .18
-    kael surpris "C'est chaud ?"
-    noam agace "Touche pas !"
-    elias colere "Mais c'est pas possible, vous êtes deux !"
-    kael sourire "Il y avait pas de panneau."
-    elias agace "Je vais vous faire un panneau. « Ne pas entrer. » Ce sera plus simple."
-    $ hideGroup()
-    $ current_period = "Après-midi"
-    scene bg_devoures_cafeteria_table at adaptive_fullscreen with dissolve
-    play music audio.music_suspicion fadein 1.0 volume .42 if_changed
-    $ showGroup([("noam", "fatigue"), ("mara", "inquiet"), ("ryn", "colere"), ("sael", "raison"), ("elen", "fatigue"), ("nyra", "raison"), ("lysa", "neutre")], instant=True)
-    "Je suis encore dans l'encadrement quand je comprends qu'on se dispute à propos d'une casserole. Mara la tient par le manche, et Ryn a les deux mains sur la table."
-    ryn colere "Je l'ai vue la ranger sur l'étagère du haut, hier. Aujourd'hui elle est sous ton tablier. Tu veux que je te demande quoi, en fait ?"
-    elen fatigue "C'est pas mon tablier. Je l'avais posé là pour pas que le manche cogne contre le bac quand on ferme. Je peux te montrer, ça fait un bruit horrible."
-    mara raison "On va pas essayer de reproduire le bruit. Ryn, la casserole est vide. J'ai regardé dedans avant de te la montrer."
-    ryn colere "Bah oui, elle est vide maintenant. Quand on nous dit qu'il y a rien à manger, je veux pas entendre quelqu'un passer la soirée à faire la vaisselle derrière la porte."
-    lysa neutre "Si quelqu'un avait mangé de la soupe hier soir, tu sentirais la soupe dedans. Là, ça sent le chiffon."
-    ryn colere "Tu veux que je sente le chiffon aussi ? Prends-le, on va faire le tour de la pièce avec. Putain, je vous demande juste une fois de pas me prendre pour un con."
-    sael raison "Elen a fait de l'eau chaude. Elle m'en a apporté. J'ai bu dans mon bol et j'ai rincé mon bol, c'est peut-être aussi moi que t'as entendue."
-    play sound "audio/sfx_metal_clank.mp3" volume .28
-    mara raison "Ryn, viens avec moi. On va aller demander à tous ceux qui sont là ce qu'ils ont mangé hier. Puis tu vas me dire en face ce que tu comptes faire quand quelqu'un te dira qu'il a mangé un morceau de pain."
-    ryn agace "Ça dépend où il l'a trouvé."
-    lysa blase "Dans sa bouche, avec un peu de chance."
-    ryn colere "Tu veux pas fermer ta gueule, cinq secondes ?"
-    lysa colere "Non. T'as commencé à faire le tour des gens ce matin. T'as frappé à ma porte et t'as pas dit bonjour. Si tu viens me voir demain pour me demander de te montrer mes poches, je t'ouvre pas."
-    ryn raison "J'étais venu te demander si t'avais vu quelqu'un près du stockage !"
-    lysa raison "Tu m'as demandé si j'avais vu quelqu'un, puis si j'étais sortie pendant la nuit, puis si j'avais dormi. Et tu m'as demandé deux fois si j'étais sûre."
-    sael raison "Tu fais vraiment ça, Ryn ?"
-    ryn agace "Je pose des questions !"
-    mara colere "Bah commence par moi, alors. Et après je vais t'en poser."
-    noam raison "Attendez. Si on commence à fouiller les chambres, on va trouver des emballages de ce qu'on a mangé avant la pénurie. Ça prouvera rien."
-    ryn colere "Je m'en fous de ce qu'on a mangé avant !"
-    noam colere "Alors comment tu vas savoir de quand ils datent ?"
-    ryn colere "Je saurai !"
-    $ close_up("noam")
-    noam colere "Mais tu sauras rien, putain !"
-    call reactions([("elen","inquiet"),("sael","inquiet"),("mara","surpris")]) from _call_devoures19_noam_reactions
-    "Elen recule. C'est moi qu'elle regarde."
-    $ release_cam(t=.16)
-    sael raison "Noam, baisse d'un ton."
-    noam agace "Je veux pas me faire réveiller demain matin par quelqu'un qui a entendu un bruit dans ma chambre."
-    ryn colere "T'as quelque chose à cacher ?"
-    call cutin("noam") from _call_devoures19_noam_accuse
-    noam colere "Va te faire foutre."
-    if devoures_j18_position == "boycott":
-        ryn agace "Hier, on était du même côté. Aujourd'hui, parce que je pose une question, tu me traites comme si j'étais ton ennemi."
-    elif devoures_j18_position == "liberte":
-        ryn agace "Hier, tu parlais de laisser les gens choisir. Ça a pas duré longtemps, maintenant que c'est moi qui pose les questions."
-    nyra colere "Tu arrêtes immédiatement, Ryn. Tu veux des informations ? Tu viens me voir et tu me dis exactement ce que tu as vu. Je ne veux plus entendre de questions de ce genre."
-    mara agace "Moi, j'ai vu Ryn prendre de l'eau ce matin. Il y a quelque chose de suspect ?"
-    ryn agace "Mara, c'est pas drôle."
-    mara raison "Je sais."
-    sael raison "Elen, tu disais que t'avais fait chauffer de l'eau ? C'était pour qui ?"
-    elen inquiet "Pour Iris. Enfin, j'en avais fait pour Iris, et puis elle en a pas voulu. Je l'ai ramenée ici. C'est tout. Je peux vous montrer le bol, si vous voulez."
-    lysa raison "Non. Tu vas pas chercher un bol pour lui."
-    ryn agace "J'ai pas demandé son bol."
-    mara colere "Tu veux quoi, alors ?"
-    ryn fatigue "J'en ai marre. J'ai juste envie de bouffer un truc et de dormir."
-    nyra raison "Moi aussi. Mais tu vas arrêter de t'en prendre aux autres."
-    $ wide_shot(t=.10)
-    "Mara pose la casserole. Le fond rebondit une fois sur la table. Ryn se décale par habitude pour que Sael puisse s'asseoir, sans quitter Elen des yeux."
-    elen fatigue "C'est ça. C'est ce bruit-là. Je l'avais mise dans le tablier pour plus que ça fasse ça."
-    "Elle n'a pas parlé à Ryn. C'est à Mara qu'elle dit ça, et Mara attend trop longtemps avant d'acquiescer."
-    elen fatigue "Je peux arrêter de venir ici, si ça vous arrange. De toute façon je fais rien. Je pose des bols."
-    noam raison "Non. Tu nous aides. Ça fait du bien, de pas avoir à aller chercher tout seul de quoi boire quand on est au fond de son lit."
-    ryn colere "Alors dis-le comme ça, Elen. Je vais pas te reprocher de faire boire quelqu'un. J'en sais rien, moi, de ce que vous faites tous enfermés depuis deux jours."
-    nyra raison "Mara, repose le manche. Laisse la casserole là. Si l’un de vous trouve à manger, venez me le montrer. Je viens de recompter des étagères vides, je veux pas y retourner parce que quelqu’un a entendu de la vaisselle."
-    ryn colere "Et si c'est toi qui en trouves ? On vient te voir avec ton prénom ?"
-    call cutin("nyra") from _call_devoures19_nyra_rule
-    nyra colere "Oui. S'il y a un endroit où je planque à manger, tu me le montres devant tout le monde. Tu me laisses pas partir dormir en pensant que t'as réglé le problème parce que tu m'as insultée."
-    "Elen ne dit plus rien."
-    mara fatigue "Est-ce qu'on peut sortir d'ici ? J'arrête pas d'ouvrir la bouche comme si j'allais demander un verre. J'ai de l'eau dans ma chambre. Je sais même pas pourquoi je reste assise devant ces trucs."
-    lysa fatigue "Parce que dans ta chambre personne ne t'empêche d'y penser."
-    "Ryn ouvre la bouche. Il se frotte les yeux à la place."
-    ryn fatigue "Le vingt et un au matin. On va ouvrir le frigo et vous allez m'entendre dire pardon à la casserole. Ça vous va ?"
-    elen fatigue "Pas à la casserole. À moi, ce serait bien."
-    ryn fatigue "D'accord. À toi."
-    "Ryn n'ajoute rien."
-    mara agace "Non. Je vais pas attendre que tu me fasses des excuses demain si tu recommences ce soir."
-    ryn agace "J'ai dit d'accord."
-    mara raison "Non, t'as dit que tu t'excuserais devant le frigo. Je veux pas que tu m'expliques que j'ai le droit de te trouver chiant seulement quand on aura à manger."
-    ryn colere "T'as envie de te battre, c'est ça ?"
-    mara colere "Tu me casses les couilles !"
-    $ close_up("nyra")
-    nyra colere "DEHORS. Tous les deux."
-    mara surpris "Moi aussi ?"
-    nyra raison "Tu as parfaitement entendu. Vous reviendrez quand vous aurez autre chose à faire que vous menacer."
-    $ release_cam(t=.16)
-    $ showGroup([("noam","fatigue"),("sael","raison"),("elen","fatigue"),("nyra","raison"),("lysa","neutre")], instant=True)
-    "Ils sortent sans s'adresser un mot."
-    elen fatigue "Je sais plus quoi leur dire. Mara, elle est gentille avec moi d'habitude. Et Ryn aussi, quand il est pas..."
-    lysa blase "Quand il est pas Ryn."
-    sael raison "Lysa."
-    lysa colere "Quoi ? Je vais pas lui inventer des qualités juste parce qu'il est parti."
-    elen fatigue "Je voulais pas que vous vous engueuliez à cause de moi."
-    noam raison "C'est pas à cause de toi. On a commencé avant même que tu sois là."
-    nyra raison "Elen, tu viens me voir si Ryn te redemande quoi que ce soit. Tu ne lui dois pas une inspection de tes affaires."
-    sael fatigue "Tu veux que je t'accompagne pour voir Iris ?"
-    elen inquiet "Elle m'a dit qu'elle voulait dormir. J'ai peur de la réveiller. Je vais attendre."
-    "Elle ne nous regarde plus."
-    noam fatigue "J'ai besoin de prendre l'air. Enfin... de changer de pièce."
-    $ hideGroup()
-
     $ current_period = "Soir"
-    scene couloir_dortoir at adaptive_fullscreen with dissolve
-    stop music fadeout 1.0
-    $ showGroup([("noam", "fatigue", .32), ("lysa", "fatigue", .70)], instant=True)
-    "Lysa passe avec une deuxième couverture sous le bras et me la donne pendant qu'elle change sa carafe de main. Elle a plié la couverture sur la longueur, comme si elle allait la faire passer par l'entrebâillement d'une porte."
-    noam inquiet "Ça fait longtemps que t'es avec elle ? Je peux venir prendre le relais. Ce matin au moins elle arrivait encore à me disputer."
-    lysa fatigue "Elle m'a mise dehors. Elle voulait s'habiller toute seule. Je lui ai dit de ne pas se lever et je crois que j'ai dû ressembler à quelqu'un qu'elle connaît, parce qu'elle a tiré la couverture sur sa tête jusqu'à ce que je sorte."
-    noam inquiet "C'est peut-être juste qu'elle en a marre d'avoir des gens qui lui disent comment s'asseoir dans sa propre chambre."
-    lysa raison "Moi aussi j'en aurais marre. Je vais quand même lui apporter ça. Il y a quelqu'un qui a dit qu'elle faisait semblant de pas manger pour être servie la première quand ça arrivera. Je m'étais promis de pas lui répondre, et je lui ai répondu. J'ai dit qu'il fallait être vraiment con. J'étais pas plus avancée après."
-    noam colere "Qui a dit ça ?"
-    $ close_up("lysa", z=1.60)
-    lysa raison "Je vais pas te donner un nom pour que tu te charges de la deuxième manche. La carafe d'Iris était pleine ce matin. Elle l'est toujours. Tu veux faire quelque chose d'utile, est-ce que tu peux aller me chercher le petit gobelet, dans la cafétéria ? Celui avec une anse. Il traîne près des autres."
-    "Je lui ramène le gobelet. Lysa le prend par l'anse, puis essaie elle-même de lever le poignet comme Iris devrait le faire dans le lit. Elle change de prise."
-    lysa fatigue "C'est lourd, une carafe. Je m'étais pas rendu compte jusqu'à ce que j'essaie de lui en verser sans déplacer la chaise. Je lui en laisse un peu ici et je reviens remplir, au lieu de lui laisser tout le poids sur les genoux."
-    noam inquiet "Tu veux que je rentre avec toi ?"
-    lysa raison "Pas tout de suite. On va être deux dans sa chambre et elle pourra plus regarder nulle part sans tomber sur quelqu'un qui demande si ça va. Je viens te chercher si elle veut te voir."
-    "Elle me laisse tenir la porte pendant qu'elle prend les deux choses. Ensuite je rentre chez moi."
-    lysa fatigue "Il y a un truc que je voudrais te demander. Quand t'es avec elle, parle pas que de sa santé."
-    noam inquiet "Je sais."
-    lysa raison "Non, je veux dire vraiment. Hier elle m'a demandé si j'avais fini un truc qu'elle m'avait envoyé. Je savais même plus de quoi elle parlait. Elle a essayé de me l'expliquer, et je lui ai dit de boire."
-    noam fatigue "Merde."
-    lysa fatigue "Ouais. Elle m'a envoyée chier et elle avait raison."
-    noam reflexion "C'était quoi, le truc ?"
-    lysa neutre "Un jeu de mots. Il faut retrouver un mot avec six lettres et t'en as trois. Elle était persuadée que j'aurais trouvé. J'ai cherché une demi-heure après être sortie."
-    noam reflexion "Tu l'as trouvé ?"
-    lysa blase "Non. Je peux pas la regarder en face avant de l'avoir trouvé."
-    noam sourire "Donne."
-    lysa neutre "« Comme une porte qui laisse passer la lumière. » Six lettres, un V au début et un E à la fin."
-    noam reflexion "Vit... vitre ? Ça en fait cinq."
-    lysa blase "Bravo, Tomas."
-    noam neutre "On peut mettre vitrée."
-    lysa raison "Ça marche pas avec le reste."
-    noam agace "Tu m'as pas donné le reste !"
-    lysa neutre "J'ai oublié. Bon, demain, je te montre. Si tu le trouves, tu lui dis pas que je t'ai demandé."
-    noam sourire "Et si je lui dis que j'ai passé une heure à essayer ?"
-    lysa blase "Elle te croira. T'as une tête de type qui va y passer une heure."
-    noam fatigue "Je vais essayer quand même."
-    lysa fatigue "Merci."
-    noam inquiet "Tu veux que je vienne te remplacer ce soir ?"
-    lysa raison "Je t'écris si j'ai besoin. Rentre chez toi. Si on est tous debout à deux heures du matin, on va finir par s'énerver encore plus."
+    scene bg_dortoir at adaptive_fullscreen with dissolve
+    "Je suis enfin arrivé devant les chambres. J'ai encore chaud au visage. Je voudrais m'asseoir chez moi et ne parler à personne pendant une heure."
+    "Une voix arrive du couloir. J'entends le prénom d'Iris et je ralentis sans vraiment y penser."
+    scene bg_dortoir at adaptive_fullscreen with dissolve
+    $ showGroup([("sael","fatigue",.33),("lysa","neutre",.7)], instant=True)
+    "Sael et Lysa sont à quelques pas, près d'une porte entrouverte. Elles parlent suffisamment bas pour ne pas réveiller quelqu'un ; je reste de l'autre côté du passage."
+    sael fatigue "Je suis passée la voir en début d’après-midi. Je lui ai proposé de l'accompagner à l'infirmerie. Encore. Et elle m'a dit qu'elle préférait rester là."
+    lysa raison "Elle me l'a dit aussi. Elle est épuisée, Sael. Je pense pas qu'elle fasse ça pour t'embêter."
+    sael raison "Je sais bien ! C'est pas ce que je dis. Mais ça fait plusieurs jours qu'elle nous décrit des douleurs et des vertiges. Quand je lui propose qu'on essaie de comprendre, elle refuse."
+    lysa neutre "Peut-être qu'elle a peur de ce qu'on pourrait lui trouver. Ou qu'elle a pas envie de passer sa journée sur un lit encore plus froid."
+    sael raison "Peut-être. J'aimerais juste qu'elle me le dise. Là, je vais dans sa chambre, j'essaie de pas trop la déranger, et je ressors sans savoir si j'ai servi à quoi que ce soit."
+    lysa fatigue "Elle m'a envoyée promener hier parce que je lui demandais de boire. Dix minutes après, elle m'a écrit pour me demander un truc qui avait rien à voir. Ça lui ressemble assez."
+    sael neutre "Elle t'a demandé quoi ?"
+    lysa blase "Si je savais pourquoi son jeu de mots avait une case en trop. J'ai regardé pendant vingt minutes avant de comprendre qu'elle avait probablement mal recopié la grille."
+    sael fatigue "Au moins, vous avez pu parler d'autre chose. Moi, j'ai l'impression que chaque fois que je viens, je lui pose la même question."
+    lysa raison "C'est aussi parce qu'on a peur de la voir empirer. Je me suis surprise à compter combien de fois elle se levait, comme si ça allait m'apprendre quelque chose."
+    sael inquiet "Lysa... T'as vu les parts qu'on lui a gardées hier ?"
+    lysa neutre "Oui. Tomas a donné la sienne. C'était gentil de sa part."
+    sael reflexion "Et Iris les a mangées, ce matin ?"
+    lysa raison "Noam les lui a apportées. J'ai pas surveillé combien elle a mangé. Pourquoi ?"
+    "Sael ne répond pas tout de suite. Je vois sa main remonter jusqu'à son col, puis redescendre."
+    sael fatigue "On est tous en train de compter ce qu'on donne, ce qu'on reçoit. Je déteste ça. Aujourd'hui, je me suis entendue demander combien de temps elle avait mis à finir sa part."
+    lysa colere "Sael, elle est malade. Si elle a faim, c'est plutôt une bonne nouvelle."
+    sael raison "Je sais. Et je voudrais que ce soit aussi simple."
+    lysa reflexion "Mais ?"
+    sael inquiet "Mais elle refuse de se faire examiner, elle ne veut plus sortir de sa chambre et elle sait que Tomas s'est privé pour elle. Je me suis demandé... enfin, non, laisse."
+    lysa colere "Non. Dis ce que t'as à dire."
+    sael fatigue "Tu vas me détester."
+    lysa raison "Essaie quand même."
+    sael inquiet "Est-ce qu'elle pourrait exagérer ce qui lui arrive ? Juste pour qu'on lui donne un peu plus à manger ?"
+    stop music fadeout .15
+    $ close_up("sael", z=1.58, t=.17)
+    pause .4
+    $ release_cam(t=.12)
     $ hideGroup()
-    scene bg_chambre at adaptive_fullscreen with dissolve
-    "Je pose le sac vide sous le bureau. Quand j'éteins, je vois toujours très bien où il est."
+    scene black with Dissolve(.45)
     call devoures_day_end(19) from _call_devoures19_day_end
     jump devoures_j20
 
-# Durée minimale des répliques communes : environ 6m55 (2,5 s/réplique).
+# Le calcul de durée doit porter sur les répliques réellement communes
+# après vérification des branches conditionnelles et des choix.

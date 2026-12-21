@@ -97,7 +97,7 @@ init python:
             "title": "ORBITE",
             "subtitle": "La station orbitale, ses systèmes\net ses technologies.",
             "color": "#B57BFF", "icon": "pack_orbite", "banner": "banner_orbite",
-            "entries": ["complexe_c", "securite_orbitale"],
+            "entries": ["complexe_c", "securite_orbitale", "ondes_yanma"],
         },
     ]
 
@@ -294,6 +294,18 @@ init python:
             "text": _codex_loc("Les frontières limenoises sont matérialisées par des postes de contrôle et surveillées par des Gardiens. Certains habitants tentent malgré tout de les franchir et sont exécutés. Les Gardiens récupèrent ensuite les corps.", "Limen's borders are marked by checkpoints watched by Guardians. Some residents still attempt to cross and are executed. The Guardians then recover their bodies.", "As fronteiras de Limen são marcadas por postos de controle vigiados por Guardiões. Alguns habitantes ainda tentam atravessá-las e são executados. Depois, os Guardiões recolhem os corpos.", "边界区的边境由检查站标示，并由守卫监控。仍有居民试图越界并因此被处决，之后守卫会负责收回遗体。"),
             "aliases": ["frontières de Limen", "frontière de Limen", "frontières limenoises", "borders of Limen", "Limen's borders", "fronteiras de Limen", "fronteira de Limen", "边界区防线", "边界区边境"],
         },
+        "ondes_yanma": {
+            "title": _codex_loc("Ondes Yanma", "Yanma Waves", "Ondas Yanma", "扬玛波"),
+            "icon": "ic_antenna", "assoc": ["orbite"], "auto_unlock": False,
+            "short": _codex_loc("Transmission spatiale de signaux codés à longue distance.", "Long-range coded signals used in space.", "Sinais codificados de longa distância no espaço.", "用于远距离空间通信的编码信号。"),
+            "text": _codex_loc(
+                "Les ondes Yanma sont une technologie de signalisation à longue distance évoquée par Kael au jour 19. Elles permettraient de transmettre des informations codées plutôt qu'une conversation vocale. Kael n'a jamais utilisé d'émetteur Yanma et ignore si le Conclave dispose des pièces nécessaires. Une émission vers l'extérieur resterait soumise à l'interdiction de contact du règlement du Conclave. Les risques d'interférence avec d'autres dispositifs restent à déterminer.",
+                "Yanma waves are a long-range signalling technology mentioned by Kael on day 19. They may carry coded data rather than spoken conversation. Kael has never operated a Yanma transmitter and does not know whether the Conclave has the required parts. Sending a signal outside would still breach the Conclave's ban on external contact. Possible interference with other devices has not been established.",
+                "As ondas Yanma são uma tecnologia de sinalização de longa distância mencionada por Kael no dia 19. Poderiam transmitir dados codificados em vez de uma conversa falada. Kael nunca operou um transmissor Yanma e não sabe se há peças suficientes no Conclave. Uma transmissão para o exterior continuaria proibida pelo regulamento. As possíveis interferências ainda são desconhecidas.",
+                "扬玛波是凯尔在第19天提到的远距离信号技术。它可能通过编码传递信息，而不是传送语音。凯尔从未使用过扬玛波发射器，也不知道议事厅里是否有足够的零件。向外界发信号仍受议事厅禁止对外联络的规则约束。是否会干扰其他设备尚不清楚。"
+            ),
+            "aliases": ["Yanma", "ondes Yanma", "Yanma waves"],
+        },
         "complexe_c": {
             "title": _codex_loc("Complexe C", "Complex C", "Complexo C", "C号设施"),
             "icon": "ic_building", "assoc": ["orbite"], "auto_unlock": False,
@@ -321,7 +333,7 @@ init 3 python:
         "harmonie", "miettolunes", "empire_veyron", "axiome", "manupolis", "archive", "limen", "terres_ravagees", "nexus", "technocratie_nessaire", "orbite",
         "bons_rationnement", "derogations_administratives", "commerce_monnaie",
         "frontieres_interdistricts", "frontieres_limen",
-        "complexe_c",
+        "complexe_c", "ondes_yanma",
     ])
     for _eid in list(CODEX_ENTRIES.keys()):
         if _eid not in _CODEX_INGAME_ENTRIES:
