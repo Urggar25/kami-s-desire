@@ -16,7 +16,7 @@ label devoures_j18:
     $ scripted_room_current = "chambre"
     scene bg_chambre at adaptive_fullscreen with fade
     if devoures_provisions > 0:
-        "J'ouvre le tiroir. Il reste [devoures_provisions] portion(s). Je passe un doigt sur le plastique, puis referme sans rien prendre. J'ai faim, mais je suis déjà en train de penser aux gens qui vont me demander ce que j'en ai fait."
+        "J'ouvre le tiroir. Il reste [devoures_provisions] portion(s). Je passe un doigt sur le plastique, j'en glisse un ou deux dans ma poche et je referme. J'ai faim, mais je suis déjà en train de penser aux gens qui vont me demander ce que j'en ai fait."
     elif devoures_requisition_choice == "total":
         "J'ouvre le tiroir par habitude. J'ai tout donné hier, je le sais. Pourtant je laisse la main dedans comme si un sachet allait réapparaître."
     else:
@@ -40,7 +40,7 @@ label devoures_j18:
         elen inquiet "Je pensais que les morceaux seraient plus gros. Ça va faire un peu ridicule dans les assiettes."
         mara neutre "Mets-les dans des soucoupes. Ça changera pas la quantité, mais au moins on pourra poser ça quelque part."
         nyra raison "Tu notes le nombre sorti, pas le nombre de morceaux. Sinon Ryn va vouloir qu'on les compte un par un."
-        elen raison "J'ai compris. Enfin, je crois. Les miettes, je les mets où ?"
+        elen neutre "J'ai compris. Enfin, je crois. Les miettes, je les mets où ?"
         mara sourire "Sur l'assiette de Julian. Il aime quand on lui présente les choses."
         julian agace "Je suis à deux mètres. Je vous entends parfaitement."
         $ devoures_public_stock = 0
@@ -53,7 +53,7 @@ label devoures_j18:
     mara neutre "On a faim ?"
     julian agace "Non. Enfin si, évidemment, mais ce n'est pas le problème dont je parle. Nous ne savons absolument pas protester."
     noam reflexion "T'as raté la matinée d'hier ?"
-    julian raison "On se plaint chacun de notre côté, on reçoit chacun la même réponse automatique et on recommence. Je propose qu'on se montre ensemble."
+    julian reflexion "On se plaint chacun de notre côté, on reçoit chacun la même réponse automatique et on recommence. Je propose qu'on se montre ensemble."
     elen reflexion "On avait une banderole dans la salle de repos. Avec les règles du baby-foot."
     mara sourire "« Ne pas faire tourner les barres. » Ça va la bouleverser."
     elen inquiet "Non, on pourrait écrire derrière ! Elle est grande, je crois."
@@ -80,7 +80,7 @@ label devoures_j18:
     noam sourire "On prendra des notes."
     "Julian regarde le voyant de la caméra, puis retire finalement la chaise du passage."
     elen reflexion "Tu voudrais qu'on dise un truc chacun ? Moi j'avais pensé montrer la cafetière vide."
-    julian raison "Tu peux la tenir, si tu veux. Mais ne la lève pas au-dessus de ta tête, on va croire que je t'ai demandé d'attaquer la caméra."
+    julian reflexion "Tu peux la tenir, si tu veux. Mais ne la lève pas au-dessus de ta tête, on va croire que je t'ai demandé d'attaquer la caméra."
     elen surpris "Ah non ! Je vais pas faire ça."
     mara rire "Ça aurait au moins eu le mérite d'être clair."
     nyra raison "Si vous annoncez des chiffres, utilisez ceux du carnet. Le stockage était vide le seize. Il restait quelques portions partagées ici, et aujourd'hui elles sont épuisées. Pas question de dire que personne n'a rien mangé depuis le quatorze."
@@ -142,7 +142,7 @@ label devoures_j18:
     stop music fadeout 1.2
     $ close_up("julian", t=.18)
     julian neutre "Kami. C'est Julian. Je ne t'appelle pas pour déposer une réclamation de plus. Tu nous as fait venir ici, tu as fixé la date des livraisons et tu contrôles tous les moyens de quitter cette station."
-    julian raison "Le quatorze, tes systèmes ont confirmé une réception. Le seize, les étagères étaient vides. Aujourd'hui, on a terminé ce que les gens avaient apporté eux-mêmes. La prochaine livraison est annoncée pour le vingt et un. Je voudrais simplement savoir comment tu comptes faire tenir douze personnes jusque-là."
+    julian reflexion "Le quatorze, tes systèmes ont confirmé une réception. Le seize, les étagères étaient vides. Aujourd'hui, on a terminé ce que les gens avaient apporté eux-mêmes. La prochaine livraison est annoncée pour le vingt et un. Je voudrais simplement savoir comment tu comptes faire tenir douze personnes jusque-là."
     julian colere "Tu peux nous donner une explication, un calcul, même une mauvaise nouvelle. Mais il faut que tu nous répondes autrement qu'en nous disant que notre demande est enregistrée."
     $ release_cam(t=.16)
     "Il regarde le voyant. On attend avec lui. Elen a commencé à tordre le bord de son carnet entre deux doigts."
@@ -206,7 +206,7 @@ label devoures_j18:
     ryn agace "Tu veux que je leur demande ? Donne-moi un moyen de les appeler. Parce que je te rappelle qu'on ne peut même pas sortir chercher du pain."
     sael raison "C'est pas la même question, Ryn. On ne dit pas que tu n'as pas le droit d'être en colère."
     ryn colere "Ça tombe bien, j'avais pas besoin de votre permission."
-    sael agace "Je suis pas ta surveillante ! Je te demande juste de nous écouter une minute."
+    sael colere "Je suis pas ta surveillante ! Je te demande juste de nous écouter une minute."
     "Ryn recule sa chaise de quelques centimètres. Il s'apprête à répondre, mais Tomas a déjà repris."
     tomas raison "Il y a quelque chose qui me gêne. Si on boycotte aujourd'hui, et si Kami nous ignore, qu'est-ce qu'on fait dans trois jours ? On boycotte encore ? Et le vote suivant ?"
     julian reflexion "Je ne sais pas. Ça dépendra de sa réaction."
@@ -229,7 +229,7 @@ label devoures_j18:
     elen neutre "Je sais. Enfin, je le sais maintenant."
     kael raison "C'est aussi pour ça qu'il faudrait laisser les tablettes utilisables. Personne n'a à demander la permission de vérifier ce qu'il fait."
     ryn agace "Tu comptes voter, toi ?"
-    kael agace "Je viens de dire que je veux qu'on puisse regarder le texte. Pourquoi tu me demandes tout de suite ce que je vais faire ?"
+    kael colere "Je viens de dire que je veux qu'on puisse regarder le texte. Pourquoi tu me demandes tout de suite ce que je vais faire ?"
     ryn colere "Parce que je voudrais savoir si on va vraiment faire ce boycott ou juste en parler jusqu'à ce qu'on ait reçu une livraison."
     mara raison "Il va pas y avoir une livraison parce qu'on parle cinq minutes de plus."
     ryn agace "Merci, Mara. J'avais pas remarqué."
@@ -297,7 +297,7 @@ label devoures_j18:
     elias neutre "Bon. C'est la première phrase de la journée que je comprends sans avoir besoin de la relire."
     kael raison "Je suis prêt à participer au boycott. Mais si quelqu'un change d'avis, je ne veux pas entendre Ryn dans le couloir lui demander de se justifier."
     ryn colere "Pourquoi tu prends encore mon nom ?"
-    kael agace "Parce que tu viens de faire exactement ça devant tout le monde."
+    kael colere "Parce que tu viens de faire exactement ça devant tout le monde."
     ryn fatigue "Très bien. Je vous laisse tranquilles. Mais j'espère qu'on ne va pas faire tout ça pour rien."
     tomas fatigue "Moi aussi."
     $ wide_shot(t=.14)
@@ -341,7 +341,7 @@ label devoures_j18:
     else:
         noam agace "Ryn, si tu voulais inspecter les écrans, fallait le dire avant qu'on commence."
     ryn colere "Je regarde parce qu'il est le seul à toucher le sien, c'est tout !"
-    sael agace "Et tu peux regarder ailleurs. C'est possible aussi."
+    sael colere "Et tu peux regarder ailleurs. C'est possible aussi."
     "Tomas approche le doigt d'une icône, le laisse suspendu quelques instants, puis recule la main."
     tomas fatigue "Je vais pas voter. Pas aujourd'hui. Mais je vous promets pas la même chose pour le prochain scrutin."
     kael raison "Personne ne te demande de le promettre."
