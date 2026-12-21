@@ -28,6 +28,11 @@ label devoures_j19:
     iris fatigue "Tu peux rester encore deux minutes, toi. Seulement si t'as rien à faire. Et arrête de regarder mes mains comme ça, il fait froid."
     noam inquiet "T'as eu une réponse pour l'infirmerie ?"
     iris agace "Non. Sael est passée et elle m'a dit qu'elle allait demander de l'aide aussi. J'ai trois personnes qui demandent de l'aide pour moi, apparemment, et j'ai toujours aussi mal."
+    if devoures_j18_iris_help:
+        iris fatigue "Je lui ai parlé du vertige d'hier. Je sais que t'avais proposé de lui en parler, mais elle était déjà là. Ça t'évitera de raconter l'histoire une quatrième fois."
+        noam neutre "Tant mieux. Je voulais surtout qu'elle sache que c'est pas juste un mal de ventre."
+        iris raison "Je lui ai dit exactement ça. Avec des mots un peu plus simples."
+
     noam raison "J'aimerais que quelqu'un vérifie ce que t'as. Même si ça vient pas de la nourriture."
     iris fatigue "Moi aussi, Noam. Tu crois que ça m'amuse ?"
     noam inquiet "Non. Je sais pas quoi faire."
@@ -155,6 +160,10 @@ label devoures_j19:
     ryn colere "T'as quelque chose à cacher ?"
     call cutin("noam") from _call_devoures19_noam_accuse
     noam colere "Va te faire foutre."
+    if devoures_j18_position == "boycott":
+        ryn agace "Hier, on était du même côté. Aujourd'hui, parce que je pose une question, tu me traites comme si j'étais ton ennemi."
+    elif devoures_j18_position == "liberte":
+        ryn agace "Hier, tu parlais de laisser les gens choisir. Ça a pas duré longtemps, maintenant que c'est moi qui pose les questions."
     nyra colere "Tu arrêtes immédiatement, Ryn. Tu veux des informations ? Tu viens me voir et tu me dis exactement ce que tu as vu. Je ne veux plus entendre de questions de ce genre."
     mara agace "Moi, j'ai vu Ryn prendre de l'eau ce matin. Il y a quelque chose de suspect ?"
     ryn agace "Mara, c'est pas drôle."
