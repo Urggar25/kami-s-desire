@@ -3,6 +3,8 @@
 default devoures_j18_position = "indecis"
 default devoures_j18_provisions_choice = "aucun"
 default devoures_j18_iris_help = False
+# Portions d'Iris gardées pour le matin de J19 après le choix de Tomas.
+default devoures_j18_iris_portions = 0
 
 label devoures_j18:
     $ current_day = 18
@@ -13,6 +15,7 @@ label devoures_j18:
     $ devoures_j18_position = "indecis"
     $ devoures_j18_provisions_choice = "aucun"
     $ devoures_j18_iris_help = False
+    $ devoures_j18_iris_portions = 0
     $ scripted_room_current = "chambre"
     scene bg_chambre at adaptive_fullscreen with fade
     $ kd_music_cue(audio.music_daily_01, fadein=1.5)
@@ -446,12 +449,14 @@ label devoures_j18:
             "Accepter l'offre de Tomas":
                 noam raison "D'accord. Si c'est toi qui veux lui donner."
                 tomas neutre "Oui. Vas-y."
-                "Je pose la part de Tomas dans la soucoupe d'Iris. Elen trace un petit trait à côté de son nom dans le carnet."
-                iris fatigue "Merci, Tomas."
-                tomas neutre "T'en fais pas pour moi."
+                "Je rapproche la part de Tomas de celle d'Iris. Elen trace un petit trait à côté de son nom dans le carnet."
+                iris fatigue "Merci, Tomas. Mais je vais les garder pour demain matin, si ça vous va. Là, j'ai surtout envie de dormir."
+                tomas neutre "T'en fais pas pour moi. Fais comme tu le sens."
+                $ devoures_j18_iris_portions = 2
+                "Je trouve un sachet propre dans le bac de service et j'y mets les deux petites portions d'Iris. Je lui promets de les lui apporter demain."
             "Partager équitablement":
                 pass
-        "Iris commence par la plus petite bouchée. On se remet à manger autour d'elle. Tomas prend son verre et reste à table avec nous."
+        "Iris regarde un moment les parts qu'on a mises de côté, puis les laisse dans le sachet. On se remet à manger autour d'elle. Tomas prend son verre et reste à table avec nous."
         "Je devrais avoir fini depuis longtemps. Je garde le dernier bout en bouche juste pour que ça dure encore un peu."
     else:
         $ showGroup([("nyra","raison",.2),("elen","fatigue",.43),("noam","fatigue",.75)], instant=True)
